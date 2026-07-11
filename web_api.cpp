@@ -110,4 +110,58 @@ int checkBattleResult(){
     return 0;
 }
 
+// web_api.cpp に追加
+
+// 利用可能なキャラ一覧を返す
+EMSCRIPTEN_KEEPALIVE
+const char* getAvailableCharacters(){
+    static std::string result;
+    result = "[\"Himeko\",\"Seele\"]";
+    return result.c_str();
+}
+
+// 利用可能な敵一覧を返す
+EMSCRIPTEN_KEEPALIVE
+const char* getAvailableEnemies(){
+    static std::string result;
+    result = "[\"Slime\",\"Boss\"]";
+    return result.c_str();
+}
+
+// 選択したキャラ・敵で戦闘を初期化
+EMSCRIPTEN_KEEPALIVE
+void initBattleWithSelection(
+    const char* charName1,
+    const char* enemyName1,
+    int enemyCount
+){
+    for(auto& c : party) delete c;
+    party.clear();
+    for(auto& e : enemies) delete e;
+    enemies.clear();
+    ap = ActionPoints();
+
+    // キャラ生成
+    std::string cName(charName1);
+    party = CharacterFactory::createParty({cName});
+
+    // 敵生成
+    std::string eName(enemyName1);
+    for(int i = 0; i < enemyCount; i++){
+        Enemy* e = nullptr;
+        if(eName == "Slime"){
+            e = new SlimeEnemy();
+       // } else if(eName == "Boss"){
+         //   e = new Boss();
+        } else {
+            e = new SlimeEnemy();
+        }
+        e->id = ENEMY_ID_BASE + i;
+        enemies.push_back(e);
+    }
+
+    for(auto& c : party)   ap.Add_Character(c);
+    for(auto& e : enemies) ap.Add_Enemy(e);
+}
+
 } // extern "C"
