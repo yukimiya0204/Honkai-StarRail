@@ -1,0 +1,380 @@
+#include <cstdio>
+#include <ctime>
+
+#include "Himeko.h"
+#include "../../common/DoTCalc.h"
+#include "../../battle/DamageCalc.h"
+#include "../../battle/BattleSimulator.h"
+#include "../../loader/JsonLoader.h"
+
+
+
+
+
+Himeko::Himeko(){
+    //Character基底クラスのメンバを設定
+    name = "Himeko";
+    id   = JsonLoader::nameToId(name);
+    element = ELEMENT_FIRE;
+    path = PATH_ERUDITION;
+
+    //固有ステート初期化
+        trailblazingCharges = 0;
+        canFollowUp         = false;
+    //ステータスはCharacterFactory::create()で注入されるので
+    //設定しない
+    //軌跡レベル　上から通常　スキル　ウルト　天賦　秘技
+    BasicTrajectory = 7; //1~ 7
+    SkillTrajectory = 12;//1~ 12
+    UltTrajectory = 12;//1~ 12
+    GiftTrajectory = 12;//1~ 12
+    SecretTrajectory = false;//bool型
+
+    AdditionalAbility1_isOn = true;//昇格2 true or false
+    AdditionalAbility2_isOn = true;//昇格4 true or false
+    AdditionalAbility3_isOn = true;//昇格6 true or false
+
+    
+}
+
+Himeko::~Himeko(){
+    //何もしない
+}
+
+//----------------------------------------------------------
+//ダメージ倍率テーブル
+//---------------------------------------------------------
+float Himeko::BasicTrajectoryTable() const {
+    // Lv.1～Lv.7: 50%, 60%, 70%, 80%, 90%, 100%, 110%
+    const float table[] = { 0.50f, 0.60f, 0.70f, 0.80f, 0.90f, 1.00f, 1.10f };
+    return table[BasicTrajectory - 1];
+}
+
+float Himeko::SkillTrajectoryTable(std::string damage) const {
+    // Lv.1～Lv.12 (Lv.11は欠番のためLv.10の値を代入想定)
+    // 単体: 100, 110, 120, 130, 140, 150, 162, 175, 187, 200, 200, 220
+    // 隣接: 40, 44, 48, 52, 56, 60, 65, 70, 75, 80, 80, 88
+    const float singleTable[] = { 1.00f, 1.10f, 1.20f, 1.30f, 1.40f, 1.50f, 1.62f, 1.75f, 1.87f, 2.00f, 2.00f, 2.20f };
+    const float multiTable[]  = { 0.40f, 0.44f, 0.48f, 0.52f, 0.56f, 0.60f, 0.65f, 0.70f, 0.75f, 0.80f, 0.80f, 0.88f };
+    
+    if (damage == "single") return singleTable[SkillTrajectory - 1];
+    if (damage == "multi")  return multiTable[SkillTrajectory - 1];
+    return 0.0f;
+}
+
+float Himeko::UltTrajectoryTable() const {
+    // Lv.1～Lv.12: 138, 147, 156, 165, 174, 184, 195, 207, 218, 230, 239, 248
+    const float table[] = { 1.38f, 1.47f, 1.56f, 1.65f, 1.74f, 1.84f, 1.95f, 2.07f, 2.18f, 2.30f, 2.39f, 2.48f };
+    return table[UltTrajectory - 1];
+}
+
+float Himeko::GiftTrajectoryTable() const {
+    // Lv.1～Lv.12: 70, 77, 84, 91, 98, 105, 113, 122, 131, 140, 140, 154
+    const float table[] = { 0.70f, 0.77f, 0.84f, 0.91f, 0.98f, 1.05f, 1.13f, 1.22f, 1.31f, 1.40f, 1.40f, 1.54f };
+    return table[GiftTrajectory - 1];
+}
+
+//-------------------------------------------------
+//追加能力１，２，３  trueの時だけ　コンストラクタで設定する
+//-----------------------------------------------
+//追加能力１
+void Himeko::HimekoAdditional1(Enemy& target){
+        float roll = (float)rand()/(float)RAND_MAX;
+        if(roll <= 50.0f){
+            printf("[%s] skillDbuff\n", name.c_str());
+            BuffEntry buff;
+            buff.sourceId = id;   // Himeko固有のID
+            buff.type     = DEBUFF_BURN;
+            buff.skillType = HIMEKO_DEBUFF;
+            buff.IsSkill   = true;
+            buff.value    = 0.30f;
+            buff.duration = 2;
+            buff.stack   = 0;
+            buff.durationType = DURATION_TYPE_TURN;
+            
+
+            removeSkillDebuffByTypeAndSource(buff.skillType, buff.sourceId);
+            addBuff(buff);
+        }
+        
+    }
+
+
+//追加能力２    
+bool Himeko::hasBurnOrHimekoDebuff(const Enemy& target) const {
+    for(const auto& buff : target.buffs){
+        if(buff.type == DEBUFF_BURN ||
+           buff.skillType == HIMEKO_DEBUFF){
+            return true;
+        }
+    }
+    return false;
+}
+
+
+//追加能力３
+
+float Himeko::applyAdditional3Boost(){
+    printf("[昇格６適用前%s 会心率] : %.2f\n", name.c_str(), status.CritRate);
+    if(!AdditionalAbility3_isOn) return 0.0f;
+    if(!isHpAbove80())           return 0.0f;
+
+    status.CritRate += 0.15f;
+    Status_ClampCrit(&status);   // 会心率を1.0fにクランプ
+    printf("[昇格6] HP80%%以上 → 会心率 +15%%\n");
+    return 0.15f;
+}
+
+void Himeko::removeAdditional3Boost(float added){
+    if(added <= 0.0f) return;
+    status.CritRate -= added;
+    if(status.CritRate < 0.0f) status.CritRate = 0.0f;
+}
+
+bool Himeko::isHpAbove80() const {
+    if(status.MaxHp <= 0) return false;
+    float hpRate = (float)status.CurrentHp / (float)status.MaxHp;
+    return hpRate >= 0.80f;
+}
+
+//-------------------------------------------------------------
+//通常攻撃、スキル、ウルト、天賦詳細
+//---------------------------------------------------------
+
+
+void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, int select){
+    if(path == lightCone->path) lightCone->onBasicAttack(this, enemies);
+    Damage d;
+    printf("[%s] 通常攻撃\n", name.c_str());
+    printf("[target Level] : %d [Level] : %d\n", target.status.Level, status.Level);
+
+    // ===== 昇格6：HP80%以上なら会心率+15% =====
+    float critBoostAdd = applyAdditional3Boost();
+    printf("[%s 会心率] : %.2f\n", name.c_str(), status.CritRate);
+
+    
+    //ダメージ計算
+    int dmg = d.Damage_calc(
+        d.BaseDmg_calc(status.RealAtk, 1.0f + BasicTrajectoryTable(), 0),
+        d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+        d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Basic_DMG_Boost),
+        d.DamageCalc_defMultiplier(target.status.Level,
+        status.Level, 0.0f, status.def_Ignore),
+        //次は属性耐性係数から
+        d.AttributeRes_calc(target.status.Fire_RES_Boost, status.Fire_RES_PEN),
+        d.DMGTaken_calc(status.Fire_DMG_Taken, status.Basic_DMG_Taken),
+        d.BreakMulti_calc(target.status.Toughness),
+        &target.getStatus()
+    );
+
+    target.takeDamage(dmg, ELEMENT_FIRE, id);
+    removeAdditional3Boost(critBoostAdd);
+    HimekoAdditional1(target);
+    if(path == lightCone->path) lightCone->onBasicAttackEnd(this, enemies);
+    if(AdditionalAbility1_isOn){
+        HimekoAdditional1(target);   
+    }
+
+    if(!target.isAlive()){
+        if(path == lightCone->path){
+            lightCone->onKill(this, enemies);   // ← LightConeに追加
+        }
+    }
+
+
+    //通常攻撃でエネルギーを回復
+    gainEP(20.0f);
+
+    //敵が弱点撃破されていたら炎核スタックを積む
+    if(target.isToughnessBreak()){
+        trailblazingCharges++;
+        printf("[%s] 炎核スタック: %d / 3\n", 
+            name.c_str(), trailblazingCharges);
+        //スタックが3になったら追撃フラグを立てる
+        if(trailblazingCharges >= 3){
+            canFollowUp         = true;
+            trailblazingCharges = 0;
+        }
+    }
+    //追撃が発動できるなら発動
+    if(canFollowUp){
+        triggerFollowUp(target, enemies, select);
+    }
+
+}
+
+void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, int select){
+    if(path == lightCone->path) lightCone->onSkill(this, enemies);
+    printf("[%s] スキル:灼熱の波動\n", name.c_str());
+
+    Damage d;
+    BattleSimulator himeko_bt;
+    std::vector<Enemy*> targets = himeko_bt.getAdjacentTargets(&target, enemies, select);
+    //スキルダメージ(全体攻撃)
+    //全体攻撃はBattleManagerからenemyリストを渡す設計に
+    //変更することもできる
+
+    // ===== 昇格6：HP80%以上なら会心率+15% =====
+    float critBoostAdd = applyAdditional3Boost();
+    printf("[%s 会心率] : %.2f\n", name.c_str(), status.CritRate);
+
+    
+    float dmgBoostAdd = 0.0f;
+    if(AdditionalAbility2_isOn){
+        if(hasBurnOrHimekoDebuff(target)){
+            dmgBoostAdd = 0.20f;
+            status.Skill_DMG_Boost += dmgBoostAdd;
+            printf("[昇格4] 燃焼/デバフ確認 → スキルダメージ +20%% [%.2f]\n", status.Skill_DMG_Boost);
+        }
+    }
+
+    int dmg = d.Damage_calc(
+        d.BaseDmg_calc(status.RealAtk, 1.0f + SkillTrajectoryTable("single"), 0),
+        d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+        d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
+        d.DamageCalc_defMultiplier(target.status.Level,
+        status.Level, 0.0f, status.def_Ignore),
+        //次は属性耐性係数から
+        d.AttributeRes_calc(target.status.Fire_RES_Boost, status.Fire_RES_PEN),
+        d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
+        d.BreakMulti_calc(target.status.Toughness),
+        &target.getStatus()
+    );
+
+    target.takeDamage(dmg, ELEMENT_FIRE, id);
+    removeAdditional3Boost(critBoostAdd);
+    status.Skill_DMG_Boost -= dmgBoostAdd;
+    HimekoAdditional1(target);
+
+    for(auto t : targets){
+        float dmgBoostAdd = 0.0f;
+        if(AdditionalAbility2_isOn){
+            if(hasBurnOrHimekoDebuff(target)){
+                dmgBoostAdd = 0.20f;
+                status.Skill_DMG_Boost += dmgBoostAdd;
+                printf("[昇格4] 燃焼/デバフ確認 → スキルダメージ +20%% [%.2f]\n", status.Skill_DMG_Boost);
+            }
+        }
+        dmg = d.Damage_calc(
+            d.BaseDmg_calc(status.RealAtk, 1.0f + SkillTrajectoryTable("multi"), 0),
+            d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+            d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
+            d.DamageCalc_defMultiplier(t->status.Level,
+            status.Level, 0.0f, status.def_Ignore),
+            //次は属性耐性係数から
+            d.AttributeRes_calc(t->status.Fire_RES_Boost, status.Fire_RES_PEN),
+            d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
+            d.BreakMulti_calc(t->status.Toughness),
+            &target.getStatus()
+        );
+
+        t->takeDamage(dmg, ELEMENT_FIRE, id);
+        status.Skill_DMG_Boost -= dmgBoostAdd;
+        HimekoAdditional1(target);
+    }
+    if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
+    
+    for(auto t: targets){
+        if(!t->isAlive()){
+            if(path == lightCone->path){
+                lightCone->onKill(this, enemies);   // ← LightConeに追加
+                break;
+            }
+        }
+    }
+    
+
+    
+    //エネルギー回復
+    gainEP(30.0f);
+   
+}
+
+void Himeko::useUltimate(std::vector<Enemy*>& enemies){
+   
+    if(path == lightCone->path) lightCone->onUltimate(this, enemies);
+
+    printf("[%s] 奥義：終末の業火\n", name.c_str());
+    Damage d;
+    //エネルギー消費
+   
+    // ===== 昇格6：HP80%以上なら会心率+15% =====
+    float critBoostAdd = applyAdditional3Boost();
+    printf("[%s 会心率] : %.2f\n", name.c_str(), status.CritRate);
+    
+
+    consumeEP();
+
+    for(auto& target : enemies){
+
+    //奥義ダメージ(全体攻撃・高倍率)
+    int dmg = d.Damage_calc(
+        d.BaseDmg_calc(status.RealAtk, 1.0f + UltTrajectoryTable(), 0),
+        d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+        d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Ult_DMG_Boost),
+        d.DamageCalc_defMultiplier(target->status.Level,
+        status.Level, 0.0f, status.def_Ignore),
+        //次は属性耐性係数から
+        d.AttributeRes_calc(target->status.Fire_RES_Boost, status.Fire_RES_PEN),
+        d.DMGTaken_calc(status.Fire_DMG_Taken, status.Ult_DMG_Taken),
+        d.BreakMulti_calc(target->status.Toughness),
+        &target->getStatus()
+    );
+
+    target->takeDamage(dmg, ELEMENT_FIRE, id);
+    HimekoAdditional1(*target);
+}
+    removeAdditional3Boost(critBoostAdd);
+    if(path == lightCone->path) lightCone->onUltimateEnd(this, enemies);
+    for(auto t: enemies){
+        if(!t->isAlive()){
+            if(path == lightCone->path){
+                lightCone->onKill(this, enemies);   // ← LightConeに追加
+                break;
+            }
+        }
+    }
+
+    //奥義でも炎核スタックを積む
+    trailblazingCharges++;
+    if(trailblazingCharges >= 3){
+        canFollowUp = true;
+        trailblazingCharges = 0;
+    }
+
+    printf("[%s] 炎核スタック: %d / 3\n",
+        name.c_str(), trailblazingCharges);
+}
+
+void Himeko::triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, int select){
+    Damage d;
+    printf("[%s] 追撃発動！\n", name.c_str());
+
+     // ===== 昇格6：HP80%以上なら会心率+15% =====
+    float critBoostAdd = applyAdditional3Boost();
+    printf("[%s 会心率] : %.2f\n", name.c_str(), status.CritRate);
+    int dmg = d.Damage_calc(
+        d.BaseDmg_calc(status.RealAtk, 1.0f + GiftTrajectoryTable(), 0),
+        d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+        d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Fire_DMG_Boost),
+        d.DamageCalc_defMultiplier(target.status.Level,
+        status.Level, 0.0f, status.def_Ignore),
+        //次は属性耐性係数から
+        d.AttributeRes_calc(target.status.Fire_RES_Boost, status.Fire_RES_PEN),
+        d.DMGTaken_calc(status.Fire_DMG_Taken, status.FOLLOW_DMG_Taken),
+        d.BreakMulti_calc(target.status.Toughness),
+        &target.getStatus()
+    );
+    
+    target.takeDamage(dmg, ELEMENT_FIRE, id);
+    HimekoAdditional1(target);
+
+    // ===== ボーナスを戻す =====
+    removeAdditional3Boost(critBoostAdd);
+
+    //フラグをリセット
+    canFollowUp = false;
+
+    //追撃でもエネルギー回復
+    gainEP(10.0f);
+}

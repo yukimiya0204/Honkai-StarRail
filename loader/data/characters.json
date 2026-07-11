@@ -1,0 +1,26 @@
+{
+    "Seele": {
+        "MaxHp"    : 931,
+        "level"    : 80,
+        "Atk"      : 640,
+        "Def"      : 363,
+        "Spd"      : 115,
+        "CritRate" : 0.05,
+        "CritDmg"  : 1.50,
+        "MaxEP"    : 120.0,
+        "AbleEP"   : 120.0
+
+    },
+    "Himeko": {
+        "id"       : 1,
+        "MaxHp"    : 1047,
+        "level"    : 80,
+        "Atk"      : 756,
+        "Def"      : 436,
+        "Spd"      : 110,
+        "CritRate" : 0.05,
+        "CritDmg"  : 1.50,
+        "MaxEP"    : 40.0,
+        "AbleEP"   : 40.0
+    }
+}

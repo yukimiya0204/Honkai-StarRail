@@ -1,0 +1,130 @@
+#pragma once
+#include "../common/Types.h"
+
+typedef struct{
+
+    HP Hp;
+    HP CurrentHp; 
+    HP MaxHp;
+//実数値
+    int Atk;
+    int Def;
+    int Spd;
+
+    int AddedHp;
+    int AddedAtk;
+    int AddedDef;
+    int AddedSpd;
+    
+    int RealAtk;
+    int RealDef;
+    int RealSpd;
+
+    Rate CritDmg;
+    Rate CritRate;
+
+    Rate BreakEff;//撃破特攻
+    Rate HealingBoost;//治療上昇率
+    Rate EnergyRegene;//EP回復効率
+    Rate EffectHit;//バフ・デバフヒット確率
+    Rate EffectRes;//属性抵抗無視
+    //愉悦度
+
+    Rate AtkBoost;  //攻撃力上昇率
+    int AtkValue;
+    Rate DefBoost;  //防御力上昇率
+    int DefValue;
+    Rate HpBoost;   //hp上昇率
+    int HpValue;
+    Rate SpdBoost;  //速度上昇率
+    int SpdValue;
+    
+
+
+    int Toughness;
+    int MaxToughness;
+
+    int Level;
+
+    float CurrentEP;
+    float AbleEP;
+    float MaxEP;
+    //属性与ダメージ％
+    Rate Fire_DMG_Boost;
+    Rate Ice_DMG_Boost;
+    Rate Lightning_DMG_Boost;
+    Rate Wind_DMG_Boost;
+    Rate Imaginary_DMG_Boost;
+    Rate Quantum_DMG_Boost;
+    Rate Physical_DMG_Boost;
+    //与ダメージバフ％
+    Rate Basic_DMG_Boost;
+    Rate Skill_DMG_Boost;
+    Rate Ult_DMG_Boost;
+    Rate FOLLOW_DMG_Boost;
+    Rate DOT_DMG_Boost;
+    Rate Addtional_DMG_Boost;
+    //防御無視
+    Rate def_Ignore; 
+    //属性耐性貫通％
+    Rate Fire_RES_Boost;
+    Rate Ice_RES_Boost;
+    Rate Lightning_RES_Boost;
+    Rate Wind_RES_Boost;
+    Rate Imaginary_RES_Boost;
+    Rate Quantum_RES_Boost;
+    Rate Physical_RES_Boost;
+    //属性耐性
+    Rate Fire_RES_PEN;
+    Rate Ice_RES_PEN;
+    Rate Lightning_RES_PEN;
+    Rate Wind_RES_PEN;
+    Rate Imaginary_RES_PEN;
+    Rate Quantum_RES_PEN;
+    Rate Physical_RES_PEN;
+    //属性被ダメージボーナス
+    Rate Fire_DMG_Taken;
+    Rate Ice_DMG_Taken;
+    Rate Lightning_DMG_Taken;
+    Rate Wind_DMG_Taken;
+    Rate Imaginary_DMG_Taken;
+    Rate Quantum_DMG_Taken;
+    Rate Physical_DMG_Taken;
+    //そのほかの被ダメージボーナス
+    Rate Basic_DMG_Taken;
+    Rate Skill_DMG_Taken;
+    Rate Ult_DMG_Taken;
+    Rate FOLLOW_DMG_Taken;
+    Rate DOT_DMG_Taken;
+    Rate Addtional_DMG_Taken;
+
+    
+}Status;
+
+typedef struct{
+    Unit_ID sourceId;
+    BuffType type;
+    SkillDebuff skillType;
+    bool IsSkill;
+    float value;
+    int duration;
+    int stack;
+    DurationType   durationType; 
+}BuffEntry;
+
+//初期化
+Status Status_init();
+// 全部0で初期化（加算用）
+Status Status_zero(void);   
+
+//加算
+Status Status_add(Status a, Status b);
+//クランプ
+void Status_ClampHp(Status *s);
+void Status_ClampEP(Status *s);
+void Status_ClampCrit(Status *s);
+
+//判定
+int Status_isAlive(const Status *s);
+//デバック
+void Status_print(const Status *s);

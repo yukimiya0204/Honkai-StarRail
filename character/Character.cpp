@@ -1,0 +1,353 @@
+#include <cstdio>
+#include <algorithm>
+
+
+#include "Character.h"
+#include "../common/DoTCalc.h"
+#include "../loader/JsonLoader.h"
+
+
+
+
+Character::Character()
+    :id(0)
+    ,name("")
+    ,element(ELEMENT_PHYSICAL)
+    ,path(PATH_THEHUNT)
+    ,lightCone(nullptr) 
+    {
+        status = Status_init();
+    }
+Character::~Character(){
+
+};
+
+void Character::takeDamage(int dmg){
+    if(dmg < 0) dmg = 0;
+
+    status.CurrentHp -= dmg;
+    Status_ClampHp(&status);
+
+    printf("[%s] %dダメージ -> %d/%d\n",
+    name.c_str(), dmg, 
+    status.CurrentHp, status.MaxHp);
+}
+
+void Character::heal(int amount){
+    if(amount < 0) amount = 0;
+
+    status.CurrentHp += amount;
+    Status_ClampHp(&status);
+
+    printf("[%s] %d回復 -> %d/%d\n",
+    name.c_str(), amount,
+    status.CurrentHp, status.MaxHp);
+}
+/*
+int Character::addActionPoint(){
+    return ActionPoints += status.Spd;
+}
+
+float Character::getAV() const{
+    return (BASE_AV - ActionPoints)/status.Spd;
+}
+*/
+
+void Character::gainEP(float amount){
+    status.CurrentEP += amount;
+    Status_ClampEP(&status);
+}
+
+bool Character::canUseUltimate()const{
+    return status.CurrentEP >= status.AbleEP;
+}
+
+void Character::consumeEP(){
+    status.CurrentEP -= status.AbleEP;
+    if(status.CurrentEP < 0){
+        printf("ERROR: Because of the minus CurrentEP\n");
+    }
+}
+
+bool Character::isAlive(){
+    return Status_isAlive(&status);
+}
+
+
+
+void Character::Status_Atk_calc(){
+    status.AddedAtk = (status.Atk * status.AtkBoost) + status.AtkValue;//ゲーム中の攻撃力増加分
+    status.RealAtk  = status.Atk + status.AddedAtk;//ゲーム中の攻撃力合計
+
+}
+
+void Character::Status_Def_calc() {
+    status.AddedDef = (status.Def * status.DefBoost) + status.DefValue; // ゲーム中の防御力増加分
+    status.RealDef = status.Def + status.AddedDef;                      // ゲーム中の防御力合計
+}
+
+void Character::Status_Hp_calc() {
+    status.AddedHp = status.Hp * status.HpBoost;                        // HP増加分
+    status.MaxHp += status.AddedHp + status.HpValue;                                     // 最大HPに加算
+    status.CurrentHp += status.AddedHp;                                 // 現在HPに加算
+}
+
+void Character::Status_Spd_calc() {
+    status.AddedSpd = status.Spd * status.SpdBoost;                     // ゲーム中の速度増加分
+    status.RealSpd = status.Spd + status.AddedSpd + status.SpdValue;                      // ゲーム中の速度合計
+}
+
+//------------------------------------
+//ステータスバフ・デバフ処理
+//-----------------------------------
+
+void Character::addBuff(BuffEntry buff){
+    buffs.push_back(buff);
+}
+
+
+
+void Character::tickBuffs(){
+
+    // まず全バフの効果を status から取り除く
+    for(auto& buff : buffs){
+        removeBuffEffect(buff);
+    }
+
+    // durationを減らして期限切れを削除
+    for(auto& buff : buffs){
+        buff.duration--;
+    }
+
+    buffs.erase(
+        std::remove_if(buffs.begin(), buffs.end(),
+            [](const BuffEntry& b){ return b.duration <= 0; }),
+        buffs.end()
+    );
+
+    // 残ったバフの効果を再適用
+    for(auto& buff : buffs){
+        applyBuffEffect(buff);
+    }
+}
+
+void Character::tickBuffsOwnTurn(){
+     for(auto& buff : buffs){
+        removeBuffEffect(buff);
+    }
+
+    // OWN_TURN タイプを全部削除
+    buffs.erase(
+        std::remove_if(buffs.begin(), buffs.end(),
+            [](const BuffEntry& b){
+                return b.durationType == DURATION_TYPE_OWN_TURN;
+            }),
+        buffs.end()
+    );
+
+    for(auto& buff : buffs){
+        applyBuffEffect(buff);
+    }
+}
+
+// バフ効果をstatusに適用
+void Character::applyBuffEffect(const BuffEntry& buff){
+    switch(buff.type){
+        case BUFF_ATK_UP:
+            status.AtkBoost += buff.value; break;
+        case BUFF_BASIC_DMG_UP:
+            status.Basic_DMG_Boost += buff.value; break;
+        case BUFF_SKILL_DMG_UP:
+            status.Skill_DMG_Boost += buff.value; break;
+        case BUFF_ULT_DMG_UP:
+            status.Ult_DMG_Boost += buff.value; break;
+        case BUFF_DMG_ALL_UP:
+            status.Basic_DMG_Boost += buff.value;
+            status.Skill_DMG_Boost += buff.value;
+            status.Ult_DMG_Boost += buff.value;
+            break;
+        // デバフ
+        case DEBUFF_ATK_DOWN:
+            status.AtkBoost -= buff.value; break;
+        case DEBUFF_DEF_DOWN:
+            status.DefBoost -= buff.value; break;
+        case DEBUFF_SPD_DOWN:
+            status.SpdBoost -= buff.value; break;
+        case DEBUFF_CRIT_DONW:
+            status.CritRate -= buff.value; break;
+        case DEBUFF_CRITDMG_DONW:
+            status.CritDmg -= buff.value; break;
+        default: break;
+    }
+}
+
+// バフ効果をstatusから取り除く
+void Character::removeBuffEffect(const BuffEntry& buff){
+    switch(buff.type){
+        case BUFF_ATK_UP:
+            status.AtkBoost -= buff.value; break;
+        case BUFF_BASIC_DMG_UP:
+            status.Basic_DMG_Boost -= buff.value; break;
+        case BUFF_SKILL_DMG_UP:
+            status.Skill_DMG_Boost -= buff.value; break;
+        case BUFF_ULT_DMG_UP:
+            status.Ult_DMG_Boost -= buff.value; break;
+        case BUFF_DMG_ALL_UP:
+            status.Basic_DMG_Boost -= buff.value;
+            status.Skill_DMG_Boost -= buff.value;
+            status.Ult_DMG_Boost -= buff.value;
+            break;
+        //デバフ
+        case DEBUFF_ATK_DOWN:
+            status.AtkBoost += buff.value; break;
+        case DEBUFF_DEF_DOWN:
+            status.DefBoost += buff.value; break;
+        case DEBUFF_SPD_DOWN:
+            status.SpdBoost += buff.value; break;
+        case DEBUFF_CRIT_DONW:
+            status.CritRate += buff.value; break;
+        case DEBUFF_CRITDMG_DONW:
+            status.CritDmg += buff.value; break;
+        default: break;
+    }
+}
+//同じバフを上書きする
+void Character::removeBuffByTypeAndSource(BuffType type, Unit_ID sourceId){
+
+    // 同じtypeかつ同じsourceIdのバフだけ効果を除去
+    for(auto& buff : buffs){
+        if(buff.type == type && buff.sourceId == sourceId){
+            removeBuffEffect(buff);
+        }
+    }
+
+    // 同じtypeかつ同じsourceIdのバフだけ削除
+    buffs.erase(
+        std::remove_if(buffs.begin(), buffs.end(),
+            [type, sourceId](const BuffEntry& b){
+                return b.type == type && b.sourceId == sourceId;
+            }),
+        buffs.end()
+    );
+}
+
+void Character::removeSkillDebuffByTypeAndSource(SkillDebuff type, Unit_ID sourceId){
+     // 同じtypeかつ同じsourceIdのバフだけ効果を除去
+    for(auto& buff : buffs){
+        if(buff.skillType == type && buff.sourceId == sourceId){
+            removeBuffEffect(buff);
+        }
+    }
+
+    // 同じtypeかつ同じsourceIdのバフだけ削除
+    buffs.erase(
+        std::remove_if(buffs.begin(), buffs.end(),
+            [type, sourceId](const BuffEntry& b){
+                return b.skillType == type && b.sourceId == sourceId;
+            }),
+        buffs.end()
+    );
+}
+//--------------------------
+//DoT処理 味方がうける処理
+//-------------------------
+void Character::tickDebuffs(const BattleContext& ctx) {
+
+    for(auto& buff : buffs){
+        switch(buff.type){
+
+            case DEBUFF_BURN:
+            {
+                // sourceId からアタッカーのステータスを取得
+                Status* attackerStatus = ctx.getStatusById(buff.sourceId);
+                int dmg = CalcBurnDmg(attackerStatus, &status);
+                takeDamage(dmg);
+                printf("[火傷] %s に %d ダメージ (残り%dターン)\n",//デバック用
+                    name.c_str(), dmg, buff.duration);
+                break;
+            }
+
+            case DEBUFF_SHOCK:
+            {
+                // sourceId からアタッカーのステータスを取得
+                Status* attackerStatus = ctx.getStatusById(buff.sourceId);
+                int dmg = CalcShockDmg(attackerStatus, &status);
+                takeDamage(dmg);
+                printf("[感電] %s に %d ダメージ (残り%dターン)\n",//デバック用
+                    name.c_str(), dmg, buff.duration);
+                break;
+            }
+
+            case DEBUFF_WINDSHEAR:
+            {
+                // sourceId からアタッカーのステータスを取得
+                Status* attackerStatus = ctx.getStatusById(buff.sourceId);
+                int dmg = CalcWindshearDmg(attackerStatus, &status, buff.stack);
+                takeDamage(dmg);
+                printf("[風化] %s に %d ダメージ (残り%dターン)\n",
+                    name.c_str(), dmg, buff.duration);
+                break;
+            }
+
+            default: break;
+        }
+    }
+}
+
+bool Character::isFrozen() const {
+    for(const auto& buff : buffs){
+        if(buff.type == DEBUFF_FREEZE) return true;
+    }
+    return false;
+}
+
+bool Character::isImprisoned() const {
+    for(const auto& buff : buffs){
+        if(buff.type == DEBUFF_IMPRISMONMENT) return true;
+    }
+    return false;
+}
+
+void Character::equipLightCone(LightCone* lc){
+    if(lightCone != nullptr){
+        printf("[%s]%sを外す", name.c_str(), lightCone->name.c_str());
+        lightCone = nullptr;
+    }
+  
+    if(lc == nullptr){
+        printf("[%s] 光円錐を外した\n", name.c_str());
+        return;
+    }
+
+    lightCone = lc;
+
+    // 基礎ステータスは常に加算
+    status = Status_add(status, lc->baseStatus);
+    printf("[%s] 光円錐 %s を装備しました\n",
+        name.c_str(), lc->name.c_str());
+        
+    if(lc->path == path){
+        lc->onEquip(this);
+    } else {
+        printf("[警告] %s の運命と光円錐の運命が一致しないため"
+               "追加効果は発動しません\n", name.c_str());
+    }
+
+    
+}
+
+
+void Character::printStatus(){
+    printf("=== %s ===\n", name.c_str());
+    Status_print(&status);
+    printf("SP      : %d / %d\n", 0, MAX_SKILL_POINTS);
+    printf("Buff    : %zu個\n", buffs.size());
+}
+
+void Character::printfBuffs(){
+    for(auto& b : buffs){
+    printf("=== %s ===", name.c_str());
+    printf("buff    :%s\n", JsonLoader::BuffDebuffTypeToString(b.type).c_str());
+    printf("value   :%.1f\n", b.value);
+    }
+}

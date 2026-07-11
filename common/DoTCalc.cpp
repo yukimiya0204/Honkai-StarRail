@@ -1,0 +1,72 @@
+#include "DoTCalc.h"
+#include "Table.h"
+#include "../battle/DamageCalc.h"
+//------------------------------------------------
+//弱点撃破による持続ダメージまたは付加ダメージ
+//------------------------------------------------
+//燃焼　は持続ダメージのみ
+int CalcBurnDmg(const Status* attacker, Status* defender){
+    Damage d;
+    int finalDmg = d.Sustain_calc(1 * levelStatusTable(attacker->Level - 1), 
+        (1 + attacker->BreakEff),
+        d.DamageCalc_defMultiplier(defender->Level,
+        attacker->Level, 0.0f, attacker->def_Ignore),
+        //次は属性耐性係数から
+        d.AttributeRes_calc(defender->Fire_RES_Boost, attacker->Fire_RES_PEN),
+        d.DMGTaken_calc(attacker->Fire_DMG_Taken, 0.0f),
+        d.BreakMulti_calc(defender->Toughness)
+    ); 
+
+    return finalDmg;
+}
+//関電　は持続ダメージのみ
+int CalcShockDmg(const Status* attacker, Status* defender){
+    Damage d;
+    int finalDmg = d.Sustain_calc(2 * levelStatusTable(attacker->Level - 1), 
+        (1 + attacker->BreakEff),
+        d.DamageCalc_defMultiplier(defender->Level,
+        attacker->Level, 0.0f, attacker->def_Ignore),
+        //次は属性耐性係数から
+        d.AttributeRes_calc(defender->Lightning_RES_Boost, attacker->Lightning_RES_PEN),
+        d.DMGTaken_calc(attacker->Lightning_DMG_Taken, 0.0f),
+        d.BreakMulti_calc(defender->Toughness)
+    ); 
+    return finalDmg;
+}
+//風化 は通常的に１スタック、精鋭/ボスに3スタック付与(最大5スタック)
+int CalcWindshearDmg(const Status* attacker, const Status* defender, int &stack){
+    Damage d;
+    int finalDmg = d.Sustain_calc(1 * stack * levelStatusTable(attacker->Level - 1), 
+        (1 + attacker->BreakEff),
+        d.DamageCalc_defMultiplier(defender->Level,
+        attacker->Level, 0.0f, attacker->def_Ignore),
+        //次は属性耐性係数から
+        d.AttributeRes_calc(defender->Fire_RES_Boost, attacker->Fire_RES_PEN),
+        d.DMGTaken_calc(attacker->Fire_DMG_Taken, 0.0f),
+        d.BreakMulti_calc(defender->Toughness)
+    );
+    //ここで敵の判別をしてスタックの付与数を判別するが後で
+    stack++;
+    return finalDmg;
+
+}
+
+
+//------------------------------------
+//キャラのスキルによる持続ダメージ
+//-----------------------------------
+//姫子用
+int HimekoSkillBurnDmg(const Status* himeko, const Status* enemy, float value){
+    Damage d;
+    int finalDmg = d.Sustain_calc(himeko->RealAtk * (1.0f + value),//倍率30%　攻撃力 
+        (1 + himeko->BreakEff),
+        d.DamageCalc_defMultiplier(enemy->Level,
+        himeko->Level, 0.0f, himeko->def_Ignore),
+        //次は属性耐性係数から
+        d.AttributeRes_calc(enemy->Fire_RES_Boost, himeko->Fire_RES_PEN),
+        d.DMGTaken_calc(himeko->Fire_DMG_Taken, 0.0f),
+        d.BreakMulti_calc(enemy->Toughness)
+    );
+    
+    return finalDmg;
+}

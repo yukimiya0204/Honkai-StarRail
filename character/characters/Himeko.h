@@ -1,0 +1,51 @@
+#pragma once
+
+
+#include <vector>
+#include <string>
+#include "../Character.h"
+#include "../../enemy/Enemy.h"
+
+
+class Himeko : public Character{
+public:
+    Himeko();
+    ~Himeko() override;
+
+  //基底クラスの純粋仮想関数を実装
+    void useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, int select)  override;
+    void useSkill(Enemy& target, std::vector<Enemy*>& enemies, int select)        override;
+    void useUltimate(std::vector<Enemy*>& enemies)     override;
+    void HimekoAdditional1(Enemy& target);//追加能力１
+
+private:
+    //姫子固有のステート
+    int     trailblazingCharges; //炎核スタック(0 ~ 3)
+    float     critAddedAdditional3;
+    bool    canFollowUp;         //追撃可能フラグ
+
+    float BasicTrajectoryTable() const;
+    float SkillTrajectoryTable(std::string damage)const;//single or multi
+    float UltTrajectoryTable() const;
+    float GiftTrajectoryTable() const;
+    bool hasBurnOrHimekoDebuff(const Enemy& target) const;//追加能力２
+
+    float applyAdditional3Boost();    // 追加能力３
+    void  removeAdditional3Boost(float added);  // 追加能力３
+    bool isHpAbove80() const; // 追加能力３
+
+    int BasicTrajectory;
+    int SkillTrajectory;
+    int UltTrajectory;
+    int GiftTrajectory;
+    bool SecretTrajectory;
+
+
+    bool AdditionalAbility1_isOn;
+    bool AdditionalAbility2_isOn;
+    bool AdditionalAbility3_isOn;
+
+    
+    
+    void triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, int select) ;
+};

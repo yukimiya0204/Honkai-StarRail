@@ -1,0 +1,65 @@
+#pragma once
+
+#include <string>
+#include <vector>
+
+
+#include "../common/Element.h"
+#include "../common/DoTCalc.h"
+#include "../battle/BattleContext.h"
+
+
+class Character;
+
+
+class Enemy{
+public:
+    Enemy();
+    virtual ~Enemy();
+    Unit_ID id;
+
+    std::string name;
+
+    Status      status;
+    std::vector<BuffEntry> buffs;
+
+    //==== 弱点 ====
+    Element     weakList[ELEMENT_MAX];
+    int         weakCount;
+
+    //======靭性======
+    bool        isToughnessBreak() const;
+    void        reduceToughness(int amount, Element attackElem, int id);
+    void        resetToughness();
+
+    //=======ダメージ・回復=======
+    void        takeDamage(int dmg, Element attackElem, int id);
+    void        takeDebuff(int dmg);
+    bool        isAlive()  const;
+
+    //===========ステータス取得============
+    const Status& getStatus() const;
+
+    //==============行動==============
+    virtual void act(std::vector<Character*>& party, std::vector<Enemy*>& enemies) {};
+
+    //=============バフ・デバフ処理==========
+    void addBuff(BuffEntry buff);
+    void addSustainDebuff(BuffType debuff, int id, int duration);
+    void tickBuffs(const BattleContext& ctx);
+    void tickBuffsOwnTurn();
+    void applyBuffEffect(const BuffEntry& buff);
+    void removeBuffEffect(const BuffEntry& buff);
+    void removeBuffByTypeAndSource(BuffType type, Unit_ID sourceId);
+    void tickDebuffs(const BattleContext& ctx);
+    bool isFrozen() const;
+    bool isImprisoned() const;
+    void tickSkillDebuffs(const BattleContext& ctx);
+    //=============デバック==================
+    void        printStatus() const;
+
+protected:
+        //靭性破壊フラグ
+    bool        toughnessBreak;
+    int         countId;
+};

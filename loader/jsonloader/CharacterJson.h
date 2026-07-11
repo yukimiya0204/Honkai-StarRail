@@ -1,0 +1,25 @@
+#pragma once
+
+#include <string>
+#include <vector>
+#include <unordered_map>   // ← 追加
+
+
+#include "../JsonLoader.h"
+#include "../../character/Status.h"
+class CharacterJson : public JsonLoader{
+public:
+    // characters.json からステータスを読む
+    static Status loadCharacterStatus(const std::string& name);
+
+    // enemies.json から敵データを読む
+    static Status      loadEnemyStatus(const std::string& name);
+    static void       loadEnemyWeakness(
+                          const std::string& name,
+                          Element* weakList,
+                          int&     weakCount
+                      );
+
+private:
+    
+};

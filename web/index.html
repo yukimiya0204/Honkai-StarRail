@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>HSR Battle Simulator</title>
+    <style>
+        body {
+            background: #1a1a2e;
+            color: #eee;
+            font-family: sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 { color: #e0b84a; text-align: center; }
+
+        /* 敵エリア */
+        #enemies {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .enemy-card {
+            background: #2a2a4a;
+            border: 2px solid #444;
+            border-radius: 8px;
+            padding: 10px;
+            flex: 1;
+            cursor: pointer;
+        }
+        .enemy-card.selected {
+            border-color: #e0b84a;
+        }
+        .enemy-card.dead {
+            opacity: 0.4;
+        }
+
+        /* HPバー */
+        .bar-container {
+            background: #333;
+            border-radius: 4px;
+            height: 12px;
+            margin: 4px 0;
+        }
+        .hp-bar  { background: #4caf50; height: 100%; border-radius: 4px; }
+        .ep-bar  { background: #2196f3; height: 100%; border-radius: 4px; }
+        .toughness-bar { background: #ff9800; height: 100%; border-radius: 4px; }
+
+        /* パーティエリア */
+        #party {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .char-card {
+            background: #1e3a5f;
+            border: 2px solid #444;
+            border-radius: 8px;
+            padding: 10px;
+            flex: 1;
+        }
+
+        /* 行動ボタン */
+        #actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            flex: 1;
+        }
+        #btn-attack   { background: #4caf50; color: white; }
+        #btn-skill    { background: #2196f3; color: white; }
+        #btn-ultimate { background: #9c27b0; color: white; }
+        button:disabled { background: #555; cursor: not-allowed; }
+
+        /* SP表示 */
+        #sp-display {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 18px;
+            color: #e0b84a;
+        }
+
+        /* ログ */
+        #log {
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 10px;
+            height: 200px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 13px;
+        }
+        .log-entry { margin: 2px 0; }
+        .log-damage { color: #f44336; }
+        .log-heal   { color: #4caf50; }
+        .log-info   { color: #aaa; }
+
+        /* 結果 */
+        #result {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>⚔️ HSR Battle Simulator</h1>
+
+    <!-- 結果表示 -->
+    <div id="result"></div>
+
+    <!-- 敵エリア -->
+    <h3>敵</h3>
+    <div id="enemies"></div>
+
+    <!-- パーティエリア -->
+    <h3>パーティ</h3>
+    <div id="party"></div>
+
+    <!-- SP表示 -->
+    <div id="sp-display">SP: 0 / 5</div>
+
+    <!-- 行動ボタン -->
+    <div id="actions">
+        <button id="btn-attack"   onclick="doAttack()">通常攻撃 (Q)</button>
+        <button id="btn-skill"    onclick="doSkill()">スキル (E)</button>
+        <button id="btn-ultimate" onclick="doUltimate()">奥義 (1)</button>
+    </div>
+
+    <!-- ログ -->
+    <h3>ログ</h3>
+    <div id="log"></div>
+
+    <!-- Emscripten が生成したファイル -->
+    <script src="index.js"></script>
+    <script>
+        let Module;
+        let selectedEnemy = 0;
+        let currentChar  = 0;
+
+        // Emscripten 初期化完了後に呼ばれる
+        Module = {
+            onRuntimeInitialized: function() {
+                addLog("シミュレーター起動完了", "info");
+                Module._initBattle();
+                addLog("戦闘開始！", "info");
+                updateUI();
+            },
+            // printf の出力をログに表示
+            print: function(text) {
+                addLog(text, "info");
+            },
+            printErr: function(text) {
+                console.error(text);
+            }
+        };
+
+        // ===== UI更新 =====
+        function updateUI(){
+            const ptr    = Module._getBattleState();
+            const json   = Module.UTF8ToString(ptr);
+            const state  = JSON.parse(json);
+
+            // 敵を描画
+            const enemyDiv = document.getElementById("enemies");
+            enemyDiv.innerHTML = "";
+            state.enemies.forEach((e, i) => {
+                const hpPct = e.maxHp > 0 ? (e.hp / e.maxHp * 100) : 0;
+                const toPct = e.maxToughness > 0 ? (e.toughness / e.maxToughness * 100) : 0;
+                const card  = document.createElement("div");
+                card.className = "enemy-card" + (i === selectedEnemy ? " selected" : "");
+                card.onclick   = () => selectEnemy(i);
+                card.innerHTML = `
+                    <b>${e.name}</b>
+                    <div>HP: ${e.hp} / ${e.maxHp}</div>
+                    <div class="bar-container">
+                        <div class="hp-bar" style="width:${hpPct}%"></div>
+                    </div>
+                    <div>靭性: ${e.toughness} / ${e.maxToughness}</div>
+                    <div class="bar-container">
+                        <div class="toughness-bar" style="width:${toPct}%"></div>
+                    </div>
+                `;
+                enemyDiv.appendChild(card);
+            });
+
+            // パーティを描画
+            const partyDiv = document.getElementById("party");
+            partyDiv.innerHTML = "";
+            state.party.forEach((c, i) => {
+                const hpPct = c.maxHp > 0 ? (c.hp / c.maxHp * 100) : 0;
+                const epPct = c.maxEp > 0 ? (c.ep / c.maxEp * 100) : 0;
+                const card  = document.createElement("div");
+                card.className = "char-card";
+                card.innerHTML = `
+                    <b>${c.name}</b>
+                    <div>HP: ${c.hp} / ${c.maxHp}</div>
+                    <div class="bar-container">
+                        <div class="hp-bar" style="width:${hpPct}%"></div>
+                    </div>
+                    <div>EP: ${c.ep} / ${c.maxEp}</div>
+                    <div class="bar-container">
+                        <div class="ep-bar" style="width:${epPct}%"></div>
+                    </div>
+                `;
+                partyDiv.appendChild(card);
+            });
+
+            // SP表示
+            if(state.party.length > 0){
+                document.getElementById("sp-display").textContent =
+                    `SP: ${state.party[0].sp} / 5`;
+            }
+
+            // 勝敗チェック
+            const result = Module._checkBattleResult();
+            if(result === 1){
+                document.getElementById("result").textContent = "🎉 勝利！";
+                document.getElementById("result").style.color = "#4caf50";
+                disableButtons();
+            } else if(result === 2){
+                document.getElementById("result").textContent = "💀 敗北...";
+                document.getElementById("result").style.color = "#f44336";
+                disableButtons();
+            }
+        }
+
+        // ===== 敵を選択 =====
+        function selectEnemy(index){
+            selectedEnemy = index;
+            updateUI();
+            addLog(`敵${index + 1}番を選択`, "info");
+        }
+
+        // ===== 通常攻撃 =====
+        function doAttack(){
+            Module._doBasicAttack(currentChar, selectedEnemy);
+            addLog(`${getCharName()} → 通常攻撃`, "damage");
+            updateUI();
+        }
+
+        // ===== スキル =====
+        function doSkill(){
+            Module._doSkill(currentChar, selectedEnemy);
+            addLog(`${getCharName()} → スキル`, "damage");
+            updateUI();
+        }
+
+        // ===== 奥義 =====
+        function doUltimate(){
+            Module._doUltimate(currentChar);
+            addLog(`${getCharName()} → 奥義`, "damage");
+            updateUI();
+        }
+
+        // ===== ログ追加 =====
+        function addLog(text, type){
+            const log  = document.getElementById("log");
+            const div  = document.createElement("div");
+            div.className = "log-entry log-" + type;
+            div.textContent = text;
+            log.appendChild(div);
+            log.scrollTop = log.scrollHeight;
+        }
+
+        // ===== ボタン無効化 =====
+        function disableButtons(){
+            document.getElementById("btn-attack").disabled   = true;
+            document.getElementById("btn-skill").disabled    = true;
+            document.getElementById("btn-ultimate").disabled = true;
+        }
+
+        // ===== キャラ名取得 =====
+        function getCharName(){
+            const ptr   = Module._getBattleState();
+            const state = JSON.parse(Module.UTF8ToString(ptr));
+            return state.party[currentChar]?.name ?? "?";
+        }
+    </script>
+</body>
+</html>

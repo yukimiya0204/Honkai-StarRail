@@ -1,0 +1,37 @@
+{
+    "lightcones": [
+        {
+            "owner"   : "Seele",
+            "classkey": "InTheNight",
+            "name"    : "夜の帳の中で",
+            "rank"    : 1,
+            "level"   : 80,
+            "MaxHp"   : 1058,
+            "Atk"     : 582,
+            "Def"     : 396,
+            "_comment" : "ゼーレの餅　巡"
+        },
+        {
+            "owner"   : "Himeko",
+            "classkey": "NightOnTheMilkyWay",
+            "name"    : "銀河鉄道の夜",
+            "rank"    : 1,
+            "level"   : 80,
+            "MaxHp"   : 1164,
+            "Atk"     : 582,
+            "Def"     : 396,
+            "_comment" : "姫子の餅　知恵"
+        },
+        {
+            "owner"    : "",
+            "name"     : "SomethingIrreplaceable",
+            "classkey" : "",
+            "rank"     : 1,
+            "level"   : 80,
+            "MaxHp"   : 1164,
+            "Atk"     : 582,
+            "Def"     : 396,
+            "_comment" : "クラーラの餅　壊滅"
+        }
+    ]
+}

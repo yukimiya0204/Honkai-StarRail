@@ -1,0 +1,28 @@
+#pragma once
+
+typedef enum{
+    ELEMENT_FIRE,
+    ELEMENT_ICE,
+    ELEMENT_LIGHTNING,
+    ELEMENT_QUANTUM,
+    ELEMENT_WIND,
+    ELEMENT_PHYSICAL,
+    ELEMENT_IMAGINARY,
+    ELEMENT_MAX,
+}Element;
+
+typedef enum{
+    PATH_ABUNDANCE,
+    PATH_DESTRUCTION,
+    PATH_ERUDITION,
+    PATH_HARMONY,
+    PATH_NIHILITY,
+    PATH_PRESERVATION,
+    PATH_REMEMBRANCE,
+    PATH_THEHUNT
+}Path;
+
+typedef enum{
+    WEAKNESS_NONE = 0,
+    WEAKNESS_NORMAL = 1
+}WeaknessFlag;

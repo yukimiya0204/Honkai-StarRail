@@ -1,0 +1,16 @@
+{
+    "relics": [
+        {
+            "owner"        : "Himeko",
+            "name"         : "貪欲な蛇の頭",
+            "slot"         : 0,
+            "setId"        : 0,
+            "mainStatType" : "HP_FLAT",
+            "mainStatValue": 705.6,
+            "subStats": [
+                { "type": "ATK_PERCENT", "value": 0.065 },
+                { "type": "CRIT_RATE",   "value": 0.03 }
+            ]
+        }
+    ]
+}

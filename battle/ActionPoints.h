@@ -1,0 +1,54 @@
+#pragma once
+
+#include <vector>
+#include "../character/Character.h"
+#include "../enemy/Enemy.h"
+
+
+/*
+速度を足し続ける関数　現在のアクションポイントを求める関数。
+アクションポイントが10000を超えたときにフラグを立てる。
+行動値を求める関数。
+*/
+
+// ===== 行動ユニット（キャラか敵かを統一して扱う）=====
+typedef struct {
+    float     ActionPoints;
+    float     ActionValue;
+    bool    isCharacter; // true=キャラ / false=敵
+    void*   unit;        // Character* or Enemy* を void* で持つ
+} TurnUnit;
+
+
+
+class ActionPoints{
+public:
+    ActionPoints();
+    // ユニットを登録
+
+    void Add_Character(Character* c);
+    void Add_Enemy(Enemy* e);
+
+
+    void ActionPoints_plus();
+
+    void ActionPoints_sort();
+
+    void ActionValue_calc();
+
+    TurnUnit* getNext();
+
+    void ActionPoint_reset(TurnUnit* unit);   
+
+    void removeUnit(void* targetUnit);
+
+    std::vector<TurnUnit>units;
+
+   
+private:
+    bool isTurn;
+    void ActionValue_Clamp(float* u);
+    
+    void ActionValue_check(); 
+
+};

@@ -1,0 +1,54 @@
+{
+    "relicSet": [
+        {
+            "setId"        : 0,
+            "setName"      : "流雲無痕の過客",
+            "e1_requireCount" :2,
+            "e2_requireCount" :4,
+            "effect1": { 
+                "MaxHp"         : 0, 
+                "Atk"           : 0.065,
+                "Def"           : 0,
+                "Spd"           : 0,
+                "CritRate"      : 0.0,
+                "CritDmg"       : 0.0,
+                "BreakEff"      : 0.0,
+                "HealingBoost"  : 0.0,  
+                "AtkBoost"      : 0.0,
+                "EnergyRegene"  : 0.0,
+                "EffectHit"     : 0.0,
+                "EffectRes"     : 0.0,
+                
+                "Level"         : 0,
+
+                "AbleEP"        :0.0,
+                "MaxEP"         :0.0
+            },
+            "effect2" : {
+                "MaxHp"         : 0, 
+                "Atk"           : 0.065,
+                "Def"           : 0,
+                "Spd"           : 0,
+                "CritRate"      : 0.0,
+                "CritDmg"       : 0.0,
+                "BreakEff"      : 0.0,
+                "HealingBoost"  : 0.0,
+                "AtkBoost"      : 0.0,
+                "EnergyRegene"  : 0.0,
+                "EffectHit"     : 0.0,
+                "EffectRes"     : 0.0,
+                
+                "Level"         : 0,
+
+                "AbleEP"        :0.0,
+                "MaxEP"         :0.0
+            }
+            
+        }
+    ]
+}
+
+
+
+
+

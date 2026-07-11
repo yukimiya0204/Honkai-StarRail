@@ -1,0 +1,152 @@
+{
+    "Seele": {
+        "MaxHp"    : 931,
+        "level"    : 80,
+        "Atk"      : 640,
+        "Def"      : 363,
+        "Spd"      : 115,
+        "CritRate" : 0.05,
+        "CritDmg"  : 1.50,
+        "MaxEP"    : 120.0,
+        "AbleEP"   : 120.0
+
+    },
+    "Himeko": {
+        "id"       : 1,
+        "MaxHp"    : 1047,
+        "level"    : 80,
+        "Atk"      : 756,
+        "Def"      : 436,
+        "Spd"      : 110,
+        "CritRate" : 0.05,
+        "CritDmg"  : 1.50,
+        "MaxEP"    : 40.0,
+        "AbleEP"   : 40.0
+    }
+}{
+    "Slime": {
+        "MaxHp"    : 20000,
+        "level"    : 100,
+        "Atk"      : 200,
+        "Def"      : 100,
+        "Spd"      : 80,
+        "toughness": 50,
+        "weakElements" : ["FIRE", "QUANTUM"]
+    
+    },
+     "Boss": {
+        "maxHp"        : 5000,
+        "level"        : 80,
+        "atk"          : 400,
+        "def"          : 200,
+        "spd"          : 60,
+        "toughness"    : 120,
+        "weakElements" : ["FIRE", "QUANTUM"]
+    }
+}
+{
+    "lightcones": [
+        {
+            "owner"   : "Seele",
+            "classkey": "InTheNight",
+            "name"    : "夜の帳の中で",
+            "rank"    : 1,
+            "level"   : 80,
+            "MaxHp"   : 1058,
+            "Atk"     : 582,
+            "Def"     : 396,
+            "_comment" : "ゼーレの餅　巡"
+        },
+        {
+            "owner"   : "Himeko",
+            "classkey": "NightOnTheMilkyWay",
+            "name"    : "銀河鉄道の夜",
+            "rank"    : 1,
+            "level"   : 80,
+            "MaxHp"   : 1164,
+            "Atk"     : 582,
+            "Def"     : 396,
+            "_comment" : "姫子の餅　知恵"
+        },
+        {
+            "owner"    : "",
+            "name"     : "SomethingIrreplaceable",
+            "classkey" : "",
+            "rank"     : 1,
+            "level"   : 80,
+            "MaxHp"   : 1164,
+            "Atk"     : 582,
+            "Def"     : 396,
+            "_comment" : "クラーラの餅　壊滅"
+        }
+    ]
+}{
+    "relicSet": [
+        {
+            "setId"        : 0,
+            "setName"      : "流雲無痕の過客",
+            "e1_requireCount" :2,
+            "e2_requireCount" :4,
+            "effect1": { 
+                "MaxHp"         : 0, 
+                "Atk"           : 0.065,
+                "Def"           : 0,
+                "Spd"           : 0,
+                "CritRate"      : 0.0,
+                "CritDmg"       : 0.0,
+                "BreakEff"      : 0.0,
+                "HealingBoost"  : 0.0,  
+                "AtkBoost"      : 0.0,
+                "EnergyRegene"  : 0.0,
+                "EffectHit"     : 0.0,
+                "EffectRes"     : 0.0,
+                
+                "Level"         : 0,
+
+                "AbleEP"        :0.0,
+                "MaxEP"         :0.0
+            },
+            "effect2" : {
+                "MaxHp"         : 0, 
+                "Atk"           : 0.065,
+                "Def"           : 0,
+                "Spd"           : 0,
+                "CritRate"      : 0.0,
+                "CritDmg"       : 0.0,
+                "BreakEff"      : 0.0,
+                "HealingBoost"  : 0.0,
+                "AtkBoost"      : 0.0,
+                "EnergyRegene"  : 0.0,
+                "EffectHit"     : 0.0,
+                "EffectRes"     : 0.0,
+                
+                "Level"         : 0,
+
+                "AbleEP"        :0.0,
+                "MaxEP"         :0.0
+            }
+            
+        }
+    ]
+}
+
+
+
+
+
+{
+    "relics": [
+        {
+            "owner"        : "Himeko",
+            "name"         : "貪欲な蛇の頭",
+            "slot"         : 0,
+            "setId"        : 0,
+            "mainStatType" : "HP_FLAT",
+            "mainStatValue": 705.6,
+            "subStats": [
+                { "type": "ATK_PERCENT", "value": 0.065 },
+                { "type": "CRIT_RATE",   "value": 0.03 }
+            ]
+        }
+    ]
+}

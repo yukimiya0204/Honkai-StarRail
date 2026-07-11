@@ -1,0 +1,260 @@
+#pragma once
+
+#include <stdint.h>
+#include <stdbool.h>
+
+
+typedef int Unit_ID;
+typedef int32_t HP;
+typedef int32_t DmgValue;
+typedef float       Rate;               //割合
+typedef float       AVValue;            //行動値
+#define MAX_PARTY_SIZE 4
+#define MAX_ENEMY_SIZE 5    
+#define MAX_RELIC_SLOTS 6
+
+#define BASE_AV 10000.0f
+#define MAX_SKILL_POINTS 5
+
+#define DEF_REDUCTION_BASE 200.0f
+#define ENEMY_ID_BASE   100
+#define LIGHTCONE_ID_BASE    200
+
+
+typedef enum{
+    BATTLE_ONGOING,
+    BATTLE_WIN,
+    BATTLE_LOSE
+}BattleResult;
+
+typedef enum{
+    BUFF_ATK_UP,
+    BUFF_DEF_UP,
+    BUFF_SPD_UP,
+    BUFF_CRIT_UP,
+    BUFF_CRITDMG_UP,
+    BUFF_BASIC_DMG_UP,    
+    BUFF_SKILL_DMG_UP,    
+    BUFF_ULT_DMG_UP,
+    BUFF_DMG_ALL_UP,
+    DEBUFF_ATK_DOWN,
+    DEBUFF_DEF_DOWN,
+    DEBUFF_SPD_DOWN,
+    DEBUFF_CRIT_DONW,
+    DEBUFF_CRITDMG_DONW,
+    DEBUFF_BURN,
+    DEBUFF_FREEZE,
+    DEBUFF_SHOCK,
+    DEBUFF_WINDSHEAR,
+    DEBUFF_ENTANGLE,
+    DEBUFF_IMPRISMONMENT,
+    BUFF_DEBUFF_MAX    
+}BuffType;
+
+
+//ここに
+typedef enum{
+    HIMEKO_DEBUFF,
+    MAX_SKILL_DEBUFF
+}SkillDebuff;
+
+
+typedef enum {
+    DURATION_TYPE_TURN,       // 通常のターン数カウント
+    DURATION_TYPE_OWN_TURN,   // 自身のターン終了時に消える
+} DurationType;
+
+
+
+typedef enum {
+//Abundance　豊穣光円錐
+//Abundance 豊穣光円錐
+//星3
+    LIGHTCONE_ID_Cornucopia = 100,
+    LIGHTCONE_ID_Fine_Fruit = 101,
+    LIGHTCONE_ID_Multiplication = 102,
+//星4
+    LIGHTCONE_ID_Post_Op_Conversation = 103,
+    LIGHTCONE_ID_Shared_Feeling = 104,
+    LIGHTCONE_ID_Perfect_Timing = 105,
+    LIGHTCONE_ID_Quid_Pro_Quo = 106,
+    LIGHTCONE_ID_What_Is_Real = 107,
+    LIGHTCONE_ID_Dreams_Montage = 108,
+    LIGHTCONE_ID_Hey_Over_Here = 109,
+    LIGHTCONE_ID_Warmth_Shortens_Cold_Nights = 110,
+    LIGHTCONE_ID_Unto_Tomorrows_Morrow = 111,
+//星5 餅の場合は記述する
+    LIGHTCONE_ID_Echoes_Of_The_Coffin = 112,//金髪の男　餅
+    LIGHTCONE_ID_Time_Waits_For_No_One = 113,//白露　餅
+    LIGHTCONE_ID_Night_Of_Fright = 114,//フォフォ　餅
+    LIGHTCONE_ID_Scent_Alone_Stays_True = 115,//霊砂　餅
+//Destruction 壊滅光円錐
+//星3
+    LIGHTCONE_ID_Collapsing_Sky = 116,
+    LIGHTCONE_ID_Shattered_Home = 117,
+    LIGHTCONE_ID_Mutual_Demise = 118,
+//星4
+    LIGHTCONE_ID_The_Moles_Welcome = 119,
+    LIGHTCONE_ID_A_Secret_Vow = 120,
+    LIGHTCONE_ID_Under_The_Blue_Sky = 121,
+    LIGHTCONE_ID_Woof_Walk_Time = 122,
+    LIGHTCONE_ID_Flames_Afar = 123,
+    LIGHTCONE_ID_Indelible_Promise = 124,
+    LIGHTCONE_ID_Ninja_Record_Sound_Hunt = 125,
+    LIGHTCONE_ID_Nowhere_To_Run = 126,
+    LIGHTCONE_ID_A_Trail_Of_Bygone_Blood = 127,
+//星5
+    LIGHTCONE_ID_Something_Irreplaceable = 128,//クラーラ餅
+    LIGHTCONE_ID_The_Unreachable_Side = 129,//刀餅
+    LIGHTCONE_ID_I_Shall_Be_My_Own_Sword = 130,//鏡げん餅
+    LIGHTCONE_ID_Brighter_Than_The_Sun = 131,//たんこう餅
+    LIGHTCONE_ID_Whereabouts_Should_Dreams_Rest = 132,//ホタル餅
+    LIGHTCONE_ID_Dance_at_Sunset = 133,//雲離餅
+    LIGHTCONE_ID_Flames_Of_Blood_Blaze_My_Path = 134,//モーディス餅
+    LIGHTCONE_ID_Thus_Burns_The_Dawn = 135,//カスライナ餅
+//Erudition 知恵光円錐
+//星3
+    LIGHTCONE_ID_Sagacity = 136,
+    LIGHTCONE_ID_Data_Bank = 137,
+    LIGHTCONE_ID_Passkey = 138,
+//星4
+    LIGHTCONE_ID_A_Dream_Scented_In_Wheat = 139,
+    LIGHTCONE_ID_The_Birth_Of_The_Self = 140,
+    LIGHTCONE_ID_Make_The_World_Clamor = 141,
+    LIGHTCONE_ID_Geniuses_Repose = 142,
+    LIGHTCONE_ID_The_Seriousness_Of_Breakfast = 143,
+    LIGHTCONE_ID_Today_Is_Another_Peaceful_Day = 144,
+    LIGHTCONE_ID_The_Day_The_Cosmos_Fell = 145,
+    LIGHTCONE_ID_After_The_Charmony_Fall = 146,
+    LIGHTCONE_ID_The_Great_Cosmic_Enterprise = 147,
+//星5
+    LIGHTCONE_ID_Night_On_The_Milky_Way = 148,//姫子 餅
+    LIGHTCONE_ID_Before_Dawn = 149,//けいげん 餅
+    LIGHTCONE_ID_An_Instant_Before_A_Gaze = 150,//アルジェンティ 餅
+    LIGHTCONE_ID_Yet_Hope_Is_Priceless = 151,//蛇のやつ 餅
+    LIGHTCONE_ID_Ninjutsu_Inscription_Dazzling_Evilbreaker = 152,//忍者 餅
+    LIGHTCONE_ID_Into_The_Unreachable_Veil = 153,//ｍヘルタ 餅
+    LIGHTCONE_ID_Life_Should_Be_Cast_To_Flames = 154,//アナイクス 餅
+    LIGHTCONE_ID_Eternal_Calculus = 155,//ヘルタ交換 
+//Harmony 調和光円錐
+//星3
+    LIGHTCONE_ID_Chorus = 156,
+    LIGHTCONE_ID_Meshing_Cogs = 157,
+    LIGHTCONE_ID_Mediation = 158,
+//星4
+    LIGHTCONE_ID_Memories_Of_The_Past = 159,
+    LIGHTCONE_ID_Planetary_Rendezvous = 160,
+    LIGHTCONE_ID_Dance_Dance_Dance = 161,
+    LIGHTCONE_ID_Past_And_Future = 162,
+    LIGHTCONE_ID_Dreamville_Adventure = 163,
+    LIGHTCONE_ID_Poised_To_Bloom = 164,
+    LIGHTCONE_ID_For_Tomorrows_Journey = 165,
+    LIGHTCONE_ID_The_Forever_Victual = 166,
+    LIGHTCONE_ID_Carve_The_Moon_Weave_The_Clouds = 167,
+    LIGHTCONE_ID_In_Pursuit_Of_The_Wind = 168,
+//星5
+    LIGHTCONE_ID_A_Grounded_Ascent = 169,//サンデー餅
+    LIGHTCONE_ID_But_The_Battle_Isnt_Over = 170,//ブローニャ餅
+    LIGHTCONE_ID_Past_Self_In_Mirror = 171,//ルアン餅
+    LIGHTCONE_ID_Earthly_Escapade = 172,//花火餅
+    LIGHTCONE_ID_Flowing_Nightglow = 173,//ロビン餅
+    LIGHTCONE_ID_If_Time_Were_A_Flower = 174,//トリビー
+    LIGHTCONE_ID_Epoch_Etched_In_Golden_Blood = 175,//フリーな
+//Hunt 巡狩光円錐
+//星3
+    LIGHTCONE_ID_Arrows = 176,
+    LIGHTCONE_ID_Darting_Arrow = 177,
+    LIGHTCONE_ID_Adversarial = 178,
+//星4
+    LIGHTCONE_ID_Swordplay = 179,
+    LIGHTCONE_ID_Subscribe_For_More = 180,
+    LIGHTCONE_ID_River_Flows_In_Spring = 181,
+    LIGHTCONE_ID_Shadowed_By_Night = 182,
+    LIGHTCONE_ID_Only_Silence_Remains = 183,
+    LIGHTCONE_ID_Return_To_Darkness = 184,
+    LIGHTCONE_ID_Final_Victor = 185,
+    LIGHTCONE_ID_See_You_At_The_End = 186,
+//星5
+    LIGHTCONE_ID_Sleep_Like_The_Dead = 187,//彦卿餅
+    LIGHTCONE_ID_The_Hell_Where_Ideals_Burn = 188,//アーチャーの餅
+    LIGHTCONE_ID_Cruising_In_The_Stellar_Sea = 189,//ヘルタ交換
+    LIGHTCONE_ID_In_The_Night = 190,//ゼーレ餅
+    LIGHTCONE_ID_Worrisome_Blissful = 191,//トパーズ餅
+    LIGHTCONE_ID_Baptism_Of_Pure_Thought = 192,//Dr.レイシオ餅
+    LIGHTCONE_ID_Sailing_Towards_A_Second_Life = 193,//ブートヒル餅
+    LIGHTCONE_ID_I_Venture_Forth_To_Hunt = 194,//飛霄餅
+    LIGHTCONE_ID_The_Finale_Of_A_Lie = 195,//黒い影の餅
+//Nihility 虚無光円錐
+//星3
+    LIGHTCONE_ID_Void = 196,
+    LIGHTCONE_ID_Loop = 197,
+    LIGHTCONE_ID_Hidden_Shadow = 198,
+//星4
+    LIGHTCONE_ID_Good_Night_And_Sleep_Well = 199,
+    LIGHTCONE_ID_Eyes_Of_The_Prey = 200,
+    LIGHTCONE_ID_Resolution_Shines_As_Pearls_Of_Sweat = 201,
+    LIGHTCONE_ID_Fermata = 202,
+    LIGHTCONE_ID_Boundless_Choreo = 203,
+    LIGHTCONE_ID_Before_The_Tutorial_Mission_Starts = 204,
+    LIGHTCONE_ID_We_Will_Meet_Again = 205,
+    LIGHTCONE_ID_Its_Showtime = 206,
+    LIGHTCONE_ID_Holiday_Thermae_Escapade = 207,
+//星5
+    LIGHTCONE_ID_In_The_Name_Of_The_World = 208,//ヴェルト餅
+    LIGHTCONE_ID_Patience_Is_All_You_Need = 209,//カフカ餅
+    LIGHTCONE_ID_Incessant_Rain = 210,//銀狼餅
+    LIGHTCONE_ID_Reforged_Remembrance = 211,//ブラックスワン餅
+    LIGHTCONE_ID_Along_The_Passing_Shore = 212,//黄泉餅
+    LIGHTCONE_ID_Those_Many_Springs = 213,//椒丘餅
+    LIGHTCONE_ID_Long_Road_Leads_Home = 214,//新ていうんの餅
+    LIGHTCONE_ID_Lies_Dance_On_The_Breeze = 215,//ねこの餅
+    LIGHTCONE_ID_Why_Does_The_Ocean_Sing = 216,//くじらの餅
+    LIGHTCONE_ID_Never_Forget_Her_Flame = 217,//げきはお姉の餅
+    LIGHTCONE_ID_Reforged_In_Hellfire = 218,//せんや刀の餅
+    LIGHTCONE_ID_Solitary_Healing = 219,//ヘルタ交換
+//Preservation 存護光円錐
+//星3
+    LIGHTCONE_ID_Amber = 220,
+    LIGHTCONE_ID_Defense = 221,
+    LIGHTCONE_ID_Pioneering = 222,
+//星4
+    LIGHTCONE_ID_Day_One_Of_My_New_Life = 223,
+    LIGHTCONE_ID_Landau_s_Choice = 224,
+    LIGHTCONE_ID_Trend_Of_The_Universal_Market = 225,
+    LIGHTCONE_ID_We_Are_Wildfire = 226,
+    LIGHTCONE_ID_Destiny_s_Threads_Forewoven = 227,
+    LIGHTCONE_ID_Concert_For_Two = 228,
+    LIGHTCONE_ID_This_Is_Me = 229,
+    LIGHTCONE_ID_Journey_Forever_Peaceful = 230,
+//星5
+    LIGHTCONE_ID_Moment_Of_Victory = 231,//ジェパード餅
+    LIGHTCONE_ID_She_Already_Shut_Her_Eyes = 232,//符玄餅
+    LIGHTCONE_ID_Inherently_Unjust_Destiny = 233,//アベンチュリン餅
+    LIGHTCONE_ID_Though_Worlds_Apart = 234,//たんこう(存護)の餅
+    LIGHTCONE_ID_Texture_Of_Memories = 235,//ヘルタ交換
+//Remembrance 記憶光円錐
+//星3
+    LIGHTCONE_ID_Shadowburn = 236,
+    LIGHTCONE_ID_Reminiscence = 237,
+//星4
+    LIGHTCONE_ID_Victory_In_A_Blink = 238,
+    LIGHTCONE_ID_Geniuses_Greetings = 239,
+    LIGHTCONE_ID_The_Story_s_Next_Page = 240,
+    LIGHTCONE_ID_Fly_Into_A_Pink_Tomorrow = 241,
+    LIGHTCONE_ID_Sweat_Now_Cry_Less = 242,
+    LIGHTCONE_ID_The_Flower_Remembers = 243,
+//星5
+    LIGHTCONE_ID_Long_May_Rainbows_Adorn_The_Sky = 244, //ヒアンーの餅
+    LIGHTCONE_ID_Memory_s_Curtain_Never_Falls = 245,//ヘルタ交換
+    LIGHTCONE_ID_Time_Woven_Into_Gold = 246,//アグライアの餅
+    LIGHTCONE_ID_Make_Farewells_More_Beautiful = 247,//キャストリスの餅
+    LIGHTCONE_ID_To_Evernight_s_Stars = 248,//闇なのかの餅
+    LIGHTCONE_ID_This_Love_Forever = 249,//
+         
+    // 光円錐固有ID（キャラIDと被らない大きい値にする）
+}LightConeID;
+
+
+
+
+

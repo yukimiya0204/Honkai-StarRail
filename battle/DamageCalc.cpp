@@ -1,0 +1,122 @@
+#include <cstdio>
+#include <stdlib.h>
+
+#include "DamageCalc.h"
+#include "../common/Types.h"
+
+
+
+//------------------
+//防御補正を計算
+//-----------------
+float Damage::DamageCalc_defMultiplier(const int target_lv,
+    const int player_lv, const float def_Debuff, const float def_Ignore){
+//防御係数 = 1 - (敵防御力) /  (敵防御力 + 200 + 10 × 攻撃キャラLv)　
+//敵防御力 = (200 + 10 × 敵Lv) × (1 - 防御デバフ% - 防御無視%)　
+//防御デバフ％はいったん０
+
+    printf("[防御デバフ] : %f, [防御無視] : %f\n", def_Debuff, def_Ignore);
+    // ゲーム仕様の防御計算式
+    int enemydef = (DEF_REDUCTION_BASE + 10.0f * target_lv) * (1.0f - def_Debuff - def_Ignore);
+    float defRate = (float)enemydef / ((float)enemydef + DEF_REDUCTION_BASE + 10 * player_lv);
+    printf("[defRate] : %f\n", defRate);
+    return 1.0f - defRate;
+}
+
+//--------------------
+//会心ダメージを計算
+//--------------------
+float Damage::DamageCalc_critMultiplier(float critRate, float critDmg){
+    float roll = (float)rand()/(float)RAND_MAX;
+    
+    if(roll < critRate){
+        printf("会心！！\n");    
+        return critDmg;
+    }
+    return 1.0f;
+}
+//----------------
+//ダメージ基礎値
+//----------------
+float Damage::BaseDmg_calc(const int referStatus, const float trajectoryMagnification, const float AddedDamage){
+    printf("[basedmg]%d * %f + %f\n", referStatus, trajectoryMagnification, AddedDamage);
+    float BaseDmg = referStatus * trajectoryMagnification + AddedDamage;
+    return BaseDmg;
+}
+//--------------------
+//与ダメージ係数
+//--------------------
+float Damage::DamageCoefficient_calc(const float Element_Percent,
+         const float Attack_Added_Percent)
+{
+    return 1.0f + Element_Percent + Attack_Added_Percent;    
+}
+
+//--------------
+//
+//-------------------
+float Damage::AttributeRes_calc(const float trajectoryRes, const float resPenetration){
+    printf("[属性耐性係数]%f, %f\n", trajectoryRes, resPenetration);
+    return 1.0f - trajectoryRes - resPenetration;
+}
+//------------------------
+//
+//-------------------------
+float Damage::DMGTaken_calc(const float Element_DMGTaken, const float bonus_DMGTaken){
+    return 1.0f + Element_DMGTaken + bonus_DMGTaken;
+}
+
+//------------------------
+//
+//-------------------------
+float Damage::BreakMulti_calc(const float toughness){
+    float breakMulti = toughness ? 1.0f : 0.9f;
+    return breakMulti;
+}
+
+//------------------------
+//
+//-------------------------
+int Damage::Damage_calc(const float baseDmg, const float critMulti,
+    const float dmgCoefficient, const float defMulti, const float AttributeRes, 
+    const float DMGTaken, const float breakMulti, const Status* target){
+    //最終ダメージ
+    
+    printf("%.2f * %.2f * %.2f * %.2f * %.2f * %.2f\n",baseDmg , critMulti, dmgCoefficient, defMulti, AttributeRes, DMGTaken);
+    int finalDmg = (int)(
+        baseDmg * critMulti * dmgCoefficient * defMulti * AttributeRes * DMGTaken);
+    printf("[finalDmg]%d\n", finalDmg);
+    
+    return finalDmg;
+}
+
+//------------------------
+//持続ダメージ
+//-------------------------
+int Damage::Sustain_calc(const float baseDmg, 
+         const float BreakEff, const float defMulti,
+         const float AttributeRes, const float DMGTaken, const float breakMulti){
+            //最終ダメージ
+    
+    printf("%.2f * %.2f * %.2f * %.2f * %.2f * %.2f\n",baseDmg , BreakEff, defMulti, AttributeRes, DMGTaken, breakMulti);
+    int finalDmg = (int)(
+        baseDmg * BreakEff * defMulti * AttributeRes * DMGTaken * breakMulti);
+    printf("[finalDmg]%d\n", finalDmg);
+    
+    return finalDmg;
+         }
+
+int Damage::SkillSustain_calc(const float baseDmg,
+          const float dmgCoefficient, const float defMulti,
+         const float AttributeRes, const float DMGTaken, const float breakMulti){
+
+        
+    printf("%.2f * %.2f * %.2f * %.2f * %.2f * %.2f\n",baseDmg , dmgCoefficient, defMulti, AttributeRes, DMGTaken, breakMulti);
+    int finalDmg = (int)(
+        baseDmg * dmgCoefficient * defMulti * AttributeRes * DMGTaken * breakMulti);
+    printf("[finalDmg]%d\n", finalDmg);
+    
+    return finalDmg;        
+         }
+
+

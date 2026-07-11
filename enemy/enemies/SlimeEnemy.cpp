@@ -1,0 +1,52 @@
+#include "SlimeEnemy.h"
+#include "../../character/Character.h"
+#include "../../battle/DamageCalc.h"
+#include "../../loader/jsonloader/CharacterJson.h"
+
+/*class SlimeEnemy : public Enemy {
+public:
+    SlimeEnemy();
+    ~SlimeEnemy() override;
+
+    void act(std::vector<Character*>& party) override;
+};
+*/
+
+SlimeEnemy::SlimeEnemy(){
+    name = "Slime";
+    // JSONからステータスを読む
+    status = CharacterJson::loadEnemyStatus(name);
+
+    // JSONから弱点を読む
+    CharacterJson::loadEnemyWeakness(name, weakList, weakCount);
+}
+
+SlimeEnemy::~SlimeEnemy() {}
+
+void SlimeEnemy::act(std::vector<Character*>& party, std::vector<Enemy*>& enemies) {
+    Damage d;
+    // ランダムなキャラを攻撃
+    int idx = rand() % party.size();
+    Character* target = party[idx];
+
+    printf("[%s] %s に攻撃！\n",
+        name.c_str(), target->name.c_str());
+
+     int dmg = d.Damage_calc(
+        d.BaseDmg_calc(status.Atk, 1.0f, 0),
+        d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+        d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Ult_DMG_Boost),
+        d.DamageCalc_defMultiplier(target->status.Level,
+        status.Level, 0.0f, status.def_Ignore),
+        //次は属性耐性係数から
+        d.AttributeRes_calc(target->status.Fire_RES_Boost, status.Fire_RES_PEN),
+        d.DMGTaken_calc(status.Fire_DMG_Taken, status.Ult_DMG_Taken),
+        d.BreakMulti_calc(target->status.Toughness),
+        &target->status
+    );
+
+    target->takeDamage(dmg);
+    if(target->path == target->lightCone->path){
+            target->lightCone->onHit(target, enemies);   // ← LightConeに追加
+        }
+}

@@ -1,0 +1,53 @@
+#pragma once
+
+#include <string>
+#include <vector>
+#include <unordered_map>   // ← 追加
+
+#include "json.hpp"
+#include "../common/Types.h"       // ← 追加（Unit_ID, BuffType など）
+#include "../common/Element.h"     // Element, Path
+
+using json = nlohmann::json;
+
+
+class JsonLoader {
+public:
+
+    //　Elementから文字列に変換
+    static std::string elementToString(const Element e);
+
+    //  BuffDebuffTypeから文字列に変換
+    static std::string BuffDebuffTypeToString(const  BuffType type);
+
+
+    // --- IDと名前の相互変換 ---
+    static Unit_ID nameToId(const std::string& name);
+    static std::string idToNameEn(const Unit_ID id);
+    static std::string idToNameJp(const Unit_ID id);
+    
+    // --- 英語・日本語の相互変換 ---
+    static std::string enToJp(const std::string& enName);
+    static std::string jpToEn(const std::string& jpName);
+
+
+    
+protected:
+    // JSONファイルのパスを返す
+    static std::string dataPath(const std::string& filename);
+
+    // 文字列からElementに変換
+    static Element stringToElement(const std::string& str);
+    
+   
+    
+     // --- マップの宣言 ---
+    static std::unordered_map<std::string, Unit_ID> enToIdMap;
+    static std::unordered_map<std::string, Unit_ID> jpToIdMap;
+    static std::unordered_map<Unit_ID, std::string> idToJpMap;
+    static std::unordered_map<Unit_ID, std::string> idToEnMap;
+    
+    // --- 初期化フラグと構築関数 ---
+    static bool isInitialized;
+    static void initNameMaps();
+};

@@ -1,0 +1,68 @@
+#include "SomethingIrreplaceable.h"
+#include "../../../character/Character.h"   
+#include "../../../enemy/Enemy.h"
+#include <cstdio>
+
+SomethingIrreplaceable::SomethingIrreplaceable(int rank) {
+    id = LIGHTCONE_ID_Something_Irreplaceable;
+    classkey   = "かけがえのないもの";
+    name       = "SomethingIrreplaceable";
+    this->rank = rank;
+    path       = PATH_DESTRUCTION;
+
+    AttackBoost = getAttackBoost();
+    DmgBoost = getDmgBoost();
+    HpHeal = getHpBoost();
+
+    New_CurrentHp = 0;
+    buffOn = false;
+    
+}
+//攻撃力パーセント　テーブル
+float SomethingIrreplaceable::getAttackBoost() const {
+    const float table[] = {0.24, 0.28, 0.32, 0.36, 0.40};
+    return table[rank - 1];
+}
+//与ダメパーセント　テーブル
+float SomethingIrreplaceable::getDmgBoost() const {
+    const float table[] = {0.24, 0.28, 0.32, 0.36, 0.40};
+    return table[rank - 1];
+}
+//回復量パーセント　テーブル
+float SomethingIrreplaceable::getHpBoost() const {
+    const float table[] = {0.08, 0.09, 0.10, 0.11, 0.12};
+    return table[rank - 1];
+}
+
+void SomethingIrreplaceable::onEquip(Character* character){
+    character->status.AtkBoost += AttackBoost;
+}
+
+void SomethingIrreplaceable::onTurnStart(Character* character, std::vector<Enemy*>& enemies){
+    if(buffOn){
+        buffOn = false;
+    }
+}
+
+void SomethingIrreplaceable::onKill(Character* character, std::vector<Enemy*>& enemies){
+    if(!buffOn){
+        buffOn = true;
+        character->status.CurrentHp += character->status.Atk * HpHeal;
+        Status_ClampHp(&(character->status));
+
+         BuffEntry buff;
+            buff.type     = BUFF_DMG_ALL_UP;
+            buff.value    = getDmgBoost();
+            buff.duration = -1;
+            buff.sourceId = id;
+            buff.durationType = DURATION_TYPE_OWN_TURN;  
+        character->addBuff(buff);
+        character->applyBuffEffect(buff);
+
+        printf("[%s] 与ダメージ +%.0f%% (自ターン終了まで)\n",
+        name.c_str(), getDmgBoost() * 100.0f);
+    }
+};
+void SomethingIrreplaceable::onHit(Character* character, std::vector<Enemy*>& enemies){
+
+};

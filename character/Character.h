@@ -1,0 +1,71 @@
+#pragma once
+
+#include <string>
+#include <vector>
+
+
+#include "../lightcone/LightCone.h"
+#include "../battle/BattleContext.h"
+
+class Enemy;
+
+
+class Character{
+public:
+    Unit_ID id;
+    std::string name;
+    Element     element;
+    Path        path;
+    bool        isCharacter;
+    Status      status;
+    
+    LightCone* lightCone;
+    std::vector<BuffEntry> buffs;
+    //コンストラクタ・デストラクタ
+    Character();
+    virtual ~Character();
+    //ダメージ・回復
+    void takeDamage(int dmg);
+    void heal(int amount);
+    /*
+    //行動値計算・EP管理
+    int   addActionPoint();
+    float getAV()       const;
+*/
+    void gainEP(float amount);
+    bool canUseUltimate()   const;
+    void consumeEP();
+
+    //生死判定
+    bool isAlive();
+    //バフ後のステータス再計算
+    void Status_Atk_calc(); // ステータス管理：攻撃力（バフ）計算
+    void Status_Def_calc(); // ステータス管理：防御力（バフ）計算
+    void Status_Hp_calc();  // ステータス管理：HP（バフ/増加）計算
+    void Status_Spd_calc(); // ステータス管理：速度（バフ）計算
+    //バフ管理
+    void addBuff(BuffEntry buff);
+    void tickBuffs();          //ターン開始バフ
+    void tickBuffsOwnTurn();   //ターン終了バフ
+    void applyBuffEffect(const BuffEntry& buff);
+    void removeBuffEffect(const BuffEntry& buff);
+    //デバフ管理
+    void tickDebuffs(const BattleContext& ctx) ;   // DoT処理
+    bool isFrozen()      const;
+    bool isImprisoned()  const;
+    
+    // Character.h
+    void removeBuffByTypeAndSource(BuffType type, Unit_ID sourceId);
+    void removeSkillDebuffByTypeAndSource(SkillDebuff type, Unit_ID sourceId);
+    //デバック
+    void printStatus();
+    void printfBuffs();
+    //光円錐装備 
+    void equipLightCone(LightCone* lc);
+    //純粋仮想関数
+    virtual void useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, int select) = 0;
+    virtual void useSkill(Enemy& target, std::vector<Enemy*>& enemies, int select) = 0;
+    virtual void useUltimate(std::vector<Enemy*>& enemies) = 0;
+
+
+};

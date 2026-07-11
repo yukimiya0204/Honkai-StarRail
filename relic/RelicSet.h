@@ -1,0 +1,42 @@
+#pragma once
+
+#include <cstring>
+
+#include "Relic.h"
+#include "../character/Character.h"
+
+typedef struct{
+    int requireCount;//必要なセット数
+    Status  bonusStatus;
+}SetEffect;
+
+typedef struct{
+    int setId;
+    std::string setName;
+    SetEffect effect1;
+    SetEffect effect2;
+}RelicSetDef;
+
+class RelicSet{
+public:
+    RelicSet();
+
+    void equip(RelicSlot slot, const Relic& relic);
+
+    void apply(Character* character);
+
+    void applySetEffects(Character* character);
+
+  
+
+private:
+    Relic slots[RELIC_SLOT_MAX];
+    bool  equipped[RELIC_SLOT_MAX];
+
+    int countSetPieces(int setId) const;
+
+    static RelicSetDef getSetDef(int setId);
+
+};
+
+
