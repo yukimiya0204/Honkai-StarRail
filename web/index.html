@@ -254,11 +254,23 @@ function goToCharSelect(){
 function goToStatusConfirm(){
     // C++ 側で選択内容で初期化
     const count = parseInt(document.getElementById("enemy-count").value) || 1;
-    const cPtr  = Module.allocateUTF8(selectedChar);
-    const ePtr  = Module.allocateUTF8(selectedEnemy);
+
+    // --- 修正箇所: ここから ---
+    function allocateString(str) {
+        const length = lengthBytesUTF8(str) + 1;
+        const ptr = _malloc(length);
+        stringToUTF8(str, ptr, length);
+        return ptr;
+    }
+
+    const cPtr = allocateString(selectedChar);
+    const ePtr = allocateString(selectedEnemy);
+    
     Module._initBattleWithSelection(cPtr, ePtr, count);
-    Module._free(cPtr);
-    Module._free(ePtr);
+    
+    _free(cPtr); // Module._free ではなく _free を使用
+    _free(ePtr);
+    // --- 修正箇所: ここまで ---
 
     // ステータスプレビューを表示
     const ptr   = Module._getBattleState();
@@ -267,7 +279,6 @@ function goToStatusConfirm(){
 
     showScreen("screen-status");
 }
-
 function renderStatusPreview(state){
     const div = document.getElementById("status-preview");
     let html = "<h3>パーティ</h3><div class='card-row'>";
