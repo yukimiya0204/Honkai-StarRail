@@ -138,7 +138,8 @@
     </div>
     <div class="btn-row">
         <button class="btn-blue" onclick="goToCharSelect()">← 戻る</button>
-        <button class="btn-gold" onclick="goToStatusConfirm()">次へ →</button>
+        <!-- ボタンの例 -->
+        <button id="btn-next" class="btn-gold" onclick="goToStatusConfirm()" disabled>次へ →</button>
     </div>
 </div>
 
@@ -190,10 +191,15 @@ let battleActive  = false;
 
 const CHARS  = ["Himeko", "Seele"];
 const ENEMIES = ["Slime", "Boss"];
-
-var Module = {
+// === ここから追加 ===
+window.Module = window.Module || {};
+Object.assign(window.Module, {
     onRuntimeInitialized: function() {
         addLog("シミュレーター起動", "info");
+        // ボタンを有効化
+        const btn = document.getElementById("btn-next");
+        if(btn) btn.disabled = false;
+        
         buildCharList();
         buildEnemyList();
     },
@@ -203,7 +209,9 @@ var Module = {
     printErr: function(text) {
         console.error(text);
     }
-};
+});
+// === ここまで追加 ===
+
 
 // ===== 画面切り替え =====
 function showScreen(id){
@@ -252,10 +260,12 @@ function goToCharSelect(){
 }
 
 function goToStatusConfirm(){
-    // C++ 側で選択内容で初期化
+    // モジュールがまだ準備できていない場合は何もしない
+    if (!Module._malloc) return;
+
     const count = parseInt(document.getElementById("enemy-count").value) || 1;
 
-    // --- 修正箇所: ここから ---
+    // 修正：文字列をメモリに確保してコピーする関数
     function allocateString(str) {
         const length = lengthBytesUTF8(str) + 1;
         const ptr = _malloc(length);
@@ -265,20 +275,16 @@ function goToStatusConfirm(){
 
     const cPtr = allocateString(selectedChar);
     const ePtr = allocateString(selectedEnemy);
-    
     Module._initBattleWithSelection(cPtr, ePtr, count);
-    
-    _free(cPtr); // Module._free ではなく _free を使用
+    _free(cPtr);
     _free(ePtr);
-    // --- 修正箇所: ここまで ---
 
-    // ステータスプレビューを表示
     const ptr   = Module._getBattleState();
     const state = JSON.parse(Module.UTF8ToString(ptr));
     renderStatusPreview(state);
-
     showScreen("screen-status");
 }
+
 function renderStatusPreview(state){
     const div = document.getElementById("status-preview");
     let html = "<h3>パーティ</h3><div class='card-row'>";
