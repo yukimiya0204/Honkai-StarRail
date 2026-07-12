@@ -61,20 +61,24 @@ Character* CharacterFactory::create(const std::string& name) {
         for (const Relic& r : relics) {
             relicSet.equip(r.slot, r);
         }
-        printf("[ca]addedAtkNotGame=%d\n", c->status.AddedAtkNotGame);
+        printf("[ca]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", c->status.AddedHpNotGame, c->status.AddedAtkNotGame, c->status.AddedDefNotGame, c->status.AddedSpdNotGame);
         relicSet.apply(c);   // ステータスに反映
-        printf("[cb]addedAtkNotGame=%d\n", c->status.AddedAtkNotGame);
-    }
-    printf("[cc]addedAtkNotGame=%d\n", c->status.AddedAtkNotGame);
+        printf("[cb]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", c->status.AddedHpNotGame, c->status.AddedAtkNotGame, c->status.AddedDefNotGame, c->status.AddedSpdNotGame);
+    }   
+    printf("[cc]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", c->status.AddedHpNotGame, c->status.AddedAtkNotGame, c->status.AddedDefNotGame, c->status.AddedSpdNotGame);
     
     
     c->Status_Atk_calc(false);
-    printf("[cd]addedAtkNotGame=%d\n", c->status.AddedAtkNotGame);
+    printf("[c atk]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", c->status.AddedHpNotGame, c->status.AddedAtkNotGame, c->status.AddedDefNotGame, c->status.AddedSpdNotGame);
     c->Status_Def_calc(false);
+    printf("[c def]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", c->status.AddedHpNotGame, c->status.AddedAtkNotGame, c->status.AddedDefNotGame, c->status.AddedSpdNotGame);
     c->Status_Hp_calc(false);
+    printf("[c hp]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", c->status.AddedHpNotGame, c->status.AddedAtkNotGame, c->status.AddedDefNotGame, c->status.AddedSpdNotGame);
     c->Status_Spd_calc(false);
+    printf("[c spd]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", c->status.AddedHpNotGame, c->status.AddedAtkNotGame, c->status.AddedDefNotGame, c->status.AddedSpdNotGame);
 
-     printf("[DEBUG] 代入後 Hp=%d Atk=%d addedAtk=%d NotGame=%d Def=%d Spd=%d EP=%.1f Level=%d\n\n",
+
+    printf("[DEBUG] 代入後 Hp=%d Atk=%d addedAtk=%d NotGame=%d Def=%d Spd=%d EP=%.1f Level=%d\n\n",
     c->status.Hp, c->status.Atk,c->status.AddedAtk, c->status.AddedAtkNotGame, c->status.Def, c->status.Spd, c->status.MaxEP, c->status.Level);
 
 
