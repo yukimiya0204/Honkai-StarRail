@@ -34,6 +34,7 @@ Status Status_init(){
     s.EnergyRegene = 0.0f;
     s.EffectHit = 0.0f;
     s.EffectRes = 0.0f;
+    s.Elation = 0.0f;
     //愉悦度
 
     s.AtkBoost = 0.0f;
@@ -119,6 +120,7 @@ Status Status_zero(void){
 
     s.CritRate = 0.0f;   // ← 0.05fではなく0.0f
     s.CritDmg  = 0.0f;   // ← 1.50fではなく0.0f
+
     return s;
 }
 
@@ -143,6 +145,8 @@ Status Status_add(Status a, Status b){
     result.EnergyRegene = a.EnergyRegene + b.EnergyRegene;
     result.EffectHit = a.EffectHit + b.EffectHit;
     result.EffectRes = a.EffectRes + b.EffectRes;
+    result.Elation = a.Elation + b.Elation;
+
     //愉悦度
 
     result.MaxEP = a.MaxEP + b.MaxEP;

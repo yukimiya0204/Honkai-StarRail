@@ -17,7 +17,7 @@
         "level"    : 80,
         "Atk"      : 756,
         "Def"      : 436,
-        "Spd"      : 110,
+        "Spd"      : 96,
         "CritRate" : 0.05,
         "CritDmg"  : 0.50,
         "MaxEP"    : 40.0,

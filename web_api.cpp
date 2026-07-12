@@ -43,21 +43,38 @@ const char* getBattleState(){
         Character* c = party[i];
         if(i > 0) ss << ",";
         ss << "{"
-           << "\"name\":\"" << c->name << "\","
-           << "\"hp\":"    << c->status.CurrentHp << ","
-           << "\"maxHp\":" << c->status.MaxHp << ","
-           << "\"ep\":"    << (int)c->status.CurrentEP << ","
-           << "\"maxEp\":" << (int)c->status.MaxEP << ","
-           << "\"sp\":"    << sim.SkillPoints << "," 
-           << "\"atk\":"    << c->status.Atk << ","
-           // ★ここから下を追加していきます
+            << "\"name\":\"" << c->name << "\","
+            << "\"hp\":"    << c->status.CurrentHp << ","
+            << "\"maxHp\":" << c->status.MaxHp << ","
+            << "\"sp\":"    << sim.SkillPoints << "," 
+            << "\"atk\":"    << c->status.Atk << ","
+            // ★ここから下を追加していきます
             << "\"def\":"   << c->status.Def << ","
             << "\"spd\":"   << c->status.Spd << ","
             << "\"critRate\":" << (c->status.CritRate * 100.0f) << ","
             << "\"critDmg\":"  << (c->status.CritDmg * 100.0f) << ","
             << "\"breakEff\":" << (c->status.BreakEff * 100.0f) << ","
-            << "\"ep\":"       << c->status.CurrentEP << ","
-            << "\"maxEp\":"    << c->status.MaxEP 
+            << "\"ep\":"    << (int)c->status.CurrentEP << ","
+            << "\"maxEp\":" << (int)c->status.MaxEP << ","
+            << "\"energyRegene\":" << (c->status.EnergyRegene * 100.0f) << ","
+            << "\"effectHit\":" << (c->status.EffectHit * 100.0f) << ","
+            << "\"effectRes\":" << (c->status.EffectRes * 100.0f) << ","
+            << "\"elation\":" << (c->status.Elation * 100.0f) << ","
+            << "\"fire_Dmg_Boost\":" << (c->status.Fire_DMG_Boost * 100.0f) << ","
+            << "\"ice_Dmg_Boost\":" << (c->status.Ice_DMG_Boost * 100.0f) << ","
+            << "\"lightning_Dmg_Boost\":" << (c->status.Lightning_DMG_Boost * 100.0f) << ","
+            << "\"wind_Dmg_Boost\":" << (c->status.Wind_DMG_Boost * 100.0f) << ","
+            << "\"imaginary_Dmg_Boost\":" << (c->status.Imaginary_DMG_Boost * 100.0f) << ","
+            << "\"quantum_Dmg_Boost\":" << (c->status.Quantum_DMG_Boost * 100.0f) << ","
+            << "\"pysical_Dmg_Boost\":" << (c->status.Physical_DMG_Boost * 100.0f) << ","
+            << "\"fire_RES_PEN\":" << (c->status.Fire_RES_PEN * 100.0f) << ","
+            << "\"ice_RES_PEN\":" << (c->status.Ice_RES_PEN * 100.0f) << ","
+            << "\"lightning_RES_PEN\":" << (c->status.Lightning_RES_PEN * 100.0f) << ","
+            << "\"wind_RES_PEN\":" << (c->status.Wind_RES_PEN * 100.0f) << ","
+            << "\"imaginary_RES_PEN\":" << (c->status.Imaginary_RES_PEN * 100.0f) << ","
+            << "\"quantum_RES_PEN\":" << (c->status.Quantum_RES_PEN * 100.0f) << ","
+            << "\"pysical_RES_PEN\":" << (c->status.Physical_RES_PEN * 100.0f)
+            
    // ※最後の項目にはカンマを付けない！
            << "}";
     }

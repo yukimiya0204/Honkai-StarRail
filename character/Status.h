@@ -28,7 +28,7 @@ typedef struct{
     Rate EnergyRegene;//EP回復効率
     Rate EffectHit;//バフ・デバフヒット確率
     Rate EffectRes;//属性抵抗無視
-    //愉悦度
+    Rate Elation;//愉悦度
 
     Rate AtkBoost;  //攻撃力上昇率
     int AtkValue;

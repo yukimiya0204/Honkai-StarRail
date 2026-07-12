@@ -298,16 +298,39 @@ function renderStatusPreview(state){
     state.party.forEach(c => {
         html += `<div class="card">
             <b>${c.name}</b>
+            
             <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">基礎ステータス</div>
             <div>HP: ${c.hp} / ${c.maxHp}</div>
             <div>攻撃力: ${c.atk}</div>
             <div>防御力: ${c.def}</div>
             <div>速度: ${c.spd}</div>
-            <div>EP: ${c.ep} / ${c.maxEp}</div>
-            <!-- ここに項目を追加できます！ -->
+            
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">アドバンスステータス</div>
             <div>会心率: ${c.critRate.toFixed(1)}%</div>
             <div>会心ダメ: ${c.critDmg.toFixed(1)}%</div>
-            <div>EP: ${c.ep} / ${c.maxEp}</div>
+            <div>撃破特攻: ${c.breakEff.toFixed(1)}%</div>
+            <div>最大EP: ${c.ep} / ${c.maxEp}</div>
+            <div>EP回復効率: ${c.energyRegene.toFixed(1)}%</div>
+            <div>効果命中: ${c.effectHit.toFixed(1)}%</div>
+            <div>効果抵抗: ${c.effectRes.toFixed(1)}%</div>
+            <div>愉悦度: ${c.elation.toFixed(1)}%</div>
+            
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">ダメージステータス</div>
+            <div>物理属性ダメージ: ${c.pysical_Dmg_Boost.toFixed(1)}%</div>
+            <div>炎属性ダメージ: ${c.fire_Dmg_Boost.toFixed(1)}%</div>
+            <div>氷属性ダメージ: ${c.ice_Dmg_Boost.toFixed(1)}%</div>
+            <div>雷属性ダメージ: ${c.lightning_Dmg_Boost.toFixed(1)}%</div>
+            <div>風属性ダメージ: ${c.wind_Dmg_Boost.toFixed(1)}%</div>
+            <div>量子属性ダメージ: ${c.quantum_Dmg_Boost.toFixed(1)}%</div>
+            <div>虚数属性ダメージ: ${c.imaginary_Dmg_Boost.toFixed(1)}%</div>
+            
+            <div>物理属性耐性貫通: ${c.pysical_RES_PEN.toFixed(1)}%</div>
+            <div>炎属性耐性貫通: ${c.fire_RES_PEN.toFixed(1)}%</div>
+            <div>氷属性耐性貫通: ${c.ice_RES_PEN.toFixed(1)}%</div>
+            <div>雷属性耐性貫通: ${c.lightning_RES_PEN.toFixed(1)}%</div>
+            <div>風属性耐性貫通: ${c.wind_RES_PEN.toFixed(1)}%</div>
+            <div>量子属性耐性貫通: ${c.quantum_RES_PEN.toFixed(1)}%</div>
+            <div>虚数属性耐性貫通: ${c.imaginary_RES_PEN.toFixed(1)}%</div>
         </div>`;
     });
     html += "</div><h3>敵</h3><div class='card-row'>";
