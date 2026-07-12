@@ -280,8 +280,14 @@ function goToStatusConfirm(){
     _free(cPtr);
     _free(ePtr);
 
-    const ptr   = Module._getBattleState();
-    const state = JSON.parse(Module.UTF8ToString(ptr));
+    const ptr = Module._getBattleState();
+    const jsonString = Module.UTF8ToString(ptr); // 文字列を取得
+    
+    // ★ここを追加：コンソールに文字列を出力して中身を確認
+    console.log("C++から届いた文字列:", jsonString); 
+    
+    // ここでJSON解析を行う
+    const state = JSON.parse(jsonString);
     renderStatusPreview(state);
     showScreen("screen-status");
 }
