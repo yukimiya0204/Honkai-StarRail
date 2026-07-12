@@ -61,17 +61,18 @@ Character* CharacterFactory::create(const std::string& name) {
         for (const Relic& r : relics) {
             relicSet.equip(r.slot, r);
         }
-         printf("[ca]addedAtk=%d\n", c->status.AddedAtk);
+        printf("[ca]addedAtk=%d\n", c->status.AddedAtk);
         relicSet.apply(c);   // ステータスに反映
-         printf("[cb]addedAtk=%d\n", c->status.AddedAtk);
+        printf("[cb]addedAtk=%d\n", c->status.AddedAtk);
     }
     printf("[cc]addedAtk=%d\n", c->status.AddedAtk);
     
-    c->Status_Atk_calc();
-     printf("[cd]addedAtk=%d\n", c->status.AddedAtk);
-    c->Status_Def_calc();
-    c->Status_Hp_calc();
-    c->Status_Spd_calc();
+    
+    c->Status_Atk_calc(false);
+    printf("[cd]addedAtk=%d\n", c->status.AddedAtk);
+    c->Status_Def_calc(false);
+    c->Status_Hp_calc(false);
+    c->Status_Spd_calc(false);
 
      printf("[DEBUG] 代入後 Hp=%d Atk=%d addedAtk=%d Def=%d Spd=%d EP=%.1f Level=%d\n\n",
     c->status.Hp, c->status.Atk,c->status.AddedAtk, c->status.Def, c->status.Spd, c->status.MaxEP, c->status.Level);
