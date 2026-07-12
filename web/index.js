@@ -71,7 +71,7 @@ var ENVIRONMENT_IS_SHELL = !ENVIRONMENT_IS_WEB && !ENVIRONMENT_IS_NODE && !ENVIR
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-// include: C:\Users\河田\AppData\Local\Temp\tmp_4ykoeki.js
+// include: C:\Users\河田\AppData\Local\Temp\tmppin67s0x.js
 
   if (!Module['expectedDataFileDownloads']) Module['expectedDataFileDownloads'] = 0;
   Module['expectedDataFileDownloads']++;
@@ -200,21 +200,21 @@ Module['FS_createPath']("/loader", "data", true, true);
 
   })();
 
-// end include: C:\Users\河田\AppData\Local\Temp\tmp_4ykoeki.js
-// include: C:\Users\河田\AppData\Local\Temp\tmp0uiujm8b.js
+// end include: C:\Users\河田\AppData\Local\Temp\tmppin67s0x.js
+// include: C:\Users\河田\AppData\Local\Temp\tmp5mplkb19.js
 
     // All the pre-js content up to here must remain later on, we need to run
     // it.
     if ((typeof ENVIRONMENT_IS_WASM_WORKER != 'undefined' && ENVIRONMENT_IS_WASM_WORKER) || (typeof ENVIRONMENT_IS_PTHREAD != 'undefined' && ENVIRONMENT_IS_PTHREAD) || (typeof ENVIRONMENT_IS_AUDIO_WORKLET != 'undefined' && ENVIRONMENT_IS_AUDIO_WORKLET)) Module['preRun'] = [];
     var necessaryPreJSTasks = Module['preRun'].slice();
-  // end include: C:\Users\河田\AppData\Local\Temp\tmp0uiujm8b.js
-// include: C:\Users\河田\AppData\Local\Temp\tmpvrjlpkxt.js
+  // end include: C:\Users\河田\AppData\Local\Temp\tmp5mplkb19.js
+// include: C:\Users\河田\AppData\Local\Temp\tmp2bixbvuu.js
 
     if (!Module['preRun']) throw 'Module.preRun should exist because file support used it; did a pre-js delete it?';
     necessaryPreJSTasks.forEach((task) => {
       if (Module['preRun'].indexOf(task) < 0) throw 'All preRun tasks that exist before user pre-js code should remain after; did you replace Module or modify Module.preRun?';
     });
-  // end include: C:\Users\河田\AppData\Local\Temp\tmpvrjlpkxt.js
+  // end include: C:\Users\河田\AppData\Local\Temp\tmp2bixbvuu.js
 
 
 var programArgs = [];
@@ -4739,6 +4739,7 @@ var _checkBattleResult = Module['_checkBattleResult'] = makeInvalidEarlyAccess('
 var _getAvailableCharacters = Module['_getAvailableCharacters'] = makeInvalidEarlyAccess('_getAvailableCharacters');
 var _getAvailableEnemies = Module['_getAvailableEnemies'] = makeInvalidEarlyAccess('_getAvailableEnemies');
 var _initBattleWithSelection = Module['_initBattleWithSelection'] = makeInvalidEarlyAccess('_initBattleWithSelection');
+var _resetBattle = Module['_resetBattle'] = makeInvalidEarlyAccess('_resetBattle');
 var _fflush = makeInvalidEarlyAccess('_fflush');
 var _strerror = makeInvalidEarlyAccess('_strerror');
 var _emscripten_stack_get_end = makeInvalidEarlyAccess('_emscripten_stack_get_end');
@@ -4765,6 +4766,7 @@ function assignWasmExports(wasmExports) {
   assert(typeof wasmExports['getAvailableCharacters'] != 'undefined', 'missing Wasm export: getAvailableCharacters');
   assert(typeof wasmExports['getAvailableEnemies'] != 'undefined', 'missing Wasm export: getAvailableEnemies');
   assert(typeof wasmExports['initBattleWithSelection'] != 'undefined', 'missing Wasm export: initBattleWithSelection');
+  assert(typeof wasmExports['resetBattle'] != 'undefined', 'missing Wasm export: resetBattle');
   assert(typeof wasmExports['fflush'] != 'undefined', 'missing Wasm export: fflush');
   assert(typeof wasmExports['strerror'] != 'undefined', 'missing Wasm export: strerror');
   assert(typeof wasmExports['emscripten_stack_get_end'] != 'undefined', 'missing Wasm export: emscripten_stack_get_end');
@@ -4788,6 +4790,7 @@ function assignWasmExports(wasmExports) {
   _getAvailableCharacters = Module['_getAvailableCharacters'] = createExportWrapper('getAvailableCharacters', wasmExports['getAvailableCharacters'], 0);
   _getAvailableEnemies = Module['_getAvailableEnemies'] = createExportWrapper('getAvailableEnemies', wasmExports['getAvailableEnemies'], 0);
   _initBattleWithSelection = Module['_initBattleWithSelection'] = createExportWrapper('initBattleWithSelection', wasmExports['initBattleWithSelection'], 3);
+  _resetBattle = Module['_resetBattle'] = createExportWrapper('resetBattle', wasmExports['resetBattle'], 0);
   _fflush = createExportWrapper('fflush', wasmExports['fflush'], 1);
   _strerror = createExportWrapper('strerror', wasmExports['strerror'], 1);
   _emscripten_stack_get_end = wasmExports['emscripten_stack_get_end'];

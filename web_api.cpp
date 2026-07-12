@@ -48,7 +48,8 @@ const char* getBattleState(){
            << "\"maxHp\":" << c->status.MaxHp << ","
            << "\"ep\":"    << (int)c->status.CurrentEP << ","
            << "\"maxEp\":" << (int)c->status.MaxEP << ","
-           << "\"sp\":"    << sim.SkillPoints
+           << "\"sp\":"    << sim.SkillPoints << "," 
+           << "\"atk\":"    << c->status.Atk <<  ","// ★ここに追加
            << "}";
     }
     ss << "],\"enemies\":[";
@@ -218,7 +219,7 @@ void initBattleWithSelection(
     int enemyCount
 ){
     sim.SkillPoints = 0;
-    
+
     for(auto& c : party) delete c;
     party.clear();
     for(auto& e : enemies) delete e;

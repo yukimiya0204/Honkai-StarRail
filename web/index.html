@@ -294,6 +294,8 @@ function renderStatusPreview(state){
             <b>${c.name}</b>
             <div>HP: ${c.hp} / ${c.maxHp}</div>
             <div>EP: ${c.ep} / ${c.maxEp}</div>
+            <!-- ここに項目を追加できます！ -->
+            <div>攻撃力: ${c.atk}</div>
         </div>`;
     });
     html += "</div><h3>敵</h3><div class='card-row'>";
@@ -308,7 +310,7 @@ function renderStatusPreview(state){
     div.innerHTML = html;
 }
 
-// ===== 画面3 → 戦闘開始 =====
+// ===== 戦闘開始 =====
 function startBattle(){
     battleActive = true;
     selectedEnemyIndex = 0;
@@ -316,6 +318,7 @@ function startBattle(){
     enableButtons();
     showScreen("screen-battle");
     addLog("⚔️ 戦闘開始！", "win");
+    Module._startBattleLoop();   // ← 追加
     updateBattleUI();
 }
 
@@ -415,17 +418,6 @@ function doUltimate(){
     updateBattleUI();
 }
 
-// ===== 戦闘開始 =====
-function startBattle(){
-    battleActive = true;
-    selectedEnemyIndex = 0;
-    document.getElementById("result-msg").textContent = "";
-    enableButtons();
-    showScreen("screen-battle");
-    addLog("⚔️ 戦闘開始！", "win");
-    Module._startBattleLoop();   // ← 追加
-    updateBattleUI();
-}
 
 // ===== 勝敗処理 =====
 function handleResult(result){
