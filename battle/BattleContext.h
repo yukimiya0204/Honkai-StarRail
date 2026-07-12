@@ -1,10 +1,9 @@
 #pragma once
 #include <vector>
 #include "../common/Types.h"
+#include "../character/Character.h"
+#include "../enemy/Enemy.h"
 
-class Character;
-class Enemy;
-struct Status;
 
 
 class BattleContext {

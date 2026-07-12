@@ -6,9 +6,8 @@
 
 #include "../lightcone/LightCone.h"
 
-
-class Enemy;
 class BattleContext;
+class Enemy;
 
 class Character{
 public:
