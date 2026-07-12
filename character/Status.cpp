@@ -154,9 +154,9 @@ Status Status_add(Status a, Status b){
     result.EnergyRegene = a.EnergyRegene + b.EnergyRegene;
     result.EffectHit = a.EffectHit + b.EffectHit;
     result.EffectRes = a.EffectRes + b.EffectRes;
-    result.Elation = a.Elation + b.Elation;
+    result.Elation = a.Elation + b.Elation;  //愉悦度
 
-    //愉悦度
+   
 
     result.MaxEP = a.MaxEP + b.MaxEP;
     result.CurrentEP = a.CurrentEP + b.CurrentEP;

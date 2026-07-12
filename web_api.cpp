@@ -43,7 +43,9 @@ const char* getBattleState(){
         Character* c = party[i];
         if(i > 0) ss << ",";
         ss << "{"
+            //名前
             << "\"name\":\"" << c->name << "\","
+            //HP
             << "\"hp\":"    << c->status.Hp << ","
             << "\"maxHp\":" << c->status.MaxHp << ","
             << "\"currentHp\":" << c->status.CurrentHp << ","
@@ -51,27 +53,48 @@ const char* getBattleState(){
             << "\"addedHpNotGame\":" << c->status.AddedHpNotGame << ","
             << "\"addedHp\":"    << c->status.AddedHp << ","
             << "\"hpValue\":"    << c->status.HpValue << ","
-            << "\"sp\":"    << sim.SkillPoints << "," 
+            //SP
+            << "\"sp\":"    << sim.SkillPoints << ","
+            //ATK
             << "\"atk\":"    << c->status.Atk << ","
             << "\"addedAtkGame\":" << c->status.AddedAtkGame << ","
             << "\"addedAtkNotGame\":" << c->status.AddedAtkNotGame << ","
             << "\"addedAtk\":"    << c->status.AddedAtk << ","
             << "\"realAtk\":"    << c->status.RealAtk << ","
             << "\"atkValue\":"    << c->status.AtkValue << ","
-            // ★ここから下を追加していきます
-            << "\"def\":"   << c->status.Def << ","
-            << "\"addedDef\":"    << c->status.AddedDef << ","
-            << "\"realDef\":"    << c->status.RealDef << ","
+            // DEF関連の追加
+            << "\"def\":"           << c->status.Def << ","
+            << "\"addedDefGame\":"  << c->status.AddedDefGame << ","
+            << "\"addedDefNotGame\":" << c->status.AddedDefNotGame << ","
+            << "\"addedDef\":"      << c->status.AddedDef << ","
+            << "\"realDef\":"       << c->status.RealDef << ","
+            << "\"defValue\":"      << c->status.DefValue << ","
+
+            // SPD関連の追加
+            << "\"spd\":"           << c->status.Spd << ","
+            << "\"addedSpdGame\":"  << c->status.AddedSpdGame << ","
+            << "\"addedSpdNotGame\":" << c->status.AddedSpdNotGame << ","
+            << "\"addedSpd\":"      << c->status.AddedSpd << ","
+            << "\"realSpd\":"       << c->status.RealSpd << ","
+            << "\"spdValue\":"      << c->status.SpdValue << ","
             << "\"spd\":"   << c->status.Spd << ","
+            //会心系
             << "\"critRate\":" << (c->status.CritRate * 100.0f) << ","
             << "\"critDmg\":"  << (c->status.CritDmg * 100.0f) << ","
+            //その他特殊
+            //撃破特攻
             << "\"breakEff\":" << (c->status.BreakEff * 100.0f) << ","
+            //EP
             << "\"ep\":"    << (int)c->status.CurrentEP << ","
             << "\"maxEp\":" << (int)c->status.MaxEP << ","
+             //EP回復効率
             << "\"energyRegene\":" << (c->status.EnergyRegene * 100.0f) << ","
+            //効果命中・効果抵抗
             << "\"effectHit\":" << (c->status.EffectHit * 100.0f) << ","
             << "\"effectRes\":" << (c->status.EffectRes * 100.0f) << ","
+            //愉悦度
             << "\"elation\":" << (c->status.Elation * 100.0f) << ","
+            
             << "\"fire_Dmg_Boost\":" << (c->status.Fire_DMG_Boost * 100.0f) << ","
             << "\"ice_Dmg_Boost\":" << (c->status.Ice_DMG_Boost * 100.0f) << ","
             << "\"lightning_Dmg_Boost\":" << (c->status.Lightning_DMG_Boost * 100.0f) << ","
