@@ -45,7 +45,6 @@ const char* getBattleState(){
         ss << "{"
             << "\"name\":\"" << c->name << "\","
             << "\"hp\":"    << c->status.Hp << ","
-            << "\"hp\":"    << c->status.CurrentHp << ","
             << "\"maxHp\":" << c->status.MaxHp << ","
             << "\"addedHp\":"    << c->status.AddedHp << ","
             << "\"hpValue\":"    << c->status.HpValue << ","

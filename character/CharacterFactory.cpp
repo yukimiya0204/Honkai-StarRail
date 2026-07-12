@@ -33,24 +33,24 @@ Character* CharacterFactory::create(const std::string& name) {
 
     // ★デバッグ：Statusに代入された後の値を出力 [CharacterFactory.cpp]からの呼び出し
     printf("[DEBUG] 代入後 MaxHp=%d Atk=%d Def=%d Spd=%d EP=%.1f Level=%d\n",
-        c->status.MaxHp, c->status.Atk, c->status.Def, c->status.Spd, c->status.MaxEP, c->status.Level);
+        c->status.Hp, c->status.Atk, c->status.Def, c->status.Spd, c->status.MaxEP, c->status.Level);
 
     LightCone lcData = LightConeJson::loadLightCone(name);
    
-    printf("[DEBUG] 代入後 MaxHp=%d Atk=%d Def=%d Spd=%d EP=%.1f Level=%d\n\n",
-    c->status.MaxHp, c->status.Atk, c->status.Def, c->status.Spd, c->status.MaxEP, c->status.Level);
+    printf("[DEBUG] 代入後 Hp=%d Atk=%d Def=%d Spd=%d EP=%.1f Level=%d\n\n",
+    c->status.Hp, c->status.Atk, c->status.Def, c->status.Spd, c->status.MaxEP, c->status.Level);
 
     if(!lcData.name.empty()){
         LightCone* lc = createLightCone(lcData);
-        printf("[createLightCone関数後] 代入後 MaxHp=%d Atk=%d Def=%d Spd=%d EP=%.1f Level=%d\n\n",
-        c->status.MaxHp, c->status.Atk, c->status.Def, c->status.Spd, c->status.MaxEP, c->status.Level);
+        printf("[createLightCone関数後] 代入後 Hp=%d Atk=%d Def=%d Spd=%d EP=%.1f Level=%d\n\n",
+        c->status.Hp, c->status.Atk, c->status.Def, c->status.Spd, c->status.MaxEP, c->status.Level);
         c->equipLightCone(lc);//装備後の効果をステータスに追加する
-         printf("[DEBUG] 代入後 MaxHp=%d Atk=%d Def=%d Spd=%d EP=%.1f Level=%d\n\n",
-    c->status.MaxHp, c->status.Atk, c->status.Def, c->status.Spd, c->status.MaxEP, c->status.Level);
+         printf("[DEBUG] 代入後 Hp=%d Atk=%d Def=%d Spd=%d EP=%.1f Level=%d\n\n",
+    c->status.Hp, c->status.Atk, c->status.Def, c->status.Spd, c->status.MaxEP, c->status.Level);
     }
 
-    printf("[DEBUG] 代入後 MaxHp=%d Atk=%d Def=%d Spd=%d EP=%.1f Level=%d\n\n",
-    c->status.MaxHp, c->status.Atk, c->status.Def, c->status.Spd, c->status.MaxEP, c->status.Level);
+    printf("[DEBUG] 代入後 Hp=%d Atk=%d Def=%d Spd=%d EP=%.1f Level=%d\n\n",
+    c->status.Hp, c->status.Atk, c->status.Def, c->status.Spd, c->status.MaxEP, c->status.Level);
         
     //printf("＊＊＊＊＊[デバック] MaxEP = %.1f\n", c->status.MaxEP);
     // JSONから遺物を読んで装備
@@ -64,8 +64,8 @@ Character* CharacterFactory::create(const std::string& name) {
         relicSet.apply(c);   // ステータスに反映
     }
 
-     printf("[DEBUG] 代入後 MaxHp=%d Atk=%d Def=%d Spd=%d EP=%.1f Level=%d\n\n",
-    c->status.MaxHp, c->status.Atk, c->status.Def, c->status.Spd, c->status.MaxEP, c->status.Level);
+     printf("[DEBUG] 代入後 Hp=%d Atk=%d Def=%d Spd=%d EP=%.1f Level=%d\n\n",
+    c->status.Hp, c->status.Atk, c->status.Def, c->status.Spd, c->status.MaxEP, c->status.Level);
 
     c->Status_Atk_calc();
 
