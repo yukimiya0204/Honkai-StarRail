@@ -192,27 +192,28 @@ let battleActive  = false;
 const CHARS  = ["Himeko", "Seele"];
 const ENEMIES = ["Slime", "Boss"];
 // === ここから修正 ===
-// index.js (Emscripten生成物) が読み込まれる前に Module を定義します
-window.Module = {
-    onRuntimeInitialized: function() {
-        addLog("シミュレーター起動", "info");
-        // ボタンを有効化
-        const btn = document.getElementById("btn-next");
-        if(btn) btn.disabled = false;
-        
-        buildCharList();
-        buildEnemyList();
-    },
-    // print や printErr を直接設定します
-    print: function(text) {
-        addLog(text, "info");
-    },
-    printErr: function(text) {
-        console.error(text);
-    }
+// 既存のModuleがあれば維持し、なければ空のオブジェクトを作成
+window.Module = window.Module || {};
+
+// プロパティを個別に設定
+window.Module.onRuntimeInitialized = function() {
+    addLog("シミュレーター起動", "info");
+    const btn = document.getElementById("btn-next");
+    if(btn) btn.disabled = false;
+    
+    buildCharList();
+    buildEnemyList();
+};
+
+window.Module.print = function(text) {
+    addLog(text, "info");
+};
+
+window.Module.printErr = function(text) {
+    console.error(text);
 };
 // === ここまで修正 ===
-
+    
 // ===== 画面切り替え =====
 function showScreen(id){
     document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
