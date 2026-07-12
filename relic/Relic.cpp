@@ -37,6 +37,7 @@ static void applyStatusValue(Status* s, SubStatusType type, float value, const S
             break;
         case SUBSTAT_ATK_PERCENT:
             s->AddedAtk += (int)(baseStatus->Atk * value);
+            printf("%d\n", s->AddedAtk);
             break;
         case SUBSTAT_DEF_FLAT:
             s->DefValue += (int)value;

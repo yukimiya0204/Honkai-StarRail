@@ -152,6 +152,7 @@ Status Status_add(Status a, Status b){
     result.MaxEP = a.MaxEP + b.MaxEP;
     result.CurrentEP = a.CurrentEP + b.CurrentEP;
     result.AbleEP = a.AbleEP + b.AbleEP;
+    
     result.Hp = a.Hp + b.Hp;
 
     result.AddedHp = a.AddedHp + b.AddedHp;
