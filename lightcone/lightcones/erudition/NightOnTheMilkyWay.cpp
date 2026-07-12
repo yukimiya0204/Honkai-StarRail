@@ -35,14 +35,14 @@ void NightOnTheMilkyWay::onTurnStart(Character* character, std::vector<Enemy*>& 
 
     if(CurrentStacks > 0){
         character->status.AtkBoost -= getAttackBoost() * CurrentStacks;
-        character->Status_Atk_calc();
+        character->Status_Atk_calc(true);
         CurrentStacks = 0;
     }
 
     int enemysize = enemies.size();
     for(int i = 0; i < enemysize; i++){
         character->status.AtkBoost += getAttackBoost();
-        character->Status_Atk_calc();
+        character->Status_Atk_calc(true);
         CurrentStacks++;
         if(CurrentStacks >= 5) CurrentStacks = 5;
     }

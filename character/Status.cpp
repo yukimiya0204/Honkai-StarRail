@@ -15,7 +15,7 @@ Status Status_init(){
     s.Spd = 0;
 
     s.AddedHp = 0;
-    s.AddedAtkNotGame = 0;
+    s.AddedAtk = 0;
     s.AddedDef = 0;
     s.AddedSpd = 0;
 
@@ -166,7 +166,7 @@ Status Status_add(Status a, Status b){
     result.Hp = a.Hp + b.Hp;
 
     result.AddedHp = a.AddedHp + b.AddedHp;
-    result.AddedAtkNotGame = a.AddedAtkNotGame + b.AddedAtkNotGame;
+    result.AddedAtk = a.AddedAtk + b.AddedAtk;
     result.AddedDef = a.AddedDef + b.AddedDef;
     result.AddedSpd = a.AddedSpd + b.AddedSpd;
 

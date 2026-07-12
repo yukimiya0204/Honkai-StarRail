@@ -12,7 +12,7 @@ typedef struct{
     int Spd;
 
     int AddedHp;
-    int AddedAtkNotGame;
+    int AddedAtk;
     int AddedDef;
     int AddedSpd;
     int AddedHpNotGame;
