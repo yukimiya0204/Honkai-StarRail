@@ -80,7 +80,7 @@ void RelicSet::apply(Character* character){
         );
 
         total = Status_add(relicStatus, total);
-         printf("[apply]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", total.AddedHpNotGame, total.AddedAtkNotGame, total.AddedDefNotGame, total.AddedSpdNotGame);
+        printf("[apply]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", total.AddedHpNotGame, total.AddedAtkNotGame, total.AddedDefNotGame, total.AddedSpdNotGame);
     }
     printf("[total]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", total.AddedHpNotGame, total.AddedAtkNotGame, total.AddedDefNotGame, total.AddedSpdNotGame);
     printf("[character]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", character->status.AddedHpNotGame, character->status.AddedAtkNotGame, character->status.AddedDefNotGame, character->status.AddedSpdNotGame);

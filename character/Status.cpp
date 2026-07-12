@@ -23,6 +23,7 @@ Status Status_init(){
     s.AddedAtkNotGame = 0;
     s.AddedDefNotGame = 0;
     s.AddedSpdNotGame = 0;
+
     s.AddedHpGame = 0;
     s.AddedAtkGame = 0;
     s.AddedDefGame = 0;
@@ -49,7 +50,6 @@ Status Status_init(){
 
     s.AtkBoost = 0.0f;
     s.AtkValue = 0;
-
     s.DefBoost = 0.0f;
     s.DefValue = 0; // 防御力の固定値加算分を初期化
     s.HpBoost = 0.0f;

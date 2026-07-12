@@ -108,8 +108,11 @@ void Character::Status_Def_calc(bool isGame) {
         status.AddedDef = status.AddedDefGame + status.AddedDefNotGame; // ゲーム中の防御力増加分
         status.RealDef = status.Def + status.AddedDef;                  // ゲーム中の防御力合計
     } else {
+        printf("[c def1]AddedDefNotGame=%d \n", status.AddedDefNotGame);
         status.AddedDefNotGame += status.DefValue;                     // ゲーム外での防御力増加分
+        printf("[c def2]AddedDefNotGame=%d \n", status.AddedDefNotGame);
         status.RealDef = status.Def + status.AddedDefNotGame;          // ゲーム外での防御力合計
+        printf("[c def3]AddedDefNotGame=%d \n", status.AddedDefNotGame);
     }
 }
 
