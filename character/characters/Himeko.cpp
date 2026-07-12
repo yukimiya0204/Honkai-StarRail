@@ -155,7 +155,7 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, int sel
     
     //ダメージ計算
     int dmg = d.Damage_calc(
-        d.BaseDmg_calc(status.RealAtk, 1.0f + BasicTrajectoryTable(), 0),
+        d.BaseDmg_calc(status.RealAtk, BasicTrajectoryTable(), 0),
         d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Basic_DMG_Boost),
         d.DamageCalc_defMultiplier(target.status.Level,
@@ -229,7 +229,7 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, int select){
     }
 
     int dmg = d.Damage_calc(
-        d.BaseDmg_calc(status.RealAtk, 1.0f + SkillTrajectoryTable("single"), 0),
+        d.BaseDmg_calc(status.RealAtk, SkillTrajectoryTable("single"), 0),
         d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
         d.DamageCalc_defMultiplier(target.status.Level,
@@ -309,7 +309,7 @@ void Himeko::useUltimate(std::vector<Enemy*>& enemies){
 
     //奥義ダメージ(全体攻撃・高倍率)
     int dmg = d.Damage_calc(
-        d.BaseDmg_calc(status.RealAtk, 1.0f + UltTrajectoryTable(), 0),
+        d.BaseDmg_calc(status.RealAtk, UltTrajectoryTable(), 0),
         d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Ult_DMG_Boost),
         d.DamageCalc_defMultiplier(target->status.Level,
@@ -354,7 +354,7 @@ void Himeko::triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, int se
     float critBoostAdd = applyAdditional3Boost();
     printf("[%s 会心率] : %.2f\n", name.c_str(), status.CritRate);
     int dmg = d.Damage_calc(
-        d.BaseDmg_calc(status.RealAtk, 1.0f + GiftTrajectoryTable(), 0),
+        d.BaseDmg_calc(status.RealAtk, GiftTrajectoryTable(), 0),
         d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Fire_DMG_Boost),
         d.DamageCalc_defMultiplier(target.status.Level,
