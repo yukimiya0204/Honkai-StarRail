@@ -80,11 +80,13 @@ void RelicSet::apply(Character* character){
         );
 
         total = Status_add(relicStatus, total);
-        printf("[apply]addedAtk=%d\n", character->status.AddedAtk);
+        printf("[apply]addedAtk=%d\n", total.AddedAtk);
     }
-    
+    printf("[total]addedAtk=%d\n", total.AddedAtk);
+    printf("[character]addedAtk=%d\n", character->status.AddedAtk);
     //printf("＊＊＊＊＊[デバック] MaxEP = %.1f\n", character->status.MaxEP);
     character->status = Status_add(character->status, total);
+    printf("[character]addedAtk=%d\n", character->status.AddedAtk);
     //printf("＊＊＊＊＊[デバック] MaxEP = %.1f\n", character->status.MaxEP);
     applySetEffects(character);
 
