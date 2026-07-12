@@ -206,13 +206,13 @@ const ENEMIES = ["Slime", "Boss"];
 // 既存のModuleがあれば維持し、なければ空のオブジェクトを作成
 window.Module = window.Module || {};
 
-// プロパティを個別に設定
 window.Module.onRuntimeInitialized = function() {
     addLog("シミュレーター起動", "info");
     const btn = document.getElementById("btn-next");
     if(btn) btn.disabled = false;
     
-    buildCharList();
+    // ★buildCharList(); をこれに変更
+    renderPartySlots();
     buildEnemyList();
 };
 
