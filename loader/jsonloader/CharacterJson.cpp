@@ -42,7 +42,7 @@ Status CharacterJson::loadCharacterStatus(const std::string& name) {
     s.Def       = data.value("Def",      0);
     s.Spd       = data.value("Spd",      0);
     s.CritRate  = data.value("CritRate", 0.05f);
-    s.CritDmg   = data.value("CritDmg",  1.50f);
+    s.CritDmg   = data.value("CritDmg",  0.50f);
     s.MaxEP     = data.value("MaxEP",    0.0f);
     s.AbleEP    = data.value("AbleEP",   0.0f);
     printf("[JsonLoader] %s のステータスを読み込みました\n",
