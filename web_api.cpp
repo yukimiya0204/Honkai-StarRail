@@ -50,6 +50,15 @@ const char* getBattleState(){
            << "\"maxEp\":" << (int)c->status.MaxEP << ","
            << "\"sp\":"    << sim.SkillPoints << "," 
            << "\"atk\":"    << c->status.Atk // ★ここに追加
+           // ★ここから下を追加していきます
+            << "\"def\":"   << c->status.Def << ","
+            << "\"spd\":"   << c->status.Spd << ","
+            << "\"critRate\":" << (c->status.CritRate * 100.0f) << ","
+            << "\"critDmg\":"  << (c->status.CritDmg * 100.0f) << ","
+            << "\"breakEff\":" << (c->status.BreakEff * 100.0f) << ","
+            << "\"ep\":"       << c->status.CurrentEP << ","
+            << "\"maxEp\":"    << c->status.MaxEP 
+   // ※最後の項目にはカンマを付けない！
            << "}";
     }
     ss << "],\"enemies\":[";
