@@ -37,7 +37,7 @@ static void applyStatusValue(Status* s, SubStatusType type, float value, const S
             break;
         case SUBSTAT_ATK_PERCENT:
             s->AddedAtk += (int)(baseStatus->Atk * value);
-            printf("%d\n", s->AddedAtk);
+            printf("[substat]%d\n", s->AddedAtk);
             break;
         case SUBSTAT_DEF_FLAT:
             s->DefValue += (int)value;
@@ -84,8 +84,8 @@ Status Relic_toStatus(const Relic* r, const Status* baseStatus){
     applyStatusValue(&s, r->mainStatusType, r->mainStatusValue, baseStatus);
 
     for(int i = 0; i < r->subStatusCount; i++){
-        applyStatusValue(&s, r->subStatus[i].type, r->subStatus[i].value,baseStatus);
-        
+        applyStatusValue(&s, r->subStatus[i].type, r->subStatus[i].value, baseStatus);
+        printf("in for loop[addedAtk] addedAtk=%d\n", baseStatus->AddedAtk);
     }
     printf("[Relic_toStatus]適用後 addedAtk=%d\n", baseStatus->AddedAtk);
     return s;
