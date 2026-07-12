@@ -213,7 +213,7 @@ window.Module.printErr = function(text) {
     console.error(text);
 };
 // === ここまで修正 ===
-    
+
 // ===== 画面切り替え =====
 function showScreen(id){
     document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
@@ -447,7 +447,15 @@ function handleResult(result){
 // ===== リセット =====
 function resetGame(){
     battleActive = false;
+
+    // C++側のインスタンスを削除してメモリをクリーンにする
+    if (Module._resetBattle) {
+        Module._resetBattle();
+    }
+
     document.getElementById("log").innerHTML = "";
+    document.getElementById("result-msg").textContent = "";
+    
     showScreen("screen-char");
     buildCharList();
     buildEnemyList();

@@ -15,6 +15,7 @@ static BattleSimulator         sim;
 static ActionPoints            ap;
 BattleContext context(party, enemies);
 
+extern BattleSimulator* g_battle;
 extern "C" {
 
 EMSCRIPTEN_KEEPALIVE
@@ -245,5 +246,14 @@ void initBattleWithSelection(
     for(auto& c : party)   ap.Add_Character(c);
     for(auto& e : enemies) ap.Add_Enemy(e);
 }
+
+    // 戦闘状態をリセットする関数
+    void EMSCRIPTEN_KEEPALIVE resetBattle() {
+        if (g_battle != nullptr) {
+            delete g_battle;       // 現在のインスタンスをメモリから削除
+            g_battle = nullptr;    // ポインタを初期化
+        }
+        // 必要に応じて、他のグローバル変数やシングルトンもここで初期化します
+    }   
 
 } // extern "C"
