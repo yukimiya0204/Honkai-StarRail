@@ -191,9 +191,9 @@ let battleActive  = false;
 
 const CHARS  = ["Himeko", "Seele"];
 const ENEMIES = ["Slime", "Boss"];
-// === ここから追加 ===
-window.Module = window.Module || {};
-Object.assign(window.Module, {
+// === ここから修正 ===
+// index.js (Emscripten生成物) が読み込まれる前に Module を定義します
+window.Module = {
     onRuntimeInitialized: function() {
         addLog("シミュレーター起動", "info");
         // ボタンを有効化
@@ -203,15 +203,15 @@ Object.assign(window.Module, {
         buildCharList();
         buildEnemyList();
     },
+    // print や printErr を直接設定します
     print: function(text) {
         addLog(text, "info");
     },
     printErr: function(text) {
         console.error(text);
     }
-});
-// === ここまで追加 ===
-
+};
+// === ここまで修正 ===
 
 // ===== 画面切り替え =====
 function showScreen(id){
