@@ -49,7 +49,7 @@ const char* getBattleState(){
            << "\"ep\":"    << (int)c->status.CurrentEP << ","
            << "\"maxEp\":" << (int)c->status.MaxEP << ","
            << "\"sp\":"    << sim.SkillPoints << "," 
-           << "\"atk\":"    << c->status.Atk // ★ここに追加
+           << "\"atk\":"    << c->status.Atk << ","
            // ★ここから下を追加していきます
             << "\"def\":"   << c->status.Def << ","
             << "\"spd\":"   << c->status.Spd << ","
