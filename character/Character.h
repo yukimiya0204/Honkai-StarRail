@@ -38,10 +38,10 @@ public:
     //生死判定
     bool isAlive();
     //バフ後のステータス再計算
-    void Status_Atk_calc(); // ステータス管理：攻撃力（バフ）計算
-    void Status_Def_calc(); // ステータス管理：防御力（バフ）計算
-    void Status_Hp_calc();  // ステータス管理：HP（バフ/増加）計算
-    void Status_Spd_calc(); // ステータス管理：速度（バフ）計算
+    void Status_Atk_calc(bool isGame); // ステータス管理：攻撃力（バフ）計算
+    void Status_Def_calc(bool isGame); // ステータス管理：防御力（バフ）計算
+    void Status_Hp_calc(bool isGame);  // ステータス管理：HP（バフ/増加）計算
+    void Status_Spd_calc(bool isGame); // ステータス管理：速度（バフ）計算
     //バフ管理
     void addBuff(BuffEntry buff);
     void tickBuffs();          //ターン開始バフ

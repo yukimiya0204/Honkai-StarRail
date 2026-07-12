@@ -75,29 +75,50 @@ bool Character::isAlive(){
 }
 
 
-
-void Character::Status_Atk_calc(){
-    status.AddedAtk = (status.Atk * status.AtkBoost) + status.AtkValue;//ゲーム中の攻撃力増加分
+//isGameのtrueはあまり使わない
+void Character::Status_Atk_calc(bool isGame){
+    if(isGame){
+    status.AddedAtk += (status.Atk * status.AtkBoost) + status.AtkValue;//ゲーム中の攻撃力増加分
     status.RealAtk  = status.Atk + status.AddedAtk;//ゲーム中の攻撃力合計
-
+    }else{
+    status.AddedAtk = status.AddedAtk + status.AtkValue;//ゲーム中の攻撃力増加分
+    status.RealAtk  = status.Atk + status.AddedAtk;//ゲーム中の攻撃力合計
+    }
 }
 
-void Character::Status_Def_calc() {
-    status.AddedDef = (status.Def * status.DefBoost) + status.DefValue; // ゲーム中の防御力増加分
-    status.RealDef = status.Def + status.AddedDef;                      // ゲーム中の防御力合計
+
+//756 + 26
+void Character::Status_Hp_calc(bool isGame) {
+    if(isGame){
+    status.AddedHp += (status.Hp * status.HpBoost); // HP増加分
+    status.MaxHp += status.Hp + status.AddedHp;    // 最大HPに加算
+    status.CurrentHp =  status.MaxHp;     // 現在HPに加算
+    }else{
+    status.AddedHp = status.AddedHp + status.HpValue; // HP増加分
+    status.MaxHp = status.Hp + status.AddedHp;    // 最大HPに加算
+    status.CurrentHp =  status.MaxHp;     // 現在HPに加算
+    }
 }
 
-void Character::Status_Hp_calc() {
-    status.AddedHp = status.Hp * status.HpBoost;                        // HP増加分
-    status.MaxHp = status.Hp + (status.AddedHp + status.HpValue);                                     // 最大HPに加算
-    status.CurrentHp =  status.MaxHp;                                 // 現在HPに加算
+void Character::Status_Def_calc(bool isGame) {
+    if (isGame) {
+        status.AddedDef = (status.Def * status.DefBoost) + status.DefValue; // ゲーム中の防御力増加分
+        status.RealDef = status.Def + status.AddedDef;                      // ゲーム中の防御力合計
+    } else {
+        status.AddedDef = status.AddedDef + status.DefValue;               // ゲーム中の防御力増加分
+        status.RealDef = status.Def + status.AddedDef;                     // ゲーム中の防御力合計
+    }
 }
 
-void Character::Status_Spd_calc() {
-    status.AddedSpd = status.Spd * status.SpdBoost;                     // ゲーム中の速度増加分
-    status.RealSpd = status.Spd + status.AddedSpd + status.SpdValue;                      // ゲーム中の速度合計
+void Character::Status_Spd_calc(bool isGame) {
+    if (isGame) {
+        status.AddedSpd = (status.Spd * status.SpdBoost) + status.SpdValue; // ゲーム中の速度増加分
+        status.RealSpd = status.Spd + status.AddedSpd;                      // ゲーム中の速度合計
+    } else {
+        status.AddedSpd = status.AddedSpd + status.SpdValue;               // ゲーム中の速度増加分
+        status.RealSpd = status.Spd + status.AddedSpd;                     // ゲーム中の速度合計
+    }
 }
-
 //------------------------------------
 //ステータスバフ・デバフ処理
 //-----------------------------------

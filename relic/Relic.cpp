@@ -30,7 +30,7 @@ static void applyStatusValue(Status* s, SubStatusType type, float value, const S
             s->HpValue += (int)value;
             break;
         case SUBSTAT_HP_PERCENT:
-            s->AddedHp += (int)(baseStatus->MaxHp * value);
+            s->AddedHp += (int)(baseStatus->Hp * value);
             break;
         case SUBSTAT_ATK_FLAT:
             s->AtkValue += (int)value;
