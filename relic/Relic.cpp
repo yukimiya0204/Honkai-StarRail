@@ -85,9 +85,9 @@ Status Relic_toStatus(const Relic* r, const Status* baseStatus){
 
     for(int i = 0; i < r->subStatusCount; i++){
         applyStatusValue(&s, r->subStatus[i].type, r->subStatus[i].value, baseStatus);
-        printf("in for loop[addedAtk] addedAtk=%d\n", baseStatus->AddedAtk);
+        printf("in for loop[addedAtk] addedAtk=%d\n", s.AddedAtk);
     }
-    printf("[Relic_toStatus]適用後 addedAtk=%d\n", baseStatus->AddedAtk);
+    printf("[Relic_toStatus]適用後 addedAtk=%d\n", s.AddedAtk);
     return s;
 }
 
