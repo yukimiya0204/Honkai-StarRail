@@ -5,6 +5,7 @@
 #include "Character.h"
 #include "../common/DoTCalc.h"
 #include "../loader/JsonLoader.h"
+#include "../battle/BattleContext.h"
 
 
 

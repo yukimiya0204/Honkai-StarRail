@@ -115,6 +115,16 @@ void ActionPoints::removeUnit(void* targetUnit){
     }
 }
 
+// ActionPoints.cpp
+void ActionPoints::ActionPoint_reset_byCharacter(Character* c){
+    for(auto& u : units){
+        if(u.isCharacter && u.unit == (void*)c){
+            u.ActionPoints = 0;
+            return;
+        }
+    }
+}
+
 
 
 

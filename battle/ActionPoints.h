@@ -41,7 +41,8 @@ public:
     void ActionPoint_reset(TurnUnit* unit);   
 
     void removeUnit(void* targetUnit);
-
+    
+    void ActionPoint_reset_byCharacter(Character* c);
     std::vector<TurnUnit>units;
 
    

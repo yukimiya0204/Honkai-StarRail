@@ -387,26 +387,61 @@ function updateBattleUI(){
 }
 
 // ===== 行動 =====
+// ===== 通常攻撃 =====
 function doAttack(){
     const name = getCharName();
-    Module._doBasicAttack(currentChar, selectedEnemyIndex);
+    const result = Module._doBasicAttack(currentChar, selectedEnemyIndex);
     addLog(`[${name}] 通常攻撃`, "info");
+    handleResult(result);
     updateBattleUI();
 }
 
+// ===== スキル =====
 function doSkill(){
     const name = getCharName();
-    Module._doSkill(currentChar, selectedEnemyIndex);
+    const result = Module._doSkill(currentChar, selectedEnemyIndex);
     addLog(`[${name}] スキル`, "skill");
+    handleResult(result);
     updateBattleUI();
 }
 
+// ===== 奥義 =====
 function doUltimate(){
     const name = getCharName();
-    Module._doUltimate(currentChar);
+    const result = Module._doUltimate(currentChar);
     addLog(`[${name}] 奥義`, "ult");
+    // 奥義はターンを消費しないので戦闘継続
     updateBattleUI();
 }
+
+// ===== 戦闘開始 =====
+function startBattle(){
+    battleActive = true;
+    selectedEnemyIndex = 0;
+    document.getElementById("result-msg").textContent = "";
+    enableButtons();
+    showScreen("screen-battle");
+    addLog("⚔️ 戦闘開始！", "win");
+    Module._startBattleLoop();   // ← 追加
+    updateBattleUI();
+}
+
+// ===== 勝敗処理 =====
+function handleResult(result){
+    if(result === 1){
+        document.getElementById("result-msg").textContent = "🎉 勝利！";
+        document.getElementById("result-msg").style.color = "#4caf50";
+        disableButtons();
+        addLog("🎉 勝利！", "win");
+    } else if(result === 2){
+        document.getElementById("result-msg").textContent = "💀 敗北...";
+        document.getElementById("result-msg").style.color = "#f44336";
+        disableButtons();
+        addLog("💀 敗北...", "lose");
+    }
+}
+
+
 
 // ===== リセット =====
 function resetGame(){

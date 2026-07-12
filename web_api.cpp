@@ -13,6 +13,7 @@ static std::vector<Character*> party;
 static std::vector<Enemy*>     enemies;
 static BattleSimulator         sim;
 static ActionPoints            ap;
+BattleContext context(party, enemies);
 
 extern "C" {
 
@@ -67,38 +68,119 @@ const char* getBattleState(){
     result = ss.str();
     return result.c_str();
 }
+// web_api.cpp
 
+// ===== ターンを進めて次の味方ターンまで自動進行 =====
+// 戻り値: 0=継続 1=勝利 2=敗北
+static int advanceUntilPlayerTurn(){
+    const int MAX_AUTO_TURNS = 100;
+
+    for(int i = 0; i < MAX_AUTO_TURNS; i++){
+
+        // 勝敗チェック
+        if(enemies.empty()) return 1;
+        bool allDead = true;
+        for(auto& c : party){
+            if(c->isAlive()){ allDead = false; break; }
+        }
+        if(allDead) return 2;
+
+        // ActionPoints を進める
+        ap.ActionPoints_plus();
+        ap.ActionValue_calc();
+        TurnUnit* next = ap.getNext();
+        if(!next) continue;
+
+        if(next->isCharacter){
+            // 味方のターン → プレイヤーに返す
+            return 0;
+        } else {
+            // 敵のターン → 自動で行動
+            Enemy* e = (Enemy*)next->unit;
+            if(e->isAlive()){
+                e->act(party, enemies);
+            }
+
+            // 敵行動後にバフ処理
+            e->tickBuffs(context);
+
+            // 倒された味方をチェック
+            for(int j = (int)party.size() - 1; j >= 0; j--){
+                if(!party[j]->isAlive()){
+                    printf("[%s] 戦闘不能\n", party[j]->name.c_str());
+                }
+            }
+
+            // ActionPoints をリセット
+            ap.ActionPoint_reset(next);
+        }
+    }
+    return 0;
+}
+
+// ===== 戦闘初期化（ActionPointsの最初のターンを進める）=====
 EMSCRIPTEN_KEEPALIVE
-void doBasicAttack(int charIndex, int enemyIndex){
-    if(charIndex  < 0 || charIndex  >= (int)party.size())   return;
-    if(enemyIndex < 0 || enemyIndex >= (int)enemies.size()) return;
+void startBattleLoop(){
+    // 最初の味方ターンまで進める
+    ap.ActionPoints_plus();
+    ap.ActionValue_calc();
+}
+
+// ===== 通常攻撃 =====
+EMSCRIPTEN_KEEPALIVE
+int doBasicAttack(int charIndex, int enemyIndex){
+    if(charIndex  < 0 || charIndex  >= (int)party.size())   return 0;
+    if(enemyIndex < 0 || enemyIndex >= (int)enemies.size()) return 0;
 
     Character* c = party[charIndex];
+
+    // キャラの行動
     sim.ProcessCharacter(c, 'q', enemyIndex, enemies);
     sim.removeDeadEnemy(enemies, ap);
+
+    // ActionPoints をリセットして次のターンへ
+    // ※ 味方のTurnUnitを探してリセット
+    ap.ActionPoint_reset_byCharacter(c);
+    ap.ActionPoints_plus();
+    ap.ActionValue_calc();
+
+    // 敵のターンを自動処理して次の味方ターンまで進める
+    return advanceUntilPlayerTurn();
 }
 
+// ===== スキル =====
 EMSCRIPTEN_KEEPALIVE
-void doSkill(int charIndex, int enemyIndex){
-    if(charIndex  < 0 || charIndex  >= (int)party.size())   return;
-    if(enemyIndex < 0 || enemyIndex >= (int)enemies.size()) return;
-    if(!sim.canUseSkill()) return;
+int doSkill(int charIndex, int enemyIndex){
+    if(charIndex  < 0 || charIndex  >= (int)party.size())   return 0;
+    if(enemyIndex < 0 || enemyIndex >= (int)enemies.size()) return 0;
+    if(!sim.canUseSkill()) return 0;
 
     Character* c = party[charIndex];
+
     sim.ProcessCharacter(c, 'e', enemyIndex, enemies);
     sim.removeDeadEnemy(enemies, ap);
+
+    ap.ActionPoint_reset_byCharacter(c);
+    ap.ActionPoints_plus();
+    ap.ActionValue_calc();
+
+    return advanceUntilPlayerTurn();
 }
 
+// ===== 奥義 =====
 EMSCRIPTEN_KEEPALIVE
-void doUltimate(int charIndex){
-    if(charIndex < 0 || charIndex >= (int)party.size()) return;
+int doUltimate(int charIndex){
+    if(charIndex < 0 || charIndex >= (int)party.size()) return 0;
     Character* c = party[charIndex];
-    if(c->canUseUltimate()){
-        c->useUltimate(enemies);
-        sim.removeDeadEnemy(enemies, ap);
-    }
-}
+    if(!c->canUseUltimate()) return 0;
 
+    c->useUltimate(enemies);
+    sim.removeDeadEnemy(enemies, ap);
+
+    // 奥義はターンを消費しない（割り込み）ので ActionPoint_reset しない
+
+    return advanceUntilPlayerTurn();
+}
 EMSCRIPTEN_KEEPALIVE
 int checkBattleResult(){
     if(enemies.empty()) return 1;

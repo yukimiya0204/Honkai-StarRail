@@ -1,4 +1,6 @@
 #include "BattleContext.h"
+#include "../character/Character.h"
+#include "../enemy/Enemy.h"
 
 Character* BattleContext::getCharacterById(Unit_ID id) const {
     for(auto* c : party) { // メンバ変数の party を使用

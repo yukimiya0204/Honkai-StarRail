@@ -5,10 +5,10 @@
 
 
 #include "../lightcone/LightCone.h"
-#include "../battle/BattleContext.h"
+
 
 class Enemy;
-
+class BattleContext;
 
 class Character{
 public:

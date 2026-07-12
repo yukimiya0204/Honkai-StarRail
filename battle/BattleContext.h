@@ -1,7 +1,11 @@
 #pragma once
 #include <vector>
-#include "../character/Character.h"
-#include "../enemy/Enemy.h"
+#include "../common/Types.h"
+
+class Character;
+class Enemy;
+struct Status;
+
 
 class BattleContext {
 public:
