@@ -69,8 +69,8 @@ Character* CharacterFactory::create(const std::string& name) {
     c->Status_Hp_calc();
     c->Status_Spd_calc();
 
-     printf("[DEBUG] 代入後 Hp=%d Atk=%d Def=%d Spd=%d EP=%.1f Level=%d\n\n",
-    c->status.Hp, c->status.Atk, c->status.Def, c->status.Spd, c->status.MaxEP, c->status.Level);
+     printf("[DEBUG] 代入後 Hp=%d Atk=%d addedAtk=%d Def=%d Spd=%d EP=%.1f Level=%d\n\n",
+    c->status.Hp, c->status.Atk,c->status.AddedAtk, c->status.Def, c->status.Spd, c->status.MaxEP, c->status.Level);
 
 
     printf("基礎ステ%d : 追加ステ%d : 追加後ステ%d\n", c->status.Atk, c->status.AddedAtk, c->status.RealAtk);
