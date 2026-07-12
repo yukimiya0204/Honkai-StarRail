@@ -63,14 +63,17 @@ Character* CharacterFactory::create(const std::string& name) {
         }
         relicSet.apply(c);   // ステータスに反映
     }
+    
+    c->Status_Atk_calc();
+    c->Status_Def_calc();
+    c->Status_Hp_calc();
+    c->Status_Spd_calc();
 
      printf("[DEBUG] 代入後 Hp=%d Atk=%d Def=%d Spd=%d EP=%.1f Level=%d\n\n",
     c->status.Hp, c->status.Atk, c->status.Def, c->status.Spd, c->status.MaxEP, c->status.Level);
 
-    c->Status_Atk_calc();
 
     printf("基礎ステ%d : 追加ステ%d : 追加後ステ%d\n", c->status.Atk, c->status.AddedAtk, c->status.RealAtk);
-
 
       // ★デバッグ：Statusに代入された後の値を出力 [CharacterFactory.cpp]からの呼び出し
     printf("[DEBUG] 代入後 MaxHp=%d Atk=%d Def=%d Spd=%d CritRate=%5f,CritDmg=%5f, MaxEP=%.1f\n",
@@ -81,10 +84,7 @@ Character* CharacterFactory::create(const std::string& name) {
     
     printf("[CharacterFactory] %s を生成しました\n",
         name.c_str());
-    c->Status_Atk_calc();
-    c->Status_Def_calc();
-    c->Status_Hp_calc();
-    c->Status_Spd_calc();
+  
     return c;
 }
 
