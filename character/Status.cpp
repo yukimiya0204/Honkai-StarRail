@@ -37,12 +37,12 @@ Status Status_init(){
     
 
     s.CritRate   = 0.05f;
-    s.CritDmg    = 1.50f;
+    s.CritDmg    = 0.50f;
 
     s.BreakEff = 0.0f;
     s.HealingBoost = 0.0f;
     
-    s.EnergyRegene = 0.0f;
+    s.EnergyRegene = 1.0f;
     s.EffectHit = 0.0f;
     s.EffectRes = 0.0f;
     s.Elation = 0.0f;
@@ -129,8 +129,8 @@ Status Status_zero(void){
     s = Status_init();
 
     s.CritRate = 0.0f;   // ← 0.05fではなく0.0f
-    s.CritDmg  = 0.0f;   // ← 1.50fではなく0.0f
-
+    s.CritDmg  = 0.0f;   // ← 0.50fではなく0.0f
+    s.EnergyRegene = 0.0f; // <-1.0fではなく0.0f 
     return s;
 }
 
@@ -151,7 +151,6 @@ Status Status_add(Status a, Status b){
 
     result.BreakEff = a.BreakEff + b.BreakEff;
     result.HealingBoost = a.HealingBoost + b.HealingBoost;
-    result.AtkBoost = a.AtkBoost + b.AtkBoost;
     result.EnergyRegene = a.EnergyRegene + b.EnergyRegene;
     result.EffectHit = a.EffectHit + b.EffectHit;
     result.EffectRes = a.EffectRes + b.EffectRes;
@@ -185,6 +184,11 @@ Status Status_add(Status a, Status b){
     result.RealSpd = a.RealSpd + b.RealSpd;
 
     result.AtkValue = a.AtkValue + b.AtkValue;
+    result.DefValue = a.DefValue + b.DefValue;
+    result.HpValue = a.HpValue + b.HpValue;
+    result.SpdValue = a.SpdValue + b.SpdValue;
+
+    result.AtkBoost = a.AtkBoost + b.AtkBoost;
     result.DefBoost = a.DefBoost + b.DefBoost;
     result.HpBoost = a.HpBoost + b.HpBoost;
     result.SpdBoost = a.SpdBoost + b.SpdBoost;
