@@ -31,7 +31,7 @@ float Damage::DamageCalc_critMultiplier(float critRate, float critDmg){
     
     if(roll < critRate){
         printf("会心！！\n");    
-        return critDmg;
+        return  1.0f + critDmg;
     }
     return 1.0f;
 }
