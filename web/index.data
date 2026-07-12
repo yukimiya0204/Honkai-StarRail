@@ -25,7 +25,7 @@
     }
 }{
     "Slime": {
-        "MaxHp"    : 20000,
+        "Hp"    : 20000,
         "level"    : 100,
         "Atk"      : 200,
         "Def"      : 100,
@@ -35,11 +35,11 @@
     
     },
      "Boss": {
-        "maxHp"        : 5000,
+        "Hp"        : 5000,
         "level"        : 80,
-        "atk"          : 400,
-        "def"          : 200,
-        "spd"          : 60,
+        "Atk"          : 400,
+        "Def"          : 200,
+        "Spd"          : 60,
         "toughness"    : 120,
         "weakElements" : ["FIRE", "QUANTUM"]
     }
