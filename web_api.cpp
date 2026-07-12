@@ -118,13 +118,18 @@ const char* getBattleState(){
         Enemy* e = enemies[i];
         if(i > 0) ss << ",";
         ss << "{"
-           << "\"name\":\"" << e->name << "\","
-           << "\"hp\":"         << e->status.Hp << ","
-           << "\"currentHp\":"         << e->status.CurrentHp << ","
-           << "\"maxHp\":"         << e->status.MaxHp << ","
-           << "\"toughness\":"  << e->status.Toughness << ","
-           << "\"maxToughness\":" << e->status.MaxToughness
-           << "}";
+            //名前
+            << "\"name\":\"" << e->name << "\","
+            //Hp
+            << "\"hp\":"         << e->status.Hp << ","
+            << "\"currentHp\":"         << e->status.CurrentHp << ","
+            << "\"maxHp\":"         << e->status.MaxHp << ","
+            //レベル
+            << "\"level\":"         << e->status.Level << ","
+            //靭性
+            << "\"toughness\":"  << e->status.Toughness << ","
+            << "\"maxToughness\":" << e->status.MaxToughness
+            << "}";
     }
     ss << "]}";
 

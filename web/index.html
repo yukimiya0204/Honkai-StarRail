@@ -121,11 +121,20 @@
 
 <!-- ===== 画面1：キャラ選択 ===== -->
 <div id="screen-char" class="screen active">
-    <h3>キャラクターを選択</h3>
-    <div class="card-row" id="char-list"></div>
+    <h3>パーティ編成 (最大4人)</h3>
+    <div class="card-row" id="party-slots">
+        <!-- JSで4つのスロットを生成します -->
+    </div>
     <div class="btn-row">
         <button class="btn-gold" onclick="goToEnemySelect()">次へ →</button>
     </div>
+</div>
+
+<!-- キャラクター選択用のポップアップ（モーダル） -->
+<div id="char-selection-modal" class="screen">
+    <h3>キャラクターを選択</h3>
+    <div class="card-row" id="available-chars"></div>
+    <button class="btn-blue" onclick="closeModal()">戻る</button>
 </div>
 
 <!-- ===== 画面2：敵選択 ===== -->
@@ -188,6 +197,8 @@ let selectedEnemy = "Slime";
 let selectedEnemyIndex = 0;
 let currentChar   = 0;
 let battleActive  = false;
+let partySlots = [null, null, null, null];
+let activeSlotIndex = 0;
 
 const CHARS  = ["Himeko", "Seele"];
 const ENEMIES = ["Slime", "Boss"];
@@ -213,6 +224,45 @@ window.Module.printErr = function(text) {
     console.error(text);
 };
 // === ここまで修正 ===
+
+// ★ここから追加
+function renderPartySlots() {
+    const div = document.getElementById("party-slots");
+    if (!div) return;
+    div.innerHTML = "";
+    partySlots.forEach((charName, index) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `<b>${charName || "空き"}</b>`;
+        card.onclick = () => {
+            activeSlotIndex = index;
+            showScreen("char-selection-modal");
+            renderAvailableChars();
+        };
+        div.appendChild(card);
+    });
+}
+
+function renderAvailableChars() {
+    const div = document.getElementById("available-chars");
+    div.innerHTML = "";
+    CHARS.forEach(name => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `<b>${name}</b>`;
+        card.onclick = () => {
+            partySlots[activeSlotIndex] = name;
+            showScreen("screen-char");
+            renderPartySlots();
+        };
+        div.appendChild(card);
+    });
+}
+
+function closeModal() {
+    showScreen("screen-char");
+}
+// ★ここまで追加
 
 // ===== 画面切り替え =====
 function showScreen(id){
@@ -338,6 +388,7 @@ function renderStatusPreview(state){
         html += `<div class="card">
             <b>${e.name}</b>
             <div>HP: ${e.hp} </div>
+            <div>Level: ${e.level} </div>
             <div>靭性: ${e.toughness} / ${e.maxToughness}</div>
         </div>`;
     });
