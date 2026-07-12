@@ -32,7 +32,7 @@ LightCone LightConeJson::loadLightCone(
         data.rank  = item.value("rank",  1);
         data.level = item.value("level", 80);
 
-        data.baseStatus.MaxHp   = item.value("MaxHp", 0);
+        data.baseStatus.Hp   = item.value("Hp", 0);
         data.baseStatus.CurrentHp = data.baseStatus.MaxHp;
         data.baseStatus.Atk     = item.value("Atk",   0);
         data.baseStatus.Def     = item.value("Def",   0);

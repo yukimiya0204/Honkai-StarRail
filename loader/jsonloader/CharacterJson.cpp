@@ -35,8 +35,7 @@ Status CharacterJson::loadCharacterStatus(const std::string& name) {
 
     // ステータスを読み込む
     const json& data = j[name];
-    s.MaxHp     = data.value("MaxHp",    0);
-    s.CurrentHp = s.MaxHp;
+    s.Hp     = data.value("Hp",    0);
     s.Level     = data.value("level",    1);
     s.Atk       = data.value("Atk",      0);
     s.Def       = data.value("Def",      0);
@@ -85,8 +84,7 @@ Status CharacterJson::loadEnemyStatus(const std::string& name) {
     }
 
     const json& data = j[name];
-    s.MaxHp        = data.value("MaxHp",     0);
-    s.CurrentHp    = s.MaxHp;
+    s.Hp        = data.value("Hp",     0);
     s.Level        = data.value("level",    1);
     s.Atk          = data.value("Atk",       0);
     s.Def          = data.value("Def",       0);

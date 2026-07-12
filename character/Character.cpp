@@ -89,8 +89,8 @@ void Character::Status_Def_calc() {
 
 void Character::Status_Hp_calc() {
     status.AddedHp = status.Hp * status.HpBoost;                        // HP増加分
-    status.MaxHp += status.AddedHp + status.HpValue;                                     // 最大HPに加算
-    status.CurrentHp += status.AddedHp;                                 // 現在HPに加算
+    status.MaxHp = status.Hp + (status.AddedHp + status.HpValue);                                     // 最大HPに加算
+    status.CurrentHp =  status.MaxHp;                                 // 現在HPに加算
 }
 
 void Character::Status_Spd_calc() {
