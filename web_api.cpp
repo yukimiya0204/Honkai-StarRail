@@ -53,6 +53,8 @@ const char* getBattleState(){
             << "\"hpValue\":"    << c->status.HpValue << ","
             << "\"sp\":"    << sim.SkillPoints << "," 
             << "\"atk\":"    << c->status.Atk << ","
+            << "\"addedAtkGame\":" << c->status.AddedAtkGame << ","
+            << "\"addedAtkNotGame\":" << c->status.AddedAtkNotGame << ","
             << "\"addedAtk\":"    << c->status.AddedAtk << ","
             << "\"realAtk\":"    << c->status.RealAtk << ","
             << "\"atkValue\":"    << c->status.AtkValue << ","
