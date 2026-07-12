@@ -78,7 +78,7 @@ Character* CharacterFactory::create(const std::string& name) {
     c->status.Hp, c->status.Atk,c->status.AddedAtk, c->status.AddedAtkNotGame, c->status.Def, c->status.Spd, c->status.MaxEP, c->status.Level);
 
 
-    printf("基礎ステ%d : 追加ステ%d : 追加後ステ%d\n", c->status.Atk, c->status.AddedAtk, c->status.RealAtk);
+    printf("基礎ステ%d : 追加ステ%d : 追加後ステ%d\n", c->status.Atk, c->status.AddedAtkNotGame, c->status.RealAtk);
 
       // ★デバッグ：Statusに代入された後の値を出力 [CharacterFactory.cpp]からの呼び出し
     printf("[DEBUG] 代入後 MaxHp=%d Atk=%d Def=%d Spd=%d CritRate=%5f,CritDmg=%5f, MaxEP=%.1f\n",
