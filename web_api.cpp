@@ -94,7 +94,7 @@ const char* getBattleState(){
             << "\"effectRes\":" << (c->status.EffectRes * 100.0f) << ","
             //愉悦度
             << "\"elation\":" << (c->status.Elation * 100.0f) << ","
-            
+
             << "\"fire_Dmg_Boost\":" << (c->status.Fire_DMG_Boost * 100.0f) << ","
             << "\"ice_Dmg_Boost\":" << (c->status.Ice_DMG_Boost * 100.0f) << ","
             << "\"lightning_Dmg_Boost\":" << (c->status.Lightning_DMG_Boost * 100.0f) << ","
@@ -119,8 +119,7 @@ const char* getBattleState(){
         if(i > 0) ss << ",";
         ss << "{"
            << "\"name\":\"" << e->name << "\","
-           << "\"hp\":"         << e->status.CurrentHp << ","
-           << "\"maxHp\":"      << e->status.MaxHp << ","
+           << "\"hp\":"         << e->status.Hp << ","
            << "\"toughness\":"  << e->status.Toughness << ","
            << "\"maxToughness\":" << e->status.MaxToughness
            << "}";
