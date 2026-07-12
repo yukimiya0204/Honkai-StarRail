@@ -61,21 +61,21 @@ Character* CharacterFactory::create(const std::string& name) {
         for (const Relic& r : relics) {
             relicSet.equip(r.slot, r);
         }
-        printf("[ca]addedAtk=%d\n", c->status.AddedAtk);
+        printf("[ca]addedAtkNotGame=%d\n", c->status.AddedAtkNotGame);
         relicSet.apply(c);   // ステータスに反映
-        printf("[cb]addedAtk=%d\n", c->status.AddedAtk);
+        printf("[cb]addedAtkNotGame=%d\n", c->status.AddedAtkNotGame);
     }
-    printf("[cc]addedAtk=%d\n", c->status.AddedAtk);
+    printf("[cc]addedAtkNotGame=%d\n", c->status.AddedAtkNotGame);
     
     
     c->Status_Atk_calc(false);
-    printf("[cd]addedAtk=%d\n", c->status.AddedAtk);
+    printf("[cd]addedAtkNotGame=%d\n", c->status.AddedAtkNotGame);
     c->Status_Def_calc(false);
     c->Status_Hp_calc(false);
     c->Status_Spd_calc(false);
 
-     printf("[DEBUG] 代入後 Hp=%d Atk=%d addedAtk=%d Def=%d Spd=%d EP=%.1f Level=%d\n\n",
-    c->status.Hp, c->status.Atk,c->status.AddedAtk, c->status.Def, c->status.Spd, c->status.MaxEP, c->status.Level);
+     printf("[DEBUG] 代入後 Hp=%d Atk=%d addedAtk=%d NotGame=%d Def=%d Spd=%d EP=%.1f Level=%d\n\n",
+    c->status.Hp, c->status.Atk,c->status.AddedAtk, c->status.AddedAtkNotGame, c->status.Def, c->status.Spd, c->status.MaxEP, c->status.Level);
 
 
     printf("基礎ステ%d : 追加ステ%d : 追加後ステ%d\n", c->status.Atk, c->status.AddedAtk, c->status.RealAtk);
