@@ -12,9 +12,17 @@ typedef struct{
     int Spd;
 
     int AddedHp;
-    int AddedAtk;
+    int AddedAtkNotGame;
     int AddedDef;
     int AddedSpd;
+    int AddedHpNotGame;
+    int AddedAtkNotGame;
+    int AddedDefNotGame;
+    int AddedSpdNotGame;
+    int AddedHpGame;
+    int AddedAtkGame;
+    int AddedDefGame;
+    int AddedSpdGame;
     
     int RealAtk;
     int RealDef;

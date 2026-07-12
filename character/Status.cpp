@@ -15,9 +15,19 @@ Status Status_init(){
     s.Spd = 0;
 
     s.AddedHp = 0;
-    s.AddedAtk = 0;
+    s.AddedAtkNotGame = 0;
     s.AddedDef = 0;
     s.AddedSpd = 0;
+
+    s.AddedHpNotGame = 0;
+    s.AddedAtkNotGame = 0;
+    s.AddedDefNotGame = 0;
+    s.AddedSpdNotGame = 0;
+    s.AddedHpGame = 0;
+    s.AddedAtkGame = 0;
+    s.AddedDefGame = 0;
+    s.AddedSpdGame = 0;
+
     
 
     s.RealAtk = 0;
@@ -152,13 +162,23 @@ Status Status_add(Status a, Status b){
     result.MaxEP = a.MaxEP + b.MaxEP;
     result.CurrentEP = a.CurrentEP + b.CurrentEP;
     result.AbleEP = a.AbleEP + b.AbleEP;
-    
+
     result.Hp = a.Hp + b.Hp;
 
     result.AddedHp = a.AddedHp + b.AddedHp;
-    result.AddedAtk = a.AddedAtk + b.AddedAtk;
+    result.AddedAtkNotGame = a.AddedAtkNotGame + b.AddedAtkNotGame;
     result.AddedDef = a.AddedDef + b.AddedDef;
     result.AddedSpd = a.AddedSpd + b.AddedSpd;
+
+    result.AddedHpNotGame = a.AddedHpNotGame + b.AddedHpNotGame;
+    result.AddedAtkNotGame = a.AddedAtkNotGame + b.AddedAtkNotGame;
+    result.AddedDefNotGame = a.AddedDefNotGame + b.AddedDefNotGame;
+    result.AddedSpdNotGame = a.AddedSpdNotGame + b.AddedSpdNotGame;
+
+    result.AddedHpGame = a.AddedHpGame + b.AddedHpGame;
+    result.AddedAtkGame = a.AddedAtkGame + b.AddedAtkGame;
+    result.AddedDefGame = a.AddedDefGame + b.AddedDefGame;
+    result.AddedSpdGame = a.AddedSpdGame + b.AddedSpdGame;
 
     result.RealAtk = a.RealAtk + b.RealAtk;
     result.RealDef = a.RealDef + b.RealDef;

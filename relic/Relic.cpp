@@ -30,20 +30,20 @@ static void applyStatusValue(Status* s, SubStatusType type, float value, const S
             s->HpValue += (int)value;
             break;
         case SUBSTAT_HP_PERCENT:
-            s->AddedHp += (int)(baseStatus->Hp * value);
+            s->AddedHpNotGame += (int)(baseStatus->Hp * value);
             break;
         case SUBSTAT_ATK_FLAT:
             s->AtkValue += (int)value;
             break;
         case SUBSTAT_ATK_PERCENT:
-            s->AddedAtk += (int)(baseStatus->Atk * value);
-            printf("[substat]%d\n", s->AddedAtk);
+            s->AddedAtkNotGame += (int)(baseStatus->Atk * value);
+            printf("[substat]%d\n", s->AddedAtkNotGame);
             break;
         case SUBSTAT_DEF_FLAT:
             s->DefValue += (int)value;
             break;
         case SUBSTAT_DEF_PERCENT:
-            s->AddedDef += (int)(baseStatus->Def * value);
+            s->AddedDefNotGame += (int)(baseStatus->Def * value);
             break;
         case SUBSTAT_SPD:
             s->SpdValue += (int)value;
@@ -85,9 +85,9 @@ Status Relic_toStatus(const Relic* r, const Status* baseStatus){
 
     for(int i = 0; i < r->subStatusCount; i++){
         applyStatusValue(&s, r->subStatus[i].type, r->subStatus[i].value, baseStatus);
-        printf("in for loop[addedAtk] addedAtk=%d\n", s.AddedAtk);
+        printf("in for loop[addedAtk] addedAtk=%d\n", s.AddedAtkNotGame);
     }
-    printf("[Relic_toStatus]適用後 addedAtk=%d\n", s.AddedAtk);
+    printf("[Relic_toStatus]適用後 addedAtk=%d\n", s.AddedAtkNotGame);
     return s;
 }
 

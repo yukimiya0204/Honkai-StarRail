@@ -78,11 +78,12 @@ bool Character::isAlive(){
 //isGameのtrueはあまり使わない
 void Character::Status_Atk_calc(bool isGame){
     if(isGame){
-    status.AddedAtk += (status.Atk * status.AtkBoost) + status.AtkValue;//ゲーム中の攻撃力増加分
+    status.AddedAtkGame = (status.Atk * status.AtkBoost);
+    status.AddedAtk = status.AddedAtkGame + status.AddedAtkNotGame;//ゲーム中の攻撃力増加分
     status.RealAtk  = status.Atk + status.AddedAtk;//ゲーム中の攻撃力合計
     }else{
-    status.AddedAtk = status.AddedAtk + status.AtkValue;//ゲーム中の攻撃力増加分
-    status.RealAtk  = status.Atk + status.AddedAtk;//ゲーム中の攻撃力合計
+    status.AddedAtkNotGame += status.AtkValue;//ゲーム中の攻撃力増加分
+    status.RealAtk  = status.Atk + status.AddedAtkNotGame;//ゲーム中の攻撃力合計
     }
 }
 
@@ -90,35 +91,39 @@ void Character::Status_Atk_calc(bool isGame){
 //756 + 26
 void Character::Status_Hp_calc(bool isGame) {
     if(isGame){
-    status.AddedHp += (status.Hp * status.HpBoost); // HP増加分
-    status.MaxHp += status.Hp + status.AddedHp;    // 最大HPに加算
+    status.AddedHpGame = (status.Hp * status.HpBoost); // HP増加分
+    status.AddedHp = status.AddedHpGame + status.AddedHpNotGame;
+    status.MaxHp = status.Hp + status.AddedHp;    // 最大HPに加算
     status.CurrentHp =  status.MaxHp;     // 現在HPに加算
     }else{
-    status.AddedHp = status.AddedHp + status.HpValue; // HP増加分
-    status.MaxHp = status.Hp + status.AddedHp;    // 最大HPに加算
+    status.AddedHpNotGame += status.HpValue; // HP増加分
+    status.MaxHp = status.Hp + status.AddedHpNotGame;    // 最大HPに加算
     status.CurrentHp =  status.MaxHp;     // 現在HPに加算
     }
 }
 
 void Character::Status_Def_calc(bool isGame) {
     if (isGame) {
-        status.AddedDef = (status.Def * status.DefBoost) + status.DefValue; // ゲーム中の防御力増加分
-        status.RealDef = status.Def + status.AddedDef;                      // ゲーム中の防御力合計
+        status.AddedDefGame = (status.Def * status.DefBoost);
+        status.AddedDef = status.AddedDefGame + status.AddedDefNotGame; // ゲーム中の防御力増加分
+        status.RealDef = status.Def + status.AddedDef;                  // ゲーム中の防御力合計
     } else {
-        status.AddedDef = status.AddedDef + status.DefValue;               // ゲーム中の防御力増加分
-        status.RealDef = status.Def + status.AddedDef;                     // ゲーム中の防御力合計
+        status.AddedDefNotGame += status.DefValue;                     // ゲーム外での防御力増加分
+        status.RealDef = status.Def + status.AddedDefNotGame;          // ゲーム外での防御力合計
     }
 }
 
 void Character::Status_Spd_calc(bool isGame) {
     if (isGame) {
-        status.AddedSpd = (status.Spd * status.SpdBoost) + status.SpdValue; // ゲーム中の速度増加分
-        status.RealSpd = status.Spd + status.AddedSpd;                      // ゲーム中の速度合計
+        status.AddedSpdGame = (status.Spd * status.SpdBoost);
+        status.AddedSpd = status.AddedSpdGame + status.AddedSpdNotGame; // ゲーム中の速度増加分
+        status.RealSpd = status.Spd + status.AddedSpd;                  // ゲーム中の速度合計
     } else {
-        status.AddedSpd = status.AddedSpd + status.SpdValue;               // ゲーム中の速度増加分
-        status.RealSpd = status.Spd + status.AddedSpd;                     // ゲーム中の速度合計
+        status.AddedSpdNotGame += status.SpdValue;                     // ゲーム外での速度増加分
+        status.RealSpd = status.Spd + status.AddedSpdNotGame;          // ゲーム外での速度合計
     }
 }
+
 //------------------------------------
 //ステータスバフ・デバフ処理
 //-----------------------------------
