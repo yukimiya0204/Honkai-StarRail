@@ -298,12 +298,13 @@ function renderStatusPreview(state){
     state.party.forEach(c => {
         html += `<div class="card">
             <b>${c.name}</b>
+            <b>基礎ステータス<b>
             <div>HP: ${c.hp} / ${c.maxHp}</div>
-            <div>EP: ${c.ep} / ${c.maxEp}</div>
-            <!-- ここに項目を追加できます！ -->
             <div>攻撃力: ${c.atk}</div>
             <div>防御力: ${c.def}</div>
             <div>速度: ${c.spd}</div>
+            <div>EP: ${c.ep} / ${c.maxEp}</div>
+            <!-- ここに項目を追加できます！ -->
             <div>会心率: ${c.critRate.toFixed(1)}%</div>
             <div>会心ダメ: ${c.critDmg.toFixed(1)}%</div>
             <div>EP: ${c.ep} / ${c.maxEp}</div>
