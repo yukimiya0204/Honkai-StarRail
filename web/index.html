@@ -246,6 +246,19 @@ function renderPartySlots() {
 function renderAvailableChars() {
     const div = document.getElementById("available-chars");
     div.innerHTML = "";
+
+    // ★追加：空きにするボタン
+    const emptyCard = document.createElement("div");
+    emptyCard.className = "card";
+    emptyCard.style.backgroundColor = "#555"; // 区別しやすくする
+    emptyCard.innerHTML = `<b>空にする</b>`;
+    emptyCard.onclick = () => {
+        partySlots[activeSlotIndex] = null; // スロットをnullに戻す
+        showScreen("screen-char");
+        renderPartySlots();
+    };
+    div.appendChild(emptyCard);
+
     CHARS.forEach(name => {
         const card = document.createElement("div");
         card.className = "card";
