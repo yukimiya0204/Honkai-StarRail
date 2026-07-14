@@ -170,7 +170,7 @@ static int advanceUntilPlayerTurn(){
             if(c->isAlive()){ allDead = false; break; }
         }
         if(allDead) return 2;
-        printf("check1\n");
+        //printf("check1\n");
         // ActionPoints を進める
         ap.ActionPoints_plus();
         ap.ActionValue_calc();
