@@ -187,7 +187,9 @@ static int advanceUntilPlayerTurn(){
 
         if(next->isCharacter){
             Character* c = (Character*)next->unit;
+            printf("[next->isCharacter] %s\n", c->name.c_str());
             currentActiveIndex = getCharacterIndex(c);
+            printf("[next->isCharacter][getCharacterIndex] %d\n", currentActiveIndex);
             return 0;
         } else {
             // 敵のターン → 自動で行動
