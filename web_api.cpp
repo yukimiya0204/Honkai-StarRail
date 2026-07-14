@@ -17,7 +17,7 @@ BattleContext context(party, enemies);
 extern "C" {
 
 EMSCRIPTEN_KEEPALIVE
-void initBattle(char** charNames, int charCount, char** enemyNames  , int enemyCount){
+void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCount){
     CharacterFactory::destroyParty(party);
     party.clear();
     for(auto& e : enemies) delete e;
@@ -25,11 +25,21 @@ void initBattle(char** charNames, int charCount, char** enemyNames  , int enemyC
 
     // 選択された全員をstd::vectorに入れる
     std::vector<std::string> cNames;
-    for(int i = 0; i < charCount; i++) cNames.push_back(charNames[i]);
+    for(int i = 0; i < charCount; i++) {
+        char* namePtr = charNames[i];
+        if(namePtr != nullptr){
+            cNames.push_back(std::string(namePtr));
+        }
+    }
     party = CharacterFactory::createParty(cNames);
 
     std::vector<std::string> eNames;
-    for(int i = 0; i < enemyCount ; i++) eNames.push_back(enemyNames[i]);
+    for(int i = 0; i < enemyCount ; i++) {
+        char* namePtr = enemyNames[i];
+        if(namePtr != nullptr){
+            eNames.push_back(namePtr);
+        }
+    }
     enemies = CharacterFactory::createEnemyParty(eNames);
 
     for(auto& c : party)   ap.Add_Character(c);

@@ -369,9 +369,13 @@ function goToStatusConfirm(){
         return ptr;
     });
 
+    // ★ここでポインタのリストが正しいか確認
+    console.log("Char Pointers:", charPtrs);
+
     // 2. ポインタの配列をメモリに確保
     const arrayPtr = Module._malloc(charPtrs.length * 4);
     charPtrs.forEach((ptr, i) => {
+        // 32bit整数としてメモリにポインタを書き込む
         Module.setValue(arrayPtr + (i * 4), ptr, 'i32'); // ★ Module.setValue を使用
     });
 
