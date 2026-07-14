@@ -24,6 +24,7 @@ int getCharacterIndex(Character* c){
             return i;
         }
     }
+    printf("[getCharacterIndex] undefined");
     return -1;
 }
 
