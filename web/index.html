@@ -139,16 +139,13 @@
 
 <!-- ===== 画面2：敵選択 ===== -->
 <div id="screen-enemy" class="screen">
-    <h3>敵を選択</h3>
-    <div class="card-row" id="enemy-list"></div>
-    <div class="count-select">
-        <label>敵の数：</label>
-        <input type="number" id="enemy-count" value="1" min="1" max="3">
+    <h3>敵編成 (最大5体)</h3>
+    <div class="card-row" id="enemy-slots">
+        <!-- JSで5つのスロットを生成します -->
     </div>
     <div class="btn-row">
         <button class="btn-blue" onclick="goToCharSelect()">← 戻る</button>
-        <!-- ボタンの例 -->
-        <button id="btn-next" class="btn-gold" onclick="goToStatusConfirm()" disabled>次へ →</button>
+        <button id="btn-next" class="btn-gold" onclick="goToStatusConfirm()">次へ →</button>
     </div>
 </div>
 
@@ -199,6 +196,9 @@ let currentChar   = 0;//パーティの何番目にいるか
 let battleActive  = false;//現在戦闘中かどうか
 let partySlots = [null, null, null, null];//パーティのスロット
 let activeSlotIndex = 0;//現在どのスロットをいじっているか
+let enemySlots = [null, null, null, null, null]; // 敵用スロット（5枠）
+let activeEnemySlotIndex = 0; // 現在選択中の敵スロット
+
 
 const CHARS  = ["Himeko", "Seele"];//ゲームで使えるキャラクター
 const ENEMIES = ["SlimeEnemy", "Boss"];//ゲームで使える敵
@@ -253,6 +253,7 @@ function renderPartySlots() {
     });
 }
 
+
 function renderAvailableChars() {
     const div = document.getElementById("available-chars");
     div.innerHTML = "";
@@ -287,6 +288,56 @@ function closeModal() {
     showScreen("screen-char");
 }
 // ★ここまで追加
+
+
+// ★敵用：スロットのレンダリング
+function renderEnemySlots() {
+    const div = document.getElementById("enemy-slots");
+    div.innerHTML = "";
+    enemySlots.forEach((enemyName, index) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `<b>${enemyName || "空き"}</b>`;
+        card.onclick = () => {
+            activeEnemySlotIndex = index;
+            showScreen("enemy-selection-modal"); // 敵選択用モーダルへ
+            renderAvailableEnemies();
+        };
+        div.appendChild(card);
+    });
+}
+
+// ★敵用：選択可能な敵リストのレンダリング
+function renderAvailableEnemies() {
+    const div = document.getElementById("available-enemies");
+    div.innerHTML = "";
+    
+    // 空にするボタン
+    const emptyCard = document.createElement("div");
+    emptyCard.className = "card";
+    emptyCard.style.backgroundColor = "#555";
+    emptyCard.innerHTML = `<b>空にする</b>`;
+    emptyCard.onclick = () => {
+        enemySlots[activeEnemySlotIndex] = null;
+        renderEnemySlots();
+        showScreen("screen-enemy");
+    };
+    div.appendChild(emptyCard);
+
+    // ENEMIESリストから生成
+    ENEMIES.forEach(name => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `<b>${name}</b>`;
+        card.onclick = () => {
+            enemySlots[activeEnemySlotIndex] = name;
+            renderEnemySlots();
+            showScreen("screen-enemy");
+        };
+        div.appendChild(card);
+    });
+}
+
 
 // ===== 画面切り替え =====
 function showScreen(id){
@@ -355,12 +406,8 @@ function goToStatusConfirm(){
 
     // 1. スロットから選択中（null以外）のリストを作成
     const selectedChars = partySlots.filter(name => name !== null);
-
-    const enemyElements = document.querySelectorAll(".enemy-slot");
-    const selectedEnemies = Array.from(enemyElements)
-        .map(el => el.value)
-        .filter(val => val !== "" && val !== "None"); // 空欄を除外
-
+    const selectedEnemies = enemySlots.filter(name => name !== null);
+    
         // ★ ここでログを出して確認！
     console.log("選択された味方:", selectedChars);
     console.log("選択された敵:", selectedEnemies);
