@@ -17,9 +17,10 @@ BattleContext context(party, enemies);
 
 extern "C" {
 EMSCRIPTEN_KEEPALIVE
-int getChracterIndex(Character* c){
+int getCharacterIndex(Character* c){
     for(int i = 0; i < (int)party.size(); i++){
         if(party[i] == c){
+            printf("[getCharacterIndex] %d\n", i);
             return i;
         }
     }
@@ -186,7 +187,7 @@ static int advanceUntilPlayerTurn(){
 
         if(next->isCharacter){
             Character* c = (Character*)next->unit;
-            currentActiveIndex = getChracterIndex(c);
+            currentActiveIndex = getCharacterIndex(c);
             return 0;
         } else {
             // 敵のターン → 自動で行動
