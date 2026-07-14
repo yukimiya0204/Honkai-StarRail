@@ -62,7 +62,6 @@ const char* getBattleState(){
         ss << "{"
             //名前
             << "\"name\":\"" << c->name << "\","
-            << "\"activeCharIndex\":" << currentActiveIndex << ","
             //HP
             << "\"hp\":"    << c->status.Hp << ","
             << "\"maxHp\":" << c->status.MaxHp << ","
@@ -149,7 +148,8 @@ const char* getBattleState(){
             << "\"maxToughness\":" << e->status.MaxToughness
             << "}";
     }
-    ss << "]}";
+    ss << "],\"activeCharIndex\":" << currentActiveIndex << 
+    "}";
 
     result = ss.str();
     return result.c_str();
