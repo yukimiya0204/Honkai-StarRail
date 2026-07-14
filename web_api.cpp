@@ -228,7 +228,9 @@ void startBattleLoop(){
     // 最初の味方ターンまで進める
     printf("a\n");
     ap.ActionPoints_plus();
+        printf("b\n");
     ap.ActionValue_calc();
+        printf("c\n");
 }
 
 // ===== 通常攻撃 =====
