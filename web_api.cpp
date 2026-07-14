@@ -160,7 +160,7 @@ const char* getBattleState(){
 // 戻り値: 0=継続 1=勝利 2=敗北
 static int advanceUntilPlayerTurn(){
     const int MAX_AUTO_TURNS = 100;
-
+    printf("DEBUG: Entering loop. Party size: %zu, Enemies size: %zu\n", party.size(), enemies.size());
     for(int i = 0; i < MAX_AUTO_TURNS; i++){
 
         // 勝敗チェック
