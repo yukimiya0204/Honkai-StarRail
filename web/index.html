@@ -353,50 +353,57 @@ function goToStatusConfirm(){
 
     if (Module._resetBattle) Module._resetBattle();
 
-    const enemyCount = parseInt(document.getElementById("enemy-count").value) || 1;
+    // 1. スロットから選択中（null以外）のリストを作成
     const selectedChars = partySlots.filter(name => name !== null);
+
+    const enemyElements = document.querySelectorAll(".enemy-slot");
+    const selectedEnemies = Array.from(enemyElements)
+        .map(el => el.value)
+        .filter(val => val !== "" && val !== "None"); // 空欄を除外
+
     
-    if (selectedChars.length === 0) {
-        alert("少なくとも1人のキャラクターを選択してください。");
+   if (selectedChars.length === 0 || selectedEnemies.length === 0) {
+        alert("味方と敵をそれぞれ選択してください。");
         return;
     }
 
-    // 1. 各キャラ名をメモリに確保
-    const charPtrs = selectedChars.map(name => {
-        const len = lengthBytesUTF8(name) + 1;
-        const ptr = Module._malloc(len); // ★ _malloc ではなく Module._malloc を明示
-        stringToUTF8(name, ptr, len);
-        return ptr;
-    });
+// --- 共通化されたメモリ処理 ---
+    const prepareWasmData = (arr) => {
+        // 各文字列のポインタを作成
+        const ptrs = arr.map(name => {
+            const len = lengthBytesUTF8(name) + 1;
+            const ptr = Module._malloc(len);
+            stringToUTF8(name, ptr, len);
+            return ptr;
+        });
+        // ポインタの配列（目次）を作成
+        const arrayPtr = Module._malloc(ptrs.length * 4);
+        ptrs.forEach((ptr, i) => Module.setValue(arrayPtr + (i * 4), ptr, 'i32'));
+        return { ptrs, arrayPtr, count: ptrs.length };
+    };
 
-    // ★ここでポインタのリストが正しいか確認
-    console.log("Char Pointers:", charPtrs);
 
-    // 2. ポインタの配列をメモリに確保
-    const arrayPtr = Module._malloc(charPtrs.length * 4);
-    charPtrs.forEach((ptr, i) => {
-        // 32bit整数としてメモリにポインタを書き込む
-        Module.setValue(arrayPtr + (i * 4), ptr, 'i32'); // ★ Module.setValue を使用
-    });
+    const charData = prepareWasmData(selectedChars);
+    const enemyData = prepareWasmData(selectedEnemies);
 
-    // 3. 敵名の確保
-    const ePtr = allocateString(selectedEnemy);
-
-    // 4. C++側の関数を呼び出し
+    // 3. C++呼び出し
     try {
-        Module._initBattle(arrayPtr, charPtrs.length, ePtr, enemyCount);
+        Module._initBattle(
+            charData.arrayPtr, charData.count, 
+            enemyData.arrayPtr, enemyData.count
+        );
     } catch (e) {
-        console.error("C++呼び出し中にエラー:", e);
+        console.error("C++エラー:", e);
+    } finally {
+        // 4. 全メモリ解放
+        charData.ptrs.forEach(p => Module._free(p));
+        Module._free(charData.arrayPtr);
+        enemyData.ptrs.forEach(p => Module._free(p));
+        Module._free(enemyData.arrayPtr);
     }
 
-    // 5. メモリ解放
-    charPtrs.forEach(p => Module._free(p));
-    Module._free(arrayPtr);
-    Module._free(ePtr);
-
-    // 6. 状態取得
-    const ptr = Module._getBattleState();
-    const state = JSON.parse(Module.UTF8ToString(ptr));
+    // 5. 状態更新
+    const state = JSON.parse(Module.UTF8ToString(Module._getBattleState()));
     renderStatusPreview(state);
     showScreen("screen-status");
 }
