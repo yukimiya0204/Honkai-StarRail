@@ -201,6 +201,10 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
         triggerFollowUp(target, enemies, select);
     }
 
+    target.status.Toughness -= 10;
+    target.status.CurrentHp -= 100;
+    printf("DEBUG: Enemy HP is now %d\n", target.status.CurrentHp); // ★これを追加
+
 }
 
 void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
