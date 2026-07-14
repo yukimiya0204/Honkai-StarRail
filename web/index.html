@@ -544,14 +544,18 @@ function updateBattleUI(){
     const enemyDiv = document.getElementById("enemies");
     enemyDiv.innerHTML = "";
     state.enemies.forEach((e, i) => {
+      // e.currentHp と e.maxHp を計算に使う
         const hpPct = e.maxHp > 0 ? (e.currentHp / e.maxHp * 100) : 0;
-        const epPct = e.maxToughness > 0 ? (e.toughness / e.maxToughness * 100) : 0;
+        // e.toughness と e.maxToughness を計算に使う（変数名も合わせる）
+        const toPct = e.maxToughness > 0 ? (e.toughness / e.maxToughness * 100) : 0;
+        
         const card = document.createElement("div");
         card.className = "card" + (i === selectedEnemyIndex ? " selected" : "");
         card.onclick = () => { selectedEnemyIndex = i; updateBattleUI(); };
+        
         card.innerHTML = `
             <b>${e.name}</b>
-            <div>HP: ${currentHp} / ${maxHp}</div>
+            <div>HP: ${e.currentHp} / ${e.maxHp}</div>
             <div class="bar-wrap"><div class="bar hp-bar" style="width:${hpPct}%"></div></div>
             <div>靭性: ${e.toughness} / ${e.maxToughness}</div>
             <div class="bar-wrap"><div class="bar to-bar" style="width:${toPct}%"></div></div>
