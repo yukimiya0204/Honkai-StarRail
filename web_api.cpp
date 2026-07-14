@@ -162,7 +162,7 @@ static int advanceUntilPlayerTurn(){
     const int MAX_AUTO_TURNS = 100;
     printf("DEBUG: Entering loop. Party size: %zu, Enemies size: %zu\n", party.size(), enemies.size());
     for(int i = 0; i < MAX_AUTO_TURNS; i++){
-
+        
         // 勝敗チェック
         if(enemies.empty()) return 1;
         bool allDead = true;
@@ -170,10 +170,14 @@ static int advanceUntilPlayerTurn(){
             if(c->isAlive()){ allDead = false; break; }
         }
         if(allDead) return 2;
+        // 誰か一人でもActionValueが計算されているか確認
+printf("DEBUG: First unit AV: %f\n", ap.units[0].ActionValue);
         //printf("check1\n");
         // ActionPoints を進める
         ap.ActionPoints_plus();
         ap.ActionValue_calc();
+        // 誰か一人でもActionValueが計算されているか確認
+printf("DEBUG: First unit AV: %f\n", ap.units[0].ActionValue);
         TurnUnit* next = ap.getNext();
         if(!next) continue;
         if(next->isCharacter){
