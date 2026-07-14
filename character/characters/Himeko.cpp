@@ -94,7 +94,7 @@ void Himeko::HimekoAdditional1(Enemy& target){
             
 
             removeSkillDebuffByTypeAndSource(buff.skillType, buff.sourceId);
-            addBuff(buff);
+            target.addBuff(buff);
         }
         
     }
