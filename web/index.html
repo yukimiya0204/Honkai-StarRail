@@ -546,14 +546,14 @@ function updateBattleUI(){
     const enemyDiv = document.getElementById("enemies");
     enemyDiv.innerHTML = "";
     state.enemies.forEach((e, i) => {
-        const hpPct = e.maxHp > 0 ? (e.hp / e.maxHp * 100) : 0;
+        const hpPct = e.maxHp > 0 ? (e.currenHp / e.maxHp * 100) : 0;
         const toPct = e.maxToughness > 0 ? (e.toughness / e.maxToughness * 100) : 0;
         const card  = document.createElement("div");
         card.className = "card" + (i === selectedEnemyIndex ? " selected" : "");
         card.onclick   = () => { selectedEnemyIndex = i; updateBattleUI(); };
         card.innerHTML = `
             <b>${e.name}</b>
-            <div>HP: ${e.hp} / ${e.maxHp}</div>
+            <div>HP: ${e.currenHp} / ${e.maxHp}</div>
             <div class="bar-wrap"><div class="bar hp-bar" style="width:${hpPct}%"></div></div>
             <div>靭性: ${e.toughness} / ${e.maxToughness}</div>
             <div class="bar-wrap"><div class="bar to-bar" style="width:${toPct}%"></div></div>
@@ -565,13 +565,13 @@ function updateBattleUI(){
     const partyDiv = document.getElementById("party");
     partyDiv.innerHTML = "";
     state.party.forEach((c, i) => {
-        const hpPct = c.maxHp > 0 ? (c.hp / c.maxHp * 100) : 0;
+        const hpPct = c.maxHp > 0 ? (c.currenHp / c.maxHp * 100) : 0;
         const epPct = c.maxEp > 0 ? (c.ep / c.maxEp * 100) : 0;
         const card  = document.createElement("div");
         card.className = "card" + (i === currentChar ? " selected" : "");
         card.innerHTML = `
             <b>${c.name}</b>
-            <div>HP: ${c.hp} / ${c.maxHp}</div>
+            <div>HP: ${c.currenHp} / ${c.maxHp}</div>
             <div class="bar-wrap"><div class="bar hp-bar" style="width:${hpPct}%"></div></div>
             <div>EP: ${c.ep} / ${c.maxEp}</div>
             <div class="bar-wrap"><div class="bar ep-bar" style="width:${epPct}%"></div></div>
