@@ -5,7 +5,6 @@
 #include <sstream>
 
 #include "character/CharacterFactory.h"
-#include "enemy/enemies/SlimeEnemy.h"
 #include "battle/BattleSimulator.h"
 #include "battle/ActionPoints.h"
 
@@ -308,18 +307,7 @@ void initBattleWithSelection(
 
     // 敵生成
     std::string eName(enemyName1);
-    for(int i = 0; i < enemyCount; i++){
-        Enemy* e = nullptr;
-        if(eName == "Slime"){
-            e = new SlimeEnemy();
-       // } else if(eName == "Boss"){
-         //   e = new Boss();
-        } else {
-            e = new SlimeEnemy();
-        }
-        e->id = ENEMY_ID_BASE + i;
-        enemies.push_back(e);
-    }
+    enemies = CharacterFactory::createEnemyParty({eName});
 
     for(auto& c : party)   ap.Add_Character(c);
     for(auto& e : enemies) ap.Add_Enemy(e);
