@@ -345,15 +345,15 @@ function allocateString(str) {
 }
 
 function goToStatusConfirm(){
-    // 1. モジュールがまだ準備できていない場合は何もしない
-    if (!Module._malloc) return;
+    // モジュールの準備確認（ここが重要です）
+    if (!Module._initBattle) {
+        console.error("Wasmモジュールがまだ初期化されていません");
+        return;
+    }
 
-    // 2. 状態のリセット
     if (Module._resetBattle) Module._resetBattle();
 
     const enemyCount = parseInt(document.getElementById("enemy-count").value) || 1;
-
-    // 3. 選択されているキャラを抽出（nullを除去）
     const selectedChars = partySlots.filter(name => name !== null);
     
     if (selectedChars.length === 0) {
@@ -361,32 +361,36 @@ function goToStatusConfirm(){
         return;
     }
 
-    // 1. 各キャラ名をメモリに確保してポインタの配列を作る
+    // 1. 各キャラ名をメモリに確保
     const charPtrs = selectedChars.map(name => {
         const len = lengthBytesUTF8(name) + 1;
-        const ptr = _malloc(len);
+        const ptr = Module._malloc(len); // ★ _malloc ではなく Module._malloc を明示
         stringToUTF8(name, ptr, len);
         return ptr;
     });
 
-    // 2. ポインタの配列（charNames[]）自体をメモリに確保する
-    const arrayPtr = _malloc(charPtrs.length * 4);
+    // 2. ポインタの配列をメモリに確保
+    const arrayPtr = Module._malloc(charPtrs.length * 4);
     charPtrs.forEach((ptr, i) => {
-        setValue(arrayPtr + i * 4, ptr, 'i32');
+        Module.setValue(arrayPtr + (i * 4), ptr, 'i32'); // ★ Module.setValue を使用
     });
 
-    // 3. C++へ渡す（関数名が変わるため、C++側の関数名を initBattle に修正してください）
-    const ePtr = allocateString(selectedEnemy); // 敵は1体と仮定
+    // 3. 敵名の確保
+    const ePtr = allocateString(selectedEnemy);
 
-    // C++側が新しくなった想定（配列のポインタと個数を渡す）
-    Module._initBattle(arrayPtr, charPtrs.length, ePtr, enemyCount);
+    // 4. C++側の関数を呼び出し
+    try {
+        Module._initBattle(arrayPtr, charPtrs.length, ePtr, enemyCount);
+    } catch (e) {
+        console.error("C++呼び出し中にエラー:", e);
+    }
 
-    // 4. メモリを解放
-    charPtrs.forEach(p => _free(p));
-    _free(arrayPtr);
-    _free(ePtr);
+    // 5. メモリ解放
+    charPtrs.forEach(p => Module._free(p));
+    Module._free(arrayPtr);
+    Module._free(ePtr);
 
-    // 以降、ステータス表示の処理
+    // 6. 状態取得
     const ptr = Module._getBattleState();
     const state = JSON.parse(Module.UTF8ToString(ptr));
     renderStatusPreview(state);

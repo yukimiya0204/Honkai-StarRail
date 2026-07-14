@@ -17,10 +17,12 @@ BattleContext context(party, enemies);
 extern "C" {
 
 EMSCRIPTEN_KEEPALIVE
-void initBattle(const char* charNames[], int charCount, const char* enemyNames[], int enemyCount){
+void initBattle(char** charNames, int charCount, char** enemyNames  , int enemyCount){
     CharacterFactory::destroyParty(party);
+    party.clear();
     for(auto& e : enemies) delete e;
     enemies.clear();
+
     // 選択された全員をstd::vectorに入れる
     std::vector<std::string> cNames;
     for(int i = 0; i < charCount; i++) cNames.push_back(charNames[i]);
@@ -286,6 +288,8 @@ const char* getAvailableEnemies(){
     return result.c_str();
 }
 
+
+/*とりあえず1対1で実装した関数
 // 選択したキャラ・敵で戦闘を初期化
 EMSCRIPTEN_KEEPALIVE
 void initBattleWithSelection(
@@ -312,7 +316,7 @@ void initBattleWithSelection(
     for(auto& c : party)   ap.Add_Character(c);
     for(auto& e : enemies) ap.Add_Enemy(e);
 }
-
+*/
     // 戦闘状態をリセットする関数
     void EMSCRIPTEN_KEEPALIVE resetBattle() {
 
