@@ -193,7 +193,7 @@
 <script>
 // ===== 状態管理 =====
 let selectedChar  = "Himeko";//現在選択しているキャラ
-let selectedEnemy = "Slime";//現在選択している敵
+let selectedEnemy = "SlimeEnemy";//現在選択している敵
 let selectedEnemyIndex = 0;//敵パーティの何番目にいるか
 let currentChar   = 0;//パーティの何番目にいるか
 let battleActive  = false;//現在戦闘中かどうか
@@ -201,7 +201,7 @@ let partySlots = [null, null, null, null];//パーティのスロット
 let activeSlotIndex = 0;//現在どのスロットをいじっているか
 
 const CHARS  = ["Himeko", "Seele"];//ゲームで使えるキャラクター
-const ENEMIES = ["Slime", "Boss"];//ゲームで使える敵
+const ENEMIES = ["SlimeEnemy", "Boss"];//ゲームで使える敵
 // === ここから修正 ===
 // 既存のModuleがあれば維持し、なければ空のオブジェクトを作成
 window.Module = window.Module || {};//javascriptからC言語を操作するための橋
