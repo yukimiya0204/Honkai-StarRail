@@ -612,16 +612,27 @@ function updateBattleUI(){
 
 // ===== 行動 =====
 // ===== 通常攻撃 =====
-function doAttack(enemyIndex){
-    const ptr = Module._getBattleState();
-    const state = JSON.parse(Module.UTF8ToString(ptr));
-
-    const activeIndex = state.activeCharIndex;
-
-    Module._doBasicAttack(activeIndex, enemyIndex);
-    
+/*function doAttack(){
+    const name = getCharName();
+    const result = Module._doBasicAttack(state.activeCharIndex, selectedEnemyIndex);
     addLog(`[${name}] 通常攻撃`, "info");
     handleResult(result);
+    updateBattleUI();
+}
+*/
+
+function doAttack(enemyIndex) {
+    // ★ここを追加：C++から最新のデータを取得して state を作る
+    const ptr = Module._getBattleState();
+    const state = JSON.parse(Module.UTF8ToString(ptr));
+    
+    // これで state が使えるようになります
+    const activeIndex = state.activeCharIndex;
+    
+    // 攻撃処理を実行
+    Module._doBasicAttack(activeIndex, enemyIndex);
+    
+    // UIを更新
     updateBattleUI();
 }
 
