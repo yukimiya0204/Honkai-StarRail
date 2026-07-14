@@ -361,6 +361,9 @@ function goToStatusConfirm(){
         .map(el => el.value)
         .filter(val => val !== "" && val !== "None"); // 空欄を除外
 
+        // ★ ここでログを出して確認！
+    console.log("選択された味方:", selectedChars);
+    console.log("選択された敵:", selectedEnemies);
     
    if (selectedChars.length === 0 || selectedEnemies.length === 0) {
         alert("味方と敵をそれぞれ選択してください。");
