@@ -189,6 +189,7 @@ static int advanceUntilPlayerTurn(){
 
 
         if(next->isCharacter){
+            printf("check4\n");
             Character* c = (Character*)next->unit;
             printf("[next->isCharacter] %s\n", c->name.c_str());
             currentActiveIndex = getCharacterIndex(c);
