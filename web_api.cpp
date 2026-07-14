@@ -21,7 +21,7 @@ void initBattle(const char* charNames[], int charCount, const char* enemyNames[]
     CharacterFactory::destroyParty(party);
     for(auto& e : enemies) delete e;
     enemies.clear();
-
+    // 選択された全員をstd::vectorに入れる
     std::vector<std::string> cNames;
     for(int i = 0; i < charCount; i++) cNames.push_back(charNames[i]);
     party = CharacterFactory::createParty(cNames);
