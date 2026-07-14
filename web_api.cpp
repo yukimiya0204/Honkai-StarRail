@@ -226,6 +226,7 @@ printf("DEBUG: First unit AV: %f\n", ap.units[0].ActionValue);
 EMSCRIPTEN_KEEPALIVE
 void startBattleLoop(){
     // 最初の味方ターンまで進める
+    printf("a\n");
     ap.ActionPoints_plus();
     ap.ActionValue_calc();
 }
