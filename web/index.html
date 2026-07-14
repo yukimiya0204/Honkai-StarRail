@@ -336,6 +336,14 @@ function goToCharSelect(){
     showScreen("screen-char");
 }
 
+// --- scriptタグの適当な場所（上のほう）に移動 ---
+function allocateString(str) {
+    const length = lengthBytesUTF8(str) + 1;
+    const ptr = _malloc(length);
+    stringToUTF8(str, ptr, length);
+    return ptr;
+}
+
 function goToStatusConfirm(){
     // 1. モジュールがまだ準備できていない場合は何もしない
     if (!Module._malloc) return;
