@@ -540,6 +540,8 @@ function updateBattleUI(){
     const ptr   = Module._getBattleState();
     const state = JSON.parse(Module.UTF8ToString(ptr));
 
+    const currentTurnIndex = state.activeCharIndex;
+
     // 敵
     const enemyDiv = document.getElementById("enemies");
     enemyDiv.innerHTML = "";
