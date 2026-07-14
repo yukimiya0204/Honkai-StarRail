@@ -19,7 +19,7 @@ extern "C" {
 EMSCRIPTEN_KEEPALIVE
 int getChracterIndex(Character* c){
     for(int i = 0; i < (int)party.size(); i++){
-        if(party[i] = c){
+        if(party[i] == c){
             return i;
         }
     }

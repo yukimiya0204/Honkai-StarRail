@@ -71,7 +71,7 @@ var ENVIRONMENT_IS_SHELL = !ENVIRONMENT_IS_WEB && !ENVIRONMENT_IS_NODE && !ENVIR
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-// include: C:\Users\河田\AppData\Local\Temp\tmp7u8fnltn.js
+// include: C:\Users\河田\AppData\Local\Temp\tmp992p9twg.js
 
   if (!Module['expectedDataFileDownloads']) Module['expectedDataFileDownloads'] = 0;
   Module['expectedDataFileDownloads']++;
@@ -200,21 +200,21 @@ Module['FS_createPath']("/loader", "data", true, true);
 
   })();
 
-// end include: C:\Users\河田\AppData\Local\Temp\tmp7u8fnltn.js
-// include: C:\Users\河田\AppData\Local\Temp\tmpuf8gg1my.js
+// end include: C:\Users\河田\AppData\Local\Temp\tmp992p9twg.js
+// include: C:\Users\河田\AppData\Local\Temp\tmpa5eeapm8.js
 
     // All the pre-js content up to here must remain later on, we need to run
     // it.
     if ((typeof ENVIRONMENT_IS_WASM_WORKER != 'undefined' && ENVIRONMENT_IS_WASM_WORKER) || (typeof ENVIRONMENT_IS_PTHREAD != 'undefined' && ENVIRONMENT_IS_PTHREAD) || (typeof ENVIRONMENT_IS_AUDIO_WORKLET != 'undefined' && ENVIRONMENT_IS_AUDIO_WORKLET)) Module['preRun'] = [];
     var necessaryPreJSTasks = Module['preRun'].slice();
-  // end include: C:\Users\河田\AppData\Local\Temp\tmpuf8gg1my.js
-// include: C:\Users\河田\AppData\Local\Temp\tmpkmsb9jh4.js
+  // end include: C:\Users\河田\AppData\Local\Temp\tmpa5eeapm8.js
+// include: C:\Users\河田\AppData\Local\Temp\tmpwe8bkikd.js
 
     if (!Module['preRun']) throw 'Module.preRun should exist because file support used it; did a pre-js delete it?';
     necessaryPreJSTasks.forEach((task) => {
       if (Module['preRun'].indexOf(task) < 0) throw 'All preRun tasks that exist before user pre-js code should remain after; did you replace Module or modify Module.preRun?';
     });
-  // end include: C:\Users\河田\AppData\Local\Temp\tmpkmsb9jh4.js
+  // end include: C:\Users\河田\AppData\Local\Temp\tmpwe8bkikd.js
 
 
 var programArgs = [];
@@ -4731,6 +4731,7 @@ function checkIncomingModuleAPI() {
 }
 
 // Imports from the Wasm binary.
+var _getChracterIndex = Module['_getChracterIndex'] = makeInvalidEarlyAccess('_getChracterIndex');
 var _initBattle = Module['_initBattle'] = makeInvalidEarlyAccess('_initBattle');
 var _getBattleState = Module['_getBattleState'] = makeInvalidEarlyAccess('_getBattleState');
 var _startBattleLoop = Module['_startBattleLoop'] = makeInvalidEarlyAccess('_startBattleLoop');
@@ -4757,6 +4758,7 @@ var __indirect_function_table = makeInvalidEarlyAccess('__indirect_function_tabl
 var wasmMemory = makeInvalidEarlyAccess('wasmMemory');
 
 function assignWasmExports(wasmExports) {
+  assert(typeof wasmExports['getChracterIndex'] != 'undefined', 'missing Wasm export: getChracterIndex');
   assert(typeof wasmExports['initBattle'] != 'undefined', 'missing Wasm export: initBattle');
   assert(typeof wasmExports['getBattleState'] != 'undefined', 'missing Wasm export: getBattleState');
   assert(typeof wasmExports['startBattleLoop'] != 'undefined', 'missing Wasm export: startBattleLoop');
@@ -4780,6 +4782,7 @@ function assignWasmExports(wasmExports) {
   assert(typeof wasmExports['emscripten_stack_get_current'] != 'undefined', 'missing Wasm export: emscripten_stack_get_current');
   assert(typeof wasmExports['memory'] != 'undefined', 'missing Wasm export: memory');
   assert(typeof wasmExports['__indirect_function_table'] != 'undefined', 'missing Wasm export: __indirect_function_table');
+  _getChracterIndex = Module['_getChracterIndex'] = createExportWrapper('getChracterIndex', wasmExports['getChracterIndex'], 1);
   _initBattle = Module['_initBattle'] = createExportWrapper('initBattle', wasmExports['initBattle'], 4);
   _getBattleState = Module['_getBattleState'] = createExportWrapper('getBattleState', wasmExports['getBattleState'], 0);
   _startBattleLoop = Module['_startBattleLoop'] = createExportWrapper('startBattleLoop', wasmExports['startBattleLoop'], 0);
