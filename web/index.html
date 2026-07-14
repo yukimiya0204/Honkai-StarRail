@@ -540,6 +540,9 @@ function updateBattleUI(){
     const ptr = Module._getBattleState();
     const state = JSON.parse(Module.UTF8ToString(ptr));
 
+    const activeIndex = state.activeCharIndex;
+    console.log("現在操作できるのはキャラクター番号:", activeIndex); 
+
     // --- 敵の更新部分 ---
     const enemyDiv = document.getElementById("enemies");
     enemyDiv.innerHTML = "";
@@ -611,7 +614,7 @@ function updateBattleUI(){
 // ===== 通常攻撃 =====
 function doAttack(){
     const name = getCharName();
-    const result = Module._doBasicAttack(currentChar, selectedEnemyIndex);
+    const result = Module._doBasicAttack(state.activeCharIndex, selectedEnemyIndex);
     addLog(`[${name}] 通常攻撃`, "info");
     handleResult(result);
     updateBattleUI();
@@ -620,7 +623,7 @@ function doAttack(){
 // ===== スキル =====
 function doSkill(){
     const name = getCharName();
-    const result = Module._doSkill(currentChar, selectedEnemyIndex);
+    const result = Module._doSkill(state.activeCharIndex, selectedEnemyIndex);
     addLog(`[${name}] スキル`, "skill");
     handleResult(result);
     updateBattleUI();
@@ -629,7 +632,7 @@ function doSkill(){
 // ===== 奥義 =====
 function doUltimate(){
     const name = getCharName();
-    const result = Module._doUltimate(currentChar);
+    const result = Module._doUltimate(state.activeCharIndex, selectedEnemyIndex);
     addLog(`[${name}] 奥義`, "ult");
     // 奥義はターンを消費しないので戦闘継続
     updateBattleUI();

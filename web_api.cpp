@@ -12,9 +12,19 @@ static std::vector<Character*> party;
 static std::vector<Enemy*>     enemies;
 static BattleSimulator         sim;
 static ActionPoints            ap;
+int currentActiveIndex = -1;
 BattleContext context(party, enemies);
 
 extern "C" {
+EMSCRIPTEN_KEEPALIVE
+int getChracterIndex(Character* c){
+    for(int i = 0; i < (int)party.size(); i++){
+        if(party[i] = c){
+            return i;
+        }
+    }
+    return -1;
+}
 
 EMSCRIPTEN_KEEPALIVE
 void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCount){
@@ -50,6 +60,7 @@ const char* getBattleState(){
         ss << "{"
             //名前
             << "\"name\":\"" << c->name << "\","
+            << "\"activeCharIndex\":" << currentActiveIndex << "\","
             //HP
             << "\"hp\":"    << c->status.Hp << ","
             << "\"maxHp\":" << c->status.MaxHp << ","
@@ -174,7 +185,8 @@ static int advanceUntilPlayerTurn(){
 
 
         if(next->isCharacter){
-            // 味方のターン → プレイヤーに返す
+            Character* c = (Character*)next->unit;
+            currentActiveIndex = getChracterIndex(c);
             return 0;
         } else {
             // 敵のターン → 自動で行動
@@ -192,6 +204,8 @@ static int advanceUntilPlayerTurn(){
 
             // ActionPoints をリセット
             ap.ActionPoint_reset(next);
+            ap.ActionPoints_plus();
+            ap.ActionValue_calc();
         }
     }
     return 0;
