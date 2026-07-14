@@ -537,30 +537,34 @@ function startBattle(){
 
 // ===== 戦闘UI更新 =====
 function updateBattleUI(){
-    const ptr   = Module._getBattleState();
+    const ptr = Module._getBattleState();
     const state = JSON.parse(Module.UTF8ToString(ptr));
 
-    const currentTurnIndex = state.activeCharIndex;
-
-    // 敵
+    // --- 敵の更新部分 ---
     const enemyDiv = document.getElementById("enemies");
     enemyDiv.innerHTML = "";
     state.enemies.forEach((e, i) => {
-        const hpPct = e.maxHp > 0 ? (e.currenHp / e.maxHp * 100) : 0;
+        // ★修正ポイント：e.hp ではなく e.currentHp を使う
+        // C++側が "currentHp": e->status.CurrentHp として送っているならこちらが正解です
+        const hp = e.currentHp !== undefined ? e.currentHp : e.hp; 
+        const maxHp = e.maxHp;
+        
+        const hpPct = maxHp > 0 ? (hp / maxHp * 100) : 0;
         const toPct = e.maxToughness > 0 ? (e.toughness / e.maxToughness * 100) : 0;
-        const card  = document.createElement("div");
+        
+        const card = document.createElement("div");
         card.className = "card" + (i === selectedEnemyIndex ? " selected" : "");
-        card.onclick   = () => { selectedEnemyIndex = i; updateBattleUI(); };
+        card.onclick = () => { selectedEnemyIndex = i; updateBattleUI(); };
         card.innerHTML = `
             <b>${e.name}</b>
-            <div>HP: ${e.currenHp} / ${e.maxHp}</div>
+            <div>HP: ${hp} / ${maxHp}</div>
             <div class="bar-wrap"><div class="bar hp-bar" style="width:${hpPct}%"></div></div>
             <div>靭性: ${e.toughness} / ${e.maxToughness}</div>
             <div class="bar-wrap"><div class="bar to-bar" style="width:${toPct}%"></div></div>
         `;
         enemyDiv.appendChild(card);
     });
-
+    
     // パーティ
     const partyDiv = document.getElementById("party");
     partyDiv.innerHTML = "";
