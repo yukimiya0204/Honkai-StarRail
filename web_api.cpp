@@ -170,17 +170,19 @@ static int advanceUntilPlayerTurn(){
             if(c->isAlive()){ allDead = false; break; }
         }
         if(allDead) return 2;
-
+        printf("check1\n");
         // ActionPoints を進める
         ap.ActionPoints_plus();
         ap.ActionValue_calc();
         TurnUnit* next = ap.getNext();
         if(!next) continue;
         if(next->isCharacter){
+            printf("check2\n");
             Character* c = (Character*)next->unit;
             c->tickBuffs();
             c->tickDebuffs(context);
         }else{
+            printf("check3\n");
             Enemy* e = (Enemy*)next->unit;
             e->tickBuffs(context);
         }
