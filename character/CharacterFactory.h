@@ -4,6 +4,7 @@
 #include <string>
 
 class Character;
+class Enemy;
 class LightCone;
 
 class CharacterFactory{
