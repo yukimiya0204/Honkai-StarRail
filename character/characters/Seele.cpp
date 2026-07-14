@@ -58,7 +58,7 @@ void Seele::WhenKillEnemyBuff(){
     int stackCount = 0;
     
     for(auto& b : buffs){
-        if(b.type == buff.type && b.durationType == b.durationType && b.sourceId == buff.sourceId){
+        if(b.type == buff.type && b.durationType == buff.durationType && b.sourceId == buff.sourceId){
             stackCount++;
         }
     }
