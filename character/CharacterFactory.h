@@ -16,6 +16,12 @@ public:
         const std::vector<std::string>& names
     );
 
+    static Enemy* createEnemy(const std::string& name);
+    
+    static std::vector<Enemy*> createEnemyParty(
+        const std::vector<std::string>& names
+    );
+
     static void destroyParty(
         std::vector<Character*>& party
     );

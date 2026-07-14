@@ -18,16 +18,18 @@ BattleContext context(party, enemies);
 extern "C" {
 
 EMSCRIPTEN_KEEPALIVE
-void initBattle(){
+void initBattle(const char* charNames[], int charCount, const char* enemyNames[], int enemyCount){
     CharacterFactory::destroyParty(party);
     for(auto& e : enemies) delete e;
     enemies.clear();
 
-    party = CharacterFactory::createParty({"Himeko"});
+    std::vector<std::string> cNames;
+    for(int i = 0; i < charCount; i++) cNames.push_back(charNames[i]);
+    party = CharacterFactory::createParty(cNames);
 
-    SlimeEnemy* s1 = new SlimeEnemy();
-    s1->id = 100;
-    enemies.push_back(s1);
+    std::vector<std::string> eNames;
+    for(int i = 0; i < enemyCount ; i++) eNames.push_back(enemyNames[i]);
+    enemies = CharacterFactory::createEnemyParty(eNames);
 
     for(auto& c : party)   ap.Add_Character(c);
     for(auto& e : enemies) ap.Add_Enemy(e);
@@ -158,6 +160,15 @@ static int advanceUntilPlayerTurn(){
         ap.ActionValue_calc();
         TurnUnit* next = ap.getNext();
         if(!next) continue;
+        if(next->isCharacter){
+            Character* c = (Character*)next->unit;
+            c->tickBuffs();
+            c->tickDebuffs(context);
+        }else{
+            Enemy* e = (Enemy*)next->unit;
+            e->tickBuffs(context);
+        }
+
 
         if(next->isCharacter){
             // 味方のターン → プレイヤーに返す
@@ -168,9 +179,6 @@ static int advanceUntilPlayerTurn(){
             if(e->isAlive()){
                 e->act(party, enemies);
             }
-
-            // 敵行動後にバフ処理
-            e->tickBuffs(context);
 
             // 倒された味方をチェック
             for(int j = (int)party.size() - 1; j >= 0; j--){
@@ -203,7 +211,7 @@ int doBasicAttack(int charIndex, int enemyIndex){
     Character* c = party[charIndex];
 
     // キャラの行動
-    sim.ProcessCharacter(c, 'q', enemyIndex, enemies);
+    sim.ProcessCharacter(c, 'q', enemyIndex, enemies, party);
     sim.removeDeadEnemy(enemies, ap);
 
     // ActionPoints をリセットして次のターンへ
@@ -225,7 +233,7 @@ int doSkill(int charIndex, int enemyIndex){
 
     Character* c = party[charIndex];
 
-    sim.ProcessCharacter(c, 'e', enemyIndex, enemies);
+    sim.ProcessCharacter(c, 'e', enemyIndex, enemies, party);
     sim.removeDeadEnemy(enemies, ap);
 
     ap.ActionPoint_reset_byCharacter(c);
@@ -237,12 +245,13 @@ int doSkill(int charIndex, int enemyIndex){
 
 // ===== 奥義 =====
 EMSCRIPTEN_KEEPALIVE
-int doUltimate(int charIndex){
+int doUltimate(int charIndex, int enemyIndex){
     if(charIndex < 0 || charIndex >= (int)party.size()) return 0;
+    if(enemyIndex < 0 || enemyIndex >= (int)enemies.size()) return 0;
     Character* c = party[charIndex];
     if(!c->canUseUltimate()) return 0;
 
-    c->useUltimate(enemies);
+    c->useUltimate(*enemies[enemyIndex], enemies, party, enemyIndex);//ポインタ型の調整がうまくできてないので後で修正する　
     sim.removeDeadEnemy(enemies, ap);
 
     // 奥義はターンを消費しない（割り込み）ので ActionPoint_reset しない

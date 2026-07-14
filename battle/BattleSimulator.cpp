@@ -22,21 +22,21 @@ void BattleSimulator::consumeSP(){
 
 //通常の場合　通常攻撃　と　戦闘スキル
 void BattleSimulator::ProcessCharacter(Character* c, int input, int selectEnemy, 
-    std::vector<Enemy*>& enemies){
+    std::vector<Enemy*>& enemies, std::vector<Character*>& party){
     Enemy* target = enemies[selectEnemy];
     
     printf("[%s]のターン", c->name.c_str());
 
     switch (input)
     {
-    case 'q':   c->useBasicAttack(*target, enemies, selectEnemy);
+    case 'q':   c->useBasicAttack(*target, enemies, party, selectEnemy);
                 //通常攻撃でSPを回復
                 gainSP();
                 printf("[SPを追加した] %d / %d\n", SkillPoints, MAX_SKILL_POINTS);
                 
         break;
     case 'e':   if(canUseSkill()){ 
-                    c->useSkill(*target, enemies, selectEnemy);
+                    c->useSkill(*target, enemies, party,selectEnemy);
                     consumeSP();
                      //残りSPを表示
                     printf("[%s] SP残り: %d\n", c->name.c_str(), SkillPoints);      

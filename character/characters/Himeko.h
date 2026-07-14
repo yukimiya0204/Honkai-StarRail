@@ -13,9 +13,9 @@ public:
     ~Himeko() override;
 
   //基底クラスの純粋仮想関数を実装
-    void useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, int select)  override;
-    void useSkill(Enemy& target, std::vector<Enemy*>& enemies, int select)        override;
-    void useUltimate(std::vector<Enemy*>& enemies)     override;
+    void useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select)  override;
+    void useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party,int select)        override;
+    void useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select)     override;
     void HimekoAdditional1(Enemy& target);//追加能力１
 
 private:

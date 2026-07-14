@@ -62,9 +62,9 @@ public:
     //光円錐装備 
     void equipLightCone(LightCone* lc);
     //純粋仮想関数
-    virtual void useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, int select) = 0;
-    virtual void useSkill(Enemy& target, std::vector<Enemy*>& enemies, int select) = 0;
-    virtual void useUltimate(std::vector<Enemy*>& enemies) = 0;
+    virtual void useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,  std::vector<Character*>& party, int select) = 0;
+    virtual void useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select) = 0;
+    virtual void useUltimate(Enemy& targe, std::vector<Enemy*>& enemies,  std::vector<Character*>& party, int select) = 0;
 
 
 };

@@ -10,7 +10,7 @@ class ActionPoints;
 class BattleSimulator{
 public: 
     BattleSimulator();
-    void ProcessCharacter(Character* c, int input, int selectEnemy, std::vector<Enemy*>& enemies);
+    void ProcessCharacter(Character* c, int input, int selectEnemy, std::vector<Enemy*>& enemies, std::vector<Character*>& party);
 
     void ProcessEnemy(Enemy* e);
 

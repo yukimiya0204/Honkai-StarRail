@@ -4,6 +4,8 @@
 #include "../character/CharacterFactory.h"
 
 #include "../character/characters/Himeko.h"
+#include "../character/characters/Seele.h"
+#include "../enemy/enemies/SlimeEnemy.h"
 #include "../loader/JsonLoader.h"
 #include "../loader/jsonloader/CharacterJson.h"
 #include "../loader/jsonloader/LightConeJson.h"
@@ -22,6 +24,7 @@ Character* CharacterFactory::create(const std::string& name) {
     Character* c = nullptr;
 
     if (name == "Himeko") c = new Himeko();
+    else if( name == "Seele") c = new Seele();
     else {
         printf("[CharacterFactory] 未知のキャラ: %s\n",
             name.c_str());
@@ -97,6 +100,27 @@ Character* CharacterFactory::create(const std::string& name) {
     return c;
 }
 
+//------------------------------
+//敵を生成する
+//------------------------------
+Enemy* CharacterFactory::createEnemy(const std::string& name){
+    Enemy* e = nullptr;
+    if(name == "SlimeEnemy") e = new SlimeEnemy();
+    else{
+        printf("[%s]未知のキャラクター\n", name.c_str());
+        return nullptr;
+    }
+
+    printf("[EnemyFactory]%sを生成しました\n", 
+        name.c_str());
+    
+    return e;
+
+
+}
+
+
+
 LightCone* CharacterFactory::createLightCone(
     const LightCone& data   
 ){
@@ -123,7 +147,7 @@ LightCone* CharacterFactory::createLightCone(
 //////////////////////
 //createPartyはmain関数
 ////////////////////
-  std::vector<Character*> CharacterFactory::createParty(
+std::vector<Character*> CharacterFactory::createParty(
         const std::vector<std::string>& names){
         std::vector<Character*> party;
 
@@ -141,9 +165,32 @@ LightCone* CharacterFactory::createLightCone(
 
         return party;
 
+}
+
+std::vector<Enemy*> CharacterFactory::createEnemyParty(
+    const std::vector<std::string>& names
+){
+    std::vector<Enemy*> enemies;
+
+    if(names.size() > MAX_ENEMY_SIZE){
+        printf("パーティは%d体までです\n", MAX_ENEMY_SIZE);
     }
 
-    void CharacterFactory::destroyParty(std::vector<Character*>& party){
+    for(int i = 0; i < names.size(); i++){
+        Enemy* e = createEnemy(names[i]);
+
+        if(e != nullptr){
+            e->id = ENEMY_ID_BASE + i;
+            enemies.push_back(e);
+        }
+        
+    }
+    return enemies;
+
+}
+
+
+void CharacterFactory::destroyParty(std::vector<Character*>& party){
     for(auto& c : party) delete c;
     party.clear();
-    }
+}

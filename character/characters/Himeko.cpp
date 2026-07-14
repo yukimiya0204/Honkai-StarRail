@@ -142,7 +142,7 @@ bool Himeko::isHpAbove80() const {
 //---------------------------------------------------------
 
 
-void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, int select){
+void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
     if(path == lightCone->path) lightCone->onBasicAttack(this, enemies);
     Damage d;
     printf("[%s] 通常攻撃\n", name.c_str());
@@ -203,7 +203,7 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, int sel
 
 }
 
-void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, int select){
+void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
     if(path == lightCone->path) lightCone->onSkill(this, enemies);
     printf("[%s] スキル:灼熱の波動\n", name.c_str());
 
@@ -290,7 +290,7 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, int select){
    
 }
 
-void Himeko::useUltimate(std::vector<Enemy*>& enemies){
+void Himeko::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
    
     if(path == lightCone->path) lightCone->onUltimate(this, enemies);
 
@@ -305,24 +305,24 @@ void Himeko::useUltimate(std::vector<Enemy*>& enemies){
 
     consumeEP();
 
-    for(auto& target : enemies){
+    for(auto& e : enemies){
 
     //奥義ダメージ(全体攻撃・高倍率)
     int dmg = d.Damage_calc(
         d.BaseDmg_calc(status.RealAtk, UltTrajectoryTable(), 0),
         d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Ult_DMG_Boost),
-        d.DamageCalc_defMultiplier(target->status.Level,
+        d.DamageCalc_defMultiplier(e->status.Level,
         status.Level, 0.0f, status.def_Ignore),
         //次は属性耐性係数から
-        d.AttributeRes_calc(target->status.Fire_RES_Boost, status.Fire_RES_PEN),
+        d.AttributeRes_calc(e->status.Fire_RES_Boost, status.Fire_RES_PEN),
         d.DMGTaken_calc(status.Fire_DMG_Taken, status.Ult_DMG_Taken),
-        d.BreakMulti_calc(target->status.Toughness),
-        &target->getStatus()
+        d.BreakMulti_calc(e->status.Toughness),
+        &e->getStatus()
     );
 
-    target->takeDamage(dmg, ELEMENT_FIRE, id);
-    HimekoAdditional1(*target);
+    e->takeDamage(dmg, ELEMENT_FIRE, id);
+    HimekoAdditional1(*e);
 }
     removeAdditional3Boost(critBoostAdd);
     if(path == lightCone->path) lightCone->onUltimateEnd(this, enemies);

@@ -192,28 +192,29 @@
 <script src="index.js"></script>
 <script>
 // ===== 状態管理 =====
-let selectedChar  = "Himeko";
-let selectedEnemy = "Slime";
-let selectedEnemyIndex = 0;
-let currentChar   = 0;
-let battleActive  = false;
-let partySlots = [null, null, null, null];
-let activeSlotIndex = 0;
+let selectedChar  = "Himeko";//現在選択しているキャラ
+let selectedEnemy = "Slime";//現在選択している敵
+let selectedEnemyIndex = 0;//敵パーティの何番目にいるか
+let currentChar   = 0;//パーティの何番目にいるか
+let battleActive  = false;//現在戦闘中かどうか
+let partySlots = [null, null, null, null];//パーティのスロット
+let activeSlotIndex = 0;//現在どのスロットをいじっているか
 
-const CHARS  = ["Himeko", "Seele"];
-const ENEMIES = ["Slime", "Boss"];
+const CHARS  = ["Himeko", "Seele"];//ゲームで使えるキャラクター
+const ENEMIES = ["Slime", "Boss"];//ゲームで使える敵
 // === ここから修正 ===
 // 既存のModuleがあれば維持し、なければ空のオブジェクトを作成
-window.Module = window.Module || {};
+window.Module = window.Module || {};//javascriptからC言語を操作するための橋
 
-window.Module.onRuntimeInitialized = function() {
+//onRuntimeInitialilzedはc++の立ち上げが完了したときに次のfunctionが実行される
+window.Module.onRuntimeInitialized =     function() {
     addLog("シミュレーター起動", "info");
     const btn = document.getElementById("btn-next");
     if(btn) btn.disabled = false;
     
     // ★buildCharList(); をこれに変更
-    renderPartySlots();
-    buildEnemyList();
+    renderPartySlots();//キャラクターを編成する4つの枠を作る
+    buildEnemyList();//戦う敵のリストを作る
 };
 
 window.Module.print = function(text) {
@@ -227,13 +228,22 @@ window.Module.printErr = function(text) {
 
 // ★ここから追加
 function renderPartySlots() {
+    //htmlからパーティ枠を表示する場所を取得する
     const div = document.getElementById("party-slots");
     if (!div) return;
+    //パーティの中身を空っぽにする
     div.innerHTML = "";
+    //partySlotsそれぞれをみて枠を作る
     partySlots.forEach((charName, index) => {
+        //新しい箱を画面に作る(card)
         const card = document.createElement("div");
         card.className = "card";
+
+        //カードの中身に名前を入れる
         card.innerHTML = `<b>${charName || "空き"}</b>`;
+
+
+    //クリックされたときに何番目のカードをいじっているか、また操作できるキャラを画面に出す。
         card.onclick = () => {
             activeSlotIndex = index;
             showScreen("char-selection-modal");
@@ -258,12 +268,13 @@ function renderAvailableChars() {
         renderPartySlots();
     };
     div.appendChild(emptyCard);
-
+    //2. CHARSリストからキャラボタンを生成する 
     CHARS.forEach(name => {
         const card = document.createElement("div");
         card.className = "card";
         card.innerHTML = `<b>${name}</b>`;
         card.onclick = () => {
+            // 選んだキャラの名前を、さっきメモした activeSlotIndex の位置に入れる
             partySlots[activeSlotIndex] = name;
             showScreen("screen-char");
             renderPartySlots();
@@ -282,6 +293,8 @@ function showScreen(id){
     document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
     document.getElementById(id).classList.add("active");
 }
+
+
 
 // ===== 画面1：キャラ選択 =====
 function buildCharList(){
@@ -324,12 +337,23 @@ function goToCharSelect(){
 }
 
 function goToStatusConfirm(){
-    // モジュールがまだ準備できていない場合は何もしない
+    // 1. モジュールがまだ準備できていない場合は何もしない
     if (!Module._malloc) return;
 
-    const count = parseInt(document.getElementById("enemy-count").value) || 1;
+    // 2. 状態のリセット
+    if (Module._resetBattle) Module._resetBattle();
 
-    // 修正：文字列をメモリに確保してコピーする関数
+    const enemyCount = parseInt(document.getElementById("enemy-count").value) || 1;
+
+    // 3. 選択されているキャラを抽出（nullを除去）
+    const selectedChars = partySlots.filter(name => name !== null);
+    
+    if (selectedChars.length === 0) {
+        alert("少なくとも1人のキャラクターを選択してください。");
+        return;
+    }
+
+    // 4. 文字列確保用の補助関数
     function allocateString(str) {
         const length = lengthBytesUTF8(str) + 1;
         const ptr = _malloc(length);
@@ -337,19 +361,24 @@ function goToStatusConfirm(){
         return ptr;
     }
 
-    const cPtr = allocateString(selectedChar);
+    // 5. C++へデータを送信
+    // 注意: 現在の C++ の initBattleWithSelection が引数を1つしか取れない場合、
+    // ここで配列を渡すように C++ 側の引数を増やす必要があります。
+    // 現状のままなら、まずは最初の1人目だけを送信します。
+    const cPtr = allocateString(selectedChars[0]); 
     const ePtr = allocateString(selectedEnemy);
-    Module._initBattleWithSelection(cPtr, ePtr, count);
+    
+    Module._initBattleWithSelection(cPtr, ePtr, enemyCount);
+    
     _free(cPtr);
     _free(ePtr);
 
+    // 6. 戦闘状態を取得してプレビューを表示
     const ptr = Module._getBattleState();
-    const jsonString = Module.UTF8ToString(ptr); // 文字列を取得
+    const jsonString = Module.UTF8ToString(ptr);
     
-    // ★ここを追加：コンソールに文字列を出力して中身を確認
     console.log("C++から届いた文字列:", jsonString); 
     
-    // ここでJSON解析を行う
     const state = JSON.parse(jsonString);
     renderStatusPreview(state);
     showScreen("screen-status");

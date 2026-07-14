@@ -1,22 +1,61 @@
 #pragma once
 
-#include "../../enemy/Enemy.h"
+
+#include <vector>
+#include <string>
 #include "../Character.h"
+#include "../../enemy/Enemy.h"
+
 
 class Seele : public Character{
 public:
     Seele();
     ~Seele() override;
 
-  //基底クラスの純粋仮想関数を実装
-    void useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, int select)  override;
-    void useSkill(Enemy& target, std::vector<Enemy*>& enemies, int select)        override;
-    void useUltimate(std::vector<Enemy*>& enemies)     override;
+    void useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select)  override;
+    void useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select)        override;
+    void useSkillByAttack(Enemy& target,  std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select) ; 
+    void useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select)     override;
+   
 
 private:
     //ゼーレ固有のステート
-    int     trailblazingCharges; 
+  
     bool    canFollowUp;         //追撃可能フラグ
-    
+    bool    additonalTurnFlag;   //追加攻撃中フラグ
+    bool    zouhuku;             //増幅状態フラグ
+    bool    previouszouhuku;     //ひとつ前の増幅状態フラグ 増幅フラグをコピーさせ、覚えさせる
+
+    float BasicTrajectoryTable() const;
+    float SkillTrajectoryTable()const;
+    float UltTrajectoryTable() const;
+    float GiftTrajectoryTable() const;
+    void isGiftTrajectory() ; //増幅状態かどうか
+
+    void addSpeedBoostBySkill() ;//25%速度ブーストを発動
+    void additonalTurn(); //追加ターン
+
+
+    void WhenKillEnemyBuff();//昇格２
+    float isZouhuku();//昇格４
+    void SpeedUpByBasicAttack();//昇格６
+   
+
+   
+
+    int BasicTrajectory;
+    int SkillTrajectory;
+    int UltTrajectory;
+    int GiftTrajectory;
+    bool SecretTrajectory;
+
+    int BasckAttackHitCount;
+    int SkillkHitCount;
+    int UltHitCount;
+
+
+    bool AdditionalAbility1_isOn;
+    bool AdditionalAbility2_isOn;
+    bool AdditionalAbility3_isOn;
     void triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, int select) ;
 };
