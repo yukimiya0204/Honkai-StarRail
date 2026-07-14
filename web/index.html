@@ -214,7 +214,7 @@ window.Module.onRuntimeInitialized =     function() {
     
     // ★buildCharList(); をこれに変更
     renderPartySlots();//キャラクターを編成する4つの枠を作る
-    buildEnemyList();//戦う敵のリストを作る
+    renderEnemySlots();//戦う敵のリストを作る
 };
 
 window.Module.print = function(text) {
@@ -407,7 +407,7 @@ function goToStatusConfirm(){
     // 1. スロットから選択中（null以外）のリストを作成
     const selectedChars = partySlots.filter(name => name !== null);
     const selectedEnemies = enemySlots.filter(name => name !== null);
-    
+
         // ★ ここでログを出して確認！
     console.log("選択された味方:", selectedChars);
     console.log("選択された敵:", selectedEnemies);
