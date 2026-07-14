@@ -48,6 +48,7 @@ Seele::~Seele(){
 
 //昇格２
 void Seele::WhenKillEnemyBuff(){
+    if(AdditionalAbility1_isOn){
     BuffEntry buff;
         buff.type       = BUFF_DMG_ALL_UP;
         buff.value      = 0.30f;
@@ -72,6 +73,7 @@ void Seele::WhenKillEnemyBuff(){
         addBuff(buff);
         applyBuffEffect(buff);
     }
+}
     
 }       
 

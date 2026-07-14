@@ -353,33 +353,34 @@ function goToStatusConfirm(){
         return;
     }
 
-    // 4. 文字列確保用の補助関数
-    function allocateString(str) {
-        const length = lengthBytesUTF8(str) + 1;
-        const ptr = _malloc(length);
-        stringToUTF8(str, ptr, length);
+    // 1. 各キャラ名をメモリに確保してポインタの配列を作る
+    const charPtrs = selectedChars.map(name => {
+        const len = lengthBytesUTF8(name) + 1;
+        const ptr = _malloc(len);
+        stringToUTF8(name, ptr, len);
         return ptr;
-    }
+    });
 
-    // 5. C++へデータを送信
-    // 注意: 現在の C++ の initBattleWithSelection が引数を1つしか取れない場合、
-    // ここで配列を渡すように C++ 側の引数を増やす必要があります。
-    // 現状のままなら、まずは最初の1人目だけを送信します。
-    const cPtr = allocateString(selectedChars[0]); 
-    const ePtr = allocateString(selectedEnemy);
-    
-    Module._initBattleWithSelection(cPtr, ePtr, enemyCount);
-    
-    _free(cPtr);
+    // 2. ポインタの配列（charNames[]）自体をメモリに確保する
+    const arrayPtr = _malloc(charPtrs.length * 4);
+    charPtrs.forEach((ptr, i) => {
+        setValue(arrayPtr + i * 4, ptr, 'i32');
+    });
+
+    // 3. C++へ渡す（関数名が変わるため、C++側の関数名を initBattle に修正してください）
+    const ePtr = allocateString(selectedEnemy); // 敵は1体と仮定
+
+    // C++側が新しくなった想定（配列のポインタと個数を渡す）
+    Module._initBattle(arrayPtr, charPtrs.length, ePtr, enemyCount);
+
+    // 4. メモリを解放
+    charPtrs.forEach(p => _free(p));
+    _free(arrayPtr);
     _free(ePtr);
 
-    // 6. 戦闘状態を取得してプレビューを表示
+    // 以降、ステータス表示の処理
     const ptr = Module._getBattleState();
-    const jsonString = Module.UTF8ToString(ptr);
-    
-    console.log("C++から届いた文字列:", jsonString); 
-    
-    const state = JSON.parse(jsonString);
+    const state = JSON.parse(Module.UTF8ToString(ptr));
     renderStatusPreview(state);
     showScreen("screen-status");
 }
