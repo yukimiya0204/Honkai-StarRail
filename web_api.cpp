@@ -159,7 +159,7 @@ const char* getBattleState(){
 // ===== ターンを進めて次の味方ターンまで自動進行 =====
 // 戻り値: 0=継続 1=勝利 2=敗北
 static int advanceUntilPlayerTurn(){
-    const int MAX_AUTO_TURNS = 100;
+    const int MAX_AUTO_TURNS = 200;
     printf("DEBUG: Entering loop. Party size: %zu, Enemies size: %zu\n", party.size(), enemies.size());
     for(int i = 0; i < MAX_AUTO_TURNS; i++){
         
