@@ -541,7 +541,7 @@ function updateBattleUI(){
     const state = JSON.parse(Module.UTF8ToString(ptr));
 
     const activeIndex = state.activeCharIndex;
-    console.log("現在操作できるのはキャラクター番号:", activeIndex); 
+    console.log("現在操作できるのはキャラクター", activeIndex); 
 
     // --- 敵の更新部分 ---
     const enemyDiv = document.getElementById("enemies");
