@@ -149,6 +149,13 @@
     </div>
 </div>
 
+<!-- 敵選択用のポップアップ（モーダル） -->
+<div id="enemy-selection-modal" class="screen">
+    <h3>敵を選択</h3>
+    <div class="card-row" id="available-enemies"></div>
+    <button class="btn-blue" onclick="closeEnemyModal()">戻る</button>
+</div>
+
 <!-- ===== 画面3：ステータス確認 ===== -->
 <div id="screen-status" class="screen">
     <h3>ステータス確認</h3>
@@ -336,6 +343,10 @@ function renderAvailableEnemies() {
         };
         div.appendChild(card);
     });
+}
+
+function closeEnemyModal() {
+    showScreen("screen-enemy");
 }
 
 
