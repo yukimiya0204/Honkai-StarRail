@@ -202,16 +202,27 @@ static int advanceUntilPlayerTurn(){
         c->status.Atk);
 
         c->Status_Def_calc(true);
-        printf("[c def] AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", 
-        c->status.AddedHpNotGame, c->status.AddedAtkNotGame, c->status.AddedDefNotGame, c->status.AddedSpdNotGame);
+        printf("[c def] AddedDefNotGame=%d AddedDefGame=%d AddedDef=%d Def=%d\n", 
+            c->status.AddedDefNotGame, 
+            c->status.AddedDefGame, 
+            c->status.AddedDef, 
+            c->status.Def);
 
         c->Status_Hp_calc(true);
-        printf("[c hp] AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", 
-        c->status.AddedHpNotGame, c->status.AddedAtkNotGame, c->status.AddedDefNotGame, c->status.AddedSpdNotGame);
+        printf("[c hp] AddedHpNotGame=%d AddedHpGame=%d AddedHp=%d Hp=%d CurrentHp=%d MaxHp=%d\n", 
+            c->status.AddedHpNotGame, 
+            c->status.AddedHpGame, 
+            c->status.AddedHp, 
+            c->status.Hp,
+            c->status.CurrentHp,
+            c->status.MaxHp);
 
         c->Status_Spd_calc(true);
-        printf("[c spd] AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", 
-        c->status.AddedHpNotGame, c->status.AddedAtkNotGame, c->status.AddedDefNotGame, c->status.AddedSpdNotGame);
+        printf("[c spd] AddedSpdNotGame=%d AddedSpdGame=%d AddedSpd=%d Spd=%d\n", 
+            c->status.AddedSpdNotGame, 
+            c->status.AddedSpdGame, 
+            c->status.AddedSpd, 
+            c->status.Spd);
         }
 
         if(next->isCharacter){

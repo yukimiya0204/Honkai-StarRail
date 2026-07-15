@@ -542,10 +542,10 @@ function renderStatusPreviewOnBattle(state){
             <b>${c.name}</b>
             
             <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">基礎ステータス</div>
-            <div>HP: ${c.hp} + ${c.addedHpGame} (${c.addedHpNotGame})</div>
-            <div>攻撃力: ${c.atk} + ${c.addedAtkGame} (${c.addedAtkNotGame})</div>
-            <div>防御力: ${c.def} + ${c.addedDefGame} (${c.addedDefNotGame})</div>
-            <div>速度: ${c.spd} + ${c.addedSpdGame} (${c.addedSpdNotGame})</div>
+            <div>HP: ${c.hp} + ${c.addedHp} (${c.addedHpNotGame + c.addedHpGame})</div>
+            <div>攻撃力: ${c.atk} + ${c.addedAtk} (${c.addedAtkNotGame + c.addedAtkGame})</div>
+            <div>防御力: ${c.def} + ${c.addedDef} (${c.addedDefNotGame + c.addedDefGame})</div>
+            <div>速度: ${c.spd} + ${c.addedSpd} (${c.addedSpdNotGame + + c.addedSpdGame})</div>
             
             <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">アドバンスステータス</div>
             <div>会心率: ${c.critRate.toFixed(1)}%</div>
