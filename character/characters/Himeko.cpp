@@ -114,10 +114,15 @@ bool Himeko::hasBurnOrHimekoDebuff(const Enemy& target) const {
 
 //追加能力３
 
-float Himeko::applyAdditional3Boost(){
+void Himeko::applyAdditional3Boost(){
     printf("[昇格６適用前%s 会心率] : %.2f\n", name.c_str(), status.CritRate);
-    if(!AdditionalAbility3_isOn) return 0.0f;
-    if(!isHpAbove80())           return 0.0f;
+    if(!AdditionalAbility3_isOn || !isHpAbove80()) {
+        for(size_t i = 0; i < this->buffs.size(); i++){
+            if(this->buffs[i].buffId == )
+        }
+        return;
+    }
+  
 
     status.CritRate += 0.15f;
     Status_ClampCrit(&status);   // 会心率を1.0fにクランプ

@@ -1,5 +1,7 @@
 #pragma once
+#include "../common/BuffId.h"
 #include "../common/Types.h"
+
 
 typedef struct{
 
@@ -111,6 +113,7 @@ typedef struct{
 
 typedef struct{
     Unit_ID sourceId;
+    BuffId     buffId;
     BuffType type;
     SkillDebuff skillType;
     bool IsSkill;

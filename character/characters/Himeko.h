@@ -30,7 +30,7 @@ private:
     float GiftTrajectoryTable() const;
     bool hasBurnOrHimekoDebuff(const Enemy& target) const;//追加能力２
 
-    float applyAdditional3Boost();    // 追加能力３
+    void applyAdditional3Boost();    // 追加能力３
     void  removeAdditional3Boost(float added);  // 追加能力３
     bool isHpAbove80() const; // 追加能力３
 

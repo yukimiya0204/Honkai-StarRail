@@ -211,8 +211,7 @@ const char* getBattleState(){
             << "\"ult_DMG_Taken\":" << (c->status.Ult_DMG_Taken * 100.0f) << ","
             << "\"follow_DMG_Taken\":" << (c->status.Follow_DMG_Taken * 100.0f) << ","
             << "\"dot_DMG_Taken\":" << (c->status.Dot_DMG_Taken * 100.0f) << ","
-            << "\"additional_DMG_Taken\":" << (c->status.Additional_DMG_Taken * 100.0f)
-                        
+            << "\"additional_DMG_Taken\":" << (c->status.Additional_DMG_Taken * 100.0f)                          
    // ※最後の項目にはカンマを付けない！
            << "}";
     }
@@ -234,13 +233,23 @@ const char* getBattleState(){
             << "\"maxToughness\":" << e->status.MaxToughness
             << "}";
     }
+    ss << "],\"buffs\":[";
+    for(int i = 0; i < (int)party.size(); i++){
+        Character* c = party[i];
+        for(size_t i = 0; i < c->buffs.size(); i++){
+           ss << "\"" << c->buffs[i]
+        }
+    }
     ss << "],\"activeCharIndex\":" << currentActiveIndex << 
+        
     "}";
 
     result = ss.str();
     return result.c_str();
 }
 // web_api.cpp
+
+
 
 // ===== ターンを進めて次の味方ターンまで自動進行 =====
 // 戻り値: 0=継続 1=勝利 2=敗北
@@ -282,7 +291,8 @@ static int advanceUntilPlayerTurn(){
             Character* c = party[i]; 
             c->lightCone->onTurnStart(c, enemies);
         }
-        status_CalcAgain(true);
+        status_CalcAgain(true);//ステータス再計算
+        //バフ・デバフ表示
 
         if(next->isCharacter){
             printf("check4\n");
