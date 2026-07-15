@@ -192,7 +192,10 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
     );
 
     target.takeDamage(dmg, ELEMENT_FIRE, id);
-    
+
+     // ===== 昇格6：HP80%以上なら会心率+15% =====
+    applyAdditional3Boost();
+
     if(path == lightCone->path) lightCone->onBasicAttackEnd(this, enemies);
     if(AdditionalAbility1_isOn){
         HimekoAdditional1(target);   
@@ -224,8 +227,7 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
         triggerFollowUp(target, enemies, select);
     }
 
-    target.status.Toughness -= 10;
-    target.status.CurrentHp -= 100;
+
     printf("DEBUG: Enemy HP is now %d\n", target.status.CurrentHp); // ★これを追加
 
 }
@@ -242,7 +244,7 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
     //変更することもできる
 
     // ===== 昇格6：HP80%以上なら会心率+15% =====
-    float critBoostAdd = applyAdditional3Boost();
+    applyAdditional3Boost();
     printf("[%s 会心率] : %.2f\n", name.c_str(), status.CritRate);
 
     
@@ -269,9 +271,10 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
     );
 
     target.takeDamage(dmg, ELEMENT_FIRE, id);
-    removeAdditional3Boost(critBoostAdd);
     status.Skill_DMG_Boost -= dmgBoostAdd;
     HimekoAdditional1(target);
+     // ===== 昇格6：HP80%以上なら会心率+15% =====
+    applyAdditional3Boost();
 
     for(auto t : targets){
         float dmgBoostAdd = 0.0f;
@@ -298,6 +301,8 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
         t->takeDamage(dmg, ELEMENT_FIRE, id);
         status.Skill_DMG_Boost -= dmgBoostAdd;
         HimekoAdditional1(target);
+         // ===== 昇格6：HP80%以上なら会心率+15% =====
+        applyAdditional3Boost();
     }
     if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
     
@@ -326,7 +331,7 @@ void Himeko::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vecto
     //エネルギー消費
    
     // ===== 昇格6：HP80%以上なら会心率+15% =====
-    float critBoostAdd = applyAdditional3Boost();
+    applyAdditional3Boost();
     printf("[%s 会心率] : %.2f\n", name.c_str(), status.CritRate);
     
 
@@ -350,8 +355,10 @@ void Himeko::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vecto
 
     e->takeDamage(dmg, ELEMENT_FIRE, id);
     HimekoAdditional1(*e);
+     // ===== 昇格6：HP80%以上なら会心率+15% =====
+    applyAdditional3Boost();
 }
-    removeAdditional3Boost(critBoostAdd);
+    
     if(path == lightCone->path) lightCone->onUltimateEnd(this, enemies);
     for(auto t: enemies){
         if(!t->isAlive()){
@@ -378,7 +385,7 @@ void Himeko::triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, int se
     printf("[%s] 追撃発動！\n", name.c_str());
 
      // ===== 昇格6：HP80%以上なら会心率+15% =====
-    float critBoostAdd = applyAdditional3Boost();
+    applyAdditional3Boost();
     printf("[%s 会心率] : %.2f\n", name.c_str(), status.CritRate);
     int dmg = d.Damage_calc(
         d.BaseDmg_calc(status.RealAtk, GiftTrajectoryTable(), 0),
@@ -395,9 +402,9 @@ void Himeko::triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, int se
     
     target.takeDamage(dmg, ELEMENT_FIRE, id);
     HimekoAdditional1(target);
-
-    // ===== ボーナスを戻す =====
-    removeAdditional3Boost(critBoostAdd);
+     // ===== 昇格6：HP80%以上なら会心率+15% =====
+    applyAdditional3Boost();
+    
 
     //フラグをリセット
     canFollowUp = false;
