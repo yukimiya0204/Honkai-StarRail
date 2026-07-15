@@ -68,7 +68,7 @@ Character* CharacterFactory::create(const std::string& name) {
         relicSet.apply(c);   // ステータスに反映
         //printf("[cb]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", c->status.AddedHpNotGame, c->status.AddedAtkNotGame, c->status.AddedDefNotGame, c->status.AddedSpdNotGame);
     }
-    /*   
+     
     printf("[cc]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", c->status.AddedHpNotGame, c->status.AddedAtkNotGame, c->status.AddedDefNotGame, c->status.AddedSpdNotGame);
     
    
@@ -88,7 +88,7 @@ Character* CharacterFactory::create(const std::string& name) {
     
     printf("[CharacterFactory] %s を生成しました\n",
         name.c_str());
-    */
+    
   
     return c;
 }
