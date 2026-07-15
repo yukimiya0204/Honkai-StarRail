@@ -126,8 +126,6 @@ const char* getBattleState(){
             << "\"imaginary_RES_PEN\":" << (c->status.Imaginary_RES_PEN * 100.0f) << ","
             << "\"quantum_RES_PEN\":" << (c->status.Quantum_RES_PEN * 100.0f) << ","
             << "\"pysical_RES_PEN\":" << (c->status.Physical_RES_PEN * 100.0f) << ","
-            // 続きから追加
-            << ","
             // ％バフ関連
             << "\"hpBoost\":" << (c->status.HpBoost * 100.0f) << ","
             << "\"atkBoost\":" << (c->status.AtkBoost * 100.0f) << ","
