@@ -168,7 +168,7 @@
 
 <div id="screen-statusOnBattle" class="screen">
     <h3>ステータス確認</h3>
-    <div id="status-preview"></div>
+    <div id="status-previewOnBattle"></div>
     <div class="btn-row">
         <button class="btn-blue" onclick="goToEnemySelect()">← 戻る</button>
         <button class="btn-green" onclick="startBattle()">⚔️ 戦闘続行</button>
@@ -481,15 +481,15 @@ function goToStatusConfirm(){
 }
 
 function renderStatusPreview(state){
-    const div = document.getElementById("status-preview");
+    const div = document.getElementById("status-previewOnBattle");
     let html = "<h3>パーティ</h3><div class='card-row'>";
     state.party.forEach(c => {
         html += `<div class="card">
             <b>${c.name}</b>
             
             <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">基礎ステータス</div>
-            <div>HP: ${c.hp} + ${c.addedHpNotGame}</div>
-            <div>攻撃力: ${c.atk} + ${c.addedAtkNotGame}</div>
+            <div>HP: ${c.Hp} + ${c.addedHpNotGame}</div>
+            <div>攻撃力: ${c.Atk} + ${c.addedAtkNotGame}</div>
             <div>防御力: ${c.def} + ${c.addedDefNotGame}</div>
             <div>速度: ${c.spd} + ${c.addedSpdNotGame}</div>
             
@@ -534,6 +534,63 @@ function renderStatusPreview(state){
     div.innerHTML = html;
 }
 
+function renderStatusPreviewOnBattle(state){
+    const div = document.getElementById("status-previewOnBattle");
+    let html = "<h3>パーティ</h3><div class='card-row'>";
+    state.party.forEach(c => {
+        html += `<div class="card">
+            <b>${c.name}</b>
+            
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">基礎ステータス</div>
+            <div>HP: ${c.hp} + ${c.addedHpGame}</div>
+            <div>攻撃力: ${c.atk} + ${c.addedAtkGame}</div>
+            <div>防御力: ${c.def} + ${c.addedDefGame}</div>
+            <div>速度: ${c.spd} + ${c.addedSpdGame}</div>
+            
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">アドバンスステータス</div>
+            <div>会心率: ${c.critRate.toFixed(1)}%</div>
+            <div>会心ダメ: ${c.critDmg.toFixed(1)}%</div>
+            <div>撃破特攻: ${c.breakEff.toFixed(1)}%</div>
+            <div>最大EP: ${c.ep} / ${c.maxEp}</div>
+            <div>EP回復効率: ${c.energyRegene.toFixed(1)}%</div>
+            <div>効果命中: ${c.effectHit.toFixed(1)}%</div>
+            <div>効果抵抗: ${c.effectRes.toFixed(1)}%</div>
+            <div>愉悦度: ${c.elation.toFixed(1)}%</div>
+            
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">ダメージステータス</div>
+            <div>物理属性ダメージ: ${c.pysical_Dmg_Boost.toFixed(1)}%</div>
+            <div>炎属性ダメージ: ${c.fire_Dmg_Boost.toFixed(1)}%</div>
+            <div>氷属性ダメージ: ${c.ice_Dmg_Boost.toFixed(1)}%</div>
+            <div>雷属性ダメージ: ${c.lightning_Dmg_Boost.toFixed(1)}%</div>
+            <div>風属性ダメージ: ${c.wind_Dmg_Boost.toFixed(1)}%</div>
+            <div>量子属性ダメージ: ${c.quantum_Dmg_Boost.toFixed(1)}%</div>
+            <div>虚数属性ダメージ: ${c.imaginary_Dmg_Boost.toFixed(1)}%</div>
+            
+            <div>物理属性耐性貫通: ${c.pysical_RES_PEN.toFixed(1)}%</div>
+            <div>炎属性耐性貫通: ${c.fire_RES_PEN.toFixed(1)}%</div>
+            <div>氷属性耐性貫通: ${c.ice_RES_PEN.toFixed(1)}%</div>
+            <div>雷属性耐性貫通: ${c.lightning_RES_PEN.toFixed(1)}%</div>
+            <div>風属性耐性貫通: ${c.wind_RES_PEN.toFixed(1)}%</div>
+            <div>量子属性耐性貫通: ${c.quantum_RES_PEN.toFixed(1)}%</div>
+            <div>虚数属性耐性貫通: ${c.imaginary_RES_PEN.toFixed(1)}%</div>
+
+        </div>`;
+
+
+    });
+    html += "</div><h3>敵</h3><div class='card-row'>";
+    state.enemies.forEach(e => {
+        html += `<div class="card">
+            <b>${e.name}</b>
+            <div>HP: ${e.hp} </div>
+            <div>Level: ${e.level} </div>
+            <div>靭性: ${e.toughness} / ${e.maxToughness}</div>
+        </div>`;
+    });
+    html += "</div>";
+    div.innerHTML = html;
+}
+
 function displayStatus(){
     
     console.log("1. ボタンが押されました"); // これが出るか確認
@@ -541,7 +598,7 @@ function displayStatus(){
     const state = JSON.parse(Module.UTF8ToString(ptr));
     console.log("2. データ取得成功:", state); // これが出るか確認
     
-    renderStatusPreview(state);
+    renderStatusPreviewOnBattle(state);
     console.log("3. renderStatusPreview 完了"); // これが出るか確認
     
     showScreen("screen-statusOnBattle");
