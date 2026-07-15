@@ -232,42 +232,10 @@ static int advanceUntilPlayerTurn(){
             Enemy* e = (Enemy*)next->unit;
             e->tickBuffs(context);
         }
-
         
-
         for(int i = 0; i < party.size(); i++){
-        Character* c = party[i]; 
-        c->lightCone->onTurnStart(c, enemies);
-        c->Status_Atk_calc(true);
-        printf("[c atk] AddedAtkNotGame=%d AddedAtkGame=%d AddedAtk=%d Atk=%d\n", 
-            c->status.AddedAtkNotGame, 
-            c->status.AddedAtkGame, 
-            c->status.AddedAtk, 
-            c->status.Atk);
-
-        c->Status_Def_calc(true);
-        printf("[c def] AddedDefNotGame=%d AddedDefGame=%d AddedDef=%d Def=%d\n", 
-            c->status.AddedDefNotGame, 
-            c->status.AddedDefGame, 
-            c->status.AddedDef, 
-            c->status.Def);
-
-        c->Status_Hp_calc(true);
-        printf("[c hp] AddedHpNotGame=%d AddedHpGame=%d AddedHp=%d Hp=%d CurrentHp=%d MaxHp=%d\n", 
-            c->status.AddedHpNotGame, 
-            c->status.AddedHpGame, 
-            c->status.AddedHp, 
-            c->status.Hp,
-            c->status.CurrentHp,
-            c->status.MaxHp);
-
-        c->Status_Spd_calc(true);
-        printf("[c spd] AddedSpdNotGame=%d AddedSpdGame=%d AddedSpd=%d Spd=%d\n", 
-            c->status.AddedSpdNotGame, 
-            c->status.AddedSpdGame, 
-            c->status.AddedSpd, 
-            c->status.Spd);
-        
+            Character* c = party[i]; 
+            c->lightCone->onTurnStart(c, enemies);
         }
 
         if(next->isCharacter){
@@ -312,11 +280,7 @@ void startBattleLoop(){
     advanceUntilPlayerTurn();   // ← 追加
 }
 
-//==== ステータス画面 =====
-EMSCRIPTEN_KEEPALIVE
-void displayStatusBattle(){
 
-}
 
 // ===== 通常攻撃 =====
 EMSCRIPTEN_KEEPALIVE
@@ -432,6 +396,45 @@ void initBattleWithSelection(
     for(auto& e : enemies) ap.Add_Enemy(e);
 }
 */
+
+    EMSCRIPTEN_KEEPALIVE
+    void status_CalcAgain(){
+    for(int i = 0; i < party.size(); i++){
+        Character* c = party[i]; 
+        c->Status_Atk_calc(true);
+        printf("[c atk] AddedAtkNotGame=%d AddedAtkGame=%d AddedAtk=%d Atk=%d\n", 
+            c->status.AddedAtkNotGame, 
+            c->status.AddedAtkGame, 
+            c->status.AddedAtk, 
+            c->status.Atk);
+
+        c->Status_Def_calc(true);
+        printf("[c def] AddedDefNotGame=%d AddedDefGame=%d AddedDef=%d Def=%d\n", 
+            c->status.AddedDefNotGame, 
+            c->status.AddedDefGame, 
+            c->status.AddedDef, 
+            c->status.Def);
+
+        c->Status_Hp_calc(true);
+        printf("[c hp] AddedHpNotGame=%d AddedHpGame=%d AddedHp=%d Hp=%d CurrentHp=%d MaxHp=%d\n", 
+            c->status.AddedHpNotGame, 
+            c->status.AddedHpGame, 
+            c->status.AddedHp, 
+            c->status.Hp,
+            c->status.CurrentHp,
+            c->status.MaxHp);
+
+        c->Status_Spd_calc(true);
+        printf("[c spd] AddedSpdNotGame=%d AddedSpdGame=%d AddedSpd=%d Spd=%d\n", 
+            c->status.AddedSpdNotGame, 
+            c->status.AddedSpdGame, 
+            c->status.AddedSpd, 
+            c->status.Spd);
+        
+        }
+
+    }
+
     // 戦闘状態をリセットする関数
     void EMSCRIPTEN_KEEPALIVE resetBattle() {
 
@@ -446,6 +449,8 @@ void initBattleWithSelection(
         
         // ap（ActionPoints）もリセット
         ap = ActionPoints();
-    }   
+    }
+    
+    
 
 } // extern "C"
