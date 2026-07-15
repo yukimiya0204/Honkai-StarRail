@@ -56,6 +56,7 @@ public:
     // Character.h
     void removeBuffByTypeAndSource(BuffType type, Unit_ID sourceId);
     void removeSkillDebuffByTypeAndSource(SkillDebuff type, Unit_ID sourceId);
+    void removeBuffByBuffId(BuffId id);
     //デバック
     void printStatus();
     void printfBuffs();

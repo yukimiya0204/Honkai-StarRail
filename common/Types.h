@@ -52,15 +52,13 @@ typedef enum{
 }BuffType;
 
 
-//ここに
-typedef enum{
-    HIMEKO_DEBUFF,
-    MAX_SKILL_DEBUFF
-}SkillDebuff;
+
+
 
 
 typedef enum {
     DURATION_TYPE_TURN,       // 通常のターン数カウント
+    DURATION_TYPE_FOREVER,
     DURATION_TYPE_OWN_TURN,   // 自身のターン終了時に消える
 } DurationType;
 

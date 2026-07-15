@@ -1,5 +1,14 @@
 #pragma
 
 typedef enum{
-BuffId_HIMEKO_
+    //バフかデバフかその他だけ
+BUFF,
+DEBUFF,
+NEITHER
+}BuffOrDebuff;
+
+typedef enum{
+//姫子
+DEBUFFID_HIMEKO_ADDITIONAL1,
+BUFFID_HIMEKO_ADDITIONAL3
 }BuffId;

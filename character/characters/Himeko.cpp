@@ -85,7 +85,7 @@ void Himeko::HimekoAdditional1(Enemy& target){
             BuffEntry buff;
             buff.sourceId = id;   // Himeko固有のID
             buff.type     = DEBUFF_BURN;
-            buff.skillType = HIMEKO_DEBUFF;
+            buff.buffId   = DEBUFFID_HIMEKO_ADDITIONAL1;
             buff.IsSkill   = true;
             buff.value    = 0.30f;
             buff.duration = 2;
@@ -93,7 +93,7 @@ void Himeko::HimekoAdditional1(Enemy& target){
             buff.durationType = DURATION_TYPE_TURN;
             
 
-            removeSkillDebuffByTypeAndSource(buff.skillType, buff.sourceId);
+            removeSkillDebuffByTypeAndSource(buff.buffId, buff.sourceId);
             target.addBuff(buff);
         }
         
@@ -118,11 +118,24 @@ void Himeko::applyAdditional3Boost(){
     printf("[昇格６適用前%s 会心率] : %.2f\n", name.c_str(), status.CritRate);
     if(!AdditionalAbility3_isOn || !isHpAbove80()) {
         for(size_t i = 0; i < this->buffs.size(); i++){
-            if(this->buffs[i].buffId == )
+            if(buffs[i].buffId == BuffId_HIMEKO){
+                removeBuffByBuffId(BuffId_HIMEKO);
+            }
         }
         return;
     }
-  
+
+    BuffEntry buff;
+        buff.sourceId = id;   // Himeko固有のID
+        buff.type     = DEBUFF_BURN;
+        buff.buffId    = BuffId_HIMEKO;
+        buff.IsSkill   = true;
+        buff.value    = 0.30f;
+        buff.stack   = 0;
+        buff.durationType = DURATION_TYPE_FOREVER;
+    removeBuffByBuffId(buff.buffId);
+
+        
 
     status.CritRate += 0.15f;
     Status_ClampCrit(&status);   // 会心率を1.0fにクランプ

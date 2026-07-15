@@ -279,6 +279,9 @@ void Character::removeSkillDebuffByTypeAndSource(SkillDebuff type, Unit_ID sourc
         buffs.end()
     );
 }
+
+//同じBuffIdのバフ　デバフだけ削除する
+
 //--------------------------
 //DoT処理 味方がうける処理
 //-------------------------
