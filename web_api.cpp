@@ -137,8 +137,8 @@ const char* getBattleState(){
             << "\"basic_DMG_Boost\":" << (c->status.Basic_DMG_Boost * 100.0f) << ","
             << "\"skill_DMG_Boost\":" << (c->status.Skill_DMG_Boost * 100.0f) << ","
             << "\"ult_DMG_Boost\":" << (c->status.Ult_DMG_Boost * 100.0f) << ","
-            << "\"follow_DMG_Boost\":" << (c->status.FOLLOW_DMG_Boost * 100.0f) << ","
-            << "\"dot_DMG_Boost\":" << (c->status.DOT_DMG_Boost * 100.0f) << ","
+            << "\"follow_DMG_Boost\":" << (c->status.Follow_DMG_Boost * 100.0f) << ","
+            << "\"dot_DMG_Boost\":" << (c->status.Dot_DMG_Boost * 100.0f) << ","
             << "\"additional_DMG_Boost\":" << (c->status.Additional_DMG_Boost * 100.0f) << ","
 
             // 防御無視
@@ -164,8 +164,8 @@ const char* getBattleState(){
             << "\"basic_DMG_Taken\":" << (c->status.Basic_DMG_Taken * 100.0f) << ","
             << "\"skill_DMG_Taken\":" << (c->status.Skill_DMG_Taken * 100.0f) << ","
             << "\"ult_DMG_Taken\":" << (c->status.Ult_DMG_Taken * 100.0f) << ","
-            << "\"follow_DMG_Taken\":" << (c->status.FOLLOW_DMG_Taken * 100.0f) << ","
-            << "\"dot_DMG_Taken\":" << (c->status.DOT_DMG_Taken * 100.0f) << ","
+            << "\"follow_DMG_Taken\":" << (c->status.Follow_DMG_Taken * 100.0f) << ","
+            << "\"dot_DMG_Taken\":" << (c->status.Dot_DMG_Taken * 100.0f) << ","
             << "\"additional_DMG_Taken\":" << (c->status.Additional_DMG_Taken * 100.0f)
                         
    // ※最後の項目にはカンマを付けない！
