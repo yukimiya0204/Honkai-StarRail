@@ -56,7 +56,7 @@ for(int i = 0; i < party.size(); i++){
     Character* c = party[i]; 
     c->Status_Atk_calc(check);
     printf("[%s atk] AddedAtkNotGame=%d AddedAtkValue=%d AddedAtkGame=%d AddedAtk=%d Atk=%d\n",
-        c->name, 
+        c->name.c_str(), 
         c->status.AddedAtkNotGame,
         c->status.AtkValue, 
         c->status.AddedAtkGame, 
