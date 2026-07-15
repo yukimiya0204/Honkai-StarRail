@@ -71,7 +71,7 @@ typedef struct{
     Rate Ult_DMG_Boost;
     Rate FOLLOW_DMG_Boost;
     Rate DOT_DMG_Boost;
-    Rate Addtional_DMG_Boost;
+    Rate Additional_DMG_Boost;
     //防御無視
     Rate def_Ignore; 
     //属性耐性貫通％
@@ -104,7 +104,7 @@ typedef struct{
     Rate Ult_DMG_Taken;
     Rate FOLLOW_DMG_Taken;
     Rate DOT_DMG_Taken;
-    Rate Addtional_DMG_Taken;
+    Rate Additional_DMG_Taken;
 
     
 }Status;
