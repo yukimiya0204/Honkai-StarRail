@@ -162,6 +162,7 @@ static int advanceUntilPlayerTurn(){
     const int MAX_AUTO_TURNS = 5000;
     printf("DEBUG: Entering loop. Party size: %zu, Enemies size: %zu\n", party.size(), enemies.size());
     for(int i = 0; i < MAX_AUTO_TURNS; i++){
+
         
         // 勝敗チェック
         if(enemies.empty()) return 1;
@@ -191,6 +192,24 @@ static int advanceUntilPlayerTurn(){
             e->tickBuffs(context);
         }
 
+        for(int i = 0; i < party.size(); i++){
+        Character* c = party[i]; 
+        c->Status_Atk_calc(true);
+        printf("[c atk] AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", 
+        c->status.AddedHpNotGame, c->status.AddedAtkNotGame, c->status.AddedDefNotGame, c->status.AddedSpdNotGame);
+
+        c->Status_Def_calc(true);
+        printf("[c def] AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", 
+        c->status.AddedHpNotGame, c->status.AddedAtkNotGame, c->status.AddedDefNotGame, c->status.AddedSpdNotGame);
+
+        c->Status_Hp_calc(true);
+        printf("[c hp] AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", 
+        c->status.AddedHpNotGame, c->status.AddedAtkNotGame, c->status.AddedDefNotGame, c->status.AddedSpdNotGame);
+
+        c->Status_Spd_calc(true);
+        printf("[c spd] AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", 
+        c->status.AddedHpNotGame, c->status.AddedAtkNotGame, c->status.AddedDefNotGame, c->status.AddedSpdNotGame);
+        }
 
         if(next->isCharacter){
             printf("check4\n");
@@ -237,7 +256,7 @@ void startBattleLoop(){
 //==== ステータス画面 =====
 EMSCRIPTEN_KEEPALIVE
 void displayStatusBattle(){
-    
+
 }
 
 // ===== 通常攻撃 =====
