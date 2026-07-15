@@ -30,23 +30,26 @@ static void applyStatusValue(Status* s, SubStatusType type, float value, const S
             s->HpValue += (int)value;
             break;
         case SUBSTAT_HP_PERCENT:
-            s->AddedHpNotGame += (int)(baseStatus->Hp * value);
+            s->HpBoost += value;
             break;
         case SUBSTAT_ATK_FLAT:
             s->AtkValue += (int)value;
             break;
         case SUBSTAT_ATK_PERCENT:
-            s->AddedAtkNotGame += (int)(baseStatus->Atk * value);
+            s->AtkBoost += value;
             printf("[substat]%d\n", s->AddedAtkNotGame);
             break;
         case SUBSTAT_DEF_FLAT:
             s->DefValue += (int)value;
             break;
         case SUBSTAT_DEF_PERCENT:
-            s->AddedDefNotGame += (int)(baseStatus->Def * value);
+            s->DefBoost += value;
             break;
         case SUBSTAT_SPD:
             s->SpdValue += (int)value;
+            break;
+        case SUBSTAT_SPD_PERCENT:
+            s->SpdBoost += value;
             break;
         case SUBSTAT_CRIT_RATE:
             s->CritRate += value;
