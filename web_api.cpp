@@ -125,7 +125,7 @@ const char* getBattleState(){
             << "\"wind_RES_PEN\":" << (c->status.Wind_RES_PEN * 100.0f) << ","
             << "\"imaginary_RES_PEN\":" << (c->status.Imaginary_RES_PEN * 100.0f) << ","
             << "\"quantum_RES_PEN\":" << (c->status.Quantum_RES_PEN * 100.0f) << ","
-            << "\"pysical_RES_PEN\":" << (c->status.Physical_RES_PEN * 100.0f) << ","
+            << "\"physical_RES_PEN\":" << (c->status.Physical_RES_PEN * 100.0f) << ","
             // ％バフ関連
             << "\"hpBoost\":" << (c->status.HpBoost * 100.0f) << ","
             << "\"atkBoost\":" << (c->status.AtkBoost * 100.0f) << ","
