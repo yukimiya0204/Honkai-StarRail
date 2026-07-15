@@ -621,16 +621,14 @@ function updateBattleUI(){
 }
 */
 
-function doAttack(enemyIndex) {
+function doAttack() {
     // ★ここを追加：C++から最新のデータを取得して state を作る
     const ptr = Module._getBattleState();
     const state = JSON.parse(Module.UTF8ToString(ptr));
     
-    // これで state が使えるようになります
-    const activeIndex = state.activeCharIndex;
     
-    // 攻撃処理を実行
-    Module._doBasicAttack(activeIndex, enemyIndex);
+    const activeIndex = state.activeCharIndex;
+    Module._doBasicAttack(activeIndex, selectedEnemyIndex);
     
     // UIを更新
     updateBattleUI();
@@ -638,19 +636,25 @@ function doAttack(enemyIndex) {
 
 // ===== スキル =====
 function doSkill(){
-    const name = getCharName();
-    const result = Module._doSkill(state.activeCharIndex, selectedEnemyIndex);
-    addLog(`[${name}] スキル`, "skill");
+    const ptr = Module._getBattleState();
+    const state = JSON.parse(Module.UTF8ToString(ptr));
+    const activeIndex = state.activeCharIndex;
+    
+    const result = Module._doSkill(activeIndex, selectedEnemyIndex);
+    addLog(`[${state.party[activeIndex]?.name}] スキル`, "skill");
     handleResult(result);
     updateBattleUI();
 }
 
 // ===== 奥義 =====
 function doUltimate(){
-    const name = getCharName();
-    const result = Module._doUltimate(state.activeCharIndex, selectedEnemyIndex);
-    addLog(`[${name}] 奥義`, "ult");
-    // 奥義はターンを消費しないので戦闘継続
+    const ptr = Module._getBattleState();
+    const state = JSON.parse(Module.UTF8ToString(ptr));
+    const activeIndex = state.activeCharIndex;
+    
+    const result = Module._doUltimate(activeIndex, selectedEnemyIndex);
+    addLog(`[${state.party[activeIndex]?.name}] 奥義`, "ult");
+    handleResult(result);
     updateBattleUI();
 }
 

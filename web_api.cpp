@@ -171,13 +171,13 @@ static int advanceUntilPlayerTurn(){
         }
         if(allDead) return 2;
         // 誰か一人でもActionValueが計算されているか確認
-printf("DEBUG: First unit AV: %f\n", ap.units[0].ActionValue);
+//printf("DEBUG: First unit AV: %f\n", ap.units[0].ActionValue);
         //printf("check1\n");
         // ActionPoints を進める
         ap.ActionPoints_plus();
         ap.ActionValue_calc();
         // 誰か一人でもActionValueが計算されているか確認
-printf("DEBUG: First unit AV: %f\n", ap.units[0].ActionValue);
+//printf("DEBUG: First unit AV: %f\n", ap.units[0].ActionValue);
         TurnUnit* next = ap.getNext();
         if(!next) continue;
         if(next->isCharacter){
