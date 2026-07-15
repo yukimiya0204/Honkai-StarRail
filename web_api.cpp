@@ -233,14 +233,17 @@ static int advanceUntilPlayerTurn(){
             e->tickBuffs(context);
         }
 
+        
+
         for(int i = 0; i < party.size(); i++){
         Character* c = party[i]; 
+        c->lightCone->onTurnStart(c, enemies);
         c->Status_Atk_calc(true);
         printf("[c atk] AddedAtkNotGame=%d AddedAtkGame=%d AddedAtk=%d Atk=%d\n", 
-        c->status.AddedAtkNotGame, 
-        c->status.AddedAtkGame, 
-        c->status.AddedAtk, 
-        c->status.Atk);
+            c->status.AddedAtkNotGame, 
+            c->status.AddedAtkGame, 
+            c->status.AddedAtk, 
+            c->status.Atk);
 
         c->Status_Def_calc(true);
         printf("[c def] AddedDefNotGame=%d AddedDefGame=%d AddedDef=%d Def=%d\n", 
@@ -264,6 +267,7 @@ static int advanceUntilPlayerTurn(){
             c->status.AddedSpdGame, 
             c->status.AddedSpd, 
             c->status.Spd);
+        
         }
 
         if(next->isCharacter){
