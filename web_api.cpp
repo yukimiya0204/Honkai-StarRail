@@ -234,6 +234,12 @@ void startBattleLoop(){
     advanceUntilPlayerTurn();   // ← 追加
 }
 
+//==== ステータス画面 =====
+EMSCRIPTEN_KEEPALIVE
+void displayStatusBattle(){
+    
+}
+
 // ===== 通常攻撃 =====
 EMSCRIPTEN_KEEPALIVE
 int doBasicAttack(int charIndex, int enemyIndex){

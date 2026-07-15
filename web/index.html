@@ -187,7 +187,8 @@
     </div>
 
     <div class="btn-row">
-        <button class="btn-red" onclick="resetGame()">リセット</button>
+        <button id="btn-reset", class="btn-red" onclick="resetGame()">リセット</button>
+        <button id="btn-status",class="btn-blue" onclick="displayStatus()">ステータス画面</button>
     </div>
 
     <div id="log"></div>
@@ -522,6 +523,18 @@ function renderStatusPreview(state){
     html += "</div>";
     div.innerHTML = html;
 }
+
+function displayStatus(){
+    console.log("ステータス画面を表示します");
+    
+    // getBattleStateの結果をパースして表示
+    const ptr = Module._getBattleState();
+    const state = JSON.parse(Module.UTF8ToString(ptr));
+
+    renderStatusPreview(state);
+    showScreen("screen-battle");
+}
+
 
 // ===== 戦闘開始 =====
 function startBattle(){
