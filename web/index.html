@@ -610,6 +610,42 @@ function renderStatusPreviewOnBattle(state){
             <div>量子属性耐性貫通: ${c.quantum_RES_PEN.toFixed(1)}%</div>
             <div>虚数属性耐性貫通: ${c.imaginary_RES_PEN.toFixed(1)}%</div>
 
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">ステータス加算・バフ</div>
+            <div>HPバフ: ${c.hpBoost.toFixed(1)}% | 固定値: ${c.hpValue}</div>
+            <div>攻撃力バフ: ${c.atkBoost.toFixed(1)}% | 固定値: ${c.atkValue}</div>
+            <div>防御力バフ: ${c.defBoost.toFixed(1)}% | 固定値: ${c.defValue}</div>
+            <div>速度バフ: ${c.spdBoost.toFixed(1)}% | 固定値: ${c.spdValue}</div>
+            <div>治癒量バフ: ${c.healingBoost.toFixed(1)}%</div>
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">追加ダメージ関連</div>
+            <div>与ダメージバフ(通常): ${c.basic_DMG_Boost.toFixed(1)}%</div>
+            <div>与ダメージバフ(スキル): ${c.skill_DMG_Boost.toFixed(1)}%</div>
+            <div>与ダメージバフ(奥義): ${c.ult_DMG_Boost.toFixed(1)}%</div>
+            <div>与ダメージバフ(追加攻撃): ${c.follow_DMG_Boost.toFixed(1)}%</div>
+            <div>与ダメージバフ(持続ダメ): ${c.dot_DMG_Boost.toFixed(1)}%</div>
+            <div>防御無視: ${c.def_Ignore.toFixed(1)}%</div>
+
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">属性耐性ボーナス</div>
+            <div>物理属性耐性: ${c.physical_RES_Boost.toFixed(1)}%</div>
+            <div>炎属性耐性: ${c.fire_RES_Boost.toFixed(1)}%</div>
+            <div>氷属性耐性: ${c.ice_RES_Boost.toFixed(1)}%</div>
+            <div>雷属性耐性: ${c.lightning_RES_Boost.toFixed(1)}%</div>
+            <div>風属性耐性: ${c.wind_RES_Boost.toFixed(1)}%</div>
+            <div>量子属性耐性: ${c.quantum_RES_Boost.toFixed(1)}%</div>
+            <div>虚数属性耐性: ${c.imaginary_RES_Boost.toFixed(1)}%</div>
+
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">被ダメージボーナス</div>
+            <div>物理被ダメージ: ${c.physical_DMG_Taken.toFixed(1)}%</div>
+            <div>炎被ダメージ: ${c.fire_DMG_Taken.toFixed(1)}%</div>
+            <div>氷被ダメージ: ${c.ice_DMG_Taken.toFixed(1)}%</div>
+            <div>雷被ダメージ: ${c.lightning_DMG_Taken.toFixed(1)}%</div>
+            <div>風被ダメージ: ${c.wind_DMG_Taken.toFixed(1)}%</div>
+            <div>量子被ダメージ: ${c.quantum_DMG_Taken.toFixed(1)}%</div>
+            <div>虚数被ダメージ: ${c.imaginary_DMG_Taken.toFixed(1)}%</div>
+            <div>被ダメージ(通常): ${c.basic_DMG_Taken.toFixed(1)}%</div>
+            <div>被ダメージ(スキル): ${c.skill_DMG_Taken.toFixed(1)}%</div>
+            <div>被ダメージ(奥義): ${c.ult_DMG_Taken.toFixed(1)}%</div>
+            <div>被ダメージ(追加攻撃): ${c.follow_DMG_Taken.toFixed(1)}%</div>
+            <div>被ダメージ(持続ダメ): ${c.dot_DMG_Taken.toFixed(1)}%</div>
         </div>`;
 
 
