@@ -82,7 +82,7 @@ void Character::Status_Atk_calc(bool isGame){
     status.AddedAtk = status.AddedAtkGame + status.AddedAtkNotGame;//ゲーム中の攻撃力増加分
     status.RealAtk  = status.Atk + status.AddedAtk;//ゲーム中の攻撃力合計
     }else{
-    status.AddedAtkNotGame += status.AtkValue;//ゲーム中の攻撃力増加分
+    status.AddedAtkNotGame += (status.AtkValue + status.Atk * status.AtkBoost);//ゲーム中の攻撃力増加分
     status.RealAtk  = status.Atk + status.AddedAtkNotGame;//ゲーム中の攻撃力合計
     }
 }
@@ -96,7 +96,7 @@ void Character::Status_Hp_calc(bool isGame) {
     status.MaxHp = status.Hp + status.AddedHp;    // 最大HPに加算
     status.CurrentHp  += status.AddedHp;     // 現在HPに加算
     }else{
-    status.AddedHpNotGame += status.HpValue; // HP増加分
+    status.AddedHpNotGame += (status.HpValue + status.HpValue * status.HpBoost); // HP増加分
     status.MaxHp = status.Hp + status.AddedHpNotGame;    // 最大HPに加算
     status.CurrentHp =  status.MaxHp;     // 現在HPに加算
     }
@@ -110,7 +110,7 @@ void Character::Status_Def_calc(bool isGame) {
     } else {
         printf("[c def1]AddedDefNotGame=%d \n", status.AddedDefNotGame);
         printf("defvalue=%d\n", status.DefValue);
-        status.AddedDefNotGame += status.DefValue;                     // ゲーム外での防御力増加分
+        status.AddedDefNotGame += (status.DefValue + status.Def * status.DefBoost);                     // ゲーム外での防御力増加分
         printf("[c def2]AddedDefNotGame=%d \n", status.AddedDefNotGame);
         status.RealDef = status.Def + status.AddedDefNotGame;          // ゲーム外での防御力合計
         printf("[c def3]AddedDefNotGame=%d \n", status.AddedDefNotGame);
@@ -123,7 +123,7 @@ void Character::Status_Spd_calc(bool isGame) {
         status.AddedSpd = status.AddedSpdGame + status.AddedSpdNotGame; // ゲーム中の速度増加分
         status.RealSpd = status.Spd + status.AddedSpd;                  // ゲーム中の速度合計
     } else {
-        status.AddedSpdNotGame += status.SpdValue;                     // ゲーム外での速度増加分
+        status.AddedSpdNotGame += (status.SpdValue + status.Spd * status.SpdBoost);                     // ゲーム外での速度増加分
         status.RealSpd = status.Spd + status.AddedSpdNotGame;          // ゲーム外での速度合計
     }
 }

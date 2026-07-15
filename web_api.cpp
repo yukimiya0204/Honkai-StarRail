@@ -237,6 +237,7 @@ static int advanceUntilPlayerTurn(){
             Character* c = party[i]; 
             c->lightCone->onTurnStart(c, enemies);
         }
+        status_CalcAgain();
 
         if(next->isCharacter){
             printf("check4\n");

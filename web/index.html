@@ -474,6 +474,8 @@ function goToStatusConfirm(){
         Module._free(enemyData.arrayPtr);
     }
 
+    Module._status_CalcAgain();
+
     // 5. 状態更新
     const state = JSON.parse(Module.UTF8ToString(Module._getBattleState()));
     renderStatusPreview(state);
