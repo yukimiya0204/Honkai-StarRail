@@ -69,7 +69,7 @@ Character* CharacterFactory::create(const std::string& name) {
         //printf("[cb]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", c->status.AddedHpNotGame, c->status.AddedAtkNotGame, c->status.AddedDefNotGame, c->status.AddedSpdNotGame);
     }
      
-    printf("[cc]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", c->status.AddedHpNotGame, c->status.AddedAtkNotGame, c->status.AddedDefNotGame, c->status.AddedSpdNotGame);
+    printf("[cc]AddedHpNotGame=%d AtkValue=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", c->status.AddedHpNotGame, c->status.AtkValue, c->status.AddedAtkNotGame, c->status.AddedDefNotGame, c->status.AddedSpdNotGame);
     
    
 
