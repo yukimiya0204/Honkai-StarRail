@@ -9,7 +9,8 @@
             "mainStatValue": 705.6,
             "subStats": [
                 { "type": "ATK_PERCENT", "value": 0.065 },
-                { "type": "CRIT_RATE",   "value": 0.03 }
+                { "type": "CRIT_RATE",   "value": 0.03 },
+                { "type": "ATK_FLAT",    "value": 40}
             ]
         }
     ]
