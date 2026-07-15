@@ -166,6 +166,16 @@
     </div>
 </div>
 
+<div id="screen-statusOnBattle" class="screen">
+    <h3>ステータス確認</h3>
+    <div id="status-preview"></div>
+    <div class="btn-row">
+        <button class="btn-blue" onclick="goToEnemySelect()">← 戻る</button>
+        <button class="btn-green" onclick="startBattle()">⚔️ 戦闘続行</button>
+    </div>
+</div>
+
+
 <!-- ===== 画面4：戦闘 ===== -->
 <div id="screen-battle" class="screen">
     <div id="result-msg"></div>
@@ -534,7 +544,7 @@ function displayStatus(){
     renderStatusPreview(state);
     console.log("3. renderStatusPreview 完了"); // これが出るか確認
     
-    showScreen("screen-status");
+    showScreen("screen-statusOnBattle");
     console.log("4. showScreen 呼び出し完了"); // これが出るか確認
 }
 
