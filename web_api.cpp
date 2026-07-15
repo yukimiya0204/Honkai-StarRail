@@ -231,6 +231,7 @@ void startBattleLoop(){
         printf("b\n");
     ap.ActionValue_calc();
         printf("c\n");
+    advanceUntilPlayerTurn();   // ← 追加
 }
 
 // ===== 通常攻撃 =====
