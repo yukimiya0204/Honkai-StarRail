@@ -55,8 +55,7 @@ public:
     
     // Character.h
     void removeBuffByTypeAndSource(BuffType type, Unit_ID sourceId);
-    void removeSkillDebuffByTypeAndSource(SkillDebuff type, Unit_ID sourceId);
-    void removeBuffByBuffId(BuffId id);
+    void removeBuffByBuffId(BuffId buffid, Unit_ID sourceId);
     //デバック
     void printStatus();
     void printfBuffs();
@@ -67,5 +66,6 @@ public:
     virtual void useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select) = 0;
     virtual void useUltimate(Enemy& targe, std::vector<Enemy*>& enemies,  std::vector<Character*>& party, int select) = 0;
 
+    virtual void takeDamage(int dmg) = 0;
 
 };

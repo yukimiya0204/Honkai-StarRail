@@ -85,6 +85,7 @@ void Himeko::HimekoAdditional1(Enemy& target){
             BuffEntry buff;
             buff.sourceId = id;   // Himeko固有のID
             buff.type     = DEBUFF_BURN;
+            buff.either   = DEBUFF;
             buff.buffId   = DEBUFFID_HIMEKO_ADDITIONAL1;
             buff.IsSkill   = true;
             buff.value    = 0.30f;
@@ -92,8 +93,7 @@ void Himeko::HimekoAdditional1(Enemy& target){
             buff.stack   = 0;
             buff.durationType = DURATION_TYPE_TURN;
             
-
-            removeSkillDebuffByTypeAndSource(buff.buffId, buff.sourceId);
+            removeBuffByBuffId(buff.buffId, buff.sourceId);
             target.addBuff(buff);
         }
         
@@ -104,7 +104,7 @@ void Himeko::HimekoAdditional1(Enemy& target){
 bool Himeko::hasBurnOrHimekoDebuff(const Enemy& target) const {
     for(const auto& buff : target.buffs){
         if(buff.type == DEBUFF_BURN ||
-           buff.skillType == HIMEKO_DEBUFF){
+           buff.buffId == DEBUFFID_HIMEKO_ADDITIONAL1){
             return true;
         }
     }
@@ -118,41 +118,49 @@ void Himeko::applyAdditional3Boost(){
     printf("[昇格６適用前%s 会心率] : %.2f\n", name.c_str(), status.CritRate);
     if(!AdditionalAbility3_isOn || !isHpAbove80()) {
         for(size_t i = 0; i < this->buffs.size(); i++){
-            if(buffs[i].buffId == BuffId_HIMEKO){
-                removeBuffByBuffId(BuffId_HIMEKO);
+            if(buffs[i].buffId == BUFFID_HIMEKO_ADDITIONAL3){
+                removeBuffByBuffId(BUFFID_HIMEKO_ADDITIONAL3, this->id);
             }
         }
         return;
     }
 
     BuffEntry buff;
-        buff.sourceId = id;   // Himeko固有のID
-        buff.type     = DEBUFF_BURN;
-        buff.buffId    = BuffId_HIMEKO;
+        buff.sourceId = this->id;   // Himeko固有のID
+        buff.type     = BUFF_CRIT_UP;
+        buff.either    = BUFF;
+        buff.buffId    = BUFFID_HIMEKO_ADDITIONAL3;
         buff.IsSkill   = true;
-        buff.value    = 0.30f;
+        buff.value    = 0.15f;
         buff.stack   = 0;
         buff.durationType = DURATION_TYPE_FOREVER;
-    removeBuffByBuffId(buff.buffId);
+    removeBuffByBuffId(buff.buffId, buff.sourceId);
+    addBuff(buff);
+    applyBuffEffect(buff);
 
-        
-
-    status.CritRate += 0.15f;
-    Status_ClampCrit(&status);   // 会心率を1.0fにクランプ
+    
+    //Status_ClampCrit(&status);   // 会心率を1.0fにクランプ 
     printf("[昇格6] HP80%%以上 → 会心率 +15%%\n");
-    return 0.15f;
+    return ;
 }
 
-void Himeko::removeAdditional3Boost(float added){
-    if(added <= 0.0f) return;
-    status.CritRate -= added;
-    if(status.CritRate < 0.0f) status.CritRate = 0.0f;
-}
 
 bool Himeko::isHpAbove80() const {
     if(status.MaxHp <= 0) return false;
     float hpRate = (float)status.CurrentHp / (float)status.MaxHp;
     return hpRate >= 0.80f;
+}
+
+void Himeko::takeDamage(int dmg){
+    if(dmg < 0) dmg = 0;
+
+    status.CurrentHp -= dmg;
+    applyAdditional3Boost();
+    Status_ClampHp(&status);
+
+    printf("[%s] %dダメージ -> %d/%d\n",
+    name.c_str(), dmg, 
+    status.CurrentHp, status.MaxHp);
 }
 
 //---------------------------------------------------------
@@ -166,7 +174,7 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
     printf("[target Level] : %d [Level] : %d\n", target.status.Level, status.Level);
 
     // ===== 昇格6：HP80%以上なら会心率+15% =====
-    float critBoostAdd = applyAdditional3Boost();
+    applyAdditional3Boost();
     printf("[%s 会心率] : %.2f\n", name.c_str(), status.CritRate);
 
     //ダメージ計算
@@ -184,7 +192,7 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
     );
 
     target.takeDamage(dmg, ELEMENT_FIRE, id);
-    removeAdditional3Boost(critBoostAdd);
+    
     if(path == lightCone->path) lightCone->onBasicAttackEnd(this, enemies);
     if(AdditionalAbility1_isOn){
         HimekoAdditional1(target);   

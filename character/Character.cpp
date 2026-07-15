@@ -23,16 +23,7 @@ Character::~Character(){
 
 };
 
-void Character::takeDamage(int dmg){
-    if(dmg < 0) dmg = 0;
 
-    status.CurrentHp -= dmg;
-    Status_ClampHp(&status);
-
-    printf("[%s] %dダメージ -> %d/%d\n",
-    name.c_str(), dmg, 
-    status.CurrentHp, status.MaxHp);
-}
 
 void Character::heal(int amount){
     if(amount < 0) amount = 0;
@@ -228,6 +219,10 @@ void Character::removeBuffEffect(const BuffEntry& buff){
             status.Skill_DMG_Boost -= buff.value;
             status.Ult_DMG_Boost -= buff.value;
             break;
+        case BUFF_CRIT_UP:
+            status.CritRate += buff.value; break;
+        case BUFF_CRITDMG_UP:
+            status.CritDmg += buff.value; break;
         //デバフ
         case DEBUFF_ATK_DOWN:
             status.AtkBoost += buff.value; break;
@@ -242,6 +237,7 @@ void Character::removeBuffEffect(const BuffEntry& buff){
         default: break;
     }
 }
+/*
 //同じバフを上書きする
 void Character::removeBuffByTypeAndSource(BuffType type, Unit_ID sourceId){
 
@@ -262,10 +258,15 @@ void Character::removeBuffByTypeAndSource(BuffType type, Unit_ID sourceId){
     );
 }
 
-void Character::removeSkillDebuffByTypeAndSource(SkillDebuff type, Unit_ID sourceId){
+*/
+
+
+//バフ・デバフのidだけで識別する
+void Character::removeBuffByBuffId(BuffId buffid, Unit_ID sourceId){
+
      // 同じtypeかつ同じsourceIdのバフだけ効果を除去
     for(auto& buff : buffs){
-        if(buff.skillType == type && buff.sourceId == sourceId){
+        if(buff.buffId == buffid && buff.sourceId == sourceId){
             removeBuffEffect(buff);
         }
     }
@@ -273,14 +274,15 @@ void Character::removeSkillDebuffByTypeAndSource(SkillDebuff type, Unit_ID sourc
     // 同じtypeかつ同じsourceIdのバフだけ削除
     buffs.erase(
         std::remove_if(buffs.begin(), buffs.end(),
-            [type, sourceId](const BuffEntry& b){
-                return b.skillType == type && b.sourceId == sourceId;
+            [buffid, sourceId](const BuffEntry& b){
+                return b.buffId == buffid && b.sourceId == sourceId;
             }),
         buffs.end()
     );
+
 }
 
-//同じBuffIdのバフ　デバフだけ削除する
+
 
 //--------------------------
 //DoT処理 味方がうける処理
