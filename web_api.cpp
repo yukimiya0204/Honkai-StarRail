@@ -236,7 +236,7 @@ static int advanceUntilPlayerTurn(){
         for(int i = 0; i < party.size(); i++){
         Character* c = party[i]; 
         c->Status_Atk_calc(true);
-       printf("[c atk] AddedAtkNotGame=%d AddedAtkGame=%d AddedAtk=%d Atk=%d\n", 
+        printf("[c atk] AddedAtkNotGame=%d AddedAtkGame=%d AddedAtk=%d Atk=%d\n", 
         c->status.AddedAtkNotGame, 
         c->status.AddedAtkGame, 
         c->status.AddedAtk, 

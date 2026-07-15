@@ -69,8 +69,8 @@ typedef struct{
     Rate Basic_DMG_Boost;
     Rate Skill_DMG_Boost;
     Rate Ult_DMG_Boost;
-    Rate FOLLOW_DMG_Boost;
-    Rate DOT_DMG_Boost;
+    Rate Follow_DMG_Boost;
+    Rate Dot_DMG_Boost;
     Rate Additional_DMG_Boost;
     //防御無視
     Rate def_Ignore; 
@@ -102,8 +102,8 @@ typedef struct{
     Rate Basic_DMG_Taken;
     Rate Skill_DMG_Taken;
     Rate Ult_DMG_Taken;
-    Rate FOLLOW_DMG_Taken;
-    Rate DOT_DMG_Taken;
+    Rate Follow_DMG_Taken;
+    Rate Dot_DMG_Taken;
     Rate Additional_DMG_Taken;
 
     

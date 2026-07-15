@@ -78,8 +78,8 @@ Status Status_init(){
     s.Basic_DMG_Boost = 0.0f;
     s.Skill_DMG_Boost = 0.0f;
     s.Ult_DMG_Boost = 0.0f;
-    s.FOLLOW_DMG_Boost = 0.0f;
-    s.DOT_DMG_Boost = 0.0f;
+    s.Follow_DMG_Boost = 0.0f;
+    s.Dot_DMG_Boost = 0.0f;
     s.Additional_DMG_Boost = 0.0f;
 
     //防御無視
@@ -115,8 +115,8 @@ Status Status_init(){
     s.Basic_DMG_Taken = 0.0f;
     s.Skill_DMG_Taken = 0.0f;
     s.Ult_DMG_Taken = 0.0f;
-    s.FOLLOW_DMG_Taken = 0.0f;
-    s.DOT_DMG_Taken = 0.0f;
+    s.Follow_DMG_Taken = 0.0f;
+    s.Dot_DMG_Taken = 0.0f;
     s.Additional_DMG_Taken = 0.0f;
 
     return s;
@@ -206,8 +206,8 @@ Status Status_add(Status a, Status b){
     result.Basic_DMG_Boost = a.Basic_DMG_Boost + b.Basic_DMG_Boost;
     result.Skill_DMG_Boost = a.Skill_DMG_Boost + b.Skill_DMG_Boost;
     result.Ult_DMG_Boost = a.Ult_DMG_Boost + b.Ult_DMG_Boost;
-    result.FOLLOW_DMG_Boost = a.FOLLOW_DMG_Boost + b.FOLLOW_DMG_Boost;
-    result.DOT_DMG_Boost = a.DOT_DMG_Boost + b.DOT_DMG_Boost;
+    result.Follow_DMG_Boost = a.Follow_DMG_Boost + b.Follow_DMG_Boost;
+    result.Dot_DMG_Boost = a.Dot_DMG_Boost + b.Dot_DMG_Boost;
     result.Additional_DMG_Boost = a.Additional_DMG_Boost + b.Additional_DMG_Boost;
     
     result.def_Ignore = a.def_Ignore + b.def_Ignore;
@@ -239,8 +239,8 @@ Status Status_add(Status a, Status b){
     result.Basic_DMG_Taken = a.Basic_DMG_Taken + b.Basic_DMG_Taken;
     result.Skill_DMG_Taken = a.Skill_DMG_Taken + b.Skill_DMG_Taken;
     result.Ult_DMG_Taken = a.Ult_DMG_Taken + b.Ult_DMG_Taken;
-    result.FOLLOW_DMG_Taken = a.FOLLOW_DMG_Taken + b.FOLLOW_DMG_Taken;
-    result.DOT_DMG_Taken = a.DOT_DMG_Taken + b.DOT_DMG_Taken;
+    result.Follow_DMG_Taken = a.Follow_DMG_Taken + b.Follow_DMG_Taken;
+    result.Dot_DMG_Taken = a.Dot_DMG_Taken + b.Dot_DMG_Taken;
     result.Additional_DMG_Taken = a.Additional_DMG_Taken + b.Additional_DMG_Taken;
     
     return result;
