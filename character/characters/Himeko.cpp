@@ -137,10 +137,9 @@ bool Himeko::isHpAbove80() const {
     return hpRate >= 0.80f;
 }
 
-//-------------------------------------------------------------
+//---------------------------------------------------------
 //通常攻撃、スキル、ウルト、天賦詳細
 //---------------------------------------------------------
-
 
 void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
     if(path == lightCone->path) lightCone->onBasicAttack(this, enemies);
@@ -152,7 +151,6 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
     float critBoostAdd = applyAdditional3Boost();
     printf("[%s 会心率] : %.2f\n", name.c_str(), status.CritRate);
 
-    
     //ダメージ計算
     int dmg = d.Damage_calc(
         d.BaseDmg_calc(status.RealAtk, BasicTrajectoryTable(), 0),
@@ -169,7 +167,6 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
 
     target.takeDamage(dmg, ELEMENT_FIRE, id);
     removeAdditional3Boost(critBoostAdd);
-    HimekoAdditional1(target);
     if(path == lightCone->path) lightCone->onBasicAttackEnd(this, enemies);
     if(AdditionalAbility1_isOn){
         HimekoAdditional1(target);   

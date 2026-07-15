@@ -125,8 +125,51 @@ const char* getBattleState(){
             << "\"wind_RES_PEN\":" << (c->status.Wind_RES_PEN * 100.0f) << ","
             << "\"imaginary_RES_PEN\":" << (c->status.Imaginary_RES_PEN * 100.0f) << ","
             << "\"quantum_RES_PEN\":" << (c->status.Quantum_RES_PEN * 100.0f) << ","
-            << "\"pysical_RES_PEN\":" << (c->status.Physical_RES_PEN * 100.0f)
-            
+            << "\"pysical_RES_PEN\":" << (c->status.Physical_RES_PEN * 100.0f) << ","
+            // 続きから追加
+            << ","
+            // ％バフ関連
+            << "\"hpBoost\":" << (c->status.HpBoost * 100.0f) << ","
+            << "\"atkBoost\":" << (c->status.AtkBoost * 100.0f) << ","
+            << "\"defBoost\":" << (c->status.DefBoost * 100.0f) << ","
+            << "\"spdBoost\":" << (c->status.SpdBoost * 100.0f) << ","
+            << "\"healingBoost\":" << (c->status.HealingBoost * 100.0f) << ","
+
+            // 与ダメージバフ％
+            << "\"basic_DMG_Boost\":" << (c->status.Basic_DMG_Boost * 100.0f) << ","
+            << "\"skill_DMG_Boost\":" << (c->status.Skill_DMG_Boost * 100.0f) << ","
+            << "\"ult_DMG_Boost\":" << (c->status.Ult_DMG_Boost * 100.0f) << ","
+            << "\"follow_DMG_Boost\":" << (c->status.FOLLOW_DMG_Boost * 100.0f) << ","
+            << "\"dot_DMG_Boost\":" << (c->status.DOT_DMG_Boost * 100.0f) << ","
+            << "\"additional_DMG_Boost\":" << (c->status.Addtional_DMG_Boost * 100.0f) << ","
+
+            // 防御無視
+            << "\"def_Ignore\":" << (c->status.def_Ignore * 100.0f) << ","
+
+            // 属性耐性
+            << "\"physical_RES_Boost\":" << (c->status.Physical_RES_Boost * 100.0f) << ","
+            << "\"fire_RES_Boost\":" << (c->status.Fire_RES_Boost * 100.0f) << ","
+            << "\"ice_RES_Boost\":" << (c->status.Ice_RES_Boost * 100.0f) << ","
+            << "\"lightning_RES_Boost\":" << (c->status.Lightning_RES_Boost * 100.0f) << ","
+            << "\"wind_RES_Boost\":" << (c->status.Wind_RES_Boost * 100.0f) << ","
+            << "\"quantum_RES_Boost\":" << (c->status.Quantum_RES_Boost * 100.0f) << ","
+            << "\"imaginary_RES_Boost\":" << (c->status.Imaginary_RES_Boost * 100.0f) << ","
+
+            // 被ダメージボーナス
+            << "\"physical_DMG_Taken\":" << (c->status.Physical_DMG_Taken * 100.0f) << ","
+            << "\"fire_DMG_Taken\":" << (c->status.Fire_DMG_Taken * 100.0f) << ","
+            << "\"ice_DMG_Taken\":" << (c->status.Ice_DMG_Taken * 100.0f) << ","
+            << "\"lightning_DMG_Taken\":" << (c->status.Lightning_DMG_Taken * 100.0f) << ","
+            << "\"wind_DMG_Taken\":" << (c->status.Wind_DMG_Taken * 100.0f) << ","
+            << "\"quantum_DMG_Taken\":" << (c->status.Quantum_DMG_Taken * 100.0f) << ","
+            << "\"imaginary_DMG_Taken\":" << (c->status.Imaginary_DMG_Taken * 100.0f) << ","
+            << "\"basic_DMG_Taken\":" << (c->status.Basic_DMG_Taken * 100.0f) << ","
+            << "\"skill_DMG_Taken\":" << (c->status.Skill_DMG_Taken * 100.0f) << ","
+            << "\"ult_DMG_Taken\":" << (c->status.Ult_DMG_Taken * 100.0f) << ","
+            << "\"follow_DMG_Taken\":" << (c->status.FOLLOW_DMG_Taken * 100.0f) << ","
+            << "\"dot_DMG_Taken\":" << (c->status.DOT_DMG_Taken * 100.0f) << ","
+            << "\"additional_DMG_Taken\":" << (c->status.Addtional_DMG_Taken * 100.0f)
+                        
    // ※最後の項目にはカンマを付けない！
            << "}";
     }

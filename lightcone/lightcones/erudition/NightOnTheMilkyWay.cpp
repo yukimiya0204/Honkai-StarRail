@@ -31,7 +31,7 @@ float NightOnTheMilkyWay::getDmgBoost() const {
 
 void NightOnTheMilkyWay::onTurnStart(Character* character, std::vector<Enemy*>& enemies){
 
-   
+    DebugPrintBefore(character);  
 
     if(CurrentStacks > 0){
         character->status.AtkBoost -= getAttackBoost() * CurrentStacks;
@@ -63,6 +63,8 @@ void NightOnTheMilkyWay::onTurnStart(Character* character, std::vector<Enemy*>& 
             break;
         }
     }
+
+    DebugPrintAfter(character);
     
 
 }
