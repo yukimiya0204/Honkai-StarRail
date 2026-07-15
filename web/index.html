@@ -525,14 +525,16 @@ function renderStatusPreview(state){
 }
 
 function displayStatus(){
-    console.log("ステータス画面を表示します");
-    
-    // getBattleStateの結果をパースして表示
+    console.log("1. ボタンが押されました"); // これが出るか確認
     const ptr = Module._getBattleState();
     const state = JSON.parse(Module.UTF8ToString(ptr));
-
+    console.log("2. データ取得成功:", state); // これが出るか確認
+    
     renderStatusPreview(state);
+    console.log("3. renderStatusPreview 完了"); // これが出るか確認
+    
     showScreen("screen-battle");
+    console.log("4. showScreen 呼び出し完了"); // これが出るか確認
 }
 
 
