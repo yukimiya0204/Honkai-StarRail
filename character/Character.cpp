@@ -69,9 +69,8 @@ bool Character::isAlive(){
 //isGameのtrueはあまり使わない
 void Character::Status_Atk_calc(bool isGame){
     if(isGame){
-    status.AddedAtkNotGame = status.AtkValue;
     status.AddedAtkGame = (status.Atk * status.AtkBoost);
-    status.AddedAtk = status.AddedAtkGame + status.AddedAtkNotGame;//ゲーム中の攻撃力増加分
+    status.AddedAtk = status.AddedAtkGame + status.AtkValue;//ゲーム中の攻撃力増加分
     status.RealAtk  = status.Atk + status.AddedAtk;//ゲーム中の攻撃力合計
     }else{
     status.AddedAtkNotGame = status.AtkValue + (status.Atk * status.AtkBoost);//ゲーム中の攻撃力増加分
