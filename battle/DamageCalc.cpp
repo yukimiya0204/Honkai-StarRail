@@ -82,7 +82,7 @@ int Damage::Damage_calc(const float baseDmg, const float critMulti,
     const float DMGTaken, const float breakMulti, const Status* target){
     //最終ダメージ
     
-    printf("%.2f * %.2f * %.2f * %.2f * %.2f * %.2f\n",baseDmg , critMulti, dmgCoefficient, defMulti, AttributeRes, DMGTaken);
+    printf("%.3f * %.3f * %.3f * %.3f * %.3f * %.3f\n",baseDmg , critMulti, dmgCoefficient, defMulti, AttributeRes, DMGTaken);
     int finalDmg = (int)(
         baseDmg * critMulti * dmgCoefficient * defMulti * AttributeRes * DMGTaken);
     printf("[finalDmg]%d\n", finalDmg);
@@ -98,7 +98,7 @@ int Damage::Sustain_calc(const float baseDmg,
          const float AttributeRes, const float DMGTaken, const float breakMulti){
             //最終ダメージ
     
-    printf("%.2f * %.2f * %.2f * %.2f * %.2f * %.2f\n",baseDmg , BreakEff, defMulti, AttributeRes, DMGTaken, breakMulti);
+    printf("%.3f * %.3f * %.3f * %.3f * %.3f * %.3f\n",baseDmg , BreakEff, defMulti, AttributeRes, DMGTaken, breakMulti);
     int finalDmg = (int)(
         baseDmg * BreakEff * defMulti * AttributeRes * DMGTaken * breakMulti);
     printf("[finalDmg]%d\n", finalDmg);
@@ -111,7 +111,7 @@ int Damage::SkillSustain_calc(const float baseDmg,
          const float AttributeRes, const float DMGTaken, const float breakMulti){
 
         
-    printf("%.2f * %.2f * %.2f * %.2f * %.2f * %.2f\n",baseDmg , dmgCoefficient, defMulti, AttributeRes, DMGTaken, breakMulti);
+    printf("%.3f * %.3f * %.3f * %.3f * %.3f * %.3f\n",baseDmg , dmgCoefficient, defMulti, AttributeRes, DMGTaken, breakMulti);
     int finalDmg = (int)(
         baseDmg * dmgCoefficient * defMulti * AttributeRes * DMGTaken * breakMulti);
     printf("[finalDmg]%d\n", finalDmg);
