@@ -24,7 +24,6 @@ public:
     Character();
     virtual ~Character();
     //ダメージ・回復
-    void takeDamage(int dmg);
     void heal(int amount);
     /*
     //行動値計算・EP管理
