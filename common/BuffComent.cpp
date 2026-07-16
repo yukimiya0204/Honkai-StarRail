@@ -18,10 +18,10 @@ std::string commentedBuff(BuffEntry& buff){
         oss << "BUFFID_HIMEKOLIGHTCONE_DMG_ALL_UP  value: " << buff.value << "duration" << buff.duration;
         break;
     case BUFFID_SEELE_ADDITIONAL1:
-        oss << "BUFFID_SEELE_ADDITIONAL1  " << buff.value << "   ";
+        oss << "BUFFID_SEELE_ADDITIONAL1  value: " << buff.value << "duration: " << buff.duration;
         break;
     case BUFFID_SEELE_ADDITIONAL2:
-        oss << "BUFFID_SEELE_ADDITIONAL2  " << buff.value << "   ";
+        oss << "BUFFID_SEELE_ADDITIONAL2  value: " << buff.value << "duration: " << buff.duration;
         break;
     case BUFFID_SEELE_SKILL_SPD_BOOST:
         oss << "BUFFID_SEELE_SKILL_SPD_BOOST  " << buff.value << "   ";

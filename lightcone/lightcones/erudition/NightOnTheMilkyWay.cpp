@@ -46,9 +46,14 @@ void NightOnTheMilkyWay::onTurnStart(Character* character, std::vector<Enemy*>& 
         CurrentStacks++;
         if(CurrentStacks >= 5) CurrentStacks = 5;
     }
-    for(int i = 0; i < enemysize; i++){
-        if(enemies[i]->isToughnessBreak()){
 
+    DebugPrintAfter(character);
+    
+
+}
+
+void NightOnTheMilkyWay::onBreakEff(Character* character, std::vector<Enemy*>& enemies){
+    
             BuffEntry buff;
             buff.type     = BUFF_DMG_ALL_UP;
             buff.either   = BUFF;
@@ -62,17 +67,6 @@ void NightOnTheMilkyWay::onTurnStart(Character* character, std::vector<Enemy*>& 
             character->removeBuffByBuffId(buff.buffId, buff.sourceId);
             character->addBuff(buff);
             character->applyBuffEffect(buff);
-            break;
-        }
-    }
-
-    DebugPrintAfter(character);
-    
-
-}
-
-void NightOnTheMilkyWay::onBreakEff(Character* character, std::vector<Enemy*>& enemies){
-    
 }
 
 void NightOnTheMilkyWay::DebugPrintBefore(Character* character){

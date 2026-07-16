@@ -127,12 +127,13 @@ void Himeko::applyAdditional3Boost(){
 
     BuffEntry buff;
         buff.sourceId = this->id;   // Himeko固有のID
-        buff.type     = BUFF_CRIT_UP;
-        buff.either    = BUFF;
-        buff.buffId    = BUFFID_HIMEKO_ADDITIONAL3;
-        buff.IsSkill   = true;
-        buff.value    = 0.15f;
-        buff.stack   = 0;
+        buff.type       = BUFF_CRIT_UP;
+        buff.either     = BUFF;
+        buff.buffId     = BUFFID_HIMEKO_ADDITIONAL3;
+        buff.IsSkill    = true;
+        buff.value      = 0.15f;
+        buff.duration   = -1;
+        buff.stack      = 0;
         buff.durationType = DURATION_TYPE_FOREVER;
     removeBuffByBuffId(buff.buffId, buff.sourceId);
     addBuff(buff);
