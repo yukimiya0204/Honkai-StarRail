@@ -53,13 +53,15 @@ void NightOnTheMilkyWay::onTurnStart(Character* character, std::vector<Enemy*>& 
 }
 
 void NightOnTheMilkyWay::onBreakEff(Character* character, std::vector<Enemy*>& enemies){
-    
+
+            printf("[onBreakEff] buff前\n");
+
             BuffEntry buff;
             buff.type     = BUFF_DMG_ALL_UP;
             buff.either   = BUFF;
             buff.buffId   = BUFFID_HIMEKOLIGHTCONE_DMG_ALL_UP;
             buff.value    = getDmgBoost();
-            buff.duration = 1;
+            buff.duration = 2;
             buff.sourceId = character->id;   // NightOnTheMilkyWay固有のID
             buff.durationType = DURATION_TYPE_TURN;
 
