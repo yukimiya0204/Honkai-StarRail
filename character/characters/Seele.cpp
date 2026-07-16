@@ -70,10 +70,17 @@ void Seele::WhenKillEnemyBuff(){
 
     if(stackCount >= buff.stack){
         printf("[Just Stack] [Seele昇格2] 現在のスタック %d\n", stackCount);
-    }else if(stackCount < buff.stack && stackCount >= 0){
+    }else if(stackCount < buff.stack && stackCount > 0){
         printf("[Under Stack] [Seele昇格2] 現在のスタック %d\n", stackCount);
+        removeBuffByBuffId(buff.buffId, buff.sourceId);
+        buff.value = buff.value * (stackCount + 1);
         addBuff(buff);
         applyBuffEffect(buff);
+    }else if(stackCount == 0){
+        addBuff(buff);
+        applyBuffEffect(buff);
+    }else{
+        printf("[Warning WhenKillEnemyBuff]このBuffsの中には何らかの異物があります。(-1の可能性がある)\n");
     }
 }
     
