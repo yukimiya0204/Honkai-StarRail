@@ -69,8 +69,8 @@ bool Character::isAlive(){
 //isGameのtrueはあまり使わない
 void Character::Status_Atk_calc(bool isGame){
     if(isGame){
-    status.AddedAtkGame = (status.Atk * status.AtkBoost);
-    status.AddedAtk = status.AddedAtkGame + status.AtkValue;//ゲーム中の攻撃力増加分
+    //status.AddedAtkGame = (status.Atk * status.AtkBoost);
+    status.AddedAtk = (status.Atk * status.AtkBoost) + status.AtkValue;//ゲーム中の攻撃力増加分
     status.RealAtk  = status.Atk + status.AddedAtk;//ゲーム中の攻撃力合計
     }else{
     status.AddedAtkNotGame = status.AtkValue + (status.Atk * status.AtkBoost);//ゲーム中の攻撃力増加分
@@ -82,7 +82,7 @@ void Character::Status_Atk_calc(bool isGame){
 //756 + 26
 void Character::Status_Hp_calc(bool isGame) {
     if(isGame){
-    status.AddedAtkNotGame = status.HpValue;
+    status.AddedHpNotGame = status.HpValue;
     status.AddedHpGame = (status.Hp * status.HpBoost); // HP増加分
     status.AddedHp = status.AddedHpGame + status.AddedHpNotGame;
     status.MaxHp = status.Hp + status.AddedHp;    // 最大HPに加算
