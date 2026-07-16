@@ -16,7 +16,7 @@ Seele::Seele(){
     name = "Seele";
     id   = JsonLoader::nameToId(name);
     element = ELEMENT_FIRE;
-    path = PATH_ERUDITION;
+    path = PATH_THEHUNT;
 
     //固有ステート初期化
      
