@@ -72,9 +72,25 @@ void Character::Status_Atk_calc(bool isGame){
     //status.AddedAtkGame = (status.Atk * status.AtkBoost);
     status.AddedAtk = (status.Atk * status.AtkBoost) + status.AtkValue;//ゲーム中の攻撃力増加分
     status.RealAtk  = status.Atk + status.AddedAtk;//ゲーム中の攻撃力合計
+
+    printf("[%s atk] AddedAtkNotGame=%d AddedAtkValue=%d AddedAtkGame=%d AddedAtk=%d Atk=%d\n",
+       name.c_str(),
+       status.AddedAtkNotGame,
+       status.AtkValue,
+       status.AddedAtkGame,
+       status.AddedAtk,
+       status.Atk);
     }else{
     status.AddedAtkNotGame = status.AtkValue + (status.Atk * status.AtkBoost);//ゲーム中の攻撃力増加分
     status.RealAtk  = status.Atk + status.AddedAtkNotGame;//ゲーム中の攻撃力合計
+
+    printf("[%s atk] AddedAtkNotGame=%d AddedAtkValue=%d AddedAtkGame=%d AddedAtk=%d Atk=%d\n",
+       name.c_str(),
+       status.AddedAtkNotGame,
+       status.AtkValue,
+       status.AddedAtkGame,
+       status.AddedAtk,
+       status.Atk);
     }
 }
 
