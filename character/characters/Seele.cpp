@@ -467,9 +467,11 @@ void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector
     }
 
     target.takeDamage(dmg_total, ELEMENT_QUANTUM, id);
+
     for(int i = 0; i < party.size(); i++){
-        if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
+        if(party[i]->path == party[i]->lightCone->path && target.isFirstToughnessBreak())
         party[i]->lightCone->onBreakEff(party[i], enemies);
+        target.resetFirstToughness();
     }
 
    

@@ -29,8 +29,10 @@ public:
 
     //======靭性======
     bool        isToughnessBreak() const;
+    bool        isFirstToughnessBreak() const;
     void        reduceToughness(int amount, Element attackElem, int id);
     void        resetToughness();
+    void        resetFirstToughness();
 
     //=======ダメージ・回復=======
     void        takeDamage(int dmg, Element attackElem, int id);
@@ -61,5 +63,6 @@ public:
 protected:
         //靭性破壊フラグ
     bool        toughnessBreak;
+    bool        firstToughnessBreak;
     int         countId;
 };

@@ -13,6 +13,7 @@ Enemy::Enemy()
     ,name("")
     ,weakCount(0)
     ,toughnessBreak(false)
+    ,firstToughnessBreak(false)
     {
         status = Status_init();
 
@@ -28,6 +29,10 @@ Enemy::Enemy()
     //靭性が破壊されているか
     bool Enemy::isToughnessBreak() const{
         return toughnessBreak;
+    }
+
+    bool Enemy::isFirstToughnessBreak() const{
+        return firstToughnessBreak;
     }
 
     //靭性を削る
@@ -52,6 +57,7 @@ Enemy::Enemy()
             //靭性が0になったら靭性破壊
             if(status.Toughness == 0 && !toughnessBreak){
                 toughnessBreak = true;
+                firstToughnessBreak = true;
                 printf("[%s] 靭性破壊!\n", name.c_str());
                 int duration;
                 switch(attackeElem){
@@ -67,6 +73,10 @@ Enemy::Enemy()
         }
     }
 
+    void Enemy::resetFirstToughness(){
+        firstToughnessBreak = false;
+        printf("[resetFirstToughness] 初めての弱点撃破をリセット");
+    }
  
 
     void Enemy::resetToughness(){
