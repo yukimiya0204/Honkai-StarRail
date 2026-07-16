@@ -208,9 +208,6 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
     if(canFollowUp && !oneMore) canFollowUp =false; //追加攻撃フラグリセット
     if(additonalTurnFlag && !oneMore) additonalTurnFlag = false; //初めての追加ターンフラグをリセット
 
-    if(oneMore) {
-        printf("oneMore を false にしました。");
-        oneMore = false;} //ここで追加攻撃判定フラグを下す
 
     if(path == lightCone->path) lightCone->onBasicAttack(this, enemies);
 
@@ -271,6 +268,9 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
     }
     isZouhukuBuff();//昇格４
 
+    if(oneMore) {
+        printf("oneMore を false にしました。");
+        oneMore = false;} //ここで追加攻撃判定フラグを下す
 
 
     //通常攻撃でエネルギーを回復
@@ -281,13 +281,15 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
 
 
 void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
-   if(additonalTurnFlag && oneMore) printf("これは追加ターンです。\n");
-    if(canFollowUp && !oneMore) canFollowUp =false; //追加攻撃フラグリセット
-    if(additonalTurnFlag && !oneMore) additonalTurnFlag = false; //初めての追加ターンフラグをリセット
-
-    if(oneMore) {
-        printf("oneMore を false にしました。");
-        oneMore = false;} //ここで追加攻撃判定フラグを下す
+    if(additonalTurnFlag && oneMore) printf("これは追加ターンです。\n");
+    if(canFollowUp && !oneMore) {
+        canFollowUp =false; //追加攻撃フラグリセット
+        printf("canFollowUp を false にしました。\n");        
+    }
+    if(additonalTurnFlag && !oneMore) {
+        additonalTurnFlag = false; //初めての追加ターンフラグをリセット
+        printf("additionalTurnFlag を false にしました。\n");
+    }
 
     if(path == lightCone->path) lightCone->onSkill(this, enemies);
 
@@ -351,6 +353,10 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
         
     }
     isZouhukuBuff();//昇格４
+    if(oneMore) {
+        printf("oneMore を false にしました。\n");
+        oneMore = false;
+    } //ここで追加攻撃判定フラグを下す
 
     //エネルギー回復
     gainEP(30.0f);
@@ -488,6 +494,7 @@ if(canFollowUp && target.status.CurrentHp <= (target.status.CurrentHp / 2)){
         }
     }
     canFollowUp = false;//フラグを下げる
+    isZouhukuBuff();//昇格４
 }
 }
 
@@ -555,6 +562,7 @@ void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector
             additonalTurn();
         }
     }
+    isZouhukuBuff();//昇格４
    
 }
 
