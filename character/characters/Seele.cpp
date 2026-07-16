@@ -248,7 +248,11 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
     }
     //=========================================================
 
-   
+    isZouhukuBuff();//昇格4
+
+    //通常攻撃でエネルギーを回復
+    gainEP(20.0f);
+
 
     if(!target.isAlive()){
         zouhuku = true;
@@ -258,23 +262,21 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
             lightCone->onKill(this, enemies);   // ← LightConeに追加
         }
         //追加ターン
-        if(!additonalTurnFlag) {
+        if(!additonalTurnFlag && !oneMore) {
             additonalTurnFlag = true;
             printf("Flag Up [additionalTurnFlag]\n");
             isGiftTrajectory();//天賦
             additonalTurn();
+            return;
         }
         
     }
-    isZouhukuBuff();//昇格４
-
     if(oneMore) {
         printf("oneMore を false にしました。");
-        oneMore = false;} //ここで追加攻撃判定フラグを下す
-
-
-    //通常攻撃でエネルギーを回復
-    gainEP(20.0f);
+        oneMore = false;
+    } 
+    //ここで追加攻撃判定フラグを下す
+   
 
 }
 
