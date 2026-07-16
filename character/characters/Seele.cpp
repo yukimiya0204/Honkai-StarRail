@@ -269,6 +269,7 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
         }
         
     }
+    isZouhukuBuff();//昇格４
 
 
 
@@ -349,6 +350,7 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
         }
         
     }
+    isZouhukuBuff();//昇格４
 
     //エネルギー回復
     gainEP(30.0f);
@@ -418,6 +420,7 @@ if(canFollowUp && target.status.CurrentHp <= (target.status.CurrentHp / 2)){
         }
         
     }
+    isZouhukuBuff();//昇格４
         
     canFollowUp = false;//フラグを下げる
 }else if(canFollowUp)
