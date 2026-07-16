@@ -50,7 +50,9 @@ Seele::~Seele(){
 
 //昇格２
 void Seele::WhenKillEnemyBuff(){
+    printf("WhenKillEnemyBuff start\n");
     if(AdditionalAbility1_isOn){
+    printf("WhenKillEnemyBuff On\n");
     BuffEntry buff;
         buff.type       = BUFF_DMG_ALL_UP;
         buff.either     = BUFF;
@@ -60,7 +62,6 @@ void Seele::WhenKillEnemyBuff(){
         buff.sourceId   = id;
         buff.durationType = DURATION_TYPE_TURN;
         buff.stack = 3;
-    int stackCount = 0;
     
     for(auto& b : buffs){
         if(b.buffId == buff.buffId){
