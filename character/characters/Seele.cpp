@@ -190,11 +190,12 @@ float Seele::GiftTrajectoryTable() const {
 
 void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vector<Character*>& party, int select){
 
+    if(additonalTurnFlag && oneMore) printf("これは追加ターンです。\n");
     if(canFollowUp && !oneMore) canFollowUp =false; //追加攻撃フラグリセット
     if(additonalTurnFlag && !oneMore) additonalTurnFlag = false; //初めての追加ターンフラグをリセット
 
     if(oneMore) oneMore = false; //ここで追加攻撃判定フラグを下す
-    
+
     if(path == lightCone->path) lightCone->onBasicAttack(this, enemies);
 
     
@@ -228,7 +229,7 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
     if(target.isToughnessBreak()){
         for(int i = 0; i < party.size(); i++){
             if(party[i]->path == party[i]->lightCone->path)
-            printf("[lightcone BreakEff]%d回",i);
+            printf("[lightcone BreakEff]%d回\n",i);
             party[i]->lightCone->onBreakEff(party[i], enemies);
         }
     }
@@ -245,6 +246,7 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
         //追加ターン
         if(!additonalTurnFlag) {
             additonalTurnFlag = true;
+            printf("Flag Up [additionalTurnFlag]\n");
             isGiftTrajectory();//天賦
             additonalTurn();
         }else{
