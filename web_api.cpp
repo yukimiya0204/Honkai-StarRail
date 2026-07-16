@@ -7,6 +7,7 @@
 #include "character/CharacterFactory.h"
 #include "battle/BattleSimulator.h"
 #include "battle/ActionPoints.h"
+#include "common/BuffId.h"
 
 static std::vector<Character*> party;
 static std::vector<Enemy*>     enemies;
@@ -214,11 +215,11 @@ const char* getBattleState(){
             << "\"additional_DMG_Taken\":" << (c->status.Additional_DMG_Taken * 100.0f)<< ","
             << "\"buffs\": [";
             for (size_t i = 0; i < c->buffs.size(); ++i) {
-                ss << "\"" << c->buffs[i].buffId << "\"";
+                ss << "\"" << commentedBuff(c->buffs[i]) << "\"";
                 if (i < c->buffs.size() - 1) ss << ",";
             }
-            ss << "],";                        
-   // ※最後の項目にはカンマを付けない！
+            ss << "]"; // buffs配列を閉じる
+            ss << "}"; // キャラオブジェクトを閉じる                      
         }
     ss << "],\"enemies\":[";
     for(int i = 0; i < (int)enemies.size(); i++){

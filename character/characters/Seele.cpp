@@ -108,6 +108,7 @@ void Seele::addSpeedBoostBySkill(){
             buff.buffId   = BUFFID_SEELE_SKILL_SPD_BOOST;
             buff.duration = 3;
             buff.sourceId = id;   // Seele固有のID
+            buff.stack    = 1;  
             buff.durationType = DURATION_TYPE_TURN;
 
             // 同じ光円錐からの同じバフだけ上書き
