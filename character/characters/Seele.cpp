@@ -46,6 +46,8 @@ Seele::~Seele(){
     //何もしない
 }
 
+
+
 //昇格２
 void Seele::WhenKillEnemyBuff(){
     if(AdditionalAbility1_isOn){
@@ -131,6 +133,17 @@ void Seele::isGiftTrajectory()  {
 void Seele::additonalTurn(){
     BattleSimulator addedTurn;
     
+}
+
+void Seele::takeDamage(int dmg){
+    if(dmg < 0) dmg = 0;
+
+    status.CurrentHp -= dmg;
+    Status_ClampHp(&status);
+
+    printf("[%s] %dダメージ -> %d/%d\n",
+    name.c_str(), dmg, 
+    status.CurrentHp, status.MaxHp);
 }
 
 //----------------------------------------------------------
