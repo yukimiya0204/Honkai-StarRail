@@ -335,33 +335,34 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
         }
     }
     //=========================================================
+    isZouhukuBuff();//昇格４
+    //エネルギー回復
+    gainEP(30.0f);
 
     if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
 
     if(!target.isAlive()){
         zouhuku = true;
+        printf("[WhenkillEnemyBuff]\n");
         WhenKillEnemyBuff();
         if(path == lightCone->path){
             lightCone->onKill(this, enemies);   // ← LightConeに追加
         }
         //追加ターン
-        if(!additonalTurnFlag) {
+        if(!additonalTurnFlag && !oneMore) {
             additonalTurnFlag = true;
+            printf("Flag Up [additionalTurnFlag]\n");
             isGiftTrajectory();//天賦
             additonalTurn();
-        }else{
-            additonalTurn();
+            return;
         }
-        
     }
-    isZouhukuBuff();//昇格４
+  
     if(oneMore) {
         printf("oneMore を false にしました。\n");
         oneMore = false;
     } //ここで追加攻撃判定フラグを下す
 
-    //エネルギー回復
-    gainEP(30.0f);
    
 }
 
