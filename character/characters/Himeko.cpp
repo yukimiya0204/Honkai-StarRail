@@ -193,6 +193,13 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
     );
 
     target.takeDamage(dmg, ELEMENT_FIRE, id);
+    
+    for(int i = 0; i < party.size(); i++){
+        if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
+        party[i]->lightCone->onBreakEff(this, enemies);
+    }
+    
+    
 
      // ===== 昇格6：HP80%以上なら会心率+15% =====
     applyAdditional3Boost();
@@ -225,7 +232,7 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
     }
     //追撃が発動できるなら発動
     if(canFollowUp){
-        triggerFollowUp(target, enemies, select);
+        triggerFollowUp(target, enemies, party, select);
     }
 
 
@@ -273,6 +280,17 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
 
     target.takeDamage(dmg, ELEMENT_FIRE, id);
     status.Skill_DMG_Boost -= dmgBoostAdd;
+
+    //========================================
+    //弱点撃破されたときに光円錐からのバフを受けるだけの処理　　このfor文の中には
+    //光円錐からのoverride処理を置く可能性がある　　　
+    //===================================
+    for(int i = 0; i < party.size(); i++){
+        if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
+        party[i]->lightCone->onBreakEff(this, enemies);
+    }
+
+
     HimekoAdditional1(target);
      // ===== 昇格6：HP80%以上なら会心率+15% =====
     applyAdditional3Boost();
@@ -301,6 +319,12 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
 
         t->takeDamage(dmg, ELEMENT_FIRE, id);
         status.Skill_DMG_Boost -= dmgBoostAdd;
+
+        for(int i = 0; i < party.size(); i++){
+            if(party[i]->path == party[i]->lightCone->path && t->isToughnessBreak())
+            party[i]->lightCone->onBreakEff(this, enemies);
+        }
+
         HimekoAdditional1(target);
          // ===== 昇格6：HP80%以上なら会心率+15% =====
         applyAdditional3Boost();
@@ -314,6 +338,10 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
                 break;
             }
         }
+    }
+
+    if(canFollowUp){
+        triggerFollowUp(target, enemies, party, select);
     }
     
 
@@ -355,6 +383,12 @@ void Himeko::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vecto
     );
 
     e->takeDamage(dmg, ELEMENT_FIRE, id);
+
+    for(int i = 0; i < party.size(); i++){
+        if(party[i]->path == party[i]->lightCone->path && e->isToughnessBreak())
+        party[i]->lightCone->onBreakEff(this, enemies);
+    }
+
     HimekoAdditional1(*e);
      // ===== 昇格6：HP80%以上なら会心率+15% =====
     applyAdditional3Boost();
@@ -379,9 +413,13 @@ void Himeko::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vecto
 
     printf("[%s] 炎核スタック: %d / 3\n",
         name.c_str(), trailblazingCharges);
+    
+    if(canFollowUp){
+        triggerFollowUp(target, enemies, party, select);
+    }
 }
 
-void Himeko::triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, int select){
+void Himeko::triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
     Damage d;
     printf("[%s] 追撃発動！\n", name.c_str());
 
@@ -402,6 +440,11 @@ void Himeko::triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, int se
     );
     
     target.takeDamage(dmg, ELEMENT_FIRE, id);
+
+    for(int i = 0; i < party.size(); i++){
+        if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
+        party[i]->lightCone->onBreakEff(this, enemies);
+    }
     HimekoAdditional1(target);
      // ===== 昇格6：HP80%以上なら会心率+15% =====
     applyAdditional3Boost();

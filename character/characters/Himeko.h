@@ -48,5 +48,5 @@ private:
 
     
     
-    void triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, int select) ;
+    void triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select) ;
 };

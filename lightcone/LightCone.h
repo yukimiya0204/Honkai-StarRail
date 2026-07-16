@@ -45,6 +45,8 @@ public:
     virtual void onKill(Character* character, std::vector<Enemy*>& enemies) {};
     //敵から攻撃を受けたとき
     virtual void onHit(Character* character, std::vector<Enemy*>& enemies) {};
+    //敵が弱点撃破されたとき
+    virtual void onBreakEff(Character* character, std::vector<Enemy*>& enmeies) {};
     //デバック表示
 
     virtual void DebugPrintBefore(Character* character) {};

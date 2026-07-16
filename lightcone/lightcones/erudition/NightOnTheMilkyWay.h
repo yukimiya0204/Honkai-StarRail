@@ -17,6 +17,7 @@ public:
     //void onUltimateEnd(Character* character, std::vector<Enemy*>& enemies)    override;
     void onTurnStart(Character* character, std::vector<Enemy*>& enemies)    override;
     //void onTurnEnd(Character* character, std::vector<Enemy*>& enemies)    override;
+    void onBreakEff(Character* character, std::vector<Enemy*>& enmeies)      override;
     void DebugPrintBefore(Character* character) override;
     void DebugPrintAfter(Character* character) override;
 private:

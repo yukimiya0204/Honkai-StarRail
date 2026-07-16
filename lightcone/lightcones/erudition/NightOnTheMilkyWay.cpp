@@ -71,6 +71,10 @@ void NightOnTheMilkyWay::onTurnStart(Character* character, std::vector<Enemy*>& 
 
 }
 
+void NightOnTheMilkyWay::onBreakEff(Character* character, std::vector<Enemy*>& enemies){
+    
+}
+
 void NightOnTheMilkyWay::DebugPrintBefore(Character* character){
      //デバック用 最終的に反映される前のステータスを表示する
     printf("反映前[%s]: AtkBoost: %.3f\nBasicBoost: %.3f\nSkillBoost: %.3f\nUltBoost: %.3f\n", name.c_str(), character->status.AtkBoost,
