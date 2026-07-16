@@ -307,22 +307,16 @@ static int advanceUntilPlayerTurn(){
                 }
             }
 
+            printf("check3\n");
+            Enemy* e = (Enemy*)next->unit;
+            e->tickBuffs(context);
+
             // ActionPoints をリセット
             ap.ActionPoint_reset(next);
             ap.ActionPoints_plus();
             ap.ActionValue_calc();
         }
-        //ターン終了時にバフとデバフ処理を完了する設計にする
-        if(next->isCharacter){
-            printf("check2\n");
-            Character* c = (Character*)next->unit;
-            c->tickBuffs();
-            c->tickDebuffs(context);
-        }else{
-            printf("check3\n");
-            Enemy* e = (Enemy*)next->unit;
-            e->tickBuffs(context);
-        }
+        
     }
     return 0;
 }
@@ -352,6 +346,9 @@ int doBasicAttack(int charIndex, int enemyIndex){
     // キャラの行動
     sim.ProcessCharacter(c, 'q', enemyIndex, enemies, party);
     sim.removeDeadEnemy(enemies, ap);
+    printf("[BasikAttack後]check2\n");
+    c->tickBuffs();
+    c->tickDebuffs(context);
 
     // ActionPoints をリセットして次のターンへ
     // ※ 味方のTurnUnitを探してリセット
@@ -374,6 +371,10 @@ int doSkill(int charIndex, int enemyIndex){
 
     sim.ProcessCharacter(c, 'e', enemyIndex, enemies, party);
     sim.removeDeadEnemy(enemies, ap);
+
+    printf("[Skill後]check3\n");
+    c->tickBuffs();
+    c->tickDebuffs(context);
 
     ap.ActionPoint_reset_byCharacter(c);
     ap.ActionPoints_plus();
