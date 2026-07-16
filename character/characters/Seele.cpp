@@ -219,6 +219,11 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
 
     target.takeDamage(dmg_total, ELEMENT_QUANTUM, id);
 
+    for(int i = 0; i < party.size(); i++){
+        if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
+        party[i]->lightCone->onBreakEff(this, enemies);
+    }
+
     if(!zouhuku){
         zouhuku = true;
     }else{
@@ -283,6 +288,11 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
     }
     target.takeDamage(dmg_total, ELEMENT_QUANTUM, id);
 
+    for(int i = 0; i < party.size(); i++){
+        if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
+        party[i]->lightCone->onBreakEff(this, enemies);
+    }
+
     if(!zouhuku){
         zouhuku = true;
     }else{
@@ -343,6 +353,11 @@ if(canFollowUp && target.status.CurrentHp <= (target.status.CurrentHp / 2)){
     }
     target.takeDamage(dmg_total, ELEMENT_QUANTUM, id);
 
+    for(int i = 0; i < party.size(); i++){
+        if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
+        party[i]->lightCone->onBreakEff(this, enemies);
+    }
+
 
     if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
 
@@ -389,6 +404,10 @@ if(canFollowUp && target.status.CurrentHp <= (target.status.CurrentHp / 2)){
     );
 
     target.takeDamage(dmg, ELEMENT_QUANTUM, id);
+    for(int i = 0; i < party.size(); i++){
+        if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
+        party[i]->lightCone->onBreakEff(this, enemies);
+    }
 
     if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
 
@@ -444,6 +463,10 @@ void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector
     }
 
     target.takeDamage(dmg_total, ELEMENT_QUANTUM, id);
+    for(int i = 0; i < party.size(); i++){
+        if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
+        party[i]->lightCone->onBreakEff(this, enemies);
+    }
 
    
     if(path == lightCone->path) lightCone->onUltimateEnd(this, enemies);

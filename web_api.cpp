@@ -346,6 +346,7 @@ int doBasicAttack(int charIndex, int enemyIndex){
     sim.ProcessCharacter(c, 'q', enemyIndex, enemies, party);
     sim.removeDeadEnemy(enemies, ap);
     printf("[BasikAttack後]check2\n");
+    
     c->tickBuffs();
     c->tickDebuffs(context);
 
