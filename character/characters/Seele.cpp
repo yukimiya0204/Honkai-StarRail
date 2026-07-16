@@ -66,7 +66,7 @@ void Seele::WhenKillEnemyBuff(){
         if(b.buffId == buff.buffId){
             buff.value += b.value;
             if(buff.value > buff.value * buff.stack)   {
-                buff.value == buff.value * buff.stack;//スタック分を超過していたらまるめる
+                buff.value = buff.value * buff.stack;//スタック分を超過していたらまるめる
                 printf("超過したので%.3fにまるめた\n", buff.value);
             }
             removeBuffByBuffId(buff.buffId, buff.sourceId);
