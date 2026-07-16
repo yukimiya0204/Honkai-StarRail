@@ -48,7 +48,7 @@ Seele::~Seele(){
 
 
 
-//昇格２
+//昇格２  ========完成=========
 void Seele::WhenKillEnemyBuff(){
     printf("WhenKillEnemyBuff start. Current buff count: %zu\n", buffs.size());
     if (!AdditionalAbility1_isOn) return;
@@ -94,7 +94,7 @@ void Seele::WhenKillEnemyBuff(){
     
        
 
-//昇格４
+//昇格４ ===ここだけわからない===
 void Seele::isZouhukuBuff(){
     if(zouhuku){
     BuffEntry buff;
@@ -115,7 +115,6 @@ void Seele::isZouhukuBuff(){
 //戦闘スキルを使用したときにゼーレの速度25%ブースト　3ターン継続
 void Seele::addSpeedBoostBySkill(){
 
-
       BuffEntry buff;
             buff.type     = BUFF_SPD_UP;
             buff.value    = 0.25f;
@@ -123,7 +122,7 @@ void Seele::addSpeedBoostBySkill(){
             buff.buffId   = BUFFID_SEELE_SKILL_SPD_BOOST;
             buff.duration = 3;
             buff.sourceId = id;   // Seele固有のID
-            buff.stack    = 1;  
+            buff.stack    = 0;  
             buff.durationType = DURATION_TYPE_TURN;
 
             // 同じ光円錐からの同じバフだけ上書き
@@ -281,9 +280,15 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
 
 
 void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
-    if(path == lightCone->path) lightCone->onSkill(this, enemies);
+   if(additonalTurnFlag && oneMore) printf("これは追加ターンです。\n");
+    if(canFollowUp && !oneMore) canFollowUp =false; //追加攻撃フラグリセット
+    if(additonalTurnFlag && !oneMore) additonalTurnFlag = false; //初めての追加ターンフラグをリセット
 
-    if(canFollowUp) canFollowUp =false; //追加攻撃フラグリセット    
+    if(oneMore) {
+        printf("oneMore を false にしました。");
+        oneMore = false;} //ここで追加攻撃判定フラグを下す
+
+    if(path == lightCone->path) lightCone->onSkill(this, enemies);
 
     
     isZouhukuBuff();//昇格４
