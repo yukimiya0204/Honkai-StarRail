@@ -50,8 +50,8 @@ Seele::~Seele(){
 
 //昇格２
 void Seele::WhenKillEnemyBuff(){
-    printf("WhenKillEnemyBuff start\n");
-    if(AdditionalAbility1_isOn){
+    printf("WhenKillEnemyBuff start. Current buff count: %zu\n", buffs.size());
+    if (!AdditionalAbility1_isOn) return;
     printf("WhenKillEnemyBuff On\n");
     BuffEntry buff;
         buff.type       = BUFF_DMG_ALL_UP;
@@ -64,27 +64,37 @@ void Seele::WhenKillEnemyBuff(){
         buff.stack = 3;
     
     printf("complete preparation\n");
-    
-    for(auto& b : buffs){
-        if(b.buffId == buff.buffId){
-            buff.value += b.value;
-            if(buff.value > buff.value * buff.stack)   {
-                buff.value = buff.value * buff.stack;//スタック分を超過していたらまるめる
-                printf("超過したので%.3fにまるめた\n", buff.value);
-            }
-            removeBuffByBuffId(buff.buffId, buff.sourceId);
-            addBuff(buff);
-            applyBuffEffect(buff);
-        }else{
-            printf("初めての追加\n");
-            addBuff(buff);
-            applyBuffEffect(buff);
+
+    // 1. バフが既に存在するかを判定する
+    BuffEntry* existingBuff = nullptr;
+    for (auto& b : buffs) {
+        if (b.buffId == buff.buffId) {
+            existingBuff = &b;
+            break; // 見つかったのでループを抜ける
         }
     }
+    
+    if(existingBuff != nullptr){
+        printf("既存のバフが見つかりました。更新します。\n");
+        // 値を更新
+        existingBuff->value += buff.value;
+        if (existingBuff->value > (buff.value * buff.stack)) { // 元のbuff.valueは0.50fなので注意
+            existingBuff->value = (0.50f * buff.stack);
+            printf("超過したので上限の%.3fに丸めました\n", existingBuff->value);
+        }
+        applyBuffEffect(*existingBuff);
+    } else {
+        printf("バフが一つもない、または対象IDが存在しないため、新規追加します。\n");
+        addBuff(buff);
+        applyBuffEffect(buff);
+    }
+        
+
+   
 
     }
     
-}       
+       
 
 //昇格４
 void Seele::isZouhukuBuff(){
