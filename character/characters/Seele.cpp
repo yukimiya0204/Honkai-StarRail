@@ -194,7 +194,9 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
     if(canFollowUp && !oneMore) canFollowUp =false; //追加攻撃フラグリセット
     if(additonalTurnFlag && !oneMore) additonalTurnFlag = false; //初めての追加ターンフラグをリセット
 
-    if(oneMore) oneMore = false; //ここで追加攻撃判定フラグを下す
+    if(oneMore) {
+        printf("oneMore を false にしました。");
+        oneMore = false;} //ここで追加攻撃判定フラグを下す
 
     if(path == lightCone->path) lightCone->onBasicAttack(this, enemies);
 
@@ -248,8 +250,6 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
             additonalTurnFlag = true;
             printf("Flag Up [additionalTurnFlag]\n");
             isGiftTrajectory();//天賦
-            additonalTurn();
-        }else{
             additonalTurn();
         }
         
