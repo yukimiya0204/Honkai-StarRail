@@ -24,10 +24,10 @@ std::string commentedBuff(BuffEntry& buff){
         oss << "BUFFID_SEELE_ADDITIONAL2  value: " << buff.value << "duration: " << buff.duration;
         break;
     case BUFFID_SEELE_SKILL_SPD_BOOST:
-        oss << "BUFFID_SEELE_SKILL_SPD_BOOST  " << buff.value << "   ";
+        oss << "BUFFID_SEELE_SKILL_SPD_BOOST  " << buff.value << "duration: " << buff.duration;
         break;
     case BUFFID_SEELE_GIFT_DMG_ALL_UP:
-        oss << "BUFFID_SEELE_GIFT_DMG_ALL_UP  " << buff.value << "   ";
+        oss << "BUFFID_SEELE_GIFT_DMG_ALL_UP  " << buff.value << "duration: " << buff.duration;
         break;
     
     default:

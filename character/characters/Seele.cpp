@@ -63,26 +63,22 @@ void Seele::WhenKillEnemyBuff(){
     int stackCount = 0;
     
     for(auto& b : buffs){
-        if(b.type == buff.type && b.durationType == buff.durationType && b.sourceId == buff.sourceId){
-            stackCount++;
+        if(b.buffId == buff.buffId){
+            buff.value += b.value;
+            if(buff.value > buff.value * buff.stack)   {
+                buff.value == buff.value * buff.stack;//スタック分を超過していたらまるめる
+                printf("超過したので%.3fにまるめた\n", buff.value);
+            }
+            removeBuffByBuffId(buff.buffId, buff.sourceId);
+            addBuff(buff);
+            applyBuffEffect(buff);
+        }else{
+            addBuff(buff);
+            applyBuffEffect(buff);
         }
     }
 
-    if(stackCount >= buff.stack){
-        printf("[Just Stack] [Seele昇格2] 現在のスタック %d\n", stackCount);
-    }else if(stackCount < buff.stack && stackCount > 0){
-        printf("[Under Stack] [Seele昇格2] 現在のスタック %d\n", stackCount);
-        removeBuffByBuffId(buff.buffId, buff.sourceId);
-        buff.value = buff.value * (stackCount + 1);
-        addBuff(buff);
-        applyBuffEffect(buff);
-    }else if(stackCount == 0){
-        addBuff(buff);
-        applyBuffEffect(buff);
-    }else{
-        printf("[Warning WhenKillEnemyBuff]このBuffsの中には何らかの異物があります。(-1の可能性がある)\n");
     }
-}
     
 }       
 
