@@ -221,6 +221,10 @@ void Character::applyBuffEffect(const BuffEntry& buff){
             status.Skill_DMG_Boost += buff.value;
             status.Ult_DMG_Boost += buff.value;
             break;
+        case BUFF_CRIT_UP:
+            status.CritRate += buff.value; break;
+        case BUFF_CRITDMG_UP:
+            status.CritDmg += buff.value; break;
         case BUFF_QUANTUM_RES_BOOST: 
             status.Quantum_RES_Boost += buff.value; break;
         // デバフ
@@ -255,9 +259,9 @@ void Character::removeBuffEffect(const BuffEntry& buff){
             status.Ult_DMG_Boost -= buff.value;
             break;
         case BUFF_CRIT_UP:
-            status.CritRate += buff.value; break;
+            status.CritRate -= buff.value; break;
         case BUFF_CRITDMG_UP:
-            status.CritDmg += buff.value; break;
+            status.CritDmg -= buff.value; break;
         //デバフ
         case DEBUFF_ATK_DOWN:
             status.AtkBoost += buff.value; break;
