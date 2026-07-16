@@ -348,8 +348,11 @@ int doBasicAttack(int charIndex, int enemyIndex){
     sim.removeDeadEnemy(enemies, ap);
     printf("[BasikAttack後]check2\n");
 
+    if(!c->oneMore){
     c->tickBuffs();
     c->tickDebuffs(context);
+    }
+    
 
     for(int i = 0; i < party.size(); i++){
         if(party[i]->oneMore){
