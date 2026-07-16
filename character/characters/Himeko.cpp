@@ -84,7 +84,7 @@ void Himeko::HimekoAdditional1(Enemy& target){
             printf("[%s] skillDbuff\n", name.c_str());
             BuffEntry buff;
             buff.sourceId = id;   // Himeko固有のID
-            buff.type     = DEBUFF_BURN;
+            //buff.type     = DEBUFF_BURN;
             buff.either   = DEBUFF;
             buff.buffId   = DEBUFFID_HIMEKO_ADDITIONAL1;
             buff.IsSkill   = true;

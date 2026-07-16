@@ -211,10 +211,15 @@ const char* getBattleState(){
             << "\"ult_DMG_Taken\":" << (c->status.Ult_DMG_Taken * 100.0f) << ","
             << "\"follow_DMG_Taken\":" << (c->status.Follow_DMG_Taken * 100.0f) << ","
             << "\"dot_DMG_Taken\":" << (c->status.Dot_DMG_Taken * 100.0f) << ","
-            << "\"additional_DMG_Taken\":" << (c->status.Additional_DMG_Taken * 100.0f)                          
+            << "\"additional_DMG_Taken\":" << (c->status.Additional_DMG_Taken * 100.0f)<< ","
+            << "\"buffs\": [";
+            for (size_t i = 0; i < c->buffs.size(); ++i) {
+                ss << "\"" << c->buffs[i].buffId << "\"";
+                if (i < c->buffs.size() - 1) ss << ",";
+            }
+            ss << "],";                        
    // ※最後の項目にはカンマを付けない！
-           << "}";
-    }
+        }
     ss << "],\"enemies\":[";
     for(int i = 0; i < (int)enemies.size(); i++){
         Enemy* e = enemies[i];
@@ -232,13 +237,6 @@ const char* getBattleState(){
             << "\"toughness\":"  << e->status.Toughness << ","
             << "\"maxToughness\":" << e->status.MaxToughness
             << "}";
-    }
-    ss << "],\"buffs\":[";
-    for(int i = 0; i < (int)party.size(); i++){
-        Character* c = party[i];
-        for(size_t i = 0; i < c->buffs.size(); i++){
-           ss << "\"" << c->buffs[i]
-        }
     }
     ss << "],\"activeCharIndex\":" << currentActiveIndex << 
         

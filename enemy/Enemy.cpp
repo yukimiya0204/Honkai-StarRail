@@ -117,13 +117,14 @@ Enemy::Enemy()
     
     void Enemy::addBuff(BuffEntry buff){
     buffs.push_back(buff);
-}
-void Enemy::addSustainDebuff(BuffType debuff, int id, int duration){
+    }
+
+    void Enemy::addSustainDebuff(BuffType debuff, int id, int duration){
 
         BuffEntry buff;
         buff.sourceId = id;   //自分自身の
         buff.type     = debuff;
-        buff.skillType = MAX_SKILL_DEBUFF;
+        buff.either   = DEBUFF;
         buff.IsSkill   = false;
         buff.value    = 0.0f;
         buff.duration = duration;
@@ -241,11 +242,11 @@ void Enemy::removeBuffEffect(const BuffEntry& buff){
     }
 }
 //同じバフを上書きする
-void Enemy::removeBuffByTypeAndSource(BuffType type, Unit_ID sourceId){
+void Enemy::removeBuffByBuffId(BuffId buffid, Unit_ID sourceId){
 
     // 同じtypeかつ同じsourceIdのバフだけ効果を除去
     for(auto& buff : buffs){
-        if(buff.type == type && buff.sourceId == sourceId){
+        if(buff.buffId == buffid && buff.sourceId == sourceId){
             removeBuffEffect(buff);
         }
     }
@@ -253,8 +254,8 @@ void Enemy::removeBuffByTypeAndSource(BuffType type, Unit_ID sourceId){
     // 同じtypeかつ同じsourceIdのバフだけ削除
     buffs.erase(
         std::remove_if(buffs.begin(), buffs.end(),
-            [type, sourceId](const BuffEntry& b){
-                return b.type == type && b.sourceId == sourceId;
+            [buffid, sourceId](const BuffEntry& b){
+                return b.buffId == buffid && b.sourceId == sourceId;
             }),
         buffs.end()
     );
@@ -325,9 +326,9 @@ bool Enemy::isImprisoned() const {
 
 void Enemy::tickSkillDebuffs(const BattleContext& ctx){
     for(auto& buff : buffs){
-        switch(buff.skillType){
+        switch(buff.buffId){
 
-            case HIMEKO_DEBUFF:
+            case DEBUFFID_HIMEKO_ADDITIONAL1:
             {
                  Status* attackerStatus = ctx.getStatusById(buff.sourceId);
                 int dmg = HimekoSkillBurnDmg(attackerStatus, &status, buff.value);

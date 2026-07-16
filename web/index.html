@@ -75,7 +75,21 @@
             align-items: center;
         }
         .sp-display { color: #e0b84a; font-size: 18px; font-weight: bold; }
-
+        
+        .buff-item {
+            background-color: #444;
+            color: #fff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            margin-right: 4px;
+            display: inline-block;
+        }
+        .buff-list {
+            margin-top: 5px;
+            min-height: 20px;
+        }
+        
         /* ログ */
         #log {
             background: #0a0a1a;
@@ -648,7 +662,15 @@ function renderStatusPreviewOnBattle(state){
             <div>被ダメージ(奥義): ${c.ult_DMG_Taken.toFixed(1)}%</div>
             <div>被ダメージ(追加攻撃): ${c.follow_DMG_Taken.toFixed(1)}%</div>
             <div>被ダメージ(持続ダメ): ${c.dot_DMG_Taken.toFixed(1)}%</div>
-        </div>`;
+
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">保有バフ</div>
+            <div class="buff-list">
+                ${c.buffs && c.buffs.length > 0 
+                    ? c.buffs.map(b => `<span class="buff-item">${b}</span>`).join(' ') 
+                : '<span style="color: #666;">なし</span>'}
+            </div>
+
+            </div>`;
 
 
     });
