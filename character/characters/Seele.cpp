@@ -63,6 +63,8 @@ void Seele::WhenKillEnemyBuff(){
         buff.durationType = DURATION_TYPE_TURN;
         buff.stack = 3;
     
+    printf("complete preparation\n");
+    
     for(auto& b : buffs){
         if(b.buffId == buff.buffId){
             buff.value += b.value;
