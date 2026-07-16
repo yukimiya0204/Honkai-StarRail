@@ -219,10 +219,12 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
 
     target.takeDamage(dmg_total, ELEMENT_QUANTUM, id);
 
-    for(int i = 0; i < party.size(); i++){
-        if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
-        printf("[lightcone BreakEff]%d回",i);
-        party[i]->lightCone->onBreakEff(this, enemies);
+    if(target.isToughnessBreak()){
+        for(int i = 0; i < party.size(); i++){
+            if(party[i]->path == party[i]->lightCone->path)
+            printf("[lightcone BreakEff]%d回",i);
+            party[i]->lightCone->onBreakEff(party[i], enemies);
+        }
     }
 
     if(!zouhuku){
@@ -291,7 +293,7 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
 
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
-        party[i]->lightCone->onBreakEff(this, enemies);
+        party[i]->lightCone->onBreakEff(party[i], enemies);
     }
 
     if(!zouhuku){
@@ -356,7 +358,7 @@ if(canFollowUp && target.status.CurrentHp <= (target.status.CurrentHp / 2)){
 
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
-        party[i]->lightCone->onBreakEff(this, enemies);
+        party[i]->lightCone->onBreakEff(party[i], enemies);
     }
 
 
@@ -405,9 +407,10 @@ if(canFollowUp && target.status.CurrentHp <= (target.status.CurrentHp / 2)){
     );
 
     target.takeDamage(dmg, ELEMENT_QUANTUM, id);
+
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
-        party[i]->lightCone->onBreakEff(this, enemies);
+        party[i]->lightCone->onBreakEff(party[i], enemies);
     }
 
     if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
@@ -466,7 +469,7 @@ void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector
     target.takeDamage(dmg_total, ELEMENT_QUANTUM, id);
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
-        party[i]->lightCone->onBreakEff(this, enemies);
+        party[i]->lightCone->onBreakEff(party[i], enemies);
     }
 
    

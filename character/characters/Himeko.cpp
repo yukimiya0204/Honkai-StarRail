@@ -197,7 +197,7 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
     
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
-        party[i]->lightCone->onBreakEff(this, enemies);
+        party[i]->lightCone->onBreakEff(party[i], enemies);
     }
     
     
@@ -288,7 +288,7 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
     //===================================
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
-        party[i]->lightCone->onBreakEff(this, enemies);
+        party[i]->lightCone->onBreakEff(party[i], enemies);
     }
 
 
@@ -323,7 +323,7 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
 
         for(int i = 0; i < party.size(); i++){
             if(party[i]->path == party[i]->lightCone->path && t->isToughnessBreak())
-            party[i]->lightCone->onBreakEff(this, enemies);
+            party[i]->lightCone->onBreakEff(party[i], enemies);
         }
 
         HimekoAdditional1(target);
@@ -387,7 +387,7 @@ void Himeko::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vecto
 
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && e->isToughnessBreak())
-        party[i]->lightCone->onBreakEff(this, enemies);
+        party[i]->lightCone->onBreakEff(party[i], enemies);
     }
 
     HimekoAdditional1(*e);
@@ -444,7 +444,7 @@ void Himeko::triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, std::v
 
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
-        party[i]->lightCone->onBreakEff(this, enemies);
+        party[i]->lightCone->onBreakEff(party[i], enemies);
     }
     HimekoAdditional1(target);
      // ===== 昇格6：HP80%以上なら会心率+15% =====
