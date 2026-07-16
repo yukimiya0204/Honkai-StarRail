@@ -221,6 +221,7 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
 
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
+        printf("[lightcone BreakEff]%d回",i);
         party[i]->lightCone->onBreakEff(this, enemies);
     }
 
