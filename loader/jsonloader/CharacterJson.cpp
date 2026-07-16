@@ -45,73 +45,73 @@ Status CharacterJson::loadCharacterStatus(const std::string& name) {
     s.MaxEP     = data.value("MaxEP",    0.0f);
     s.AbleEP    = data.value("AbleEP",   0.0f);
 
-    // 基本ステータス・アドバンス系
-s.BreakEff      = data.value("BreakEff", 0.0f);
-s.HealingBoost  = data.value("HealingBoost", 0.0f);
-s.EnergyRegene  = data.value("EnergyRegene", 1.0f); // 初期値1.0fのためそのまま維持
-s.EffectHit     = data.value("EffectHit", 0.0f);
-s.EffectRes     = data.value("EffectRes", 0.0f);
-s.Elation       = data.value("Elation", 0.0f);
+        // 基本ステータス・アドバンス系
+    s.BreakEff      = data.value("BreakEff", 0.0f);
+    s.HealingBoost  = data.value("HealingBoost", 0.0f);
+    s.EnergyRegene  = data.value("EnergyRegene", 1.0f); // 初期値1.0fのためそのまま維持
+    s.EffectHit     = data.value("EffectHit", 0.0f);
+    s.EffectRes     = data.value("EffectRes", 0.0f);
+    s.Elation       = data.value("Elation", 0.0f);
 
-s.AtkBoost      = data.value("AtkBoost", 0.0f);
-s.DefBoost      = data.value("DefBoost", 0.0f);
-s.HpBoost       = data.value("HpBoost", 0.0f);
-s.SpdBoost      = data.value("SpdBoost", 0.0f);
+    s.AtkBoost      = data.value("AtkBoost", 0.0f);
+    s.DefBoost      = data.value("DefBoost", 0.0f);
+    s.HpBoost       = data.value("HpBoost", 0.0f);
+    s.SpdBoost      = data.value("SpdBoost", 0.0f);
 
-// 属性与ダメージ％
-s.Fire_DMG_Boost      = data.value("Fire_DMG_Boost", 0.0f);
-s.Ice_DMG_Boost       = data.value("Ice_DMG_Boost", 0.0f);
-s.Lightning_DMG_Boost = data.value("Lightning_DMG_Boost", 0.0f);
-s.Wind_DMG_Boost      = data.value("Wind_DMG_Boost", 0.0f);
-s.Imaginary_DMG_Boost = data.value("Imaginary_DMG_Boost", 0.0f);
-s.Quantum_DMG_Boost   = data.value("Quantum_DMG_Boost", 0.0f);
-s.Physical_DMG_Boost  = data.value("Physical_DMG_Boost", 0.0f);
+    // 属性与ダメージ％
+    s.Fire_DMG_Boost      = data.value("Fire_DMG_Boost", 0.0f);
+    s.Ice_DMG_Boost       = data.value("Ice_DMG_Boost", 0.0f);
+    s.Lightning_DMG_Boost = data.value("Lightning_DMG_Boost", 0.0f);
+    s.Wind_DMG_Boost      = data.value("Wind_DMG_Boost", 0.0f);
+    s.Imaginary_DMG_Boost = data.value("Imaginary_DMG_Boost", 0.0f);
+    s.Quantum_DMG_Boost   = data.value("Quantum_DMG_Boost", 0.0f);
+    s.Physical_DMG_Boost  = data.value("Physical_DMG_Boost", 0.0f);
 
-// 与ダメージバフ％
-s.Basic_DMG_Boost      = data.value("Basic_DMG_Boost", 0.0f);
-s.Skill_DMG_Boost      = data.value("Skill_DMG_Boost", 0.0f);
-s.Ult_DMG_Boost        = data.value("Ult_DMG_Boost", 0.0f);
-s.Follow_DMG_Boost     = data.value("Follow_DMG_Boost", 0.0f);
-s.Dot_DMG_Boost        = data.value("Dot_DMG_Boost", 0.0f);
-s.Additional_DMG_Boost = data.value("Additional_DMG_Boost", 0.0f);
+    // 与ダメージバフ％
+    s.Basic_DMG_Boost      = data.value("Basic_DMG_Boost", 0.0f);
+    s.Skill_DMG_Boost      = data.value("Skill_DMG_Boost", 0.0f);
+    s.Ult_DMG_Boost        = data.value("Ult_DMG_Boost", 0.0f);
+    s.Follow_DMG_Boost     = data.value("Follow_DMG_Boost", 0.0f);
+    s.Dot_DMG_Boost        = data.value("Dot_DMG_Boost", 0.0f);
+    s.Additional_DMG_Boost = data.value("Additional_DMG_Boost", 0.0f);
 
-// 防御無視
-s.def_Ignore = data.value("def_Ignore", 0.0f);
+    // 防御無視
+    s.def_Ignore = data.value("def_Ignore", 0.0f);
 
-// 属性耐性貫通％
-s.Fire_RES_PEN      = data.value("Fire_RES_PEN", 0.0f);
-s.Ice_RES_PEN       = data.value("Ice_RES_PEN", 0.0f);
-s.Lightning_RES_PEN = data.value("Lightning_RES_PEN", 0.0f);
-s.Wind_RES_PEN      = data.value("Wind_RES_PEN", 0.0f);
-s.Imaginary_RES_PEN = data.value("Imaginary_RES_PEN", 0.0f);
-s.Quantum_RES_PEN   = data.value("Quantum_RES_PEN", 0.0f);
-s.Physical_RES_PEN  = data.value("Physical_RES_PEN", 0.0f);
+    // 属性耐性貫通％
+    s.Fire_RES_PEN      = data.value("Fire_RES_PEN", 0.0f);
+    s.Ice_RES_PEN       = data.value("Ice_RES_PEN", 0.0f);
+    s.Lightning_RES_PEN = data.value("Lightning_RES_PEN", 0.0f);
+    s.Wind_RES_PEN      = data.value("Wind_RES_PEN", 0.0f);
+    s.Imaginary_RES_PEN = data.value("Imaginary_RES_PEN", 0.0f);
+    s.Quantum_RES_PEN   = data.value("Quantum_RES_PEN", 0.0f);
+    s.Physical_RES_PEN  = data.value("Physical_RES_PEN", 0.0f);
 
-// 属性耐性
-s.Fire_RES_Boost      = data.value("Fire_RES_Boost", 0.0f);
-s.Ice_RES_Boost       = data.value("Ice_RES_Boost", 0.0f);
-s.Lightning_RES_Boost = data.value("Lightning_RES_Boost", 0.0f);
-s.Wind_RES_Boost      = data.value("Wind_RES_Boost", 0.0f);
-s.Imaginary_RES_Boost = data.value("Imaginary_RES_Boost", 0.0f);
-s.Quantum_RES_Boost   = data.value("Quantum_RES_Boost", 0.0f);
-s.Physical_RES_Boost  = data.value("Physical_RES_Boost", 0.0f);
+    // 属性耐性
+    s.Fire_RES_Boost      = data.value("Fire_RES_Boost", 0.0f);
+    s.Ice_RES_Boost       = data.value("Ice_RES_Boost", 0.0f);
+    s.Lightning_RES_Boost = data.value("Lightning_RES_Boost", 0.0f);
+    s.Wind_RES_Boost      = data.value("Wind_RES_Boost", 0.0f);
+    s.Imaginary_RES_Boost = data.value("Imaginary_RES_Boost", 0.0f);
+    s.Quantum_RES_Boost   = data.value("Quantum_RES_Boost", 0.0f);
+    s.Physical_RES_Boost  = data.value("Physical_RES_Boost", 0.0f);
 
-// 属性被ダメージボーナス
-s.Fire_DMG_Taken      = data.value("Fire_DMG_Taken", 0.0f);
-s.Ice_DMG_Taken       = data.value("Ice_DMG_Taken", 0.0f);
-s.Lightning_DMG_Taken = data.value("Lightning_DMG_Taken", 0.0f);
-s.Wind_DMG_Taken      = data.value("Wind_DMG_Taken", 0.0f);
-s.Imaginary_DMG_Taken = data.value("Imaginary_DMG_Taken", 0.0f);
-s.Quantum_DMG_Taken   = data.value("Quantum_DMG_Taken", 0.0f);
-s.Physical_DMG_Taken  = data.value("Physical_DMG_Taken", 0.0f);
+    // 属性被ダメージボーナス
+    s.Fire_DMG_Taken      = data.value("Fire_DMG_Taken", 0.0f);
+    s.Ice_DMG_Taken       = data.value("Ice_DMG_Taken", 0.0f);
+    s.Lightning_DMG_Taken = data.value("Lightning_DMG_Taken", 0.0f);
+    s.Wind_DMG_Taken      = data.value("Wind_DMG_Taken", 0.0f);
+    s.Imaginary_DMG_Taken = data.value("Imaginary_DMG_Taken", 0.0f);
+    s.Quantum_DMG_Taken   = data.value("Quantum_DMG_Taken", 0.0f);
+    s.Physical_DMG_Taken  = data.value("Physical_DMG_Taken", 0.0f);
 
-// そのほかの被ダメージボーナス
-s.Basic_DMG_Taken      = data.value("Basic_DMG_Taken", 0.0f);
-s.Skill_DMG_Taken      = data.value("Skill_DMG_Taken", 0.0f);
-s.Ult_DMG_Taken        = data.value("Ult_DMG_Taken", 0.0f);
-s.Follow_DMG_Taken     = data.value("Follow_DMG_Taken", 0.0f);
-s.Dot_DMG_Taken        = data.value("Dot_DMG_Taken", 0.0f);
-s.Additional_DMG_Taken = data.value("Additional_DMG_Taken", 0.0f);
+    // そのほかの被ダメージボーナス
+    s.Basic_DMG_Taken      = data.value("Basic_DMG_Taken", 0.0f);
+    s.Skill_DMG_Taken      = data.value("Skill_DMG_Taken", 0.0f);
+    s.Ult_DMG_Taken        = data.value("Ult_DMG_Taken", 0.0f);
+    s.Follow_DMG_Taken     = data.value("Follow_DMG_Taken", 0.0f);
+    s.Dot_DMG_Taken        = data.value("Dot_DMG_Taken", 0.0f);
+    s.Additional_DMG_Taken = data.value("Additional_DMG_Taken", 0.0f);
     printf("[JsonLoader] %s のステータスを読み込みました\n",
         name.c_str());
 

@@ -220,6 +220,7 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
 
     target.takeDamage(dmg_total, ELEMENT_QUANTUM, id);
 
+    //=======初めて靭性破壊をしたときの光円錐の追加効果=================
     if(target.isToughnessBreak()){
         for(int i = 0; i < party.size(); i++){
             if(party[i]->path == party[i]->lightCone->path)
@@ -227,7 +228,8 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
             party[i]->lightCone->onBreakEff(party[i], enemies);
         }
     }
-
+    //=========================================================
+    
     if(!zouhuku){
         zouhuku = true;
     }else{
