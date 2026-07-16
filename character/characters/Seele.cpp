@@ -111,25 +111,27 @@ void Seele::isZouhukuBuff(){
         addBuff(buff);
         applyBuffEffect(buff);
     }
+
+    zouhuku =false;
 }
 
 //戦闘スキルを使用したときにゼーレの速度25%ブースト　3ターン継続
 void Seele::addSpeedBoostBySkill(){
 
-      BuffEntry buff;
-            buff.type     = BUFF_SPD_UP;
-            buff.value    = 0.25f;
-            buff.either   = BUFF;
-            buff.buffId   = BUFFID_SEELE_SKILL_SPD_BOOST;
-            buff.duration = 3;
-            buff.sourceId = id;   // Seele固有のID
-            buff.stack    = 0;  
-            buff.durationType = DURATION_TYPE_TURN;
+    BuffEntry buff;
+        buff.type     = BUFF_SPD_UP;
+        buff.value    = 0.25f;
+        buff.either   = BUFF;
+        buff.buffId   = BUFFID_SEELE_SKILL_SPD_BOOST;
+        buff.duration = 3;
+        buff.sourceId = id;   // Seele固有のID
+        buff.stack    = 0;  
+        buff.durationType = DURATION_TYPE_TURN;
 
-            // 同じ光円錐からの同じバフだけ上書き
-            removeBuffByBuffId(buff.buffId, buff.sourceId);
-            addBuff(buff);
-            applyBuffEffect(buff);
+        // 同じ光円錐からの同じバフだけ上書き
+    removeBuffByBuffId(buff.buffId, buff.sourceId);
+    addBuff(buff);
+    applyBuffEffect(buff);
             
 }
 
@@ -149,6 +151,7 @@ void Seele::isGiftTrajectory()  {
         addBuff(buff);
         applyBuffEffect(buff);
     }
+    zouhuku = false;
 
     
 }
@@ -216,6 +219,7 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
         canFollowUp =false; //追加攻撃フラグリセット
         printf("canFollowUp を false にしました。\n");        
     }
+
     if(additonalTurnFlag && !oneMore) {
         additonalTurnFlag = false; //初めての追加ターンフラグをリセット
         printf("additionalTurnFlag を false にしました。\n");

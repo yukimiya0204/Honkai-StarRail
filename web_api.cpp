@@ -348,12 +348,6 @@ int doBasicAttack(int charIndex, int enemyIndex){
     sim.removeDeadEnemy(enemies, ap);
     printf("[BasikAttack後]check2\n");
 
-    if(!c->oneMore){
-    c->tickBuffs();
-    c->tickDebuffs(context);
-    printf("[web_api.cpp] tickBuff 適用\n");
-    }
-    
 
     for(int i = 0; i < party.size(); i++){
         if(party[i]->oneMore){
@@ -361,6 +355,13 @@ int doBasicAttack(int charIndex, int enemyIndex){
             return advanceUntilPlayerTurn();
         }
     }
+    
+    if(!c->oneMore){
+        c->tickBuffs();
+        c->tickDebuffs(context);
+        printf("[web_api.cpp] tickBuff 適用\n");
+    }
+    
 
     // ActionPoints をリセットして次のターンへ
     // ※ 味方のTurnUnitを探してリセット
