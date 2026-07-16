@@ -51,13 +51,15 @@ void NightOnTheMilkyWay::onTurnStart(Character* character, std::vector<Enemy*>& 
 
             BuffEntry buff;
             buff.type     = BUFF_DMG_ALL_UP;
+            buff.either   = BUFF;
+            buff.buffId   = BUFFID_HIMEKOLIGHTCONE_DMG_ALL_UP;
             buff.value    = getDmgBoost();
             buff.duration = 1;
             buff.sourceId = character->id;   // NightOnTheMilkyWay固有のID
             buff.durationType = DURATION_TYPE_TURN;
 
             // 同じ光円錐からの同じバフだけ上書き
-            character->removeBuffByTypeAndSource(BUFF_DMG_ALL_UP, id);
+            character->removeBuffByBuffId(buff.buffId, buff.sourceId);
             character->addBuff(buff);
             character->applyBuffEffect(buff);
             break;
