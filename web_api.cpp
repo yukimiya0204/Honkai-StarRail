@@ -388,6 +388,7 @@ int doSkill(int charIndex, int enemyIndex){
     if(!c->oneMore){
     c->tickBuffs();
     c->tickDebuffs(context);
+    printf("[web_api.cpp] tickBuff 適用\n");
     }
 
     for(int i = 0; i < party.size(); i++){
