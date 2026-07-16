@@ -103,9 +103,9 @@ void Seele::isZouhukuBuff(){
         buff.value      = 0.25f;
         buff.either     = BUFF;
         buff.buffId     = BUFFID_SEELE_ADDITIONAL2;
-        buff.duration   = 0;
+        buff.duration   = 3;
         buff.sourceId   = id;
-        buff.durationType   = DURATION_TYPE_FOREVER;
+        buff.durationType   = DURATION_TYPE_TURN;
         
         removeBuffByBuffId(buff.buffId, buff.sourceId);
         addBuff(buff);
@@ -249,14 +249,12 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
     }
     //=========================================================
 
-    isZouhukuBuff();//昇格4
-
     //通常攻撃でエネルギーを回復
     gainEP(20.0f);
 
 
     if(!target.isAlive()){
-        zouhuku = true;
+        
         printf("[WhenkillEnemyBuff]\n");
         WhenKillEnemyBuff();
         if(path == lightCone->path){
@@ -265,7 +263,9 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
         //追加ターン
         if(!additonalTurnFlag && !oneMore) {
             additonalTurnFlag = true;
+            zouhuku = true;
             printf("Flag Up [additionalTurnFlag]\n");
+            isZouhukuBuff();//昇格4
             isGiftTrajectory();//天賦
             additonalTurn();
             return;
@@ -297,7 +297,7 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
     if(path == lightCone->path) lightCone->onSkill(this, enemies);
 
     
-    isZouhukuBuff();//昇格４
+   
 
     printf("[%s] スキル:\n", name.c_str());
     addSpeedBoostBySkill();
@@ -342,8 +342,7 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
 
     if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
 
-    if(!target.isAlive()){
-        zouhuku = true;
+    if(!target.isAlive()){  
         printf("[WhenkillEnemyBuff]\n");
         WhenKillEnemyBuff();
         if(path == lightCone->path){
@@ -352,7 +351,9 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
         //追加ターン
         if(!additonalTurnFlag && !oneMore) {
             additonalTurnFlag = true;
+            zouhuku = true;
             printf("Flag Up [additionalTurnFlag]\n");
+            isZouhukuBuff();//昇格４
             isGiftTrajectory();//天賦
             additonalTurn();
             return;
