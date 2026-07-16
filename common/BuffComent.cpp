@@ -9,25 +9,25 @@ std::string commentedBuff(BuffEntry& buff){
     switch (buff.buffId)
     {
     case DEBUFFID_HIMEKO_ADDITIONAL1:
-        oss << "姫子の昇格２" << buff.value <<"   ";
+        oss << "姫子の昇格２  " << buff.value <<"   ";
         break;
    case BUFFID_HIMEKO_ADDITIONAL3:
-        oss << "BUFFID_HIMEKO_ADDITIONAL3" << buff.value << "   ";
+        oss << "BUFFID_HIMEKO_ADDITIONAL3  " << buff.value << "   ";
         break;
     case BUFFID_HIMEKOLIGHTCONE_DMG_ALL_UP:
-        oss << "BUFFID_HIMEKOLIGHTCONE_DMG_ALL_UP" << buff.value << "   ";
+        oss << "BUFFID_HIMEKOLIGHTCONE_DMG_ALL_UP  " << buff.value << "   ";
         break;
     case BUFFID_SEELE_ADDITIONAL1:
-        oss << "BUFFID_SEELE_ADDITIONAL1" << buff.value << "   ";
+        oss << "BUFFID_SEELE_ADDITIONAL1  " << buff.value << "   ";
         break;
     case BUFFID_SEELE_ADDITIONAL2:
-        oss << "BUFFID_SEELE_ADDITIONAL2" << buff.value << "   ";
+        oss << "BUFFID_SEELE_ADDITIONAL2  " << buff.value << "   ";
         break;
     case BUFFID_SEELE_SKILL_SPD_BOOST:
-        oss << "BUFFID_SEELE_SKILL_SPD_BOOST" << buff.value << "   ";
+        oss << "BUFFID_SEELE_SKILL_SPD_BOOST  " << buff.value << "   ";
         break;
     case BUFFID_SEELE_GIFT_DMG_ALL_UP:
-        oss << "BUFFID_SEELE_GIFT_DMG_ALL_UP" << buff.value << "   ";
+        oss << "BUFFID_SEELE_GIFT_DMG_ALL_UP  " << buff.value << "   ";
         break;
     
     default:

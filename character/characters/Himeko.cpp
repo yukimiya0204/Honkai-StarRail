@@ -141,6 +141,7 @@ void Himeko::applyAdditional3Boost(){
     
     //Status_ClampCrit(&status);   // 会心率を1.0fにクランプ 
     printf("[昇格6] HP80%%以上 → 会心率 +15%%\n");
+    printf("[昇格６適用後%s 会心率] : %.2f\n", name.c_str(), status.CritRate);
     return ;
 }
 
