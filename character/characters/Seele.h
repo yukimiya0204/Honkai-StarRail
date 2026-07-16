@@ -37,7 +37,7 @@ private:
 
 
     void WhenKillEnemyBuff();//昇格２
-    float isZouhuku();//昇格４
+    void isZouhukuBuff();//昇格４
     void SpeedUpByBasicAttack();//昇格６
    
 

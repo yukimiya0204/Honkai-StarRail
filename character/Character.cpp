@@ -207,6 +207,8 @@ void Character::applyBuffEffect(const BuffEntry& buff){
     switch(buff.type){
         case BUFF_ATK_UP:
             status.AtkBoost += buff.value; break;
+        case BUFF_SPD_UP:
+            status.SpdBoost += buff.value; break;
         case BUFF_BASIC_DMG_UP:
             status.Basic_DMG_Boost += buff.value; break;
         case BUFF_SKILL_DMG_UP:
@@ -218,6 +220,8 @@ void Character::applyBuffEffect(const BuffEntry& buff){
             status.Skill_DMG_Boost += buff.value;
             status.Ult_DMG_Boost += buff.value;
             break;
+        case BUFF_QUANTUM_RES_BOOST: 
+            status.Quantum_RES_Boost += buff.value; break;
         // デバフ
         case DEBUFF_ATK_DOWN:
             status.AtkBoost -= buff.value; break;

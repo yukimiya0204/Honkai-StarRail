@@ -53,6 +53,8 @@ void Seele::WhenKillEnemyBuff(){
     if(AdditionalAbility1_isOn){
     BuffEntry buff;
         buff.type       = BUFF_DMG_ALL_UP;
+        buff.either     = BUFF;
+        buff.buffId     = BUFFID_SEELE_ADDITIONAL1;
         buff.value      = 0.30f;
         buff.duration   = 3;
         buff.sourceId   = id;
@@ -66,11 +68,9 @@ void Seele::WhenKillEnemyBuff(){
         }
     }
 
-    if(stackCount > buff.stack + 1){
-        printf("[Over Stack] [Seele昇格2] 現在のスタック %d\n", stackCount);
-    }else if(stackCount == buff.stack){
+    if(stackCount >= buff.stack){
         printf("[Just Stack] [Seele昇格2] 現在のスタック %d\n", stackCount);
-    }else if(stackCount < buff.stack){
+    }else if(stackCount < buff.stack && stackCount >= 0){
         printf("[Under Stack] [Seele昇格2] 現在のスタック %d\n", stackCount);
         addBuff(buff);
         applyBuffEffect(buff);
@@ -80,48 +80,56 @@ void Seele::WhenKillEnemyBuff(){
 }       
 
 //昇格４
-float Seele::isZouhuku(){
-    if(zouhuku && !previouszouhuku){ //増幅フラグが立った時
-        previouszouhuku = zouhuku;
-        return 0.25f; //ゼーレの量子属性耐性貫通
-    }else if(!zouhuku && previouszouhuku){//増幅フラグが下りたとき
-        previouszouhuku = zouhuku;
-        return -0.25f;
-    }else{//増幅フラグが変わらないとき
-        previouszouhuku = zouhuku;
-        return 0.0f;
+void Seele::isZouhukuBuff(){
+    if(zouhuku){
+    BuffEntry buff;
+        buff.type       = BUFF_QUANTUM_RES_BOOST;
+        buff.value      = 0.25f;
+        buff.either     = BUFF;
+        buff.buffId     = BUFFID_SEELE_ADDITIONAL2;
+        buff.duration   = 0;
+        buff.sourceId   = id;
+        buff.durationType   = DURATION_TYPE_FOREVER;
+        
+        removeBuffByBuffId(buff.buffId, buff.sourceId);
+        addBuff(buff);
+        applyBuffEffect(buff);
     }
 }
 
-
+//戦闘スキルを使用したときにゼーレの速度25%ブースト　3ターン継続
 void Seele::addSpeedBoostBySkill(){
+
 
       BuffEntry buff;
             buff.type     = BUFF_SPD_UP;
-            buff.value    = 0.25 * status.Spd;
+            buff.value    = 0.25f;
+            buff.either   = BUFF;
+            buff.buffId   = BUFFID_SEELE_SKILL_SPD_BOOST;
             buff.duration = 3;
             buff.sourceId = id;   // Seele固有のID
             buff.durationType = DURATION_TYPE_TURN;
 
             // 同じ光円錐からの同じバフだけ上書き
-            removeBuffByTypeAndSource(BUFF_SPD_UP, id);
+            removeBuffByBuffId(buff.buffId, buff.sourceId);
             addBuff(buff);
             applyBuffEffect(buff);
             
 }
 
-
+//天賦　増幅状態のゼーレの与ダメがUP　軌跡レベルで変わる
 void Seele::isGiftTrajectory()  {
     if(zouhuku){   
         BuffEntry buff;
         buff.type     = BUFF_DMG_ALL_UP;
         buff.value    = GiftTrajectoryTable();
+        buff.buffId   = BUFFID_SEELE_GIFT_DMG_ALL_UP;
         buff.duration = 3;
         buff.sourceId = id;   // Seele固有のID
         buff.durationType = DURATION_TYPE_TURN;
 
         // 同じ光円錐からの同じバフだけ上書き
-        removeBuffByTypeAndSource(BUFF_DMG_ALL_UP, id);
+        removeBuffByBuffId(buff.buffId, buff.sourceId);
         addBuff(buff);
         applyBuffEffect(buff);
     }
@@ -178,11 +186,14 @@ float Seele::GiftTrajectoryTable() const {
 
 
 void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vector<Character*>& party, int select){
+
     if(!canFollowUp && !additonalTurnFlag){
         canFollowUp = true;
     }
     if(path == lightCone->path) lightCone->onBasicAttack(this, enemies);
-    status.Quantum_RES_Boost +=isZouhuku();//昇格4
+    isGiftTrajectory();//天賦
+    isZouhukuBuff();//昇格４
+    
     Damage d;
     printf("[%s] 通常攻撃\n", name.c_str());
     printf("[target Level] : %d [Level] : %d\n", target.status.Level, status.Level);
@@ -206,6 +217,13 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
 }
 
     target.takeDamage(dmg_total, ELEMENT_QUANTUM, id);
+
+    if(!zouhuku){
+        zouhuku = true;
+    }else{
+        zouhuku = false;
+    }
+
    
 
     if(!target.isAlive()){
@@ -221,7 +239,7 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
     //通常攻撃でエネルギーを回復
     gainEP(20.0f);
 
-    status.Quantum_RES_Boost +=isZouhuku();//昇格4
+
 
 }
 
@@ -232,7 +250,10 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
     if(!canFollowUp && !additonalTurnFlag){
         canFollowUp = true;
     }
-    status.Quantum_RES_Boost +=isZouhuku();//昇格4
+
+    isGiftTrajectory();//天賦
+    isZouhukuBuff();//昇格４
+
     printf("[%s] スキル:\n", name.c_str());
     addSpeedBoostBySkill();
 
@@ -260,20 +281,28 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
     dmg_total += dmg;
     }
     target.takeDamage(dmg_total, ELEMENT_QUANTUM, id);
+
+    if(!zouhuku){
+        zouhuku = true;
+    }else{
+        zouhuku = false;
+    }
   
     if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
 
         if(!(target.isAlive())){
-            WhenKillEnemyBuff();
+            WhenKillEnemyBuff();//昇格２
+            zouhuku = true;
             if(path == lightCone->path) lightCone->onKill(this, enemies);   // ← LightConeに追加
             
-            if(!additonalTurnFlag) additonalTurnFlag = true;
-            additonalTurn();
+            if(!additonalTurnFlag){
+                additonalTurnFlag = true;
+                additonalTurn();
+            }
         }
     
     //エネルギー回復
     gainEP(30.0f);
-    status.Quantum_RES_Boost +=isZouhuku();//昇格4
    
 }
 
@@ -283,7 +312,10 @@ void Seele::useSkillByAttack(Enemy& target, std::vector<Enemy*>& enemies, std::v
 if(canFollowUp && target.status.CurrentHp <= (target.status.CurrentHp / 2)){
         printf("[%s] スキル:追加攻撃\n", name.c_str());
     addSpeedBoostBySkill();
-    status.Quantum_RES_Boost +=isZouhuku();//昇格4
+    if(path == lightCone->path) lightCone->onBasicAttack(this, enemies);
+    isGiftTrajectory();//天賦
+    isZouhukuBuff();//昇格４
+    
 
     Damage d;
     
@@ -310,6 +342,7 @@ if(canFollowUp && target.status.CurrentHp <= (target.status.CurrentHp / 2)){
     }
     target.takeDamage(dmg_total, ELEMENT_QUANTUM, id);
 
+
     if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
 
         if(!(target.isAlive())){
@@ -318,11 +351,13 @@ if(canFollowUp && target.status.CurrentHp <= (target.status.CurrentHp / 2)){
             if(!additonalTurnFlag) additonalTurnFlag = true;
             additonalTurn();
         }
-        status.Quantum_RES_Boost +=isZouhuku();//昇格4
+        
     canFollowUp = false;//フラグを下げる
 }else if(canFollowUp)
 {
-    status.Quantum_RES_Boost +=isZouhuku();//昇格4
+    isGiftTrajectory();//天賦
+    isZouhukuBuff();//昇格４
+    addSpeedBoostBySkill();
     Enemy* minEnemy = enemies[0];
     int min = enemies[0]->status.CurrentHp;
     for(int i = 1; i < enemies.size(); i++){
@@ -332,7 +367,7 @@ if(canFollowUp && target.status.CurrentHp <= (target.status.CurrentHp / 2)){
     }
 
       printf("[%s] スキル:追加攻撃\n", name.c_str());
-    addSpeedBoostBySkill();
+    
 
     Damage d;
     
@@ -362,10 +397,9 @@ if(canFollowUp && target.status.CurrentHp <= (target.status.CurrentHp / 2)){
             if(!additonalTurnFlag) additonalTurnFlag = true;
             additonalTurn();
         }
-        status.Quantum_RES_Boost +=isZouhuku();//昇格4
+        
 
     canFollowUp = false;//フラグを下げる
-
     
 }
 
@@ -378,7 +412,8 @@ if(canFollowUp && target.status.CurrentHp <= (target.status.CurrentHp / 2)){
 
 
 void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
-    status.Quantum_RES_Boost +=isZouhuku();//昇格4
+    isGiftTrajectory();//天賦
+    isZouhukuBuff();//昇格４
     if(path == lightCone->path) lightCone->onUltimate(this, enemies);
     printf("[%s] 奥義：乱れ蝶\n", name.c_str());
     Damage d;
@@ -419,8 +454,7 @@ void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector
             if(!additonalTurnFlag) additonalTurnFlag = true;
             additonalTurn();
         }
-    status.Quantum_RES_Boost +=isZouhuku();//昇格4
-    
+   
 }
 
 
