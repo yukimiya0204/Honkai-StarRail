@@ -73,6 +73,7 @@ void Seele::WhenKillEnemyBuff(){
             addBuff(buff);
             applyBuffEffect(buff);
         }else{
+            printf("初めての追加\n");
             addBuff(buff);
             applyBuffEffect(buff);
         }
@@ -244,6 +245,7 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
 
     if(!target.isAlive()){
         zouhuku = true;
+        printf("[WhenkillEnemyBuff]\n");
         WhenKillEnemyBuff();
         if(path == lightCone->path){
             lightCone->onKill(this, enemies);   // ← LightConeに追加
