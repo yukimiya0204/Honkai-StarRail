@@ -79,6 +79,7 @@ void Seele::WhenKillEnemyBuff(){
         // 値を更新
         existingBuff->value += buff.value;
         existingBuff->duration = buff.duration;
+        printf("ecistingBuff-> duration %d\n", existingBuff->duration);
         if (existingBuff->value > (buff.value * buff.stack)) { // 元のbuff.valueは0.50fなので注意
             existingBuff->value = (0.50f * buff.stack);
             printf("超過したので上限の%.3fに丸めました\n", existingBuff->value);
