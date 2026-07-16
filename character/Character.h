@@ -53,7 +53,7 @@ public:
     bool isImprisoned()  const;
     
     // Character.h
-    void removeBuffByTypeAndSource(BuffType type, Unit_ID sourceId);
+    //void removeBuffByTypeAndSource(BuffType type, Unit_ID sourceId);
     void removeBuffByBuffId(BuffId buffid, Unit_ID sourceId);
     //デバック
     void printStatus();
