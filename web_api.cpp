@@ -276,16 +276,7 @@ static int advanceUntilPlayerTurn(){
 //printf("DEBUG: First unit AV: %f\n", ap.units[0].ActionValue);
         TurnUnit* next = ap.getNext();
         if(!next) continue;
-        if(next->isCharacter){
-            printf("check2\n");
-            Character* c = (Character*)next->unit;
-            c->tickBuffs();
-            c->tickDebuffs(context);
-        }else{
-            printf("check3\n");
-            Enemy* e = (Enemy*)next->unit;
-            e->tickBuffs(context);
-        }
+        
         
         for(int i = 0; i < party.size(); i++){
             Character* c = party[i]; 
@@ -320,6 +311,17 @@ static int advanceUntilPlayerTurn(){
             ap.ActionPoint_reset(next);
             ap.ActionPoints_plus();
             ap.ActionValue_calc();
+        }
+        //ターン終了時にバフとデバフ処理を完了する設計にする
+        if(next->isCharacter){
+            printf("check2\n");
+            Character* c = (Character*)next->unit;
+            c->tickBuffs();
+            c->tickDebuffs(context);
+        }else{
+            printf("check3\n");
+            Enemy* e = (Enemy*)next->unit;
+            e->tickBuffs(context);
         }
     }
     return 0;
