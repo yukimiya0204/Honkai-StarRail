@@ -1,7 +1,6 @@
-#pragma
+#pragma once
 
-#include <string>
-#include "../character/Status.h"
+
 
 typedef enum{
     //バフかデバフかその他だけ
@@ -21,4 +20,3 @@ BUFFID_SEELE_SKILL_SPD_BOOST,
 BUFFID_SEELE_GIFT_DMG_ALL_UP
 }BuffId;
 
-std::string commentedBuff(BuffEntry& buff);

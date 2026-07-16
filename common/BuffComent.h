@@ -1,5 +1,7 @@
-#pragma
+#pragma once
+
+#include <string>
 
 #include "../character/Status.h"
 
-void buffComment(BuffEntry buffOrDebuff);
+std::string commentedBuff(BuffEntry& buff);
