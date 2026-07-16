@@ -36,6 +36,8 @@ public:
 
     void ActionValue_calc();
 
+    void ActionPoints_again(Character* c);
+
     TurnUnit* getNext();
 
     void ActionPoint_reset(TurnUnit* unit);   

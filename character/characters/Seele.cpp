@@ -55,7 +55,7 @@ void Seele::WhenKillEnemyBuff(){
         buff.type       = BUFF_DMG_ALL_UP;
         buff.either     = BUFF;
         buff.buffId     = BUFFID_SEELE_ADDITIONAL1;
-        buff.value      = 0.30f;
+        buff.value      = 0.50f;
         buff.duration   = 3;
         buff.sourceId   = id;
         buff.durationType = DURATION_TYPE_TURN;
@@ -140,8 +140,9 @@ void Seele::isGiftTrajectory()  {
 
 //追加ターンを呼ぶ main関数からか、BattleSimulatorかは謎 一旦BattleSimulator.cppから
 void Seele::additonalTurn(){
-    BattleSimulator addedTurn;
-    
+    if(additonalTurnFlag && !oneMore){
+        oneMore = true;
+    }
 }
 
 void Seele::takeDamage(int dmg){
@@ -189,11 +190,14 @@ float Seele::GiftTrajectoryTable() const {
 
 void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vector<Character*>& party, int select){
 
-    if(!canFollowUp && !additonalTurnFlag){
-        canFollowUp = true;
-    }
+    if(canFollowUp && !oneMore) canFollowUp =false; //追加攻撃フラグリセット
+    if(additonalTurnFlag && !oneMore) additonalTurnFlag = false; //初めての追加ターンフラグをリセット
+
+    if(oneMore) oneMore = false; //ここで追加攻撃判定フラグを下す
+    
     if(path == lightCone->path) lightCone->onBasicAttack(this, enemies);
-    isGiftTrajectory();//天賦
+
+    
     isZouhukuBuff();//昇格４
     
     Damage d;
@@ -229,29 +233,30 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
         }
     }
     //=========================================================
-    
-    if(!zouhuku){
-        zouhuku = true;
-    }else{
-        zouhuku = false;
-    }
 
    
 
     if(!target.isAlive()){
+        zouhuku = true;
         WhenKillEnemyBuff();
         if(path == lightCone->path){
             lightCone->onKill(this, enemies);   // ← LightConeに追加
         }
-        if(!additonalTurnFlag) additonalTurnFlag = true;
-        additonalTurn();
+        //追加ターン
+        if(!additonalTurnFlag) {
+            additonalTurnFlag = true;
+            isGiftTrajectory();//天賦
+            additonalTurn();
+        }else{
+            additonalTurn();
+        }
         
     }
 
+
+
     //通常攻撃でエネルギーを回復
     gainEP(20.0f);
-
-
 
 }
 
@@ -259,11 +264,10 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
 
 void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
     if(path == lightCone->path) lightCone->onSkill(this, enemies);
-    if(!canFollowUp && !additonalTurnFlag){
-        canFollowUp = true;
-    }
 
-    isGiftTrajectory();//天賦
+    if(canFollowUp) canFollowUp =false; //追加攻撃フラグリセット    
+
+    
     isZouhukuBuff();//昇格４
 
     printf("[%s] スキル:\n", name.c_str());
@@ -294,30 +298,35 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
     }
     target.takeDamage(dmg_total, ELEMENT_QUANTUM, id);
 
-    for(int i = 0; i < party.size(); i++){
-        if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
-        party[i]->lightCone->onBreakEff(party[i], enemies);
+    //=======初めて靭性破壊をしたときの光円錐の追加効果=================
+    if(target.isToughnessBreak()){
+        for(int i = 0; i < party.size(); i++){
+            if(party[i]->path == party[i]->lightCone->path)
+            printf("[lightcone BreakEff]%d回",i);
+            party[i]->lightCone->onBreakEff(party[i], enemies);
+        }
     }
+    //=========================================================
 
-    if(!zouhuku){
-        zouhuku = true;
-    }else{
-        zouhuku = false;
-    }
-  
     if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
 
-        if(!(target.isAlive())){
-            WhenKillEnemyBuff();//昇格２
-            zouhuku = true;
-            if(path == lightCone->path) lightCone->onKill(this, enemies);   // ← LightConeに追加
-            
-            if(!additonalTurnFlag){
-                additonalTurnFlag = true;
-                additonalTurn();
-            }
+    if(!target.isAlive()){
+        zouhuku = true;
+        WhenKillEnemyBuff();
+        if(path == lightCone->path){
+            lightCone->onKill(this, enemies);   // ← LightConeに追加
         }
-    
+        //追加ターン
+        if(!additonalTurnFlag) {
+            additonalTurnFlag = true;
+            isGiftTrajectory();//天賦
+            additonalTurn();
+        }else{
+            additonalTurn();
+        }
+        
+    }
+
     //エネルギー回復
     gainEP(30.0f);
    
@@ -330,10 +339,10 @@ if(canFollowUp && target.status.CurrentHp <= (target.status.CurrentHp / 2)){
         printf("[%s] スキル:追加攻撃\n", name.c_str());
     addSpeedBoostBySkill();
     if(path == lightCone->path) lightCone->onBasicAttack(this, enemies);
-    isGiftTrajectory();//天賦
+
+    
     isZouhukuBuff();//昇格４
     
-
     Damage d;
     
     //スキルダメージ(単体攻撃)
@@ -359,25 +368,38 @@ if(canFollowUp && target.status.CurrentHp <= (target.status.CurrentHp / 2)){
     }
     target.takeDamage(dmg_total, ELEMENT_QUANTUM, id);
 
-    for(int i = 0; i < party.size(); i++){
-        if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
-        party[i]->lightCone->onBreakEff(party[i], enemies);
+    //=======初めて靭性破壊をしたときの光円錐の追加効果=================
+    if(target.isToughnessBreak()){
+        for(int i = 0; i < party.size(); i++){
+            if(party[i]->path == party[i]->lightCone->path)
+            printf("[lightcone BreakEff]%d回",i);
+            party[i]->lightCone->onBreakEff(party[i], enemies);
+        }
     }
-
+    //=========================================================
 
     if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
 
-        if(!(target.isAlive())){
-            WhenKillEnemyBuff();
-            if(path == lightCone->path) lightCone->onKill(this, enemies);   // ← LightConeに追加
-            if(!additonalTurnFlag) additonalTurnFlag = true;
+    if(!target.isAlive()){
+        zouhuku = true;
+        WhenKillEnemyBuff();
+        if(path == lightCone->path){
+            lightCone->onKill(this, enemies);   // ← LightConeに追加
+        }
+        if(!additonalTurnFlag) {
+            additonalTurnFlag = true;
+            isGiftTrajectory();//天賦
+            additonalTurn();
+        }else{
             additonalTurn();
         }
+        
+    }
         
     canFollowUp = false;//フラグを下げる
 }else if(canFollowUp)
 {
-    isGiftTrajectory();//天賦
+    
     isZouhukuBuff();//昇格４
     addSpeedBoostBySkill();
     Enemy* minEnemy = enemies[0];
@@ -411,36 +433,46 @@ if(canFollowUp && target.status.CurrentHp <= (target.status.CurrentHp / 2)){
 
     target.takeDamage(dmg, ELEMENT_QUANTUM, id);
 
-    for(int i = 0; i < party.size(); i++){
-        if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
-        party[i]->lightCone->onBreakEff(party[i], enemies);
-    }
 
     if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
 
-        if(!(target.isAlive())){
-            WhenKillEnemyBuff();
-            if(path == lightCone->path) lightCone->onKill(this, enemies);   // ← LightConeに追加
-            if(!additonalTurnFlag) additonalTurnFlag = true;
+    //=======初めて靭性破壊をしたときの光円錐の追加効果=================
+    if(target.isToughnessBreak()){
+        for(int i = 0; i < party.size(); i++){
+            if(party[i]->path == party[i]->lightCone->path)
+            printf("[lightcone BreakEff]%d回",i);
+            party[i]->lightCone->onBreakEff(party[i], enemies);
+        }
+    }
+    //=========================================================
+
+    if(!target.isAlive()){
+        zouhuku = true;
+        WhenKillEnemyBuff();
+        if(path == lightCone->path){
+            lightCone->onKill(this, enemies);   // ← LightConeに追加
+        }
+        //追加ターン
+         if(!additonalTurnFlag) {
+            additonalTurnFlag = true;
+            isGiftTrajectory();//天賦
+            additonalTurn();
+        }else{
             additonalTurn();
         }
-        
-
+    }
     canFollowUp = false;//フラグを下げる
-    
 }
-
-   
-
-
 }
 
 
 
 
 void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
-    isGiftTrajectory();//天賦
+    
+
     isZouhukuBuff();//昇格４
+    
     if(path == lightCone->path) lightCone->onUltimate(this, enemies);
     printf("[%s] 奥義：乱れ蝶\n", name.c_str());
     Damage d;
@@ -451,8 +483,6 @@ void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector
     int dmg_total = 0;
     
     for(int i = 0; i < UltHitCount; i++){
-
-
     
     //奥義ダメージ(単体攻撃・高倍率)
     int dmg = d.Damage_calc(
@@ -471,22 +501,34 @@ void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector
 
     target.takeDamage(dmg_total, ELEMENT_QUANTUM, id);
 
-    for(int i = 0; i < party.size(); i++){
-        if(party[i]->path == party[i]->lightCone->path && target.isFirstToughnessBreak())
-        party[i]->lightCone->onBreakEff(party[i], enemies);
-        target.resetFirstToughness();
+    //=======初めて靭性破壊をしたときの光円錐の追加効果=================
+    if(target.isToughnessBreak()){
+        for(int i = 0; i < party.size(); i++){
+            if(party[i]->path == party[i]->lightCone->path)
+            printf("[lightcone BreakEff]%d回",i);
+            party[i]->lightCone->onBreakEff(party[i], enemies);
+        }
     }
+    //=========================================================
 
    
     if(path == lightCone->path) lightCone->onUltimateEnd(this, enemies);
-        if(!(target.isAlive())){
-            WhenKillEnemyBuff();
-            if(path == lightCone->path){
-                lightCone->onKill(this, enemies);   // ← LightConeに追加
-            }
-            if(!additonalTurnFlag) additonalTurnFlag = true;
+
+    if(!target.isAlive()){
+        zouhuku = true;
+        WhenKillEnemyBuff();
+        if(path == lightCone->path){
+            lightCone->onKill(this, enemies);   // ← LightConeに追加
+        }
+        //追加ターン
+        if(!additonalTurnFlag) {
+            additonalTurnFlag = true;
+            isGiftTrajectory();//天賦
+            additonalTurn();
+        }else{
             additonalTurn();
         }
+    }
    
 }
 

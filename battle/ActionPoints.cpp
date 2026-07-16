@@ -63,6 +63,15 @@ void ActionPoints::ActionValue_calc(){
     }
 }
 
+void ActionPoints::ActionPoints_again(Character* c){
+    for(auto& u : units){
+        if(u.isCharacter && u.unit == (void*)c){
+            u.ActionPoints = 10000;
+            return;
+        }
+    }
+}
+
 void ActionPoints::ActionValue_Clamp(float* ActionValue){
     //*ActionValue = std::ceil(*ActionValue)  ceil関数 <cmath>をインクルードする必要があるよ
     float a = *ActionValue;

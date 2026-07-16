@@ -16,6 +16,7 @@ Character::Character()
     ,element(ELEMENT_PHYSICAL)
     ,path(PATH_THEHUNT)
     ,lightCone(nullptr) 
+    ,oneMore(false)
     {
         status = Status_init();
     }

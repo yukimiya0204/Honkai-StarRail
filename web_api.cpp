@@ -346,9 +346,16 @@ int doBasicAttack(int charIndex, int enemyIndex){
     sim.ProcessCharacter(c, 'q', enemyIndex, enemies, party);
     sim.removeDeadEnemy(enemies, ap);
     printf("[BasikAttack後]check2\n");
-    
+
     c->tickBuffs();
     c->tickDebuffs(context);
+
+    for(int i = 0; i < party.size(); i++){
+        if(party[i]->oneMore){
+            ap.ActionPoints_again(party[i]);
+            return advanceUntilPlayerTurn();
+        }
+    }
 
     // ActionPoints をリセットして次のターンへ
     // ※ 味方のTurnUnitを探してリセット
