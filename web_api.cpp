@@ -4,10 +4,11 @@
 #include <vector>
 #include <sstream>
 
+#include "common/BuffId.h"
 #include "character/CharacterFactory.h"
 #include "battle/BattleSimulator.h"
 #include "battle/ActionPoints.h"
-#include "common/BuffId.h"
+
 
 static std::vector<Character*> party;
 static std::vector<Enemy*>     enemies;
