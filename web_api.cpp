@@ -304,6 +304,7 @@ static int advanceUntilPlayerTurn(){
         } else {
             // 敵のターン → 自動で行動
             Enemy* e = (Enemy*)next->unit;
+            if(e->isToughnessBreak())   e->resetToughness();
             if(e->isAlive()){
                 e->act(party, enemies);
             }
