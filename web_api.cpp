@@ -384,9 +384,18 @@ int doSkill(int charIndex, int enemyIndex){
     sim.removeDeadEnemy(enemies, ap);
 
     printf("[Skill後]check3\n");
+    if(!c->oneMore){
     c->tickBuffs();
     c->tickDebuffs(context);
+    }
 
+    for(int i = 0; i < party.size(); i++){
+        if(party[i]->oneMore){
+            ap.ActionPoints_again(party[i]);
+            return advanceUntilPlayerTurn();
+        }
+    }
+    
     ap.ActionPoint_reset_byCharacter(c);
     ap.ActionPoints_plus();
     ap.ActionValue_calc();
@@ -407,8 +416,17 @@ int doUltimate(int charIndex, int enemyIndex){
 
     // 奥義はターンを消費しない（割り込み）ので ActionPoint_reset しない
 
+    for(int i = 0; i < party.size(); i++){
+        if(party[i]->oneMore){
+            ap.ActionPoints_again(party[i]);
+            return advanceUntilPlayerTurn();
+        }
+    }
+
     return advanceUntilPlayerTurn();
 }
+
+
 EMSCRIPTEN_KEEPALIVE
 int checkBattleResult(){
     if(enemies.empty()) return 1;
