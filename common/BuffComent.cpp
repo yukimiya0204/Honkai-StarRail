@@ -9,13 +9,13 @@ std::string commentedBuff(BuffEntry& buff){
     switch (buff.buffId)
     {
     case DEBUFFID_HIMEKO_ADDITIONAL1:
-        oss << "姫子の昇格２  " << buff.value <<"   ";
+        oss << "姫子の昇格２  value: " << buff.value << "duration: " << buff.duration;
         break;
    case BUFFID_HIMEKO_ADDITIONAL3:
-        oss << "BUFFID_HIMEKO_ADDITIONAL3  " << buff.value << "   ";
+        oss << "BUFFID_HIMEKO_ADDITIONAL3  value: " << buff.value << "duration: " << buff.duration;
         break;
     case BUFFID_HIMEKOLIGHTCONE_DMG_ALL_UP:
-        oss << "BUFFID_HIMEKOLIGHTCONE_DMG_ALL_UP  " << buff.value << "   ";
+        oss << "BUFFID_HIMEKOLIGHTCONE_DMG_ALL_UP  value: " << buff.value << "duration" << buff.duration;
         break;
     case BUFFID_SEELE_ADDITIONAL1:
         oss << "BUFFID_SEELE_ADDITIONAL1  " << buff.value << "   ";
