@@ -205,15 +205,24 @@ float Seele::GiftTrajectoryTable() const {
 
 void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vector<Character*>& party, int select){
 
-    if(additonalTurnFlag && oneMore) printf("これは追加ターンです。\n");
-    if(canFollowUp && !oneMore) canFollowUp =false; //追加攻撃フラグリセット
-    if(additonalTurnFlag && !oneMore) additonalTurnFlag = false; //初めての追加ターンフラグをリセット
+    if(additonalTurnFlag && oneMore) {
+        printf("これは追加ターンです。\n");
+    }else{
+        printf("これは追加ターンではない。\n");
+        oneMore = false;
+    }
 
+    if(canFollowUp && !oneMore) {
+        canFollowUp =false; //追加攻撃フラグリセット
+        printf("canFollowUp を false にしました。\n");        
+    }
+    if(additonalTurnFlag && !oneMore) {
+        additonalTurnFlag = false; //初めての追加ターンフラグをリセット
+        printf("additionalTurnFlag を false にしました。\n");
+    }
 
     if(path == lightCone->path) lightCone->onBasicAttack(this, enemies);
 
-    
-    isZouhukuBuff();//昇格４
     
     Damage d;
     printf("[%s] 通常攻撃\n", name.c_str());
@@ -253,8 +262,7 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
     gainEP(20.0f);
 
 
-    if(!target.isAlive()){
-        
+   if(!target.isAlive()){  
         printf("[WhenkillEnemyBuff]\n");
         WhenKillEnemyBuff();
         if(path == lightCone->path){
@@ -265,26 +273,26 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
             additonalTurnFlag = true;
             zouhuku = true;
             printf("Flag Up [additionalTurnFlag]\n");
-            isZouhukuBuff();//昇格4
+            isZouhukuBuff();//昇格４
             isGiftTrajectory();//天賦
             additonalTurn();
             return;
         }
-        
     }
-    if(oneMore) {
-        printf("oneMore を false にしました。");
-        oneMore = false;
-    } 
-    //ここで追加攻撃判定フラグを下す
-   
 
 }
 
 
 
 void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
-    if(additonalTurnFlag && oneMore) printf("これは追加ターンです。\n");
+
+    if(additonalTurnFlag && oneMore) {
+        printf("これは追加ターンです。\n");
+    }else{
+        printf("これは追加ターンではない。\n");
+        oneMore = false;
+    }
+
     if(canFollowUp && !oneMore) {
         canFollowUp =false; //追加攻撃フラグリセット
         printf("canFollowUp を false にしました。\n");        
@@ -296,8 +304,6 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
 
     if(path == lightCone->path) lightCone->onSkill(this, enemies);
 
-    
-   
 
     printf("[%s] スキル:\n", name.c_str());
     addSpeedBoostBySkill();
@@ -336,7 +342,7 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
         }
     }
     //=========================================================
-    isZouhukuBuff();//昇格４
+
     //エネルギー回復
     gainEP(30.0f);
 
@@ -359,13 +365,6 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
             return;
         }
     }
-  
-    if(oneMore) {
-        printf("oneMore を false にしました。\n");
-        oneMore = false;
-    } //ここで追加攻撃判定フラグを下す
-
-   
 }
 
 
