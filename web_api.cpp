@@ -308,7 +308,6 @@ static int advanceUntilPlayerTurn(){
             }
 
             printf("check3\n");
-            Enemy* e = (Enemy*)next->unit;
             e->tickBuffs(context);
 
             // ActionPoints をリセット
