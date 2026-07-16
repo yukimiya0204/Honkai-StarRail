@@ -17,7 +17,7 @@ public:
     void useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party,int select)        override;
     void useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select)     override;
     void HimekoAdditional1(Enemy& target);//追加能力１
-    void takeDamage(int dmg) ;
+    void takeDamage(int dmg) override;
 
 private:
     //姫子固有のステート
@@ -32,7 +32,7 @@ private:
     bool hasBurnOrHimekoDebuff(const Enemy& target) const;//追加能力２
 
     void applyAdditional3Boost();    // 追加能力３
-    void  removeAdditional3Boost(float added);  // 追加能力３
+    void removeAdditional3Boost(float added);  // 追加能力３
     bool isHpAbove80() const; // 追加能力３
 
     int BasicTrajectory;
