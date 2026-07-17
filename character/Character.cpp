@@ -18,6 +18,7 @@ Character::Character()
     ,lightCone(nullptr) 
     ,oneMore(false)
     ,isAdditionalTurn(false)
+    ,remainingExtraTurn(0)
     {
         status = Status_init();
     }

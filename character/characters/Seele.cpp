@@ -21,7 +21,7 @@ Seele::Seele(){
     //固有ステート初期化
      
         canFollowUp         = false;
-        additonalTurnFlag   = false;
+        additionalTurnFlag   = false;
         zouhuku             = false;
         previouszouhuku     = false;
     //ステータスはCharacterFactory::create()で注入されるので
@@ -157,9 +157,11 @@ void Seele::isGiftTrajectory()  {
 }
 
 //追加ターンを呼ぶ main関数からか、BattleSimulatorかは謎 一旦BattleSimulator.cppから
-void Seele::additonalTurn(){
-    if(additonalTurnFlag && !oneMore){
+void Seele::additionalTurn(){
+    if(additionalTurnFlag && !oneMore){
         oneMore = true;
+        remainingExtraTurn++;
+        printf("[additionalTurn]現在のremainingExtraTurnのスタック%d\n", remainingExtraTurn);
     }
 }
 
@@ -211,7 +213,7 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
     if(isAdditionalTurn){
         printf("true\n");
     }
-    if(additonalTurnFlag && isAdditionalTurn) {
+    if(additionalTurnFlag && isAdditionalTurn) {
         printf("これは追加ターンです。\n");
     }
 
@@ -225,8 +227,8 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
         printf("canFollowUp を false にしました。\n");        
     }
 
-    if(additonalTurnFlag && !isAdditionalTurn) {
-        additonalTurnFlag = false; //初めての追加ターンフラグをリセット
+    if(additionalTurnFlag && !isAdditionalTurn) {
+        additionalTurnFlag = false; //初めての追加ターンフラグをリセット
         printf("additionalTurnFlag を false にしました。\n");
     }
 
@@ -279,13 +281,13 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
         }
         
         //追加ターン
-        if(!additonalTurnFlag && !oneMore) {
-            additonalTurnFlag = true;
+        if(!additionalTurnFlag && !oneMore) {
+            additionalTurnFlag = true;
             zouhuku = true;
             printf("Flag Up [additionalTurnFlag]\n");
             isZouhukuBuff();//昇格４
             isGiftTrajectory();//天賦
-            additonalTurn();
+            additionalTurn();
             return;
         }
     }
@@ -298,7 +300,7 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
     if(isAdditionalTurn){
         printf("true\n");
     }
-    if(additonalTurnFlag && isAdditionalTurn) {
+    if(additionalTurnFlag && isAdditionalTurn) {
         printf("これは追加ターンです。\n");
     }
 
@@ -312,8 +314,8 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
         printf("canFollowUp を false にしました。\n");        
     }
 
-    if(additonalTurnFlag && !isAdditionalTurn) {
-        additonalTurnFlag = false; //初めての追加ターンフラグをリセット
+    if(additionalTurnFlag && !isAdditionalTurn) {
+        additionalTurnFlag = false; //初めての追加ターンフラグをリセット
         printf("additionalTurnFlag を false にしました。\n");
     }
 
@@ -376,13 +378,13 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
             lightCone->onKill(this, enemies);   // ← LightConeに追加
         }
         //追加ターン
-        if(!additonalTurnFlag && !oneMore) {
-            additonalTurnFlag = true;
+        if(!additionalTurnFlag && !oneMore) {
+            additionalTurnFlag = true;
             zouhuku = true;
             printf("Flag Up [additionalTurnFlag]\n");
             isZouhukuBuff();//昇格４
             isGiftTrajectory();//天賦
-            additonalTurn();
+            additionalTurn();
             return;
         }
     }
@@ -441,13 +443,13 @@ if(canFollowUp && target.status.CurrentHp != 0){
         if(path == lightCone->path){
             lightCone->onKill(this, enemies);   // ← LightConeに追加
         }
-        if(!additonalTurnFlag) {
-            additonalTurnFlag = true;
+        if(!additionalTurnFlag) {
+            additionalTurnFlag = true;
             isGiftTrajectory();//天賦
             isZouhukuBuff();//昇格４
-            additonalTurn();
+            additionalTurn();
         }else{
-            additonalTurn();
+            additionalTurn();
         }
         
     }
@@ -508,12 +510,12 @@ if(canFollowUp && target.status.CurrentHp != 0){
             lightCone->onKill(this, enemies);   // ← LightConeに追加
         }
         //追加ターン
-         if(!additonalTurnFlag) {
-            additonalTurnFlag = true;
+         if(!additionalTurnFlag) {
+            additionalTurnFlag = true;
             isGiftTrajectory();//天賦
-            additonalTurn();
+            additionalTurn();
         }else{
-            additonalTurn();
+            additionalTurn();
         }
     }
     canFollowUp = false;//フラグを下げる
@@ -577,12 +579,12 @@ void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector
             lightCone->onKill(this, enemies);   // ← LightConeに追加
         }
         //追加ターン
-        if(!additonalTurnFlag) {
-            additonalTurnFlag = true;
+        if(!additionalTurnFlag) {
+            additionalTurnFlag = true;
             isGiftTrajectory();//天賦
-            additonalTurn();
+            additionalTurn();
         }else{
-            additonalTurn();
+            additionalTurn();
         }
     }
     isZouhukuBuff();//昇格４

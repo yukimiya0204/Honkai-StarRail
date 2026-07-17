@@ -23,7 +23,7 @@ private:
   
     
     bool    canFollowUp;         //追撃可能フラグ
-    bool    additonalTurnFlag;   //追加攻撃中フラグ
+    bool    additionalTurnFlag;   //追加攻撃中フラグ
     bool    zouhuku;             //増幅状態フラグ
     bool    previouszouhuku;     //ひとつ前の増幅状態フラグ 増幅フラグをコピーさせ、覚えさせる
 
@@ -34,7 +34,7 @@ private:
     void isGiftTrajectory() ; //増幅状態かどうか
 
     void addSpeedBoostBySkill() ;//25%速度ブーストを発動
-    void additonalTurn(); //追加ターン
+    void additionalTurn(); //追加ターン
 
 
     void WhenKillEnemyBuff();//昇格２

@@ -350,14 +350,14 @@ int doBasicAttack(int charIndex, int enemyIndex){
 
 
 
-
+//再行動処理
     for(int i = 0; i < party.size(); i++){
-        if(party[i]->oneMore){
-            
-            c->oneMore = false;
-            c->isAdditionalTurn = true;
+        if(party[i]->oneMore && party[i]->remainingExtraTurn > 0){
+            party[i]->oneMore = false;
+            party[i]->isAdditionalTurn = true;
+            party[i]->remainingExtraTurn--;
             ap.ActionPoints_again(party[i]);
-            advanceUntilPlayerTurn();
+            return advanceUntilPlayerTurn();
         }
     }
 
@@ -368,7 +368,13 @@ int doBasicAttack(int charIndex, int enemyIndex){
     }
 
     c->isAdditionalTurn = false;
-
+    //まだ追加ターンがあるときはtrueにする
+    for(int i = 0; i < party.size(); i++){
+        if(party[i]->remainingExtraTurn > 0 && !party[i]->oneMore && !party[i]->isAdditionalTurn){
+            party[i]->oneMore = true;
+            party[i]->remainingExtraTurn--;
+        }
+    }
 
     // ActionPoints をリセットして次のターンへ
     // ※ 味方のTurnUnitを探してリセット
