@@ -297,6 +297,10 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
         }
     }
 
+    if(oneMore) oneMore =false;
+
+
+
 }
 
 
