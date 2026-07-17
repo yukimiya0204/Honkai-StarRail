@@ -277,6 +277,7 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
         if(path == lightCone->path){
             lightCone->onKill(this, enemies);   // ← LightConeに追加
         }
+        
         //追加ターン
         if(!additonalTurnFlag && !oneMore) {
             additonalTurnFlag = true;
@@ -294,31 +295,24 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
 
 
 void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
-    if(oneMore){
+    if(isAdditionalTurn){
         printf("true\n");
-    }else{
-        printf("false\n");
     }
-
-    if(additonalTurnFlag && oneMore) {
+    if(additonalTurnFlag && isAdditionalTurn) {
         printf("これは追加ターンです。\n");
-    }else{
-        printf("これは追加ターンではない。\n");
-        oneMore = false;
     }
 
-    if(oneMore){
+    if(isAdditionalTurn){
         printf("true\n");
-    }else{
-        printf("false\n");
     }
     
 
-    if(canFollowUp && !oneMore) {
+    if(canFollowUp && !isAdditionalTurn) {
         canFollowUp =false; //追加攻撃フラグリセット
         printf("canFollowUp を false にしました。\n");        
     }
-    if(additonalTurnFlag && !oneMore) {
+
+    if(additonalTurnFlag && !isAdditionalTurn) {
         additonalTurnFlag = false; //初めての追加ターンフラグをリセット
         printf("additionalTurnFlag を false にしました。\n");
     }
@@ -370,7 +364,7 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
     if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
     //50%以下
     if(target.status.CurrentHp < target.status.MaxHp * 0.50f && !canFollowUp){
-        canFollowUp =true;
+        canFollowUp = true;
         printf("canFollowUp true\n");
         useSkillByAttack(target, enemies, party, select);
     }
@@ -398,13 +392,11 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
 
 
 void Seele::useSkillByAttack(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
-if(canFollowUp && target.status.CurrentHp <= (target.status.CurrentHp / 2) && target.status.CurrentHp != 0){
+if(canFollowUp && target.status.CurrentHp != 0){
         printf("[%s] スキル:追加攻撃\n", name.c_str());
     addSpeedBoostBySkill();
-    if(path == lightCone->path) lightCone->onBasicAttack(this, enemies);
+    if(path == lightCone->path) lightCone->onSkill(this, enemies);
 
-    
-    isZouhukuBuff();//昇格４
     
     Damage d;
     
@@ -452,17 +444,16 @@ if(canFollowUp && target.status.CurrentHp <= (target.status.CurrentHp / 2) && ta
         if(!additonalTurnFlag) {
             additonalTurnFlag = true;
             isGiftTrajectory();//天賦
+            isZouhukuBuff();//昇格４
             additonalTurn();
         }else{
             additonalTurn();
         }
         
     }
-    isZouhukuBuff();//昇格４
         
     canFollowUp = false;//フラグを下げる
-}else if(canFollowUp)
-{
+}else{
     
     isZouhukuBuff();//昇格４
     addSpeedBoostBySkill();

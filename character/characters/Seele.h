@@ -21,6 +21,7 @@ public:
 private:
     //ゼーレ固有のステート
   
+    int     remainingExtraTurn;  //追加ターンのストック数
     bool    canFollowUp;         //追撃可能フラグ
     bool    additonalTurnFlag;   //追加攻撃中フラグ
     bool    zouhuku;             //増幅状態フラグ
