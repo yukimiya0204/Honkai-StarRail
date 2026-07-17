@@ -377,6 +377,11 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
     gainEP(30.0f);
 
     if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
+    //50%以下
+    if(target.status.CurrentHp < target.status.MaxHp * 0.50f && !canFollowUp){
+        canFollowUp =true;
+        useSkillByAttack(target, enemies, party, select);
+    }else{
 
     if(!target.isAlive()){  
         printf("[WhenkillEnemyBuff]\n");
@@ -402,7 +407,7 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
 
 
 void Seele::useSkillByAttack(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
-if(canFollowUp && target.status.CurrentHp <= (target.status.CurrentHp / 2)){
+if(canFollowUp && target.status.CurrentHp <= (target.status.CurrentHp / 2) && target.status.CurrentHp != 0){
         printf("[%s] スキル:追加攻撃\n", name.c_str());
     addSpeedBoostBySkill();
     if(path == lightCone->path) lightCone->onBasicAttack(this, enemies);
