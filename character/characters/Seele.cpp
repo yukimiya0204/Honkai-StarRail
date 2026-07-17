@@ -381,7 +381,7 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
     if(target.status.CurrentHp < target.status.MaxHp * 0.50f && !canFollowUp){
         canFollowUp =true;
         useSkillByAttack(target, enemies, party, select);
-    }else{
+    }
 
     if(!target.isAlive()){  
         printf("[WhenkillEnemyBuff]\n");
