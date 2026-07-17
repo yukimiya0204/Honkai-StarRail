@@ -208,12 +208,25 @@ float Seele::GiftTrajectoryTable() const {
 
 void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vector<Character*>& party, int select){
 
+    if(oneMore){
+        printf("true\n");
+    }else{
+        printf("false\n");
+    }
+
     if(additonalTurnFlag && oneMore) {
         printf("これは追加ターンです。\n");
     }else{
         printf("これは追加ターンではない。\n");
         oneMore = false;
     }
+
+    if(oneMore){
+        printf("true\n");
+    }else{
+        printf("false\n");
+    }
+    
 
     if(canFollowUp && !oneMore) {
         canFollowUp =false; //追加攻撃フラグリセット
