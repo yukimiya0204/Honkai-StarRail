@@ -298,14 +298,16 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
     }
 
     if(oneMore) oneMore =false;
-
-
-
 }
 
 
 
 void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
+    if(oneMore){
+        printf("true\n");
+    }else{
+        printf("false\n");
+    }
 
     if(additonalTurnFlag && oneMore) {
         printf("これは追加ターンです。\n");
@@ -313,6 +315,13 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
         printf("これは追加ターンではない。\n");
         oneMore = false;
     }
+
+    if(oneMore){
+        printf("true\n");
+    }else{
+        printf("false\n");
+    }
+    
 
     if(canFollowUp && !oneMore) {
         canFollowUp =false; //追加攻撃フラグリセット
@@ -386,6 +395,8 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
             return;
         }
     }
+
+    if(oneMore) oneMore =false;
 }
 
 
