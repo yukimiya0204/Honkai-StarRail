@@ -380,6 +380,7 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
     //50%以下
     if(target.status.CurrentHp < target.status.MaxHp * 0.50f && !canFollowUp){
         canFollowUp =true;
+        printf("canFollowUp true\n");
         useSkillByAttack(target, enemies, party, select);
     }
 
