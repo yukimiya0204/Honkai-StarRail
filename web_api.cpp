@@ -351,16 +351,21 @@ int doBasicAttack(int charIndex, int enemyIndex){
 
     for(int i = 0; i < party.size(); i++){
         if(party[i]->oneMore){
+            c->oneMore = false;
+            c->isAdditionalTurn = true;
             ap.ActionPoints_again(party[i]);
             return advanceUntilPlayerTurn();
         }
     }
-    
-    if(!c->oneMore){
+
+    if(!c->isAdditionalTurn){
         c->tickBuffs();
         c->tickDebuffs(context);
         printf("[web_api.cpp] tickBuff 適用\n");
     }
+
+    c->isAdditionalTurn = false;
+
     
 
     // ActionPoints をリセットして次のターンへ

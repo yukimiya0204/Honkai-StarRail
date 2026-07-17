@@ -34,6 +34,7 @@ public:
     bool canUseUltimate()   const;
     void consumeEP();
     bool oneMore;
+    bool isAdditionalTurn;
 
     //生死判定
     bool isAlive();

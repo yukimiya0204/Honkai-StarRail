@@ -17,6 +17,7 @@ Character::Character()
     ,path(PATH_THEHUNT)
     ,lightCone(nullptr) 
     ,oneMore(false)
+    ,isAdditionalTurn(false)
     {
         status = Status_init();
     }

@@ -297,7 +297,6 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
         }
     }
 
-    if(oneMore) oneMore =false;
 }
 
 
@@ -402,7 +401,6 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
         }
     }
 
-    if(oneMore) oneMore =false;
 }
 
 
