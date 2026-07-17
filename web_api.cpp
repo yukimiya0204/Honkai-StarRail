@@ -349,12 +349,15 @@ int doBasicAttack(int charIndex, int enemyIndex){
     printf("[BasikAttack後]check2\n");
 
 
+
+
     for(int i = 0; i < party.size(); i++){
         if(party[i]->oneMore){
+            
             c->oneMore = false;
             c->isAdditionalTurn = true;
             ap.ActionPoints_again(party[i]);
-            return advanceUntilPlayerTurn();
+            advanceUntilPlayerTurn();
         }
     }
 
@@ -366,7 +369,6 @@ int doBasicAttack(int charIndex, int enemyIndex){
 
     c->isAdditionalTurn = false;
 
-    
 
     // ActionPoints をリセットして次のターンへ
     // ※ 味方のTurnUnitを探してリセット

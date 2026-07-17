@@ -35,6 +35,7 @@ public:
     void consumeEP();
     bool oneMore;
     bool isAdditionalTurn;
+    int  remainingExtraTurn;  //追加ターンのストック数
 
     //生死判定
     bool isAlive();
