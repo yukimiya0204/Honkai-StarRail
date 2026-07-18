@@ -296,6 +296,8 @@ static int advanceUntilPlayerTurn(){
         
         for(int i = 0; i < party.size(); i++){
             Character* c = party[i]; 
+            if(c == nullptr) continue;
+            if(c->lightCone == nullptr) continue;          // ← ガード追加
             c->lightCone->onTurnStart(c, enemies);
         }
         status_CalcAgain(true);//ステータス再計算
