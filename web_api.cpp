@@ -397,12 +397,11 @@ int doBasicAttack(int charIndex, int enemyIndex){
 
     // 再行動処理
     for(int i = 0; i < (int)party.size(); i++){
-        
+
         if(party[i]->remainingExtraTurn > 0
             && !party[i]->oneMore
             && !party[i]->isAdditionalTurn){
             party[i]->oneMore = true;
-            party[i]->remainingExtraTurn--;
         }
 
         if(party[i]->oneMore && party[i]->remainingExtraTurn > 0){
