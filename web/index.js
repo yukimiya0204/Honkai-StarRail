@@ -71,7 +71,7 @@ var ENVIRONMENT_IS_SHELL = !ENVIRONMENT_IS_WEB && !ENVIRONMENT_IS_NODE && !ENVIR
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-// include: C:\Users\河田\AppData\Local\Temp\tmpfvx66_kg.js
+// include: C:\Users\河田\AppData\Local\Temp\tmpzhf3aah9.js
 
   if (!Module['expectedDataFileDownloads']) Module['expectedDataFileDownloads'] = 0;
   Module['expectedDataFileDownloads']++;
@@ -196,25 +196,25 @@ Module['FS_createPath']("/loader", "data", true, true);
     }
 
     }
-    loadPackage({"files": [{"filename": "/loader/data/characters.json", "start": 0, "end": 727}, {"filename": "/loader/data/enemies.json", "start": 727, "end": 1221}, {"filename": "/loader/data/lightcones.json", "start": 1221, "end": 2274}, {"filename": "/loader/data/relicSet.json", "start": 2274, "end": 3821}, {"filename": "/loader/data/relics.json", "start": 3821, "end": 4323}], "remote_package_size": 4323});
+    loadPackage({"files": [{"filename": "/loader/data/characters.json", "start": 0, "end": 727}, {"filename": "/loader/data/enemies.json", "start": 727, "end": 1221}, {"filename": "/loader/data/lightcones.json", "start": 1221, "end": 2269}, {"filename": "/loader/data/relicSet.json", "start": 2269, "end": 3816}, {"filename": "/loader/data/relics.json", "start": 3816, "end": 4318}], "remote_package_size": 4318});
 
   })();
 
-// end include: C:\Users\河田\AppData\Local\Temp\tmpfvx66_kg.js
-// include: C:\Users\河田\AppData\Local\Temp\tmpdjazwi9u.js
+// end include: C:\Users\河田\AppData\Local\Temp\tmpzhf3aah9.js
+// include: C:\Users\河田\AppData\Local\Temp\tmpn3r_l09v.js
 
     // All the pre-js content up to here must remain later on, we need to run
     // it.
     if ((typeof ENVIRONMENT_IS_WASM_WORKER != 'undefined' && ENVIRONMENT_IS_WASM_WORKER) || (typeof ENVIRONMENT_IS_PTHREAD != 'undefined' && ENVIRONMENT_IS_PTHREAD) || (typeof ENVIRONMENT_IS_AUDIO_WORKLET != 'undefined' && ENVIRONMENT_IS_AUDIO_WORKLET)) Module['preRun'] = [];
     var necessaryPreJSTasks = Module['preRun'].slice();
-  // end include: C:\Users\河田\AppData\Local\Temp\tmpdjazwi9u.js
-// include: C:\Users\河田\AppData\Local\Temp\tmptm_k7ak4.js
+  // end include: C:\Users\河田\AppData\Local\Temp\tmpn3r_l09v.js
+// include: C:\Users\河田\AppData\Local\Temp\tmpqphf387n.js
 
     if (!Module['preRun']) throw 'Module.preRun should exist because file support used it; did a pre-js delete it?';
     necessaryPreJSTasks.forEach((task) => {
       if (Module['preRun'].indexOf(task) < 0) throw 'All preRun tasks that exist before user pre-js code should remain after; did you replace Module or modify Module.preRun?';
     });
-  // end include: C:\Users\河田\AppData\Local\Temp\tmptm_k7ak4.js
+  // end include: C:\Users\河田\AppData\Local\Temp\tmpqphf387n.js
 
 
 var programArgs = [];
