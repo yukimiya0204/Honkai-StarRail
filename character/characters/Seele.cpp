@@ -603,7 +603,8 @@ void Seele::useSkillByAttackZero(Enemy& target, std::vector<Enemy*>& enemies, st
         isGiftTrajectory();//天賦
         isZouhukuBuff();//昇格４
         additionalTurn();
-         printf("[debug] : useSkillByAttackZero remainingExtraTurn = %d\n", remainingExtraTurn);
+        remainingExtraTurn++;
+        printf("[debug] : useSkillByAttackZero remainingExtraTurn = %d\n", remainingExtraTurn);
     }    
 } 
 
