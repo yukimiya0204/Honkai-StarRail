@@ -127,7 +127,7 @@ void Himeko::applyAdditional3Boost(){
 
     BuffEntry buff;
         buff.sourceId = this->id;   // Himeko固有のID
-        buff.type       = BUFF_CRIT_UP;
+        buff.type       = BUFF_CRIT_RATE_UP;
         buff.either     = BUFF;
         buff.buffId     = BUFFID_HIMEKO_ADDITIONAL3;
         buff.IsSkill    = true;
