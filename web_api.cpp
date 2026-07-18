@@ -397,12 +397,13 @@ int doBasicAttack(int charIndex, int enemyIndex){
 
     // 再行動処理
     for(int i = 0; i < (int)party.size(); i++){
+        printf("[debug] 9 remain[%d] = %d\n", i, party[i]->remainingExtraTurn);
 
         if(party[i]->remainingExtraTurn > 0
             && !party[i]->oneMore
             && !party[i]->isAdditionalTurn){
             party[i]->oneMore = true;
-            printf("[debug] 9-1 oneMoreを立てる remain = %d", party[i]->remainingExtraTurn);
+            printf("[debug] 9-1 oneMoreを立てる remain = %d\n", party[i]->remainingExtraTurn);
         }
 
         if(party[i]->oneMore && party[i]->remainingExtraTurn > 0){
