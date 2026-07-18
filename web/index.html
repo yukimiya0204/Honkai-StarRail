@@ -786,6 +786,10 @@ function updateBattleUI(){
         console.warn("キャラデータが見つかりません");
     }
 
+    // ★行動順リストの更新処理を呼び出す
+    renderTurnOrder(state.units);
+    
+
     // --- 敵の更新部分 ---
     const enemyDiv = document.getElementById("enemies");
     enemyDiv.innerHTML = "";
@@ -852,6 +856,24 @@ function updateBattleUI(){
         selectedEnemyIndex = Math.max(0, state.enemies.length - 1);
     }
 }
+
+// リストを描画する関数を新しく作る
+function renderTurnOrder(units) {
+    const listElement = document.getElementById("turn-order-list");
+    listElement.innerHTML = ""; // 一度リストをクリア
+
+    units.forEach((unit) => {
+        const li = document.createElement("li");
+        li.className = "turn-item";
+        
+        // 名前と行動値を表示（例: 「ゼーレ (行動値: 50)」）
+        li.textContent = `${unit.name} (行動値: ${unit.actionValue})`;
+        
+        listElement.appendChild(li);
+    });
+}
+
+
 
 // ===== 行動 =====
 // ===== 通常攻撃 =====
