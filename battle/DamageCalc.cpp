@@ -1,5 +1,6 @@
 #include <cstdio>
 #include <stdlib.h>
+#include <algorithm>
 
 #include "DamageCalc.h"
 #include "../common/Types.h"
@@ -19,8 +20,11 @@ float Damage::DamageCalc_defMultiplier(const int target_lv,
     // ゲーム仕様の防御計算式
     int enemydef = (DEF_REDUCTION_BASE + 10.0f * target_lv) * (1.0f - def_Debuff - def_Ignore);
     float defRate = (float)enemydef / ((float)enemydef + DEF_REDUCTION_BASE + 10 * player_lv);
+
+    float defMultiplier = (20.0f + player_lv) / ((target_lv + 20.0f) * std::max(0.0f, 1.0f - def_Debuff - def_Ignore) + player_lv + 20);
     printf("[defRate] : %f\n", defRate);
-    return 1.0f - defRate;
+    printf("[debug]   [defMultiplier] : %f\n", defMultiplier);
+    return defMultiplier;
 }
 
 //--------------------

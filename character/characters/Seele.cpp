@@ -244,8 +244,8 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
     for(int i = 0; i < BasicAttackHitCount; i++){
     float basicTrajectry = 0;
     switch(i){
-        case 0: basicTrajectry = BasicTrajectoryTable() * 0.30f; break;
-        case 1: basicTrajectry = BasicTrajectoryTable() * 0.70f; break;
+        case 0: {basicTrajectry = BasicTrajectoryTable() * 0.30f;  printf("basicTrajectry0%.3f\n", basicTrajectry); break;}
+        case 1: {basicTrajectry = BasicTrajectoryTable() * 0.70f;  printf("basicTrajectry0%.3f\n", basicTrajectry); break;}
         default: break;
     }
     //ダメージ計算
