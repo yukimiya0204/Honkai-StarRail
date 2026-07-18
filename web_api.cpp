@@ -347,6 +347,7 @@ int doBasicAttack(int charIndex, int enemyIndex){
     sim.ProcessCharacter(c, 'q', enemyIndex, enemies, party);
     targetEmemies = sim.returnTarget(c, 'q', enemyIndex, enemies, party);
     for(auto& member : party){
+        printf("[doBasiAttack]onTurnEnd前\n");
         member->onTurnEnd(targetEmemies, enemies, party, enemyIndex);
     }
     sim.removeDeadEnemy(enemies, ap);
