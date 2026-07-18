@@ -1,16 +1,16 @@
 {
     "Seele": {
-        "Hp"    : 931,
-        "level"    : 80,
-        "Atk"      : 640,
-        "Def"      : 363,
-        "Spd"      : 115,
-        "CritRate" : 0.05,
-        "CritDmg"  : 0.74,
-        "MaxEP"    : 120.0,
-        "AbleEP"   : 120.0,
-        "AtkBoost" : 0.28,
-        "DefBoost" : 0.125
+        "Hp"        : 931,
+        "level"     : 80,
+        "Atk"       : 640,
+        "Def"       : 363,
+        "Spd"       : 115,
+        "CritRate"  : 0.05,
+        "CritDmg"   : 0.74,
+        "MaxEP"     : 120.0,
+        "AbleEP"    : 120.0,
+        "AtkBoost"  : 0.093,
+        "DefBoost"  : 0.5
 
     },
     "Himeko": {
