@@ -27,10 +27,11 @@ Seele::Seele(){
     //ステータスはCharacterFactory::create()で注入されるので
     //設定しない
     //軌跡レベル　上から通常　スキル　ウルト　天賦　秘技
-    BasicTrajectory = 7; //1~ 7
-    SkillTrajectory = 12;//1~ 12
-    UltTrajectory = 12;//1~ 12
-    GiftTrajectory = 12;//1~ 12
+    //実験用の軌跡レベル（鍋のゼーレ）
+    BasicTrajectory = 4; //1~ 7
+    SkillTrajectory = 6;//1~ 12
+    UltTrajectory = 6;//1~ 12
+    GiftTrajectory = 6;//1~ 12
     canFollowUp = false;//bool型
 
     BasckAttackHitCount = 2;
@@ -187,14 +188,14 @@ float Seele::BasicTrajectoryTable() const {
 // 戦闘スキル (Lv.1〜Lv.12)
 float Seele::SkillTrajectoryTable() const {
     // 100%, 110%, 120%, 130%, 140%, 150%, 162%, 175%, 187%, 200%, 210%, 220%
-    const float table[] = { 1.00f, 1.10f, 1.20f, 1.30f, 1.40f, 1.50f, 1.62f, 1.75f, 1.87f, 2.00f, 2.10f, 2.20f };
+    const float table[] = { 1.00f, 1.10f, 1.20f, 1.30f, 1.40f, 2.70f, 1.62f, 1.75f, 1.87f, 2.00f, 2.10f, 2.20f };
     return table[SkillTrajectory - 1];
 }
 
 // 必殺技 (Lv.1〜Lv.12)
 float Seele::UltTrajectoryTable() const {
     // 255%, 272%, 289%, 306%, 323%, 340%, 361%, 382%, 403%, 425%, 442%, 459%
-    const float table[] = { 2.55f, 2.72f, 2.89f, 3.06f, 3.23f, 3.40f, 3.61f, 3.82f, 4.03f, 4.25f, 4.42f, 4.59f };
+    const float table[] = { 2.55f, 2.72f, 2.89f, 3.06f, 3.23f, 5.40f, 3.61f, 3.82f, 4.03f, 4.25f, 4.42f, 4.59f };
     return table[UltTrajectory - 1];
 }
 
