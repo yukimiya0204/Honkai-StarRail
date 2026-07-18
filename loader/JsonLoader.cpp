@@ -53,20 +53,116 @@ std::string JsonLoader::elementToString(const Element e){
 // ==================================
 std::string JsonLoader::BuffDebuffTypeToString(const BuffType type){
     switch(type){
+   //======基礎ステータス======
+    case BUFF_HP_UP: return "HP_UP";
     case BUFF_ATK_UP: return "ATK_UP";
     case BUFF_DEF_UP: return "DEF_UP";
     case BUFF_SPD_UP: return "SPD_UP";
-    case BUFF_CRIT_UP: return "CRIT_UP";
-    case BUFF_CRITDMG_UP: return "CRITDMG_UP";
+    case DEBUFF_HP_DOWN: return "HP_DOWN";
+    case DEBUFF_ATK_DOWN: return "ATK_DOWN";
+    case DEBUFF_DEF_DOWN: return "DEF_DOWN";
+    case DEBUFF_SPD_DOWN: return "SPD_DOWN";
+
+    //=======会心============
+    case BUFF_CRIT_RATE_UP: return "CRIT_RATE_UP";
+    case BUFF_CRIT_DMG_UP: return "CRIT_DMG_UP";
+    case DEBUFF_CRIT_RATE_DOWN: return "CRIT_RATE_DOWN";
+    case DEBUFF_CRIT_DMG_DOWN: return "CRIT_DMG_DOWN";
+
+    //=====属性与ダメージ=====
+    case BUFF_PHYSICAL_DMG_UP: return "PHYSICAL_DMG_UP";
+    case BUFF_FIRE_DMG_UP: return "FIRE_DMG_UP";
+    case BUFF_ICE_DMG_UP: return "ICE_DMG_UP";
+    case BUFF_LIGHTNING_DMG_UP: return "LIGHTNING_DMG_UP";
+    case BUFF_WIND_DMG_UP: return "WIND_DMG_UP";
+    case BUFF_QUANTUM_DMG_UP: return "QUANTUM_DMG_UP";
+    case BUFF_IMAGINARY_DMG_UP: return "IMAGINARY_DMG_UP";
+    case DEBUFF_PHYSICAL_DMG_DOWN: return "PHYSICAL_DMG_DOWN";
+    case DEBUFF_FIRE_DMG_DOWN: return "FIRE_DMG_DOWN";
+    case DEBUFF_ICE_DMG_DOWN: return "ICE_DMG_DOWN";
+    case DEBUFF_LIGHTNING_DMG_DOWN: return "LIGHTNING_DMG_DOWN";
+    case DEBUFF_WIND_DMG_DOWN: return "WIND_DMG_DOWN";
+    case DEBUFF_QUANTUM_DMG_DOWN: return "QUANTUM_DMG_DOWN";
+    case DEBUFF_IMAGINARY_DMG_DOWN: return "IMAGINARY_DMG_DOWN";
+
+    //=====その他の与ダメージ=====
     case BUFF_BASIC_DMG_UP: return "BASIC_DMG_UP";
     case BUFF_SKILL_DMG_UP: return "SKILL_DMG_UP";
     case BUFF_ULT_DMG_UP: return "ULT_DMG_UP";
-    case BUFF_DMG_ALL_UP: return "DMG_ALL_UP";      
-    case DEBUFF_ATK_DOWN: return "ATK_DOWN"; // UPからDOWNに変更
-    case DEBUFF_DEF_DOWN: return "DEF_DOWN"; // UPからDOWNに変更
-    case DEBUFF_SPD_DOWN: return "SPD_DOWN"; // UPからDOWNに変更
-    case DEBUFF_CRIT_DONW: return "CRIT_DOWN"; // UPからDOWNに変更
-    case DEBUFF_CRITDMG_DONW: return "CRITDMG_DOWN"; // UPからDOWNに変更
+    case BUFF_DMG_ALL_UP: return "DMG_ALL_UP";
+    case BUFF_ELEMENT_DMG_ALL_UP: return "ELEMENT_DMG_ALL_UP";
+    case DEBUFF_BASIC_DMG_DOWN: return "BASIC_DMG_DOWN";
+    case DEBUFF_SKILL_DMG_DOWN: return "SKILL_DMG_DOWN";
+    case DEBUFF_ULT_DMG_DOWN: return "ULT_DMG_DOWN";
+    case DEBUFF_DMG_ALL_DOWN: return "DMG_ALL_DOWN";
+    case DEBUFF_ELEMENT_DMG_ALL_DOWN: return "ELEMENT_DMG_ALL_DOWN";
+
+    //=====防御関連=====
+    case BUFF_DEF_IGNORE_UP: return "DEF_IGNORE_UP";
+
+    //=====属性耐性貫通=====
+    case BUFF_PHYSICAL_RES_BOOST: return "PHYSICAL_RES_BOOST";
+    case BUFF_FIRE_RES_BOOST: return "FIRE_RES_BOOST";
+    case BUFF_ICE_RES_BOOST: return "ICE_RES_BOOST";
+    case BUFF_LIGHTNING_RES_BOOST: return "LIGHTNING_RES_BOOST";
+    case BUFF_WIND_RES_BOOST: return "WIND_RES_BOOST";
+    case BUFF_QUANTUM_RES_BOOST: return "QUANTUM_RES_BOOST";
+    case BUFF_IMAGINARY_RES_BOOST: return "IMAGINARY_RES_BOOST";
+    case DEBUFF_PHYSICAL_RES_BOOST_DOWN: return "PHYSICAL_RES_BOOST_DOWN";
+    case DEBUFF_FIRE_RES_BOOST_DOWN: return "FIRE_RES_BOOST_DOWN";
+    case DEBUFF_ICE_RES_BOOST_DOWN: return "ICE_RES_BOOST_DOWN";
+    case DEBUFF_LIGHTNING_RES_BOOST_DOWN: return "LIGHTNING_RES_BOOST_DOWN";
+    case DEBUFF_WIND_RES_BOOST_DOWN: return "WIND_RES_BOOST_DOWN";
+    case DEBUFF_QUANTUM_RES_BOOST_DOWN: return "QUANTUM_RES_BOOST_DOWN";
+    case DEBUFF_IMAGINARY_RES_BOOST_DOWN: return "IMAGINARY_RES_BOOST_DOWN";
+
+    //=====属性耐性=====
+    case BUFF_PHYSICAL_RES_PEN_UP: return "PHYSICAL_RES_PEN_UP";
+    case BUFF_FIRE_RES_PEN_UP: return "FIRE_RES_PEN_UP";
+    case BUFF_ICE_RES_PEN_UP: return "ICE_RES_PEN_UP";
+    case BUFF_LIGHTNING_RES_PEN_UP: return "LIGHTNING_RES_PEN_UP";
+    case BUFF_WIND_RES_PEN_UP: return "WIND_RES_PEN_UP";
+    case BUFF_QUANTUM_RES_PEN_UP: return "QUANTUM_RES_PEN_UP";
+    case BUFF_IMAGINARY_RES_PEN_UP: return "IMAGINARY_RES_PEN_UP";
+    case DEBUFF_PHYSICAL_RES_PEN_DOWN: return "PHYSICAL_RES_PEN_DOWN";
+    case DEBUFF_FIRE_RES_PEN_DOWN: return "FIRE_RES_PEN_DOWN";
+    case DEBUFF_ICE_RES_PEN_DOWN: return "ICE_RES_PEN_DOWN";
+    case DEBUFF_LIGHTNING_RES_PEN_DOWN: return "LIGHTNING_RES_PEN_DOWN";
+    case DEBUFF_WIND_RES_PEN_DOWN: return "WIND_RES_PEN_DOWN";
+    case DEBUFF_QUANTUM_RES_PEN_DOWN: return "QUANTUM_RES_PEN_DOWN";
+    case DEBUFF_IMAGINARY_RES_PEN_DOWN: return "IMAGINARY_RES_PEN_DOWN";
+
+    //=====属性被ダメージ=====
+    case BUFF_PHYSICAL_DMG_TAKEN_UP: return "PHYSICAL_DMG_TAKEN_UP";
+    case BUFF_FIRE_DMG_TAKEN_UP: return "FIRE_DMG_TAKEN_UP";
+    case BUFF_ICE_DMG_TAKEN_UP: return "ICE_DMG_TAKEN_UP";
+    case BUFF_LIGHTNING_DMG_TAKEN_UP: return "LIGHTNING_DMG_TAKEN_UP";
+    case BUFF_WIND_DMG_TAKEN_UP: return "WIND_DMG_TAKEN_UP";
+    case BUFF_QUANTUM_DMG_TAKEN_UP: return "QUANTUM_DMG_TAKEN_UP";
+    case BUFF_IMAGINARY_DMG_TAKEN_UP: return "IMAGINARY_DMG_TAKEN_UP";
+    case DEBUFF_PHYSICAL_DMG_TAKEN_DOWN: return "PHYSICAL_DMG_TAKEN_DOWN";
+    case DEBUFF_FIRE_DMG_TAKEN_DOWN: return "FIRE_DMG_TAKEN_DOWN";
+    case DEBUFF_ICE_DMG_TAKEN_DOWN: return "ICE_DMG_TAKEN_DOWN";
+    case DEBUFF_LIGHTNING_DMG_TAKEN_DOWN: return "LIGHTNING_DMG_TAKEN_DOWN";
+    case DEBUFF_WIND_DMG_TAKEN_DOWN: return "WIND_DMG_TAKEN_DOWN";
+    case DEBUFF_QUANTUM_DMG_TAKEN_DOWN: return "QUANTUM_DMG_TAKEN_DOWN";
+    case DEBUFF_IMAGINARY_DMG_TAKEN_DOWN: return "IMAGINARY_DMG_TAKEN_DOWN";
+
+    //=====その他の被ダメージ=====
+    case BUFF_BASIC_DMG_TAKEN_UP: return "BASIC_DMG_TAKEN_UP";
+    case BUFF_SKILL_DMG_TAKEN_UP: return "SKILL_DMG_TAKEN_UP";
+    case BUFF_ULT_DMG_TAKEN_UP: return "ULT_DMG_TAKEN_UP";
+    case BUFF_FOLLOW_DMG_TAKEN_UP: return "FOLLOW_DMG_TAKEN_UP";
+    case BUFF_DOT_DMG_TAKEN_UP: return "DOT_DMG_TAKEN_UP";
+    case BUFF_ADDITIONAL_DMG_TAKEN_UP: return "ADDITIONAL_DMG_TAKEN_UP";
+    case DEBUFF_BASIC_DMG_TAKEN_DOWN: return "BASIC_DMG_TAKEN_DOWN";
+    case DEBUFF_SKILL_DMG_TAKEN_DOWN: return "SKILL_DMG_TAKEN_DOWN";
+    case DEBUFF_ULT_DMG_TAKEN_DOWN: return "ULT_DMG_TAKEN_DOWN";
+    case DEBUFF_FOLLOW_DMG_TAKEN_DOWN: return "FOLLOW_DMG_TAKEN_DOWN";
+    case DEBUFF_DOT_DMG_TAKEN_DOWN: return "DOT_DMG_TAKEN_DOWN";
+    case DEBUFF_ADDITIONAL_DMG_TAKEN_DOWN: return "ADDITIONAL_DMG_TAKEN_DOWN";
+
+    //==== 状態異常 ====
     case DEBUFF_BURN: return "BURN";
     case DEBUFF_FREEZE: return "FREEZE";
     case DEBUFF_SHOCK: return "SHOCK";
