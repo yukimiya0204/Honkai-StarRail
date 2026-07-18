@@ -457,3 +457,10 @@ void Himeko::triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, std::v
     //追撃でもエネルギー回復
     gainEP(10.0f);
 }
+
+void Himeko::onTurnStart(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select) {
+    // ターン開始時の処理（なければ空でOK）
+}
+void Himeko::onTurnEnd(std::vector<Enemy*>& targets, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select) {
+    // ターン終了時の処理（なければ空でOK）
+}

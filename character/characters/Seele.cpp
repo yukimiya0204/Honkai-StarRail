@@ -618,6 +618,9 @@ void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector
    
 }
 
+void Seele::onTurnStart(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select) {
+    // ターン開始時の処理（なければ空でOK）
+}
 
 void Seele::onTurnEnd(std::vector<Enemy*>& targets, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
     if(!canFollowUp) return;
