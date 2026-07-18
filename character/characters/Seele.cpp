@@ -692,6 +692,7 @@ void Seele::onTurnEnd(std::vector<Enemy*>& targets, std::vector<Enemy*>& enemies
             printf("[Seele onTurnEnd] canFollowUp が立った");
             canFollowUp = true;
             useSkillByAttack(targets, enemies, party, select);
+            break;
         }
     }
 }
