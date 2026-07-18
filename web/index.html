@@ -745,12 +745,14 @@ function updateBattleUI(){
     console.log("現在操作できるのはキャラクター番号:", activeIndex); 
 
     const activeChar = state.party[state.activeCharIndex];
+    console.log("アクティブキャラ:", activeChar);
     const nameDisplay = document.getElementById("active-char-name");
 
     if(activeChar){
-        nameDisplay.textContent = activeChar;
+        nameDisplay.textContent = activeChar.name;
     }else{
         nameDisplay.textContent = "なし";
+        console.warn("キャラデータが見つかりません");
     }
 
     // --- 敵の更新部分 ---
