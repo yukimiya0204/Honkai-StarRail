@@ -145,6 +145,36 @@
             font-size: 12px;
             margin-bottom: 2px;
         }
+        .action-order-container {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            z-index: 10;
+        }
+
+        .action-unit {
+            width: 50px;
+            height: 40px;
+            background: rgba(30, 30, 50, 0.8);
+            border: 1px solid #444;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #fff;
+            /* 現在のキャラを強調するスタイル */
+            border-left: 4px solid #aaa;
+        }
+
+        .action-unit.active {
+            border-left-color: #e0b84a;
+            background: rgba(60, 60, 90, 0.9);
+            
+        }
     </style>
 </head>
 <body>
@@ -209,6 +239,8 @@
 
 <!-- ===== 画面4：戦闘 ===== -->
 <div id="screen-battle" class="screen">
+    <div id="action-order" class="action-order-container"></div>
+    
     <div id="result-msg"></div>
 
     <h3>敵</h3>
@@ -733,8 +765,23 @@ function startBattle(){
 
 // ===== 戦闘UI更新 =====
 function updateBattleUI(){
-   const ptr = Module._getBattleState();
+    const ptr = Module._getBattleState();
     const state = JSON.parse(Module.UTF8ToString(ptr));
+
+    // --- アクションオーダーリストの描画 ---
+    const orderDiv = document.getElementById("action-order");
+    orderDiv.innerHTML = "";
+    
+    // state.actionOrder に ["Himeko", "Enemy1", "Seele"...] のような配列が入っている想定
+    if (state.actionOrder) {
+        state.actionOrder.forEach((name, index) => {
+            const unit = document.createElement("div");
+            unit.className = "action-unit" + (index === 0 ? " active" : "");
+            // キャラクターのアイコンや名前を表示
+            unit.innerHTML = `<b>${name.substring(0, 4)}</b>`; 
+            orderDiv.appendChild(unit);
+        });
+    }
 
     // --- 敵の更新 ---
     const enemyDiv = document.getElementById("enemies");
