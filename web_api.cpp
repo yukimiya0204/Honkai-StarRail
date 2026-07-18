@@ -342,10 +342,13 @@ int doBasicAttack(int charIndex, int enemyIndex){
     if(enemyIndex < 0 || enemyIndex >= (int)enemies.size()) return 0;
 
     Character* c = party[charIndex];
-
+    std::vector<Enemy*> targetEmemies;
     // キャラの行動
     sim.ProcessCharacter(c, 'q', enemyIndex, enemies, party);
-    
+    targetEmemies = sim.returnTarget(c, 'q', enemyIndex, enemies, party);
+    for(auto& member : party){
+        member->onTurnEnd(targetEmemies, enemies, party, enemyIndex);
+    }
     sim.removeDeadEnemy(enemies, ap);
     printf("[BasikAttack後]check2\n");
 
