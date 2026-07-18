@@ -232,6 +232,15 @@ void Character::applyBuffEffect(const BuffEntry& buff){
         case BUFF_WIND_DMG_UP: status.Wind_DMG_Boost += buff.value; break;
         case BUFF_QUANTUM_DMG_UP: status.Quantum_DMG_Boost += buff.value; break;
         case BUFF_IMAGINARY_DMG_UP: status.Imaginary_DMG_Boost += buff.value; break;
+        case BUFF_ELEMENT_DMG_ALL_UP:
+            status.Physical_DMG_Boost += buff.value;
+            status.Fire_DMG_Boost += buff.value;
+            status.Ice_DMG_Boost += buff.value;
+            status.Lightning_DMG_Boost += buff.value;
+            status.Wind_DMG_Boost += buff.value;
+            status.Quantum_DMG_Boost += buff.value;
+            status.Imaginary_DMG_Boost += buff.value;
+            break;  
         case DEBUFF_PHYSICAL_DMG_DOWN: status.Physical_DMG_Boost -= buff.value; break;
         case DEBUFF_FIRE_DMG_DOWN: status.Fire_DMG_Boost -= buff.value; break;
         case DEBUFF_ICE_DMG_DOWN: status.Ice_DMG_Boost -= buff.value; break;
@@ -239,7 +248,15 @@ void Character::applyBuffEffect(const BuffEntry& buff){
         case DEBUFF_WIND_DMG_DOWN: status.Wind_DMG_Boost -= buff.value; break;
         case DEBUFF_QUANTUM_DMG_DOWN: status.Quantum_DMG_Boost -= buff.value; break;
         case DEBUFF_IMAGINARY_DMG_DOWN: status.Imaginary_DMG_Boost -= buff.value; break;
-
+        case DEBUFF_ELEMENT_DMG_ALL_DOWN:
+            status.Physical_DMG_Boost -= buff.value;
+            status.Fire_DMG_Boost -= buff.value;
+            status.Ice_DMG_Boost -= buff.value;
+            status.Lightning_DMG_Boost -= buff.value;
+            status.Wind_DMG_Boost -= buff.value;
+            status.Quantum_DMG_Boost -= buff.value;
+            status.Imaginary_DMG_Boost -= buff.value;
+            break;
         //=====その他の与ダメージ=====
         case BUFF_BASIC_DMG_UP: status.Basic_DMG_Boost += buff.value; break;
         case BUFF_SKILL_DMG_UP: status.Skill_DMG_Boost += buff.value; break;
@@ -351,6 +368,15 @@ void Character::removeBuffEffect(const BuffEntry& buff){
         case BUFF_WIND_DMG_UP: status.Wind_DMG_Boost -= buff.value; break;
         case BUFF_QUANTUM_DMG_UP: status.Quantum_DMG_Boost -= buff.value; break;
         case BUFF_IMAGINARY_DMG_UP: status.Imaginary_DMG_Boost -= buff.value; break;
+        case BUFF_ELEMENT_DMG_ALL_UP:
+            status.Physical_DMG_Boost -= buff.value;
+            status.Fire_DMG_Boost -= buff.value;
+            status.Ice_DMG_Boost -= buff.value;
+            status.Lightning_DMG_Boost -= buff.value;
+            status.Wind_DMG_Boost -= buff.value;
+            status.Quantum_DMG_Boost -= buff.value;
+            status.Imaginary_DMG_Boost -= buff.value;
+            break;
         case DEBUFF_PHYSICAL_DMG_DOWN: status.Physical_DMG_Boost += buff.value; break;
         case DEBUFF_FIRE_DMG_DOWN: status.Fire_DMG_Boost += buff.value; break;
         case DEBUFF_ICE_DMG_DOWN: status.Ice_DMG_Boost += buff.value; break;
@@ -358,7 +384,15 @@ void Character::removeBuffEffect(const BuffEntry& buff){
         case DEBUFF_WIND_DMG_DOWN: status.Wind_DMG_Boost += buff.value; break;
         case DEBUFF_QUANTUM_DMG_DOWN: status.Quantum_DMG_Boost += buff.value; break;
         case DEBUFF_IMAGINARY_DMG_DOWN: status.Imaginary_DMG_Boost += buff.value; break;
-
+        case DEBUFF_ELEMENT_DMG_ALL_DOWN:
+            status.Physical_DMG_Boost += buff.value;
+            status.Fire_DMG_Boost += buff.value;
+            status.Ice_DMG_Boost += buff.value;
+            status.Lightning_DMG_Boost += buff.value;
+            status.Wind_DMG_Boost += buff.value;
+            status.Quantum_DMG_Boost += buff.value;
+            status.Imaginary_DMG_Boost += buff.value;
+            break;
         //=====その他の与ダメージ=====
         case BUFF_BASIC_DMG_UP: status.Basic_DMG_Boost -= buff.value; break;
         case BUFF_SKILL_DMG_UP: status.Skill_DMG_Boost -= buff.value; break;

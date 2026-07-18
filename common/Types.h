@@ -66,6 +66,7 @@ typedef enum{
     BUFF_WIND_DMG_UP,
     BUFF_QUANTUM_DMG_UP,
     BUFF_IMAGINARY_DMG_UP,
+    BUFF_ELEMENT_DMG_ALL_UP,
 
     //--- DEBUFF ---
     DEBUFF_PHYSICAL_DMG_DOWN,
@@ -75,6 +76,7 @@ typedef enum{
     DEBUFF_WIND_DMG_DOWN,
     DEBUFF_QUANTUM_DMG_DOWN,
     DEBUFF_IMAGINARY_DMG_DOWN,
+    DEBUFF_ELEMENT_DMG_ALL_DOWN,
 //=========================
 
 //=====その他の与ダメージ=====
