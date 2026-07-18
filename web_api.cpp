@@ -244,27 +244,8 @@ const char* getBattleState(){
     ss << "\"units\":[";
     std::vector<TurnUnit> units = ap.getUnit();
     for(int i = 0; i < (int)units.size(); i++){
-        /*void* u_ptr = nullptr;
-        bool isChar = units[i].isCharacter;
-
-        if(isChar){
-            u_ptr = (Character*)units[i].unit;
-        }else{
-            u_ptr = (Enemy*)units[i].unit;
-        }
-
-        
-        ss  << "{";
-        if(isChar){
-            Character* u = (Character*)u_ptr;
-            ss << "\"name\":\"" << u->name << "\",";
-        }else{
-            Enemy* u = (Enemy*)u_ptr;
-            ss << "\"name\":\"" << u->name << "\",";
-        }
-        ss  << "\"actionValue\":" << units[i].ActionValue 
-            << "}";
-            */
+        // ★ここを追加：2番目以降の要素の前にカンマを入れる
+        if (i > 0) ss << ",";
 
         std::string unitName = units[i].isCharacter ? 
         ((Character*)units[i].unit)->name : ((Enemy*)units[i].unit)->name;
