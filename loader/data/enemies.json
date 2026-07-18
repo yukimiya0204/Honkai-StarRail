@@ -3,7 +3,7 @@
         "Hp"       : 1268,
         "level"    : 32,
         "Atk"      : 98,
-        "Def"      : 210,
+        "Def"      : 500,
         "Spd"      : 100,
         "toughness": 30,
         "EffectRes": 0.10,
