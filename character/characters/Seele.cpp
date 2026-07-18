@@ -139,7 +139,7 @@ void Seele::addSpeedBoostBySkill(){
 void Seele::isGiftTrajectory()  {
     if(zouhuku){   
         BuffEntry buff;
-        buff.type     = BUFF_DMG_ALL_UP;
+        buff.type     = BUFF_ELEMENT_DMG_ALL_UP;
         buff.value    = GiftTrajectoryTable();
         buff.buffId   = BUFFID_SEELE_GIFT_DMG_ALL_UP;
         buff.duration = 3;
@@ -570,7 +570,7 @@ void Seele::useSkillByAttackZero(Enemy& target, std::vector<Enemy*>& enemies, st
         d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
         d.DamageCalc_defMultiplier(target.status.Level,
-        status.Level, 0.0f, status.def_Ignore),
+        status.Level, target.status.DefBoost, status.def_Ignore),
         d.AttributeRes_calc(target.status.Fire_RES_Boost, status.Fire_RES_PEN),
         d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
         d.BreakMulti_calc(target.status.Toughness),

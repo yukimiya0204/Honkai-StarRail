@@ -28,21 +28,151 @@ typedef enum{
 }BattleResult;
 
 typedef enum{
+//==================================
+//      バフ
+//-----------------
+//      デバフ
+//================================
+//======基礎ステータス======
+    //--- BUFF ---
+    BUFF_HP_UP,
     BUFF_ATK_UP,
     BUFF_DEF_UP,
     BUFF_SPD_UP,
-    BUFF_CRIT_UP,
-    BUFF_CRITDMG_UP,
+
+    //--- DEBUFF ---
+    DEBUFF_HP_DOWN,
+    DEBUFF_ATK_DOWN,
+    DEBUFF_DEF_DOWN,
+    DEBUFF_SPD_DOWN,
+//==================
+
+//=======会心============
+    //--- BUFF ---
+    BUFF_CRIT_RATE_UP,
+    BUFF_CRIT_DMG_UP,
+
+    //--- DEBUFF ---
+    DEBUFF_CRIT_RATE_DOWN,
+    DEBUFF_CRIT_DMG_DOWN,
+//======================
+
+//=====属性与ダメージ=====
+    //--- BUFF ---
+    BUFF_PHYSICAL_DMG_UP,
+    BUFF_FIRE_DMG_UP,
+    BUFF_ICE_DMG_UP,
+    BUFF_LIGHTNING_DMG_UP,
+    BUFF_WIND_DMG_UP,
+    BUFF_QUANTUM_DMG_UP,
+    BUFF_IMAGINARY_DMG_UP,
+
+    //--- DEBUFF ---
+    DEBUFF_PHYSICAL_DMG_DOWN,
+    DEBUFF_FIRE_DMG_DOWN,
+    DEBUFF_ICE_DMG_DOWN,
+    DEBUFF_LIGHTNING_DMG_DOWN,
+    DEBUFF_WIND_DMG_DOWN,
+    DEBUFF_QUANTUM_DMG_DOWN,
+    DEBUFF_IMAGINARY_DMG_DOWN,
+//=========================
+
+//=====その他の与ダメージ=====
+    //--- BUFF ---
     BUFF_BASIC_DMG_UP,    
     BUFF_SKILL_DMG_UP,    
     BUFF_ULT_DMG_UP,
     BUFF_DMG_ALL_UP,
+
+    //--- DEBUFF ---
+    DEBUFF_BASIC_DMG_DOWN,    
+    DEBUFF_SKILL_DMG_DOWN,    
+    DEBUFF_ULT_DMG_DOWN,
+    DEBUFF_DMG_ALL_DOWN,
+//=========================
+
+//=====防御関連=====
+    //--- BUFF (防御無視: 攻撃側の能力) ---
+    BUFF_DEF_IGNORE_UP,
+//==================
+
+//=====属性耐性貫通=====
+    //--- BUFF  ---
+    BUFF_PHYSICAL_RES_BOOST,
+    BUFF_FIRE_RES_BOOST,
+    BUFF_ICE_RES_BOOST,
+    BUFF_LIGHTNING_RES_BOOST,
+    BUFF_WIND_RES_BOOST,
     BUFF_QUANTUM_RES_BOOST,
-    DEBUFF_ATK_DOWN,
-    DEBUFF_DEF_DOWN,
-    DEBUFF_SPD_DOWN,
-    DEBUFF_CRIT_DONW,
-    DEBUFF_CRITDMG_DONW,
+    BUFF_IMAGINARY_RES_BOOST,
+
+    //--- DEBUFF ---
+    DEBUFF_PHYSICAL_RES_BOOST_DOWN,
+    DEBUFF_FIRE_RES_BOOST_DOWN,
+    DEBUFF_ICE_RES_BOOST_DOWN,
+    DEBUFF_LIGHTNING_RES_BOOST_DOWN,
+    DEBUFF_WIND_RES_BOOST_DOWN,
+    DEBUFF_QUANTUM_RES_BOOST_DOWN,
+    DEBUFF_IMAGINARY_RES_BOOST_DOWN,
+//================================
+
+//=====属性耐性=====
+    //--- BUFF ---
+    BUFF_PHYSICAL_RES_PEN_UP,
+    BUFF_FIRE_RES_PEN_UP,
+    BUFF_ICE_RES_PEN_UP,
+    BUFF_LIGHTNING_RES_PEN_UP,
+    BUFF_WIND_RES_PEN_UP,
+    BUFF_QUANTUM_RES_PEN_UP,
+    BUFF_IMAGINARY_RES_PEN_UP,
+
+    //--- DEBUFF ---
+    DEBUFF_PHYSICAL_RES_PEN_DOWN,
+    DEBUFF_FIRE_RES_PEN_DOWN,
+    DEBUFF_ICE_RES_PEN_DOWN,
+    DEBUFF_LIGHTNING_RES_PEN_DOWN,
+    DEBUFF_WIND_RES_PEN_DOWN,
+    DEBUFF_QUANTUM_RES_PEN_DOWN,
+    DEBUFF_IMAGINARY_RES_PEN_DOWN,
+//================================
+
+//=====属性被ダメージ=====
+    //--- BUFF ---
+    BUFF_PHYSICAL_DMG_TAKEN_UP,
+    BUFF_FIRE_DMG_TAKEN_UP,
+    BUFF_ICE_DMG_TAKEN_UP,
+    BUFF_LIGHTNING_DMG_TAKEN_UP,
+    BUFF_WIND_DMG_TAKEN_UP,
+    BUFF_QUANTUM_DMG_TAKEN_UP,
+    BUFF_IMAGINARY_DMG_TAKEN_UP,
+
+    //--- DEBUFF ---
+    DEBUFF_PHYSICAL_DMG_TAKEN_DOWN,
+    DEBUFF_FIRE_DMG_TAKEN_DOWN,
+    DEBUFF_ICE_DMG_TAKEN_DOWN,
+    DEBUFF_LIGHTNING_DMG_TAKEN_DOWN,
+    DEBUFF_WIND_DMG_TAKEN_DOWN,
+    DEBUFF_QUANTUM_DMG_TAKEN_DOWN,
+    DEBUFF_IMAGINARY_DMG_TAKEN_DOWN,
+
+//=====その他の被ダメージ=====
+    //--- BUFF ---
+    BUFF_BASIC_DMG_TAKEN_UP,
+    BUFF_SKILL_DMG_TAKEN_UP,
+    BUFF_ULT_DMG_TAKEN_UP,
+    BUFF_FOLLOW_DMG_TAKEN_UP,
+    BUFF_DOT_DMG_TAKEN_UP,
+    BUFF_ADDITIONAL_DMG_TAKEN_UP,
+
+    //--- DEBUFF ---
+    DEBUFF_BASIC_DMG_TAKEN_DOWN,
+    DEBUFF_SKILL_DMG_TAKEN_DOWN,
+    DEBUFF_ULT_DMG_TAKEN_DOWN,
+    DEBUFF_FOLLOW_DMG_TAKEN_DOWN,
+    DEBUFF_DOT_DMG_TAKEN_DOWN,
+    DEBUFF_ADDITIONAL_DMG_TAKEN_DOWN,
+
+//==== 状態異常 ====
     DEBUFF_BURN,
     DEBUFF_FREEZE,
     DEBUFF_SHOCK,
