@@ -610,9 +610,12 @@ void Seele::useSkillByAttackZero(Enemy& target, std::vector<Enemy*>& enemies, st
 
 
 void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
-    
-
+    //-----確定で増幅状態になる------
+    zouhuku = true;
+    isGiftTrajectory();
     isZouhukuBuff();//昇格４
+    zouhuku = false;
+    //-----------------------------
     
     if(path == lightCone->path) lightCone->onUltimate(this, enemies);
     printf("[%s] 奥義：乱れ蝶\n", name.c_str());
@@ -656,7 +659,6 @@ void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector
     if(path == lightCone->path) lightCone->onUltimateEnd(this, enemies);
 
     if(!target.isAlive()){
-        zouhuku = true;
         WhenKillEnemyBuff();
         if(path == lightCone->path){
             lightCone->onKill(this, enemies);   // ← LightConeに追加
@@ -664,14 +666,9 @@ void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector
         //追加ターン
         if(!additionalTurnFlag) {
             additionalTurnFlag = true;
-            isGiftTrajectory();//天賦
-            additionalTurn();
-        }else{
             additionalTurn();
         }
     }
-    isZouhukuBuff();//昇格４
-   
 }
 
 void Seele::onTurnStart(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select) {
