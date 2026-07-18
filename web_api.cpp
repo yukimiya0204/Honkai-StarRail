@@ -401,7 +401,7 @@ int doBasicAttack(int charIndex, int enemyIndex){
 
         if(party[i]->remainingExtraTurn > 0
             && !party[i]->oneMore
-            && !party[i]->isAdditionalTurn){
+            &&  party[i]->isAdditionalTurn){
             party[i]->oneMore = true;
             printf("[debug] 9-1 oneMoreを立てる remain = %d\n", party[i]->remainingExtraTurn);
         }
