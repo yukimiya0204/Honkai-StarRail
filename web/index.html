@@ -128,6 +128,23 @@
             color: white;
             font-size: 16px;
         }
+
+        /*速度表*/
+        .action-display{
+            position: absolute;
+            top: 10px;
+            left: 10px;
+
+            background-color: rgba(0, 0, 0, 0.7);/* 半透明の黒背景 */
+            color: #e0b84a;
+            padding: 10px 20px;
+            border: 1px solid #e0b84a;
+            border-radius: 5px;
+            font-weight: bold;
+            z-index: 100;
+        }
+
+
     </style>
 </head>
 <body>
@@ -192,6 +209,11 @@
 
 <!-- ===== 画面4：戦闘 ===== -->
 <div id="screen-battle" class="screen">
+    <!-- ★ここに追加：左上の行動中キャラ表示エリア -->
+    <div id="current-action-unit" class="action-display">
+        現在行動中: <span id="active-char-name">なし</span>
+    </div>
+
     <div id="result-msg"></div>
 
     <h3>敵</h3>
@@ -721,6 +743,15 @@ function updateBattleUI(){
 
     const activeIndex = state.activeCharIndex;
     console.log("現在操作できるのはキャラクター番号:", activeIndex); 
+
+    const activeChar = state.party[state.activeCharIndex];
+    const nameDisplay = document.getElementById("active-char-name");
+
+    if(activeChar){
+        nameDisplay.textContent = activeChar;
+    }else{
+        nameDisplay.textContent = "なし";
+    }
 
     // --- 敵の更新部分 ---
     const enemyDiv = document.getElementById("enemies");
