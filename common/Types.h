@@ -16,7 +16,7 @@ typedef float       AVValue;            //行動値
 #define BASE_AV 10000.0f
 #define MAX_SKILL_POINTS 5
 
-#define DEF_REDUCTION_BASE 200.0f
+#define DEF_REDUCTION_BASE 20.0f
 #define ENEMY_ID_BASE   100
 #define LIGHTCONE_ID_BASE    200
 
