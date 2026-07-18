@@ -112,7 +112,7 @@ void Seele::isZouhukuBuff(){
         applyBuffEffect(buff);
     }
 
-    zouhuku =false;
+    
 }
 
 //戦闘スキルを使用したときにゼーレの速度25%ブースト　3ターン継続
@@ -151,8 +151,6 @@ void Seele::isGiftTrajectory()  {
         addBuff(buff);
         applyBuffEffect(buff);
     }
-    zouhuku = false;
-
     
 }
 
@@ -288,6 +286,7 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
             isZouhukuBuff();//昇格４
             isGiftTrajectory();//天賦
             additionalTurn();
+            zouhuku = false;
             return;
         }
     }
@@ -591,4 +590,11 @@ void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector
    
 }
 
+
+void Seele::onTurnEnd(Enemy& target, std::vector<Enemy*>& enemies,  std::vector<Character*>& party, int select){
+    if(target.status.CurrentHp < (target.status.MaxHp * 0.50f)){
+        canFollowUp =true;
+        useSkillByAttack(target, enemies, party, select);
+    }
+}
 

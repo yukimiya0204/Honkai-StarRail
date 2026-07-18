@@ -66,7 +66,9 @@ public:
     //純粋仮想関数
     virtual void useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,  std::vector<Character*>& party, int select) = 0;
     virtual void useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select) = 0;
-    virtual void useUltimate(Enemy& targe, std::vector<Enemy*>& enemies,  std::vector<Character*>& party, int select) = 0;
+    virtual void useUltimate(Enemy& target, std::vector<Enemy*>& enemies,  std::vector<Character*>& party, int select) = 0;
+    virtual void onTurnStart(Enemy& target, std::vector<Enemy*>& enemies,  std::vector<Character*>& party, int select) = 0;
+    virtual void onTurnEnd(Enemy& target, std::vector<Enemy*>& enemies,  std::vector<Character*>& party, int select) = 0;
 
     virtual void takeDamage(int dmg) = 0;
 

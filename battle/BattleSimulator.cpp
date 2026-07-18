@@ -1,5 +1,6 @@
 #include "BattleSimulator.h"
 #include "ActionPoints.h"
+#include "../loader/JsonLoader.h"
 
 //コンストラクタ
 BattleSimulator::BattleSimulator()
@@ -82,4 +83,9 @@ std::vector<Enemy*> BattleSimulator::getAdjacentTargets(Enemy* e,
     }
     
     return targets;
+}
+
+std::vector<Enemy*> returnTarget(Character* c, int input, int selectEnemy, 
+    std::vector<Enemy*>& enemies, std::vector<Character*>& party){
+    if()
 }

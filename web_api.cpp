@@ -345,6 +345,7 @@ int doBasicAttack(int charIndex, int enemyIndex){
 
     // キャラの行動
     sim.ProcessCharacter(c, 'q', enemyIndex, enemies, party);
+    
     sim.removeDeadEnemy(enemies, ap);
     printf("[BasikAttack後]check2\n");
 
