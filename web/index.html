@@ -1,1007 +1,931 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<title>HSR Battle Simulator</title>
-<style>
-/* ===== リセット・基本 ===== */
-*{ box-sizing:border-box; margin:0; padding:0; }
-body{
-    background:#0a0e1a;
-    color:#e8e0d0;
-    font-family:'Segoe UI',sans-serif;
-    height:100vh;
-    overflow:hidden;
-    user-select:none;
-}
+    <meta charset="UTF-8">
+    <title>HSR Battle Simulator</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: #1a1a2e;
+            color: #eee;
+            font-family: sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 { color: #e0b84a; text-align: center; margin-bottom: 20px; }
+        h3 { color: #aaa; margin: 15px 0 8px; }
 
-/* ===== 画面切り替え ===== */
-.screen{ display:none; width:100vw; height:100vh; }
-.screen.active{ display:flex; }
+        /* 画面切り替え */
+        .screen { display: none; }
+        .screen.active { display: block; }
 
-/* ===================================================
-   選択画面共通
-=================================================== */
-#screen-char, #screen-enemy, #screen-status{
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    background:linear-gradient(135deg,#0a0e1a 0%,#111827 100%);
-}
+        /* カード */
+        .card-row { display: flex; gap: 10px; flex-wrap: wrap; }
+        .card {
+            background: #2a2a4a;
+            border: 2px solid #444;
+            border-radius: 8px;
+            padding: 12px;
+            flex: 1;
+            min-width: 120px;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+        .card:hover { border-color: #888; }
+        .card.selected { border-color: #e0b84a; }
+        .card.dead { opacity: 0.4; }
+        .card b { font-size: 16px; }
 
-.select-title{
-    font-size:28px;
-    font-weight:700;
-    color:#c9a84c;
-    letter-spacing:4px;
-    text-transform:uppercase;
-    margin-bottom:8px;
-}
-.select-subtitle{
-    font-size:13px;
-    color:#6b7280;
-    letter-spacing:2px;
-    margin-bottom:40px;
-}
+        /* バー */
+        .bar-wrap { background: #333; border-radius: 4px; height: 10px; margin: 4px 0; }
+        .bar { height: 100%; border-radius: 4px; transition: width 0.3s; }
+        .hp-bar  { background: #4caf50; }
+        .ep-bar  { background: #2196f3; }
+        .to-bar  { background: #ff9800; }
 
-/* カードグリッド */
-.card-grid{
-    display:flex;
-    gap:16px;
-    margin-bottom:40px;
-    flex-wrap:wrap;
-    justify-content:center;
-}
-.sel-card{
-    width:140px;
-    background:#111827;
-    border:1px solid #1f2937;
-    border-radius:4px;
-    padding:20px 16px;
-    cursor:pointer;
-    transition:all 0.15s;
-    text-align:center;
-    position:relative;
-    overflow:hidden;
-}
-.sel-card::before{
-    content:'';
-    position:absolute;
-    top:0; left:0; right:0;
-    height:2px;
-    background:transparent;
-    transition:background 0.15s;
-}
-.sel-card:hover{ border-color:#374151; transform:translateY(-2px); }
-.sel-card.selected{
-    border-color:#c9a84c;
-    background:#1a1506;
-}
-.sel-card.selected::before{ background:#c9a84c; }
-.sel-card .card-icon{ font-size:32px; margin-bottom:8px; }
-.sel-card .card-name{ font-size:14px; font-weight:600; color:#e8e0d0; }
-.sel-card .card-sub{ font-size:11px; color:#6b7280; margin-top:4px; }
-.sel-card.selected .card-name{ color:#c9a84c; }
+        /* ボタン */
+        .btn-row { display: flex; gap: 10px; margin: 15px 0; }
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            flex: 1;
+            transition: opacity 0.2s;
+        }
+        button:hover { opacity: 0.85; }
+        button:disabled { background: #555; cursor: not-allowed; opacity: 0.5; }
+        .btn-green  { background: #4caf50; color: white; }
+        .btn-blue   { background: #2196f3; color: white; }
+        .btn-purple { background: #9c27b0; color: white; }
+        .btn-gold   { background: #e0b84a; color: #1a1a2e; }
+        .btn-red    { background: #f44336; color: white; }
 
-/* ナビボタン */
-.nav-row{
-    display:flex;
-    gap:12px;
-}
-.nav-btn{
-    padding:12px 32px;
-    border:none;
-    border-radius:2px;
-    font-size:14px;
-    font-weight:600;
-    letter-spacing:2px;
-    cursor:pointer;
-    transition:all 0.15s;
-}
-.nav-btn.primary{
-    background:#c9a84c;
-    color:#0a0e1a;
-}
-.nav-btn.primary:hover{ background:#e0bf6a; }
-.nav-btn.secondary{
-    background:transparent;
-    border:1px solid #374151;
-    color:#9ca3af;
-}
-.nav-btn.secondary:hover{ border-color:#6b7280; color:#e8e0d0; }
+        /* SP・ステータス */
+        .status-bar {
+            background: #111;
+            border-radius: 6px;
+            padding: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .sp-display { color: #e0b84a; font-size: 18px; font-weight: bold; }
+        
+        .buff-item {
+            background-color: #444;
+            color: #fff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            margin-right: 4px;
+            display: inline-block;
+        }
+        .buff-list {
+            margin-top: 5px;
+            min-height: 20px;
+        }
 
-/* 敵の数 */
-.count-row{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    margin-bottom:32px;
-    color:#9ca3af;
-    font-size:13px;
-}
-.count-row input{
-    width:64px;
-    padding:8px;
-    background:#111827;
-    border:1px solid #374151;
-    border-radius:2px;
-    color:#e8e0d0;
-    font-size:16px;
-    text-align:center;
-}
+        /* ログ */
+        #log {
+            background: #0a0a1a;
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 10px;
+            height: 180px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+        .log-info   { color: #aaa; }
+        .log-damage { color: #f44336; }
+        .log-skill  { color: #2196f3; }
+        .log-ult    { color: #9c27b0; }
+        .log-win    { color: #4caf50; font-weight: bold; }
+        .log-lose   { color: #f44336; font-weight: bold; }
 
-/* ステータス確認 */
-.status-preview-grid{
-    display:flex;
-    gap:20px;
-    margin-bottom:32px;
-    flex-wrap:wrap;
-    justify-content:center;
-}
-.preview-card{
-    background:#111827;
-    border:1px solid #1f2937;
-    border-radius:4px;
-    padding:16px 20px;
-    min-width:160px;
-}
-.preview-card h4{
-    font-size:11px;
-    color:#6b7280;
-    letter-spacing:2px;
-    text-transform:uppercase;
-    margin-bottom:12px;
-}
-.preview-card .p-name{
-    font-size:18px;
-    font-weight:700;
-    color:#c9a84c;
-    margin-bottom:8px;
-}
-.preview-stat{
-    display:flex;
-    justify-content:space-between;
-    font-size:12px;
-    color:#9ca3af;
-    margin:4px 0;
-}
-.preview-stat span:last-child{ color:#e8e0d0; }
+        /* 結果 */
+        #result-msg {
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
 
-/* ===================================================
-   戦闘画面
-=================================================== */
-#screen-battle{
-    flex-direction:column;
-    position:relative;
-    background:#0d111e;
-}
-
-/* ---- 敵エリア（上部） ---- */
-#enemy-area{
-    flex:1;
-    display:flex;
-    align-items:flex-start;
-    justify-content:center;
-    padding:20px 40px 0;
-    gap:40px;
-    position:relative;
-}
-
-.enemy-unit{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:8px;
-    cursor:pointer;
-    transition:transform 0.15s;
-}
-.enemy-unit:hover{ transform:translateY(-4px); }
-.enemy-unit.targeted .enemy-sprite-wrap{ filter:drop-shadow(0 0 12px #c9a84c); }
-
-.enemy-sprite-wrap{
-    width:80px;
-    height:80px;
-    background:#1a2035;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:36px;
-    position:relative;
-    border:2px solid #1f2937;
-    transition:border-color 0.15s;
-}
-.enemy-unit.targeted .enemy-sprite-wrap{
-    border-color:#c9a84c;
-}
-
-/* 対象選択マーカー */
-.target-marker{
-    position:absolute;
-    bottom:-8px;
-    left:50%;
-    transform:translateX(-50%);
-    width:0; height:0;
-    border-left:8px solid transparent;
-    border-right:8px solid transparent;
-    border-top:8px solid #c9a84c;
-    opacity:0;
-    transition:opacity 0.15s;
-}
-.enemy-unit.targeted .target-marker{ opacity:1; }
-
-/* 敵のHPバー群 */
-.enemy-bars{
-    width:200px;
-    background:#0a0e1a;
-    border:1px solid #1f2937;
-    border-radius:4px;
-    padding:8px 10px;
-}
-.enemy-name-row{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:6px;
-}
-.enemy-name-text{
-    font-size:13px;
-    font-weight:600;
-    color:#e8e0d0;
-}
-.enemy-lv{
-    font-size:10px;
-    color:#6b7280;
-    background:#111827;
-    padding:2px 6px;
-    border-radius:2px;
-}
-
-.bar-label-row{
-    display:flex;
-    justify-content:space-between;
-    font-size:10px;
-    color:#6b7280;
-    margin-bottom:2px;
-}
-.bar-track{
-    height:8px;
-    background:#1f2937;
-    border-radius:2px;
-    margin-bottom:6px;
-    overflow:hidden;
-}
-.bar-fill{
-    height:100%;
-    border-radius:2px;
-    transition:width 0.3s ease;
-}
-.hp-fill{ background:linear-gradient(90deg,#22c55e,#4ade80); }
-.tough-fill{ background:linear-gradient(90deg,#f59e0b,#fbbf24); }
-.tough-fill.broken{ background:#6b7280; }
-
-/* ---- 中央バトルログ ---- */
-#battle-log-area{
-    position:absolute;
-    top:50%;
-    left:50%;
-    transform:translate(-50%,-50%);
-    width:320px;
-    max-height:120px;
-    overflow:hidden;
-    pointer-events:none;
-    display:flex;
-    flex-direction:column;
-    gap:4px;
-}
-.log-line{
-    font-size:13px;
-    color:#e8e0d0;
-    text-align:center;
-    text-shadow:0 0 8px rgba(0,0,0,0.8);
-    animation:fadeIn 0.2s ease;
-}
-.log-line.dmg{ color:#f87171; font-weight:700; font-size:16px; }
-.log-line.heal{ color:#4ade80; }
-.log-line.skill{ color:#60a5fa; }
-.log-line.ult{ color:#c084fc; font-weight:700; }
-.log-line.sys{ color:#9ca3af; font-size:11px; }
-@keyframes fadeIn{ from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);} }
-
-/* ---- 結果表示 ---- */
-#result-overlay{
-    display:none;
-    position:absolute;
-    inset:0;
-    background:rgba(0,0,0,0.7);
-    align-items:center;
-    justify-content:center;
-    flex-direction:column;
-    gap:20px;
-    z-index:100;
-}
-#result-overlay.show{ display:flex; }
-#result-text{
-    font-size:48px;
-    font-weight:900;
-    letter-spacing:8px;
-}
-#result-text.win{ color:#c9a84c; text-shadow:0 0 40px rgba(201,168,76,0.6); }
-#result-text.lose{ color:#ef4444; text-shadow:0 0 40px rgba(239,68,68,0.6); }
-
-/* ---- パーティUIバー（下部） ---- */
-#party-bar{
-    height:100px;
-    background:linear-gradient(180deg,transparent,rgba(0,0,0,0.8));
-    display:flex;
-    align-items:flex-end;
-    padding:0 20px 12px;
-    gap:8px;
-    position:relative;
-}
-
-/* キャラアイコン */
-.char-icon-wrap{
-    position:relative;
-    cursor:pointer;
-}
-.char-icon{
-    width:64px;
-    height:64px;
-    background:#1a2035;
-    border-radius:50%;
-    border:2px solid #2d3748;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:28px;
-    transition:all 0.15s;
-    position:relative;
-    overflow:hidden;
-}
-.char-icon::after{
-    content:'';
-    position:absolute;
-    bottom:0; left:0; right:0;
-    height:4px;
-    background:transparent;
-}
-.char-icon-wrap.active .char-icon{
-    border-color:#c9a84c;
-    box-shadow:0 0 16px rgba(201,168,76,0.4);
-}
-.char-icon-wrap.active .char-icon::after{
-    background:#c9a84c;
-}
-
-/* キャラHP細バー */
-.char-hp-bar{
-    position:absolute;
-    bottom:-6px;
-    left:4px; right:4px;
-    height:3px;
-    background:#1f2937;
-    border-radius:2px;
-    overflow:hidden;
-}
-.char-hp-fill{
-    height:100%;
-    background:#22c55e;
-    border-radius:2px;
-    transition:width 0.3s;
-}
-
-/* EP円形ゲージ */
-.char-ep-ring{
-    position:absolute;
-    top:-4px; right:-4px;
-    width:22px; height:22px;
-}
-.char-ep-ring svg{ width:100%; height:100%; transform:rotate(-90deg); }
-.char-ep-ring .ep-bg{ fill:none; stroke:#1f2937; stroke-width:3; }
-.char-ep-ring .ep-fg{ fill:none; stroke:#3b82f6; stroke-width:3; stroke-linecap:round; transition:stroke-dashoffset 0.3s; }
-
-/* 行動順インジケーター */
-.char-order{
-    position:absolute;
-    top:-4px; left:-4px;
-    width:18px; height:18px;
-    background:#0a0e1a;
-    border:1px solid #374151;
-    border-radius:50%;
-    font-size:10px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    color:#9ca3af;
-}
-
-/* ---- スキルパネル（右下） ---- */
-#skill-panel{
-    position:absolute;
-    right:20px;
-    bottom:12px;
-    display:flex;
-    flex-direction:column;
-    align-items:flex-end;
-    gap:8px;
-}
-
-/* SPドット表示 */
-#sp-row{
-    display:flex;
-    align-items:center;
-    gap:6px;
-}
-#sp-dots{
-    display:flex;
-    gap:4px;
-}
-.sp-dot{
-    width:16px; height:16px;
-    border-radius:50%;
-    background:#1f2937;
-    border:1px solid #374151;
-    transition:all 0.2s;
-    position:relative;
-}
-.sp-dot.filled{
-    background:radial-gradient(circle at 40% 40%,#fde68a,#c9a84c);
-    border-color:#c9a84c;
-    box-shadow:0 0 6px rgba(201,168,76,0.5);
-}
-#sp-text{
-    font-size:13px;
-    color:#9ca3af;
-    min-width:32px;
-    text-align:right;
-}
-
-/* スキルボタン行 */
-#skill-buttons{
-    display:flex;
-    gap:8px;
-    align-items:flex-end;
-}
-
-.skill-btn{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:4px;
-    cursor:pointer;
-    transition:transform 0.15s;
-}
-.skill-btn:hover:not(.disabled){ transform:translateY(-4px); }
-.skill-btn.disabled{ opacity:0.4; cursor:not-allowed; }
-
-.skill-icon{
-    width:56px; height:56px;
-    border-radius:50%;
-    border:2px solid transparent;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:24px;
-    position:relative;
-    background:#1a2035;
-    transition:all 0.15s;
-}
-.skill-icon.basic{ border-color:#374151; }
-.skill-icon.skill{ border-color:#1d4ed8; background:#0f172a; }
-.skill-icon.ult{
-    border-color:#7c3aed;
-    background:#0f0720;
-    width:64px; height:64px;
-    font-size:28px;
-}
-.skill-icon.ult.ready{
-    border-color:#c084fc;
-    box-shadow:0 0 20px rgba(192,132,252,0.5);
-    animation:ultPulse 1.5s infinite;
-}
-@keyframes ultPulse{
-    0%,100%{ box-shadow:0 0 20px rgba(192,132,252,0.5); }
-    50%{ box-shadow:0 0 32px rgba(192,132,252,0.8); }
-}
-
-.skill-label{
-    font-size:10px;
-    color:#6b7280;
-    letter-spacing:1px;
-}
-.skill-key{
-    font-size:9px;
-    color:#374151;
-}
-
-/* サポートボタン */
-.support-btn{
-    width:40px; height:40px;
-    border-radius:50%;
-    background:#111827;
-    border:1px solid #1f2937;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:16px;
-    cursor:pointer;
-    align-self:center;
-    transition:all 0.15s;
-}
-.support-btn:hover{ border-color:#374151; }
-
-/* ---- リセットボタン ---- */
-#reset-btn{
-    position:absolute;
-    top:12px;
-    right:12px;
-    padding:6px 16px;
-    background:transparent;
-    border:1px solid #374151;
-    border-radius:2px;
-    color:#6b7280;
-    font-size:11px;
-    letter-spacing:1px;
-    cursor:pointer;
-    transition:all 0.15s;
-}
-#reset-btn:hover{ border-color:#6b7280; color:#9ca3af; }
-
-/* ===== キーボードヒント ===== */
-#kb-hint{
-    position:absolute;
-    bottom:100px;
-    right:20px;
-    font-size:10px;
-    color:#374151;
-    text-align:right;
-    line-height:1.8;
-}
-</style>
+        /* 選択肢チェックボックス風 */
+        .count-select { display: flex; gap: 8px; align-items: center; }
+        .count-select input {
+            width: 60px;
+            padding: 5px;
+            border-radius: 4px;
+            border: 1px solid #555;
+            background: #333;
+            color: white;
+            font-size: 16px;
+        }
+      
+    </style>
 </head>
 <body>
+<h1>⚔️ HSR Battle Simulator</h1>
 
 <!-- ===== 画面1：キャラ選択 ===== -->
 <div id="screen-char" class="screen active">
-    <div class="select-title">CHARACTER SELECT</div>
-    <div class="select-subtitle">パーティを編成してください</div>
-    <div class="card-grid" id="char-list"></div>
-    <div class="nav-row">
-        <button class="nav-btn primary" onclick="goToEnemySelect()">NEXT →</button>
+    <h3>パーティ編成 (最大4人)</h3>
+    <div class="card-row" id="party-slots">
+        <!-- JSで4つのスロットを生成します -->
     </div>
+    <div class="btn-row">
+        <button class="btn-gold" onclick="goToEnemySelect()">次へ →</button>
+    </div>
+</div>
+
+<!-- キャラクター選択用のポップアップ（モーダル） -->
+<div id="char-selection-modal" class="screen">
+    <h3>キャラクターを選択</h3>
+    <div class="card-row" id="available-chars"></div>
+    <button class="btn-blue" onclick="closeModal()">戻る</button>
 </div>
 
 <!-- ===== 画面2：敵選択 ===== -->
 <div id="screen-enemy" class="screen">
-    <div class="select-title">ENEMY SELECT</div>
-    <div class="select-subtitle">対戦する敵を選択してください</div>
-    <div class="card-grid" id="enemy-list"></div>
-    <div class="count-row">
-        <span>敵の数</span>
-        <input type="number" id="enemy-count" value="1" min="1" max="5">
-        <span>体</span>
+    <h3>敵編成 (最大5体)</h3>
+    <div class="card-row" id="enemy-slots">
+        <!-- JSで5つのスロットを生成します -->
     </div>
-    <div class="nav-row">
-        <button class="nav-btn secondary" onclick="showScreen('screen-char')">← BACK</button>
-        <button class="nav-btn primary" onclick="goToStatusConfirm()">CONFIRM →</button>
+    <div class="btn-row">
+        <button class="btn-blue" onclick="goToCharSelect()">← 戻る</button>
+        <button id="btn-next" class="btn-gold" onclick="goToStatusConfirm()">次へ →</button>
     </div>
+</div>
+
+<!-- 敵選択用のポップアップ（モーダル） -->
+<div id="enemy-selection-modal" class="screen">
+    <h3>敵を選択</h3>
+    <div class="card-row" id="available-enemies"></div>
+    <button class="btn-blue" onclick="closeEnemyModal()">戻る</button>
 </div>
 
 <!-- ===== 画面3：ステータス確認 ===== -->
 <div id="screen-status" class="screen">
-    <div class="select-title">STATUS CONFIRM</div>
-    <div class="select-subtitle">戦闘を開始する前に確認してください</div>
-    <div class="status-preview-grid" id="status-preview"></div>
-    <div class="nav-row">
-        <button class="nav-btn secondary" onclick="showScreen('screen-enemy')">← BACK</button>
-        <button class="nav-btn primary" onclick="startBattle()">⚔ BATTLE START</button>
+    <h3>ステータス確認</h3>
+    <div id="status-preview"></div>
+    <div class="btn-row">
+        <button class="btn-blue" onclick="goToEnemySelect()">← 戻る</button>
+        <button class="btn-green" onclick="startBattle()">⚔️ 戦闘開始！</button>
     </div>
 </div>
 
+<div id="screen-statusOnBattle" class="screen">
+    <h3>ステータス確認</h3>
+    <div id="status-previewOnBattle"></div>
+    <div class="btn-row">
+        <button class="btn-blue" onclick="goToEnemySelect()">← 戻る</button>
+        <button class="btn-green" onclick="startBattle()">⚔️ 戦闘続行</button>
+    </div>
+</div>
+
+
 <!-- ===== 画面4：戦闘 ===== -->
 <div id="screen-battle" class="screen">
+    <div id="action-order" class="action-order-container"></div>
+    
+    <div id="result-msg"></div>
 
-    <!-- 敵エリア -->
-    <div id="enemy-area"></div>
+    <h3>敵</h3>
+    <div class="card-row" id="enemies"></div>
 
-    <!-- バトルログ -->
-    <div id="battle-log-area"></div>
+    <h3>パーティ</h3>
+    <div class="card-row" id="party"></div>
 
-    <!-- 結果オーバーレイ -->
-    <div id="result-overlay">
-        <div id="result-text"></div>
-        <button class="nav-btn secondary" onclick="resetGame()">RETRY</button>
+    <div class="status-bar">
+        <span class="sp-display" id="sp-display">SP: 0 / 5</span>
     </div>
 
-    <!-- リセット -->
-    <button id="reset-btn" onclick="resetGame()">MENU</button>
-
-    <!-- キーボードヒント -->
-    <div id="kb-hint">
-        Q: 通常攻撃<br>
-        E: スキル<br>
-        R: 奥義
+    <div class="btn-row">
+        <button id="btn-attack"   class="btn-green"  onclick="doAttack()">通常攻撃</button>
+        <button id="btn-skill"    class="btn-blue"   onclick="doSkill()">スキル</button>
+        <button id="btn-ultimate" class="btn-purple" onclick="doUltimate()">奥義</button>
     </div>
 
-    <!-- パーティバー -->
-    <div id="party-bar">
-        <div id="char-icons"></div>
+    <div class="btn-row">
+        <button id="btn-reset", class="btn-red" onclick="resetGame()">リセット</button>
+        <button id="btn-status",class="btn-blue" onclick="displayStatus()">ステータス画面</button>
     </div>
 
-    <!-- スキルパネル -->
-    <div id="skill-panel">
-        <!-- SP -->
-        <div id="sp-row">
-            <div id="sp-dots"></div>
-            <div id="sp-text">0/5</div>
-        </div>
-        <!-- スキルボタン -->
-        <div id="skill-buttons">
-            <div class="skill-btn" id="btn-basic" onclick="doAttack()">
-                <div class="skill-icon basic">⚔</div>
-                <div class="skill-label">通常</div>
-                <div class="skill-key">Q</div>
-            </div>
-            <div class="skill-btn" id="btn-skill" onclick="doSkill()">
-                <div class="skill-icon skill">✦</div>
-                <div class="skill-label">スキル</div>
-                <div class="skill-key">E</div>
-            </div>
-            <div class="skill-btn" id="btn-ult" onclick="doUltimate()">
-                <div class="skill-icon ult">◈</div>
-                <div class="skill-label">奥義</div>
-                <div class="skill-key">R</div>
-            </div>
-            <div class="support-btn" title="サポート">⚙</div>
-        </div>
-    </div>
+    <div id="log"></div>
 </div>
 
 <script src="index.js"></script>
 <script>
-// ===== 定数 =====
-const CHARS = [
-    { id:"Himeko", name:"Himeko",  icon:"🔥", sub:"知恵 / 炎",  element:"fire"    },
-    { id:"Seele",  name:"Seele",   icon:"⚡", sub:"狩猟 / 量子", element:"quantum" },
-];
-const ENEMIES = [
-    { id:"SlimeEnemy", name:"スライム",  icon:"🟢", sub:"物理弱点" },
-    { id:"Boss",       name:"ボス",      icon:"💀", sub:"炎/量子弱点" },
-];
+// ===== 状態管理 =====
+let selectedChar  = "Himeko";//現在選択しているキャラ
+let selectedEnemy = "SlimeEnemy";//現在選択している敵
+let selectedEnemyIndex = 0;//敵パーティの何番目にいるか
+let currentChar   = 0;//パーティの何番目にいるか
+let battleActive  = false;//現在戦闘中かどうか
+let partySlots = [null, null, null, null];//パーティのスロット
+let activeSlotIndex = 0;//現在どのスロットをいじっているか
+let enemySlots = [null, null, null, null, null]; // 敵用スロット（5枠）
+let activeEnemySlotIndex = 0; // 現在選択中の敵スロット
 
-// ===== 状態 =====
-let selectedChar       = "Himeko";
-let selectedEnemy      = "SlimeEnemy";
-let selectedEnemyIndex = 0;
-let currentActiveIndex = 0;
-let MAX_SP             = 5;
 
-// ===== Emscripten Module =====
-var Module = {
-    onRuntimeInitialized: function(){
-        console.log("Wasm ready");
-        buildCharList();
-        buildEnemyList();
-    },
-    print:    function(t){ addLog(t, "sys"); console.log("[C++]",t); },
-    printErr: function(t){ console.error("[C++]",t); }
+const CHARS  = ["Himeko", "Seele"];//ゲームで使えるキャラクター
+const ENEMIES = ["SlimeEnemy", "Boss"];//ゲームで使える敵
+// === ここから修正 ===
+// 既存のModuleがあれば維持し、なければ空のオブジェクトを作成
+window.Module = window.Module || {};//javascriptからC言語を操作するための橋
+
+//onRuntimeInitialilzedはc++の立ち上げが完了したときに次のfunctionが実行される
+window.Module.onRuntimeInitialized =     function() {
+    addLog("シミュレーター起動", "info");
+    const btn = document.getElementById("btn-next");
+    if(btn) btn.disabled = false;
+    
+    // ★buildCharList(); をこれに変更
+    renderPartySlots();//キャラクターを編成する4つの枠を作る
+    renderEnemySlots();//戦う敵のリストを作る
 };
+
+window.Module.print = function(text) {
+    addLog(text, "info");
+};
+
+window.Module.printErr = function(text) {
+    console.error(text);
+};
+// === ここまで修正 ===
+
+// ★ここから追加
+function renderPartySlots() {
+    //htmlからパーティ枠を表示する場所を取得する
+    const div = document.getElementById("party-slots");
+    if (!div) return;
+    //パーティの中身を空っぽにする
+    div.innerHTML = "";
+    //partySlotsそれぞれをみて枠を作る
+    partySlots.forEach((charName, index) => {
+        //新しい箱を画面に作る(card)
+        const card = document.createElement("div");
+        card.className = "card";
+
+        //カードの中身に名前を入れる
+        card.innerHTML = `<b>${charName || "空き"}</b>`;
+
+
+    //クリックされたときに何番目のカードをいじっているか、また操作できるキャラを画面に出す。
+        card.onclick = () => {
+            activeSlotIndex = index;
+            showScreen("char-selection-modal");
+            renderAvailableChars();
+        };
+        div.appendChild(card);
+    });
+}
+
+
+function renderAvailableChars() {
+    const div = document.getElementById("available-chars");
+    div.innerHTML = "";
+
+    // ★追加：空きにするボタン
+    const emptyCard = document.createElement("div");
+    emptyCard.className = "card";
+    emptyCard.style.backgroundColor = "#555"; // 区別しやすくする
+    emptyCard.innerHTML = `<b>空にする</b>`;
+    emptyCard.onclick = () => {
+        partySlots[activeSlotIndex] = null; // スロットをnullに戻す
+        showScreen("screen-char");
+        renderPartySlots();
+    };
+    div.appendChild(emptyCard);
+    //2. CHARSリストからキャラボタンを生成する 
+    CHARS.forEach(name => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `<b>${name}</b>`;
+        card.onclick = () => {
+            // 選んだキャラの名前を、さっきメモした activeSlotIndex の位置に入れる
+            partySlots[activeSlotIndex] = name;
+            showScreen("screen-char");
+            renderPartySlots();
+        };
+        div.appendChild(card);
+    });
+}
+
+function closeModal() {
+    showScreen("screen-char");
+}
+// ★ここまで追加
+
+
+// ★敵用：スロットのレンダリング
+function renderEnemySlots() {
+    const div = document.getElementById("enemy-slots");
+    div.innerHTML = "";
+    enemySlots.forEach((enemyName, index) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `<b>${enemyName || "空き"}</b>`;
+        card.onclick = () => {
+            activeEnemySlotIndex = index;
+            showScreen("enemy-selection-modal"); // 敵選択用モーダルへ
+            renderAvailableEnemies();
+        };
+        div.appendChild(card);
+    });
+}
+
+// ★敵用：選択可能な敵リストのレンダリング
+function renderAvailableEnemies() {
+    const div = document.getElementById("available-enemies");
+    div.innerHTML = "";
+    
+    // 空にするボタン
+    const emptyCard = document.createElement("div");
+    emptyCard.className = "card";
+    emptyCard.style.backgroundColor = "#555";
+    emptyCard.innerHTML = `<b>空にする</b>`;
+    emptyCard.onclick = () => {
+        enemySlots[activeEnemySlotIndex] = null;
+        renderEnemySlots();
+        showScreen("screen-enemy");
+    };
+    div.appendChild(emptyCard);
+
+    // ENEMIESリストから生成
+    ENEMIES.forEach(name => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `<b>${name}</b>`;
+        card.onclick = () => {
+            enemySlots[activeEnemySlotIndex] = name;
+            renderEnemySlots();
+            showScreen("screen-enemy");
+        };
+        div.appendChild(card);
+    });
+}
+
+function closeEnemyModal() {
+    showScreen("screen-enemy");
+}
+
 
 // ===== 画面切り替え =====
 function showScreen(id){
-    document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
     document.getElementById(id).classList.add("active");
 }
 
-// ===== キャラ選択 =====
+
+
+// ===== 画面1：キャラ選択 =====
 function buildCharList(){
-    const d = document.getElementById("char-list");
-    d.innerHTML = "";
-    CHARS.forEach(c=>{
-        const el = document.createElement("div");
-        el.className = "sel-card"+(c.id===selectedChar?" selected":"");
-        el.innerHTML = `<div class="card-icon">${c.icon}</div>
-                        <div class="card-name">${c.name}</div>
-                        <div class="card-sub">${c.sub}</div>`;
-        el.onclick = ()=>{ selectedChar=c.id; buildCharList(); };
-        d.appendChild(el);
+    const div = document.getElementById("char-list");
+    div.innerHTML = "";
+    CHARS.forEach(name => {
+        const card = document.createElement("div");
+        card.className = "card" + (name === selectedChar ? " selected" : "");
+        card.innerHTML = `<b>${name}</b>`;
+        card.onclick = () => {
+            selectedChar = name;
+            buildCharList();
+        };
+        div.appendChild(card);
     });
 }
 
-// ===== 敵選択 =====
+function goToEnemySelect(){
+    showScreen("screen-enemy");
+}
+
+// ===== 画面2：敵選択 =====
 function buildEnemyList(){
-    const d = document.getElementById("enemy-list");
-    d.innerHTML = "";
-    ENEMIES.forEach(e=>{
-        const el = document.createElement("div");
-        el.className = "sel-card"+(e.id===selectedEnemy?" selected":"");
-        el.innerHTML = `<div class="card-icon">${e.icon}</div>
-                        <div class="card-name">${e.name}</div>
-                        <div class="card-sub">${e.sub}</div>`;
-        el.onclick = ()=>{ selectedEnemy=e.id; buildEnemyList(); };
-        d.appendChild(el);
+    const div = document.getElementById("enemy-list");
+    div.innerHTML = "";
+    ENEMIES.forEach(name => {
+        const card = document.createElement("div");
+        card.className = "card" + (name === selectedEnemy ? " selected" : "");
+        card.innerHTML = `<b>${name}</b>`;
+        card.onclick = () => {
+            selectedEnemy = name;
+            buildEnemyList();
+        };
+        div.appendChild(card);
     });
 }
 
-function goToEnemySelect(){ showScreen("screen-enemy"); }
+function goToCharSelect(){
+    showScreen("screen-char");
+}
 
-// ===== ステータス確認 =====
+// --- scriptタグの適当な場所（上のほう）に移動 ---
+function allocateString(str) {
+    const length = lengthBytesUTF8(str) + 1;
+    const ptr = _malloc(length);
+    stringToUTF8(str, ptr, length);
+    return ptr;
+}
+
 function goToStatusConfirm(){
-    const cnt = parseInt(document.getElementById("enemy-count").value)||1;
+    // モジュールの準備確認（ここが重要です）
+    if (!Module._initBattle) {
+        console.error("Wasmモジュールがまだ初期化されていません");
+        return;
+    }
 
-    const cLen = Module.lengthBytesUTF8(selectedChar)+1;
-    const eLen = Module.lengthBytesUTF8(selectedEnemy)+1;
-    const cPtr = Module._malloc(cLen);
-    const ePtr = Module._malloc(eLen);
-    Module.stringToUTF8(selectedChar, cPtr, cLen);
-    Module.stringToUTF8(selectedEnemy, ePtr, eLen);
-    try{ Module._initBattle(cPtr, ePtr, cnt); }
-    catch(e){ console.error("initBattle error:",e); return; }
-    finally{ Module._free(cPtr); Module._free(ePtr); }
+    if (Module._resetBattle) Module._resetBattle();
 
-    const st = getBattleState();
-    renderStatusPreview(st);
+    // 1. スロットから選択中（null以外）のリストを作成
+    const selectedChars = partySlots.filter(name => name !== null);
+    const selectedEnemies = enemySlots.filter(name => name !== null);
+
+        // ★ ここでログを出して確認！
+    console.log("選択された味方:", selectedChars);
+    console.log("選択された敵:", selectedEnemies);
+    
+   if (selectedChars.length === 0 || selectedEnemies.length === 0) {
+        alert("味方と敵をそれぞれ選択してください。");
+        return;
+    }
+
+// --- 共通化されたメモリ処理 ---
+    const prepareWasmData = (arr) => {
+        // 各文字列のポインタを作成
+        const ptrs = arr.map(name => {
+            const len = lengthBytesUTF8(name) + 1;
+            const ptr = Module._malloc(len);
+            stringToUTF8(name, ptr, len);
+            return ptr;
+        });
+        // ポインタの配列（目次）を作成
+        const arrayPtr = Module._malloc(ptrs.length * 4);
+        ptrs.forEach((ptr, i) => Module.setValue(arrayPtr + (i * 4), ptr, 'i32'));
+        return { ptrs, arrayPtr, count: ptrs.length };
+    };
+
+
+    const charData = prepareWasmData(selectedChars);
+    const enemyData = prepareWasmData(selectedEnemies);
+
+    // 3. C++呼び出し
+    try {
+        Module._initBattle(
+            charData.arrayPtr, charData.count, 
+            enemyData.arrayPtr, enemyData.count
+        );
+    } catch (e) {
+        console.error("C++エラー:", e);
+    } finally {
+        // 4. 全メモリ解放
+        charData.ptrs.forEach(p => Module._free(p));
+        Module._free(charData.arrayPtr);
+        enemyData.ptrs.forEach(p => Module._free(p));
+        Module._free(enemyData.arrayPtr);
+    }
+
+    Module._status_CalcAgain(false);
+
+    // 5. 状態更新
+    const state = JSON.parse(Module.UTF8ToString(Module._getBattleState()));
+    renderStatusPreview(state);
     showScreen("screen-status");
 }
 
-function renderStatusPreview(st){
-    const d = document.getElementById("status-preview");
-    let html = "";
-    st.party.forEach(c=>{
-        html += `<div class="preview-card">
-            <h4>パーティ</h4>
-            <div class="p-name">${c.name}</div>
-            <div class="preview-stat"><span>HP</span><span>${c.hp} / ${c.maxHp}</span></div>
-            <div class="preview-stat"><span>EP</span><span>${c.ep} / ${c.maxEp}</span></div>
+function renderStatusPreview(state){
+    const div = document.getElementById("status-preview");
+    let html = "<h3>パーティ</h3><div class='card-row'>";
+    state.party.forEach(c => {
+        html += `<div class="card">
+            <b>${c.name}</b>
+            
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">基礎ステータス</div>
+            <div>HP: ${c.hp} + ${c.addedHpNotGame}</div>
+            <div>攻撃力: ${c.atk} + ${c.addedAtkNotGame}</div>
+            <div>防御力: ${c.def} + ${c.addedDefNotGame}</div>
+            <div>速度: ${c.spd} + ${c.addedSpdNotGame}</div>
+            
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">アドバンスステータス</div>
+            <div>会心率: ${c.critRate.toFixed(1)}%</div>
+            <div>会心ダメ: ${c.critDmg.toFixed(1)}%</div>
+            <div>撃破特攻: ${c.breakEff.toFixed(1)}%</div>
+            <div>最大EP: ${c.ep} / ${c.maxEp}</div>
+            <div>EP回復効率: ${c.energyRegene.toFixed(1)}%</div>
+            <div>効果命中: ${c.effectHit.toFixed(1)}%</div>
+            <div>効果抵抗: ${c.effectRes.toFixed(1)}%</div>
+            <div>愉悦度: ${c.elation.toFixed(1)}%</div>
+            
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">ダメージステータス</div>
+            <div>物理属性ダメージ: ${c.physical_Dmg_Boost.toFixed(1)}%</div>
+            <div>炎属性ダメージ: ${c.fire_Dmg_Boost.toFixed(1)}%</div>
+            <div>氷属性ダメージ: ${c.ice_Dmg_Boost.toFixed(1)}%</div>
+            <div>雷属性ダメージ: ${c.lightning_Dmg_Boost.toFixed(1)}%</div>
+            <div>風属性ダメージ: ${c.wind_Dmg_Boost.toFixed(1)}%</div>
+            <div>量子属性ダメージ: ${c.quantum_Dmg_Boost.toFixed(1)}%</div>
+            <div>虚数属性ダメージ: ${c.imaginary_Dmg_Boost.toFixed(1)}%</div>
+            
+            <div>物理属性耐性貫通: ${c.physical_RES_PEN.toFixed(1)}%</div>
+            <div>炎属性耐性貫通: ${c.fire_RES_PEN.toFixed(1)}%</div>
+            <div>氷属性耐性貫通: ${c.ice_RES_PEN.toFixed(1)}%</div>
+            <div>雷属性耐性貫通: ${c.lightning_RES_PEN.toFixed(1)}%</div>
+            <div>風属性耐性貫通: ${c.wind_RES_PEN.toFixed(1)}%</div>
+            <div>量子属性耐性貫通: ${c.quantum_RES_PEN.toFixed(1)}%</div>
+            <div>虚数属性耐性貫通: ${c.imaginary_RES_PEN.toFixed(1)}%</div>
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">ステータス加算・バフ</div>
+            <div>HPバフ: ${c.hpBoost.toFixed(1)}% | 固定値: ${c.hpValue}</div>
+            <div>攻撃力バフ: ${c.atkBoost.toFixed(1)}% | 固定値: ${c.atkValue}</div>
+            <div>防御力バフ: ${c.defBoost.toFixed(1)}% | 固定値: ${c.defValue}</div>
+            <div>速度バフ: ${c.spdBoost.toFixed(1)}% | 固定値: ${c.spdValue}</div>
+            <div>治癒量バフ: ${c.healingBoost.toFixed(1)}%</div>
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">追加ダメージ関連</div>
+            <div>与ダメージバフ(通常): ${c.basic_DMG_Boost.toFixed(1)}%</div>
+            <div>与ダメージバフ(スキル): ${c.skill_DMG_Boost.toFixed(1)}%</div>
+            <div>与ダメージバフ(奥義): ${c.ult_DMG_Boost.toFixed(1)}%</div>
+            <div>与ダメージバフ(追加攻撃): ${c.follow_DMG_Boost.toFixed(1)}%</div>
+            <div>与ダメージバフ(持続ダメ): ${c.dot_DMG_Boost.toFixed(1)}%</div>
+            <div>防御無視: ${c.def_Ignore.toFixed(1)}%</div>
+
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">属性耐性ボーナス</div>
+            <div>物理属性耐性: ${c.physical_RES_Boost.toFixed(1)}%</div>
+            <div>炎属性耐性: ${c.fire_RES_Boost.toFixed(1)}%</div>
+            <div>氷属性耐性: ${c.ice_RES_Boost.toFixed(1)}%</div>
+            <div>雷属性耐性: ${c.lightning_RES_Boost.toFixed(1)}%</div>
+            <div>風属性耐性: ${c.wind_RES_Boost.toFixed(1)}%</div>
+            <div>量子属性耐性: ${c.quantum_RES_Boost.toFixed(1)}%</div>
+            <div>虚数属性耐性: ${c.imaginary_RES_Boost.toFixed(1)}%</div>
+
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">被ダメージボーナス</div>
+            <div>物理被ダメージ: ${c.physical_DMG_Taken.toFixed(1)}%</div>
+            <div>炎被ダメージ: ${c.fire_DMG_Taken.toFixed(1)}%</div>
+            <div>氷被ダメージ: ${c.ice_DMG_Taken.toFixed(1)}%</div>
+            <div>雷被ダメージ: ${c.lightning_DMG_Taken.toFixed(1)}%</div>
+            <div>風被ダメージ: ${c.wind_DMG_Taken.toFixed(1)}%</div>
+            <div>量子被ダメージ: ${c.quantum_DMG_Taken.toFixed(1)}%</div>
+            <div>虚数被ダメージ: ${c.imaginary_DMG_Taken.toFixed(1)}%</div>
+            <div>被ダメージ(通常): ${c.basic_DMG_Taken.toFixed(1)}%</div>
+            <div>被ダメージ(スキル): ${c.skill_DMG_Taken.toFixed(1)}%</div>
+            <div>被ダメージ(奥義): ${c.ult_DMG_Taken.toFixed(1)}%</div>
+            <div>被ダメージ(追加攻撃): ${c.follow_DMG_Taken.toFixed(1)}%</div>
+            <div>被ダメージ(持続ダメ): ${c.dot_DMG_Taken.toFixed(1)}%</div>
         </div>`;
     });
-    st.enemies.forEach(e=>{
-        html += `<div class="preview-card">
-            <h4>敵</h4>
-            <div class="p-name">${e.name}</div>
-            <div class="preview-stat"><span>HP</span><span>${e.hp} / ${e.maxHp}</span></div>
-            <div class="preview-stat"><span>靭性</span><span>${e.toughness} / ${e.maxToughness}</span></div>
+    html += "</div><h3>敵</h3><div class='card-row'>";
+    state.enemies.forEach(e => {
+        html += `<div class="card">
+            <b>${e.name}</b>
+            <div>HP: ${e.hp} </div>
+            <div>Level: ${e.level} </div>
+            <div>靭性: ${e.toughness} / ${e.maxToughness}</div>
         </div>`;
     });
-    d.innerHTML = html;
+    html += "</div>";
+    div.innerHTML = html;
 }
+
+function renderStatusPreviewOnBattle(state){
+    const div = document.getElementById("status-previewOnBattle");
+    let html = "<h3>パーティ</h3><div class='card-row'>";
+    state.party.forEach(c => {
+        html += `<div class="card">
+            <b>${c.name}</b>
+            
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">基礎ステータス</div>
+            <div>HP: ${c.hp} + ${c.addedHp} (${c.addedHpNotGame} + ${c.addedHpGame})</div>
+            <div>攻撃力: ${c.atk} + ${c.addedAtk} (${c.addedAtkNotGame} + ${c.addedAtkGame}) -> ${c.realAtk}</div>
+            <div>防御力: ${c.def} + ${c.addedDef} (${c.addedDefNotGame} + ${c.addedDefGame})</div>
+            <div>速度: ${c.spd} + ${c.addedSpd} (${c.addedSpdNotGame} + ${c.addedSpdGame})</div>
+            
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">アドバンスステータス</div>
+            <div>会心率: ${c.critRate.toFixed(1)}%</div>
+            <div>会心ダメ: ${c.critDmg.toFixed(1)}%</div>
+            <div>撃破特攻: ${c.breakEff.toFixed(1)}%</div>
+            <div>最大EP: ${c.ep} / ${c.maxEp}</div>
+            <div>EP回復効率: ${c.energyRegene.toFixed(1)}%</div>
+            <div>効果命中: ${c.effectHit.toFixed(1)}%</div>
+            <div>効果抵抗: ${c.effectRes.toFixed(1)}%</div>
+            <div>愉悦度: ${c.elation.toFixed(1)}%</div>
+            
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">ダメージステータス</div>
+            <div>物理属性ダメージ: ${c.physical_Dmg_Boost.toFixed(1)}%</div>
+            <div>炎属性ダメージ: ${c.fire_Dmg_Boost.toFixed(1)}%</div>
+            <div>氷属性ダメージ: ${c.ice_Dmg_Boost.toFixed(1)}%</div>
+            <div>雷属性ダメージ: ${c.lightning_Dmg_Boost.toFixed(1)}%</div>
+            <div>風属性ダメージ: ${c.wind_Dmg_Boost.toFixed(1)}%</div>
+            <div>量子属性ダメージ: ${c.quantum_Dmg_Boost.toFixed(1)}%</div>
+            <div>虚数属性ダメージ: ${c.imaginary_Dmg_Boost.toFixed(1)}%</div>
+            
+            <div>物理属性耐性貫通: ${c.physical_RES_PEN.toFixed(1)}%</div>
+            <div>炎属性耐性貫通: ${c.fire_RES_PEN.toFixed(1)}%</div>
+            <div>氷属性耐性貫通: ${c.ice_RES_PEN.toFixed(1)}%</div>
+            <div>雷属性耐性貫通: ${c.lightning_RES_PEN.toFixed(1)}%</div>
+            <div>風属性耐性貫通: ${c.wind_RES_PEN.toFixed(1)}%</div>
+            <div>量子属性耐性貫通: ${c.quantum_RES_PEN.toFixed(1)}%</div>
+            <div>虚数属性耐性貫通: ${c.imaginary_RES_PEN.toFixed(1)}%</div>
+
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">ステータス加算・バフ</div>
+            <div>HPバフ: ${c.hpBoost.toFixed(1)}% | 固定値: ${c.hpValue}</div>
+            <div>攻撃力バフ: ${c.atkBoost.toFixed(1)}% | 固定値: ${c.atkValue}</div>
+            <div>防御力バフ: ${c.defBoost.toFixed(1)}% | 固定値: ${c.defValue}</div>
+            <div>速度バフ: ${c.spdBoost.toFixed(1)}% | 固定値: ${c.spdValue}</div>
+            <div>治癒量バフ: ${c.healingBoost.toFixed(1)}%</div>
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">追加ダメージ関連</div>
+            <div>与ダメージバフ(通常): ${c.basic_DMG_Boost.toFixed(1)}%</div>
+            <div>与ダメージバフ(スキル): ${c.skill_DMG_Boost.toFixed(1)}%</div>
+            <div>与ダメージバフ(奥義): ${c.ult_DMG_Boost.toFixed(1)}%</div>
+            <div>与ダメージバフ(追加攻撃): ${c.follow_DMG_Boost.toFixed(1)}%</div>
+            <div>与ダメージバフ(持続ダメ): ${c.dot_DMG_Boost.toFixed(1)}%</div>
+            <div>防御無視: ${c.def_Ignore.toFixed(1)}%</div>
+
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">属性耐性ボーナス</div>
+            <div>物理属性耐性: ${c.physical_RES_Boost.toFixed(1)}%</div>
+            <div>炎属性耐性: ${c.fire_RES_Boost.toFixed(1)}%</div>
+            <div>氷属性耐性: ${c.ice_RES_Boost.toFixed(1)}%</div>
+            <div>雷属性耐性: ${c.lightning_RES_Boost.toFixed(1)}%</div>
+            <div>風属性耐性: ${c.wind_RES_Boost.toFixed(1)}%</div>
+            <div>量子属性耐性: ${c.quantum_RES_Boost.toFixed(1)}%</div>
+            <div>虚数属性耐性: ${c.imaginary_RES_Boost.toFixed(1)}%</div>
+
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">被ダメージボーナス</div>
+            <div>物理被ダメージ: ${c.physical_DMG_Taken.toFixed(1)}%</div>
+            <div>炎被ダメージ: ${c.fire_DMG_Taken.toFixed(1)}%</div>
+            <div>氷被ダメージ: ${c.ice_DMG_Taken.toFixed(1)}%</div>
+            <div>雷被ダメージ: ${c.lightning_DMG_Taken.toFixed(1)}%</div>
+            <div>風被ダメージ: ${c.wind_DMG_Taken.toFixed(1)}%</div>
+            <div>量子被ダメージ: ${c.quantum_DMG_Taken.toFixed(1)}%</div>
+            <div>虚数被ダメージ: ${c.imaginary_DMG_Taken.toFixed(1)}%</div>
+            <div>被ダメージ(通常): ${c.basic_DMG_Taken.toFixed(1)}%</div>
+            <div>被ダメージ(スキル): ${c.skill_DMG_Taken.toFixed(1)}%</div>
+            <div>被ダメージ(奥義): ${c.ult_DMG_Taken.toFixed(1)}%</div>
+            <div>被ダメージ(追加攻撃): ${c.follow_DMG_Taken.toFixed(1)}%</div>
+            <div>被ダメージ(持続ダメ): ${c.dot_DMG_Taken.toFixed(1)}%</div>
+
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">保有バフ</div>
+            <div class="buff-list">
+                ${c.buffs && c.buffs.length > 0 
+                    ? c.buffs.map(b => `<span class="buff-item">${b}</span>`).join(' ') 
+                : '<span style="color: #666;">なし</span>'}
+            </div>
+
+            </div>`;
+
+
+    });
+    html += "</div><h3>敵</h3><div class='card-row'>";
+    state.enemies.forEach(e => {
+        html += `<div class="card">
+            <b>${e.name}</b>
+            <div>HP: ${e.hp} </div>
+            <div>Level: ${e.level} </div>
+            <div>靭性: ${e.toughness} / ${e.maxToughness}</div>
+        </div>`;
+    });
+    html += "</div>";
+    div.innerHTML = html;
+}
+
+function displayStatus(){
+    
+    console.log("1. ボタンが押されました"); // これが出るか確認
+    const ptr = Module._getBattleState();
+    const state = JSON.parse(Module.UTF8ToString(ptr));
+    console.log("2. データ取得成功:", state); // これが出るか確認
+    
+    renderStatusPreviewOnBattle(state);
+    console.log("3. renderStatusPreview 完了"); // これが出るか確認
+    
+    showScreen("screen-statusOnBattle");
+    console.log("4. showScreen 呼び出し完了"); // これが出るか確認
+}
+
 
 // ===== 戦闘開始 =====
 function startBattle(){
+    battleActive = true;
     selectedEnemyIndex = 0;
-    currentActiveIndex = 0;
-    document.getElementById("result-overlay").classList.remove("show");
-    enableBtns();
+    document.getElementById("result-msg").textContent = "";
+    enableButtons();
     showScreen("screen-battle");
-    Module._startBattleLoop();
+    addLog("⚔️ 戦闘開始！", "win");
+    Module._startBattleLoop();   // ← 追加
     updateBattleUI();
-    addLog("⚔ 戦闘開始", "sys");
-}
-
-// ===== 状態取得 =====
-function getBattleState(){
-    try{
-        const ptr  = Module._getBattleState();
-        const json = Module.UTF8ToString(ptr);
-        return JSON.parse(json);
-    }catch(e){
-        console.error("getBattleState error:",e);
-        return {party:[],enemies:[],activeCharIndex:-1,sp:0};
-    }
 }
 
 // ===== 戦闘UI更新 =====
 function updateBattleUI(){
-    const st = getBattleState();
-    currentActiveIndex = st.activeCharIndex ?? 0;
+    const ptr = Module._getBattleState();
+    const state = JSON.parse(Module.UTF8ToString(ptr));
 
-    // 敵エリア
-    const ea = document.getElementById("enemy-area");
-    ea.innerHTML = "";
-    st.enemies.forEach((e,i)=>{
-        const hpPct = e.maxHp>0 ? Math.max(0,(e.hp/e.maxHp*100)) : 0;
-        const toPct = e.maxToughness>0 ? Math.max(0,(e.toughness/e.maxToughness*100)) : 0;
-        const isTarget = i===selectedEnemyIndex;
-        const div = document.createElement("div");
-        div.className = "enemy-unit"+(isTarget?" targeted":"");
-        div.onclick = ()=>{ selectedEnemyIndex=i; updateBattleUI(); };
-        const eInfo = ENEMIES.find(x=>x.name===e.name)||{icon:"👾"};
-        div.innerHTML = `
-            <div class="enemy-sprite-wrap">
-                <span style="font-size:36px">${eInfo.icon||"👾"}</span>
-                <div class="target-marker"></div>
-            </div>
-            <div class="enemy-bars">
-                <div class="enemy-name-row">
-                    <span class="enemy-name-text">${e.name}</span>
-                    <span class="enemy-lv">Lv.??</span>
-                </div>
-                <div class="bar-label-row">
-                    <span>HP</span>
-                    <span>${e.hp} / ${e.maxHp}</span>
-                </div>
-                <div class="bar-track">
-                    <div class="bar-fill hp-fill" style="width:${hpPct}%"></div>
-                </div>
-                <div class="bar-label-row">
-                    <span>靭性</span>
-                    <span>${e.toughness} / ${e.maxToughness}</span>
-                </div>
-                <div class="bar-track">
-                    <div class="bar-fill tough-fill${toPct===0?' broken':''}"
-                         style="width:${Math.max(toPct,0)}%"></div>
-                </div>
-            </div>
-        `;
-        ea.appendChild(div);
-    });
-
-    // パーティアイコン
-    const ci = document.getElementById("char-icons");
-    ci.innerHTML = "";
-    ci.style.display = "flex";
-    ci.style.gap     = "8px";
-    ci.style.alignItems = "flex-end";
-
-    st.party.forEach((c,i)=>{
-        const hpPct = c.maxHp>0 ? (c.hp/c.maxHp*100) : 0;
-        const epPct = c.maxEp>0 ? (c.ep/c.maxEp*100) : 0;
-        const isAct = i===currentActiveIndex;
-        const cInfo = CHARS.find(x=>x.id===c.name)||{icon:"⚔"};
-
-        // EP ring circumference
-        const r = 8; const circ = 2*Math.PI*r;
-        const dash = circ*(epPct/100);
-
-        const wrap = document.createElement("div");
-        wrap.className = "char-icon-wrap"+(isAct?" active":"");
-        wrap.innerHTML = `
-            <div class="char-icon">
-                <span>${cInfo.icon||"⚔"}</span>
-            </div>
-            <div class="char-hp-bar">
-                <div class="char-hp-fill" style="width:${hpPct}%"></div>
-            </div>
-            <div class="char-ep-ring">
-                <svg viewBox="0 0 22 22">
-                    <circle class="ep-bg" cx="11" cy="11" r="${r}"/>
-                    <circle class="ep-fg" cx="11" cy="11" r="${r}"
-                        stroke-dasharray="${dash} ${circ}"
-                        stroke-dashoffset="0"/>
-                </svg>
-            </div>
-            <div class="char-order">${i+1}</div>
-        `;
-        ci.appendChild(wrap);
-    });
-
-    // SP ドット
-    const sp  = st.sp ?? 0;
-    const dots = document.getElementById("sp-dots");
-    dots.innerHTML = "";
-    for(let i=0;i<MAX_SP;i++){
-        const dot = document.createElement("div");
-        dot.className = "sp-dot"+(i<sp?" filled":"");
-        dots.appendChild(dot);
+    // --- アクションオーダーリストの描画 ---
+    const orderDiv = document.getElementById("action-order");
+    orderDiv.innerHTML = "";
+    
+    // state.actionOrder に ["Himeko", "Enemy1", "Seele"...] のような配列が入っている想定
+    if (state.actionOrder) {
+        state.actionOrder.forEach((name, index) => {
+            const unit = document.createElement("div");
+            unit.className = "action-unit" + (index === 0 ? " active" : "");
+            // キャラクターのアイコンや名前を表示
+            unit.innerHTML = `<b>${name.substring(0, 4)}</b>`; 
+            orderDiv.appendChild(unit);
+        });
     }
-    document.getElementById("sp-text").textContent = `${sp}/${MAX_SP}`;
 
-    // 奥義ボタンの光り方
-    const ultBtn = document.querySelector("#btn-ult .skill-icon");
-    const hasUlt = st.party.some((c,i)=>i===currentActiveIndex && c.ep>=c.maxEp);
-    if(hasUlt){ ultBtn.classList.add("ready"); }
-    else{ ultBtn.classList.remove("ready"); }
+    // --- 敵の更新 ---
+    const enemyDiv = document.getElementById("enemies");
+    enemyDiv.innerHTML = "";
+    state.enemies.forEach((e, i) => {
+        const hpPct = e.maxHp > 0 ? (e.currentHp / e.maxHp * 100) : 0;
+        const toPct = e.maxToughness > 0 ? (e.toughness / e.maxToughness * 100) : 0;
+        
+        const card = document.createElement("div");
+        card.className = "card" + (i === selectedEnemyIndex ? " selected" : "");
+        card.onclick = () => { selectedEnemyIndex = i; updateBattleUI(); };
+        
+        card.innerHTML = `
+            <b>${e.name}</b>
+            <div class="enemy-info-top"><span>HP</span> <span>${e.currentHp} / ${e.maxHp}</span></div>
+            <div class="bar-wrap"><div class="bar hp-bar" style="width:${hpPct}%"></div></div>
+            <div class="enemy-info-top"><span>靭性</span> <span>${e.toughness} / ${e.maxToughness}</span></div>
+            <div class="bar-wrap"><div class="bar to-bar" style="width:${toPct}%"></div></div>
+        `;
+        enemyDiv.appendChild(card);
+    });
 
-    // スキルボタンのdisabled
-    const noSp = sp<1;
-    document.getElementById("btn-skill").classList.toggle("disabled", noSp);
+    // --- SP表示の更新 (画面下のSP表示部分) ---
+    const spDiv = document.getElementById("sp-display");
+    if(state.party.length > 0){
+        const currentSp = state.party[0].sp; // 全体共有なので最初のキャラから参照
+        const maxSp = 5;
+        const stars = "★".repeat(currentSp) + "☆".repeat(maxSp - currentSp);
+        spDiv.innerHTML = `
+            <div class="sp-container">
+                <span class="sp-stars">${stars}</span>
+                <span>${currentSp} / ${maxSp}</span>
+            </div>
+        `;
+    }
+    // パーティ
+    const partyDiv = document.getElementById("party");
+    partyDiv.innerHTML = "";
+    state.party.forEach((c, i) => {
+        const hpPct = c.maxHp > 0 ? (c.currentHp / c.maxHp * 100) : 0;
+        const epPct = c.maxEp > 0 ? (c.ep / c.maxEp * 100) : 0;
+        const card  = document.createElement("div");
+        card.className = "card" + (i === currentChar ? " selected" : "");
+        card.innerHTML = `
+            <b>${c.name}</b>
+            <div>HP: ${c.currentHp} / ${c.maxHp}</div>
+            <div class="bar-wrap"><div class="bar hp-bar" style="width:${hpPct}%"></div></div>
+            <div>EP: ${c.ep} / ${c.maxEp}</div>
+            <div class="bar-wrap"><div class="bar ep-bar" style="width:${epPct}%"></div></div>
+        `;
+        partyDiv.appendChild(card);
+    });
 
-    // 敵が減ったらインデックス補正
-    if(selectedEnemyIndex>=(st.enemies.length)){
-        selectedEnemyIndex = Math.max(0,(st.enemies.length-1));
+    // SP
+    if(state.party.length > 0){
+        document.getElementById("sp-display").textContent =
+            `SP: ${state.party[currentChar].sp} / 5`;
     }
 
     // 勝敗
-    const res = Module._checkBattleResult();
-    if(res===1) showResult("win");
-    else if(res===2) showResult("lose");
+    const result = Module._checkBattleResult();
+    if(result === 1){
+        document.getElementById("result-msg").textContent = "🎉 勝利！";
+        document.getElementById("result-msg").style.color = "#4caf50";
+        disableButtons();
+        addLog("🎉 勝利！", "win");
+    } else if(result === 2){
+        document.getElementById("result-msg").textContent = "💀 敗北...";
+        document.getElementById("result-msg").style.color = "#f44336";
+        disableButtons();
+        addLog("💀 敗北...", "lose");
+    }
+
+    // 敵が減ったときに選択インデックスを補正
+    if(selectedEnemyIndex >= state.enemies.length){
+        selectedEnemyIndex = Math.max(0, state.enemies.length - 1);
+    }
 }
 
 // ===== 行動 =====
-function doAttack(){
-    if(currentActiveIndex<0) return;
-    const st   = getBattleState();
-    const name = st.party[currentActiveIndex]?.name??"?";
-    addLog(`[${name}] 通常攻撃`, "sys");
-    const res = Module._doBasicAttack(currentActiveIndex, selectedEnemyIndex);
-    handleResult(res);
+// ===== 通常攻撃 =====
+/*function doAttack(){
+    const name = getCharName();
+    const result = Module._doBasicAttack(state.activeCharIndex, selectedEnemyIndex);
+    addLog(`[${name}] 通常攻撃`, "info");
+    handleResult(result);
+    updateBattleUI();
+}
+*/
+
+function doAttack() {
+    // ★ここを追加：C++から最新のデータを取得して state を作る
+    const ptr = Module._getBattleState();
+    const state = JSON.parse(Module.UTF8ToString(ptr));
+    
+    
+    const activeIndex = state.activeCharIndex;
+    Module._doBasicAttack(activeIndex, selectedEnemyIndex);
+    
+    // UIを更新
     updateBattleUI();
 }
 
+// ===== スキル =====
 function doSkill(){
-    if(currentActiveIndex<0) return;
-    const st   = getBattleState();
-    const sp   = st.sp??0;
-    if(sp<1){ addLog("SP不足", "sys"); return; }
-    const name = st.party[currentActiveIndex]?.name??"?";
-    addLog(`[${name}] スキル発動`, "skill");
-    const res = Module._doSkill(currentActiveIndex, selectedEnemyIndex);
-    handleResult(res);
+    const ptr = Module._getBattleState();
+    const state = JSON.parse(Module.UTF8ToString(ptr));
+    const activeIndex = state.activeCharIndex;
+    
+    const result = Module._doSkill(activeIndex, selectedEnemyIndex);
+    addLog(`[${state.party[activeIndex]?.name}] スキル`, "skill");
+    handleResult(result);
     updateBattleUI();
 }
 
+// ===== 奥義 =====
 function doUltimate(){
-    if(currentActiveIndex<0) return;
-    const st   = getBattleState();
-    const c    = st.party[currentActiveIndex];
-    if(!c||c.ep<c.maxEp){ addLog("EP不足", "sys"); return; }
-    addLog(`[${c.name}] 奥義！`, "ult");
-    const res = Module._doUltimate(currentActiveIndex);
-    handleResult(res);
+    const ptr = Module._getBattleState();
+    const state = JSON.parse(Module.UTF8ToString(ptr));
+    const activeIndex = state.activeCharIndex;
+    
+    const result = Module._doUltimate(activeIndex, selectedEnemyIndex);
+    addLog(`[${state.party[activeIndex]?.name}] 奥義`, "ult");
+    handleResult(result);
     updateBattleUI();
 }
 
-// ===== ログ =====
-function addLog(text, type){
-    const area = document.getElementById("battle-log-area");
-    if(!area) return;
-    const d = document.createElement("div");
-    d.className = "log-line "+(type||"sys");
-    d.textContent = text;
-    area.appendChild(d);
-    while(area.children.length>6) area.removeChild(area.firstChild);
-}
 
-// ===== 勝敗 =====
-function showResult(type){
-    const ov = document.getElementById("result-overlay");
-    const tx = document.getElementById("result-text");
-    ov.classList.add("show");
-    if(type==="win"){
-        tx.textContent = "VICTORY";
-        tx.className   = "win";
-        addLog("🎉 勝利！", "sys");
-    } else {
-        tx.textContent = "DEFEAT";
-        tx.className   = "lose";
-        addLog("💀 敗北...", "sys");
+// ===== 勝敗処理 =====
+function handleResult(result){
+    if(result === 1){
+        document.getElementById("result-msg").textContent = "🎉 勝利！";
+        document.getElementById("result-msg").style.color = "#4caf50";
+        disableButtons();
+        addLog("🎉 勝利！", "win");
+    } else if(result === 2){
+        document.getElementById("result-msg").textContent = "💀 敗北...";
+        document.getElementById("result-msg").style.color = "#f44336";
+        disableButtons();
+        addLog("💀 敗北...", "lose");
     }
-    disableBtns();
 }
 
-function handleResult(res){
-    if(res===1) showResult("win");
-    else if(res===2) showResult("lose");
-}
 
-// ===== ボタン制御 =====
-function enableBtns(){
-    ["btn-basic","btn-skill","btn-ult"].forEach(id=>{
-        document.getElementById(id)?.classList.remove("disabled");
-    });
-}
-function disableBtns(){
-    ["btn-basic","btn-skill","btn-ult"].forEach(id=>{
-        document.getElementById(id)?.classList.add("disabled");
-    });
-}
 
 // ===== リセット =====
 function resetGame(){
-    document.getElementById("battle-log-area").innerHTML="";
+    battleActive = false;
+
+    // C++側のインスタンスを削除してメモリをクリーンにする
+    if (Module._resetBattle) {
+        Module._resetBattle();
+    }
+
+    document.getElementById("log").innerHTML = "";
+    document.getElementById("result-msg").textContent = "";
+    
     showScreen("screen-char");
-    buildCharList();
-    buildEnemyList();
+    renderPartySlots();
+    renderEnemySlots();
 }
 
-// ===== キーボード =====
-document.addEventListener("keydown", e=>{
-    if(!document.getElementById("screen-battle").classList.contains("active")) return;
-    if(e.key==="q"||e.key==="Q") doAttack();
-    if(e.key==="e"||e.key==="E") doSkill();
-    if(e.key==="r"||e.key==="R") doUltimate();
-});
+// ===== ユーティリティ =====
+function getCharName(){
+    const ptr   = Module._getBattleState();
+    const state = JSON.parse(Module.UTF8ToString(ptr));
+    return state.party[currentChar]?.name ?? "?";
+}
+
+function addLog(text, type){
+    const log = document.getElementById("log");
+    if(!log) return;
+    const div = document.createElement("div");
+    div.className = "log-" + type;
+    div.textContent = text;
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+}
+
+function enableButtons(){
+    ["btn-attack","btn-skill","btn-ultimate"].forEach(id => {
+        document.getElementById(id).disabled = false;
+    });
+}
+
+function disableButtons(){
+    ["btn-attack","btn-skill","btn-ultimate"].forEach(id => {
+        document.getElementById(id).disabled = true;
+    });
+}
 </script>
 </body>
 </html>
