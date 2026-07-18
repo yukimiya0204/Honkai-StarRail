@@ -389,6 +389,7 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
 void Seele::useSkillByAttack(std::vector<Enemy*>& target, std::vector<Enemy*>& enemies,
      std::vector<Character*>& party, int select)
 {
+    /*
     Enemy* minEnemy = target[0];
     Enemy* maxEnemy = target[0];
     int min = target[0]->status.CurrentHp;
@@ -420,6 +421,67 @@ void Seele::useSkillByAttack(std::vector<Enemy*>& target, std::vector<Enemy*>& e
         }
         if(subTarget) useSkillByAttackZero(*subTarget, enemies, party, select);
     } else{
+        useSkillByAttackMin(*minEnemy, enemies, party, select);
+    }
+*/
+
+    // ===== ガード =====
+    if(target.empty() && enemies.empty()){
+        printf("[Seele useSkillByAttack] 対象なし\n");
+        return;
+    }
+
+    // ===== target 内の生存確認 =====
+    std::vector<Enemy*> aliveTargets;
+    for(Enemy* e : target){
+        if(e && e->isAlive()) aliveTargets.push_back(e);
+    }
+
+    if(aliveTargets.empty()){
+        // target が全滅 → enemies 全体から最小HPの生存敵を探す
+        printf("[Seele useSkillByAttack] target全滅 → 代替を探す\n");
+
+        Enemy* subTarget = nullptr;
+        int minSubHp = INT_MAX;
+
+        for(Enemy* e : enemies){
+            if(!e || !e->isAlive()) continue;
+
+            // target に含まれていない敵を対象にする
+            bool inTarget = false;
+            for(Enemy* t : target){
+                if(e == t){ inTarget = true; break; }
+            }
+
+            if(!inTarget && e->status.CurrentHp < minSubHp){
+                minSubHp  = e->status.CurrentHp;
+                subTarget = e;
+            }
+        }
+
+        if(subTarget){
+            printf("[Seele] 代替追撃対象: %s HP=%d\n",
+                subTarget->name.c_str(), subTarget->status.CurrentHp);
+            useSkillByAttackZero(*subTarget, enemies, party, select);
+        } else {
+            // enemies 全体も全滅
+            printf("[Seele] 全敵が倒れているため追撃なし\n");
+        }
+
+    } else {
+        // target に生存している敵がいる → 最小HP の敵を攻撃
+        Enemy* minEnemy = aliveTargets[0];
+        int minHp = aliveTargets[0]->status.CurrentHp;
+
+        for(int i = 1; i < (int)aliveTargets.size(); i++){
+            if(aliveTargets[i]->status.CurrentHp < minHp){
+                minHp    = aliveTargets[i]->status.CurrentHp;
+                minEnemy = aliveTargets[i];
+            }
+        }
+
+        printf("[Seele] 追撃対象（最小HP）: %s HP=%d\n",
+            minEnemy->name.c_str(), minEnemy->status.CurrentHp);
         useSkillByAttackMin(*minEnemy, enemies, party, select);
     }
 

@@ -354,12 +354,22 @@ int doBasicAttack(int charIndex, int enemyIndex){
     // ProcessCharacter
     sim.ProcessCharacter(c, 'q', enemyIndex, enemies, party);
     printf("[debug] 4: ProcessCharacter OK\n");
-
+    
+    /*
     // returnTarget
     std::vector<Enemy*> targetEnemies;
     targetEnemies = sim.returnTarget(c, 'q', enemyIndex, enemies, party);
     printf("[debug] 5: returnTarget OK size=%d\n", (int)targetEnemies.size());
+        */
 
+    
+    // 変更後：シンプルに直接構築
+    std::vector<Enemy*> targetEnemies;
+    if(enemyIndex >= 0 && enemyIndex < (int)enemies.size()){
+        targetEnemies.push_back(enemies[enemyIndex]);
+    }
+
+    printf("[debug] targetEnemies直接構築 size=%d\n", (int)targetEnemies.size());
     // onTurnEnd
     for(auto& member : party){
         printf("[debug] 6: onTurnEnd 呼び出し member=%s\n",
