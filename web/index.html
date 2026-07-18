@@ -128,7 +128,6 @@
             color: white;
             font-size: 16px;
         }
-      
     </style>
 </head>
 <body>
@@ -193,8 +192,6 @@
 
 <!-- ===== 画面4：戦闘 ===== -->
 <div id="screen-battle" class="screen">
-    <div id="action-order" class="action-order-container"></div>
-    
     <div id="result-msg"></div>
 
     <h3>敵</h3>
@@ -722,26 +719,16 @@ function updateBattleUI(){
     const ptr = Module._getBattleState();
     const state = JSON.parse(Module.UTF8ToString(ptr));
 
-    // --- アクションオーダーリストの描画 ---
-    const orderDiv = document.getElementById("action-order");
-    orderDiv.innerHTML = "";
-    
-    // state.actionOrder に ["Himeko", "Enemy1", "Seele"...] のような配列が入っている想定
-    if (state.actionOrder) {
-        state.actionOrder.forEach((name, index) => {
-            const unit = document.createElement("div");
-            unit.className = "action-unit" + (index === 0 ? " active" : "");
-            // キャラクターのアイコンや名前を表示
-            unit.innerHTML = `<b>${name.substring(0, 4)}</b>`; 
-            orderDiv.appendChild(unit);
-        });
-    }
+    const activeIndex = state.activeCharIndex;
+    console.log("現在操作できるのはキャラクター番号:", activeIndex); 
 
-    // --- 敵の更新 ---
+    // --- 敵の更新部分 ---
     const enemyDiv = document.getElementById("enemies");
     enemyDiv.innerHTML = "";
     state.enemies.forEach((e, i) => {
+      // e.currentHp と e.maxHp を計算に使う
         const hpPct = e.maxHp > 0 ? (e.currentHp / e.maxHp * 100) : 0;
+        // e.toughness と e.maxToughness を計算に使う（変数名も合わせる）
         const toPct = e.maxToughness > 0 ? (e.toughness / e.maxToughness * 100) : 0;
         
         const card = document.createElement("div");
@@ -750,27 +737,14 @@ function updateBattleUI(){
         
         card.innerHTML = `
             <b>${e.name}</b>
-            <div class="enemy-info-top"><span>HP</span> <span>${e.currentHp} / ${e.maxHp}</span></div>
+            <div>HP: ${e.currentHp} / ${e.maxHp}</div>
             <div class="bar-wrap"><div class="bar hp-bar" style="width:${hpPct}%"></div></div>
-            <div class="enemy-info-top"><span>靭性</span> <span>${e.toughness} / ${e.maxToughness}</span></div>
+            <div>靭性: ${e.toughness} / ${e.maxToughness}</div>
             <div class="bar-wrap"><div class="bar to-bar" style="width:${toPct}%"></div></div>
         `;
         enemyDiv.appendChild(card);
     });
 
-    // --- SP表示の更新 (画面下のSP表示部分) ---
-    const spDiv = document.getElementById("sp-display");
-    if(state.party.length > 0){
-        const currentSp = state.party[0].sp; // 全体共有なので最初のキャラから参照
-        const maxSp = 5;
-        const stars = "★".repeat(currentSp) + "☆".repeat(maxSp - currentSp);
-        spDiv.innerHTML = `
-            <div class="sp-container">
-                <span class="sp-stars">${stars}</span>
-                <span>${currentSp} / ${maxSp}</span>
-            </div>
-        `;
-    }
     // パーティ
     const partyDiv = document.getElementById("party");
     partyDiv.innerHTML = "";
