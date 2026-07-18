@@ -364,6 +364,19 @@ int doBasicAttack(int charIndex, int enemyIndex){
     for(auto& member : party){
         printf("[debug] 6: onTurnEnd 呼び出し member=%s\n",
             member->name.c_str());
+        
+        // targetEnemies の中身を確認
+        for(int k = 0; k < (int)targetEnemies.size(); k++){
+            if(targetEnemies[k] == nullptr){
+                printf("[debug] targetEnemies[%d] が nullptr!\n", k);
+            } else {
+                printf("[debug] targetEnemies[%d] = %s HP=%d\n",
+                    k, targetEnemies[k]->name.c_str(),
+                    targetEnemies[k]->status.CurrentHp);
+            }
+        }
+
+
         member->onTurnEnd(targetEnemies, enemies, party, enemyIndex);
         printf("[debug] 7: onTurnEnd OK\n");
     }
