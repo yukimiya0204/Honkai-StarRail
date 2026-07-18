@@ -398,21 +398,39 @@ int doSkill(int charIndex, int enemyIndex){
     if(!sim.canUseSkill()) return 0;
 
     Character* c = party[charIndex];
+    std::vector<Enemy*> targetEmemies;
 
     sim.ProcessCharacter(c, 'e', enemyIndex, enemies, party);
+    targetEmemies = sim.returnTarget(c, 'e', enemyIndex, enemies, party);
+    for(auto& member : party){
+        member->onTurnEnd(targetEmemies, enemies, party, enemyIndex);
+    }
     sim.removeDeadEnemy(enemies, ap);
 
     printf("[Skill後]check3\n");
-    if(!c->oneMore){
-    c->tickBuffs();
-    c->tickDebuffs(context);
-    printf("[web_api.cpp] tickBuff 適用\n");
-    }
-
+    //再行動処理
     for(int i = 0; i < party.size(); i++){
-        if(party[i]->oneMore){
+        if(party[i]->oneMore && party[i]->remainingExtraTurn > 0){
+            party[i]->oneMore = false;
+            party[i]->isAdditionalTurn = true;
+            party[i]->remainingExtraTurn--;
             ap.ActionPoints_again(party[i]);
             return advanceUntilPlayerTurn();
+        }
+    }
+
+    if(!c->isAdditionalTurn){
+        c->tickBuffs();
+        c->tickDebuffs(context);
+        printf("[web_api.cpp] tickBuff 適用\n");
+    }
+
+    c->isAdditionalTurn = false;
+    //まだ追加ターンがあるときはtrueにする
+    for(int i = 0; i < party.size(); i++){
+        if(party[i]->remainingExtraTurn > 0 && !party[i]->oneMore && !party[i]->isAdditionalTurn){
+            party[i]->oneMore = true;
+            party[i]->remainingExtraTurn--;
         }
     }
     
