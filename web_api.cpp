@@ -340,13 +340,28 @@ static int advanceUntilPlayerTurn(){
 // ===== 戦闘初期化（ActionPointsの最初のターンを進める）=====
 EMSCRIPTEN_KEEPALIVE
 void startBattleLoop(){
-    // 最初の味方ターンまで進める
-    printf("a\n");
+
+      printf("[startBattleLoop] 開始 party=%d enemies=%d\n",
+        (int)party.size(), (int)enemies.size());
+
+    if(party.empty()){
+        printf("[startBattleLoop] party が空！initBattle が呼ばれていない可能性\n");
+        return;
+    }
+    if(enemies.empty()){
+        printf("[startBattleLoop] enemies が空！\n");
+        return;
+    }
+
+    printf("[startBattleLoop] ActionPoints_plus 前\n");
     ap.ActionPoints_plus();
-        printf("b\n");
+    printf("[startBattleLoop] ActionPoints_plus 後\n");
+
     ap.ActionValue_calc();
-        printf("c\n");
-    advanceUntilPlayerTurn();   // ← 追加
+    printf("[startBattleLoop] ActionValue_calc 後\n");
+
+    advanceUntilPlayerTurn();
+    printf("[startBattleLoop] advanceUntilPlayerTurn 後\n");
 }
 
 
