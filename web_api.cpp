@@ -338,26 +338,44 @@ void startBattleLoop(){
 // ===== 通常攻撃 =====
 EMSCRIPTEN_KEEPALIVE
 int doBasicAttack(int charIndex, int enemyIndex){
+    printf("[debug] 1: 開始\n");
+
     if(charIndex  < 0 || charIndex  >= (int)party.size())   return 0;
     if(enemyIndex < 0 || enemyIndex >= (int)enemies.size()) return 0;
 
+    printf("[debug] 2: インデックス確認OK charIndex=%d enemyIndex=%d\n",
+        charIndex, enemyIndex);
+    printf("[debug] party.size()=%d enemies.size()=%d\n",
+        (int)party.size(), (int)enemies.size());
+
     Character* c = party[charIndex];
-    std::vector<Enemy*> targetEmemies;
-    // キャラの行動
+    printf("[debug] 3: キャラ取得OK name=%s\n", c->name.c_str());
+
+    // ProcessCharacter
     sim.ProcessCharacter(c, 'q', enemyIndex, enemies, party);
-    targetEmemies = sim.returnTarget(c, 'q', enemyIndex, enemies, party);
+    printf("[debug] 4: ProcessCharacter OK\n");
+
+    // returnTarget
+    std::vector<Enemy*> targetEnemies;
+    targetEnemies = sim.returnTarget(c, 'q', enemyIndex, enemies, party);
+    printf("[debug] 5: returnTarget OK size=%d\n", (int)targetEnemies.size());
+
+    // onTurnEnd
     for(auto& member : party){
-        printf("[doBasiAttack]onTurnEnd前\n");
-        member->onTurnEnd(targetEmemies, enemies, party, enemyIndex);
+        printf("[debug] 6: onTurnEnd 呼び出し member=%s\n",
+            member->name.c_str());
+        member->onTurnEnd(targetEnemies, enemies, party, enemyIndex);
+        printf("[debug] 7: onTurnEnd OK\n");
     }
+
     sim.removeDeadEnemy(enemies, ap);
-    printf("[BasikAttack後]check2\n");
+    printf("[debug] 8: removeDeadEnemy OK enemies.size()=%d\n",
+        (int)enemies.size());
 
-
-
-//再行動処理
-    for(int i = 0; i < party.size(); i++){
+    // 再行動処理
+    for(int i = 0; i < (int)party.size(); i++){
         if(party[i]->oneMore && party[i]->remainingExtraTurn > 0){
+            printf("[debug] 9: 再行動 i=%d\n", i);
             party[i]->oneMore = false;
             party[i]->isAdditionalTurn = true;
             party[i]->remainingExtraTurn--;
@@ -366,28 +384,32 @@ int doBasicAttack(int charIndex, int enemyIndex){
         }
     }
 
+    printf("[debug] 10: バフ処理\n");
+
+
     if(!c->isAdditionalTurn){
         c->tickBuffs();
         c->tickDebuffs(context);
-        printf("[web_api.cpp] tickBuff 適用\n");
+        printf("[debug] 11: tickBuffs OK\n");
     }
 
     c->isAdditionalTurn = false;
-    //まだ追加ターンがあるときはtrueにする
-    for(int i = 0; i < party.size(); i++){
-        if(party[i]->remainingExtraTurn > 0 && !party[i]->oneMore && !party[i]->isAdditionalTurn){
+
+    for(int i = 0; i < (int)party.size(); i++){
+        if(party[i]->remainingExtraTurn > 0
+            && !party[i]->oneMore
+            && !party[i]->isAdditionalTurn){
             party[i]->oneMore = true;
             party[i]->remainingExtraTurn--;
         }
     }
 
-    // ActionPoints をリセットして次のターンへ
-    // ※ 味方のTurnUnitを探してリセット
+    printf("[debug] 12: AP リセット\n");
     ap.ActionPoint_reset_byCharacter(c);
     ap.ActionPoints_plus();
     ap.ActionValue_calc();
 
-    // 敵のターンを自動処理して次の味方ターンまで進める
+    printf("[debug] 13: advanceUntilPlayerTurn 呼び出し\n");
     return advanceUntilPlayerTurn();
 }
 
