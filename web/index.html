@@ -144,6 +144,31 @@
             z-index: 100;
         }
 
+        .turn-list{
+            position: absolute;
+            top: 60px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 10px;
+            border: 1px solid #e0b84a;
+            width: 150px;
+        }
+
+        #turn-order-list {
+            list-style: none; /* 点を消す */
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column; /* 上から下に並べる */
+            gap: 5px;               /* キャラごとの隙間 */
+        }
+
+        .turn-item {
+            padding: 5px;
+            border-bottom: 1px solid #444;
+        }
+
 
     </style>
 </head>
@@ -212,6 +237,12 @@
     <!-- ★ここに追加：左上の行動中キャラ表示エリア -->
     <div id="current-action-unit" class="action-display">
         現在行動中: <span id="active-char-name">なし</span>
+    </div>
+
+    <div id="turn-order-container" class="turn-list">
+        <h3>行動準</h3>
+        <ul id="turn-order-list"></ul>
+        </ul>
     </div>
 
     <div id="result-msg"></div>

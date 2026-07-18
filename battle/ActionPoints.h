@@ -39,6 +39,7 @@ public:
     void ActionPoints_again(Character* c);
 
     TurnUnit* getNext();
+    std::vector<TurnUnit>& getUnit();
 
     void ActionPoint_reset(TurnUnit* unit);   
 

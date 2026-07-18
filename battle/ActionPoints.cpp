@@ -110,6 +110,10 @@ TurnUnit* ActionPoints::getNext(){
     return nullptr;
 }
 
+std::vector<TurnUnit>& ActionPoints::getUnit(){
+    return units;
+}
+
 void ActionPoints::ActionPoint_reset(TurnUnit* unit){
     if(unit == nullptr) return;
     unit->ActionPoints = 0;
