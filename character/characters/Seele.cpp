@@ -392,9 +392,51 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
 
 
 
-void Seele::useSkillByAttack(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
-if(canFollowUp && target.status.CurrentHp != 0){
-        printf("[%s] スキル:追加攻撃\n", name.c_str());
+void Seele::useSkillByAttack(std::vector<Enemy*>& target, std::vector<Enemy*>& enemies,
+     std::vector<Character*>& party, int select)
+{
+    Enemy* minEnemy = target[0];
+    Enemy* maxEnemy = target[0];
+    int min = target[0]->status.CurrentHp;
+    int max = target[0]->status.CurrentHp;
+    for(int i = 1; i < target.size(); i++){
+        min = std::min(min, target[i]->status.CurrentHp);
+        max = std::max(max, target[i]->status.CurrentHp);
+        
+        if(min == enemies[i]->status.CurrentHp) minEnemy = target[i];
+        if(max == enemies[i]->status.CurrentHp) maxEnemy = target[i];
+    }
+
+    bool allDead = true;
+    for(auto& e : target) {
+        if(e->status.CurrentHp > 0) { allDead = false; break; }
+    }
+
+    if(allDead){
+        Enemy* subTarget = nullptr;
+        int minSubHp = 999999;
+        for(Enemy* e : enemies){
+            bool inTarget = false;
+            for(Enemy* t : target) {if(e == t) inTarget = true;}
+
+            if(!inTarget && e->status.CurrentHp > 0 && e->status.CurrentHp < minSubHp){
+                minSubHp = e->status.CurrentHp;
+                subTarget = e;
+            }
+        }
+        if(subTarget) useSkillByAttackZero(*subTarget, enemies, party, select);
+    } else{
+        useSkillByAttackMin(*minEnemy, enemies, party, select);
+    }
+
+}
+
+
+
+void Seele::useSkillByAttackMin(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
+    if(!canFollowUp) {printf("[useSkillByAttackMin] return"); return;}
+
+    printf("[%s] スキル:追加攻撃\n", name.c_str());
     addSpeedBoostBySkill();
     if(path == lightCone->path) lightCone->onSkill(this, enemies);
 
@@ -452,28 +494,22 @@ if(canFollowUp && target.status.CurrentHp != 0){
         }
         
     }
-        
-    canFollowUp = false;//フラグを下げる
-}else{
-    
-    isZouhukuBuff();//昇格４
-    addSpeedBoostBySkill();
-    Enemy* minEnemy = enemies[0];
-    int min = enemies[0]->status.CurrentHp;
-    for(int i = 1; i < enemies.size(); i++){
-        min = std::min(min, enemies[i]->status.CurrentHp);
-        
-        if(min == enemies[i]->status.CurrentHp) minEnemy = enemies[i];
-    }
+}
 
-      printf("[%s] スキル:追加攻撃\n", name.c_str());
+void Seele::useSkillByAttackZero(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
+    if(!canFollowUp) {printf("[useSkillByAttackZero] return"); return;}
+    printf("[%s] スキル:追加攻撃\n", name.c_str());
+    addSpeedBoostBySkill();
     
+    if(path == lightCone->path) lightCone->onSkill(this, enemies);
 
     Damage d;
     
     //スキルダメージ(単体攻撃)
     //全体攻撃はBattleManagerからenemyリストを渡す設計に
     //変更することもできる
+
+    int dmg_total = 0;
 
     int dmg = d.Damage_calc(
         d.BaseDmg_calc(status.RealAtk, SkillTrajectoryTable(), 0),
@@ -489,7 +525,6 @@ if(canFollowUp && target.status.CurrentHp != 0){
 
     target.takeDamage(dmg, ELEMENT_QUANTUM, id);
 
-
     if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
@@ -502,26 +537,25 @@ if(canFollowUp && target.status.CurrentHp != 0){
     }
     //=========================================================
 
+        if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
+
     if(!target.isAlive()){
         zouhuku = true;
         WhenKillEnemyBuff();
         if(path == lightCone->path){
             lightCone->onKill(this, enemies);   // ← LightConeに追加
         }
-        //追加ターン
-         if(!additionalTurnFlag) {
+        if(!additionalTurnFlag) {
             additionalTurnFlag = true;
             isGiftTrajectory();//天賦
+            isZouhukuBuff();//昇格４
             additionalTurn();
         }else{
             additionalTurn();
         }
-    }
-    canFollowUp = false;//フラグを下げる
-    isZouhukuBuff();//昇格４
-}
-}
-
+        
+    }    
+} 
 
 
 
@@ -591,10 +625,13 @@ void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector
 }
 
 
-void Seele::onTurnEnd(Enemy& target, std::vector<Enemy*>& enemies,  std::vector<Character*>& party, int select){
-    if(target.status.CurrentHp < (target.status.MaxHp * 0.50f)){
-        canFollowUp =true;
-        useSkillByAttack(target, enemies, party, select);
+void Seele::onTurnEnd(std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
+    if(!canFollowUp) return;
+    for(auto target : enemies){
+        if(target->status.CurrentHp < (target->status.MaxHp * 0.50f)){
+            canFollowUp =true;
+            useSkillByAttack(*target, enemies, party, select);
+        }
     }
 }
 

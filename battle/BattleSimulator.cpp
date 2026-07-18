@@ -85,7 +85,21 @@ std::vector<Enemy*> BattleSimulator::getAdjacentTargets(Enemy* e,
     return targets;
 }
 
-std::vector<Enemy*> returnTarget(Character* c, int input, int selectEnemy, 
+//通常攻撃とスキルによる攻撃を受ける敵の配列　ultは別
+std::vector<Enemy*> BattleSimulator::returnTarget(Character* c, int input, int selectEnemy, 
     std::vector<Enemy*>& enemies, std::vector<Character*>& party){
-    if()
+    std::vector<Enemy*> targetEnemies;
+    if(c->id == JsonLoader::nameToId("Seele") && input == 'q'){
+        targetEnemies.push_back(enemies[selectEnemy]);
+        return targetEnemies;
+    }else if(c->id == JsonLoader::nameToId("Seele") && input == 'e'){
+        targetEnemies.push_back(enemies[selectEnemy]);
+        return targetEnemies;
+    }else if(c->id == JsonLoader::nameToId("Himeko") && input == 'q'){
+        targetEnemies.push_back(enemies[selectEnemy]);
+        return targetEnemies;
+    }else if(c->id == JsonLoader::nameToId("Seele") && input == 'e'){
+        targetEnemies = getAdjacentTargets(enemies[selectEnemy], enemies, selectEnemy);
+        return targetEnemies;
+    }
 }
