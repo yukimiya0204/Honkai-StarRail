@@ -18,7 +18,7 @@ public:
     void useSkillByAttackZero(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select);
     void useSkillByAttackMin(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select);
     void useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select)     override;
-    void onTurnStart(Enemy& target, std::vector<Enemy*>& enemies,  std::vector<Character*>& party, int select) override;
+    //void onTurnStart(Enemy& target, std::vector<Enemy*>& enemies,  std::vector<Character*>& party, int select) override;
     void onTurnEnd(std::vector<Enemy*>& targets, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select) override;
 
     void takeDamage(int dmg) override;
