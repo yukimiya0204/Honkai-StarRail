@@ -402,15 +402,16 @@ int doBasicAttack(int charIndex, int enemyIndex){
             && !party[i]->oneMore
             && !party[i]->isAdditionalTurn){
             party[i]->oneMore = true;
+            printf("[debug] 9-1 oneMoreを立てる remain = %d", party[i]->remainingExtraTurn);
         }
 
         if(party[i]->oneMore && party[i]->remainingExtraTurn > 0){
-            printf("[debug] 9: 再行動 i=%d\n", i);
+            printf("[debug] 9-2: 再行動 i=%d\n", i);
             party[i]->oneMore = false;
             party[i]->isAdditionalTurn = true;
-            printf("[debug] 9-1: remainingExtraTurn = %d\n", party[i]->remainingExtraTurn);
+            printf("[debug] 9-3: remainingExtraTurn = %d\n", party[i]->remainingExtraTurn);
             party[i]->remainingExtraTurn--;
-            printf("[debug] 9-2: remainingExtraTurn = %d\n", party[i]->remainingExtraTurn);
+            printf("[debug] 9-4: remainingExtraTurn = %d\n", party[i]->remainingExtraTurn);
             ap.ActionPoints_again(party[i]);
             return advanceUntilPlayerTurn();
         }
