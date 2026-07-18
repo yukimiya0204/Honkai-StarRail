@@ -401,7 +401,9 @@ int doBasicAttack(int charIndex, int enemyIndex){
             printf("[debug] 9: 再行動 i=%d\n", i);
             party[i]->oneMore = false;
             party[i]->isAdditionalTurn = true;
+            printf("[debug] 9-1: remainingExtraTurn = %d\n", party[i]->remainingExtraTurn);
             party[i]->remainingExtraTurn--;
+            printf("[debug] 9-2: remainingExtraTurn = %d\n", party[i]->remainingExtraTurn);
             ap.ActionPoints_again(party[i]);
             return advanceUntilPlayerTurn();
         }
