@@ -193,61 +193,271 @@ void Enemy::tickBuffsOwnTurn(){
 // バフ効果をstatusに適用
 void Enemy::applyBuffEffect(const BuffEntry& buff){
     switch(buff.type){
-        case BUFF_ATK_UP:
-            status.AtkBoost += buff.value; break;
-        case BUFF_BASIC_DMG_UP:
-            status.Basic_DMG_Boost += buff.value; break;
-        case BUFF_SKILL_DMG_UP:
-            status.Skill_DMG_Boost += buff.value; break;
-        case BUFF_ULT_DMG_UP:
-            status.Ult_DMG_Boost += buff.value; break;
+     //======基礎ステータス======
+        case BUFF_HP_UP: status.HpBoost += buff.value; break;
+        case BUFF_ATK_UP: status.AtkBoost += buff.value; break;
+        case BUFF_DEF_UP: status.DefBoost += buff.value; break;
+        case BUFF_SPD_UP: status.SpdBoost += buff.value; break;
+        case DEBUFF_HP_DOWN: status.HpBoost -= buff.value; break;
+        case DEBUFF_ATK_DOWN: status.AtkBoost -= buff.value; break;
+        case DEBUFF_DEF_DOWN: status.DefBoost -= buff.value; break;
+        case DEBUFF_SPD_DOWN: status.SpdBoost -= buff.value; break;
+
+        //=======会心============
+        case BUFF_CRIT_RATE_UP: status.CritRate += buff.value; break;
+        case BUFF_CRIT_DMG_UP: status.CritDmg += buff.value; break;
+        case DEBUFF_CRIT_RATE_DOWN: status.CritRate -= buff.value; break;
+        case DEBUFF_CRIT_DMG_DOWN: status.CritDmg -= buff.value; break;
+
+        //=====属性与ダメージ=====
+        case BUFF_PHYSICAL_DMG_UP: status.Physical_DMG_Boost += buff.value; break;
+        case BUFF_FIRE_DMG_UP: status.Fire_DMG_Boost += buff.value; break;
+        case BUFF_ICE_DMG_UP: status.Ice_DMG_Boost += buff.value; break;
+        case BUFF_LIGHTNING_DMG_UP: status.Lightning_DMG_Boost += buff.value; break;
+        case BUFF_WIND_DMG_UP: status.Wind_DMG_Boost += buff.value; break;
+        case BUFF_QUANTUM_DMG_UP: status.Quantum_DMG_Boost += buff.value; break;
+        case BUFF_IMAGINARY_DMG_UP: status.Imaginary_DMG_Boost += buff.value; break;
+        case BUFF_ELEMENT_DMG_ALL_UP:
+            status.Physical_DMG_Boost += buff.value;
+            status.Fire_DMG_Boost += buff.value;
+            status.Ice_DMG_Boost += buff.value;
+            status.Lightning_DMG_Boost += buff.value;
+            status.Wind_DMG_Boost += buff.value;
+            status.Quantum_DMG_Boost += buff.value;
+            status.Imaginary_DMG_Boost += buff.value;
+            break;  
+        case DEBUFF_PHYSICAL_DMG_DOWN: status.Physical_DMG_Boost -= buff.value; break;
+        case DEBUFF_FIRE_DMG_DOWN: status.Fire_DMG_Boost -= buff.value; break;
+        case DEBUFF_ICE_DMG_DOWN: status.Ice_DMG_Boost -= buff.value; break;
+        case DEBUFF_LIGHTNING_DMG_DOWN: status.Lightning_DMG_Boost -= buff.value; break;
+        case DEBUFF_WIND_DMG_DOWN: status.Wind_DMG_Boost -= buff.value; break;
+        case DEBUFF_QUANTUM_DMG_DOWN: status.Quantum_DMG_Boost -= buff.value; break;
+        case DEBUFF_IMAGINARY_DMG_DOWN: status.Imaginary_DMG_Boost -= buff.value; break;
+        case DEBUFF_ELEMENT_DMG_ALL_DOWN:
+            status.Physical_DMG_Boost -= buff.value;
+            status.Fire_DMG_Boost -= buff.value;
+            status.Ice_DMG_Boost -= buff.value;
+            status.Lightning_DMG_Boost -= buff.value;
+            status.Wind_DMG_Boost -= buff.value;
+            status.Quantum_DMG_Boost -= buff.value;
+            status.Imaginary_DMG_Boost -= buff.value;
+            break;
+        //=====その他の与ダメージ=====
+        case BUFF_BASIC_DMG_UP: status.Basic_DMG_Boost += buff.value; break;
+        case BUFF_SKILL_DMG_UP: status.Skill_DMG_Boost += buff.value; break;
+        case BUFF_ULT_DMG_UP: status.Ult_DMG_Boost += buff.value; break;
         case BUFF_DMG_ALL_UP:
             status.Basic_DMG_Boost += buff.value;
             status.Skill_DMG_Boost += buff.value;
-            status.Ult_DMG_Boost += buff.value;
-            break;
-        // デバフ
-        case DEBUFF_ATK_DOWN:
-            status.AtkBoost -= buff.value; break;
-        case DEBUFF_DEF_DOWN:
-            status.DefBoost -= buff.value; break;
-        case DEBUFF_SPD_DOWN:
-            status.SpdBoost -= buff.value; break;
-        case DEBUFF_CRIT_DONW:
-            status.CritRate -= buff.value; break;
-        case DEBUFF_CRITDMG_DONW:
-            status.CritDmg -= buff.value; break;
+            status.Ult_DMG_Boost += buff.value; break;
+        case DEBUFF_BASIC_DMG_DOWN: status.Basic_DMG_Boost -= buff.value; break;
+        case DEBUFF_SKILL_DMG_DOWN: status.Skill_DMG_Boost -= buff.value; break;
+        case DEBUFF_ULT_DMG_DOWN: status.Ult_DMG_Boost -= buff.value; break;
+        case DEBUFF_DMG_ALL_DOWN:
+            status.Basic_DMG_Boost -= buff.value;
+            status.Skill_DMG_Boost -= buff.value;
+            status.Ult_DMG_Boost -= buff.value; break;
+
+        //=====防御関連=====
+        case BUFF_DEF_IGNORE_UP: status.def_Ignore += buff.value; break;
+
+        //=====属性耐性貫通=====
+        case BUFF_PHYSICAL_RES_BOOST: status.Physical_RES_Boost += buff.value; break;
+        case BUFF_FIRE_RES_BOOST: status.Fire_RES_Boost += buff.value; break;
+        case BUFF_ICE_RES_BOOST: status.Ice_RES_Boost += buff.value; break;
+        case BUFF_LIGHTNING_RES_BOOST: status.Lightning_RES_Boost += buff.value; break;
+        case BUFF_WIND_RES_BOOST: status.Wind_RES_Boost += buff.value; break;
+        case BUFF_QUANTUM_RES_BOOST: status.Quantum_RES_Boost += buff.value; break;
+        case BUFF_IMAGINARY_RES_BOOST: status.Imaginary_RES_Boost += buff.value; break;
+        case DEBUFF_PHYSICAL_RES_BOOST_DOWN: status.Physical_RES_Boost -= buff.value; break;
+        case DEBUFF_FIRE_RES_BOOST_DOWN: status.Fire_RES_Boost -= buff.value; break;
+        case DEBUFF_ICE_RES_BOOST_DOWN: status.Ice_RES_Boost -= buff.value; break;
+        case DEBUFF_LIGHTNING_RES_BOOST_DOWN: status.Lightning_RES_Boost -= buff.value; break;
+        case DEBUFF_WIND_RES_BOOST_DOWN: status.Wind_RES_Boost -= buff.value; break;
+        case DEBUFF_QUANTUM_RES_BOOST_DOWN: status.Quantum_RES_Boost -= buff.value; break;
+        case DEBUFF_IMAGINARY_RES_BOOST_DOWN: status.Imaginary_RES_Boost -= buff.value; break;
+
+        //=====属性耐性=====
+        case BUFF_PHYSICAL_RES_PEN_UP: status.Physical_RES_PEN += buff.value; break;
+        case BUFF_FIRE_RES_PEN_UP: status.Fire_RES_PEN += buff.value; break;
+        case BUFF_ICE_RES_PEN_UP: status.Ice_RES_PEN += buff.value; break;
+        case BUFF_LIGHTNING_RES_PEN_UP: status.Lightning_RES_PEN += buff.value; break;
+        case BUFF_WIND_RES_PEN_UP: status.Wind_RES_PEN += buff.value; break;
+        case BUFF_QUANTUM_RES_PEN_UP: status.Quantum_RES_PEN += buff.value; break;
+        case BUFF_IMAGINARY_RES_PEN_UP: status.Imaginary_RES_PEN += buff.value; break;
+        case DEBUFF_PHYSICAL_RES_PEN_DOWN: status.Physical_RES_PEN -= buff.value; break;
+        case DEBUFF_FIRE_RES_PEN_DOWN: status.Fire_RES_PEN -= buff.value; break;
+        case DEBUFF_ICE_RES_PEN_DOWN: status.Ice_RES_PEN -= buff.value; break;
+        case DEBUFF_LIGHTNING_RES_PEN_DOWN: status.Lightning_RES_PEN -= buff.value; break;
+        case DEBUFF_WIND_RES_PEN_DOWN: status.Wind_RES_PEN -= buff.value; break;
+        case DEBUFF_QUANTUM_RES_PEN_DOWN: status.Quantum_RES_PEN -= buff.value; break;
+        case DEBUFF_IMAGINARY_RES_PEN_DOWN: status.Imaginary_RES_PEN -= buff.value; break;
+
+        //=====属性被ダメージ=====
+        case BUFF_PHYSICAL_DMG_TAKEN_UP: status.Physical_DMG_Taken += buff.value; break;
+        case BUFF_FIRE_DMG_TAKEN_UP: status.Fire_DMG_Taken += buff.value; break;
+        case BUFF_ICE_DMG_TAKEN_UP: status.Ice_DMG_Taken += buff.value; break;
+        case BUFF_LIGHTNING_DMG_TAKEN_UP: status.Lightning_DMG_Taken += buff.value; break;
+        case BUFF_WIND_DMG_TAKEN_UP: status.Wind_DMG_Taken += buff.value; break;
+        case BUFF_QUANTUM_DMG_TAKEN_UP: status.Quantum_DMG_Taken += buff.value; break;
+        case BUFF_IMAGINARY_DMG_TAKEN_UP: status.Imaginary_DMG_Taken += buff.value; break;
+        case DEBUFF_PHYSICAL_DMG_TAKEN_DOWN: status.Physical_DMG_Taken -= buff.value; break;
+        case DEBUFF_FIRE_DMG_TAKEN_DOWN: status.Fire_DMG_Taken -= buff.value; break;
+        case DEBUFF_ICE_DMG_TAKEN_DOWN: status.Ice_DMG_Taken -= buff.value; break;
+        case DEBUFF_LIGHTNING_DMG_TAKEN_DOWN: status.Lightning_DMG_Taken -= buff.value; break;
+        case DEBUFF_WIND_DMG_TAKEN_DOWN: status.Wind_DMG_Taken -= buff.value; break;
+        case DEBUFF_QUANTUM_DMG_TAKEN_DOWN: status.Quantum_DMG_Taken -= buff.value; break;
+        case DEBUFF_IMAGINARY_DMG_TAKEN_DOWN: status.Imaginary_DMG_Taken -= buff.value; break;
+
+        //=====その他の被ダメージ=====
+        case BUFF_BASIC_DMG_TAKEN_UP: status.Basic_DMG_Taken += buff.value; break;
+        case BUFF_SKILL_DMG_TAKEN_UP: status.Skill_DMG_Taken += buff.value; break;
+        case BUFF_ULT_DMG_TAKEN_UP: status.Ult_DMG_Taken += buff.value; break;
+        case BUFF_FOLLOW_DMG_TAKEN_UP: status.Follow_DMG_Taken += buff.value; break;
+        case BUFF_DOT_DMG_TAKEN_UP: status.Dot_DMG_Taken += buff.value; break;
+        case BUFF_ADDITIONAL_DMG_TAKEN_UP: status.Additional_DMG_Taken += buff.value; break;
+        case DEBUFF_BASIC_DMG_TAKEN_DOWN: status.Basic_DMG_Taken -= buff.value; break;
+        case DEBUFF_SKILL_DMG_TAKEN_DOWN: status.Skill_DMG_Taken -= buff.value; break;
+        case DEBUFF_ULT_DMG_TAKEN_DOWN: status.Ult_DMG_Taken -= buff.value; break;
+        case DEBUFF_FOLLOW_DMG_TAKEN_DOWN: status.Follow_DMG_Taken -= buff.value; break;
+        case DEBUFF_DOT_DMG_TAKEN_DOWN: status.Dot_DMG_Taken -= buff.value; break;
+        case DEBUFF_ADDITIONAL_DMG_TAKEN_DOWN: status.Additional_DMG_Taken -= buff.value; break;
         default: break;
     }
 }
 
 // バフ効果をstatusから取り除く
 void Enemy::removeBuffEffect(const BuffEntry& buff){
-    switch(buff.type){
-        case BUFF_ATK_UP:
-            status.AtkBoost -= buff.value; break;
-        case BUFF_BASIC_DMG_UP:
-            status.Basic_DMG_Boost -= buff.value; break;
-        case BUFF_SKILL_DMG_UP:
-            status.Skill_DMG_Boost -= buff.value; break;
-        case BUFF_ULT_DMG_UP:
-            status.Ult_DMG_Boost -= buff.value; break;
+   switch(buff.type){
+       //======基礎ステータス======
+        case BUFF_HP_UP: status.HpBoost -= buff.value; break;
+        case BUFF_ATK_UP: status.AtkBoost -= buff.value; break;
+        case BUFF_DEF_UP: status.DefBoost -= buff.value; break;
+        case BUFF_SPD_UP: status.SpdBoost -= buff.value; break;
+        case DEBUFF_HP_DOWN: status.HpBoost += buff.value; break;
+        case DEBUFF_ATK_DOWN: status.AtkBoost += buff.value; break;
+        case DEBUFF_DEF_DOWN: status.DefBoost += buff.value; break;
+        case DEBUFF_SPD_DOWN: status.SpdBoost += buff.value; break;
+
+        //=======会心============
+        case BUFF_CRIT_RATE_UP: status.CritRate -= buff.value; break;
+        case BUFF_CRIT_DMG_UP: status.CritDmg -= buff.value; break;
+        case DEBUFF_CRIT_RATE_DOWN: status.CritRate += buff.value; break;
+        case DEBUFF_CRIT_DMG_DOWN: status.CritDmg += buff.value; break;
+
+        //=====属性与ダメージ=====
+        case BUFF_PHYSICAL_DMG_UP: status.Physical_DMG_Boost -= buff.value; break;
+        case BUFF_FIRE_DMG_UP: status.Fire_DMG_Boost -= buff.value; break;
+        case BUFF_ICE_DMG_UP: status.Ice_DMG_Boost -= buff.value; break;
+        case BUFF_LIGHTNING_DMG_UP: status.Lightning_DMG_Boost -= buff.value; break;
+        case BUFF_WIND_DMG_UP: status.Wind_DMG_Boost -= buff.value; break;
+        case BUFF_QUANTUM_DMG_UP: status.Quantum_DMG_Boost -= buff.value; break;
+        case BUFF_IMAGINARY_DMG_UP: status.Imaginary_DMG_Boost -= buff.value; break;
+        case BUFF_ELEMENT_DMG_ALL_UP:
+            status.Physical_DMG_Boost -= buff.value;
+            status.Fire_DMG_Boost -= buff.value;
+            status.Ice_DMG_Boost -= buff.value;
+            status.Lightning_DMG_Boost -= buff.value;
+            status.Wind_DMG_Boost -= buff.value;
+            status.Quantum_DMG_Boost -= buff.value;
+            status.Imaginary_DMG_Boost -= buff.value;
+            break;
+        case DEBUFF_PHYSICAL_DMG_DOWN: status.Physical_DMG_Boost += buff.value; break;
+        case DEBUFF_FIRE_DMG_DOWN: status.Fire_DMG_Boost += buff.value; break;
+        case DEBUFF_ICE_DMG_DOWN: status.Ice_DMG_Boost += buff.value; break;
+        case DEBUFF_LIGHTNING_DMG_DOWN: status.Lightning_DMG_Boost += buff.value; break;
+        case DEBUFF_WIND_DMG_DOWN: status.Wind_DMG_Boost += buff.value; break;
+        case DEBUFF_QUANTUM_DMG_DOWN: status.Quantum_DMG_Boost += buff.value; break;
+        case DEBUFF_IMAGINARY_DMG_DOWN: status.Imaginary_DMG_Boost += buff.value; break;
+        case DEBUFF_ELEMENT_DMG_ALL_DOWN:
+            status.Physical_DMG_Boost += buff.value;
+            status.Fire_DMG_Boost += buff.value;
+            status.Ice_DMG_Boost += buff.value;
+            status.Lightning_DMG_Boost += buff.value;
+            status.Wind_DMG_Boost += buff.value;
+            status.Quantum_DMG_Boost += buff.value;
+            status.Imaginary_DMG_Boost += buff.value;
+            break;
+        //=====その他の与ダメージ=====
+        case BUFF_BASIC_DMG_UP: status.Basic_DMG_Boost -= buff.value; break;
+        case BUFF_SKILL_DMG_UP: status.Skill_DMG_Boost -= buff.value; break;
+        case BUFF_ULT_DMG_UP: status.Ult_DMG_Boost -= buff.value; break;
         case BUFF_DMG_ALL_UP:
             status.Basic_DMG_Boost -= buff.value;
             status.Skill_DMG_Boost -= buff.value;
-            status.Ult_DMG_Boost -= buff.value;
-            break;
-        //デバフ
-        case DEBUFF_ATK_DOWN:
-            status.AtkBoost += buff.value; break;
-        case DEBUFF_DEF_DOWN:
-            status.DefBoost += buff.value; break;
-        case DEBUFF_SPD_DOWN:
-            status.SpdBoost += buff.value; break;
-        case DEBUFF_CRIT_DONW:
-            status.CritRate += buff.value; break;
-        case DEBUFF_CRITDMG_DONW:
-            status.CritDmg += buff.value; break;
+            status.Ult_DMG_Boost -= buff.value; break;
+        case DEBUFF_BASIC_DMG_DOWN: status.Basic_DMG_Boost += buff.value; break;
+        case DEBUFF_SKILL_DMG_DOWN: status.Skill_DMG_Boost += buff.value; break;
+        case DEBUFF_ULT_DMG_DOWN: status.Ult_DMG_Boost += buff.value; break;
+        case DEBUFF_DMG_ALL_DOWN:
+            status.Basic_DMG_Boost += buff.value;
+            status.Skill_DMG_Boost += buff.value;
+            status.Ult_DMG_Boost += buff.value; break;
+
+        //=====防御関連=====
+        case BUFF_DEF_IGNORE_UP: status.def_Ignore -= buff.value; break;
+
+        //=====属性耐性貫通=====
+        case BUFF_PHYSICAL_RES_BOOST: status.Physical_RES_Boost -= buff.value; break;
+        case BUFF_FIRE_RES_BOOST: status.Fire_RES_Boost -= buff.value; break;
+        case BUFF_ICE_RES_BOOST: status.Ice_RES_Boost -= buff.value; break;
+        case BUFF_LIGHTNING_RES_BOOST: status.Lightning_RES_Boost -= buff.value; break;
+        case BUFF_WIND_RES_BOOST: status.Wind_RES_Boost -= buff.value; break;
+        case BUFF_QUANTUM_RES_BOOST: status.Quantum_RES_Boost -= buff.value; break;
+        case BUFF_IMAGINARY_RES_BOOST: status.Imaginary_RES_Boost -= buff.value; break;
+        case DEBUFF_PHYSICAL_RES_BOOST_DOWN: status.Physical_RES_Boost += buff.value; break;
+        case DEBUFF_FIRE_RES_BOOST_DOWN: status.Fire_RES_Boost += buff.value; break;
+        case DEBUFF_ICE_RES_BOOST_DOWN: status.Ice_RES_Boost += buff.value; break;
+        case DEBUFF_LIGHTNING_RES_BOOST_DOWN: status.Lightning_RES_Boost += buff.value; break;
+        case DEBUFF_WIND_RES_BOOST_DOWN: status.Wind_RES_Boost += buff.value; break;
+        case DEBUFF_QUANTUM_RES_BOOST_DOWN: status.Quantum_RES_Boost += buff.value; break;
+        case DEBUFF_IMAGINARY_RES_BOOST_DOWN: status.Imaginary_RES_Boost += buff.value; break;
+
+        //=====属性耐性=====
+        case BUFF_PHYSICAL_RES_PEN_UP: status.Physical_RES_PEN -= buff.value; break;
+        case BUFF_FIRE_RES_PEN_UP: status.Fire_RES_PEN -= buff.value; break;
+        case BUFF_ICE_RES_PEN_UP: status.Ice_RES_PEN -= buff.value; break;
+        case BUFF_LIGHTNING_RES_PEN_UP: status.Lightning_RES_PEN -= buff.value; break;
+        case BUFF_WIND_RES_PEN_UP: status.Wind_RES_PEN -= buff.value; break;
+        case BUFF_QUANTUM_RES_PEN_UP: status.Quantum_RES_PEN -= buff.value; break;
+        case BUFF_IMAGINARY_RES_PEN_UP: status.Imaginary_RES_PEN -= buff.value; break;
+        case DEBUFF_PHYSICAL_RES_PEN_DOWN: status.Physical_RES_PEN += buff.value; break;
+        case DEBUFF_FIRE_RES_PEN_DOWN: status.Fire_RES_PEN += buff.value; break;
+        case DEBUFF_ICE_RES_PEN_DOWN: status.Ice_RES_PEN += buff.value; break;
+        case DEBUFF_LIGHTNING_RES_PEN_DOWN: status.Lightning_RES_PEN += buff.value; break;
+        case DEBUFF_WIND_RES_PEN_DOWN: status.Wind_RES_PEN += buff.value; break;
+        case DEBUFF_QUANTUM_RES_PEN_DOWN: status.Quantum_RES_PEN += buff.value; break;
+        case DEBUFF_IMAGINARY_RES_PEN_DOWN: status.Imaginary_RES_PEN += buff.value; break;
+
+        //=====属性被ダメージ=====
+        case BUFF_PHYSICAL_DMG_TAKEN_UP: status.Physical_DMG_Taken -= buff.value; break;
+        case BUFF_FIRE_DMG_TAKEN_UP: status.Fire_DMG_Taken -= buff.value; break;
+        case BUFF_ICE_DMG_TAKEN_UP: status.Ice_DMG_Taken -= buff.value; break;
+        case BUFF_LIGHTNING_DMG_TAKEN_UP: status.Lightning_DMG_Taken -= buff.value; break;
+        case BUFF_WIND_DMG_TAKEN_UP: status.Wind_DMG_Taken -= buff.value; break;
+        case BUFF_QUANTUM_DMG_TAKEN_UP: status.Quantum_DMG_Taken -= buff.value; break;
+        case BUFF_IMAGINARY_DMG_TAKEN_UP: status.Imaginary_DMG_Taken -= buff.value; break;
+        case DEBUFF_PHYSICAL_DMG_TAKEN_DOWN: status.Physical_DMG_Taken += buff.value; break;
+        case DEBUFF_FIRE_DMG_TAKEN_DOWN: status.Fire_DMG_Taken += buff.value; break;
+        case DEBUFF_ICE_DMG_TAKEN_DOWN: status.Ice_DMG_Taken += buff.value; break;
+        case DEBUFF_LIGHTNING_DMG_TAKEN_DOWN: status.Lightning_DMG_Taken += buff.value; break;
+        case DEBUFF_WIND_DMG_TAKEN_DOWN: status.Wind_DMG_Taken += buff.value; break;
+        case DEBUFF_QUANTUM_DMG_TAKEN_DOWN: status.Quantum_DMG_Taken += buff.value; break;
+        case DEBUFF_IMAGINARY_DMG_TAKEN_DOWN: status.Imaginary_DMG_Taken += buff.value; break;
+
+        //=====その他の被ダメージ=====
+        case BUFF_BASIC_DMG_TAKEN_UP: status.Basic_DMG_Taken -= buff.value; break;
+        case BUFF_SKILL_DMG_TAKEN_UP: status.Skill_DMG_Taken -= buff.value; break;
+        case BUFF_ULT_DMG_TAKEN_UP: status.Ult_DMG_Taken -= buff.value; break;
+        case BUFF_FOLLOW_DMG_TAKEN_UP: status.Follow_DMG_Taken -= buff.value; break;
+        case BUFF_DOT_DMG_TAKEN_UP: status.Dot_DMG_Taken -= buff.value; break;
+        case BUFF_ADDITIONAL_DMG_TAKEN_UP: status.Additional_DMG_Taken -= buff.value; break;
+        case DEBUFF_BASIC_DMG_TAKEN_DOWN: status.Basic_DMG_Taken += buff.value; break;
+        case DEBUFF_SKILL_DMG_TAKEN_DOWN: status.Skill_DMG_Taken += buff.value; break;
+        case DEBUFF_ULT_DMG_TAKEN_DOWN: status.Ult_DMG_Taken += buff.value; break;
+        case DEBUFF_FOLLOW_DMG_TAKEN_DOWN: status.Follow_DMG_Taken += buff.value; break;
+        case DEBUFF_DOT_DMG_TAKEN_DOWN: status.Dot_DMG_Taken += buff.value; break;
+        case DEBUFF_ADDITIONAL_DMG_TAKEN_DOWN: status.Additional_DMG_Taken += buff.value; break;
         default: break;
     }
 }
