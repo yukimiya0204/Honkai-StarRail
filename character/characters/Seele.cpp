@@ -156,17 +156,11 @@ void Seele::isGiftTrajectory()  {
 
 //追加ターンを呼ぶ main関数からか、BattleSimulatorかは謎 一旦BattleSimulator.cppから
 void Seele::additionalTurn(){
-    remainingExtraTurn++;
+    
     if(additionalTurnFlag && !oneMore){
         oneMore = true;
+        remainingExtraTurn++;
         printf("[additionalTurn]現在のremainingExtraTurnのスタック%d\n", remainingExtraTurn);
-    }else{
-        if(remainingExtraTurn--){
-            printf("[debug] additionalTurn remainingExtraTurnがマイナス = %d\n", remainingExtraTurn);
-            remainingExtraTurn = 0;
-            printf("[debug] additionalTurn remainingExtraTurnを丸めた = %d\n", remainingExtraTurn);
-        }
-
     }
 }
 
@@ -547,14 +541,11 @@ void Seele::useSkillByAttackMin(Enemy& target, std::vector<Enemy*>& enemies, std
         if(path == lightCone->path){
             lightCone->onKill(this, enemies);   // ← LightConeに追加
         }
-        if(!additionalTurnFlag) {
-            additionalTurnFlag = true;
-            isGiftTrajectory();//天賦
-            isZouhukuBuff();//昇格４
-            additionalTurn();
-        }else{
-            additionalTurn();
-        }
+        isGiftTrajectory();//天賦
+        isZouhukuBuff();//昇格４
+        additionalTurn();
+        remainingExtraTurn++;
+        printf("[debug] : useSkillByAttackZero remainingExtraTurn = %d\n", remainingExtraTurn);
         
     }
 }
@@ -608,15 +599,11 @@ void Seele::useSkillByAttackZero(Enemy& target, std::vector<Enemy*>& enemies, st
         if(path == lightCone->path){
             lightCone->onKill(this, enemies);   // ← LightConeに追加
         }
-        if(!additionalTurnFlag) {
-            additionalTurnFlag = true;
-            isGiftTrajectory();//天賦
-            isZouhukuBuff();//昇格４
-            additionalTurn();
-        }else{
-            additionalTurn();
-        }
-        
+       
+        isGiftTrajectory();//天賦
+        isZouhukuBuff();//昇格４
+        additionalTurn();
+         printf("[debug] : useSkillByAttackZero remainingExtraTurn = %d\n", remainingExtraTurn);
     }    
 } 
 
