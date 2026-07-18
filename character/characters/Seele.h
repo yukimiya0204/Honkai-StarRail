@@ -55,7 +55,7 @@ private:
     int GiftTrajectory;
     bool SecretTrajectory;
 
-    int BasckAttackHitCount;
+    int BasicAttackHitCount;
     int SkillkHitCount;
     int UltHitCount;
 

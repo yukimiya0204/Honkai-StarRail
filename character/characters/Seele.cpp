@@ -34,7 +34,7 @@ Seele::Seele(){
     GiftTrajectory = 6;//1~ 12
     canFollowUp = false;//bool型
 
-    BasckAttackHitCount = 2;
+    BasicAttackHitCount = 2;
     SkillkHitCount      = 4;
     UltHitCount         = 1;
 
@@ -241,10 +241,10 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
 
     int dmg_total = 0;
     
-    for(int i = 0; i < BasckAttackHitCount; i++){
+    for(int i = 0; i < BasicAttackHitCount; i++){
     //ダメージ計算
     int dmg = d.Damage_calc(
-        d.BaseDmg_calc(status.RealAtk,/*通常攻撃ブースト*/BasicTrajectoryTable(), 0),
+        d.BaseDmg_calc(status.RealAtk,/*通常攻撃ブースト*/BasicTrajectoryTable()/BasicAttackHitCount, 0),
         d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Basic_DMG_Boost),
         d.DamageCalc_defMultiplier(target.status.Level,
