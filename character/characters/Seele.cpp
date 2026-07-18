@@ -623,7 +623,7 @@ void Seele::onTurnStart(Enemy& target, std::vector<Enemy*>& enemies, std::vector
 }
 
 void Seele::onTurnEnd(std::vector<Enemy*>& targets, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
-    if(!canFollowUp) return;
+    if(canFollowUp) return;
     for(auto& target : enemies){
         if(target->status.CurrentHp < (target->status.MaxHp * 0.50f)){
             printf("[Seele onTurnEnd] canFollowUp が立った");
