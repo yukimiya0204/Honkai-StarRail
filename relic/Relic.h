@@ -58,3 +58,6 @@ typedef struct{
 Relic Relic_init();
 
 Status Relic_toStatus(const Relic* r, const Status* baseStatus);
+
+void Relic_Debug(int num, Status* s);
+void Relic_PrintStatusDebug(const char* label, const Status& s);
