@@ -397,6 +397,14 @@ int doBasicAttack(int charIndex, int enemyIndex){
 
     // 再行動処理
     for(int i = 0; i < (int)party.size(); i++){
+        
+        if(party[i]->remainingExtraTurn > 0
+            && !party[i]->oneMore
+            && !party[i]->isAdditionalTurn){
+            party[i]->oneMore = true;
+            party[i]->remainingExtraTurn--;
+        }
+
         if(party[i]->oneMore && party[i]->remainingExtraTurn > 0){
             printf("[debug] 9: 再行動 i=%d\n", i);
             party[i]->oneMore = false;
@@ -419,15 +427,6 @@ int doBasicAttack(int charIndex, int enemyIndex){
     }
 
     c->isAdditionalTurn = false;
-
-    for(int i = 0; i < (int)party.size(); i++){
-        if(party[i]->remainingExtraTurn > 0
-            && !party[i]->oneMore
-            && !party[i]->isAdditionalTurn){
-            party[i]->oneMore = true;
-            party[i]->remainingExtraTurn--;
-        }
-    }
 
     printf("[debug] 12: AP リセット\n");
     ap.ActionPoint_reset_byCharacter(c);
