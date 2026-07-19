@@ -17,6 +17,7 @@ float Damage::DamageCalc_defMultiplier(const int target_lv,
 //防御デバフ％はいったん０
 
     printf("[防御デバフ] : %f, [防御無視] : %f\n", def_Debuff, def_Ignore);
+    printf("target_lv = %d player_lv = %d\n", target_lv, player_lv);
     // ゲーム仕様の防御計算式
     int enemydef = (DEF_REDUCTION_BASE + 10.0f * target_lv) * (1.0f - def_Debuff - def_Ignore);
     float defRate = (float)enemydef / ((float)enemydef + DEF_REDUCTION_BASE + 10 * player_lv);
