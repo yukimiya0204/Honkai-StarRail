@@ -24,7 +24,7 @@ SlimeEnemy::SlimeEnemy(){
         buff.sourceId = id;
         buff.duration = -1;
         buff.durationType = DURATION_TYPE_FOREVER;
-        buff.stack = 0;
+        buff.stack = 3;
         buff.value = 0.10f;
         buff.type = BUFF_DMG_MIGRATION_UP;
     buffs.push_back(buff);
