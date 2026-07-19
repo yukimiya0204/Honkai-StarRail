@@ -10,7 +10,7 @@ int CalcBurnDmg(const Status* attacker, Status* defender){
     int finalDmg = d.Sustain_calc(1 * levelStatusTable(attacker->Level - 1), 
         (1 + attacker->BreakEff),
         d.DamageCalc_defMultiplier(defender->Level,
-        attacker->Level, 0.0f, attacker->def_Ignore),
+        attacker->Level, defender->Def,0.0f, attacker->def_Ignore),
         //次は属性耐性係数から
         d.AttributeRes_calc(defender->Fire_RES_Boost, attacker->Fire_RES_PEN),
         d.DMGTaken_calc(attacker->Fire_DMG_Taken, 0.0f),
@@ -25,7 +25,7 @@ int CalcShockDmg(const Status* attacker, Status* defender){
     int finalDmg = d.Sustain_calc(2 * levelStatusTable(attacker->Level - 1), 
         (1 + attacker->BreakEff),
         d.DamageCalc_defMultiplier(defender->Level,
-        attacker->Level, 0.0f, attacker->def_Ignore),
+        attacker->Level, defender->Def, 0.0f, attacker->def_Ignore),
         //次は属性耐性係数から
         d.AttributeRes_calc(defender->Lightning_RES_Boost, attacker->Lightning_RES_PEN),
         d.DMGTaken_calc(attacker->Lightning_DMG_Taken, 0.0f),
@@ -39,7 +39,7 @@ int CalcWindshearDmg(const Status* attacker, const Status* defender, int &stack)
     int finalDmg = d.Sustain_calc(1 * stack * levelStatusTable(attacker->Level - 1), 
         (1 + attacker->BreakEff),
         d.DamageCalc_defMultiplier(defender->Level,
-        attacker->Level, 0.0f, attacker->def_Ignore),
+        attacker->Level, defender->Def, 0.0f, attacker->def_Ignore),
         //次は属性耐性係数から
         d.AttributeRes_calc(defender->Fire_RES_Boost, attacker->Fire_RES_PEN),
         d.DMGTaken_calc(attacker->Fire_DMG_Taken, 0.0f),
@@ -61,7 +61,7 @@ int HimekoSkillBurnDmg(const Status* himeko, const Status* enemy, float value){
     int finalDmg = d.Sustain_calc(himeko->RealAtk * (1.0f + value),//倍率30%　攻撃力 
         (1 + himeko->BreakEff),
         d.DamageCalc_defMultiplier(enemy->Level,
-        himeko->Level, 0.0f, himeko->def_Ignore),
+        himeko->Level, enemy->Def, 0.0f, himeko->def_Ignore),
         //次は属性耐性係数から
         d.AttributeRes_calc(enemy->Fire_RES_Boost, himeko->Fire_RES_PEN),
         d.DMGTaken_calc(himeko->Fire_DMG_Taken, 0.0f),

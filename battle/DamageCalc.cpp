@@ -29,7 +29,7 @@ float Damage::DamageCalc_defMultiplier(const int target_lv,
     printf("[defRate] : %f\n", 1- defRate);
     printf("[debug]  a [defMultiplier] : %f\n", defMultiplier);
     printf("[Def] : %f\n", Def);
-    return defMultiplier;
+    return Def;
 }
 
 //--------------------
