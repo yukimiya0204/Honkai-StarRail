@@ -84,8 +84,9 @@ float Damage::DMGTaken_calc(const float Element_DMGTaken, const float bonus_DMGT
 //DMG減少
 float Damage::DMG_Mitigation_Multiplier(const std::vector<BuffEntry>& buffs){
     float dmg_Mitigation_Multiplier = 1.0f;
+    printf("[DMG_Mitigation_Multiplier] : buff loop : %d\n", buffs.size());
     for(auto& b : buffs){
-        printf("[DMG_Mitigation_Multiplier] : buff loop : %d value : %f\n", buffs.size(), b.value);
+        printf("[DMG_Mitigation_Multiplier] : buff value : %f\n", b.value);
         if(b.type == BUFF_DMG_MIGRATION_UP){
             printf("発見\n");
             dmg_Mitigation_Multiplier *= (1 - b.value);
