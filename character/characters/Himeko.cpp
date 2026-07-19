@@ -195,7 +195,7 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
 
     //ダメージ計算
     int dmg = d.Damage_calc(
-        d.BaseDmg_calc(status.RealAtk, BasicTrajectoryTable(), 0),
+        d.BaseDmg_calc(status.RealAtk, basicTrajectry, 0),
         d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Basic_DMG_Boost),
         d.WeakMultiplier(status.Weaken),

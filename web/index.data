@@ -24,9 +24,9 @@
         "CritDmg"  : 0.50,
         "MaxEP"    : 40.0,
         "AbleEP"   : 40.0,
-        "Fire_DMG_Boost": 0.224,
-        "AtkBoost" : 0.18,
-        "EffectRes": 0.10
+        "Fire_DMG_Boost": 0.032,
+        "AtkBoost" : 0.0,
+        "EffectRes": 0.0
 
     }
 }{
