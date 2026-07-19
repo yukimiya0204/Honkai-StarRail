@@ -8,7 +8,7 @@ public:
     
     //防御補正を計算                                                            //完成
     float DamageCalc_defMultiplier(const int target_lv,
-    const int player_lv, const float def_Debuff, const float def_Ignore);
+    const int attacker_lv, const float Real_Def, const float def_Debuff, const float def_Ignore);
     //会心ダメージを計算                                                        //完成
     float DamageCalc_critMultiplier(float critRate, float critDmg);
     //ダメージ基礎値                                                            // 一旦完成
