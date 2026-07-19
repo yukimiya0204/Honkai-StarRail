@@ -188,8 +188,8 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
     for(int i = 0; i < BasicAttackHitCount; i++){
     float basicTrajectry = 0.0f;
     switch(i){
-        case 0: {basicTrajectry = BasicTrajectoryTable() * 0.40f;  printf("basicTrajectry0%.3f\n", basicTrajectry); break;}
-        case 1: {basicTrajectry = BasicTrajectoryTable() * 0.60f;  printf("basicTrajectry0%.3f\n", basicTrajectry); break;}
+        case 0: {basicTrajectry = BasicTrajectoryTable() * 0.40f;  printf("basicTrajectry%.3f\n", basicTrajectry); break;}
+        case 1: {basicTrajectry = BasicTrajectoryTable() * 0.60f;  printf("basicTrajectry%.3f\n", basicTrajectry); break;}
         default: break;
     }
 
