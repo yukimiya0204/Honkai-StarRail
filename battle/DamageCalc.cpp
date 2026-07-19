@@ -100,7 +100,7 @@ float Damage::DMG_Mitigation_Multiplier(const std::vector<BuffEntry>& buffs){
 //
 //-------------------------
 float Damage::BreakMulti_calc(const float toughness){
-    float breakMulti = toughness ? 1.0f : 0.9f;
+    float breakMulti = toughness ? 0.9f : 1.0f;
     return breakMulti;
 }
 
