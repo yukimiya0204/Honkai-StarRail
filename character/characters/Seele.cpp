@@ -341,23 +341,35 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
     //変更することもできる
 
     int dmg_total = 0;
-    
-    for(int i = 0; i < SkillkHitCount; i++){
 
-    int dmg = d.Damage_calc(
-        d.BaseDmg_calc(status.RealAtk, SkillTrajectoryTable(), 0),
-        d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
-        d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
-        d.WeakMultiplier(status.Weaken),
-        d.DamageCalc_defMultiplier(target.status.Level,
-        status.Level, target.status.Def, 0.0f, status.def_Ignore),
-        d.AttributeRes_calc(target.status.Fire_RES_Boost, status.Fire_RES_PEN),
-        d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
-        d.DMG_Mitigation_Multiplier(buffs),
-        d.BreakMulti_calc(target.status.Toughness),
-        &target.getStatus()
-    );
-    dmg_total += dmg;
+    for(int i = 0; i < SkillkHitCount; i++){
+        float basicTrajectry = 0.0f;
+        switch(i){
+            case 0: {basicTrajectry = SkillTrajectoryTable() * 0.20f;  printf("skillTrajectry0%.3f\n", basicTrajectry); break;}
+            case 1: {basicTrajectry = SkillTrajectoryTable() * 0.10f;  printf("skillTrajectry0%.3f\n", basicTrajectry); break;}
+            case 2: {basicTrajectry = SkillTrajectoryTable() * 0.10f;  printf("skillTrajectry0%.3f\n", basicTrajectry); break;}
+            case 3: {basicTrajectry = SkillTrajectoryTable() * 0.60f;  printf("skillTrajectry0%.3f\n", basicTrajectry); break;}
+            default: break;
+        }
+        
+        for(int i = 0; i < SkillkHitCount; i++){
+
+        int dmg = d.Damage_calc(
+            d.BaseDmg_calc(status.RealAtk, SkillTrajectoryTable(), 0),
+            d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+            d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
+            d.WeakMultiplier(status.Weaken),
+            d.DamageCalc_defMultiplier(target.status.Level,
+            status.Level, target.status.Def, 0.0f, status.def_Ignore),
+            d.AttributeRes_calc(target.status.Fire_RES_Boost, status.Fire_RES_PEN),
+            d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
+            d.DMG_Mitigation_Multiplier(target.buffs),
+            d.BreakMulti_calc(target.status.Toughness),
+            &target.getStatus()
+        );
+
+        dmg_total += dmg;
+        }
     }
     target.takeDamage(dmg_total, ELEMENT_QUANTUM, id);
 

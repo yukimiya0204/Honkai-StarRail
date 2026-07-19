@@ -161,6 +161,9 @@ Status CharacterJson::loadEnemyStatus(const std::string& name) {
     s.Spd           = data.value("Spd",       0);
     s.Toughness     = data.value("toughness", 0);
     s.MaxToughness  = s.Toughness;
+    
+    s.EffectHit     = data.value("EffectHit", 0.0f);
+    s.EffectRes     = data.value("EffectRes", 0.0f);
 
     // 属性耐性
     s.Fire_RES_Boost      = data.value("Fire_RES_Boost", 0.0f);
