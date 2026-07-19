@@ -5,24 +5,27 @@
 class Damage{
 public:
     
-    //防御補正を計算
+    //防御補正を計算                                                            //完成
     float DamageCalc_defMultiplier(const int target_lv,
     const int player_lv, const float def_Debuff, const float def_Ignore);
-    //会心ダメージを計算
+    //会心ダメージを計算                                                        //完成
     float DamageCalc_critMultiplier(float critRate, float critDmg);
-    //ダメージ基礎値
+    //ダメージ基礎値                                                            //
     float BaseDmg_calc(const int referStatus,
          const float trajectoryMagnification, const float AddedDamage);
-    //与ダメージ係数
+
+     //弱体化
+     float WeakMultiplier(const float Weaken);                                 //
+    //与ダメージ係数                                                            //完成
     float DamageCoefficient_calc(const float Element_Percent,
          const float Attack_Added_Percent);
-    //属性耐性係数
+    //属性耐性係数                                                              //
     float AttributeRes_calc(const float trajectoryRes, const float resPenetration);
-    //被ダメージ係数
-    float DMGTaken_calc(const float Element_DMGTaken, const float bonus_DMGTaken);
-    //撃破係数
+    //被ダメージ係数                                                            //完成
+    float DMGTaken_calc( const float Element_DMGTaken, const float bonus_DMGTaken);
+    //撃破係数                                                                  //
     float BreakMulti_calc(const float toughness);
-    //ダメージ計算　簡易版
+    //ダメージ計算　簡易版                                                       //
     int Damage_calc(const float baseDmg, const float critMulti,
          const float dmgCoefficient, const float defMulti,
          const float AttributeRes, const float DMGTaken, const float breakMulti,
