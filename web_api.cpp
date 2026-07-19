@@ -57,26 +57,27 @@ void status_CalcAgain(bool check){
 for(int i = 0; i < party.size(); i++){
     Character* c = party[i]; 
     c->Status_Atk_calc(check);
-    printf("[%s atk] AddedAtkNotGame=%d AddedAtkValue=%d AddedAtkGame=%d AddedAtk=%d Atk=%d\n",
+    /*printf("[%s atk] AddedAtkNotGame=%d AddedAtkValue=%d AddedAtkGame=%d AddedAtk=%d Atk=%d\n",
         c->name.c_str(), 
         c->status.AddedAtkNotGame,
         c->status.AtkValue, 
         c->status.AddedAtkGame, 
         c->status.AddedAtk, 
         c->status.Atk);
+    */
 
     // DEF
     c->Status_Def_calc(check);
-    printf("[c def] AddedDefNotGame=%d AddedDefValue=%d AddedDefGame=%d AddedDef=%d Def=%d\n", 
+    /*printf("[c def] AddedDefNotGame=%d AddedDefValue=%d AddedDefGame=%d AddedDef=%d Def=%d\n", 
         c->status.AddedDefNotGame,
         c->status.DefValue,
         c->status.AddedDefGame, 
         c->status.AddedDef, 
         c->status.Def);
-
+    */
     // HP
     c->Status_Hp_calc(check);
-    printf("[c hp] AddedHpNotGame=%d AddedHpValue=%d AddedHpGame=%d AddedHp=%d Hp=%d CurrentHp=%d MaxHp=%d\n", 
+    /*printf("[c hp] AddedHpNotGame=%d AddedHpValue=%d AddedHpGame=%d AddedHp=%d Hp=%d CurrentHp=%d MaxHp=%d\n", 
         c->status.AddedHpNotGame,
         c->status.HpValue,
         c->status.AddedHpGame, 
@@ -84,15 +85,16 @@ for(int i = 0; i < party.size(); i++){
         c->status.Hp,
         c->status.CurrentHp,
         c->status.MaxHp);
-
+    */
     // SPD
     c->Status_Spd_calc(check);
-    printf("[c spd] AddedSpdNotGame=%d AddedSpdValue=%d AddedSpdGame=%d AddedSpd=%d Spd=%d\n", 
+    /*printf("[c spd] AddedSpdNotGame=%d AddedSpdValue=%d AddedSpdGame=%d AddedSpd=%d Spd=%d\n", 
         c->status.AddedSpdNotGame,
         c->status.SpdValue,
         c->status.AddedSpdGame, 
         c->status.AddedSpd, 
         c->status.Spd);
+    */
     }
 
 }
@@ -310,7 +312,7 @@ static int advanceUntilPlayerTurn(){
         //バフ・デバフ表示
 
         if(next->isCharacter){
-            printf("check4\n");
+            //printf("check4\n");
             Character* c = (Character*)next->unit;
             printf("[next->isCharacter] %s\n", c->name.c_str());
             currentActiveIndex = getCharacterIndex(c);
@@ -332,7 +334,7 @@ static int advanceUntilPlayerTurn(){
                 }
             }
 
-            printf("check3\n");
+            //printf("check3\n");
             e->tickBuffs(context);
 
             // ActionPoints をリセット
@@ -351,7 +353,7 @@ void startBattleLoop(){
 
       printf("[startBattleLoop] 開始 party=%d enemies=%d\n",
         (int)party.size(), (int)enemies.size());
-
+    /*
     if(party.empty()){
         printf("[startBattleLoop] party が空！initBattle が呼ばれていない可能性\n");
         return;
@@ -360,16 +362,17 @@ void startBattleLoop(){
         printf("[startBattleLoop] enemies が空！\n");
         return;
     }
+    */
 
-    printf("[startBattleLoop] ActionPoints_plus 前\n");
+    //printf("[startBattleLoop] ActionPoints_plus 前\n");
     ap.ActionPoints_plus();
-    printf("[startBattleLoop] ActionPoints_plus 後\n");
+    //printf("[startBattleLoop] ActionPoints_plus 後\n");
 
     ap.ActionValue_calc();
-    printf("[startBattleLoop] ActionValue_calc 後\n");
+    //printf("[startBattleLoop] ActionValue_calc 後\n");
 
     advanceUntilPlayerTurn();
-    printf("[startBattleLoop] advanceUntilPlayerTurn 後\n");
+    //printf("[startBattleLoop] advanceUntilPlayerTurn 後\n");
 }
 
 
@@ -384,8 +387,8 @@ int doBasicAttack(int charIndex, int enemyIndex){
 
     printf("[debug] 2: インデックス確認OK charIndex=%d enemyIndex=%d\n",
         charIndex, enemyIndex);
-    printf("[debug] party.size()=%d enemies.size()=%d\n",
-        (int)party.size(), (int)enemies.size());
+    //printf("[debug] party.size()=%d enemies.size()=%d\n",
+    //    (int)party.size(), (int)enemies.size());
 
     Character* c = party[charIndex];
     printf("[debug] 3: キャラ取得OK name=%s\n", c->name.c_str());
@@ -393,13 +396,6 @@ int doBasicAttack(int charIndex, int enemyIndex){
     // ProcessCharacter
     sim.ProcessCharacter(c, 'q', enemyIndex, enemies, party);
     printf("[debug] 4: ProcessCharacter OK\n");
-    
-    /*
-    // returnTarget
-    std::vector<Enemy*> targetEnemies;
-    targetEnemies = sim.returnTarget(c, 'q', enemyIndex, enemies, party);
-    printf("[debug] 5: returnTarget OK size=%d\n", (int)targetEnemies.size());
-        */
 
     
     // 変更後：シンプルに直接構築
@@ -408,7 +404,7 @@ int doBasicAttack(int charIndex, int enemyIndex){
         targetEnemies.push_back(enemies[enemyIndex]);
     }
 
-    printf("[debug] targetEnemies直接構築 size=%d\n", (int)targetEnemies.size());
+    //printf("[debug] targetEnemies直接構築 size=%d\n", (int)targetEnemies.size());
     // onTurnEnd
     for(auto& member : party){
         printf("[debug] 6: onTurnEnd 呼び出し member=%s\n",
@@ -494,7 +490,7 @@ int doSkill(int charIndex, int enemyIndex){
     }
     sim.removeDeadEnemy(enemies, ap);
 
-    printf("[Skill後]check3\n");
+    //printf("[Skill後]check3\n");
     //再行動処理
     for(int i = 0; i < party.size(); i++){
         if(party[i]->oneMore && party[i]->remainingExtraTurn > 0){
@@ -582,34 +578,6 @@ const char* getAvailableEnemies(){
 }
 
 
-/*とりあえず1対1で実装した関数
-// 選択したキャラ・敵で戦闘を初期化
-EMSCRIPTEN_KEEPALIVE
-void initBattleWithSelection(
-    const char* charName1,
-    const char* enemyName1,
-    int enemyCount
-){
-    sim.SkillPoints = 0;
-
-    for(auto& c : party) delete c;
-    party.clear();
-    for(auto& e : enemies) delete e;
-    enemies.clear();
-    ap = ActionPoints();
-
-    // キャラ生成
-    std::string cName(charName1);
-    party = CharacterFactory::createParty({cName});
-
-    // 敵生成
-    std::string eName(enemyName1);
-    enemies = CharacterFactory::createEnemyParty({eName});
-
-    for(auto& c : party)   ap.Add_Character(c);
-    for(auto& e : enemies) ap.Add_Enemy(e);
-}
-*/
 
     // 戦闘状態をリセットする関数
     void EMSCRIPTEN_KEEPALIVE resetBattle() {

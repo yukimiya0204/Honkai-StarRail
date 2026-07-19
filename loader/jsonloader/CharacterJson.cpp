@@ -14,7 +14,7 @@ Status CharacterJson::loadCharacterStatus(const std::string& name) {
     // ファイルを開く
     std::ifstream file(dataPath("characters.json"));
     if (!file.is_open()) {
-        printf("[JsonLoader] characters.json が開けない\n");
+        //printf("[JsonLoader] characters.json が開けない\n");
         return s;
     }
 
@@ -23,13 +23,13 @@ Status CharacterJson::loadCharacterStatus(const std::string& name) {
     try {
         file >> j;
     } catch (...) {
-        printf("[JsonLoader] characters.json のパース失敗\n");
+        //printf("[JsonLoader] characters.json のパース失敗\n");
         return s;
     }
 
     // キャラ名が存在するか確認
     if (!j.contains(name)) {
-        printf("[JsonLoader] %s が見つからない\n", name.c_str());
+        //printf("[JsonLoader] %s が見つからない\n", name.c_str());
         return s;
     }
 
@@ -116,8 +116,8 @@ Status CharacterJson::loadCharacterStatus(const std::string& name) {
         name.c_str());
 
       // ★デバッグ：Statusに代入された後の値を出力
-    printf("[DEBUG] 代入後 MaxHp=%d Atk=%d Def=%d Spd=%d CritRate=%5f,CritDmg=%5f. MaxEP = %5f\n",
-        s.MaxHp, s.Atk, s.Def, s.Spd, s.CritRate, s.CritDmg, s.MaxEP);
+    //printf("[DEBUG] 代入後 MaxHp=%d Atk=%d Def=%d Spd=%d CritRate=%5f,CritDmg=%5f. MaxEP = %5f\n",
+    //   s.MaxHp, s.Atk, s.Def, s.Spd, s.CritRate, s.CritDmg, s.MaxEP);
 
 
     return s;
@@ -134,7 +134,7 @@ Status CharacterJson::loadEnemyStatus(const std::string& name) {
 
     std::ifstream file(dataPath("enemies.json"));
     if (!file.is_open()) {
-        printf("[JsonLoader] enemies.json が開けない\n");
+        //printf("[JsonLoader] enemies.json が開けない\n");
         return s;
     }
 
@@ -142,12 +142,12 @@ Status CharacterJson::loadEnemyStatus(const std::string& name) {
     try {
         file >> j;
     } catch (...) {
-        printf("[JsonLoader] enemies.json のパース失敗\n");
+        //printf("[JsonLoader] enemies.json のパース失敗\n");
         return s;
     }
 
     if (!j.contains(name)) {
-        printf("[JsonLoader] 敵 %s が見つからない\n", name.c_str());
+        //printf("[JsonLoader] 敵 %s が見つからない\n", name.c_str());
         return s;
     }
 
@@ -161,7 +161,7 @@ Status CharacterJson::loadEnemyStatus(const std::string& name) {
     s.Spd           = data.value("Spd",       0);
     s.Toughness     = data.value("toughness", 0);
     s.MaxToughness  = s.Toughness;
-    
+
     s.EffectHit     = data.value("EffectHit", 0.0f);
     s.EffectRes     = data.value("EffectRes", 0.0f);
 
@@ -175,7 +175,7 @@ Status CharacterJson::loadEnemyStatus(const std::string& name) {
     s.Physical_RES_Boost  = data.value("Physical_RES_Boost", 0.0f);
 
     printf("[JsonLoader] 敵 %s のステータスを読み込みました\n",
-        name.c_str());
+       name.c_str());
 
     return s;
 }

@@ -883,23 +883,34 @@ function renderTurnOrder(units) {
 
 // ===== 行動 =====
 // ===== 通常攻撃 =====
-/*function doAttack(){
-    const name = getCharName();
-    const result = Module._doBasicAttack(state.activeCharIndex, selectedEnemyIndex);
-    addLog(`[${name}] 通常攻撃`, "info");
-    handleResult(result);
-    updateBattleUI();
-}
-*/
 
 function doAttack() {
     // ★ここを追加：C++から最新のデータを取得して state を作る
     const ptr = Module._getBattleState();
     const state = JSON.parse(Module.UTF8ToString(ptr));
-    
-    
+
+    // 2. 攻撃側と対象側の情報を取得
+    const attacker = state.party[state.activeCharIndex];
+    const target = state.enemies[selectedEnemyIndex];
+    if (!attacker || !target) return;
+
+    // 3. 攻撃前のHPを記録
+    const hpBefore = target.currentHp;
+
     const activeIndex = state.activeCharIndex;
     Module._doBasicAttack(activeIndex, selectedEnemyIndex);
+
+    // 5. 攻撃後の最新状態を再取得
+    const ptrAfter = Module._getBattleState();
+    const stateAfter = JSON.parse(Module.UTF8ToString(ptrAfter));
+    const targetAfter = stateAfter.enemies[selectedEnemyIndex];
+
+    const hpAfter = targetAfter.currentHp;
+    const damage = hpBefore - hpAfter; // HPの減少分をダメージとする
+
+    // 6. ログに詳細を表示
+    addLog(`⚔️ ${attacker.name} が ${target.name} を攻撃！`, "log-skill");
+    addLog(`💥 ダメージ: ${damage.toFixed(0)} (HP: ${hpBefore} → ${hpAfter})`, "log-damage");
     
     // UIを更新
     updateBattleUI();
