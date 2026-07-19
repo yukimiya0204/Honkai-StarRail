@@ -736,8 +736,8 @@ function renderStatusPreviewOnBattle(state){
             <div>靭性: ${e.toughness} / ${e.maxToughness}</div>
             <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">保有バフ</div>
             <div class="buff-list">
-                ${c.buffs && c.buffs.length > 0 
-                    ? c.buffs.map(b => `<span class="buff-item">${b}</span>`).join(' ') 
+                ${e.buffs && e.buffs.length > 0 
+                    ? e.buffs.map(b => `<span class="buff-item">${b}</span>`).join(' ') 
                 : '<span style="color: #666;">なし</span>'}
             </div>
         </div>`;
