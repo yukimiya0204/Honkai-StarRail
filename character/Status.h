@@ -127,6 +127,8 @@ typedef struct{
     DurationType   durationType; 
 }BuffEntry;
 
+
+
 //初期化
 Status Status_init();
 // 全部0で初期化（加算用）

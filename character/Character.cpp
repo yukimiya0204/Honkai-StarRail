@@ -476,28 +476,7 @@ void Character::removeBuffEffect(const BuffEntry& buff){
         default: break;
     }
 }
-/*
-//同じバフを上書きする
-void Character::removeBuffByTypeAndSource(BuffType type, Unit_ID sourceId){
 
-    // 同じtypeかつ同じsourceIdのバフだけ効果を除去
-    for(auto& buff : buffs){
-        if(buff.type == type && buff.sourceId == sourceId){
-            removeBuffEffect(buff);
-        }
-    }
-
-    // 同じtypeかつ同じsourceIdのバフだけ削除
-    buffs.erase(
-        std::remove_if(buffs.begin(), buffs.end(),
-            [type, sourceId](const BuffEntry& b){
-                return b.type == type && b.sourceId == sourceId;
-            }),
-        buffs.end()
-    );
-}
-
-*/
 
 
 //バフ・デバフのidだけで識別する

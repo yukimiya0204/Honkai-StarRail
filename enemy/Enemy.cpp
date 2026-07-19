@@ -156,7 +156,7 @@ void Enemy::tickBuffs(const BattleContext& ctx){
 
     // durationを減らして期限切れを削除
     for(auto& buff : buffs){
-        buff.duration--;
+        if(buff.durationType == DURATION_TYPE_TURN) buff.duration--;
     }
 
     buffs.erase(

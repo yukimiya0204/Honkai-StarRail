@@ -86,6 +86,7 @@ float Damage::DMG_Mitigation_Multiplier(const std::vector<BuffEntry>& buffs){
     float dmg_Mitigation_Multiplier = 1.0f;
     for(auto& b : buffs){
         if(b.type == BUFF_DMG_MIGRATION_UP){
+            printf("発見\n");
             dmg_Mitigation_Multiplier *= (1 - b.value);
         }
     }

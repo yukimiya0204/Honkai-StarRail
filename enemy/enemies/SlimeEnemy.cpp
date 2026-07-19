@@ -14,11 +14,20 @@ public:
 
 SlimeEnemy::SlimeEnemy(){
     name = "Slime";
+    id   = 0;
     // JSONからステータスを読む
     status = CharacterJson::loadEnemyStatus(name);
 
     // JSONから弱点を読む
     CharacterJson::loadEnemyWeakness(name, weakList, weakCount);
+    BuffEntry buff;
+        buff.sourceId = id;
+        buff.duration = -1;
+        buff.durationType = DURATION_TYPE_FOREVER;
+        buff.stack = 0;
+        buff.value = 0.10f;
+        buff.type = BUFF_DMG_MIGRATION_UP;
+    buffs.push_back(buff);
 }
 
 SlimeEnemy::~SlimeEnemy() {}

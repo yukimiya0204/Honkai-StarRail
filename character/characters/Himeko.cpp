@@ -204,7 +204,7 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
         //次は属性耐性係数から
         d.AttributeRes_calc(target.status.Fire_RES_Boost, status.Fire_RES_PEN),
         d.DMGTaken_calc(status.Fire_DMG_Taken, status.Basic_DMG_Taken),
-        d.DMG_Mitigation_Multiplier(buffs),
+        d.DMG_Mitigation_Multiplier(target.buffs),
         d.BreakMulti_calc(target.status.Toughness),
         &target.getStatus()
     );
