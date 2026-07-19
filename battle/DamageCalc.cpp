@@ -102,6 +102,7 @@ int Damage::Damage_calc(const float baseDmg, const float critMulti,
     const float AttributeRes, const float DMGTaken,
      const float DMGMigrationMulti, const float breakMulti, const Status* target){
     //最終ダメージ
+    printf("damage_calc activated\n");
     
     printf("%.3f * %.3f * %.3f * %.3f * %.3f * %.3f * %.3f * %.3f * %.3f\n",baseDmg , critMulti, dmgCoefficient, WeakenMulti, defMulti, AttributeRes, DMGTaken, DMGMigrationMulti, breakMulti);
     int finalDmg = (int)(
