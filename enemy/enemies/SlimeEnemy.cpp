@@ -22,7 +22,7 @@ SlimeEnemy::SlimeEnemy(){
     CharacterJson::loadEnemyWeakness(name, weakList, weakCount);
     BuffEntry buff;
         buff.sourceId = id;
-        buff.duration = -1;
+        buff.duration = 3;
         buff.durationType = DURATION_TYPE_FOREVER;
         buff.stack = 3;
         buff.value = 0.10f;
@@ -51,7 +51,7 @@ void SlimeEnemy::act(std::vector<Character*>& party, std::vector<Enemy*>& enemie
         //次は属性耐性係数から
         d.AttributeRes_calc(target->status.Fire_RES_Boost, status.Fire_RES_PEN),
         d.DMGTaken_calc(status.Fire_DMG_Taken, status.Ult_DMG_Taken),
-        d.DMG_Mitigation_Multiplier(buffs),
+        d.DMG_Mitigation_Multiplier(target->buffs),
         d.BreakMulti_calc(target->status.Toughness),
         &target->status
     );
