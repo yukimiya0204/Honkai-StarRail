@@ -237,8 +237,14 @@ const char* getBattleState(){
             << "\"level\":"         << e->status.Level << ","
             //靭性
             << "\"toughness\":"  << e->status.Toughness << ","
-            << "\"maxToughness\":" << e->status.MaxToughness
-            << "}";
+            << "\"maxToughness\":" << e->status.MaxToughness << ","
+            << "\"buffs\": [";
+            for (size_t i = 0; i < e->buffs.size(); ++i) {
+                ss << "\"" << commentedBuff(e->buffs[i]) << "\"";
+                if (i < e->buffs.size() - 1) ss << ",";
+            }
+            ss << "]"; // buffs配列を閉じる
+            ss << "}";
     }
     ss << "],";
     ss << "\"units\":[";
