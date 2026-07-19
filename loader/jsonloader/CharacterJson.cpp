@@ -157,10 +157,19 @@ Status CharacterJson::loadEnemyStatus(const std::string& name) {
     s.CurrentHp     = s.Hp;
     s.Level         = data.value("level",    1);
     s.Atk           = data.value("Atk",       0);
-    s.Def           = data.value("Def",       0);
+    s.Def           = 200 + 10 * s.Level;
     s.Spd           = data.value("Spd",       0);
     s.Toughness     = data.value("toughness", 0);
     s.MaxToughness  = s.Toughness;
+
+    // 属性耐性
+    s.Fire_RES_Boost      = data.value("Fire_RES_Boost", 0.0f);
+    s.Ice_RES_Boost       = data.value("Ice_RES_Boost", 0.0f);
+    s.Lightning_RES_Boost = data.value("Lightning_RES_Boost", 0.0f);
+    s.Wind_RES_Boost      = data.value("Wind_RES_Boost", 0.0f);
+    s.Imaginary_RES_Boost = data.value("Imaginary_RES_Boost", 0.0f);
+    s.Quantum_RES_Boost   = data.value("Quantum_RES_Boost", 0.0f);
+    s.Physical_RES_Boost  = data.value("Physical_RES_Boost", 0.0f);
 
     printf("[JsonLoader] 敵 %s のステータスを読み込みました\n",
         name.c_str());
