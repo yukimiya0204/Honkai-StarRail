@@ -186,7 +186,7 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Basic_DMG_Boost),
         d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(target.status.Level,
-        status.Level, 0.0f, status.def_Ignore),
+        status.Level, target.status.Def, 0.0f, status.def_Ignore),
         //次は属性耐性係数から
         d.AttributeRes_calc(target.status.Fire_RES_Boost, status.Fire_RES_PEN),
         d.DMGTaken_calc(status.Fire_DMG_Taken, status.Basic_DMG_Taken),
@@ -274,7 +274,7 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
         d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(target.status.Level,
-        status.Level, 0.0f, status.def_Ignore),
+        status.Level, target.status.Def, 0.0f, status.def_Ignore),
         //次は属性耐性係数から
         d.AttributeRes_calc(target.status.Fire_RES_Boost, status.Fire_RES_PEN),
         d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
@@ -315,7 +315,7 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
             d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
             d.WeakMultiplier(status.Weaken),
             d.DamageCalc_defMultiplier(t->status.Level,
-            status.Level, 0.0f, status.def_Ignore),
+            status.Level, target.status.Def, 0.0f, status.def_Ignore),
             //次は属性耐性係数から
             d.AttributeRes_calc(t->status.Fire_RES_Boost, status.Fire_RES_PEN),
             d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
@@ -382,7 +382,7 @@ void Himeko::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vecto
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Ult_DMG_Boost),
         d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(e->status.Level,
-        status.Level, 0.0f, status.def_Ignore),
+        status.Level, target.status.Def, 0.0f, status.def_Ignore),
         //次は属性耐性係数から
         d.AttributeRes_calc(e->status.Fire_RES_Boost, status.Fire_RES_PEN),
         d.DMGTaken_calc(status.Fire_DMG_Taken, status.Ult_DMG_Taken),
@@ -441,7 +441,7 @@ void Himeko::triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, std::v
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Fire_DMG_Boost),
         d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(target.status.Level,
-        status.Level, 0.0f, status.def_Ignore),
+        status.Level, target.status.Def, 0.0f, status.def_Ignore),
         //次は属性耐性係数から
         d.AttributeRes_calc(target.status.Fire_RES_Boost, status.Fire_RES_PEN),
         d.DMGTaken_calc(status.Fire_DMG_Taken, status.Follow_DMG_Taken),
