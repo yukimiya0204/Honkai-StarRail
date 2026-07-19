@@ -21,7 +21,7 @@ Seele::Seele(){
     //固有ステート初期化
      
         canFollowUp         = false;
-        additionalTurnFlag   = false;
+        additionalTurnFlag  = false;
         zouhuku             = false;
         previouszouhuku     = false;
     //ステータスはCharacterFactory::create()で注入されるので
@@ -255,7 +255,7 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Basic_DMG_Boost),
         d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(target.status.Level,//
-        status.Level, 0.0f, status.def_Ignore),
+        status.Level, target.status.Def, 0.0f, status.def_Ignore),
         d.AttributeRes_calc(target.status.Fire_RES_Boost, status.Fire_RES_PEN),
         d.DMGTaken_calc(status.Fire_DMG_Taken, status.Basic_DMG_Taken),//
         d.DMG_Mitigation_Multiplier(buffs),
@@ -350,7 +350,7 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
         d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(target.status.Level,
-        status.Level, 0.0f, status.def_Ignore),
+        status.Level, target.status.Def, 0.0f, status.def_Ignore),
         d.AttributeRes_calc(target.status.Fire_RES_Boost, status.Fire_RES_PEN),
         d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
         d.DMG_Mitigation_Multiplier(buffs),
@@ -525,7 +525,7 @@ void Seele::useSkillByAttackMin(Enemy& target, std::vector<Enemy*>& enemies, std
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
         d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(target.status.Level,
-        status.Level, 0.0f, status.def_Ignore),
+        status.Level,  target.status.Def, 0.0f, status.def_Ignore),
         d.AttributeRes_calc(target.status.Fire_RES_Boost, status.Fire_RES_PEN),
         d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
         d.DMG_Mitigation_Multiplier(buffs),
@@ -584,7 +584,7 @@ void Seele::useSkillByAttackZero(Enemy& target, std::vector<Enemy*>& enemies, st
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
         d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(target.status.Level,
-        status.Level, target.status.DefBoost, status.def_Ignore),
+        status.Level,  target.status.Def, target.status.DefBoost, status.def_Ignore),
         d.AttributeRes_calc(target.status.Fire_RES_Boost, status.Fire_RES_PEN),
         d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
         d.DMG_Mitigation_Multiplier(buffs),
@@ -651,7 +651,7 @@ void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Ult_DMG_Boost),
         d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(target.status.Level,
-        status.Level, 0.0f, status.def_Ignore),
+        status.Level,  target.status.Def, 0.0f, status.def_Ignore),
         d.AttributeRes_calc(target.status.Fire_RES_Boost, status.Fire_RES_PEN),
         d.DMGTaken_calc(status.Fire_DMG_Taken, status.Ult_DMG_Taken),
         d.DMG_Mitigation_Multiplier(buffs),
