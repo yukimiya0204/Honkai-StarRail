@@ -12,25 +12,22 @@
 //-----------------
 float Damage::DamageCalc_defMultiplier(const int target_lv,
     const int attacker_lv, const float Real_Def, const float def_Debuff, const float def_Ignore){
-//防御係数 = 1 - (敵防御力) /  (敵防御力 + 200 + 10 × 攻撃キャラLv)　
-//敵防御力 = (200 + 10 × 敵Lv) × (1 - 防御デバフ% - 防御無視%)　
-//防御デバフ％はいったん０
 
-    printf("[防御デバフ] : %f, [防御無視] : %f\n", def_Debuff, def_Ignore);
-    printf("target_lv = %d attacker_lv = %d\n", target_lv, attacker_lv);
+    //printf("[防御デバフ] : %f, [防御無視] : %f\n", def_Debuff, def_Ignore);
+    //printf("target_lv = %d attacker_lv = %d\n", target_lv, attacker_lv);
         
-    // ゲーム仕様の防御計算式
+    
     int enemydef = (DEF_REDUCTION_BASE + 10.0f * target_lv) * (1.0f - def_Debuff - def_Ignore);
     float defRate = (float)enemydef / ((float)enemydef + DEF_REDUCTION_BASE + 10 * attacker_lv);
 
-    float defMultiplier = (20.0f + attacker_lv) / ((target_lv + 20.0f) * std::max(0.0f, 1.0f - def_Debuff - def_Ignore) + (attacker_lv + 20));
+    //float defMultiplier = (20.0f + attacker_lv) / ((target_lv + 20.0f) * std::max(0.0f, 1.0f - def_Debuff - def_Ignore) + (attacker_lv + 20));
     
     float Def = 1 - (Real_Def/ (Real_Def + 200 + 10 * attacker_lv));
 
-    printf("[defRate] : %f\n", 1- defRate);
-    printf("[debug]  a [defMultiplier] : %f\n", defMultiplier);
+    //printf("[defRate] : %f\n", 1- defRate);
+    //printf("[debug]  a [defMultiplier] : %f\n", defMultiplier);
     printf("[Def] : %f\n", Def);
-    return defMultiplier;
+    return Def;
 }
 
 //--------------------

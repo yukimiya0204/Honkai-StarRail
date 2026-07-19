@@ -920,11 +920,30 @@ function doAttack() {
 function doSkill(){
     const ptr = Module._getBattleState();
     const state = JSON.parse(Module.UTF8ToString(ptr));
-    const activeIndex = state.activeCharIndex;
-    
+
+    const activeIndex = stateBefore.activeCharIndex;
+    const attacker = stateBefore.party[activeIndex];
+    const targetBefore = stateBefore.enemies[selectedEnemyIndex];
+
+    if (!attacker || !targetBefore) return;
+    const hpBefore = targetBefore.currentHp;
+
+    // 2. スキル実行
     const result = Module._doSkill(activeIndex, selectedEnemyIndex);
-    addLog(`[${state.party[activeIndex]?.name}] スキル`, "skill");
     handleResult(result);
+
+    // 3. 最新の状態を再取得（攻撃後）
+    const ptrAfter = Module._getBattleState();
+    const stateAfter = JSON.parse(Module.UTF8ToString(ptrAfter));
+    const targetAfter = stateAfter.enemies[selectedEnemyIndex];
+
+    const hpAfter = targetAfter.currentHp;
+    const damage = hpBefore - hpAfter;
+
+    // 4. ログ出力
+    addLog(`✨ ${attacker.name} のスキル！`, "log-skill");
+    addLog(`💥 ダメージ: ${damage.toFixed(0)} (HP: ${hpBefore} → ${hpAfter})`, "log-damage");
+
     updateBattleUI();
 }
 
