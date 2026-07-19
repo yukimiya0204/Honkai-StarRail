@@ -43,6 +43,10 @@ private:
     int GiftTrajectory;
     bool SecretTrajectory;
 
+    int BasicAttackHitCount;
+    int SkillkHitCount;
+    int UltHitCount;
+
 
     bool AdditionalAbility1_isOn;
     bool AdditionalAbility2_isOn;

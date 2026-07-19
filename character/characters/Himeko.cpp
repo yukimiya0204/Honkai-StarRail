@@ -24,11 +24,15 @@ Himeko::Himeko(){
     //ステータスはCharacterFactory::create()で注入されるので
     //設定しない
     //軌跡レベル　上から通常　スキル　ウルト　天賦　秘技
-    BasicTrajectory = 7; //1~ 7
-    SkillTrajectory = 12;//1~ 12
-    UltTrajectory = 12;//1~ 12
-    GiftTrajectory = 12;//1~ 12
+    BasicTrajectory = 1; //1~ 7
+    SkillTrajectory = 2;//1~ 12
+    UltTrajectory = 3;//1~ 12
+    GiftTrajectory = 2;//1~ 12
     SecretTrajectory = false;//bool型
+
+    BasicAttackHitCount = 2;
+    SkillkHitCount      = 4;
+    UltHitCount         = 1;
 
     AdditionalAbility1_isOn = true;//昇格2 true or false
     AdditionalAbility2_isOn = true;//昇格4 true or false
@@ -179,6 +183,16 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
     applyAdditional3Boost();
     printf("[%s 会心率] : %.2f\n", name.c_str(), status.CritRate);
 
+    int dmg_total = 0;
+
+    for(int i = 0; i < BasicAttackHitCount; i++){
+    float basicTrajectry = 0.0f;
+    switch(i){
+        case 0: {basicTrajectry = BasicTrajectoryTable() * 0.40f;  printf("basicTrajectry0%.3f\n", basicTrajectry); break;}
+        case 1: {basicTrajectry = BasicTrajectoryTable() * 0.60f;  printf("basicTrajectry0%.3f\n", basicTrajectry); break;}
+        default: break;
+    }
+
     //ダメージ計算
     int dmg = d.Damage_calc(
         d.BaseDmg_calc(status.RealAtk, BasicTrajectoryTable(), 0),
@@ -194,8 +208,10 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
         d.BreakMulti_calc(target.status.Toughness),
         &target.getStatus()
     );
+    dmg_total += dmg;
+}
 
-    target.takeDamage(dmg, ELEMENT_FIRE, id);
+    target.takeDamage(dmg_total, ELEMENT_FIRE, id);
     
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
