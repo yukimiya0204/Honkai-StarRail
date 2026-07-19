@@ -22,7 +22,7 @@ float Damage::DamageCalc_defMultiplier(const int target_lv,
     float defRate = (float)enemydef / ((float)enemydef + DEF_REDUCTION_BASE + 10 * player_lv);
 
     float defMultiplier = (20.0f + player_lv) / ((200 + 10 * target_lv + 20) * std::max(0.0f, 1.0f - def_Debuff - def_Ignore)) + player_lv + 20;
-    printf("[defRate] : %f\n", defRate);
+    printf("[defRate] : %f\n", 1- defRate);
     printf("[debug]  a [defMultiplier] : %f\n", defMultiplier);
     return defMultiplier;
 }
