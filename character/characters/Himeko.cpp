@@ -288,7 +288,7 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
 
     int dmg_total = 0;
 
-    for(int i = 0; i < SkillTrajectory_Main; i++){
+    for(int i = 0; i < SkillHitCount_Main; i++){
         float skillTrajectry = 0.0f;
         switch(i){
             case 0: {skillTrajectry = SkillTrajectoryTable("single") * 0.20f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
@@ -347,7 +347,7 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
 
          int dmg_total = 0;
 
-        for(int i = 0; i < SkillTrajectory_Sub; i++){
+        for(int i = 0; i < SkillHitCount_Sub; i++){
             float skillTrajectry = 0.0f;
             switch(i){
                 case 0: {skillTrajectry = SkillTrajectoryTable("multi") * 0.20f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
