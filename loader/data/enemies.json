@@ -1,16 +1,20 @@
 {
     "Slime": {
-        "Hp"       : 1268,
+        "Hp"       : 683,
         "level"    : 32,
         "Atk"      : 98,
         "Spd"      : 100,
-        "toughness": 30,
+        "toughness": 20,
         "EffectRes": 0.10,
+
         "Physical_RES_Boost" : 0.20,
         "Fire_RES_Boost" : 0.20,
-        "Wind_RES_Boost" : 0.20,
-        "Imaginary_RES_Boost" : 0.20,
-        "weakElements" : ["ICE", "LIGHTNING", "QUANTUM"]
+        "Ice_RES_Boost"  :  0.20,
+        "Lightning_RES_Boost" : 0.0,
+        "Wind_RES_Boost" : 0.0,
+        "Quantum_RES_Boost" : 0.20,
+        "Imaginary_RES_Boost" : 0.0,
+        "weakElements" : ["WIND", "LIGHTNING", "IMAGINARY"]
     
     },
      "Boss": {

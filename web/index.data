@@ -34,10 +34,13 @@
         "Hp"       : 1268,
         "level"    : 32,
         "Atk"      : 98,
-        "Def"      : 500,
         "Spd"      : 100,
         "toughness": 30,
         "EffectRes": 0.10,
+        "Physical_RES_Boost" : 0.20,
+        "Fire_RES_Boost" : 0.20,
+        "Wind_RES_Boost" : 0.20,
+        "Imaginary_RES_Boost" : 0.20,
         "weakElements" : ["ICE", "LIGHTNING", "QUANTUM"]
     
     },
