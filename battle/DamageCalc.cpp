@@ -47,6 +47,12 @@ float Damage::BaseDmg_calc(const int referStatus, const float trajectoryMagnific
     float BaseDmg = referStatus * trajectoryMagnification + AddedDamage;
     return BaseDmg;
 }
+//弱体化
+float Damage::WeakMultiplier(const float Weaken){
+    return 1.0f - Weaken;
+}
+
+
 //--------------------
 //与ダメージ係数
 //--------------------
@@ -57,17 +63,27 @@ float Damage::DamageCoefficient_calc(const float Element_Percent,
 }
 
 //--------------
-//
+//Res Multiplier
 //-------------------
-float Damage::AttributeRes_calc(const float trajectoryRes, const float resPenetration){
-    printf("[属性耐性係数]%f, %f\n", trajectoryRes, resPenetration);
-    return 1.0f - trajectoryRes - resPenetration;
+float Damage::AttributeRes_calc(const float Res_Target, const float Res_Pen_Attacker){
+    printf("[属性耐性係数]%f, %f\n", Res_Target, Res_Pen_Attacker);
+    return 1.0f - (Res_Target - Res_Pen_Attacker);
 }
 //------------------------
 //
 //-------------------------
 float Damage::DMGTaken_calc(const float Element_DMGTaken, const float bonus_DMGTaken){
     return 1.0f + Element_DMGTaken + bonus_DMGTaken;
+}
+//DMG減少
+float Damage::DMG_Mitigation_Multiplier(const std::vector<BuffEntry>& buffs){
+    float dmg_Mitigation_Multiplier = 1.0f;
+    for(auto& b : buffs){
+        if(b.type == BUFF_DMG_MIGRATION_UP){
+            dmg_Mitigation_Multiplier *= (1 - b.value);
+        }
+    }
+    return dmg_Mitigation_Multiplier;
 }
 
 //------------------------
@@ -82,13 +98,14 @@ float Damage::BreakMulti_calc(const float toughness){
 //
 //-------------------------
 int Damage::Damage_calc(const float baseDmg, const float critMulti,
-    const float dmgCoefficient, const float defMulti, const float AttributeRes, 
-    const float DMGTaken, const float breakMulti, const Status* target){
+    const float dmgCoefficient, const float WeakenMulti,const float defMulti,
+    const float AttributeRes, const float DMGTaken,
+     const float DMGMigrationMulti, const float breakMulti, const Status* target){
     //最終ダメージ
     
-    printf("%.3f * %.3f * %.3f * %.3f * %.3f * %.3f\n",baseDmg , critMulti, dmgCoefficient, defMulti, AttributeRes, DMGTaken);
+    printf("%.3f * %.3f * %.3f * %.3f * %.3f * %.3f * %.3f * %.3f * %.3f\n",baseDmg , critMulti, dmgCoefficient, WeakenMulti, defMulti, AttributeRes, DMGTaken, DMGMigrationMulti, breakMulti);
     int finalDmg = (int)(
-        baseDmg * critMulti * dmgCoefficient * defMulti * AttributeRes * DMGTaken);
+        baseDmg * critMulti * dmgCoefficient * WeakenMulti * defMulti * AttributeRes * DMGTaken * DMGMigrationMulti * breakMulti);
     printf("[finalDmg]%d\n", finalDmg);
     
     return finalDmg;

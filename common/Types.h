@@ -174,6 +174,10 @@ typedef enum{
     DEBUFF_DOT_DMG_TAKEN_DOWN,
     DEBUFF_ADDITIONAL_DMG_TAKEN_DOWN,
 
+//====ダメージ減少====
+    //--- BUFF ---
+    BUFF_DMG_MIGRATION_UP,
+
 //==== 状態異常 ====
     DEBUFF_BURN,
     DEBUFF_FREEZE,

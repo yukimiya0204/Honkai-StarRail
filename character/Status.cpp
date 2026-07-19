@@ -118,6 +118,10 @@ Status Status_init(){
     s.Follow_DMG_Taken = 0.0f;
     s.Dot_DMG_Taken = 0.0f;
     s.Additional_DMG_Taken = 0.0f;
+    //ダメージ減少
+    s.Dmg_Migration = 0.0f;
+    //弱体化
+    s.Weaken = 0.0f;
 
     return s;
 }
@@ -243,6 +247,8 @@ Status Status_add(Status a, Status b){
     result.Dot_DMG_Taken = a.Dot_DMG_Taken + b.Dot_DMG_Taken;
     result.Additional_DMG_Taken = a.Additional_DMG_Taken + b.Additional_DMG_Taken;
     
+    result.Dmg_Migration = a.Dmg_Migration + b.Dmg_Migration;
+    result.Weaken = a.Weaken + b.Weaken;
     return result;
 }
 

@@ -107,6 +107,10 @@ typedef struct{
     Rate Follow_DMG_Taken;
     Rate Dot_DMG_Taken;
     Rate Additional_DMG_Taken;
+    //ダメージ減少
+    Rate Dmg_Migration;
+    //弱体化
+    Rate Weaken;
 
     
 }Status;

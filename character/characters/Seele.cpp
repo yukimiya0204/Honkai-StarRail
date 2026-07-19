@@ -242,7 +242,7 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
     int dmg_total = 0;
     
     for(int i = 0; i < BasicAttackHitCount; i++){
-    float basicTrajectry = 0;
+    float basicTrajectry = 0.0f;
     switch(i){
         case 0: {basicTrajectry = BasicTrajectoryTable() * 0.30f;  printf("basicTrajectry0%.3f\n", basicTrajectry); break;}
         case 1: {basicTrajectry = BasicTrajectoryTable() * 0.70f;  printf("basicTrajectry0%.3f\n", basicTrajectry); break;}
@@ -251,12 +251,14 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
     //ダメージ計算
     int dmg = d.Damage_calc(
         d.BaseDmg_calc(status.RealAtk, basicTrajectry, 0),
-        d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+        d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),//
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Basic_DMG_Boost),
-        d.DamageCalc_defMultiplier(target.status.Level,
+        d.WeakMultiplier(status.Weaken),
+        d.DamageCalc_defMultiplier(target.status.Level,//
         status.Level, 0.0f, status.def_Ignore),
         d.AttributeRes_calc(target.status.Fire_RES_Boost, status.Fire_RES_PEN),
-        d.DMGTaken_calc(status.Fire_DMG_Taken, status.Basic_DMG_Taken),
+        d.DMGTaken_calc(status.Fire_DMG_Taken, status.Basic_DMG_Taken),//
+        d.DMG_Mitigation_Multiplier(buffs),
         d.BreakMulti_calc(target.status.Toughness),
         &target.getStatus()
     );
@@ -346,10 +348,12 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
         d.BaseDmg_calc(status.RealAtk, SkillTrajectoryTable(), 0),
         d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
+        d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(target.status.Level,
         status.Level, 0.0f, status.def_Ignore),
         d.AttributeRes_calc(target.status.Fire_RES_Boost, status.Fire_RES_PEN),
         d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
+        d.DMG_Mitigation_Multiplier(buffs),
         d.BreakMulti_calc(target.status.Toughness),
         &target.getStatus()
     );
@@ -519,10 +523,12 @@ void Seele::useSkillByAttackMin(Enemy& target, std::vector<Enemy*>& enemies, std
         d.BaseDmg_calc(status.RealAtk, SkillTrajectoryTable(), 0),
         d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
+        d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(target.status.Level,
         status.Level, 0.0f, status.def_Ignore),
         d.AttributeRes_calc(target.status.Fire_RES_Boost, status.Fire_RES_PEN),
         d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
+        d.DMG_Mitigation_Multiplier(buffs),
         d.BreakMulti_calc(target.status.Toughness),
         &target.getStatus()
     );
@@ -576,10 +582,12 @@ void Seele::useSkillByAttackZero(Enemy& target, std::vector<Enemy*>& enemies, st
         d.BaseDmg_calc(status.RealAtk, SkillTrajectoryTable(), 0),
         d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
+        d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(target.status.Level,
         status.Level, target.status.DefBoost, status.def_Ignore),
         d.AttributeRes_calc(target.status.Fire_RES_Boost, status.Fire_RES_PEN),
         d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
+        d.DMG_Mitigation_Multiplier(buffs),
         d.BreakMulti_calc(target.status.Toughness),
         &target.getStatus()
     );
@@ -641,10 +649,12 @@ void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector
         d.BaseDmg_calc(status.RealAtk, UltTrajectoryTable(), 0),
         d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Ult_DMG_Boost),
+        d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(target.status.Level,
         status.Level, 0.0f, status.def_Ignore),
         d.AttributeRes_calc(target.status.Fire_RES_Boost, status.Fire_RES_PEN),
         d.DMGTaken_calc(status.Fire_DMG_Taken, status.Ult_DMG_Taken),
+        d.DMG_Mitigation_Multiplier(buffs),
         d.BreakMulti_calc(target.status.Toughness),
         &target.getStatus()
     );
