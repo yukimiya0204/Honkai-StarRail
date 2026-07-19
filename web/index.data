@@ -31,12 +31,13 @@
     }
 }{
     "Slime": {
-        "Hp"       : 683,
-        "level"    : 32,
-        "Atk"      : 98,
-        "Spd"      : 100,
+        "Hp"       : 19271,
+        "level"    : 80,
+        "Atk"      : 552,
+        "Spd"      : 120,
         "toughness": 20,
-        "EffectRes": 0.10,
+        "EffectRes": 0.20,
+        "EffectHit": 0.24,
 
         "Physical_RES_Boost" : 0.20,
         "Fire_RES_Boost" : 0.20,

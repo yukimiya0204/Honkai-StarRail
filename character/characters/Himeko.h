@@ -38,13 +38,15 @@ private:
     bool isHpAbove80() const; // 追加能力３
 
     int BasicTrajectory;
-    int SkillTrajectory;
+    int SkillTrajectory_Main;
+    int SkillTrajectory_Sub;
     int UltTrajectory;
     int GiftTrajectory;
     bool SecretTrajectory;
 
     int BasicAttackHitCount;
-    int SkillkHitCount;
+    int SkillHitCount_Main;
+    int SkillHitCount_Sub;
     int UltHitCount;
 
 

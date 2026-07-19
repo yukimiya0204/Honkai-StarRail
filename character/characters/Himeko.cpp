@@ -25,13 +25,15 @@ Himeko::Himeko(){
     //設定しない
     //軌跡レベル　上から通常　スキル　ウルト　天賦　秘技
     BasicTrajectory = 1; //1~ 7
-    SkillTrajectory = 2;//1~ 12
+    SkillTrajectory_Main = 2;//1~ 12
+    SkillTrajectory_Sub = 2;
     UltTrajectory = 3;//1~ 12
     GiftTrajectory = 2;//1~ 12
     SecretTrajectory = false;//bool型
 
     BasicAttackHitCount = 2;
-    SkillkHitCount      = 4;
+    SkillHitCount_Main = 7;
+    SkillHitCount_Sub  = 3;
     UltHitCount         = 1;
 
     AdditionalAbility1_isOn = true;//昇格2 true or false
@@ -61,8 +63,8 @@ float Himeko::SkillTrajectoryTable(std::string damage) const {
     const float singleTable[] = { 1.00f, 1.10f, 1.20f, 1.30f, 1.40f, 1.50f, 1.62f, 1.75f, 1.87f, 2.00f, 2.00f, 2.20f };
     const float multiTable[]  = { 0.40f, 0.44f, 0.48f, 0.52f, 0.56f, 0.60f, 0.65f, 0.70f, 0.75f, 0.80f, 0.80f, 0.88f };
     
-    if (damage == "single") return singleTable[SkillTrajectory - 1];
-    if (damage == "multi")  return multiTable[SkillTrajectory - 1];
+    if (damage == "single") return singleTable[SkillTrajectory_Main - 1];
+    if (damage == "multi")  return multiTable[SkillTrajectory_Sub - 1];
     return 0.0f;
 }
 
@@ -284,22 +286,39 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
         }
     }
 
-    int dmg = d.Damage_calc(
-        d.BaseDmg_calc(status.RealAtk, SkillTrajectoryTable("single"), 0),
-        d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
-        d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
-        d.WeakMultiplier(status.Weaken),
-        d.DamageCalc_defMultiplier(target.status.Level,
-        status.Level, target.status.Def, 0.0f, status.def_Ignore),
-        //次は属性耐性係数から
-        d.AttributeRes_calc(target.status.Fire_RES_Boost, status.Fire_RES_PEN),
-        d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
-        d.DMG_Mitigation_Multiplier(buffs),
-        d.BreakMulti_calc(target.status.Toughness),
-        &target.getStatus()
-    );
+    int dmg_total = 0;
 
-    target.takeDamage(dmg, ELEMENT_FIRE, id);
+    for(int i = 0; i < SkillTrajectory_Main; i++){
+        float skillTrajectry = 0.0f;
+        switch(i){
+            case 0: {skillTrajectry = SkillTrajectoryTable("single") * 0.20f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
+            case 1: {skillTrajectry= SkillTrajectoryTable("single") * 0.20f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
+            case 2: {skillTrajectry = SkillTrajectoryTable("single") * 0.05f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
+            case 3: {skillTrajectry= SkillTrajectoryTable("single") * 0.05f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
+            case 4: {skillTrajectry = SkillTrajectoryTable("single") * 0.05f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
+            case 5: {skillTrajectry= SkillTrajectoryTable("single") * 0.05f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
+            case 6: {skillTrajectry = SkillTrajectoryTable("single") * 0.40f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
+            default: break;
+        }
+
+        int dmg = d.Damage_calc(
+            d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
+            d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+            d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
+            d.WeakMultiplier(status.Weaken),
+            d.DamageCalc_defMultiplier(target.status.Level,
+            status.Level, target.status.Def, 0.0f, status.def_Ignore),
+            //次は属性耐性係数から
+            d.AttributeRes_calc(target.status.Fire_RES_Boost, status.Fire_RES_PEN),
+            d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
+            d.DMG_Mitigation_Multiplier(target.buffs),
+            d.BreakMulti_calc(target.status.Toughness),
+            &target.getStatus()
+        );
+        dmg_total += dmg;
+
+    }
+    target.takeDamage(dmg_total, ELEMENT_FIRE, id);
     status.Skill_DMG_Boost -= dmgBoostAdd;
 
     //========================================
@@ -325,8 +344,20 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
                 printf("[昇格4] 燃焼/デバフ確認 → スキルダメージ +20%% [%.2f]\n", status.Skill_DMG_Boost);
             }
         }
-        dmg = d.Damage_calc(
-            d.BaseDmg_calc(status.RealAtk, 1.0f + SkillTrajectoryTable("multi"), 0),
+
+         int dmg_total = 0;
+
+        for(int i = 0; i < SkillTrajectory_Sub; i++){
+            float skillTrajectry = 0.0f;
+            switch(i){
+                case 0: {skillTrajectry = SkillTrajectoryTable("multi") * 0.20f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
+                case 1: {skillTrajectry= SkillTrajectoryTable("multi") * 0.20f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
+                case 2: {skillTrajectry = SkillTrajectoryTable("multi") * 0.60f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
+                default: break;
+            }
+
+        int dmg = d.Damage_calc(
+            d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
             d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
             d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
             d.WeakMultiplier(status.Weaken),
@@ -335,12 +366,14 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
             //次は属性耐性係数から
             d.AttributeRes_calc(t->status.Fire_RES_Boost, status.Fire_RES_PEN),
             d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
-            d.DMG_Mitigation_Multiplier(buffs),
+            d.DMG_Mitigation_Multiplier(target.buffs),
             d.BreakMulti_calc(t->status.Toughness),
             &target.getStatus()
         );
+        dmg_total += dmg;
+    }
 
-        t->takeDamage(dmg, ELEMENT_FIRE, id);
+        t->takeDamage(dmg_total, ELEMENT_FIRE, id);
         status.Skill_DMG_Boost -= dmgBoostAdd;
 
         for(int i = 0; i < party.size(); i++){
