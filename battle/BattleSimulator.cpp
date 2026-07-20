@@ -85,6 +85,24 @@ std::vector<Enemy*> BattleSimulator::getAdjacentTargets(Enemy* e,
     return targets;
 }
 
+std::vector<Character*> BattleSimulator::getAdjacentCharacters(Character* c,
+     std::vector<Character*>& party, int selectEnemy)
+{
+    std::vector<Character*> targets;
+    int size = (int)party.size();
+
+    if(selectEnemy -1 >= 0){
+        targets.push_back(party[selectEnemy - 1]);
+    }
+
+    if(selectEnemy + 1 < size){
+        targets.push_back(party[selectEnemy + 1]);
+    }
+    
+    return targets;
+}
+
+
 //通常攻撃とスキルによる攻撃を受ける敵の配列　ultは別
 std::vector<Enemy*> BattleSimulator::returnTarget(Character* c, int input, int selectEnemy, 
     std::vector<Enemy*>& enemies, std::vector<Character*>& party){

@@ -1,5 +1,6 @@
 #include "AutomatonSpider.h"
 #include "../../character/Character.h"
+#include "../../battle/BattleSimulator.h"
 #include "../../battle/DamageCalc.h"
 #include "../../loader/jsonloader/CharacterJson.h"
 
@@ -8,7 +9,8 @@ AutomatonSpider::AutomatonSpider()
     name = "AutomatonSpider";
     id = 1;
     selection = 2;
-    RamPercent = 5.0f;
+    RamPercent = 2.0f;
+    isModule = false;
     
     status = CharacterJson::loadEnemyStatus(name);
 
@@ -20,10 +22,30 @@ AutomatonSpider::~AutomatonSpider()
 }
 
 void AutomatonSpider::act(std::vector<Character*>& party, std::vector<Enemy*>& enemies){
+    //自己爆発モジュール状態なら自爆
+    if(isModule){
+        AutomatonSpider::SelfExplotionModule_Act(party, enemies);
+        return;
+    }
 
     int select = rand() % selection;
 
     if(select == Ram){
+     AutomatonSpider::Ram_Act(party, enemies);
+     return;
+    }
+    if(select == TimedModule){
+        if(isModule){
+            printf("自己爆発モジュール状態");
+        }else{
+            isModule = true;
+        }
+        return;
+    }
+}
+
+//通常攻撃
+void AutomatonSpider::Ram_Act(std::vector<Character*>& party, std::vector<Enemy*>& enemies){
         Damage d;
         int idx = rand() % party.size();
         Character* target = party[idx];
@@ -32,7 +54,7 @@ void AutomatonSpider::act(std::vector<Character*>& party, std::vector<Enemy*>& e
         name.c_str(), target->name.c_str());
 
         int dmg = d.Damage_calc(
-        d.BaseDmg_calc(status.Atk, 1.0f, 0),
+        d.BaseDmg_calc(status.Atk, 2.0f, 0),
         d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Ult_DMG_Boost),
         d.WeakMultiplier(status.Weaken),
@@ -51,32 +73,52 @@ void AutomatonSpider::act(std::vector<Character*>& party, std::vector<Enemy*>& e
                 target->lightCone->onHit(target, enemies);   // ← LightConeに追加
         }
     }
-    
+
+//自爆モジュール
+void AutomatonSpider::SelfExplotionModule_Act(std::vector<Character*>& party, std::vector<Enemy*>& enemies){
+
     Damage d;
+    BattleSimulator AutomatonSpider_bt;
     int idx = rand() % party.size();
     Character* target = party[idx];
+    std::vector<Character*> targets = AutomatonSpider_bt.getAdjacentCharacters(target, party, idx);
 
     printf("[%s] %s に攻撃！\n",
-        name.c_str(), target->name.c_str());
+    name.c_str(), target->name.c_str());
+
+    for(auto & t : targets){
 
     int dmg = d.Damage_calc(
-       d.BaseDmg_calc(status.Atk, 1.0f, 0),
-       d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
-       d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Ult_DMG_Boost),
-       d.WeakMultiplier(status.Weaken),
-       d.DamageCalc_defMultiplier(target->status.Level,
-       status.Level, target->status.RealDef, 0.0f, status.def_Ignore),
-       //次は属性耐性係数から
-       d.AttributeRes_calc(target->status.Fire_RES_Boost, status.Fire_RES_PEN),
-       d.DMGTaken_calc(status.Fire_DMG_Taken, status.Ult_DMG_Taken),
-       d.DMG_Mitigation_Multiplier(target->buffs),
-       1.0f,
-       &target->status
-    );
+        d.BaseDmg_calc(status.Atk, 5.0f, 0),
+        d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+        d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Ult_DMG_Boost),
+        d.WeakMultiplier(status.Weaken),
+        d.DamageCalc_defMultiplier(t->status.Level,
+        status.Level, t->status.RealDef, 0.0f, status.def_Ignore),
+        //次は属性耐性係数から
+        d.AttributeRes_calc(t->status.Fire_RES_Boost, status.Fire_RES_PEN),
+        d.DMGTaken_calc(status.Fire_DMG_Taken, status.Ult_DMG_Taken),
+        d.DMG_Mitigation_Multiplier(t->buffs),
+        1.0f,
+        &t->status
+        );
 
-    target->(dmg,);
-    if(target->path == target->lightCone->path){
-            target->lightCone->onHit(target, enemies);   // ← LightConeに追加
+        t->takeDamage(dmg, ELEMENT_FIRE);
+        if(t->path == t->lightCone->path){
+                t->lightCone->onHit(t, enemies);   // ← LightConeに追加
         }
+    }
 
 }
+
+/*
+//死んだらモジュール
+void IfKilledEnemy(std::vector<Character*>& party, std::vector<Enemy*>& enemies) {
+    Damage d;
+    BattleSimulator AutomatonSpider;
+    int OwnIdx;
+    for(int i = 0; i < (int)enemies.size(); i++){
+        if(enemies[i] == )
+    }  
+};
+*/

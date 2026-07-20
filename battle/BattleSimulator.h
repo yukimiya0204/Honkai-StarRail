@@ -23,7 +23,8 @@ public:
     void removeDeadEnemy(std::vector<Enemy*>& enemies, ActionPoints& ap);
     // 選択した敵とその隣接敵を返す
     std::vector<Enemy*> getAdjacentTargets(Enemy* e, std::vector<Enemy*>& enemies, int selectEnemy);
-
+    std::vector<Character*> BattleSimulator::getAdjacentCharacters(Character* c,
+     std::vector<Character*>& party, int selectEnemy);
     int SkillPoints;
         
     

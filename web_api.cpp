@@ -98,7 +98,18 @@ for(int i = 0; i < party.size(); i++){
     */
     }
 
-}
+    for(int i = 0; i < party.size(); i++){
+        Enemy* e = enemies[i]; 
+        //ATK
+        e->Status_Atk_calc(check);
+        // DEF
+        e->Status_Def_calc(check);
+        // HP
+        e->Status_Hp_calc(check);
+        // SPD
+        e->Status_Spd_calc(check);
+        }   
+    }
 
 EMSCRIPTEN_KEEPALIVE
 const char* getBattleState(){
@@ -576,7 +587,7 @@ const char* getAvailableCharacters(){
 EMSCRIPTEN_KEEPALIVE
 const char* getAvailableEnemies(){
     static std::string result;
-    result = "[\"Slime\",\"Boss\"]";
+    result = "[\"Slime\",\"Boss\",\"AutomatonSpider\"]";
     return result.c_str();
 }
 

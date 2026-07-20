@@ -41,10 +41,14 @@ public:
 
     //===========ステータス取得============
     const Status& getStatus() const;
+    void Status_Atk_calc(bool isGame); // ステータス管理：攻撃力（バフ）計算
+    void Status_Def_calc(bool isGame); // ステータス管理：防御力（バフ）計算
+    void Status_Hp_calc(bool isGame);  // ステータス管理：HP（バフ/増加）計算
+    void Status_Spd_calc(bool isGame); // ステータス管理：速度（バフ）計算
 
     //==============行動==============
     virtual void act(std::vector<Character*>& party, std::vector<Enemy*>& enemies) {};
-
+    virtual void IfKilledEnemy(std::vector<Character*>& party, std::vector<Enemy*>& enemies) {};
     //=============バフ・デバフ処理==========
     void addBuff(BuffEntry buff);
     void addSustainDebuff(BuffType debuff, int id, int duration);

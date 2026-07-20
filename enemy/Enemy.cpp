@@ -85,6 +85,8 @@ Enemy::Enemy()
         printf("[%s] 靭性回復\n", name.c_str());
     }
 
+
+
     //=======ダメージ・回復=======
     void Enemy::takeDamage(int dmg, Element attackElem, int id){
         printf("[finalDmg]受け取り : %d\n", dmg);
@@ -122,6 +124,89 @@ Enemy::Enemy()
             status.CurrentHp, status.MaxHp);
 
     } 
+
+
+    //isGameのtrueはあまり使わない
+void Character::Status_Atk_calc(bool isGame){
+    if(isGame){
+        printf("[%s atk in game 1] AddedAtkNotGame=%d AddedAtkValue=%d AddedAtkGame=%d AddedAtk=%d Atk=%d\n",
+       name.c_str(),
+       status.AddedAtkNotGame,
+       status.AtkValue,
+       status.AddedAtkGame,
+       status.AddedAtk,
+       status.Atk);
+    //status.AddedAtkGame = (status.Atk * status.AtkBoost);
+    status.AddedAtk = (status.Atk * status.AtkBoost) + status.AtkValue;//ゲーム中の攻撃力増加分
+    status.RealAtk  = status.Atk + status.AddedAtk;//ゲーム中の攻撃力合計
+
+    printf("[%s atk in game 2] AddedAtkNotGame=%d AddedAtkValue=%d AddedAtkGame=%d AddedAtk=%d Atk=%d\n",
+       name.c_str(),
+       status.AddedAtkNotGame,
+       status.AtkValue,
+       status.AddedAtkGame,
+       status.AddedAtk,
+       status.Atk);
+    }else{
+    printf("[%s atk not in game 1] AddedAtkNotGame=%d AddedAtkValue=%d AddedAtkGame=%d AddedAtk=%d Atk=%d\n",
+       name.c_str(),
+       status.AddedAtkNotGame,
+       status.AtkValue,
+       status.AddedAtkGame,
+       status.AddedAtk,
+       status.Atk);
+        
+    status.AddedAtkNotGame = status.AtkValue + (status.Atk * status.AtkBoost);//ゲーム中の攻撃力増加分
+    status.RealAtk  = status.Atk + status.AddedAtkNotGame;//ゲーム中の攻撃力合計
+
+    printf("[%s atk not in game 2] AddedAtkNotGame=%d AddedAtkValue=%d AddedAtkGame=%d AddedAtk=%d Atk=%d\n",
+       name.c_str(),
+       status.AddedAtkNotGame,
+       status.AtkValue,
+       status.AddedAtkGame,
+       status.AddedAtk,
+       status.Atk);
+    }
+}
+
+
+    
+    //756 + 26
+void Enemy::Status_Hp_calc(bool isGame) {
+    if(isGame){
+    status.AddedHpGame = (status.Hp * status.HpBoost); // HP増加分
+    status.AddedHp = status.AddedHpGame + status.HpValue;
+    status.MaxHp = status.Hp + status.AddedHp;    // 最大HPに加算
+    status.CurrentHp  += status.AddedHp;     // 現在HPに加算
+    }else{
+    status.AddedHpNotGame = status.HpValue + (status.HpValue * status.HpBoost); // HP増加分
+    status.MaxHp = status.Hp + status.AddedHpNotGame;    // 最大HPに加算
+    status.CurrentHp =  status.MaxHp;     // 現在HPに加算
+    }
+}
+
+void Enemy::Status_Def_calc(bool isGame) {
+    if (isGame) {
+        status.AddedDefGame = (status.Def * status.DefBoost);
+        status.AddedDef = status.AddedDefGame + status.DefValue; // ゲーム中の防御力増加分
+        status.RealDef = status.Def + status.AddedDef;                  // ゲーム中の防御力合計
+    } else {
+        status.AddedDefNotGame = status.DefValue + (status.Def * status.DefBoost);    // ゲーム外での防御力増加分
+        status.RealDef = status.Def + status.AddedDefNotGame;          // ゲーム外での防御力合計
+    }
+}
+
+void Enemy::Status_Spd_calc(bool isGame) {
+    if (isGame) {
+        status.AddedSpdGame = (status.Spd * status.SpdBoost);
+        status.AddedSpd = status.AddedSpdGame + status.SpdValue; // ゲーム中の速度増加分
+        status.RealSpd = status.Spd + status.AddedSpd;                  // ゲーム中の速度合計
+    } else {
+        status.AddedSpdNotGame = status.SpdValue + (status.Spd * status.SpdBoost);                     // ゲーム外での速度増加分
+        status.RealSpd = status.Spd + status.AddedSpdNotGame;          // ゲーム外での速度合計
+    }
+}
+
 
     //==========デバフ・バフ処理===========
     
