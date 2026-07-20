@@ -591,6 +591,8 @@ void Character::equipLightCone(LightCone* lc){
 }
 
 
+
+
 void Character::printStatus(){
     printf("=== %s ===\n", name.c_str());
     Status_print(&status);

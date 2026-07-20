@@ -2,6 +2,7 @@
 #include <ctime>
 
 #include "Himeko.h"
+#include "../../battle/BattleLog.h"
 #include "../../common/DoTCalc.h"
 #include "../../battle/DamageCalc.h"
 #include "../../battle/BattleSimulator.h"
@@ -210,10 +211,12 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
         d.BreakMulti_calc(target.status.Toughness),
         &target.getStatus()
     );
+    BattleLog::addDamage(this->name, target.name, dmg, d.isCrit, "basic");
     dmg_total += dmg;
 }
 
     target.takeDamage(dmg_total, ELEMENT_FIRE, id);
+    BattleLog::addDamage(this->name, target.name, dmg_total, d.isCrit, "basic_total");
     
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
@@ -315,10 +318,13 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
             d.BreakMulti_calc(target.status.Toughness),
             &target.getStatus()
         );
+        BattleLog::addDamage(this->name, target.name, dmg, d.isCrit, "skill_single");
         dmg_total += dmg;
 
     }
     target.takeDamage(dmg_total, ELEMENT_FIRE, id);
+    BattleLog::addDamage(this->name, target.name, dmg_total, d.isCrit, "skill_single_total");
+
     status.Skill_DMG_Boost -= dmgBoostAdd;
 
     //========================================
@@ -371,9 +377,11 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
             &target.getStatus()
         );
         dmg_total += dmg;
+        BattleLog::addDamage(this->name, target.name, dmg, d.isCrit, "skill_multi");
     }
 
         t->takeDamage(dmg_total, ELEMENT_FIRE, id);
+        BattleLog::addDamage(this->name, target.name, dmg_total, d.isCrit, "skill_multi_total");
         status.Skill_DMG_Boost -= dmgBoostAdd;
 
         for(int i = 0; i < party.size(); i++){
@@ -441,6 +449,7 @@ void Himeko::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vecto
     );
 
     e->takeDamage(dmg, ELEMENT_FIRE, id);
+    BattleLog::addDamage(this->name, target.name, dmg, d.isCrit, "ult");
 
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && e->isToughnessBreak())
@@ -500,6 +509,7 @@ void Himeko::triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, std::v
     );
     
     target.takeDamage(dmg, ELEMENT_FIRE, id);
+    BattleLog::addDamage(this->name, target.name, dmg, d.isCrit, "Himeko_additional");
 
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())

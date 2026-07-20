@@ -1,11 +1,13 @@
 #pragma once
 #include <vector> 
+#include <string>
 
 #include "../character/Status.h"
 
 class Damage{
 public:
-    
+    //AddLogに収納するようのcrit判定フグ
+    bool isCrit;
     //防御補正を計算                                                            //完成
     float DamageCalc_defMultiplier(const int target_lv,
     const int attacker_lv, const float Real_Def, const float def_Debuff, const float def_Ignore);
@@ -29,7 +31,7 @@ public:
     //撃破係数                                                                  //
     float BreakMulti_calc(const float toughness);
     //ダメージ計算　簡易版                                                       //
-    int Damage_calc(const float baseDmg, const float critMulti,
+    int Damage_calc( const float baseDmg, const float critMulti,
          const float dmgCoefficient, const float defMulti,
          const float WeakenMulti, const float AttributeRes, 
          const float DMGTaken, const float DMGMigrationMulti, const float breakMulti,
@@ -42,5 +44,6 @@ public:
      int SkillSustain_calc(const float baseDmg,
           const float dmgCoefficient, const float defMulti,
          const float AttributeRes, const float DMGTaken, const float breakMulti);
+ 
 
 };

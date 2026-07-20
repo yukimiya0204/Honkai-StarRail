@@ -879,6 +879,11 @@ function renderTurnOrder(units) {
     });
 }
 
+function displayBattleLog(){
+    const ptr  = Module._getBattleLog();
+    const state =  JSON.parse(Module.UTF8ToString(ptr));
+}
+
 
 
 // ===== 行動 =====

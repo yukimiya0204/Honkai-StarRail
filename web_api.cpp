@@ -5,6 +5,7 @@
 #include <sstream>
 
 #include "common/BuffComent.h"
+#include "battle/BattleLog.h"
 #include "character/CharacterFactory.h"
 #include "battle/BattleSimulator.h"
 #include "battle/ActionPoints.h"
@@ -380,6 +381,7 @@ void startBattleLoop(){
 // ===== 通常攻撃 =====
 EMSCRIPTEN_KEEPALIVE
 int doBasicAttack(int charIndex, int enemyIndex){
+    BattleLog::clear();
     printf("[debug] 1: 開始\n");
 
     if(charIndex  < 0 || charIndex  >= (int)party.size())   return 0;
@@ -476,6 +478,7 @@ int doBasicAttack(int charIndex, int enemyIndex){
 // ===== スキル =====
 EMSCRIPTEN_KEEPALIVE
 int doSkill(int charIndex, int enemyIndex){
+    BattleLog::clear();
     if(charIndex  < 0 || charIndex  >= (int)party.size())   return 0;
     if(enemyIndex < 0 || enemyIndex >= (int)enemies.size()) return 0;
     if(!sim.canUseSkill()) return 0;
@@ -577,9 +580,17 @@ const char* getAvailableEnemies(){
     return result.c_str();
 }
 
+// ログをJSON文字列で返す
+EMSCRIPTEN_KEEPALIVE
+const char* getBattleLog(){
+    static std::string result;
+    result = BattleLog::toJson();
+    return result.c_str();
+}
 
 
-    // 戦闘状態をリセットする関数
+
+// 戦闘状態をリセットする関数
     void EMSCRIPTEN_KEEPALIVE resetBattle() {
 
         // 1. BattleSimulator のSPを強制的に0にする
@@ -594,6 +605,8 @@ const char* getAvailableEnemies(){
         // ap（ActionPoints）もリセット
         ap = ActionPoints();
     }
+
+    
     
     
 

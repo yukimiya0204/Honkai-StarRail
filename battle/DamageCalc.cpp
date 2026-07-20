@@ -6,6 +6,11 @@
 #include "../common/Types.h"
 
 
+Damage::Damage(){
+
+    isCrit       = false;
+}
+
 
 //------------------
 //防御補正を計算
@@ -34,10 +39,12 @@ float Damage::DamageCalc_defMultiplier(const int target_lv,
 //会心ダメージを計算
 //--------------------
 float Damage::DamageCalc_critMultiplier(float critRate, float critDmg){
+    if(isCrit) isCrit = false;
     float roll = (float)rand()/(float)RAND_MAX;
     
     if(roll < critRate){
-        printf("会心！！\n");    
+        printf("会心！！\n");
+        isCrit = true;    
         return  1.0f + critDmg;
     }
     return 1.0f;
@@ -107,7 +114,8 @@ float Damage::BreakMulti_calc(const float toughness){
 int Damage::Damage_calc(const float baseDmg, const float critMulti,
     const float dmgCoefficient, const float WeakenMulti,const float defMulti,
     const float AttributeRes, const float DMGTaken,
-     const float DMGMigrationMulti, const float breakMulti, const Status* target){
+    const float DMGMigrationMulti, const float breakMulti, const Status* target){
+
     //最終ダメージ
     printf("damage_calc activated\n");
     
@@ -115,6 +123,7 @@ int Damage::Damage_calc(const float baseDmg, const float critMulti,
     int finalDmg = (int)(
         baseDmg * critMulti * dmgCoefficient * WeakenMulti * defMulti * AttributeRes * DMGTaken * DMGMigrationMulti * breakMulti);
     printf("[finalDmg]%d\n", finalDmg);
+
     
     return finalDmg;
 }
