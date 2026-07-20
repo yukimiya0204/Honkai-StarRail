@@ -515,7 +515,7 @@ void Character::tickDebuffs(const BattleContext& ctx) {
                 // sourceId からアタッカーのステータスを取得
                 Status* attackerStatus = ctx.getStatusById(buff.sourceId);
                 int dmg = CalcBurnDmg(attackerStatus, &status);
-                takeDamage(dmg);
+                takeDamage(dmg, ELEMENT_FIRE);
                 printf("[火傷] %s に %d ダメージ (残り%dターン)\n",//デバック用
                     name.c_str(), dmg, buff.duration);
                 break;
@@ -526,7 +526,7 @@ void Character::tickDebuffs(const BattleContext& ctx) {
                 // sourceId からアタッカーのステータスを取得
                 Status* attackerStatus = ctx.getStatusById(buff.sourceId);
                 int dmg = CalcShockDmg(attackerStatus, &status);
-                takeDamage(dmg);
+                takeDamage(dmg, ELEMENT_LIGHTNING);
                 printf("[感電] %s に %d ダメージ (残り%dターン)\n",//デバック用
                     name.c_str(), dmg, buff.duration);
                 break;
@@ -537,7 +537,7 @@ void Character::tickDebuffs(const BattleContext& ctx) {
                 // sourceId からアタッカーのステータスを取得
                 Status* attackerStatus = ctx.getStatusById(buff.sourceId);
                 int dmg = CalcWindshearDmg(attackerStatus, &status, buff.stack);
-                takeDamage(dmg);
+                takeDamage(dmg, ELEMENT_WIND);
                 printf("[風化] %s に %d ダメージ (残り%dターン)\n",
                     name.c_str(), dmg, buff.duration);
                 break;

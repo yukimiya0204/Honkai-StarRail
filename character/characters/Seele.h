@@ -21,7 +21,7 @@ public:
     void onTurnStart(Enemy& target, std::vector<Enemy*>& enemies,  std::vector<Character*>& party, int select) override;
     void onTurnEnd(std::vector<Enemy*>& targets, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select) override;
 
-    void takeDamage(int dmg) override;
+    void takeDamage(int dmg, Element element) override;
 
 private:
     //ゼーレ固有のステート

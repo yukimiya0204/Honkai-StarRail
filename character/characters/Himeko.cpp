@@ -160,7 +160,7 @@ bool Himeko::isHpAbove80() const {
     return hpRate >= 0.80f;
 }
 
-void Himeko::takeDamage(int dmg){
+void Himeko::takeDamage(int dmg, Element element){
     if(dmg < 0) dmg = 0;
 
     status.CurrentHp -= dmg;

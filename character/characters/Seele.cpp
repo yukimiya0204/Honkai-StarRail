@@ -165,7 +165,7 @@ void Seele::additionalTurn(){
     }
 }
 
-void Seele::takeDamage(int dmg){
+void Seele::takeDamage(int dmg, Element element){
     if(dmg < 0) dmg = 0;
 
     status.CurrentHp -= dmg;

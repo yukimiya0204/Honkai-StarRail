@@ -19,7 +19,7 @@ public:
     void onTurnStart(Enemy& target, std::vector<Enemy*>& enemies,  std::vector<Character*>& party, int select) override;
     void onTurnEnd(std::vector<Enemy*>& targets, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select) override;
     void HimekoAdditional1(Enemy& target);//追加能力１
-    void takeDamage(int dmg) override;
+    void takeDamage(int dmg, Element element) override;
 
 private:
     //姫子固有のステート

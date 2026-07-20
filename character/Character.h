@@ -70,6 +70,6 @@ public:
     virtual void onTurnStart(Enemy& target, std::vector<Enemy*>& enemies,  std::vector<Character*>& party, int select) = 0;
     virtual void onTurnEnd(std::vector<Enemy*>& targets, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select) = 0;
 
-    virtual void takeDamage(int dmg) = 0;
+    virtual void takeDamage(int dmg, Element element) = 0;
 
 };

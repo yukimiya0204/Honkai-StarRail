@@ -881,8 +881,48 @@ function renderTurnOrder(units) {
 
 function displayBattleLog(){
     const ptr  = Module._getBattleLog();
-    const state =  JSON.parse(Module.UTF8ToString(ptr));
+    const json = Module.UTF8ToString(ptr);
+
+    let events;
+    try { events = JSON.parse(json); }
+    catch(e){ console.error("log parse error:", e); return; }
+
+    events.forEach(ev => {
+        let text = "";
+        let type = "sys";
+
+        switch(ev.type){
+            case "basic":
+                text = `⚔ ${ev.attacker} → ${ev.target}  ${ev.damage}${ev.isCrit ? " 【会心！】" : ""}`;
+                type = ev.isCrit ? "crit" : "damage";
+                break;
+            case "skill": text = `✦ ${ev.attacker} → ${ev.target}  ${ev.damage}${ev.isCrit ? " 【会心！】" : ""}`;
+                type = ev.isCrit ? "crit" : "skill";
+                break;
+            case "ult":
+                text = `◈ ${ev.attacker} → ${ev.target}  ${ev.damage}${ev.isCrit ? " 【会心！】" : ""}`;
+                type = "ult";
+                break;
+            case "dot_burn":
+                text = `🔥 火傷 [${ev.target}]  ${ev.damage}`;
+                type = "dot";
+                break;
+            case "dot_shock":
+                text = `⚡ 感電 [${ev.target}]  ${ev.damage}`;
+                type = "dot";
+                break;
+            case "counter":
+                text = `↩ 反撃 ${ev.attacker} → ${ev.target}  ${ev.damage}`;
+                type = "damage";
+                break;
+            default:
+                text = `${ev.attacker} → ${ev.target}  ${ev.damage}`;
+                type = "sys";
+        }
+        addLog(text, type);
+    });
 }
+
 
 
 
@@ -893,11 +933,6 @@ function doAttack() {
     // ★ここを追加：C++から最新のデータを取得して state を作る
     const ptr = Module._getBattleState();
     const state = JSON.parse(Module.UTF8ToString(ptr));
-
-    // 2. 攻撃側と対象側の情報を取得
-    const attacker = state.party[state.activeCharIndex];
-    const target = state.enemies[selectedEnemyIndex];
-    if (!attacker || !target) return;
 
     // 3. 攻撃前のHPを記録
     const hpBefore = target.currentHp;
