@@ -6,6 +6,8 @@
 
 class Damage{
 public:
+    Damage();
+    ~Damage();
     //AddLogに収納するようのcrit判定フグ
     bool isCrit;
     //防御補正を計算                                                            //完成

@@ -7,10 +7,12 @@
 
 
 Damage::Damage(){
-
     isCrit       = false;
 }
 
+Damage::~Damage(){
+
+}
 
 //------------------
 //防御補正を計算
