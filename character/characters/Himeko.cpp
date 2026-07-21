@@ -201,6 +201,8 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
     bool isCrit = false;
 
     if(roll < status.CritRate){
+        printf("%.3f\n", status.CritRate);
+        
         printf("会心！！\n");
         isCrit = true;    
     }
@@ -221,6 +223,7 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
         &target.getStatus()
     );
     BattleLog::addDamage(this->name, target.name, dmg, isCrit, "basic");
+
     dmg_total += dmg;
 }
 
