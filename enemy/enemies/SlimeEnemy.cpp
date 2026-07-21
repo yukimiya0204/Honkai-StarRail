@@ -46,7 +46,7 @@ void SlimeEnemy::act(std::vector<Character*>& party, std::vector<Enemy*>& enemie
 
      int dmg = d.Damage_calc(
         d.BaseDmg_calc(status.Atk, 3.0f, 0),
-        d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+        d.DamageCalc_critMultiplier(false, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Ult_DMG_Boost),
         d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(target->status.Level,
