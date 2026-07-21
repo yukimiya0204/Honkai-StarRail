@@ -930,6 +930,7 @@ function displayBattleLog(){
 // ===== 通常攻撃 =====
 
 function doAttack() {
+    /*
     // ★ここを追加：C++から最新のデータを取得して state を作る
     const ptr = Module._getBattleState();
     const state = JSON.parse(Module.UTF8ToString(ptr));
@@ -953,6 +954,21 @@ function doAttack() {
     addLog(`💥 ダメージ: ${damage.toFixed(0)} (HP: ${hpBefore} → ${hpAfter})`, "log-damage");
     
     // UIを更新
+    updateBattleUI();
+    */
+
+    if(currentActiveIndex < 0) return;
+    const st   = getBattleState();
+    const name = st.party[currentActiveIndex]?.name ?? "?";
+
+    addLog(`[${name}] 通常攻撃`, "sys");
+
+    const res = Module._doBasicAttack(currentActiveIndex, selectedEnemyIndex);
+
+    // C++ が収集したダメージログを表示
+    displayBattleLog();
+
+    handleResult(res);
     updateBattleUI();
 }
 

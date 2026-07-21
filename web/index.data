@@ -49,6 +49,43 @@
         "weakElements" : ["WIND", "LIGHTNING", "IMAGINARY"]
     
     },
+    "AutomatonSpider" : {
+        "Hp"       : 664,
+        "level"    : 40,
+        "Atk"      : 155,
+        "Spd"      : 83,
+        "toughness": 20,
+        "EffectRes": 0.10,
+        "EffectHit": 0.0,
+
+        "Physical_RES_Boost" : 0.20,
+        "Fire_RES_Boost" : 0.20,
+        "Ice_RES_Boost"  :  0.20,
+        "Lightning_RES_Boost" : 0.0,
+        "Wind_RES_Boost" : 0.0,
+        "Quantum_RES_Boost" : 0.20,
+        "Imaginary_RES_Boost" : 0.20,
+        "weakElements" : ["WIND", "LIGHTNING"]
+    },
+    "AutomatonBeetle" : {
+        "Hp"       : 664,
+        "level"    : 40,
+        "Atk"      : 155,
+        "Spd"      : 83,
+        "toughness": 20,
+        "EffectRes": 0.10,
+        "EffectHit": 0.0,
+
+        "Physical_RES_Boost" : 0.20,
+        "Fire_RES_Boost" : 0.20,
+        "Ice_RES_Boost"  :  0.20,
+        "Lightning_RES_Boost" : 0.0,
+        "Wind_RES_Boost" : 0.0,
+        "Quantum_RES_Boost" : 0.20,
+        "Imaginary_RES_Boost" : 0.20,
+        "weakElements" : ["WIND", "LIGHTNING"]
+    },
+    
      "Boss": {
         "Hp"        : 5000,
         "level"        : 80,

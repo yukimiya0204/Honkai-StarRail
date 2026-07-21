@@ -127,7 +127,7 @@ Enemy::Enemy()
 
 
     //isGameのtrueはあまり使わない
-void Character::Status_Atk_calc(bool isGame){
+void Enemy::Status_Atk_calc(bool isGame){
     if(isGame){
         printf("[%s atk in game 1] AddedAtkNotGame=%d AddedAtkValue=%d AddedAtkGame=%d AddedAtk=%d Atk=%d\n",
        name.c_str(),
