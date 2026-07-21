@@ -57,7 +57,7 @@ void SlimeEnemy::act(std::vector<Character*>& party, std::vector<Enemy*>& enemie
         d.AttributeRes_calc(target->status.Fire_RES_Boost, status.Fire_RES_PEN),
         d.DMGTaken_calc(status.Fire_DMG_Taken, status.Ult_DMG_Taken),
         d.DMG_Mitigation_Multiplier(target->buffs),
-        1.0f,
+        0.9f,
         &target->status
     );
 
