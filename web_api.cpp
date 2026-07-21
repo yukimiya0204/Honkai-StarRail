@@ -587,7 +587,7 @@ const char* getAvailableCharacters(){
 EMSCRIPTEN_KEEPALIVE
 const char* getAvailableEnemies(){
     static std::string result;
-    result = "[\"AutomatonBeetle\",\"Boss\",\"AutomatonSpider\"]";
+    result = "[\"AutomatonBeetle\",\"AutomatonHound\",\"AutomatonSpider\"]";
     return result.c_str();
 }
 

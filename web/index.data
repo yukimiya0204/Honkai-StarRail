@@ -71,19 +71,19 @@
         "Hp"       : 1240,
         "level"    : 40,
         "Atk"      : 155,
-        "Spd"      : 83,
+        "Spd"      : 100,
         "toughness": 20,
         "EffectRes": 0.10,
         "EffectHit": 0.0,
 
-        "Physical_RES" : 0.20,
+        "Physical_RES" : 0.0,
         "Fire_RES" : 0.20,
         "Ice_RES"  :  0.20,
         "Lightning_RES" : 0.0,
-        "Wind_RES" : 0.0,
+        "Wind_RES" : 0.20,
         "Quantum_RES" : 0.20,
         "Imaginary_RES" : 0.20,
-        "weakElements" : ["WIND", "LIGHTNING"]
+        "weakElements" : ["PHYSICAL", "LIGHTNING"]
     },
     
     

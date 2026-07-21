@@ -7,6 +7,7 @@
 #include "../character/characters/Seele.h"
 #include "../enemy/enemies/AutomatonBeetle.h"
 #include "../enemy/enemies/AutomatonSpider.h"
+#include "../enemy/enemies/AutomatonHound.h"
 #include "../loader/JsonLoader.h"
 #include "../loader/jsonloader/CharacterJson.h"
 #include "../loader/jsonloader/LightConeJson.h"
@@ -101,6 +102,7 @@ Enemy* CharacterFactory::createEnemy(const std::string& name){
     Enemy* e = nullptr;
     if(name == "AutomatonBeetle") e = new AutomatonBeetle();
     else if(name == "AutomatonSpider") e = new AutomatonSpider();
+    else if(name == "AutomatonHound") e = new AutomatonHound();
     else{
         printf("[%s]未知のキャラクター\n", name.c_str());
         return nullptr;
