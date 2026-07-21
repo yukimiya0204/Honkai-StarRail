@@ -14,7 +14,7 @@ public:
     ~AutomatonSpider() override;
 
     void act(std::vector<Character*>& party, std::vector<Enemy*>& enemies) override;
-    void IfKilledEnemy(std::vector<Character*>& party, std::vector<Enemy*>& enemies) override;
+    void IfKilledEnemy(std::vector<Character*>& party, std::vector<Enemy*>& enemies)  override;
     void Ram_Act(std::vector<Character*>& party, std::vector<Enemy*>& enemies);
     void SelfExplotionModule_Act(std::vector<Character*>& party, std::vector<Enemy*>& enemies);
     
