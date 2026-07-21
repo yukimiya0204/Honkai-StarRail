@@ -1,20 +1,20 @@
-#include "SlimeEnemy.h"
+#include "AutomatonBeetle.h"
 #include "../../character/Character.h"
 #include "../../battle/BattleLog.h"
 #include "../../battle/DamageCalc.h"
 #include "../../loader/jsonloader/CharacterJson.h"
 
-/*class SlimeEnemy : public Enemy {
+/*class AutomatonBeetle : public Enemy {
 public:
-    SlimeEnemy();
-    ~SlimeEnemy() override;
+    AutomatonBeetle();
+    ~AutomatonBeetle() override;
 
     void act(std::vector<Character*>& party) override;
 };
 */
 
-SlimeEnemy::SlimeEnemy(){
-    name = "Slime";
+AutomatonBeetle::AutomatonBeetle(){
+    name = "AutomatonBeetle";
     id   = 0;
     // JSONからステータスを読む
     status = CharacterJson::loadEnemyStatus(name);
@@ -33,9 +33,9 @@ SlimeEnemy::SlimeEnemy(){
     */
 }
 
-SlimeEnemy::~SlimeEnemy() {}
+AutomatonBeetle::~AutomatonBeetle() {}
 
-void SlimeEnemy::act(std::vector<Character*>& party, std::vector<Enemy*>& enemies) {
+void AutomatonBeetle::act(std::vector<Character*>& party, std::vector<Enemy*>& enemies) {
     Damage d;
     // ランダムなキャラを攻撃
     int idx = rand() % party.size();

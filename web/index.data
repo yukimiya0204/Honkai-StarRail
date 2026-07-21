@@ -30,7 +30,7 @@
 
     }
 }{
-    "Slime": {
+    "AutomatonBeetle": {
         "Hp"       : 1240,
         "level"    : 40,
         "Atk"      : 155,

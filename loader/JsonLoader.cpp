@@ -264,7 +264,7 @@ std::string JsonLoader::idToNameJp(const Unit_ID id) {
 
 // --- マスターリスト（ここを編集して敵を追加・変更します） ---
 const std::vector<EnemyInfo> EnemyLoader::masterList = {
-    {"SlimeEnemy", "スライム", 0},
+    {"AutomatonBeetle", "スライム", 0},
     {"Boss", "ボスの名前", 1},
     {"AutomatonSpider", "オートマトン・スパイダー", 2}
     // 必要に応じてここに追加していく

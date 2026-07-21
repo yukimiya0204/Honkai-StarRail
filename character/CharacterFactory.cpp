@@ -5,7 +5,7 @@
 
 #include "../character/characters/Himeko.h"
 #include "../character/characters/Seele.h"
-#include "../enemy/enemies/SlimeEnemy.h"
+#include "../enemy/enemies/AutomatonBeetle.h"
 #include "../enemy/enemies/AutomatonSpider.h"
 #include "../loader/JsonLoader.h"
 #include "../loader/jsonloader/CharacterJson.h"
@@ -99,7 +99,7 @@ Character* CharacterFactory::create(const std::string& name) {
 //------------------------------
 Enemy* CharacterFactory::createEnemy(const std::string& name){
     Enemy* e = nullptr;
-    if(name == "SlimeEnemy") e = new SlimeEnemy();
+    if(name == "AutomatonBeetle") e = new AutomatonBeetle();
     else if(name == "AutomatonSpider") e = new AutomatonSpider();
     else{
         printf("[%s]未知のキャラクター\n", name.c_str());

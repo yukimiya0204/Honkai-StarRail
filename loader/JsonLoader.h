@@ -55,7 +55,7 @@ protected:
 
 
 struct EnemyInfo {
-    std::string key; // 内部識別名（例: "SlimeEnemy"）
+    std::string key; // 内部識別名（例: "AutomatonBeetle"）
     std::string jp;  // 日本語名（例: "スライム"）
     int id;          // 数値ID
 };

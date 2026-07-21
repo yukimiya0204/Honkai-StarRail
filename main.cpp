@@ -13,7 +13,7 @@
 #include "ui.h"
 #include "character/Character.h"
 #include "character/CharacterFactory.h"
-#include "enemy/enemies/SlimeEnemy.h"
+#include "enemy/enemies/AutomatonBeetle.h"
 #include "battle/ActionPoints.h"
 #include "battle/BattleSimulator.h"
 #include "lightcone/LightCone.h"
@@ -45,8 +45,8 @@ int main(){
 
     //敵パーティ生成
     std::vector<Enemy*> enemies;    
-    enemies.push_back(new SlimeEnemy());
-    enemies.push_back(new SlimeEnemy());
+    enemies.push_back(new AutomatonBeetle());
+    enemies.push_back(new AutomatonBeetle());
     
     for(int i = 0; i < (int)enemies.size(); i++){
     enemies[i]->id = ENEMY_ID_BASE + i;  

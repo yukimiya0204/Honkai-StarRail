@@ -1,12 +1,12 @@
-// include/enemy/enemies/SlimeEnemy.h
+// include/enemy/enemies/AutomatonBeetle.h
 #pragma once
 
 #include "../Enemy.h"
 
-class SlimeEnemy : public Enemy {
+class AutomatonBeetle : public Enemy {
 public:
-    SlimeEnemy();
-    ~SlimeEnemy() override;
+    AutomatonBeetle();
+    ~AutomatonBeetle() override;
 
     void act(std::vector<Character*>& party, std::vector<Enemy*>& enemies) override;
 };
