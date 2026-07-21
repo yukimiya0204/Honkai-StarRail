@@ -1,6 +1,7 @@
 #include "BattleLog.h"
 
 void BattleLog::clear(){
+    std::vector<DamageEvent> events;
     events.clear();
 }
 
