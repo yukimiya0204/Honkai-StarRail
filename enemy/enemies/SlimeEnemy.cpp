@@ -1,5 +1,6 @@
 #include "SlimeEnemy.h"
 #include "../../character/Character.h"
+#include "../../battle/BattleLog.h"
 #include "../../battle/DamageCalc.h"
 #include "../../loader/jsonloader/CharacterJson.h"
 
@@ -59,6 +60,8 @@ void SlimeEnemy::act(std::vector<Character*>& party, std::vector<Enemy*>& enemie
     );
 
     target->takeDamage(dmg, ELEMENT_PHYSICAL);
+    BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
+
     if(target->path == target->lightCone->path){
             target->lightCone->onHit(target, enemies);   // ← LightConeに追加
         }
