@@ -276,7 +276,7 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
 }
 
     target.takeDamage(dmg_total, ELEMENT_QUANTUM, id);
-    BattleLog::addDamage(this->name, target.name, dmg_total, false, "basic");
+    BattleLog::addDamage(this->name, target.name, dmg_total, false, "basic_total");
     
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
     if(target.isToughnessBreak()){
@@ -354,12 +354,12 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
     int dmg_total = 0;
 
     for(int i = 0; i < SkillkHitCount; i++){
-        float basicTrajectry = 0.0f;
+        float skillTrajectry = 0.0f;
         switch(i){
-            case 0: {basicTrajectry = SkillTrajectoryTable() * 0.20f;  printf("skillTrajectry0%.3f\n", basicTrajectry); break;}
-            case 1: {basicTrajectry = SkillTrajectoryTable() * 0.10f;  printf("skillTrajectry0%.3f\n", basicTrajectry); break;}
-            case 2: {basicTrajectry = SkillTrajectoryTable() * 0.10f;  printf("skillTrajectry0%.3f\n", basicTrajectry); break;}
-            case 3: {basicTrajectry = SkillTrajectoryTable() * 0.60f;  printf("skillTrajectry0%.3f\n", basicTrajectry); break;}
+            case 0: {skillTrajectry = SkillTrajectoryTable() * 0.20f;  printf("skillTrajectry0%.3f\n", skillTrajectry); break;}
+            case 1: {skillTrajectry = SkillTrajectoryTable() * 0.10f;  printf("skillTrajectry0%.3f\n", skillTrajectry); break;}
+            case 2: {skillTrajectry = SkillTrajectoryTable() * 0.10f;  printf("skillTrajectry0%.3f\n", skillTrajectry); break;}
+            case 3: {skillTrajectry= SkillTrajectoryTable() * 0.60f;  printf("skillTrajectry0%.3f\n", skillTrajectry); break;}
             default: break;
         }
 
@@ -370,29 +370,27 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
             printf("会心！！\n");
             isCrit = true;    
         }
-        
-        
-
-        int dmg = d.Damage_calc(
-            d.BaseDmg_calc(status.RealAtk, SkillTrajectoryTable(), 0),
-            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-            d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
-            d.WeakMultiplier(status.Weaken),
-            d.DamageCalc_defMultiplier(target.status.Level,
-            status.Level, target.status.Def, 0.0f, status.def_Ignore),
-            d.AttributeRes_calc(target.status.Fire_RES, status.Fire_RES_PEN),
-            d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
-            d.DMG_Mitigation_Multiplier(target.buffs),
-            d.BreakMulti_calc(target.status.Toughness),
-            &target.getStatus()
-        );
+    
+    int dmg = d.Damage_calc(
+        d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
+        d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
+        d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
+        d.WeakMultiplier(status.Weaken),
+        d.DamageCalc_defMultiplier(target.status.Level,
+        status.Level,  target.status.Def, 0.0f, status.def_Ignore),
+        d.AttributeRes_calc(target.status.Fire_RES, status.Fire_RES_PEN),
+        d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
+        d.DMG_Mitigation_Multiplier(buffs),
+        d.BreakMulti_calc(target.status.Toughness),
+        &target.getStatus()
+    );
 
         dmg_total += dmg;
-        BattleLog::addDamage(this->name, target.name, dmg, isCrit, "basic");
+        BattleLog::addDamage(this->name, target.name, dmg, isCrit, "skill");
         }
     
     target.takeDamage(dmg_total, ELEMENT_QUANTUM, id);
-    BattleLog::addDamage(this->name, target.name, dmg_total, false, "basic");
+    BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill_total");
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
     if(target.isToughnessBreak()){
@@ -515,12 +513,12 @@ void Seele::useSkillByAttackMin(Enemy& target, std::vector<Enemy*>& enemies, std
     int dmg_total = 0;
 
     for(int i = 0; i < SkillkHitCount; i++){
-        float basicTrajectry = 0.0f;
+        float skillTrajectry = 0.0f;
         switch(i){
-            case 0: {basicTrajectry = SkillTrajectoryTable() * 0.20f;  printf("skillTrajectry0%.3f\n", basicTrajectry); break;}
-            case 1: {basicTrajectry = SkillTrajectoryTable() * 0.10f;  printf("skillTrajectry0%.3f\n", basicTrajectry); break;}
-            case 2: {basicTrajectry = SkillTrajectoryTable() * 0.10f;  printf("skillTrajectry0%.3f\n", basicTrajectry); break;}
-            case 3: {basicTrajectry = SkillTrajectoryTable() * 0.60f;  printf("skillTrajectry0%.3f\n", basicTrajectry); break;}
+            case 0: {skillTrajectry = SkillTrajectoryTable() * 0.20f;  printf("skillTrajectry0%.3f\n", skillTrajectry); break;}
+            case 1: {skillTrajectry = SkillTrajectoryTable() * 0.10f;  printf("skillTrajectry0%.3f\n", skillTrajectry); break;}
+            case 2: {skillTrajectry = SkillTrajectoryTable() * 0.10f;  printf("skillTrajectry0%.3f\n", skillTrajectry); break;}
+            case 3: {skillTrajectry= SkillTrajectoryTable() * 0.60f;  printf("skillTrajectry0%.3f\n", skillTrajectry); break;}
             default: break;
         }
 
@@ -533,7 +531,7 @@ void Seele::useSkillByAttackMin(Enemy& target, std::vector<Enemy*>& enemies, std
         }
     
     int dmg = d.Damage_calc(
-        d.BaseDmg_calc(status.RealAtk, SkillTrajectoryTable(), 0),
+        d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
         d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
         d.WeakMultiplier(status.Weaken),
@@ -549,7 +547,7 @@ void Seele::useSkillByAttackMin(Enemy& target, std::vector<Enemy*>& enemies, std
     BattleLog::addDamage(this->name, target.name, dmg, isCrit, "skill");
     }
     target.takeDamage(dmg_total, ELEMENT_QUANTUM, id);
-    BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill");
+    BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill_total");
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
     if(target.isToughnessBreak()){
@@ -593,13 +591,13 @@ void Seele::useSkillByAttackZero(Enemy& target, std::vector<Enemy*>& enemies, st
 
     int dmg_total = 0;
 
-    for(int i = 0; i < SkillkHitCount; i++){
-        float basicTrajectry = 0.0f;
+   for(int i = 0; i < SkillkHitCount; i++){
+        float skillTrajectry = 0.0f;
         switch(i){
-            case 0: {basicTrajectry = SkillTrajectoryTable() * 0.20f;  printf("skillTrajectry0%.3f\n", basicTrajectry); break;}
-            case 1: {basicTrajectry = SkillTrajectoryTable() * 0.10f;  printf("skillTrajectry0%.3f\n", basicTrajectry); break;}
-            case 2: {basicTrajectry = SkillTrajectoryTable() * 0.10f;  printf("skillTrajectry0%.3f\n", basicTrajectry); break;}
-            case 3: {basicTrajectry = SkillTrajectoryTable() * 0.60f;  printf("skillTrajectry0%.3f\n", basicTrajectry); break;}
+            case 0: {skillTrajectry = SkillTrajectoryTable() * 0.20f;  printf("skillTrajectry0%.3f\n", skillTrajectry); break;}
+            case 1: {skillTrajectry = SkillTrajectoryTable() * 0.10f;  printf("skillTrajectry0%.3f\n", skillTrajectry); break;}
+            case 2: {skillTrajectry = SkillTrajectoryTable() * 0.10f;  printf("skillTrajectry0%.3f\n", skillTrajectry); break;}
+            case 3: {skillTrajectry= SkillTrajectoryTable() * 0.60f;  printf("skillTrajectry0%.3f\n", skillTrajectry); break;}
             default: break;
         }
 
@@ -612,25 +610,25 @@ void Seele::useSkillByAttackZero(Enemy& target, std::vector<Enemy*>& enemies, st
         }
     
     int dmg = d.Damage_calc(
-        d.BaseDmg_calc(status.RealAtk, SkillTrajectoryTable(), 0),
+        d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
         d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
         d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(target.status.Level,
-        status.Level,  target.status.Def, target.status.DefBoost, status.def_Ignore),
+        status.Level,  target.status.Def, 0.0f, status.def_Ignore),
         d.AttributeRes_calc(target.status.Fire_RES, status.Fire_RES_PEN),
         d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
         d.DMG_Mitigation_Multiplier(buffs),
         d.BreakMulti_calc(target.status.Toughness),
         &target.getStatus()
     );
-
-    target.takeDamage(dmg, ELEMENT_QUANTUM, id);
+    dmg_total += dmg;
     BattleLog::addDamage(this->name, target.name, dmg, isCrit, "skill");
 }
+    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id);
 
     if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
-    BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill");
+    BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill_total");
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
     if(target.isToughnessBreak()){
