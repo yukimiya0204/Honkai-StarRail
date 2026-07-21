@@ -196,6 +196,14 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
         default: break;
     }
 
+    float roll = (float)rand()/(float)RAND_MAX;
+    bool isCrit = false;
+
+    if(roll < status.CritRate){
+        printf("会心！！\n");
+        isCrit = true;    
+    }
+
     //ダメージ計算
     int dmg = d.Damage_calc(
         d.BaseDmg_calc(status.RealAtk, basicTrajectry, 0),
@@ -304,9 +312,17 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
             default: break;
         }
 
+        float roll = (float)rand()/(float)RAND_MAX;
+        bool isCrit = false;
+    
+        if(roll < status.CritRate){
+            printf("会心！！\n");
+            isCrit = true;    
+        }
+
         int dmg = d.Damage_calc(
             d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
-            d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
             d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
             d.WeakMultiplier(status.Weaken),
             d.DamageCalc_defMultiplier(target.status.Level,
@@ -319,7 +335,7 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
             &target.getStatus()
         );
         BattleLog::addDamage(this->name, target.name, dmg, d.isCrit, "skill_single");
-        dmg_total += dmg;
+        dmg_total += dmg;   
 
     }
     target.takeDamage(dmg_total, ELEMENT_FIRE, id);

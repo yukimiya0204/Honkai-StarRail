@@ -1,7 +1,9 @@
 #include "BattleLog.h"
+// staticメンバの定義
+std::vector<DamageEvent> BattleLog::events;
+
 
 void BattleLog::clear(){
-    std::vector<DamageEvent> events;
     events.clear();
 }
 

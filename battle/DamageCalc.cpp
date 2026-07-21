@@ -40,11 +40,10 @@ float Damage::DamageCalc_defMultiplier(const int target_lv,
 //--------------------
 //会心ダメージを計算
 //--------------------
-float Damage::DamageCalc_critMultiplier(float critRate, float critDmg){
-    if(isCrit) isCrit = false;
-    float roll = (float)rand()/(float)RAND_MAX;
+float Damage::DamageCalc_critMultiplier(bool isCrit, float critDmg){
     
-    if(roll < critRate){
+    
+    if(isCrit){
         printf("会心！！\n");
         isCrit = true;    
         return  1.0f + critDmg;
