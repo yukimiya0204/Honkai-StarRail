@@ -486,6 +486,7 @@ void Character::removeBuffByBuffId(BuffId buffid, Unit_ID sourceId){
      // 同じtypeかつ同じsourceIdのバフだけ効果を除去
     for(auto& buff : buffs){
         if(buff.buffId == buffid && buff.sourceId == sourceId){
+            printf("削除\n");
             removeBuffEffect(buff);
         }
     }
