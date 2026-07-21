@@ -3,6 +3,7 @@
 
 
 #include "Character.h"
+#include "../battle/BattleLog.h"
 #include "../common/DoTCalc.h"
 #include "../loader/JsonLoader.h"
 #include "../battle/BattleContext.h"
@@ -516,6 +517,8 @@ void Character::tickDebuffs(const BattleContext& ctx) {
                 Status* attackerStatus = ctx.getStatusById(buff.sourceId);
                 int dmg = CalcBurnDmg(attackerStatus, &status);
                 takeDamage(dmg, ELEMENT_FIRE);
+                BattleLog::addDamage(EnemyLoader::idToNameJp(buff.sourceId) ,JsonLoader::idToNameJp(id), 
+                dmg, false, "dot_burn");
                 printf("[火傷] %s に %d ダメージ (残り%dターン)\n",//デバック用
                     name.c_str(), dmg, buff.duration);
                 break;
@@ -527,6 +530,8 @@ void Character::tickDebuffs(const BattleContext& ctx) {
                 Status* attackerStatus = ctx.getStatusById(buff.sourceId);
                 int dmg = CalcShockDmg(attackerStatus, &status);
                 takeDamage(dmg, ELEMENT_LIGHTNING);
+                BattleLog::addDamage(EnemyLoader::idToNameJp(buff.sourceId) ,JsonLoader::idToNameJp(id), 
+                dmg, false, "dot_shock");
                 printf("[感電] %s に %d ダメージ (残り%dターン)\n",//デバック用
                     name.c_str(), dmg, buff.duration);
                 break;
@@ -538,6 +543,8 @@ void Character::tickDebuffs(const BattleContext& ctx) {
                 Status* attackerStatus = ctx.getStatusById(buff.sourceId);
                 int dmg = CalcWindshearDmg(attackerStatus, &status, buff.stack);
                 takeDamage(dmg, ELEMENT_WIND);
+                BattleLog::addDamage(EnemyLoader::idToNameJp(buff.sourceId) ,JsonLoader::idToNameJp(id), 
+                dmg, false, "dot_shock");
                 printf("[風化] %s に %d ダメージ (残り%dターン)\n",
                     name.c_str(), dmg, buff.duration);
                 break;

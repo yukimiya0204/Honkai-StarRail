@@ -51,3 +51,31 @@ protected:
     static bool isInitialized;
     static void initNameMaps();
 };
+
+
+
+struct EnemyInfo {
+    std::string key; // 内部識別名（例: "SlimeEnemy"）
+    std::string jp;  // 日本語名（例: "スライム"）
+    int id;          // 数値ID
+};
+
+class EnemyLoader {
+private:
+    static const std::vector<EnemyInfo> masterList;
+
+    static std::unordered_map<std::string, int> keyToIdMap;
+    static std::unordered_map<std::string, int> jpToIdMap;
+    static std::unordered_map<int, std::string> idToJpMap;
+    static std::unordered_map<int, std::string> idToKeyMap;
+    static bool isInitialized;
+
+    static void initNameMaps();
+
+public:
+    static int nameToId(const std::string& name);
+    static std::string keyToJp(const std::string& keyName);
+    static std::string jpToKey(const std::string& jpName);
+    static std::string idToNameKey(const int id);
+    static std::string idToNameJp(const int id);
+};

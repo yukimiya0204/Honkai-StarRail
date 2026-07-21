@@ -30,7 +30,7 @@ int CalcShockDmg(const Status* attacker, Status* defender){
         d.AttributeRes_calc(defender->Lightning_RES_Boost, attacker->Lightning_RES_PEN),
         d.DMGTaken_calc(attacker->Lightning_DMG_Taken, 0.0f),
         d.BreakMulti_calc(defender->Toughness)
-    ); 
+    );
     return finalDmg;
 }
 //風化 は通常的に１スタック、精鋭/ボスに3スタック付与(最大5スタック)

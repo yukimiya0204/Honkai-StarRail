@@ -180,6 +180,8 @@ struct CharInfo {
     Unit_ID id;
 };
 
+
+
 // --- マスターリスト（ここを編集するだけですべて自動反映されます） ---
 static const std::vector<CharInfo> masterList = {
     {"Trailblazer", "開拓者", 0}, {"Himeko", "姫子", 1}, {"Welt", "ヴェルト", 2},
@@ -258,6 +260,73 @@ std::string JsonLoader::idToNameJp(const Unit_ID id) {
     initNameMaps();
     if (idToJpMap.count(id)) return idToJpMap.at(id);
     return "不明";
+}
+
+// --- マスターリスト（ここを編集して敵を追加・変更します） ---
+const std::vector<EnemyInfo> EnemyLoader::masterList = {
+    {"SlimeEnemy", "スライム", 0},
+    {"Boss", "ボスの名前", 1},
+    {"AutomatonSpider", "オートマトン・スパイダー", 2}
+    // 必要に応じてここに追加していく
+};
+
+// --- static メンバ変数の実体定義 ---
+std::unordered_map<std::string, int> EnemyLoader::keyToIdMap;
+std::unordered_map<std::string, int> EnemyLoader::jpToIdMap;
+std::unordered_map<int, std::string> EnemyLoader::idToJpMap;
+std::unordered_map<int, std::string> EnemyLoader::idToKeyMap;
+bool EnemyLoader::isInitialized = false;
+
+// --- マップ構築関数 ---
+void EnemyLoader::initNameMaps() {
+    if (isInitialized) return; // 既に構築済みなら何もしない
+
+    for (const auto& item : masterList) {
+        keyToIdMap[item.key] = item.id;
+        jpToIdMap[item.jp] = item.id;
+        idToJpMap[item.id] = item.jp;
+        idToKeyMap[item.id] = item.key;
+    }
+
+    isInitialized = true;
+}
+
+// --- 検索・変換関数 ---
+int EnemyLoader::nameToId(const std::string& name) {
+    initNameMaps();
+    if (keyToIdMap.count(name)) return keyToIdMap.at(name);
+    if (jpToIdMap.count(name)) return jpToIdMap.at(name);
+    return -1; // 見つからない場合
+}
+
+std::string EnemyLoader::keyToJp(const std::string& keyName) {
+    initNameMaps();
+    if (keyToIdMap.count(keyName)) {
+        int id = keyToIdMap.at(keyName);
+        return idToJpMap.at(id);
+    }
+    return "不明な敵";
+}
+
+std::string EnemyLoader::jpToKey(const std::string& jpName) {
+    initNameMaps();
+    if (jpToIdMap.count(jpName)) {
+        int id = jpToIdMap.at(jpName);
+        return idToKeyMap.at(id);
+    }
+    return "UnknownEnemy";
+}
+
+std::string EnemyLoader::idToNameKey(const int id) {
+    initNameMaps();
+    if (idToKeyMap.count(id)) return idToKeyMap.at(id);
+    return "UnknownEnemy";
+}
+
+std::string EnemyLoader::idToNameJp(const int id) {
+    initNameMaps();
+    if (idToJpMap.count(id)) return idToJpMap.at(id);
+    return "不明な敵";
 }
 
 
