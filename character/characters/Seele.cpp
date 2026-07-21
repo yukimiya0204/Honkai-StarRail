@@ -159,7 +159,7 @@ void Seele::isGiftTrajectory()  {
 //追加ターンを呼ぶ main関数からか、BattleSimulatorかは謎 一旦BattleSimulator.cppから
 void Seele::additionalTurn(){
     
-    if(additionalTurnFlag && !oneMore){
+    if(!oneMore){
         oneMore = true;
         remainingExtraTurn++;
         printf("[additionalTurn]現在のremainingExtraTurnのスタック%d\n", remainingExtraTurn);
