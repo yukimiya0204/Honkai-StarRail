@@ -102,6 +102,7 @@ void Himeko::HimekoAdditional1(Enemy& target){
             buff.durationType = DURATION_TYPE_TURN;
             
             removeBuffByBuffId(buff.buffId, buff.sourceId);
+            printf("[HimekoAdditional1]\n");
             target.addBuff(buff);
         }
         
