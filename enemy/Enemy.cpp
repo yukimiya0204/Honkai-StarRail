@@ -572,55 +572,51 @@ void Enemy::removeBuffByBuffId(BuffId buffid, Unit_ID sourceId){
 void Enemy::tickDebuffs(const BattleContext& ctx){
 
     for(auto& buff : buffs){
-        if(!buff.IsSkill){
-            switch(buff.type){
-
-                case DEBUFF_BURN:
-                {
-                    // sourceId からアタッカーのステータスを取得
-                    Status* attackerStatus = ctx.getStatusById(buff.sourceId);
-                    int dmg = CalcBurnDmg(attackerStatus, &status);
-                    takeDebuff(dmg);
-                    BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
-                    dmg, false, "dot_burn");
-                    printf("[火傷] %s に %d ダメージ (残り%dターン)\n",//デバック用
-                        EnemyLoader::idToNameJp(id).c_str(), dmg, buff.duration);
-                    break;
-                }
-
-                case DEBUFF_SHOCK:
-                {     
-                    // sourceId からアタッカーのステータスを取得
-                    Status* attackerStatus = ctx.getStatusById(buff.sourceId);
-                    int dmg = CalcShockDmg(attackerStatus, &status);
-                    takeDebuff(dmg);
-                    BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
-                    dmg, false, "dot_shock");
-                    printf("[感電] %s に %d ダメージ (残り%dターン)\n",//デバック用
-                        name.c_str(), dmg, buff.duration);
-                    break;
-                }
-
-                case DEBUFF_WINDSHEAR:
-                {
-                    // sourceId からアタッカーのステータスを取得
-                    Status* attackerStatus = ctx.getStatusById(buff.sourceId);
-                    int dmg = CalcWindshearDmg(attackerStatus, &status, buff.stack);
-                    takeDebuff(dmg);
-                    BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
-                    dmg, false, "dot_shock");
-                    printf("[風化] %s に %d ダメージ (残り%dターン)\n",
-                        name.c_str(), dmg, buff.duration);
-                    break;
-                }
-
-                default: break;
+        if(buff.IsSkill){
+            tickSkillDebuffs(ctx, buff);
+            continue;
+        }
+        switch(buff.type){
+            case DEBUFF_BURN:
+            {
+                // sourceId からアタッカーのステータスを取得
+                Status* attackerStatus = ctx.getStatusById(buff.sourceId);
+                int dmg = CalcBurnDmg(attackerStatus, &status);
+                takeDebuff(dmg);
+                BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
+                dmg, false, "dot_burn");
+                printf("[火傷] %s に %d ダメージ (残り%dターン)\n",//デバック用
+                    EnemyLoader::idToNameJp(id).c_str(), dmg, buff.duration);
+                break;
             }
-        }else{
-            tickSkillDebuffs(ctx);
+               case DEBUFF_SHOCK:
+            {     
+                // sourceId からアタッカーのステータスを取得
+                Status* attackerStatus = ctx.getStatusById(buff.sourceId);                    int dmg = CalcShockDmg(attackerStatus, &status);
+                takeDebuff(dmg);
+                BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
+                dmg, false, "dot_shock");
+                printf("[感電] %s に %d ダメージ (残り%dターン)\n",//デバック用
+                name.c_str(), dmg, buff.duration);
+                break;
+            }
+               case DEBUFF_WINDSHEAR:
+            {
+                    // sourceId からアタッカーのステータスを取得
+                Status* attackerStatus = ctx.getStatusById(buff.sourceId);
+                int dmg = CalcWindshearDmg(attackerStatus, &status, buff.stack);
+                takeDebuff(dmg);
+                BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
+                dmg, false, "dot_shock");
+                printf("[風化] %s に %d ダメージ (残り%dターン)\n",
+                name.c_str(), dmg, buff.duration);
+                break;
+            }
+            default: break;
+            }
+    
         }
     }
-}
 
 bool Enemy::isFrozen() const {
     for(const auto& buff : buffs){
@@ -636,8 +632,8 @@ bool Enemy::isImprisoned() const {
     return false;
 }
 
-void Enemy::tickSkillDebuffs(const BattleContext& ctx){
-    for(auto& buff : buffs){
+void Enemy::tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff){
+    
         switch(buff.buffId){
 
             case DEBUFFID_HIMEKO_ADDITIONAL1:
@@ -655,7 +651,7 @@ void Enemy::tickSkillDebuffs(const BattleContext& ctx){
             default: break;
         }
     }
-}
+
 
 
     //===========ステータス取得============

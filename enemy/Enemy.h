@@ -60,7 +60,7 @@ public:
     void tickDebuffs(const BattleContext& ctx);
     bool isFrozen() const;
     bool isImprisoned() const;
-    void tickSkillDebuffs(const BattleContext& ctx);
+    void tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff);
     //=============デバック==================
     void        printStatus() const;
 
