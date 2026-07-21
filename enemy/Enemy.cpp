@@ -645,6 +645,8 @@ void Enemy::tickSkillDebuffs(const BattleContext& ctx){
                  Status* attackerStatus = ctx.getStatusById(buff.sourceId);
                 int dmg = HimekoSkillBurnDmg(attackerStatus, &status, buff.value);
                 takeDebuff(dmg);
+                BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
+                    dmg, false, "dot_burn");
                 printf("[スキル持続] %s に %d ダメージ (残り%dターン)\n",//デバック用
                    name.c_str(), dmg, buff.duration);
                 break;
