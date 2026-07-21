@@ -110,14 +110,14 @@ void AutomatonSpider::SelfExplotionModule_Act(std::vector<Character*>& party, st
 
 }
 
-/*
+
 //死んだらモジュール
 void IfKilledEnemy(std::vector<Character*>& party, std::vector<Enemy*>& enemies) {
-    Damage d;
+    /*Damage d;
     BattleSimulator AutomatonSpider;
-    int OwnIdx;
-    for(int i = 0; i < (int)enemies.size(); i++){
+     for(int i = 0; i < (int)enemies.size(); i++){
         if(enemies[i] == )
-    }  
+    }  int OwnIdx;
+   */
 };
-*/
+
