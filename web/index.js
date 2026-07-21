@@ -71,7 +71,7 @@ var ENVIRONMENT_IS_SHELL = !ENVIRONMENT_IS_WEB && !ENVIRONMENT_IS_NODE && !ENVIR
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-// include: C:\Users\河田\AppData\Local\Temp\tmpxt4fxm_v.js
+// include: C:\Users\河田\AppData\Local\Temp\tmpu9zmr8sg.js
 
   if (!Module['expectedDataFileDownloads']) Module['expectedDataFileDownloads'] = 0;
   Module['expectedDataFileDownloads']++;
@@ -196,25 +196,25 @@ Module['FS_createPath']("/loader", "data", true, true);
     }
 
     }
-    loadPackage({"files": [{"filename": "/loader/data/characters.json", "start": 0, "end": 728}, {"filename": "/loader/data/enemies.json", "start": 728, "end": 1520}, {"filename": "/loader/data/lightcones.json", "start": 1520, "end": 2563}, {"filename": "/loader/data/relicSet.json", "start": 2563, "end": 4110}, {"filename": "/loader/data/relics.json", "start": 4110, "end": 4606}], "remote_package_size": 4606});
+    loadPackage({"files": [{"filename": "/loader/data/characters.json", "start": 0, "end": 728}, {"filename": "/loader/data/enemies.json", "start": 728, "end": 3109}, {"filename": "/loader/data/lightcones.json", "start": 3109, "end": 4152}, {"filename": "/loader/data/relicSet.json", "start": 4152, "end": 5699}, {"filename": "/loader/data/relics.json", "start": 5699, "end": 6195}], "remote_package_size": 6195});
 
   })();
 
-// end include: C:\Users\河田\AppData\Local\Temp\tmpxt4fxm_v.js
-// include: C:\Users\河田\AppData\Local\Temp\tmppa9x7pfq.js
+// end include: C:\Users\河田\AppData\Local\Temp\tmpu9zmr8sg.js
+// include: C:\Users\河田\AppData\Local\Temp\tmpfevexuqj.js
 
     // All the pre-js content up to here must remain later on, we need to run
     // it.
     if ((typeof ENVIRONMENT_IS_WASM_WORKER != 'undefined' && ENVIRONMENT_IS_WASM_WORKER) || (typeof ENVIRONMENT_IS_PTHREAD != 'undefined' && ENVIRONMENT_IS_PTHREAD) || (typeof ENVIRONMENT_IS_AUDIO_WORKLET != 'undefined' && ENVIRONMENT_IS_AUDIO_WORKLET)) Module['preRun'] = [];
     var necessaryPreJSTasks = Module['preRun'].slice();
-  // end include: C:\Users\河田\AppData\Local\Temp\tmppa9x7pfq.js
-// include: C:\Users\河田\AppData\Local\Temp\tmpvz_b0xd5.js
+  // end include: C:\Users\河田\AppData\Local\Temp\tmpfevexuqj.js
+// include: C:\Users\河田\AppData\Local\Temp\tmp4i9x26bq.js
 
     if (!Module['preRun']) throw 'Module.preRun should exist because file support used it; did a pre-js delete it?';
     necessaryPreJSTasks.forEach((task) => {
       if (Module['preRun'].indexOf(task) < 0) throw 'All preRun tasks that exist before user pre-js code should remain after; did you replace Module or modify Module.preRun?';
     });
-  // end include: C:\Users\河田\AppData\Local\Temp\tmpvz_b0xd5.js
+  // end include: C:\Users\河田\AppData\Local\Temp\tmp4i9x26bq.js
 
 
 var programArgs = [];
@@ -4742,6 +4742,7 @@ var _doUltimate = Module['_doUltimate'] = makeInvalidEarlyAccess('_doUltimate');
 var _checkBattleResult = Module['_checkBattleResult'] = makeInvalidEarlyAccess('_checkBattleResult');
 var _getAvailableCharacters = Module['_getAvailableCharacters'] = makeInvalidEarlyAccess('_getAvailableCharacters');
 var _getAvailableEnemies = Module['_getAvailableEnemies'] = makeInvalidEarlyAccess('_getAvailableEnemies');
+var _getBattleLog = Module['_getBattleLog'] = makeInvalidEarlyAccess('_getBattleLog');
 var _resetBattle = Module['_resetBattle'] = makeInvalidEarlyAccess('_resetBattle');
 var _fflush = makeInvalidEarlyAccess('_fflush');
 var _strerror = makeInvalidEarlyAccess('_strerror');
@@ -4770,6 +4771,7 @@ function assignWasmExports(wasmExports) {
   assert(typeof wasmExports['checkBattleResult'] != 'undefined', 'missing Wasm export: checkBattleResult');
   assert(typeof wasmExports['getAvailableCharacters'] != 'undefined', 'missing Wasm export: getAvailableCharacters');
   assert(typeof wasmExports['getAvailableEnemies'] != 'undefined', 'missing Wasm export: getAvailableEnemies');
+  assert(typeof wasmExports['getBattleLog'] != 'undefined', 'missing Wasm export: getBattleLog');
   assert(typeof wasmExports['resetBattle'] != 'undefined', 'missing Wasm export: resetBattle');
   assert(typeof wasmExports['fflush'] != 'undefined', 'missing Wasm export: fflush');
   assert(typeof wasmExports['strerror'] != 'undefined', 'missing Wasm export: strerror');
@@ -4795,6 +4797,7 @@ function assignWasmExports(wasmExports) {
   _checkBattleResult = Module['_checkBattleResult'] = createExportWrapper('checkBattleResult', wasmExports['checkBattleResult'], 0);
   _getAvailableCharacters = Module['_getAvailableCharacters'] = createExportWrapper('getAvailableCharacters', wasmExports['getAvailableCharacters'], 0);
   _getAvailableEnemies = Module['_getAvailableEnemies'] = createExportWrapper('getAvailableEnemies', wasmExports['getAvailableEnemies'], 0);
+  _getBattleLog = Module['_getBattleLog'] = createExportWrapper('getBattleLog', wasmExports['getBattleLog'], 0);
   _resetBattle = Module['_resetBattle'] = createExportWrapper('resetBattle', wasmExports['resetBattle'], 0);
   _fflush = createExportWrapper('fflush', wasmExports['fflush'], 1);
   _strerror = createExportWrapper('strerror', wasmExports['strerror'], 1);

@@ -957,17 +957,31 @@ function doAttack() {
     updateBattleUI();
     */
 
-    if(currentActiveIndex < 0) return;
-    const st   = getBattleState();
-    const name = st.party[currentActiveIndex]?.name ?? "?";
+    
 
-    addLog(`[${name}] 通常攻撃`, "sys");
+    // 1. 最新の戦闘状態を取得してアクティブキャラを確認
+    const state = getBattleState();
+    if (!state || state.activeCharIndex < 0) return;
 
-    const res = Module._doBasicAttack(currentActiveIndex, selectedEnemyIndex);
+    const activeIndex = state.activeCharIndex;
+    const attacker = state.party[activeIndex];
+    const target = state.enemies[selectedEnemyIndex];
 
-    // C++ が収集したダメージログを表示
+    if (!attacker || !target) {
+        console.error("キャラクターまたは敵の選択が不正です");
+        return;
+    }
+
+    // 2. 任意の開始ログ（必要であれば）
+    // addLog(`[${attacker.name}] 通常攻撃`, "sys");
+
+    // 3. C++側の通常攻撃を実行（内部でイベントログに通常攻撃・被弾・状態異常などが蓄積される）
+    const res = Module._doBasicAttack(activeIndex, selectedEnemyIndex);
+
+    // 4. C++側が収集した詳細なログ（通常攻撃 → 反撃 → 状態異常など）を順番通りに展開して表示
     displayBattleLog();
 
+    // 5. 結果処理とUI更新
     handleResult(res);
     updateBattleUI();
 }
