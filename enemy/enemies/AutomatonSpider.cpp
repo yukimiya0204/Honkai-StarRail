@@ -28,7 +28,7 @@ void AutomatonSpider::act(std::vector<Character*>& party, std::vector<Enemy*>& e
         return;
     }
 
-    int select = rand() % MAX;
+    int select = rand() % AUTOMATONSPIDER_MAX;
 
     if(select == RAM){
      AutomatonSpider::Ram_Act(party, enemies);

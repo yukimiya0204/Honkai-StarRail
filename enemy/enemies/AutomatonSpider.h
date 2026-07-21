@@ -5,7 +5,7 @@
 enum{
     RAM,
     TIMEMODULE,
-    MAX
+    AUTOMATONSPIDER_MAX
 };
 
 class AutomatonSpider : public Enemy {
