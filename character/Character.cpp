@@ -482,11 +482,9 @@ void Character::removeBuffEffect(const BuffEntry& buff){
 
 //バフ・デバフのidだけで識別する
 void Character::removeBuffByBuffId(BuffId buffid, Unit_ID sourceId){
-    printf("a 削除\n");
      // 同じtypeかつ同じsourceIdのバフだけ効果を除去
     for(auto& buff : buffs){
         if(buff.buffId == buffid && buff.sourceId == sourceId){
-            printf("削除\n");
             removeBuffEffect(buff);
         }
     }
