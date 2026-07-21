@@ -1,0 +1,70 @@
+#include "AutomatonHound.h"
+#include "../../character/Character.h"
+#include "../../battle/BattleLog.h"
+#include "../../battle/BattleSimulator.h"
+#include "../../battle/DamageCalc.h"
+#include "../../loader/jsonloader/CharacterJson.h"
+
+AutomatonHound::AutomatonHound()
+{
+    name = "AutomatonHound";
+    id = EnemyLoader::nameToId(name);
+
+    status = CharacterJson::loadEnemyStatus(name);
+
+    CharacterJson::loadEnemyWeakness(name, weakList,weakCount);
+}
+
+AutomatonHound::~AutomatonHound()
+{
+}
+
+void AutomatonHound::act(std::vector<Character*>& party, std::vector<Enemy*>& enemies){
+    int selection = rand() % MAX;
+    
+    if(selection == VERTICALSTRIKE){
+        AutomatonHound::VerticalStrike(party, enemies);
+        
+    }else if(selection == SELEFHEALINGMODULE){
+        
+    }
+} 
+
+void AutomatonHound::VerticalStrike(std::vector<Character*>& party, std::vector<Enemy*>& enemies){
+    Damage d;
+        int idx = rand() % party.size();
+        Character* target = party[idx];
+
+        printf("[%s] %s に攻撃！\n",
+        name.c_str(), target->name.c_str());
+
+        int dmg = d.Damage_calc(
+        d.BaseDmg_calc(status.Atk, 2.5f, 0),
+        d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+        d.DamageCoefficient_calc(status.Physical_DMG_Boost, 0.0f),
+        d.WeakMultiplier(status.Weaken),
+        d.DamageCalc_defMultiplier(target->status.Level,
+        status.Level, target->status.RealDef, 0.0f, status.def_Ignore),
+        //次は属性耐性係数から
+        d.AttributeRes_calc(target->status.Physical_RES, status.Physical_RES_PEN),
+        d.DMGTaken_calc(status.Physical_DMG_Taken, 0.0f),
+        d.DMG_Mitigation_Multiplier(target->buffs),
+        1.0f,
+        &target->status
+        );
+
+        target->takeDamage(dmg, ELEMENT_PHYSICAL);
+        BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
+
+        if(target->path == target->lightCone->path){
+                target->lightCone->onHit(target, enemies);   // ← LightConeに追加
+        }
+}
+
+void AutomatonHound::SelfHealingModule(std::vector<Character*>& party, std::vector<Enemy*>& enemies){
+    for(auto & enemy: enemies){
+        enemy->status.CurrentHp += this->status.MaxHp * 0.25f;
+        Status_ClampHp(&(enemy->status));
+    }
+}
+

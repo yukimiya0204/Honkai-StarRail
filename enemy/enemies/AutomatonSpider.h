@@ -3,8 +3,8 @@
 #include "../Enemy.h"
 
 enum{
-    Ram,
-    TimedModule,
+    RAM,
+    TIMEMODULE,
     MAX
 };
 

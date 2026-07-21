@@ -8,7 +8,7 @@
 AutomatonSpider::AutomatonSpider()
 {
     name = "AutomatonSpider";
-    id = 1;
+    id = EnemyLoader::nameToId(name);
     RamPercent = 2.0f;
     isModule = false;
     
@@ -30,11 +30,11 @@ void AutomatonSpider::act(std::vector<Character*>& party, std::vector<Enemy*>& e
 
     int select = rand() % MAX;
 
-    if(select == Ram){
+    if(select == RAM){
      AutomatonSpider::Ram_Act(party, enemies);
      return;
     }
-    if(select == TimedModule){
+    if(select == TIMEMODULE){
         if(isModule){
             printf("自己爆発モジュール状態");
         }else{
@@ -113,6 +113,8 @@ void AutomatonSpider::SelfExplotionModule_Act(std::vector<Character*>& party, st
         }
     }
 
+    status.CurrentHp = 0;
+
 }
 
 
@@ -124,5 +126,7 @@ void AutomatonSpider::IfKilledEnemy(std::vector<Character*>& party, std::vector<
         if(enemies[i] == )
     }  int OwnIdx;
    */
+    //自身のidxを取得してその隣の配列にもし敵がいる場合は、ダメージを与える関数にしたい。そのため自身のidxを知りたい
+
 };
 
