@@ -1,5 +1,6 @@
 #include "AutomatonSpider.h"
 #include "../../character/Character.h"
+#include "../../battle/BattleLog.h"
 #include "../../battle/BattleSimulator.h"
 #include "../../battle/DamageCalc.h"
 #include "../../loader/jsonloader/CharacterJson.h"
@@ -68,6 +69,8 @@ void AutomatonSpider::Ram_Act(std::vector<Character*>& party, std::vector<Enemy*
         );
 
         target->takeDamage(dmg, ELEMENT_PHYSICAL);
+        BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
+
         if(target->path == target->lightCone->path){
                 target->lightCone->onHit(target, enemies);   // ← LightConeに追加
         }
@@ -103,6 +106,8 @@ void AutomatonSpider::SelfExplotionModule_Act(std::vector<Character*>& party, st
         );
 
         t->takeDamage(dmg, ELEMENT_FIRE);
+        BattleLog::addDamage(this->name, target->name, dmg, false, "splash");
+
         if(t->path == t->lightCone->path){
                 t->lightCone->onHit(t, enemies);   // ← LightConeに追加
         }

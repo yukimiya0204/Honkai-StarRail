@@ -915,6 +915,23 @@ function displayBattleLog(){
                 text = `↩ 反撃 ${ev.attacker} → ${ev.target}  ${ev.damage}`;
                 type = "damage";
                 break;
+            // ===== 敵の通常攻撃 =====
+            case "enemy_basic":
+                text = `💢 ${ev.attacker} → ${ev.target}  ${ev.damage}${ev.isCrit ? " 【会心！】" : ""}`;
+                type = ev.isCrit ? "crit" : "damage";
+                break;
+
+            // ===== 敵のスキル攻撃 =====
+            case "enemy_skill":
+                text = `💥 ${ev.attacker} (スキル) → ${ev.target}  ${ev.damage}${ev.isCrit ? " 【会心！】" : ""}`;
+                type = ev.isCrit ? "crit" : "skill";
+                break;
+
+            // ===== 隣接（スプラッシュ/拡散）攻撃 =====
+            case "splash":
+                text = `💥 ${ev.attacker} (拡散) → ${ev.target}  ${ev.damage}${ev.isCrit ? " 【会心！】" : ""}`;
+                type = ev.isCrit ? "crit" : "damage";
+                break;
             default:
                 text = `${ev.attacker} → ${ev.target}  ${ev.damage}`;
                 type = "sys";
