@@ -448,7 +448,7 @@ int doBasicAttack(int charIndex, int enemyIndex){
         printf("[debug] 9 remain[%d] = %d\n", i, party[i]->remainingExtraTurn);
         //デバック
         if(party[i]->oneMore){
-            printf("[%s %d -1] onemore は立っている\n",party[i]->name.c_str());
+            printf("[%s %d -1] onemore は立っている\n",party[i]->name.c_str(), i);
         }
         if(party[i]->remainingExtraTurn > 0
             && !party[i]->oneMore
@@ -458,7 +458,7 @@ int doBasicAttack(int charIndex, int enemyIndex){
         }
         //デバック
         if(party[i]->oneMore){
-            printf("[%s %d - 2] onemore は立っている\n",party[i]->name.c_str());
+            printf("[%s %d - 2] onemore は立っている\n",party[i]->name.c_str(), i);
         }
         
 
@@ -472,10 +472,10 @@ int doBasicAttack(int charIndex, int enemyIndex){
             ap.ActionPoints_again(party[i]);
             return advanceUntilPlayerTurn();
         }
-        
+
         //デバック
         if(party[i]->oneMore){
-            printf("[%s %d - 3] onemore は立っている\n",party[i]->name.c_str());
+            printf("[%s %d - 3] onemore は立っている\n",party[i]->name.c_str(), i);
         }
     }
 
