@@ -959,11 +959,16 @@ function doAttack() {
 
     
 
-    // 1. 最新の戦闘状態を取得してアクティブキャラを確認
-    const state = getBattleState();
-    if (!state || state.activeCharIndex < 0) return;
-
+   // 1. C++側から最新の戦闘状態ポインタを取得してJSONパースする
+    const ptr = Module._getBattleState();
+    if (!ptr) return;
+    
+    const state = JSON.parse(Module.UTF8ToString(ptr));
+    
+    // 2. アクティブキャラクターのインデックスを確認
     const activeIndex = state.activeCharIndex;
+    if (activeIndex < 0) return;
+
     const attacker = state.party[activeIndex];
     const target = state.enemies[selectedEnemyIndex];
 
@@ -972,13 +977,10 @@ function doAttack() {
         return;
     }
 
-    // 2. 任意の開始ログ（必要であれば）
-    // addLog(`[${attacker.name}] 通常攻撃`, "sys");
-
-    // 3. C++側の通常攻撃を実行（内部でイベントログに通常攻撃・被弾・状態異常などが蓄積される）
+    // 3. C++側の通常攻撃を実行
     const res = Module._doBasicAttack(activeIndex, selectedEnemyIndex);
 
-    // 4. C++側が収集した詳細なログ（通常攻撃 → 反撃 → 状態異常など）を順番通りに展開して表示
+    // 4. C++側が収集した詳細なログ（通常攻撃 → 反撃 → 状態異常など）を表示
     displayBattleLog();
 
     // 5. 結果処理とUI更新
