@@ -16,6 +16,12 @@ void BattleLog::addDamage(
         events.push_back({attackerName, targetName, damage, isCrit, type});
     }
 
+void BattleLog::addFinalDamage(
+    int damage
+){
+    
+}
+
 std::string BattleLog::toJson(){
     std::ostringstream ss;
     

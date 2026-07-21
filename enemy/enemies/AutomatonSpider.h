@@ -4,9 +4,8 @@
 
 enum{
     Ram,
-    SelfExplodingModule,
     TimedModule,
-    ChainsOfDestruction
+    MAX
 };
 
 class AutomatonSpider : public Enemy {
@@ -21,7 +20,6 @@ public:
     
 private:
     float RamPercent;//Ramの攻撃力の何パーセント使うか
-    int selection;//選択肢の数
     bool isModule;//自己爆発モジュール状態かどうか
 
     

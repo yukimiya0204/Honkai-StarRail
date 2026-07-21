@@ -48,6 +48,7 @@ private:
     int SkillHitCount_Main;
     int SkillHitCount_Sub;
     int UltHitCount;
+    int TriggerFollowHitCount;
 
 
     bool AdditionalAbility1_isOn;

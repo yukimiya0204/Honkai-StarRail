@@ -25,6 +25,10 @@ public:
         bool isCrit,
         const std::string& type
     );
+    
+    static void addFinalDamage(
+        int damage
+    );
 
     static std::string toJson();
 

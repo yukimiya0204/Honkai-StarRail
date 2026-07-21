@@ -36,6 +36,7 @@ Himeko::Himeko(){
     SkillHitCount_Main = 7;
     SkillHitCount_Sub  = 3;
     UltHitCount         = 1;
+    TriggerFollowHitCount = 4;
 
     AdditionalAbility1_isOn = true;//昇格2 true or false
     AdditionalAbility2_isOn = true;//昇格4 true or false
@@ -71,13 +72,13 @@ float Himeko::SkillTrajectoryTable(std::string damage) const {
 
 float Himeko::UltTrajectoryTable() const {
     // Lv.1～Lv.12: 138, 147, 156, 165, 174, 184, 195, 207, 218, 230, 239, 248
-    const float table[] = { 1.38f, 1.47f, 1.56f, 1.65f, 1.74f, 1.84f, 1.95f, 2.07f, 2.18f, 2.30f, 2.39f, 2.48f };
+    const float table[] = { 1.38f, 1.472f, 1.564f, 1.656f, 1.748f, 1.84f, 1.955f, 2.07f, 2.185f, 2.30f, 2.392f, 2.484f };
     return table[UltTrajectory - 1];
 }
 
 float Himeko::GiftTrajectoryTable() const {
     // Lv.1～Lv.12: 70, 77, 84, 91, 98, 105, 113, 122, 131, 140, 140, 154
-    const float table[] = { 0.70f, 0.77f, 0.84f, 0.91f, 0.98f, 1.05f, 1.13f, 1.22f, 1.31f, 1.40f, 1.40f, 1.54f };
+    const float table[] = { 0.70f, 0.77f, 0.84f, 0.91f, 0.98f, 1.05f, 1.1375f, 1.225f, 1.3125f, 1.40f, 1.47f, 1.54f };
     return table[GiftTrajectory - 1];
 }
 
@@ -219,12 +220,12 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
         d.BreakMulti_calc(target.status.Toughness),
         &target.getStatus()
     );
-    BattleLog::addDamage(this->name, target.name, dmg, d.isCrit, "basic");
+    BattleLog::addDamage(this->name, target.name, dmg, isCrit, "basic");
     dmg_total += dmg;
 }
 
     target.takeDamage(dmg_total, ELEMENT_FIRE, id);
-    BattleLog::addDamage(this->name, target.name, dmg_total, d.isCrit, "basic_total");
+    BattleLog::addDamage(this->name, target.name, dmg_total, false, "basic_total");
     
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
@@ -334,12 +335,12 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
             d.BreakMulti_calc(target.status.Toughness),
             &target.getStatus()
         );
-        BattleLog::addDamage(this->name, target.name, dmg, d.isCrit, "skill_single");
+        BattleLog::addDamage(this->name, target.name, dmg, isCrit, "skill_single");
         dmg_total += dmg;   
 
     }
     target.takeDamage(dmg_total, ELEMENT_FIRE, id);
-    BattleLog::addDamage(this->name, target.name, dmg_total, d.isCrit, "skill_single_total");
+    BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill_single_total");
 
     status.Skill_DMG_Boost -= dmgBoostAdd;
 
@@ -378,9 +379,17 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
                 default: break;
             }
 
+        float roll = (float)rand()/(float)RAND_MAX;
+        bool isCrit = false;
+
+        if(roll < status.CritRate){
+            printf("会心！！\n");
+            isCrit = true;    
+        }
+
         int dmg = d.Damage_calc(
             d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
-            d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
             d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
             d.WeakMultiplier(status.Weaken),
             d.DamageCalc_defMultiplier(t->status.Level,
@@ -393,11 +402,11 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
             &target.getStatus()
         );
         dmg_total += dmg;
-        BattleLog::addDamage(this->name, target.name, dmg, d.isCrit, "skill_multi");
+        BattleLog::addDamage(this->name, target.name, dmg, isCrit, "skill_multi");
     }
 
         t->takeDamage(dmg_total, ELEMENT_FIRE, id);
-        BattleLog::addDamage(this->name, target.name, dmg_total, d.isCrit, "skill_multi_total");
+        BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill_multi_total");
         status.Skill_DMG_Boost -= dmgBoostAdd;
 
         for(int i = 0; i < party.size(); i++){
@@ -447,11 +456,18 @@ void Himeko::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vecto
     consumeEP();
 
     for(auto& e : enemies){
+    float roll = (float)rand()/(float)RAND_MAX;
+    bool isCrit = false;
+
+    if(roll < status.CritRate){
+        printf("会心！！\n");
+        isCrit = true;    
+    }
 
     //奥義ダメージ(全体攻撃・高倍率)
     int dmg = d.Damage_calc(
         d.BaseDmg_calc(status.RealAtk, UltTrajectoryTable(), 0),
-        d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+        d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Ult_DMG_Boost),
         d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(e->status.Level,
@@ -465,7 +481,7 @@ void Himeko::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vecto
     );
 
     e->takeDamage(dmg, ELEMENT_FIRE, id);
-    BattleLog::addDamage(this->name, target.name, dmg, d.isCrit, "ult");
+    BattleLog::addDamage(this->name, target.name, dmg, isCrit, "ult");
 
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && e->isToughnessBreak())
@@ -509,9 +525,29 @@ void Himeko::triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, std::v
      // ===== 昇格6：HP80%以上なら会心率+15% =====
     applyAdditional3Boost();
     printf("[%s 会心率] : %.2f\n", name.c_str(), status.CritRate);
+
+    int dmg_total = 0;
+
+     for(int i = 0; i < TriggerFollowHitCount; i++){
+            float TriggerFollowTrajectry = 0.0f;
+            switch(i){ //SkillTrajectoryTableを追加攻撃用のテーブルに変更する
+                case 0: {TriggerFollowTrajectry = GiftTrajectoryTable() * 0.20f;  printf("TriggerFollowTrajectry%.3f\n", TriggerFollowTrajectry); break;}
+                case 1: {TriggerFollowTrajectry = GiftTrajectoryTable() * 0.20f;  printf("TriggerFollowTrajectry%.3f\n", TriggerFollowTrajectry); break;}
+                case 2: {TriggerFollowTrajectry = GiftTrajectoryTable() * 0.20f;  printf("TriggerFollowTrajectry%.3f\n", TriggerFollowTrajectry); break;}
+                case 3: {TriggerFollowTrajectry = GiftTrajectoryTable() * 0.60f;  printf("TriggerFollowTrajectry%.3f\n", TriggerFollowTrajectry); break;}
+                default: break;
+            }
+
+    float roll = (float)rand()/(float)RAND_MAX;
+    bool isCrit = false;
+
+    if(roll < status.CritRate){
+        printf("会心！！\n");
+        isCrit = true;    
+    }
     int dmg = d.Damage_calc(
         d.BaseDmg_calc(status.RealAtk, GiftTrajectoryTable(), 0),
-        d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+        d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Fire_DMG_Boost),
         d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(target.status.Level,
@@ -525,7 +561,10 @@ void Himeko::triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, std::v
     );
     
     target.takeDamage(dmg, ELEMENT_FIRE, id);
-    BattleLog::addDamage(this->name, target.name, dmg, d.isCrit, "Himeko_additional");
+    BattleLog::addDamage(this->name, target.name, dmg, isCrit, "Himeko_additional");
+    }
+
+    BattleLog::addDamage(this->name, target.name, dmg_total, false, "Himeko_additional");
 
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())

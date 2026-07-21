@@ -2,6 +2,7 @@
 
 
 #include "Seele.h"
+#include "../../battle/BattleLog.h"
 #include "../../common/DoTCalc.h"
 #include "../../battle/DamageCalc.h"
 #include "../../battle/BattleSimulator.h"
@@ -188,7 +189,7 @@ float Seele::BasicTrajectoryTable() const {
 // 戦闘スキル (Lv.1〜Lv.12)
 float Seele::SkillTrajectoryTable() const {
     // 100%, 110%, 120%, 130%, 140%, 150%, 162%, 175%, 187%, 200%, 210%, 220%
-    const float table[] = { 1.00f, 1.10f, 1.20f, 1.30f, 1.40f, 2.70f, 1.62f, 1.75f, 1.87f, 2.00f, 2.10f, 2.20f };
+    const float table[] = { 1.10f, 1.21f, 1.32f, 1.43f, 1.54f, 1.65f, 1.7875f, 1.925f, 2.0625f, 2.20f, 2.31f, 2.42f };
     return table[SkillTrajectory - 1];
 }
 
@@ -248,10 +249,18 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
         case 1: {basicTrajectry = BasicTrajectoryTable() * 0.70f;  printf("basicTrajectry0%.3f\n", basicTrajectry); break;}
         default: break;
     }
+
+    float roll = (float)rand()/(float)RAND_MAX;
+    bool isCrit = false;
+
+    if(roll < status.CritRate){
+        printf("会心！！\n");
+        isCrit = true;    
+    }
     //ダメージ計算
     int dmg = d.Damage_calc(
         d.BaseDmg_calc(status.RealAtk, basicTrajectry, 0),
-        d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),//
+        d.DamageCalc_critMultiplier(isCrit, status.CritDmg),//
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Basic_DMG_Boost),
         d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(target.status.Level,//
@@ -262,11 +271,13 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
         d.BreakMulti_calc(target.status.Toughness),
         &target.getStatus()
     );
+    BattleLog::addDamage(this->name, target.name, dmg, isCrit, "basic");
     dmg_total += dmg;
 }
 
     target.takeDamage(dmg_total, ELEMENT_QUANTUM, id);
-
+    BattleLog::addDamage(this->name, target.name, dmg_total, false, "basic");
+    
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
     if(target.isToughnessBreak()){
         for(int i = 0; i < party.size(); i++){
@@ -351,12 +362,20 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
             case 3: {basicTrajectry = SkillTrajectoryTable() * 0.60f;  printf("skillTrajectry0%.3f\n", basicTrajectry); break;}
             default: break;
         }
+
+        float roll = (float)rand()/(float)RAND_MAX;
+        bool isCrit = false;
+
+        if(roll < status.CritRate){
+            printf("会心！！\n");
+            isCrit = true;    
+        }
         
-        for(int i = 0; i < SkillkHitCount; i++){
+        
 
         int dmg = d.Damage_calc(
             d.BaseDmg_calc(status.RealAtk, SkillTrajectoryTable(), 0),
-            d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
             d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
             d.WeakMultiplier(status.Weaken),
             d.DamageCalc_defMultiplier(target.status.Level,
@@ -369,9 +388,11 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
         );
 
         dmg_total += dmg;
+        BattleLog::addDamage(this->name, target.name, dmg, isCrit, "basic");
         }
-    }
+    
     target.takeDamage(dmg_total, ELEMENT_QUANTUM, id);
+    BattleLog::addDamage(this->name, target.name, dmg_total, false, "basic");
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
     if(target.isToughnessBreak()){
@@ -413,42 +434,6 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
 void Seele::useSkillByAttack(std::vector<Enemy*>& target, std::vector<Enemy*>& enemies,
      std::vector<Character*>& party, int select)
 {
-    /*
-    Enemy* minEnemy = target[0];
-    Enemy* maxEnemy = target[0];
-    int min = target[0]->status.CurrentHp;
-    int max = target[0]->status.CurrentHp;
-    for(int i = 1; i < target.size(); i++){
-        min = std::min(min, target[i]->status.CurrentHp);
-        max = std::max(max, target[i]->status.CurrentHp);
-        
-        if(min == enemies[i]->status.CurrentHp) minEnemy = target[i];
-        if(max == enemies[i]->status.CurrentHp) maxEnemy = target[i];
-    }
-
-    bool allDead = true;
-    for(auto& e : target) {
-        if(e->status.CurrentHp > 0) { allDead = false; break; }
-    }
-
-    if(allDead){
-        Enemy* subTarget = nullptr;
-        int minSubHp = 999999;
-        for(Enemy* e : enemies){
-            bool inTarget = false;
-            for(Enemy* t : target) {if(e == t) inTarget = true;}
-
-            if(!inTarget && e->status.CurrentHp > 0 && e->status.CurrentHp < minSubHp){
-                minSubHp = e->status.CurrentHp;
-                subTarget = e;
-            }
-        }
-        if(subTarget) useSkillByAttackZero(*subTarget, enemies, party, select);
-    } else{
-        useSkillByAttackMin(*minEnemy, enemies, party, select);
-    }
-*/
-
     // ===== ガード =====
     if(target.empty() && enemies.empty()){
         printf("[Seele useSkillByAttack] 対象なし\n");
@@ -528,12 +513,28 @@ void Seele::useSkillByAttackMin(Enemy& target, std::vector<Enemy*>& enemies, std
     //変更することもできる
 
     int dmg_total = 0;
-    
-    for(int i = 0; i < SkillkHitCount; i++){
 
+    for(int i = 0; i < SkillkHitCount; i++){
+        float basicTrajectry = 0.0f;
+        switch(i){
+            case 0: {basicTrajectry = SkillTrajectoryTable() * 0.20f;  printf("skillTrajectry0%.3f\n", basicTrajectry); break;}
+            case 1: {basicTrajectry = SkillTrajectoryTable() * 0.10f;  printf("skillTrajectry0%.3f\n", basicTrajectry); break;}
+            case 2: {basicTrajectry = SkillTrajectoryTable() * 0.10f;  printf("skillTrajectry0%.3f\n", basicTrajectry); break;}
+            case 3: {basicTrajectry = SkillTrajectoryTable() * 0.60f;  printf("skillTrajectry0%.3f\n", basicTrajectry); break;}
+            default: break;
+        }
+
+        float roll = (float)rand()/(float)RAND_MAX;
+        bool isCrit = false;
+
+        if(roll < status.CritRate){
+            printf("会心！！\n");
+            isCrit = true;    
+        }
+    
     int dmg = d.Damage_calc(
         d.BaseDmg_calc(status.RealAtk, SkillTrajectoryTable(), 0),
-        d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+        d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
         d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(target.status.Level,
@@ -545,8 +546,10 @@ void Seele::useSkillByAttackMin(Enemy& target, std::vector<Enemy*>& enemies, std
         &target.getStatus()
     );
     dmg_total +=dmg;
+    BattleLog::addDamage(this->name, target.name, dmg, isCrit, "skill");
     }
     target.takeDamage(dmg_total, ELEMENT_QUANTUM, id);
+    BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill");
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
     if(target.isToughnessBreak()){
@@ -590,9 +593,27 @@ void Seele::useSkillByAttackZero(Enemy& target, std::vector<Enemy*>& enemies, st
 
     int dmg_total = 0;
 
+    for(int i = 0; i < SkillkHitCount; i++){
+        float basicTrajectry = 0.0f;
+        switch(i){
+            case 0: {basicTrajectry = SkillTrajectoryTable() * 0.20f;  printf("skillTrajectry0%.3f\n", basicTrajectry); break;}
+            case 1: {basicTrajectry = SkillTrajectoryTable() * 0.10f;  printf("skillTrajectry0%.3f\n", basicTrajectry); break;}
+            case 2: {basicTrajectry = SkillTrajectoryTable() * 0.10f;  printf("skillTrajectry0%.3f\n", basicTrajectry); break;}
+            case 3: {basicTrajectry = SkillTrajectoryTable() * 0.60f;  printf("skillTrajectry0%.3f\n", basicTrajectry); break;}
+            default: break;
+        }
+
+        float roll = (float)rand()/(float)RAND_MAX;
+        bool isCrit = false;
+
+        if(roll < status.CritRate){
+            printf("会心！！\n");
+            isCrit = true;    
+        }
+    
     int dmg = d.Damage_calc(
         d.BaseDmg_calc(status.RealAtk, SkillTrajectoryTable(), 0),
-        d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+        d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
         d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(target.status.Level,
@@ -605,8 +626,11 @@ void Seele::useSkillByAttackZero(Enemy& target, std::vector<Enemy*>& enemies, st
     );
 
     target.takeDamage(dmg, ELEMENT_QUANTUM, id);
+    BattleLog::addDamage(this->name, target.name, dmg, isCrit, "skill");
+}
 
     if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
+    BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill");
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
     if(target.isToughnessBreak()){
@@ -652,14 +676,18 @@ void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector
 
     consumeEP();
 
-    int dmg_total = 0;
-    
-    for(int i = 0; i < UltHitCount; i++){
-    
+    float roll = (float)rand()/(float)RAND_MAX;
+    bool isCrit = false;
+
+    if(roll < status.CritRate){
+        printf("会心！！\n");
+        isCrit = true;    
+    }
+
     //奥義ダメージ(単体攻撃・高倍率)
     int dmg = d.Damage_calc(
         d.BaseDmg_calc(status.RealAtk, UltTrajectoryTable(), 0),
-        d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+        d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Ult_DMG_Boost),
         d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(target.status.Level,
@@ -670,10 +698,9 @@ void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector
         d.BreakMulti_calc(target.status.Toughness),
         &target.getStatus()
     );
-    dmg_total += dmg;
-    }
-
-    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id);
+    
+    BattleLog::addDamage(this->name, target.name, dmg, isCrit, "ult");
+    target.takeDamage(dmg, ELEMENT_QUANTUM, id);
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
     if(target.isToughnessBreak()){

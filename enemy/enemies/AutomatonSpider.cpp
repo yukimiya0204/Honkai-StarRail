@@ -8,7 +8,6 @@ AutomatonSpider::AutomatonSpider()
 {
     name = "AutomatonSpider";
     id = 1;
-    selection = 2;
     RamPercent = 2.0f;
     isModule = false;
     
@@ -28,7 +27,7 @@ void AutomatonSpider::act(std::vector<Character*>& party, std::vector<Enemy*>& e
         return;
     }
 
-    int select = rand() % selection;
+    int select = rand() % MAX;
 
     if(select == Ram){
      AutomatonSpider::Ram_Act(party, enemies);
