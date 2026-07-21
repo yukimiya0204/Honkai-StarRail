@@ -44,7 +44,7 @@ float Damage::DamageCalc_critMultiplier(bool isCrit, float critDmg){
     
     
     if(isCrit){
-        printf("会心！！\n");
+        //printf("会心！！\n");
         isCrit = true;    
         return  1.0f + critDmg;
     }
