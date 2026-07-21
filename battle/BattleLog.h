@@ -11,10 +11,12 @@ struct DamageEvent{
     bool isCrit;
     std::string type;
 };
-std::vector<DamageEvent> events;
+
 
 class BattleLog{
 public: 
+
+    static std::vector<DamageEvent> events;
     static void clear();
 
     static void addDamage(
