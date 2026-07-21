@@ -16,7 +16,6 @@ struct DamageEvent{
 class BattleLog{
 public: 
 
-    static std::vector<DamageEvent> events;
     static void clear();
 
     static void addDamage(
@@ -28,5 +27,8 @@ public:
     );
 
     static std::string toJson();
+
+private:
+     static std::vector<DamageEvent> events;   // ← staticメンバの宣言
 
 };
