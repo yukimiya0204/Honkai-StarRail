@@ -76,15 +76,15 @@ typedef struct{
     Rate Additional_DMG_Boost;
     //防御無視
     Rate def_Ignore; 
-    //属性耐性貫通％
-    Rate Fire_RES_Boost;
-    Rate Ice_RES_Boost;
-    Rate Lightning_RES_Boost;
-    Rate Wind_RES_Boost;
-    Rate Imaginary_RES_Boost;
-    Rate Quantum_RES_Boost;
-    Rate Physical_RES_Boost;
     //属性耐性
+    Rate Fire_RES;
+    Rate Ice_RES;
+    Rate Lightning_RES;
+    Rate Wind_RES;
+    Rate Imaginary_RES;
+    Rate Quantum_RES;
+    Rate Physical_RES;
+    //属性耐性貫通％
     Rate Fire_RES_PEN;
     Rate Ice_RES_PEN;
     Rate Lightning_RES_PEN;

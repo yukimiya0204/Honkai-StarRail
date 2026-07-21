@@ -278,20 +278,20 @@ void Character::applyBuffEffect(const BuffEntry& buff){
         case BUFF_DEF_IGNORE_UP: status.def_Ignore += buff.value; break;
 
         //=====属性耐性貫通=====
-        case BUFF_PHYSICAL_RES_BOOST: status.Physical_RES_Boost += buff.value; break;
-        case BUFF_FIRE_RES_BOOST: status.Fire_RES_Boost += buff.value; break;
-        case BUFF_ICE_RES_BOOST: status.Ice_RES_Boost += buff.value; break;
-        case BUFF_LIGHTNING_RES_BOOST: status.Lightning_RES_Boost += buff.value; break;
-        case BUFF_WIND_RES_BOOST: status.Wind_RES_Boost += buff.value; break;
-        case BUFF_QUANTUM_RES_BOOST: status.Quantum_RES_Boost += buff.value; break;
-        case BUFF_IMAGINARY_RES_BOOST: status.Imaginary_RES_Boost += buff.value; break;
-        case DEBUFF_PHYSICAL_RES_BOOST_DOWN: status.Physical_RES_Boost -= buff.value; break;
-        case DEBUFF_FIRE_RES_BOOST_DOWN: status.Fire_RES_Boost -= buff.value; break;
-        case DEBUFF_ICE_RES_BOOST_DOWN: status.Ice_RES_Boost -= buff.value; break;
-        case DEBUFF_LIGHTNING_RES_BOOST_DOWN: status.Lightning_RES_Boost -= buff.value; break;
-        case DEBUFF_WIND_RES_BOOST_DOWN: status.Wind_RES_Boost -= buff.value; break;
-        case DEBUFF_QUANTUM_RES_BOOST_DOWN: status.Quantum_RES_Boost -= buff.value; break;
-        case DEBUFF_IMAGINARY_RES_BOOST_DOWN: status.Imaginary_RES_Boost -= buff.value; break;
+        case BUFF_PHYSICAL_RES: status.Physical_RES += buff.value; break;
+        case BUFF_FIRE_RES: status.Fire_RES += buff.value; break;
+        case BUFF_ICE_RES: status.Ice_RES += buff.value; break;
+        case BUFF_LIGHTNING_RES: status.Lightning_RES += buff.value; break;
+        case BUFF_WIND_RES: status.Wind_RES += buff.value; break;
+        case BUFF_QUANTUM_RES: status.Quantum_RES += buff.value; break;
+        case BUFF_IMAGINARY_RES: status.Imaginary_RES += buff.value; break;
+        case DEBUFF_PHYSICAL_RES_DOWN: status.Physical_RES -= buff.value; break;
+        case DEBUFF_FIRE_RES_DOWN: status.Fire_RES -= buff.value; break;
+        case DEBUFF_ICE_RES_DOWN: status.Ice_RES -= buff.value; break;
+        case DEBUFF_LIGHTNING_RES_DOWN: status.Lightning_RES -= buff.value; break;
+        case DEBUFF_WIND_RES_DOWN: status.Wind_RES -= buff.value; break;
+        case DEBUFF_QUANTUM_RES_DOWN: status.Quantum_RES -= buff.value; break;
+        case DEBUFF_IMAGINARY_RES_DOWN: status.Imaginary_RES -= buff.value; break;
 
         //=====属性耐性=====
         case BUFF_PHYSICAL_RES_PEN_UP: status.Physical_RES_PEN += buff.value; break;
@@ -414,20 +414,20 @@ void Character::removeBuffEffect(const BuffEntry& buff){
         case BUFF_DEF_IGNORE_UP: status.def_Ignore -= buff.value; break;
 
         //=====属性耐性貫通=====
-        case BUFF_PHYSICAL_RES_BOOST: status.Physical_RES_Boost -= buff.value; break;
-        case BUFF_FIRE_RES_BOOST: status.Fire_RES_Boost -= buff.value; break;
-        case BUFF_ICE_RES_BOOST: status.Ice_RES_Boost -= buff.value; break;
-        case BUFF_LIGHTNING_RES_BOOST: status.Lightning_RES_Boost -= buff.value; break;
-        case BUFF_WIND_RES_BOOST: status.Wind_RES_Boost -= buff.value; break;
-        case BUFF_QUANTUM_RES_BOOST: status.Quantum_RES_Boost -= buff.value; break;
-        case BUFF_IMAGINARY_RES_BOOST: status.Imaginary_RES_Boost -= buff.value; break;
-        case DEBUFF_PHYSICAL_RES_BOOST_DOWN: status.Physical_RES_Boost += buff.value; break;
-        case DEBUFF_FIRE_RES_BOOST_DOWN: status.Fire_RES_Boost += buff.value; break;
-        case DEBUFF_ICE_RES_BOOST_DOWN: status.Ice_RES_Boost += buff.value; break;
-        case DEBUFF_LIGHTNING_RES_BOOST_DOWN: status.Lightning_RES_Boost += buff.value; break;
-        case DEBUFF_WIND_RES_BOOST_DOWN: status.Wind_RES_Boost += buff.value; break;
-        case DEBUFF_QUANTUM_RES_BOOST_DOWN: status.Quantum_RES_Boost += buff.value; break;
-        case DEBUFF_IMAGINARY_RES_BOOST_DOWN: status.Imaginary_RES_Boost += buff.value; break;
+        case BUFF_PHYSICAL_RES: status.Physical_RES -= buff.value; break;
+        case BUFF_FIRE_RES: status.Fire_RES -= buff.value; break;
+        case BUFF_ICE_RES: status.Ice_RES -= buff.value; break;
+        case BUFF_LIGHTNING_RES: status.Lightning_RES -= buff.value; break;
+        case BUFF_WIND_RES: status.Wind_RES -= buff.value; break;
+        case BUFF_QUANTUM_RES: status.Quantum_RES -= buff.value; break;
+        case BUFF_IMAGINARY_RES: status.Imaginary_RES -= buff.value; break;
+        case DEBUFF_PHYSICAL_RES_DOWN: status.Physical_RES += buff.value; break;
+        case DEBUFF_FIRE_RES_DOWN: status.Fire_RES += buff.value; break;
+        case DEBUFF_ICE_RES_DOWN: status.Ice_RES += buff.value; break;
+        case DEBUFF_LIGHTNING_RES_DOWN: status.Lightning_RES += buff.value; break;
+        case DEBUFF_WIND_RES_DOWN: status.Wind_RES += buff.value; break;
+        case DEBUFF_QUANTUM_RES_DOWN: status.Quantum_RES += buff.value; break;
+        case DEBUFF_IMAGINARY_RES_DOWN: status.Imaginary_RES += buff.value; break;
 
         //=====属性耐性=====
         case BUFF_PHYSICAL_RES_PEN_UP: status.Physical_RES_PEN -= buff.value; break;

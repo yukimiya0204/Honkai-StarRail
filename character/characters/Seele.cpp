@@ -101,7 +101,7 @@ void Seele::WhenKillEnemyBuff(){
 void Seele::isZouhukuBuff(){
     if(zouhuku){
     BuffEntry buff;
-        buff.type       = BUFF_QUANTUM_RES_BOOST;
+        buff.type       = BUFF_QUANTUM_RES;
         buff.value      = 0.25f;
         buff.either     = BUFF;
         buff.buffId     = BUFFID_SEELE_ADDITIONAL2;
@@ -265,7 +265,7 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
         d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(target.status.Level,//
         status.Level, target.status.Def, 0.0f, status.def_Ignore),
-        d.AttributeRes_calc(target.status.Fire_RES_Boost, status.Fire_RES_PEN),
+        d.AttributeRes_calc(target.status.Fire_RES, status.Fire_RES_PEN),
         d.DMGTaken_calc(status.Fire_DMG_Taken, status.Basic_DMG_Taken),//
         d.DMG_Mitigation_Multiplier(target.buffs),
         d.BreakMulti_calc(target.status.Toughness),
@@ -380,7 +380,7 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
             d.WeakMultiplier(status.Weaken),
             d.DamageCalc_defMultiplier(target.status.Level,
             status.Level, target.status.Def, 0.0f, status.def_Ignore),
-            d.AttributeRes_calc(target.status.Fire_RES_Boost, status.Fire_RES_PEN),
+            d.AttributeRes_calc(target.status.Fire_RES, status.Fire_RES_PEN),
             d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
             d.DMG_Mitigation_Multiplier(target.buffs),
             d.BreakMulti_calc(target.status.Toughness),
@@ -539,7 +539,7 @@ void Seele::useSkillByAttackMin(Enemy& target, std::vector<Enemy*>& enemies, std
         d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(target.status.Level,
         status.Level,  target.status.Def, 0.0f, status.def_Ignore),
-        d.AttributeRes_calc(target.status.Fire_RES_Boost, status.Fire_RES_PEN),
+        d.AttributeRes_calc(target.status.Fire_RES, status.Fire_RES_PEN),
         d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
         d.DMG_Mitigation_Multiplier(buffs),
         d.BreakMulti_calc(target.status.Toughness),
@@ -618,7 +618,7 @@ void Seele::useSkillByAttackZero(Enemy& target, std::vector<Enemy*>& enemies, st
         d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(target.status.Level,
         status.Level,  target.status.Def, target.status.DefBoost, status.def_Ignore),
-        d.AttributeRes_calc(target.status.Fire_RES_Boost, status.Fire_RES_PEN),
+        d.AttributeRes_calc(target.status.Fire_RES, status.Fire_RES_PEN),
         d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
         d.DMG_Mitigation_Multiplier(buffs),
         d.BreakMulti_calc(target.status.Toughness),
@@ -692,13 +692,13 @@ void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector
         d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(target.status.Level,
         status.Level,  target.status.Def, 0.0f, status.def_Ignore),
-        d.AttributeRes_calc(target.status.Fire_RES_Boost, status.Fire_RES_PEN),
+        d.AttributeRes_calc(target.status.Fire_RES, status.Fire_RES_PEN),
         d.DMGTaken_calc(status.Fire_DMG_Taken, status.Ult_DMG_Taken),
         d.DMG_Mitigation_Multiplier(buffs),
         d.BreakMulti_calc(target.status.Toughness),
         &target.getStatus()
     );
-    
+
     BattleLog::addDamage(this->name, target.name, dmg, isCrit, "ult");
     target.takeDamage(dmg, ELEMENT_QUANTUM, id);
 

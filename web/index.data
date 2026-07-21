@@ -39,13 +39,13 @@
         "EffectRes": 0.10,
         "EffectHit": 0.0,
 
-        "Physical_RES_Boost" : 0.20,
-        "Fire_RES_Boost" : 0.20,
-        "Ice_RES_Boost"  :  0.20,
-        "Lightning_RES_Boost" : 0.0,
-        "Wind_RES_Boost" : 0.0,
-        "Quantum_RES_Boost" : 0.20,
-        "Imaginary_RES_Boost" : 0.0,
+        "Physical_RES" : 0.20,
+        "Fire_RES" : 0.20,
+        "Ice_RES"  :  0.20,
+        "Lightning_RES" : 0.0,
+        "Wind_RES" : 0.0,
+        "Quantum_RES" : 0.20,
+        "Imaginary_RES" : 0.0,
         "weakElements" : ["WIND", "LIGHTNING", "IMAGINARY"]
     
     },
@@ -58,13 +58,13 @@
         "EffectRes": 0.10,
         "EffectHit": 0.0,
 
-        "Physical_RES_Boost" : 0.20,
-        "Fire_RES_Boost" : 0.20,
-        "Ice_RES_Boost"  :  0.20,
-        "Lightning_RES_Boost" : 0.0,
-        "Wind_RES_Boost" : 0.0,
-        "Quantum_RES_Boost" : 0.20,
-        "Imaginary_RES_Boost" : 0.20,
+        "Physical_RES" : 0.20,
+        "Fire_RES" : 0.20,
+        "Ice_RES"  :  0.20,
+        "Lightning_RES" : 0.0,
+        "Wind_RES" : 0.0,
+        "Quantum_RES" : 0.20,
+        "Imaginary_RES" : 0.20,
         "weakElements" : ["WIND", "LIGHTNING"]
     },
     "AutomatonBeetle" : {
@@ -76,13 +76,13 @@
         "EffectRes": 0.10,
         "EffectHit": 0.0,
 
-        "Physical_RES_Boost" : 0.20,
-        "Fire_RES_Boost" : 0.20,
-        "Ice_RES_Boost"  :  0.20,
-        "Lightning_RES_Boost" : 0.0,
-        "Wind_RES_Boost" : 0.0,
-        "Quantum_RES_Boost" : 0.20,
-        "Imaginary_RES_Boost" : 0.20,
+        "Physical_RES" : 0.20,
+        "Fire_RES" : 0.20,
+        "Ice_RES"  :  0.20,
+        "Lightning_RES" : 0.0,
+        "Wind_RES" : 0.0,
+        "Quantum_RES" : 0.20,
+        "Imaginary_RES" : 0.20,
         "weakElements" : ["WIND", "LIGHTNING"]
     },
     "AutomatonHound" : {
@@ -94,13 +94,13 @@
         "EffectRes": 0.10,
         "EffectHit": 0.0,
 
-        "Physical_RES_Boost" : 0.20,
-        "Fire_RES_Boost" : 0.20,
-        "Ice_RES_Boost"  :  0.20,
-        "Lightning_RES_Boost" : 0.0,
-        "Wind_RES_Boost" : 0.0,
-        "Quantum_RES_Boost" : 0.20,
-        "Imaginary_RES_Boost" : 0.20,
+        "Physical_RES" : 0.20,
+        "Fire_RES" : 0.20,
+        "Ice_RES"  :  0.20,
+        "Lightning_RES" : 0.0,
+        "Wind_RES" : 0.0,
+        "Quantum_RES" : 0.20,
+        "Imaginary_RES" : 0.20,
         "weakElements" : ["WIND", "LIGHTNING"]
     },
     

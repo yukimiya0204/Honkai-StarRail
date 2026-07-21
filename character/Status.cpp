@@ -86,13 +86,13 @@ Status Status_init(){
     s.def_Ignore = 0.0f;
 
     //属性耐性貫通％
-    s.Fire_RES_Boost = 0.0f;
-    s.Ice_RES_Boost = 0.0f;
-    s.Lightning_RES_Boost = 0.0f;
-    s.Wind_RES_Boost = 0.0f;
-    s.Imaginary_RES_Boost = 0.0f;
-    s.Quantum_RES_Boost = 0.0f;
-    s.Physical_RES_Boost = 0.0f;
+    s.Fire_RES = 0.0f;
+    s.Ice_RES = 0.0f;
+    s.Lightning_RES = 0.0f;
+    s.Wind_RES = 0.0f;
+    s.Imaginary_RES = 0.0f;
+    s.Quantum_RES = 0.0f;
+    s.Physical_RES = 0.0f;
 
     //属性耐性
     s.Fire_RES_PEN = 0.0f;
@@ -216,13 +216,13 @@ Status Status_add(Status a, Status b){
     
     result.def_Ignore = a.def_Ignore + b.def_Ignore;
 
-    result.Fire_RES_Boost = a.Fire_RES_Boost + b.Fire_RES_Boost;
-    result.Ice_RES_Boost = a.Ice_RES_Boost + b.Ice_RES_Boost;
-    result.Lightning_RES_Boost = a.Lightning_RES_Boost + b.Lightning_RES_Boost;
-    result.Wind_RES_Boost = a.Wind_RES_Boost + b.Wind_RES_Boost;
-    result.Imaginary_RES_Boost = a.Imaginary_RES_Boost + b.Imaginary_RES_Boost;
-    result.Quantum_RES_Boost = a.Quantum_RES_Boost + b.Quantum_RES_Boost;
-    result.Physical_RES_Boost = a.Physical_RES_Boost + b.Physical_RES_Boost;
+    result.Fire_RES = a.Fire_RES + b.Fire_RES;
+    result.Ice_RES = a.Ice_RES + b.Ice_RES;
+    result.Lightning_RES = a.Lightning_RES + b.Lightning_RES;
+    result.Wind_RES = a.Wind_RES + b.Wind_RES;
+    result.Imaginary_RES = a.Imaginary_RES + b.Imaginary_RES;
+    result.Quantum_RES = a.Quantum_RES + b.Quantum_RES;
+    result.Physical_RES = a.Physical_RES + b.Physical_RES;
 
     result.Fire_RES_PEN = a.Fire_RES_PEN + b.Fire_RES_PEN;
     result.Ice_RES_PEN = a.Ice_RES_PEN + b.Ice_RES_PEN;

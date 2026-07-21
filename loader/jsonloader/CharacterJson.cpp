@@ -88,13 +88,13 @@ Status CharacterJson::loadCharacterStatus(const std::string& name) {
     s.Physical_RES_PEN  = data.value("Physical_RES_PEN", 0.0f);
 
     // 属性耐性
-    s.Fire_RES_Boost      = data.value("Fire_RES_Boost", 0.0f);
-    s.Ice_RES_Boost       = data.value("Ice_RES_Boost", 0.0f);
-    s.Lightning_RES_Boost = data.value("Lightning_RES_Boost", 0.0f);
-    s.Wind_RES_Boost      = data.value("Wind_RES_Boost", 0.0f);
-    s.Imaginary_RES_Boost = data.value("Imaginary_RES_Boost", 0.0f);
-    s.Quantum_RES_Boost   = data.value("Quantum_RES_Boost", 0.0f);
-    s.Physical_RES_Boost  = data.value("Physical_RES_Boost", 0.0f);
+    s.Fire_RES      = data.value("Fire_RES", 0.0f);
+    s.Ice_RES       = data.value("Ice_RES", 0.0f);
+    s.Lightning_RES = data.value("Lightning_RES", 0.0f);
+    s.Wind_RES      = data.value("Wind_RES", 0.0f);
+    s.Imaginary_RES = data.value("Imaginary_RES", 0.0f);
+    s.Quantum_RES   = data.value("Quantum_RES", 0.0f);
+    s.Physical_RES  = data.value("Physical_RES", 0.0f);
 
     // 属性被ダメージボーナス
     s.Fire_DMG_Taken      = data.value("Fire_DMG_Taken", 0.0f);
@@ -166,13 +166,13 @@ Status CharacterJson::loadEnemyStatus(const std::string& name) {
     s.EffectRes     = data.value("EffectRes", 0.0f);
 
     // 属性耐性
-    s.Fire_RES_Boost      = data.value("Fire_RES_Boost", 0.0f);
-    s.Ice_RES_Boost       = data.value("Ice_RES_Boost", 0.0f);
-    s.Lightning_RES_Boost = data.value("Lightning_RES_Boost", 0.0f);
-    s.Wind_RES_Boost      = data.value("Wind_RES_Boost", 0.0f);
-    s.Imaginary_RES_Boost = data.value("Imaginary_RES_Boost", 0.0f);
-    s.Quantum_RES_Boost   = data.value("Quantum_RES_Boost", 0.0f);
-    s.Physical_RES_Boost  = data.value("Physical_RES_Boost", 0.0f);
+    s.Fire_RES      = data.value("Fire_RES", 0.0f);
+    s.Ice_RES       = data.value("Ice_RES", 0.0f);
+    s.Lightning_RES = data.value("Lightning_RES", 0.0f);
+    s.Wind_RES      = data.value("Wind_RES", 0.0f);
+    s.Imaginary_RES = data.value("Imaginary_RES", 0.0f);
+    s.Quantum_RES   = data.value("Quantum_RES", 0.0f);
+    s.Physical_RES  = data.value("Physical_RES", 0.0f);
 
     printf("[JsonLoader] 敵 %s のステータスを読み込みました\n",
        name.c_str());

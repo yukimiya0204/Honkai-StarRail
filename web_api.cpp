@@ -206,13 +206,13 @@ const char* getBattleState(){
             << "\"def_Ignore\":" << (c->status.def_Ignore * 100.0f) << ","
 
             // 属性耐性
-            << "\"physical_RES_Boost\":" << (c->status.Physical_RES_Boost * 100.0f) << ","
-            << "\"fire_RES_Boost\":" << (c->status.Fire_RES_Boost * 100.0f) << ","
-            << "\"ice_RES_Boost\":" << (c->status.Ice_RES_Boost * 100.0f) << ","
-            << "\"lightning_RES_Boost\":" << (c->status.Lightning_RES_Boost * 100.0f) << ","
-            << "\"wind_RES_Boost\":" << (c->status.Wind_RES_Boost * 100.0f) << ","
-            << "\"quantum_RES_Boost\":" << (c->status.Quantum_RES_Boost * 100.0f) << ","
-            << "\"imaginary_RES_Boost\":" << (c->status.Imaginary_RES_Boost * 100.0f) << ","
+            << "\"physical_RES\":" << (c->status.Physical_RES * 100.0f) << ","
+            << "\"fire_RES\":" << (c->status.Fire_RES * 100.0f) << ","
+            << "\"ice_RES\":" << (c->status.Ice_RES * 100.0f) << ","
+            << "\"lightning_RES\":" << (c->status.Lightning_RES * 100.0f) << ","
+            << "\"wind_RES\":" << (c->status.Wind_RES * 100.0f) << ","
+            << "\"quantum_RES\":" << (c->status.Quantum_RES * 100.0f) << ","
+            << "\"imaginary_RES\":" << (c->status.Imaginary_RES * 100.0f) << ","
 
             // 被ダメージボーナス
             << "\"physical_DMG_Taken\":" << (c->status.Physical_DMG_Taken * 100.0f) << ","

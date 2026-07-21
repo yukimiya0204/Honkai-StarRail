@@ -12,7 +12,7 @@ int CalcBurnDmg(const Status* attacker, Status* defender){
         d.DamageCalc_defMultiplier(defender->Level,
         attacker->Level, defender->Def,0.0f, attacker->def_Ignore),
         //次は属性耐性係数から
-        d.AttributeRes_calc(defender->Fire_RES_Boost, attacker->Fire_RES_PEN),
+        d.AttributeRes_calc(defender->Fire_RES, attacker->Fire_RES_PEN),
         d.DMGTaken_calc(attacker->Fire_DMG_Taken, 0.0f),
         d.BreakMulti_calc(defender->Toughness)
     ); 
@@ -27,7 +27,7 @@ int CalcShockDmg(const Status* attacker, Status* defender){
         d.DamageCalc_defMultiplier(defender->Level,
         attacker->Level, defender->Def, 0.0f, attacker->def_Ignore),
         //次は属性耐性係数から
-        d.AttributeRes_calc(defender->Lightning_RES_Boost, attacker->Lightning_RES_PEN),
+        d.AttributeRes_calc(defender->Lightning_RES, attacker->Lightning_RES_PEN),
         d.DMGTaken_calc(attacker->Lightning_DMG_Taken, 0.0f),
         d.BreakMulti_calc(defender->Toughness)
     );
@@ -41,7 +41,7 @@ int CalcWindshearDmg(const Status* attacker, const Status* defender, int &stack)
         d.DamageCalc_defMultiplier(defender->Level,
         attacker->Level, defender->Def, 0.0f, attacker->def_Ignore),
         //次は属性耐性係数から
-        d.AttributeRes_calc(defender->Fire_RES_Boost, attacker->Fire_RES_PEN),
+        d.AttributeRes_calc(defender->Fire_RES, attacker->Fire_RES_PEN),
         d.DMGTaken_calc(attacker->Fire_DMG_Taken, 0.0f),
         d.BreakMulti_calc(defender->Toughness)
     );
@@ -63,7 +63,7 @@ int HimekoSkillBurnDmg(const Status* himeko, const Status* enemy, float value){
         d.DamageCalc_defMultiplier(enemy->Level,
         himeko->Level, enemy->Def, 0.0f, himeko->def_Ignore),
         //次は属性耐性係数から
-        d.AttributeRes_calc(enemy->Fire_RES_Boost, himeko->Fire_RES_PEN),
+        d.AttributeRes_calc(enemy->Fire_RES, himeko->Fire_RES_PEN),
         d.DMGTaken_calc(himeko->Fire_DMG_Taken, 0.0f),
         d.BreakMulti_calc(enemy->Toughness)
     );
