@@ -556,6 +556,7 @@ void Enemy::removeBuffByBuffId(BuffId buffid, Unit_ID sourceId){
             removeBuffEffect(buff);
         }
     }
+    printf("[removeBuffByBuffId]\n");
 
     // 同じtypeかつ同じsourceIdのバフだけ削除
     buffs.erase(
