@@ -584,7 +584,7 @@ void Enemy::tickDebuffs(const BattleContext& ctx){
                     BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
                     dmg, false, "dot_burn");
                     printf("[火傷] %s に %d ダメージ (残り%dターン)\n",//デバック用
-                        name.c_str(), dmg, buff.duration);
+                        EnemyLoader::idToNameJp(id), dmg, buff.duration);
                     break;
                 }
 
