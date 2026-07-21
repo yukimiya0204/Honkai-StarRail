@@ -11,6 +11,7 @@ struct DamageEvent{
     bool isCrit;
     std::string type;
 };
+std::vector<DamageEvent> events;
 
 class BattleLog{
 public: 
@@ -25,8 +26,5 @@ public:
     );
 
     static std::string toJson();
-
-private: 
-    static std::vector<DamageEvent> events;
 
 };
