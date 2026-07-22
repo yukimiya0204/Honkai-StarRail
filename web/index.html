@@ -843,7 +843,7 @@ function updateBattleUI(){
         document.getElementById("sp-display").textContent =
             `SP: ${state.party[currentChar].sp} / 5`;
     }
-    /*
+
     // 勝敗
     const result = Module._checkBattleResult();
     if(result === 1){
@@ -857,56 +857,10 @@ function updateBattleUI(){
         disableButtons();
         addLog("💀 敗北...", "lose");
     }
-        */
 
     // 敵が減ったときに選択インデックスを補正
     if(selectedEnemyIndex >= state.enemies.length){
         selectedEnemyIndex = Math.max(0, state.enemies.length - 1);
-    }
-        
-}
-
-// 1ステップずつ進めながらUIとログを同期させる関数
-async function runAutoBattleLoop() {
-    let status = 0; // 0:継続, 1:プレイヤーターン, 2:勝利, 3:敗北
-
-    while (status === 0) {
-        // 1. C++側で戦闘を「1ステップ」進める
-        status = Module._stepBattle(); // 1ステップ進め、その間に起きたログがバッファに溜まる
-
-        // 2. そのステップで発生したログを取得して表示
-        const ptr = Module._getBattleLog();
-        if (ptr) {
-            const json = Module.UTF8ToString(ptr);
-            const events = JSON.parse(json);
-
-            // ログを1件ずつ処理（または配列を一気に処理しつつUI更新）
-            for (const ev of events) {
-                // ログのテキスト生成処理...
-                addLog(text, type);
-                
-                // ログの1行ごとに最新のステータスを取得してUIを更新！
-                updateBattleUI(); 
-
-                // 1秒待機（ここで「ログが出る ➔ HPが減る ➔ 1秒待つ」が綺麗に同期する）
-                await sleep(1000);
-            }
-            // ログバッファをクリアするC++側の関数があればここで呼ぶと安全です
-            // Module._clearBattleLog(); 
-        }
-
-        // ステータスが継続中でなければループを抜ける
-        if (status !== 0) break;
-    }
-
-    // 勝利・敗北・プレイヤーターン到達時の処理
-    if (status === 1) {
-        console.log("プレイヤーのターンになりました");
-        updateBattleUI();
-    } else if (status === 2) {
-        console.log("勝利！");
-    } else if (status === 3) {
-        console.log("敗北…");
     }
 }
 
@@ -988,11 +942,8 @@ async function displayBattleLog(){
         }
         addLog(text, type);
 
-        // 2. ★ログが出たこの瞬間に、C++側から最新の状態をフェッチしてUI（HPバーなど）を更新する
-        updateBattleUI();
-        
-
-        await sleep(1000);
+            updateBattleUI();
+            await sleep(1000);
         
     }
 }
@@ -1026,15 +977,14 @@ async function doAttack() {
     // 3. C++側の通常攻撃を実行
     const res = Module._doBasicAttack(activeIndex, selectedEnemyIndex);
 
-    // 2. ログ表示＆1秒ごとのUI連動をすべて displayBattleLog() の中に任せる
-    await displayBattleLog();
+    // 4. C++側が収集した詳細なログ（通常攻撃 → 反撃 → 状態異常など）を表示
+    displayBattleLog();
 
+    // ★ここで1秒（1000ms）待機を挟む
+    await sleep(1000);
 
     // 5. 結果処理とUI更新
-    //handleResult(res);
-    // 3. ★ここから先（敵のターンなど）を、1ステップずつ進めるループで自動進行させる！
-    // （もしC++側を stepBattle に書き換えた場合、ここに runAutoBattleLoop を置きます）
-    await runAutoBattleLoop();
+    handleResult(res);
     updateBattleUI();
 }
 
@@ -1065,7 +1015,7 @@ async function doSkill(){
     displayBattleLog();
 
     // ★ここで1秒（1000ms）待機を挟む
-    await sleep(10000);
+    await sleep(1000);
 
     // 5. 結果処理とUI更新
     handleResult(res);

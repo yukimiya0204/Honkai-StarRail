@@ -285,65 +285,8 @@ const char* getBattleState(){
 }
 // web_api.cpp
 
-// 1ステップだけ戦闘を進める関数
-// 戻り値: 0 = 継続（まだ処理が続く）, 1 = プレイヤーのターンに到達, 2 = 勝利, 3 = 敗北
-int stepBattle() {
-    const int MAX_AUTO_TURNS = 5000;
 
-    for(int i = 0; i < MAX_AUTO_TURNS; i++){
-    // 1. 勝敗チェック
-    if (enemies.empty()) return 2; // 勝利
-    bool allDead = true;
-    for(auto& c : party){ if(c->isAlive()){ allDead = false; break; } }
-    if (allDead) return 3; // 敗北
 
-    // 2. ActionPoints を進めて次のユニットを取得
-    ap.ActionPoints_plus();
-    ap.ActionValue_calc();
-    TurnUnit* next = ap.getNext();
-    if (!next) return 0; // まだ決まらなければ継続
-
-    // 3. ターン開始処理
-    for(size_t i = 0; i < party.size(); i++){
-        Character* c = party[i]; 
-        if(c == nullptr || c->lightCone == nullptr) continue;
-        c->lightCone->onTurnStart(c, enemies);
-    }
-    status_CalcAgain(true);
-
-    // 4. キャラクターか敵かによる分岐
-    if(next->isCharacter){
-        Character* c = (Character*)next->unit;
-        currentActiveIndex = getCharacterIndex(c);
-        // プレイヤーのターンが来たら、ここで自動進行を一時停止
-        return 1; 
-    } else {
-        // 敵のターン：1体分だけ行動させる
-        Enemy* e = (Enemy*)next->unit;
-        if(e->isToughnessBreak()) e->resetToughness();
-        if(e->isAlive()){
-            e->act(party, enemies); // ここで敵の攻撃ログ等が生成される
-        }
-
-        // 倒された味方のチェックなど
-        for(int j = (int)party.size() - 1; j >= 0; j--){
-            if(!party[j]->isAlive()){
-                // 必要ならここで死亡ログを追加
-            }
-        }
-
-        e->tickBuffs(context);
-
-        // ActionPoints をリセットして次のステップへ備える
-        ap.ActionPoint_reset(next);
-        ap.ActionPoints_plus();
-        ap.ActionValue_calc();
-    }
-    }
-
-    return 0; // まだプレイヤーのターンにはなっていないので継続
-}
-/*
 // ===== ターンを進めて次の味方ターンまで自動進行 =====
 // 戻り値: 0=継続 1=勝利 2=敗北
 static int advanceUntilPlayerTurn(){
@@ -410,8 +353,6 @@ static int advanceUntilPlayerTurn(){
     }
     return 0;
 }
-*/
-
 
 // ===== 戦闘初期化（ActionPointsの最初のターンを進める）=====
 EMSCRIPTEN_KEEPALIVE
@@ -436,8 +377,8 @@ void startBattleLoop(){
 
     ap.ActionValue_calc();
     //printf("[startBattleLoop] ActionValue_calc 後\n");
-    stepBattle();
-    //advanceUntilPlayerTurn();
+
+    advanceUntilPlayerTurn();
     //printf("[startBattleLoop] advanceUntilPlayerTurn 後\n");
 }
 
@@ -531,7 +472,7 @@ int doBasicAttack(int charIndex, int enemyIndex){
             party[i]->remainingExtraTurn--;
             printf("[debug] 9-4: remainingExtraTurn = %d\n", party[i]->remainingExtraTurn);
             ap.ActionPoints_again(party[i]);
-            return stepBattle();
+            return advanceUntilPlayerTurn();
         }
 
         //デバック
@@ -557,7 +498,7 @@ int doBasicAttack(int charIndex, int enemyIndex){
     ap.ActionValue_calc();
 
     printf("[debug] 13: advanceUntilPlayerTurn 呼び出し\n");
-    return stepBattle();
+    return advanceUntilPlayerTurn();
 }
 
 // ===== スキル =====
@@ -586,7 +527,7 @@ int doSkill(int charIndex, int enemyIndex){
             party[i]->isAdditionalTurn = true;
             party[i]->remainingExtraTurn--;
             ap.ActionPoints_again(party[i]);
-            return stepBattle();
+            return advanceUntilPlayerTurn();
         }
     }
 
@@ -609,7 +550,7 @@ int doSkill(int charIndex, int enemyIndex){
     ap.ActionPoints_plus();
     ap.ActionValue_calc();
 
-    return stepBattle();
+    return advanceUntilPlayerTurn();
 }
 
 // ===== 奥義 =====
@@ -628,11 +569,11 @@ int doUltimate(int charIndex, int enemyIndex){
     for(int i = 0; i < party.size(); i++){
         if(party[i]->oneMore){
             ap.ActionPoints_again(party[i]);
-            return stepBattle();
+            return advanceUntilPlayerTurn();
         }
     }
 
-    return stepBattle();
+    return advanceUntilPlayerTurn();
 }
 
 
