@@ -942,8 +942,14 @@ async function displayBattleLog(){
         }
         addLog(text, type);
 
+        // 2. ★ログが出たこの瞬間に、C++側から最新の状態をフェッチしてUI（HPバーなど）を更新する
+        const statePtr = Module._getBattleState();
+        if (statePtr) {
+            const currentState = JSON.parse(Module.UTF8ToString(statePtr));
             updateBattleUI();
-            await sleep(1000);
+        }
+
+        await sleep(1000);
         
     }
 }
@@ -977,9 +983,8 @@ async function doAttack() {
     // 3. C++側の通常攻撃を実行
     const res = Module._doBasicAttack(activeIndex, selectedEnemyIndex);
 
-    // 4. C++側が収集した詳細なログ（通常攻撃 → 反撃 → 状態異常など）を表示
-    displayBattleLog();
-
+    // 2. ログ表示＆1秒ごとのUI連動をすべて displayBattleLog() の中に任せる
+    await displayBattleLog();
     // ★ここで1秒（1000ms）待機を挟む
     await sleep(1000);
 
