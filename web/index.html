@@ -942,10 +942,9 @@ async function displayBattleLog(){
         }
         addLog(text, type);
 
-        // 敵の攻撃ログが出たときだけ1秒待機する
-        if (ev.type === "enemy_basic" || ev.type === "enemy_skill") {
+       
             await sleep(1000);
-        }
+        
     }
 }
 
