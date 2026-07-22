@@ -339,12 +339,12 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
             d.BreakMulti_calc(target.status.Toughness),
             &target.getStatus()
         );
-        BattleLog::addDamage(this->name, target.name, dmg, isCrit, "skill_single");
+        BattleLog::addDamage(this->name, target.name, dmg, isCrit, "skill");
         dmg_total += dmg;   
 
     }
     target.takeDamage(dmg_total, ELEMENT_FIRE, id);
-    BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill_single_total");
+    BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill_total");
 
     status.Skill_DMG_Boost -= dmgBoostAdd;
 
@@ -406,11 +406,11 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
             &target.getStatus()
         );
         dmg_total += dmg;
-        BattleLog::addDamage(this->name, target.name, dmg, isCrit, "skill_multi");
+        BattleLog::addDamage(this->name, target.name, dmg, isCrit, "skill");
     }
 
         t->takeDamage(dmg_total, ELEMENT_FIRE, id);
-        BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill_multi_total");
+        BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill_total");
         status.Skill_DMG_Boost -= dmgBoostAdd;
 
         for(int i = 0; i < party.size(); i++){

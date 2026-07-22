@@ -761,6 +761,7 @@ function displayStatus(){
 }
 
 
+
 // ===== 戦闘開始 =====
 function startBattle(){
     battleActive = true;
@@ -879,7 +880,10 @@ function renderTurnOrder(units) {
     });
 }
 
-function displayBattleLog(){
+// 1秒待機するヘルパー関数
+const sleep = (msec) => new Promise(resolve => setTimeout(resolve, msec));
+
+async function displayBattleLog(){
     const ptr  = Module._getBattleLog();
     const json = Module.UTF8ToString(ptr);
 
@@ -887,7 +891,7 @@ function displayBattleLog(){
     try { events = JSON.parse(json); }
     catch(e){ console.error("log parse error:", e); return; }
 
-    events.forEach(ev => {
+    for(const ev of events) {
         let text = "";
         let type = "sys";
 
@@ -937,7 +941,12 @@ function displayBattleLog(){
                 type = "sys";
         }
         addLog(text, type);
-    });
+
+        // 敵の攻撃ログが出たときだけ1秒待機する
+        if (ev.type === "enemy_basic" || ev.type === "enemy_skill") {
+            await sleep(1000);
+        }
+    }
 }
 
 
@@ -946,35 +955,7 @@ function displayBattleLog(){
 // ===== 行動 =====
 // ===== 通常攻撃 =====
 
-function doAttack() {
-    /*
-    // ★ここを追加：C++から最新のデータを取得して state を作る
-    const ptr = Module._getBattleState();
-    const state = JSON.parse(Module.UTF8ToString(ptr));
-
-    // 3. 攻撃前のHPを記録
-    const hpBefore = target.currentHp;
-
-    const activeIndex = state.activeCharIndex;
-    Module._doBasicAttack(activeIndex, selectedEnemyIndex);
-
-    // 5. 攻撃後の最新状態を再取得
-    const ptrAfter = Module._getBattleState();
-    const stateAfter = JSON.parse(Module.UTF8ToString(ptrAfter));
-    const targetAfter = stateAfter.enemies[selectedEnemyIndex];
-
-    const hpAfter = targetAfter.currentHp;
-    const damage = hpBefore - hpAfter; // HPの減少分をダメージとする
-
-    // 6. ログに詳細を表示
-    addLog(`⚔️ ${attacker.name} が ${target.name} を攻撃！`, "log-skill");
-    addLog(`💥 ダメージ: ${damage.toFixed(0)} (HP: ${hpBefore} → ${hpAfter})`, "log-damage");
-    
-    // UIを更新
-    updateBattleUI();
-    */
-
-    
+async function doAttack() {
 
    // 1. C++側から最新の戦闘状態ポインタを取得してJSONパースする
     const ptr = Module._getBattleState();
@@ -1000,39 +981,45 @@ function doAttack() {
     // 4. C++側が収集した詳細なログ（通常攻撃 → 反撃 → 状態異常など）を表示
     displayBattleLog();
 
+    // ★ここで1秒（1000ms）待機を挟む
+    await sleep(1000);
+
     // 5. 結果処理とUI更新
     handleResult(res);
     updateBattleUI();
 }
 
 // ===== スキル =====
-function doSkill(){
+async function doSkill(){
+    // 1. C++側から最新の戦闘状態ポインタを取得してJSONパースする
     const ptr = Module._getBattleState();
+    if (!ptr) return;
+    
     const state = JSON.parse(Module.UTF8ToString(ptr));
-
+    
+    // 2. アクティブキャラクターのインデックスを確認
     const activeIndex = state.activeCharIndex;
+    if (activeIndex < 0) return;
+
     const attacker = state.party[activeIndex];
-    const targetBefore = state.enemies[selectedEnemyIndex];
+    const target = state.enemies[selectedEnemyIndex];
 
-    if (!attacker || !targetBefore) return;
-    const hpBefore = targetBefore.currentHp;
+    if (!attacker || !target) {
+        console.error("キャラクターまたは敵の選択が不正です");
+        return;
+    }
 
-    // 2. スキル実行
-    const result = Module._doSkill(activeIndex, selectedEnemyIndex);
-    handleResult(result);
+    // 3. C++側の通常攻撃を実行
+    const res = Module._doSkill(activeIndex, selectedEnemyIndex);
 
-    // 3. 最新の状態を再取得（攻撃後）
-    const ptrAfter = Module._getBattleState();
-    const stateAfter = JSON.parse(Module.UTF8ToString(ptrAfter));
-    const targetAfter = stateAfter.enemies[selectedEnemyIndex];
+    // 4. C++側が収集した詳細なログ（通常攻撃 → 反撃 → 状態異常など）を表示
+    displayBattleLog();
 
-    const hpAfter = targetAfter.currentHp;
-    const damage = hpBefore - hpAfter;
+    // ★ここで1秒（1000ms）待機を挟む
+    await sleep(1000);
 
-    // 4. ログ出力
-    addLog(`✨ ${attacker.name} のスキル！`, "log-skill");
-    addLog(`💥 ダメージ: ${damage.toFixed(0)} (HP: ${hpBefore} → ${hpAfter})`, "log-damage");
-
+    // 5. 結果処理とUI更新
+    handleResult(res);
     updateBattleUI();
 }
 

@@ -302,14 +302,11 @@ static int advanceUntilPlayerTurn(){
             if(c->isAlive()){ allDead = false; break; }
         }
         if(allDead) return 2;
-        // 誰か一人でもActionValueが計算されているか確認
-//printf("DEBUG: First unit AV: %f\n", ap.units[0].ActionValue);
-        //printf("check1\n");
         // ActionPoints を進める
         ap.ActionPoints_plus();
         ap.ActionValue_calc();
         // 誰か一人でもActionValueが計算されているか確認
-//printf("DEBUG: First unit AV: %f\n", ap.units[0].ActionValue);
+        //printf("DEBUG: First unit AV: %f\n", ap.units[0].ActionValue);
         TurnUnit* next = ap.getNext();
         if(!next) continue;
         
@@ -326,9 +323,7 @@ static int advanceUntilPlayerTurn(){
         if(next->isCharacter){
             //printf("check4\n");
             Character* c = (Character*)next->unit;
-            printf("[next->isCharacter] %s\n", c->name.c_str());
             currentActiveIndex = getCharacterIndex(c);
-            printf("[next->isCharacter][getCharacterIndex] %d\n", currentActiveIndex);
             if(c->isAdditionalTurn) printf("[oneMore] %s\n", c->name.c_str());
             return 0;
         } else {
