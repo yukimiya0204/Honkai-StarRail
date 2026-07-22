@@ -443,6 +443,8 @@ int doBasicAttack(int charIndex, int enemyIndex){
     printf("[debug] 8: removeDeadEnemy OK enemies.size()=%d\n",
         (int)enemies.size());
 
+
+
     // 再行動処理
     for(int i = 0; i < (int)party.size(); i++){
         printf("[debug] 9 remain[%d] = %d\n", i, party[i]->remainingExtraTurn);
@@ -461,6 +463,7 @@ int doBasicAttack(int charIndex, int enemyIndex){
             printf("[%s %d - 2] onemore は立っている\n",party[i]->name.c_str(), i);
         }
         
+        printf("[debug] 9 remain[%d] = %d\n", i, party[i]->remainingExtraTurn);
 
         if(party[i]->oneMore && party[i]->remainingExtraTurn > 0){
             printf("[debug] 9-2: 再行動 i=%d\n", i);
