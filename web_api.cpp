@@ -288,6 +288,9 @@ const char* getBattleState(){
 // 1ステップだけ戦闘を進める関数
 // 戻り値: 0 = 継続（まだ処理が続く）, 1 = プレイヤーのターンに到達, 2 = 勝利, 3 = 敗北
 int stepBattle() {
+    const int MAX_AUTO_TURNS = 5000;
+
+    for(int i = 0; i < MAX_AUTO_TURNS; i++){
     // 1. 勝敗チェック
     if (enemies.empty()) return 2; // 勝利
     bool allDead = true;
@@ -335,6 +338,7 @@ int stepBattle() {
         ap.ActionPoint_reset(next);
         ap.ActionPoints_plus();
         ap.ActionValue_calc();
+    }
     }
 
     return 0; // まだプレイヤーのターンにはなっていないので継続
