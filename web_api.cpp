@@ -451,6 +451,8 @@ int doBasicAttack(int charIndex, int enemyIndex){
         //デバック
         if(party[i]->oneMore){
             printf("[%s %d -1] onemore は立っている\n",party[i]->name.c_str(), i);
+        }else{
+            printf("[%s %d -1] onemore は立っていない\n",party[i]->name.c_str(), i);
         }
         if(party[i]->remainingExtraTurn > 0
             && !party[i]->oneMore
@@ -458,12 +460,14 @@ int doBasicAttack(int charIndex, int enemyIndex){
             party[i]->oneMore = true;
             printf("[debug] 9-1 oneMoreを立てる remain = %d\n", party[i]->remainingExtraTurn);
         }
-        //デバック
-        if(party[i]->oneMore){
-            printf("[%s %d - 2] onemore は立っている\n",party[i]->name.c_str(), i);
-        }
         
         printf("[debug] 9 remain[%d] = %d\n", i, party[i]->remainingExtraTurn);
+
+        if(party[i]->oneMore){
+            printf("[%s %d -1] onemore は立っている\n",party[i]->name.c_str(), i);
+        }else{
+            printf("[%s %d -1] onemore は立っていない\n",party[i]->name.c_str(), i);
+        }
 
         if(party[i]->oneMore && party[i]->remainingExtraTurn > 0){
             printf("[debug] 9-2: 再行動 i=%d\n", i);
