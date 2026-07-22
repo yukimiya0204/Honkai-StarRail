@@ -942,7 +942,7 @@ async function displayBattleLog(){
         }
         addLog(text, type);
 
-       
+            updateBattleUI();
             await sleep(1000);
         
     }
@@ -1015,11 +1015,11 @@ async function doSkill(){
     displayBattleLog();
 
     // ★ここで1秒（1000ms）待機を挟む
-    await sleep(1000);
+    await sleep(10000);
 
     // 5. 結果処理とUI更新
     handleResult(res);
-    updateBattleUI();
+    
 }
 
 // ===== 奥義 =====
