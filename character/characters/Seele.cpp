@@ -271,7 +271,7 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
     dmg_total += dmg;
 }
 
-    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id);
+    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id, 10);
     BattleLog::addDamage(this->name, target.name, dmg_total, false, "basic_total");
     
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
@@ -376,7 +376,7 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
         BattleLog::addDamage(this->name, target.name, dmg, isCrit, "skill");
         }
     
-    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id);
+    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id, 20);
     BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill_total");
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
@@ -533,7 +533,7 @@ void Seele::useSkillByAttackMin(Enemy& target, std::vector<Enemy*>& enemies, std
     dmg_total +=dmg;
     BattleLog::addDamage(this->name, target.name, dmg, isCrit, "skill");
     }
-    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id);
+    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id, 20);
     BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill_total");
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
@@ -545,7 +545,9 @@ void Seele::useSkillByAttackMin(Enemy& target, std::vector<Enemy*>& enemies, std
         }
     }
     //=========================================================
-
+    
+    //エネルギー回復
+    gainEP(30.0f);
     if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
 
     if(!target.isAlive()){
@@ -612,7 +614,7 @@ void Seele::useSkillByAttackZero(Enemy& target, std::vector<Enemy*>& enemies, st
     dmg_total += dmg;
     BattleLog::addDamage(this->name, target.name, dmg, isCrit, "skill");
 }
-    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id);
+    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id, 20);
 
     if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
     BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill_total");
@@ -626,8 +628,9 @@ void Seele::useSkillByAttackZero(Enemy& target, std::vector<Enemy*>& enemies, st
         }
     }
     //=========================================================
-
-        if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
+    //エネルギー回復
+    gainEP(30.0f);
+    if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
 
     if(!target.isAlive()){
         zouhuku = true;
@@ -686,7 +689,7 @@ void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector
     );
 
     BattleLog::addDamage(this->name, target.name, dmg, isCrit, "ult");
-    target.takeDamage(dmg, ELEMENT_QUANTUM, id);
+    target.takeDamage(dmg, ELEMENT_QUANTUM, id, 30);
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
     if(target.isToughnessBreak()){
@@ -698,7 +701,8 @@ void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector
     }
     //=========================================================
 
-   
+    //エネルギー回復
+    gainEP(5.0f);
     if(path == lightCone->path) lightCone->onUltimateEnd(this, enemies);
 
     if(!target.isAlive()){

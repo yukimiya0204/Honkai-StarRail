@@ -35,7 +35,7 @@ public:
     void        resetFirstToughness();
 
     //=======ダメージ・回復=======
-    void        takeDamage(int dmg, Element attackElem, int id);
+    void        takeDamage(int dmg, Element attackElem, int id, int reduce);
     void        takeDebuff(int dmg);
     bool        isAlive()  const;
 

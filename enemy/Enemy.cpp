@@ -89,7 +89,7 @@ Enemy::Enemy()
 
 
     //=======ダメージ・回復=======
-    void Enemy::takeDamage(int dmg, Element attackElem, int id){
+    void Enemy::takeDamage(int dmg, Element attackElem, int id, int reduce){
         printf("[finalDmg]受け取り : %d\n", dmg);
         if(dmg < 0) dmg = 0;
 
@@ -102,7 +102,7 @@ Enemy::Enemy()
         if(!isToughnessBreak()){
              //靭性削り
               //printf("[DEBUG] From takeDamage2\n");
-        reduceToughness(10, attackElem, id);
+        reduceToughness(reduce, attackElem, id);
         }
        
 

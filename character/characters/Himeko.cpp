@@ -228,7 +228,7 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
     dmg_total += dmg;
 }
 
-    target.takeDamage(dmg_total, ELEMENT_FIRE, id);
+    target.takeDamage(dmg_total, ELEMENT_FIRE, id, 10);
     BattleLog::addDamage(this->name, target.name, dmg_total, false, "basic_total");
     
     for(int i = 0; i < party.size(); i++){
@@ -343,7 +343,7 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
         dmg_total += dmg;   
 
     }
-    target.takeDamage(dmg_total, ELEMENT_FIRE, id);
+    target.takeDamage(dmg_total, ELEMENT_FIRE, id, 20);
     BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill_total");
 
     status.Skill_DMG_Boost -= dmgBoostAdd;
@@ -409,7 +409,7 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
         BattleLog::addDamage(this->name, target.name, dmg, isCrit, "skill");
     }
 
-        t->takeDamage(dmg_total, ELEMENT_FIRE, id);
+        t->takeDamage(dmg_total, ELEMENT_FIRE, id, 10);
         BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill_total");
         status.Skill_DMG_Boost -= dmgBoostAdd;
 
@@ -438,10 +438,8 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
     }
     
 
-    
     //エネルギー回復
     gainEP(30.0f);
-   
 }
 
 void Himeko::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
@@ -484,7 +482,7 @@ void Himeko::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vecto
         &e->getStatus()
     );
 
-    e->takeDamage(dmg, ELEMENT_FIRE, id);
+    e->takeDamage(dmg, ELEMENT_FIRE, id, 20);
     BattleLog::addDamage(this->name, target.name, dmg, isCrit, "ult");
 
     for(int i = 0; i < party.size(); i++){
@@ -520,6 +518,9 @@ void Himeko::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vecto
     if(canFollowUp){
         triggerFollowUp(target, enemies, party, select);
     }
+    //エネルギー回復
+    gainEP(5.0f);
+
 }
 
 void Himeko::triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
@@ -564,10 +565,10 @@ void Himeko::triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, std::v
         &target.getStatus()
     );
     
-    target.takeDamage(dmg, ELEMENT_FIRE, id);
+    
     BattleLog::addDamage(this->name, target.name, dmg, isCrit, "Himeko_additional");
     }
-
+    target.takeDamage(dmg_total, ELEMENT_FIRE, id, 10);
     BattleLog::addDamage(this->name, target.name, dmg_total, false, "Himeko_additional");
 
     for(int i = 0; i < party.size(); i++){
