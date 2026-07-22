@@ -553,9 +553,8 @@ void Seele::useSkillByAttackMin(Enemy& target, std::vector<Enemy*>& enemies, std
         }
         isGiftTrajectory();//天賦
         isZouhukuBuff();//昇格４
-        if(oneMore){
-            remainingExtraTurn++;
-        }
+        remainingExtraTurn++;
+
         printf("[debug] : useSkillByAttackZero remainingExtraTurn = %d\n", remainingExtraTurn);
         zouhuku = false;
     }
@@ -636,9 +635,8 @@ void Seele::useSkillByAttackZero(Enemy& target, std::vector<Enemy*>& enemies, st
        
         isGiftTrajectory();//天賦
         isZouhukuBuff();//昇格４
-        if(oneMore){
-            remainingExtraTurn++;
-        }
+        remainingExtraTurn++;
+        
         printf("[debug] : useSkillByAttackZero remainingExtraTurn = %d\n", remainingExtraTurn);
         zouhuku = false;
     }    
