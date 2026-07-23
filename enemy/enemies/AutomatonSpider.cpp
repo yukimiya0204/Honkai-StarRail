@@ -27,7 +27,7 @@ void AutomatonSpider::act(std::vector<Character*>& party, std::vector<Enemy*>& e
         AutomatonSpider::SelfExplotionModule_Act(party, enemies);
         return;
     }
-
+    srand((unsigned int) time(NULL));
     int select = rand() % AUTOMATONSPIDER_MAX;
 
     if(select == RAM){
