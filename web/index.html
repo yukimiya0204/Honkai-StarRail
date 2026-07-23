@@ -983,8 +983,7 @@ async function doAttack() {
     // 4. C++側が収集した詳細なログ（通常攻撃 → 反撃 → 状態異常など）を表示
     displayBattleLog();
 
-    // ★ここで1秒（1000ms）待機を挟む
-    await sleep(1000);
+
 
     // 5. 結果処理とUI更新
     handleResult(res);
@@ -1015,9 +1014,6 @@ async function doSkill(){
 
     // 4. C++側が収集した詳細なログ（通常攻撃 → 反撃 → 状態異常など）を表示
     displayBattleLog();
-
-    // ★ここで1秒（1000ms）待機を挟む
-    await sleep(1000);
 
     // 5. 結果処理とUI更新
     handleResult(res);
