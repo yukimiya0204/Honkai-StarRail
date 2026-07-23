@@ -11,7 +11,7 @@ std::string commentedBuff(BuffEntry& buff){
     case DEBUFFID_HIMEKO_ADDITIONAL1:
         oss << "姫子の昇格２  value: " << buff.value << "duration: " << buff.duration;
         break;
-   case BUFFID_HIMEKO_ADDITIONAL3:
+    case BUFFID_HIMEKO_ADDITIONAL3:
         oss << "BUFFID_HIMEKO_ADDITIONAL3  value: " << buff.value << "duration: " << buff.duration;
         break;
     case BUFFID_HIMEKOLIGHTCONE_DMG_ALL_UP:
