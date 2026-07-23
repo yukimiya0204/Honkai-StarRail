@@ -845,6 +845,7 @@ function updateBattleUI(){
     }
 
     // 勝敗
+    /*
     const result = Module._checkBattleResult();
     if(result === 1){
         document.getElementById("result-msg").textContent = "🎉 勝利！";
@@ -857,7 +858,7 @@ function updateBattleUI(){
         disableButtons();
         addLog("💀 敗北...", "lose");
     }
-
+*/
     // 敵が減ったときに選択インデックスを補正
     if(selectedEnemyIndex >= state.enemies.length){
         selectedEnemyIndex = Math.max(0, state.enemies.length - 1);
@@ -942,9 +943,9 @@ async function displayBattleLog(){
         }
         addLog(text, type);
 
-            if(updateBattleUI()){
-                break;
-            };
+            updateBattleUI()
+            
+            
             await sleep(1000);
         
     }
@@ -987,7 +988,6 @@ async function doAttack() {
 
     // 5. 結果処理とUI更新
     handleResult(res);
-    updateBattleUI();
 }
 
 // ===== スキル =====
