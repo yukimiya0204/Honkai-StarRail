@@ -722,7 +722,11 @@ void Seele::onTurnStart(Enemy& target, std::vector<Enemy*>& enemies, std::vector
 void Seele::onTurnEnd(std::vector<Enemy*>& targets, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
     if(canFollowUp) { printf("[onTurnEnd]true\n"); return;}
     else{printf("[onTurnEnd] false\n");}
-    printf("[onTurnEnd] debug\n");    
+    printf("[onTurnEnd] debug\n");
+    for(auto& target: targets){
+        printf("[auto debug]\n");
+    }
+    
     for(auto& target : targets){
         printf("[onTurnEnd] %d, %d\n", target->status.CurrentHp, target->status.MaxHp);
         if(target->status.CurrentHp < (target->status.MaxHp * 0.50f)){
