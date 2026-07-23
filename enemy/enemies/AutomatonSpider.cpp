@@ -82,7 +82,9 @@ void AutomatonSpider::SelfExplotionModule_Act(std::vector<Character*>& party, st
 
     Damage d;
     BattleSimulator AutomatonSpider_bt;
+    srand((unsigned int) time(NULL));
     int idx = rand() % party.size();
+    printf("[SelfExplotionModule_Act] select = %d\n", idx);
     Character* target = party[idx];
     std::vector<Character*> targets = AutomatonSpider_bt.getAdjacentCharacters(target, party, idx);
 
