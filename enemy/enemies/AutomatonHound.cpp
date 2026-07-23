@@ -63,7 +63,9 @@ void AutomatonHound::VerticalStrike(std::vector<Character*>& party, std::vector<
 
 void AutomatonHound::SelfHealingModule(std::vector<Character*>& party, std::vector<Enemy*>& enemies){
     int heal = this->status.MaxHp * 0.25f;
+    printf("[SelfHealingModule] 味方(敵)の全体ヒール\n");
     for(auto & enemy: enemies){
+        printf("[SelfHealingModule] for文の中\n");
         enemy->status.CurrentHp += heal;
         Status_ClampHp(&(enemy->status));
         BattleLog::addDamage(this->name, enemy->name, heal, false, "heal");
