@@ -47,6 +47,7 @@ void AutomatonSpider::act(std::vector<Character*>& party, std::vector<Enemy*>& e
 //通常攻撃
 void AutomatonSpider::Ram_Act(std::vector<Character*>& party, std::vector<Enemy*>& enemies){
         Damage d;
+        srand((unsigned int) time(NULL));
         int idx = rand() % party.size();
         Character* target = party[idx];
 
