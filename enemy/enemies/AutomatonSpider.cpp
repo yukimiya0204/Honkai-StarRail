@@ -101,17 +101,17 @@ void AutomatonSpider::SelfExplotionModule_Act(std::vector<Character*>& party, st
         //次は属性耐性係数から
         d.AttributeRes_calc(target->status.Fire_RES, status.Fire_RES_PEN),
         d.DMGTaken_calc(status.Fire_DMG_Taken, 0.0f),
-        d.DMG_Mitigation_Multiplier(t->buffs),
+        d.DMG_Mitigation_Multiplier(target->buffs),
         1.0f,
-        &t->status
+        &target->status
         );
 
-        t->takeDamage(dmg, ELEMENT_FIRE);
-        BattleLog::addDamage(this->name, t->name, dmg, false, "splash");
+        target->takeDamage(dmg, ELEMENT_FIRE);
+        BattleLog::addDamage(this->name, target->name, dmg, false, "splash");
         printf("爆発モジュール起動\n");
 
-        if(t->path == t->lightCone->path){
-                t->lightCone->onHit(t, enemies);   // ← LightConeに追加
+        if(target->path == target->lightCone->path){
+                target->lightCone->onHit(target, enemies);   // ← LightConeに追加
         }
 
     for(int i = 0; i < targets.size(); i++){
