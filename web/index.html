@@ -937,6 +937,11 @@ async function displayBattleLog(){
                 text = `💥 ${ev.attacker} (拡散) → ${ev.target}  ${ev.damage}${ev.isCrit ? " 【会心！】" : ""}`;
                 type = ev.isCrit ? "crit" : "damage";
                 break;
+            // ===== 回復  =====
+            case "heal":
+                text = `💥 ${ev.attacker} (回復) → ${ev.target}  ${ev.damage}${ev.isCrit ? " 【会心！】" : ""}`;
+                type = ev.isCrit ? "crit" : "damage";
+                break;
             default:
                 text = `${ev.attacker} → ${ev.target}  ${ev.damage}`;
                 type = "sys";

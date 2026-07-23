@@ -22,7 +22,7 @@ AutomatonBeetle::AutomatonBeetle(){
     // JSONから弱点を読む
     CharacterJson::loadEnemyWeakness(name, weakList, weakCount);
     
-    /*BuffEntry buff;
+    BuffEntry buff;
         buff.sourceId = id;
         buff.duration = 3;
         buff.durationType = DURATION_TYPE_FOREVER;
@@ -30,7 +30,7 @@ AutomatonBeetle::AutomatonBeetle(){
         buff.value = 0.10f;
         buff.type = BUFF_DMG_MIGRATION_UP;
     buffs.push_back(buff);
-    */
+    
 }
 
 AutomatonBeetle::~AutomatonBeetle() {}
