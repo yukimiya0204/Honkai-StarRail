@@ -29,14 +29,14 @@ void AutomatonSpider::act(std::vector<Character*>& party, std::vector<Enemy*>& e
     }
     srand((unsigned int) time(NULL));
     int select = rand() % AUTOMATONSPIDER_MAX;
-
+    printf("[AutmatonSpider] select = %d\n", select);
     if(select == RAM){
      AutomatonSpider::Ram_Act(party, enemies);
      return;
     }
     if(select == TIMEMODULE){
         if(isModule){
-            printf("自己爆発モジュール状態");
+            printf("[AutomatonSpider] 自己爆発モジュール状態\n");
         }else{
             isModule = true;
         }
@@ -108,6 +108,7 @@ void AutomatonSpider::SelfExplotionModule_Act(std::vector<Character*>& party, st
 
         t->takeDamage(dmg, ELEMENT_FIRE);
         BattleLog::addDamage(this->name, t->name, dmg, false, "splash");
+        printf("爆発モジュール起動\n");
 
         if(t->path == t->lightCone->path){
                 t->lightCone->onHit(t, enemies);   // ← LightConeに追加
