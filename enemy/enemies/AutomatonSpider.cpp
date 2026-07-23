@@ -90,9 +90,11 @@ void AutomatonSpider::SelfExplotionModule_Act(std::vector<Character*>& party, st
 
     printf("[%s] %s に攻撃！\n",
     name.c_str(), target->name.c_str());
-
+    for(int i = 0; i < targets.size(); i++){
+    printf("[SelfExplotionModule_Act] target[%d] = %s\n", i, targets[i]->name.c_str());
+    }
     for(auto & t : targets){
-
+        printf("[SelfExplotionModule_Act] %s\n", t->name.c_str());
     int dmg = d.Damage_calc(
         d.BaseDmg_calc(status.Atk, 5.0f, 0),
         d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
