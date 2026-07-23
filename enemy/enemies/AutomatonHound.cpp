@@ -21,6 +21,7 @@ AutomatonHound::~AutomatonHound()
 
 void AutomatonHound::act(std::vector<Character*>& party, std::vector<Enemy*>& enemies){
     int selection = rand() % AUTOMATONHOUND_MAX;
+    printf("[AutomatonHound act] select = %d\n", AUTOMATONHOUND_MAX);
     
     if(selection == VERTICALSTRIKE){
         AutomatonHound::VerticalStrike(party, enemies);
