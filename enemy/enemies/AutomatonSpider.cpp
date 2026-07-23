@@ -33,11 +33,11 @@ void AutomatonSpider::act(std::vector<Character*>& party, std::vector<Enemy*>& e
     if(select == RAM){
      AutomatonSpider::Ram_Act(party, enemies);
      return;
-    }
-    if(select == TIMEMODULE){
+    }else if(select == TIMEMODULE){
         if(isModule){
             printf("[AutomatonSpider] 自己爆発モジュール状態\n");
         }else{
+            printf("isModuleをtrue\n");
             isModule = true;
         }
         return;
