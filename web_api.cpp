@@ -343,7 +343,7 @@ static int advanceUntilPlayerTurn(){
 
             //printf("check3\n");
             e->tickBuffs(context);
-
+            sim.removeDeadEnemy(enemies, ap);
             // ActionPoints をリセット
             ap.ActionPoint_reset(next);
             ap.ActionPoints_plus();
