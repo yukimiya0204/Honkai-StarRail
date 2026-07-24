@@ -114,8 +114,10 @@ void AutomatonSpider::SelfExplotionModule_Act(std::vector<Character*>& party, st
                 target->lightCone->onHit(target, enemies);   // ← LightConeに追加
         }
 
+    
+
     for(int i = 0; i < targets.size(); i++){
-    printf("[SelfExplotionModule_Act] target[%d] = %s\n", i, targets[i]->name.c_str());
+    printf("[SelfExplotionModule_Act] targets[%d] = %s\n", i, targets[i]->name.c_str());
     }
     for(auto & t : targets){
         printf("[SelfExplotionModule_Act] %s\n", t->name.c_str());
