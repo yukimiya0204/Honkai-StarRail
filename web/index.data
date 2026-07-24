@@ -46,7 +46,7 @@
         "Wind_RES" : 0.0,
         "Quantum_RES" : 0.20,
         "Imaginary_RES" : 0.0,
-        "weakElements" : ["WIND", "LIGHTNING", "IMAGINARY"]
+        "weakElements" : ["WIND", "LIGHTNING", "IMAGINARY", "QUANTUM"]
 
     },
     "AutomatonSpider" : {

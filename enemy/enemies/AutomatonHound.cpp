@@ -20,6 +20,7 @@ AutomatonHound::~AutomatonHound()
 }
 
 void AutomatonHound::act(std::vector<Character*>& party, std::vector<Enemy*>& enemies){
+    srand((unsigned int) time(NULL));
     int selection = rand() % AUTOMATONHOUND_MAX;
     printf("[AutomatonHound act] select = %d\n", selection);
     
@@ -33,13 +34,14 @@ void AutomatonHound::act(std::vector<Character*>& party, std::vector<Enemy*>& en
 
 void AutomatonHound::VerticalStrike(std::vector<Character*>& party, std::vector<Enemy*>& enemies){
     Damage d;
-        int idx = rand() % party.size();
-        Character* target = party[idx];
+    srand((unsigned int) time(NULL));
+    int idx = rand() % party.size();
+    Character* target = party[idx];
 
-        printf("[%s] %s に攻撃！\n",
-        name.c_str(), target->name.c_str());
+    printf("[%s] %s に攻撃！\n",
+    name.c_str(), target->name.c_str());
 
-        int dmg = d.Damage_calc(
+    int dmg = d.Damage_calc(
         d.BaseDmg_calc(status.Atk, 2.5f, 0),
         d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
         d.DamageCoefficient_calc(status.Physical_DMG_Boost, 0.0f),
@@ -52,14 +54,14 @@ void AutomatonHound::VerticalStrike(std::vector<Character*>& party, std::vector<
         d.DMG_Mitigation_Multiplier(target->buffs),
         1.0f,
         &target->status
-        );
+    );
 
-        target->takeDamage(dmg, ELEMENT_PHYSICAL);
-        BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
+    target->takeDamage(dmg, ELEMENT_PHYSICAL);
+    BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
 
-        if(target->path == target->lightCone->path){
-                target->lightCone->onHit(target, enemies);   // ← LightConeに追加
-        }
+    if(target->path == target->lightCone->path){
+        target->lightCone->onHit(target, enemies);   // ← LightConeに追加
+    }
 }
 
 void AutomatonHound::SelfHealingModule(std::vector<Character*>& party, std::vector<Enemy*>& enemies){

@@ -117,6 +117,7 @@ std::vector<Enemy*> BattleSimulator::returnTarget(Character* c, int input, int s
         targetEnemies.push_back(enemies[selectEnemy]);
         return targetEnemies;
     }else if(c->id == JsonLoader::nameToId("Himeko") && input == 'e'){
+        targetEnemies.push_back(enemies[selectEnemy]);
         targetEnemies = getAdjacentTargets(enemies[selectEnemy], enemies, selectEnemy);
         return targetEnemies;
     }else{
