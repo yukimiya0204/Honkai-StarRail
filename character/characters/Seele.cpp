@@ -274,7 +274,7 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
     target.takeDamage(dmg_total, ELEMENT_QUANTUM, id, 10);
     printf("a\n");
     BattleLog::addDamage(this->name, target.name, dmg_total, false, "basic_total");
-    
+    printf("A\n");
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
     if(target.isToughnessBreak()){
         for(int i = 0; i < party.size(); i++){
