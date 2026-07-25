@@ -22,15 +22,6 @@ AutomatonBeetle::AutomatonBeetle(){
     // JSONから弱点を読む
     CharacterJson::loadEnemyWeakness(name, weakList, weakCount);
     
-    BuffEntry buff;
-        buff.sourceId = id;
-        buff.duration = 3;
-        buff.durationType = DURATION_TYPE_FOREVER;
-        buff.stack = 3;
-        buff.value = 0.10f;
-        buff.type = BUFF_DMG_MIGRATION_UP;
-    buffs.push_back(buff);
-    
 }
 
 AutomatonBeetle::~AutomatonBeetle() {}
@@ -38,6 +29,7 @@ AutomatonBeetle::~AutomatonBeetle() {}
 void AutomatonBeetle::act(std::vector<Character*>& party, std::vector<Enemy*>& enemies) {
     Damage d;
     // ランダムなキャラを攻撃
+    srand((unsigned int) time(NULL));
     int idx = rand() % party.size();
     Character* target = party[idx];
 

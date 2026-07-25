@@ -987,11 +987,11 @@ async function doAttack() {
 
     // 4. C++側が収集した詳細なログ（通常攻撃 → 反撃 → 状態異常など）を表示
     displayBattleLog();
-
-
-
     // 5. 結果処理とUI更新
     handleResult(res);
+
+    await sleep(500);
+    await advanceToPlayerTurn();
 }
 
 // ===== スキル =====
@@ -1019,10 +1019,11 @@ async function doSkill(){
 
     // 4. C++側が収集した詳細なログ（通常攻撃 → 反撃 → 状態異常など）を表示
     displayBattleLog();
-
     // 5. 結果処理とUI更新
     handleResult(res);
     
+    await sleep(500);
+    await advanceToPlayerTurn();
 }
 
 // ===== 奥義 =====
@@ -1033,8 +1034,9 @@ function doUltimate(){
     
     const result = Module._doUltimate(activeIndex, selectedEnemyIndex);
     addLog(`[${state.party[activeIndex]?.name}] 奥義`, "ult");
+    displayBattleLog();
     handleResult(result);
-    updateBattleUI();
+    
 }
 
 

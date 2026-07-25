@@ -386,23 +386,22 @@ void startBattleLoop(){
 
 // ===== 通常攻撃 =====
 EMSCRIPTEN_KEEPALIVE
-int doBasicAttack(int charIndex, int enemyIndex){
-    BattleLog::clear();
+void doBasicAttack(int charIndex, int enemyIndex){
     printf("[debug] 1: 開始\n");
 
-    if(charIndex  < 0 || charIndex  >= (int)party.size())   return 0;
-    if(enemyIndex < 0 || enemyIndex >= (int)enemies.size()) return 0;
+    if(charIndex  < 0 || charIndex  >= (int)party.size())   return ;
+    if(enemyIndex < 0 || enemyIndex >= (int)enemies.size()) return ;
 
+    BattleLog::clear();
     printf("[debug] 2: インデックス確認OK charIndex=%d enemyIndex=%d\n",
         charIndex, enemyIndex);
     //printf("[debug] party.size()=%d enemies.size()=%d\n",
     //    (int)party.size(), (int)enemies.size());
 
     Character* c = party[charIndex];
-    std::vector<Enemy*> targetEnemies;
     printf("[debug] 3: キャラ取得OK name=%s\n", c->name.c_str());
-
-    // ProcessCharacter
+    
+    std::vector<Enemy*> targetEnemies;
     sim.ProcessCharacter(c, 'q', enemyIndex, enemies, party);
     printf("[debug] 4: ProcessCharacter OK\n");
 
@@ -471,7 +470,7 @@ int doBasicAttack(int charIndex, int enemyIndex){
             party[i]->remainingExtraTurn--;
             //printf("[debug] 9-4: remainingExtraTurn = %d\n", party[i]->remainingExtraTurn);
             ap.ActionPoints_again(party[i]);
-            return advanceUntilPlayerTurn();
+            return ;
         }
 
         //デバック
@@ -497,16 +496,16 @@ int doBasicAttack(int charIndex, int enemyIndex){
     ap.ActionValue_calc();
 
     printf("[debug] 13: advanceUntilPlayerTurn 呼び出し\n");
-    return advanceUntilPlayerTurn();
+
 }
 
 // ===== スキル =====
 EMSCRIPTEN_KEEPALIVE
-int doSkill(int charIndex, int enemyIndex){
+void doSkill(int charIndex, int enemyIndex){
     BattleLog::clear();
-    if(charIndex  < 0 || charIndex  >= (int)party.size())   return 0;
-    if(enemyIndex < 0 || enemyIndex >= (int)enemies.size()) return 0;
-    if(!sim.canUseSkill()) return 0;
+    if(charIndex  < 0 || charIndex  >= (int)party.size())   return ;
+    if(enemyIndex < 0 || enemyIndex >= (int)enemies.size()) return ;
+    if(!sim.canUseSkill()) return ;
 
     Character* c = party[charIndex];
     std::vector<Enemy*> targetEnemies;
@@ -536,7 +535,7 @@ int doSkill(int charIndex, int enemyIndex){
 
     //printf("[Skill後]check3\n");
     //再行動処理
-    for(int i = 0; i < party.size(); i++){
+    for(int i = 0; i < (int)party.size(); i++){
          if(party[i]->remainingExtraTurn > 0
             && !party[i]->oneMore
             &&  party[i]->isAdditionalTurn){
@@ -552,7 +551,7 @@ int doSkill(int charIndex, int enemyIndex){
             party[i]->remainingExtraTurn--;
             //printf("[debug] 9-4: remainingExtraTurn = %d\n", party[i]->remainingExtraTurn);
             ap.ActionPoints_again(party[i]);
-            return advanceUntilPlayerTurn();
+            return ;
         }
         //デバック
         if(party[i]->oneMore){
@@ -573,7 +572,6 @@ int doSkill(int charIndex, int enemyIndex){
     ap.ActionPoints_plus();
     ap.ActionValue_calc();
 
-    return advanceUntilPlayerTurn();
 }
 
 // ===== 奥義 =====
