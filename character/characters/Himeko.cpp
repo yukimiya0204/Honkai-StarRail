@@ -233,7 +233,7 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
     
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
-        party[i]->lightCone->onBreakEff(party[i], enemies);
+            party[i]->lightCone->onBreakEff(party[i], enemies);
     }
     
     
@@ -354,7 +354,7 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
     //===================================
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
-        party[i]->lightCone->onBreakEff(party[i], enemies);
+            party[i]->lightCone->onBreakEff(party[i], enemies);
     }
 
 
@@ -487,7 +487,7 @@ void Himeko::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vecto
 
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && e->isToughnessBreak())
-        party[i]->lightCone->onBreakEff(party[i], enemies);
+            party[i]->lightCone->onBreakEff(party[i], enemies);
     }
 
     HimekoAdditional1(*e);
