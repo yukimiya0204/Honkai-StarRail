@@ -32,6 +32,7 @@ void BattleSimulator::ProcessCharacter(Character* c, int input, int selectEnemy,
     {
     case 'q':   c->useBasicAttack(*target, enemies, party, selectEnemy);
                 //通常攻撃でSPを回復
+                printf("[gainSP]前\n");
                 gainSP();
                 printf("[SPを追加した] %d / %d\n", SkillPoints, MAX_SKILL_POINTS);
                 
