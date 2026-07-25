@@ -95,10 +95,10 @@ Enemy::Enemy()
 
         status.CurrentHp -= dmg;
         Status_ClampHp(&status);
-        //printf("[DEBUG] From takeDamage1\n");
+        printf("[DEBUG] From takeDamage1\n");
         //靭性削りは靭性があるだけ
-        //printf("[toughness]%d / %d\n",status.Toughness, status.MaxToughness);
-        //printf("istouheness : %d", isToughnessBreak());
+        printf("[toughness]%d / %d\n",status.Toughness, status.MaxToughness);
+        printf("istouheness : %d", isToughnessBreak());
         if(!isToughnessBreak()){
              //靭性削り
               //printf("[DEBUG] From takeDamage2\n");
