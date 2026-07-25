@@ -399,7 +399,7 @@ int doBasicAttack(int charIndex, int enemyIndex){
     //    (int)party.size(), (int)enemies.size());
 
     Character* c = party[charIndex];
-    printf("[debug] 3: キャラ取得OK name=%s\n", c->name.c_str());
+    //printf("[debug] 3: キャラ取得OK name=%s\n", c->name.c_str());
     
     std::vector<Enemy*> targetEnemies;
     sim.ProcessCharacter(c, 'q', enemyIndex, enemies, party);
