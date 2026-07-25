@@ -69,7 +69,8 @@ Enemy::Enemy()
                 case ELEMENT_QUANTUM: duration = 2; addSustainDebuff(DEBUFF_ENTANGLE, id, duration); break;
                 case ELEMENT_IMAGINARY: duration = 2; addSustainDebuff(DEBUFF_IMPRISMONMENT, id, duration); break;
                 default: break;    
-                }   
+                }
+                printf("a\n");   
             }
         }
     }
