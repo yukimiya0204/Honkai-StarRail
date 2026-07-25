@@ -285,6 +285,7 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
     //=========================================================
 
     //通常攻撃でエネルギーを回復
+    printf("a\n");
     gainEP(20.0f);
 
 
