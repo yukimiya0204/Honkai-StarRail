@@ -188,7 +188,7 @@ void AutomatonSpider::IfKilledEnemy(std::vector<Character*>& party, std::vector<
             1.0f,
             &leftEnemy->status
             );
-            leftEnemy->takeDamage(dmg, ELEMENT_FIRE, leftEnemy->id ,20);
+            leftEnemy->takeDamage(dmg, ELEMENT_FIRE, leftEnemy->id ,20, party, enemies);
             BattleLog::addDamage(this->name, leftEnemy->name, dmg, false, "splash");
         }
     }
@@ -212,7 +212,7 @@ void AutomatonSpider::IfKilledEnemy(std::vector<Character*>& party, std::vector<
             1.0f,
             &rightEnemy->status
             );
-            rightEnemy->takeDamage(dmg, ELEMENT_FIRE, rightEnemy->id ,20);
+            rightEnemy->takeDamage(dmg, ELEMENT_FIRE, rightEnemy->id ,20, party, enemies);
             BattleLog::addDamage(this->name, rightEnemy->name, dmg, false, "splash");
         }
     }
