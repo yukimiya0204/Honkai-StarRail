@@ -514,6 +514,22 @@ int doSkill(int charIndex, int enemyIndex){
     sim.ProcessCharacter(c, 'e', enemyIndex, enemies, party);
     targetEnemies = sim.returnTarget(c, 'e', enemyIndex, enemies, party);
     for(auto& member : party){
+        printf("[debug] 6: onTurnEnd 呼び出し member=%s\n",
+            member->name.c_str());
+        
+        // targetEnemies の中身を確認
+        for(int k = 0; k < (int)targetEnemies.size(); k++){
+            if(targetEnemies[k] == nullptr){
+                printf("[debug] targetEnemies[%d] が nullptr!\n", k);
+            } else {
+                printf("[debug] targetEnemies[%d] = %s HP=%d\n",
+                    k, targetEnemies[k]->name.c_str(),
+                    targetEnemies[k]->status.CurrentHp);
+            }
+        }  
+    }    
+    
+    for(auto& member : party){
         member->onTurnEnd(targetEnemies, enemies, party, enemyIndex);
     }
     sim.removeDeadEnemy(enemies, ap);
@@ -551,7 +567,7 @@ int doSkill(int charIndex, int enemyIndex){
     }
 
     c->isAdditionalTurn = false;
-    
+
     printf("[debug] 12: AP リセット\n");
     ap.ActionPoint_reset_byCharacter(c);
     ap.ActionPoints_plus();
