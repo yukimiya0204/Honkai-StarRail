@@ -387,10 +387,12 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
     if(target.isToughnessBreak()){
         for(int i = 0; i < party.size(); i++){
+            printf("A[%d]\n", i);
             if(party[i]->path == party[i]->lightCone->path){
                 printf("[lightcone BreakEff]%d回",i);
                 party[i]->lightCone->onBreakEff(party[i], enemies);
             }
+            printf("a[%d]\n", i);
         }
     }
     //=========================================================
