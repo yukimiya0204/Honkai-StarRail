@@ -280,9 +280,10 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
         printf("A\n");
         for(int i = 0; i < (int)party.size(); i++){
             printf("A[%d]\n", i);
-            if(party[i]->path == party[i]->lightCone->path)
-            printf("[lightcone BreakEff]%d回\n",i);
-            party[i]->lightCone->onBreakEff(party[i], enemies);
+            if(party[i]->path == party[i]->lightCone->path){
+                printf("[lightcone BreakEff]%d回\n",i);
+                party[i]->lightCone->onBreakEff(party[i], enemies);
+            }
         }
     }
     //=========================================================
