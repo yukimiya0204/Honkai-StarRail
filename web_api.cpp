@@ -384,105 +384,128 @@ void startBattleLoop(){
 
 
 
+// ===== 通常攻撃 =====
 EMSCRIPTEN_KEEPALIVE
-void doBasicAttack(int charIndex, int enemyIndex){
-    printf("[doBasicAttack] 開始 charIndex=%d enemyIndex=%d\n",
-        charIndex, enemyIndex);
-    printf("[doBasicAttack] party.size()=%d enemies.size()=%d\n",
-        (int)party.size(), (int)enemies.size());
+int doBasicAttack(int charIndex, int enemyIndex){
+    printf("[debug] 1: 開始\n");
 
-    if(charIndex  < 0 || charIndex  >= (int)party.size()){
-        printf("[doBasicAttack] charIndex 範囲外\n"); return;
-    }
-    if(enemyIndex < 0 || enemyIndex >= (int)enemies.size()){
-        printf("[doBasicAttack] enemyIndex 範囲外\n"); return;
-    }
+    if(charIndex  < 0 || charIndex  >= (int)party.size())   return 0;
+    if(enemyIndex < 0 || enemyIndex >= (int)enemies.size()) return 0;
 
     BattleLog::clear();
-    printf("[doBasicAttack] BattleLog::clear() OK\n");
+    printf("[debug] 2: インデックス確認OK charIndex=%d enemyIndex=%d\n",
+        charIndex, enemyIndex);
+    //printf("[debug] party.size()=%d enemies.size()=%d\n",
+    //    (int)party.size(), (int)enemies.size());
 
     Character* c = party[charIndex];
-    if(c == nullptr){ printf("[doBasicAttack] c が nullptr\n"); return; }
-    printf("[doBasicAttack] c=%s\n", c->name.c_str());
-
-    // targetEnemies 構築
+    printf("[debug] 3: キャラ取得OK name=%s\n", c->name.c_str());
+    
     std::vector<Enemy*> targetEnemies;
-    if(enemyIndex >= 0 && enemyIndex < (int)enemies.size()){
-        targetEnemies.push_back(enemies[enemyIndex]);
-    }
-    printf("[doBasicAttack] targetEnemies.size()=%d\n",
-        (int)targetEnemies.size());
-
-    // ProcessCharacter
-    printf("[doBasicAttack] ProcessCharacter 前\n");
     sim.ProcessCharacter(c, 'q', enemyIndex, enemies, party);
-    printf("[doBasicAttack] ProcessCharacter 後\n");
+    printf("[debug] 4: ProcessCharacter OK\n");
 
+    targetEnemies = sim.returnTarget(c, 'q', enemyIndex, enemies, party);
+
+
+    //printf("[debug] targetEnemies直接構築 size=%d\n", (int)targetEnemies.size());
     // onTurnEnd
-    for(int i = 0; i < (int)party.size(); i++){
-        printf("[doBasicAttack] onTurnEnd member[%d]=%s\n",
-            i, party[i]->name.c_str());
-        if(!targetEnemies.empty() && enemyIndex < (int)enemies.size()){
-            party[i]->onTurnEnd(targetEnemies, enemies, party, enemyIndex);
-        }
-        printf("[doBasicAttack] onTurnEnd[%d] OK\n", i);
+    for(auto& member : party){
+        printf("[debug] 6: onTurnEnd 呼び出し member=%s\n",
+            member->name.c_str());
+        
+        // targetEnemies の中身を確認
+        for(int k = 0; k < (int)targetEnemies.size(); k++){
+            if(targetEnemies[k] == nullptr){
+                printf("[debug] targetEnemies[%d] が nullptr!\n", k);
+            } else {
+                printf("[debug] targetEnemies[%d] = %s HP=%d\n",
+                    k, targetEnemies[k]->name.c_str(),
+                    targetEnemies[k]->status.CurrentHp);
+            }
+        }  
     }
 
-    // removeDeadEnemy
-    printf("[doBasicAttack] removeDeadEnemy 前\n");
+    for(auto& member : party){
+        member->onTurnEnd(targetEnemies, enemies, party, enemyIndex);
+    }
     sim.removeDeadEnemy(enemies, ap);
-    printf("[doBasicAttack] removeDeadEnemy 後 enemies.size()=%d\n",
+    printf("[debug] 8: removeDeadEnemy OK enemies.size()=%d\n",
         (int)enemies.size());
+
+
 
     // 再行動処理
     for(int i = 0; i < (int)party.size(); i++){
-        if(party[i]->oneMore && party[i]->remainingExtraTurn > 0){
-            printf("[doBasicAttack] 再行動 i=%d\n", i);
-            party[i]->oneMore = false;
-            party[i]->isAdditionalTurn = true;
-            party[i]->remainingExtraTurn--;
-            ap.ActionPoints_again(party[i]);
-            return;
+        //printf("[debug] 9 remain[%d] = %d\n", i, party[i]->remainingExtraTurn);
+        //デバック
+        /*if(party[i]->oneMore){
+            printf("[%s %d -1] onemore は立っている\n",party[i]->name.c_str(), i);
+        }else{
+            printf("[%s %d -1] onemore は立っていない\n",party[i]->name.c_str(), i);
         }
-    }
+        */
 
-    // tickBuffs
-    printf("[doBasicAttack] tickBuffs 前\n");
-    if(!c->isAdditionalTurn){
-        c->tickBuffs();
-        printf("[doBasicAttack] tickBuffs OK\n");
-        c->tickDebuffs(context);
-        printf("[doBasicAttack] tickDebuffs OK\n");
-    }
-    c->isAdditionalTurn = false;
-
-    // remainingExtraTurn チェック
-    for(int i = 0; i < (int)party.size(); i++){
         if(party[i]->remainingExtraTurn > 0
             && !party[i]->oneMore
-            && !party[i]->isAdditionalTurn){
+            &&  party[i]->isAdditionalTurn){
             party[i]->oneMore = true;
+            printf("[debug] 9-1 oneMoreを立てる remain = %d\n", party[i]->remainingExtraTurn);
+        }
+        
+        //printf("[debug] 9 remain[%d] = %d\n", i, party[i]->remainingExtraTurn);
+        /*
+        if(party[i]->oneMore){
+            printf("[%s %d -1] onemore は立っている\n",party[i]->name.c_str(), i);
+        }else{
+            printf("[%s %d -1] onemore は立っていない\n",party[i]->name.c_str(), i);
+        }
+        */
+
+        if(party[i]->oneMore && party[i]->remainingExtraTurn > 0){
+            //printf("[debug] 9-2: 再行動 i=%d\n", i);
+            party[i]->oneMore = false;
+            party[i]->isAdditionalTurn = true;
+            //printf("[debug] 9-3: remainingExtraTurn = %d\n", party[i]->remainingExtraTurn);
             party[i]->remainingExtraTurn--;
+            //printf("[debug] 9-4: remainingExtraTurn = %d\n", party[i]->remainingExtraTurn);
+            ap.ActionPoints_again(party[i]);
+            return advanceUntilPlayerTurn();
+        }
+
+        //デバック
+        if(party[i]->oneMore){
+            printf("[%s %d - 3] onemore は立っている\n",party[i]->name.c_str(), i);
         }
     }
 
-    // AP リセット
-    printf("[doBasicAttack] ActionPoint_reset_byCharacter 前\n");
+    printf("[debug] 10: バフ処理\n");
+
+
+    if(!c->isAdditionalTurn){
+        c->tickBuffs();
+        c->tickDebuffs(context);
+        printf("[debug] 11: tickBuffs OK\n");
+    }
+
+    c->isAdditionalTurn = false;
+
+    printf("[debug] 12: AP リセット\n");
     ap.ActionPoint_reset_byCharacter(c);
-    printf("[doBasicAttack] ActionPoints_plus 前\n");
     ap.ActionPoints_plus();
-    printf("[doBasicAttack] ActionValue_calc 前\n");
     ap.ActionValue_calc();
-    printf("[doBasicAttack] 完了\n");
+
+    printf("[debug] 13: advanceUntilPlayerTurn 呼び出し\n");
+    return advanceUntilPlayerTurn();
 }
 
 // ===== スキル =====
 EMSCRIPTEN_KEEPALIVE
-void doSkill(int charIndex, int enemyIndex){
+int doSkill(int charIndex, int enemyIndex){
     BattleLog::clear();
-    if(charIndex  < 0 || charIndex  >= (int)party.size())   return ;
-    if(enemyIndex < 0 || enemyIndex >= (int)enemies.size()) return ;
-    if(!sim.canUseSkill()) return ;
+    if(charIndex  < 0 || charIndex  >= (int)party.size())   return 0;
+    if(enemyIndex < 0 || enemyIndex >= (int)enemies.size()) return 0;
+    if(!sim.canUseSkill()) return 0;
 
     Character* c = party[charIndex];
     std::vector<Enemy*> targetEnemies;
@@ -528,7 +551,7 @@ void doSkill(int charIndex, int enemyIndex){
             party[i]->remainingExtraTurn--;
             //printf("[debug] 9-4: remainingExtraTurn = %d\n", party[i]->remainingExtraTurn);
             ap.ActionPoints_again(party[i]);
-            return ;
+            return advanceUntilPlayerTurn();
         }
         //デバック
         if(party[i]->oneMore){
@@ -549,6 +572,7 @@ void doSkill(int charIndex, int enemyIndex){
     ap.ActionPoints_plus();
     ap.ActionValue_calc();
 
+    return advanceUntilPlayerTurn();
 }
 
 // ===== 奥義 =====
