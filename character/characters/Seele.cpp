@@ -271,7 +271,7 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
     dmg_total += dmg;
 }
 
-    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id, 10);
+    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id, 10, party, enemies);
     printf("a\n");
     BattleLog::addDamage(this->name, target.name, dmg_total, false, "basic_total");
     printf("A\n");
@@ -381,7 +381,7 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
         BattleLog::addDamage(this->name, target.name, dmg, isCrit, "skill");
         }
     
-    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id, 20);
+    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id, 20, party, enemies);
     BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill_total");
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
@@ -541,7 +541,7 @@ void Seele::useSkillByAttackMin(Enemy& target, std::vector<Enemy*>& enemies, std
     dmg_total +=dmg;
     BattleLog::addDamage(this->name, target.name, dmg, isCrit, "skill");
     }
-    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id, 20);
+    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id, 20, party, enemies);
     BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill_total");
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
@@ -623,7 +623,7 @@ void Seele::useSkillByAttackZero(Enemy& target, std::vector<Enemy*>& enemies, st
     dmg_total += dmg;
     BattleLog::addDamage(this->name, target.name, dmg, isCrit, "skill");
 }
-    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id, 20);
+    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id, 20, party, enemies);
 
     if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
     BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill_total");
@@ -699,7 +699,7 @@ void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector
     );
 
     BattleLog::addDamage(this->name, target.name, dmg, isCrit, "ult");
-    target.takeDamage(dmg, ELEMENT_QUANTUM, id, 30);
+    target.takeDamage(dmg, ELEMENT_QUANTUM, id, 30, party, enemies);
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
     if(target.isToughnessBreak()){

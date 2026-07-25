@@ -21,6 +21,7 @@ AutomatonSpider::~AutomatonSpider()
 {
 }
 
+
 void AutomatonSpider::act(std::vector<Character*>& party, std::vector<Enemy*>& enemies){
     //自己爆発モジュール状態なら自爆
     if(isModule){
@@ -148,6 +149,8 @@ void AutomatonSpider::SelfExplotionModule_Act(std::vector<Character*>& party, st
     status.CurrentHp = 0;
 
 }
+
+
 
 
 //死んだらモジュール
