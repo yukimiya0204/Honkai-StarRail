@@ -163,7 +163,7 @@ void Seele::additionalTurn(){
     if(!oneMore){
         oneMore = true;
         remainingExtraTurn++;
-        printf("onemore false\n");
+        printf("onemore false\n");  
         printf("[additionalTurn]現在のremainingExtraTurnのスタック%d\n", remainingExtraTurn);
     }else{
         remainingExtraTurn++;

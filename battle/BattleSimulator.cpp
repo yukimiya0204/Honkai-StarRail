@@ -111,7 +111,9 @@ void BattleSimulator::returnTarget(Character* c, int input, int selectEnemy,
         printf("a\n");
         printf("c : %d nametoid : %d\n", c->id, JsonLoader::nameToId("Seele"));
         printf("[returnTarget] %s\n", enemies[selectEnemy]->name.c_str());
-    if(c->id == JsonLoader::nameToId("Seele") && input == 'q'){
+    
+    //ゼーレ
+        if(c->id == JsonLoader::nameToId("Seele") && input == 'q'){
         targetEnemies.push_back(enemies[selectEnemy]);
         printf("c : %d nametoid : %d\n", c->id, JsonLoader::nameToId("Seele"));
         if(targetEnemies.empty()){
@@ -133,6 +135,7 @@ void BattleSimulator::returnTarget(Character* c, int input, int selectEnemy,
             printf("[returnTarget] enemy empty\n");
         }
         return ;
+    //姫子
     }else if(c->id == JsonLoader::nameToId("Himeko") && input == 'q'){
         targetEnemies.push_back(enemies[selectEnemy]);
         return ;
