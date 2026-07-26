@@ -16,7 +16,7 @@ Seele::Seele(){
     
     name = "Seele";
     id   = JsonLoader::nameToId(name);
-    printf("[Seele コンストラクタ]id : %d\n");
+    printf("[Seele コンストラクタ]id : %d\n", id);
     element = ELEMENT_QUANTUM;
     path = PATH_THEHUNT;
 
