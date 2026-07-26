@@ -474,7 +474,7 @@ int doBasicAttack(int charIndex, int enemyIndex){
                 currentActiveIndex = nextIndex; // web_api.cpp 側の変数を安全に更新
                 printf("web_api.cpp 側の変数を安全に更新\n");
             }
-            return advanceUntilPlayerTurn();
+            return ;
         }
 
         //デバック
