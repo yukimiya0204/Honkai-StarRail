@@ -16,7 +16,8 @@ Seele::Seele(){
     
     name = "Seele";
     id   = JsonLoader::nameToId(name);
-    element = ELEMENT_FIRE;
+    printf("[Seele コンストラクタ]id : %d\n");
+    element = ELEMENT_QUANTUM;
     path = PATH_THEHUNT;
 
     //固有ステート初期化
