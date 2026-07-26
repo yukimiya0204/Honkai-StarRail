@@ -17,6 +17,7 @@ void ActionPoints::Add_Character(Character* c){
     u.ActionPoints = 0;
     u.ActionValue = 0;
     u.isCharacter = true;
+    printf("Add_Character id : %d\n", c->id);
     u.unit = (void*)c;
     units.push_back(u);
 }
