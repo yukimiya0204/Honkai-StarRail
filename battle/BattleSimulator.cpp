@@ -108,6 +108,7 @@ std::vector<Character*> BattleSimulator::getAdjacentCharacters(Character* c,
 void BattleSimulator::returnTarget(Character* c, int input, int selectEnemy, 
     std::vector<Enemy*>& enemies, std::vector<Character*>& party,
     std::vector<Enemy*>& targetEnemies){
+        printf("a\n");
 
     if(c->id == JsonLoader::nameToId("Seele") && input == 'q'){
         targetEnemies.push_back(enemies[selectEnemy]);
