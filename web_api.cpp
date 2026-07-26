@@ -323,6 +323,7 @@ static int advanceUntilPlayerTurn(){
         if(next->isCharacter){
             //printf("check4\n");
             Character* c = (Character*)next->unit;
+            printf("[a] name : %s id : %d\n",c->name.c_str(), c->id);
             currentActiveIndex = getCharacterIndex(c);
             if(c->isAdditionalTurn) printf("[oneMore] %s\n", c->name.c_str());
             return 0;
@@ -399,8 +400,8 @@ int doBasicAttack(int charIndex, int enemyIndex){
     //    (int)party.size(), (int)enemies.size());
 
     Character* c = party[charIndex];
-    //printf("[debug] 3: キャラ取得OK name=%s\n", c->name.c_str());
-    
+    printf("[doskill] name : %s id : %d\n",c->name.c_str(), c->id);
+
     std::vector<Enemy*> targetEnemies;
     sim.ProcessCharacter(c, 'q', enemyIndex, enemies, party);
     printf("[debug] 4: ProcessCharacter OK\n");
@@ -493,6 +494,7 @@ int doSkill(int charIndex, int enemyIndex){
     if(!sim.canUseSkill()) return 0;
 
     Character* c = party[charIndex];
+    printf("[doskill] name : %s id : %d\n",c->name.c_str(), c->id);
     std::vector<Enemy*> targetEnemies;
 
     sim.ProcessCharacter(c, 'e', enemyIndex, enemies, party);
