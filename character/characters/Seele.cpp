@@ -57,7 +57,7 @@ void Seele::WhenKillEnemyBuff(){
     if (!AdditionalAbility1_isOn) return;
     printf("WhenKillEnemyBuff On\n");
     BuffEntry buff;
-        buff.type       = BUFF_DMG_ALL_UP;
+        buff.type       = BUFF_ELEMENT_DMG_ALL_UP;
         buff.either     = BUFF;
         buff.buffId     = BUFFID_SEELE_ADDITIONAL1;
         buff.value      = 0.50f;
@@ -742,7 +742,7 @@ void Seele::onTurnEnd(std::vector<Enemy*>& targets, std::vector<Enemy*>& enemies
     for(auto& target: targets){
         printf("[auto debug]\n");
     }
-    
+
     if(!canFollowUp){
         for(auto& target : targets){
             printf("[onTurnEnd] %d, %d\n", target->status.CurrentHp, target->status.MaxHp);

@@ -334,6 +334,7 @@ static int advanceUntilPlayerTurn(){
             if(e->isToughnessBreak())   e->resetToughness();
             if(e->isAlive()){
                 e->act(party, enemies);
+                //sim.removeDeadEnemy(party, ap);
             }
 
             // 倒された味方をチェック

@@ -169,6 +169,10 @@ void Himeko::takeDamage(int dmg, Element element){
     applyAdditional3Boost();
     Status_ClampHp(&status);
 
+    if(status.CurrentHp == 0){
+        
+    }
+
     printf("[%s] %dダメージ -> %d/%d\n",
     name.c_str(), dmg, 
     status.CurrentHp, status.MaxHp);
