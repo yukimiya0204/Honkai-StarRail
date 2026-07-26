@@ -23,9 +23,9 @@ Seele::Seele(){
     //固有ステート初期化
      
         canFollowUp         = false;
-        //additionalTurnFlag  = false;
         zouhuku             = false;
         previouszouhuku     = false;
+        
     //ステータスはCharacterFactory::create()で注入されるので
     //設定しない
     //軌跡レベル　上から通常　スキル　ウルト　天賦　秘技

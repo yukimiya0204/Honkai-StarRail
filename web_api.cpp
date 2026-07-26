@@ -620,7 +620,7 @@ const char* getBattleLog(){
     void EMSCRIPTEN_KEEPALIVE resetBattle() {
 
         // 1. BattleSimulator のSPを強制的に0にする
-        sim.SkillPoints = 0;
+        sim.SkillPoints = 3;
 
        // 2. 他のグローバル変数のクリーンアップ
         for(auto& c : party) delete c;
