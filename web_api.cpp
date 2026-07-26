@@ -497,7 +497,9 @@ int doSkill(int charIndex, int enemyIndex){
 
     sim.ProcessCharacter(c, 'e', enemyIndex, enemies, party);
     sim.returnTarget(c, 'e', enemyIndex, enemies, party, targetEnemies);
-
+    if(targetEnemies.empty()){
+        printf("empty\n");
+    }
     
     for(auto& member : party){
         member->onTurnEnd(targetEnemies, enemies, party, enemyIndex);
