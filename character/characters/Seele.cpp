@@ -742,15 +742,18 @@ void Seele::onTurnEnd(std::vector<Enemy*>& targets, std::vector<Enemy*>& enemies
     for(auto& target: targets){
         printf("[auto debug]\n");
     }
-    
-    for(auto& target : targets){
-        printf("[onTurnEnd] %d, %d\n", target->status.CurrentHp, target->status.MaxHp);
-        if(target->status.CurrentHp < (target->status.MaxHp * 0.50f)){
-            printf("[Seele onTurnEnd] canFollowUp が立った");
-            canFollowUp = true;
-            useSkillByAttack(targets, enemies, party, select);
-            break;
+    if(!canFollowUp){
+        for(auto& target : targets){
+            printf("[onTurnEnd] %d, %d\n", target->status.CurrentHp, target->status.MaxHp);
+            if(target->status.CurrentHp < (target->status.MaxHp * 0.50f)){
+                printf("[Seele onTurnEnd] canFollowUp が立った\n");
+                canFollowUp = true;
+                useSkillByAttack(targets, enemies, party, select);
+                break;
+            }
         }
+    }else{
+        printf("[Seele onTurnEnd] canFollowUP 使攻撃なし\n");
     }
 }
 
