@@ -25,7 +25,7 @@ Seele::Seele(){
         canFollowUp         = false;
         zouhuku             = false;
         previouszouhuku     = false;
-        
+
     //ステータスはCharacterFactory::create()で注入されるので
     //設定しない
     //軌跡レベル　上から通常　スキル　ウルト　天賦　秘技
@@ -134,9 +134,9 @@ void Seele::addSpeedBoostBySkill(){
         // 同じ光円錐からの同じバフだけ上書き
     removeBuffByBuffId(buff.buffId, buff.sourceId);
     addBuff(buff);
-    applyBuffEffect(buff);
-            
+    applyBuffEffect(buff);            
 }
+
 
 //天賦　増幅状態のゼーレの与ダメがUP　軌跡レベルで変わる
 void Seele::isGiftTrajectory()  {
@@ -187,21 +187,25 @@ void Seele::takeDamage(int dmg, Element element){
 //---------------------------------------------------------
 // 通常攻撃 (Lv.1〜Lv.7)
 float Seele::BasicTrajectoryTable() const {
-    const float table[] = { 0.50f, 0.60f, 0.70f, 0.80f, 0.90f, 1.00f, 1.10f };
+    const float table[] = { 1.80f, 1.98f, 2.16f, 2.34f, 2.52f, 1.00f, 1.10f };
     return table[BasicTrajectory - 1];
 }
 
 // 戦闘スキル (Lv.1〜Lv.12)
 float Seele::SkillTrajectoryTable() const {
-    // 100%, 110%, 120%, 130%, 140%, 150%, 162%, 175%, 187%, 200%, 210%, 220%
-    const float table[] = { 1.10f, 1.21f, 1.32f, 1.43f, 1.54f, 1.65f, 1.7875f, 1.925f, 2.0625f, 2.20f, 2.31f, 2.42f };
+    const float table[] = { 
+        1.80f, 1.98f, 2.16f, 2.34f, 2.52f, 2.70f, 
+        2.925f, 3.15f, 3.375f, 3.60f, 3.78f, 3.96f 
+    };
     return table[SkillTrajectory - 1];
 }
 
 // 必殺技 (Lv.1〜Lv.12)
 float Seele::UltTrajectoryTable() const {
-    // 255%, 272%, 289%, 306%, 323%, 340%, 361%, 382%, 403%, 425%, 442%, 459%
-    const float table[] = { 2.55f, 2.72f, 2.89f, 3.06f, 3.23f, 5.40f, 3.61f, 3.82f, 4.03f, 4.25f, 4.42f, 4.59f };
+    const float table[] = { 
+        3.60f, 3.96f, 4.32f, 4.68f, 5.04f, 5.40f, 
+        5.85f, 6.30f, 6.75f, 7.20f, 7.56f, 7.92f 
+    };
     return table[UltTrajectory - 1];
 }
 
