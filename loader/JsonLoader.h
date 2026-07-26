@@ -57,7 +57,7 @@ protected:
 struct EnemyInfo {
     std::string key; // 内部識別名（例: "AutomatonBeetle"）
     std::string jp;  // 日本語名（例: "スライム"）
-    int id;          // 数値ID
+    Unit_ID id;          // 数値ID
 };
 
 class EnemyLoader {
@@ -73,7 +73,7 @@ private:
     static void initNameMaps();
 
 public:
-    static int nameToId(const std::string& name);
+    static Unit_ID nameToId(const std::string& name);
     static std::string keyToJp(const std::string& keyName);
     static std::string jpToKey(const std::string& jpName);
     static std::string idToNameKey(const int id);

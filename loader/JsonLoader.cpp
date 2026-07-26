@@ -292,7 +292,7 @@ void EnemyLoader::initNameMaps() {
 }
 
 // --- 検索・変換関数 ---
-int EnemyLoader::nameToId(const std::string& name) {
+Unit_ID EnemyLoader::nameToId(const std::string& name) {
     initNameMaps();
     if (keyToIdMap.count(name)) return keyToIdMap.at(name);
     if (jpToIdMap.count(name)) return jpToIdMap.at(name);
