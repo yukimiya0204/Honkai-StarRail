@@ -11,7 +11,9 @@ class BattleSimulator{
 public: 
     BattleSimulator();
     void ProcessCharacter(Character* c, int input, int selectEnemy, std::vector<Enemy*>& enemies, std::vector<Character*>& party);
-    std::vector<Enemy*> returnTarget(Character* c, int input, int selectEnemy, std::vector<Enemy*>& enemies, std::vector<Character*>& party);
+    void returnTarget(Character* c, int input, int selectEnemy,
+         std::vector<Enemy*>& enemies, std::vector<Character*>& party,
+         std::vector<Enemy*>& targetEnemies);
     
     void ProcessEnemy(Enemy* e);
 

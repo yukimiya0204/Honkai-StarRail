@@ -405,30 +405,10 @@ int doBasicAttack(int charIndex, int enemyIndex){
     sim.ProcessCharacter(c, 'q', enemyIndex, enemies, party);
     printf("[debug] 4: ProcessCharacter OK\n");
 
-    targetEnemies = sim.returnTarget(c, 'q', enemyIndex, enemies, party);
-
-
-    //printf("[debug] targetEnemies直接構築 size=%d\n", (int)targetEnemies.size());
-    // onTurnEnd
-    for(auto& member : party){
-        printf("[debug] 6: onTurnEnd 呼び出し member=%s\n",
-            member->name.c_str());
-        
-        // targetEnemies の中身を確認
-        for(int k = 0; k < (int)targetEnemies.size(); k++){
-            if(targetEnemies[k] == nullptr){
-                printf("[debug] targetEnemies[%d] が nullptr!\n", k);
-            } else {
-                printf("[debug] targetEnemies[%d] = %s HP=%d\n",
-                    k, targetEnemies[k]->name.c_str(),
-                    targetEnemies[k]->status.CurrentHp);
-            }
-        }  
-    }
+    sim.returnTarget(c, 'q', enemyIndex, enemies, party, targetEnemies);
 
     for(auto& member : party){
         member->onTurnEnd(targetEnemies, enemies, party, enemyIndex);
-        
     }
     sim.removeDeadEnemy(enemies, ap);
     printf("[debug] 8: removeDeadEnemy OK enemies.size()=%d\n",
@@ -516,22 +496,8 @@ int doSkill(int charIndex, int enemyIndex){
     std::vector<Enemy*> targetEnemies;
 
     sim.ProcessCharacter(c, 'e', enemyIndex, enemies, party);
-    targetEnemies = sim.returnTarget(c, 'e', enemyIndex, enemies, party);
-    for(auto& member : party){
-        printf("[debug] 6: onTurnEnd 呼び出し member=%s\n",
-            member->name.c_str());
-        
-        // targetEnemies の中身を確認
-        for(int k = 0; k < (int)targetEnemies.size(); k++){
-            if(targetEnemies[k] == nullptr){
-                printf("[debug] targetEnemies[%d] が nullptr!\n", k);
-            } else {
-                printf("[debug] targetEnemies[%d] = %s HP=%d\n",
-                    k, targetEnemies[k]->name.c_str(),
-                    targetEnemies[k]->status.CurrentHp);
-            }
-        }  
-    }    
+    sim.returnTarget(c, 'e', enemyIndex, enemies, party, targetEnemies);
+
     
     for(auto& member : party){
         member->onTurnEnd(targetEnemies, enemies, party, enemyIndex);
