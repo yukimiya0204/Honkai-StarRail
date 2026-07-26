@@ -155,9 +155,10 @@ std::vector<Character*> CharacterFactory::createParty(
         }
         for(int i = 0;i < names.size();i++){
             Character* c = create(names[i]);
+            printf("[create] id : %d\n", c->id);
 
             if(c != nullptr){
-                c->id = (Unit_ID)i;
+                printf("[create] id : %d\n", c->id);
                 party.push_back(c);
             }
         }
