@@ -109,11 +109,15 @@ void BattleSimulator::returnTarget(Character* c, int input, int selectEnemy,
     std::vector<Enemy*>& enemies, std::vector<Character*>& party,
     std::vector<Enemy*>& targetEnemies){
         printf("a\n");
-
+        printf("c : %d nametoid : %d\n", c->id, JsonLoader::nameToId("Seele"));
+        printf("[returnTarget] %s\n", enemies[selectEnemy]->name.c_str());
     if(c->id == JsonLoader::nameToId("Seele") && input == 'q'){
         targetEnemies.push_back(enemies[selectEnemy]);
+        printf("c : %d nametoid : %d\n", c->id, JsonLoader::nameToId("Seele"));
         if(targetEnemies.empty()){
             printf("[returnTarget] empty\n");
+        }else{
+            printf("[returnTarget] %s\n", enemies[selectEnemy]->name.c_str());
         }
         if(enemies[selectEnemy] == nullptr){
             printf("[returnTarget] enemy empty\n");
@@ -121,6 +125,7 @@ void BattleSimulator::returnTarget(Character* c, int input, int selectEnemy,
         return;
     }else if(c->id == JsonLoader::nameToId("Seele") && input == 'e'){
         targetEnemies.push_back(enemies[selectEnemy]);
+        printf("c : %d nametoid : %d\n", c->id, JsonLoader::nameToId("Seele"));
         if(targetEnemies.empty()){
             printf("[returnTarget] empty\n");
         }
