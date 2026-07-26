@@ -958,8 +958,22 @@ async function displayBattleLog(){
 
 
 
-
 // ===== 行動 =====
+
+
+// 追加ターンに入ったときに呼ぶ専用の関数
+function startAdditionalTurn() {
+    // 1. 最新の戦闘状態（追加キャラのインデックスやAP）をUIに反映
+    updateBattleUI();
+    
+    // 2. 攻撃・スキル・奥義ボタンを強制的に有効化する
+    enableButtons();
+    
+    // 3. ログに追加ターンの表示を出す
+    addLog("⚡ 再行動（追加ターン）！", "sys");
+}
+
+
 // ===== 通常攻撃 =====
 
 async function doAttack() {
@@ -987,11 +1001,18 @@ async function doAttack() {
 
     // 4. C++側が収集した詳細なログ（通常攻撃 → 反撃 → 状態異常など）を表示
     displayBattleLog();
-
-
-
     // 5. 結果処理とUI更新
     handleResult(res);
+
+    const updatedPtr = Module._getBattleState();
+    const updatedState = JSON.parse(Module.UTF8ToString(updatedPtr));
+    
+    // 例：いまのキャラクターが追加ターン状態（isAdditionalTurn等）になっていたら
+    if (updatedState.party[updatedState.activeCharIndex]?.isAdditionalTurn) {
+        // 追加ターン用のUI起動関数を呼ぶ！
+        startAdditionalTurn();
+        return; // 通常のターン終了処理に進まないようにする
+    }
 }
 
 // ===== スキル =====
