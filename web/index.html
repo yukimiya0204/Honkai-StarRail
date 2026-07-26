@@ -1000,9 +1000,9 @@ async function doAttack() {
     const res = Module._doBasicAttack(activeIndex, selectedEnemyIndex);
 
     // 4. C++側が収集した詳細なログ（通常攻撃 → 反撃 → 状態異常など）を表示
-    displayBattleLog();
+    await displayBattleLog();
     // 5. 結果処理とUI更新
-    await handleResult(res);
+     handleResult(res);
 
     const updatedPtr = Module._getBattleState();
     const updatedState = JSON.parse(Module.UTF8ToString(updatedPtr));
@@ -1039,10 +1039,20 @@ async function doSkill(){
     const res = Module._doSkill(activeIndex, selectedEnemyIndex);
 
     // 4. C++側が収集した詳細なログ（通常攻撃 → 反撃 → 状態異常など）を表示
-    displayBattleLog();
+    await displayBattleLog();
 
     // 5. 結果処理とUI更新
     handleResult(res);
+
+    const updatedPtr = Module._getBattleState();
+    const updatedState = JSON.parse(Module.UTF8ToString(updatedPtr));
+    
+    // 例：いまのキャラクターが追加ターン状態（isAdditionalTurn等）になっていたら
+    if (updatedState.party[updatedState.activeCharIndex]?.isAdditionalTurn) {
+        // 追加ターン用のUI起動関数を呼ぶ！
+        startAdditionalTurn();
+        return; // 通常のターン終了処理に進まないようにする
+    }
     
 }
 
