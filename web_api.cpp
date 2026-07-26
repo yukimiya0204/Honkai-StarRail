@@ -412,9 +412,6 @@ int doBasicAttack(int charIndex, int enemyIndex){
     for(auto& member : party){
         member->onTurnEnd(targetEnemies, enemies, party, enemyIndex);
     }
-    for(auto& enemy : enemies){
-        enemy->IfKilledEnemy(party, enemies);
-    }
     sim.removeDeadEnemy(enemies, ap);
     printf("[debug] 8: removeDeadEnemy OK enemies.size()=%d\n",
         (int)enemies.size());
