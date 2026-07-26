@@ -457,7 +457,7 @@ int doBasicAttack(int charIndex, int enemyIndex){
                 currentActiveIndex = nextIndex; // web_api.cpp 側の変数を安全に更新
                 printf("web_api.cpp 側の変数を安全に更新\n");
             }
-            return advanceUntilPlayerTurn();
+            return 0;
         }
 
         //デバック
@@ -527,7 +527,7 @@ int doSkill(int charIndex, int enemyIndex){
             party[i]->remainingExtraTurn--;
             //printf("[debug] 9-4: remainingExtraTurn = %d\n", party[i]->remainingExtraTurn);
             ap.ActionPoints_again(party[i]);
-            return advanceUntilPlayerTurn();
+            return 0;
         }
         //デバック
         if(party[i]->oneMore){
