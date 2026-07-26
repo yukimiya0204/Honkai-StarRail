@@ -57,7 +57,7 @@ void AutomatonSpider::Ram_Act(std::vector<Character*>& party, std::vector<Enemy*
 
         int dmg = d.Damage_calc(
         d.BaseDmg_calc(status.Atk, 2.0f, 0),
-        d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+        d.DamageCalc_critMultiplier(false, status.CritDmg),
         d.DamageCoefficient_calc(status.Physical_DMG_Boost, 0.0f),
         d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(target->status.Level,
@@ -94,7 +94,7 @@ void AutomatonSpider::SelfExplotionModule_Act(std::vector<Character*>& party, st
     
      int dmg = d.Damage_calc(
         d.BaseDmg_calc(status.Atk, 5.0f, 0),
-        d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+        d.DamageCalc_critMultiplier(false, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, 0.0f),
         d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(target->status.Level,
@@ -124,7 +124,7 @@ void AutomatonSpider::SelfExplotionModule_Act(std::vector<Character*>& party, st
         printf("[SelfExplotionModule_Act] %s\n", t->name.c_str());
     int dmg = d.Damage_calc(
         d.BaseDmg_calc(status.Atk, 5.0f, 0),
-        d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+        d.DamageCalc_critMultiplier(false, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, 0.0f),
         d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(t->status.Level,
@@ -199,7 +199,7 @@ void AutomatonSpider::IfKilledEnemy(std::vector<Character*>& party, std::vector<
                 Damage d;
                 int dmg = d.Damage_calc(
                 d.BaseDmg_calc(status.MaxHp, 1.2f, 0),
-                d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+                d.DamageCalc_critMultiplier(false, status.CritDmg),
                 d.DamageCoefficient_calc(status.Fire_DMG_Boost, 0.0f),
                 d.WeakMultiplier(status.Weaken),
                 d.DamageCalc_defMultiplier(leftEnemy->status.Level,
@@ -225,7 +225,7 @@ void AutomatonSpider::IfKilledEnemy(std::vector<Character*>& party, std::vector<
                 Damage d;
                 int dmg = d.Damage_calc(
                 d.BaseDmg_calc(status.MaxHp, 1.2f, 0),
-                d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+                d.DamageCalc_critMultiplier(false, status.CritDmg),
                 d.DamageCoefficient_calc(status.Fire_DMG_Boost, 0.0f),
                 d.WeakMultiplier(status.Weaken),
                 d.DamageCalc_defMultiplier(rightEnemy->status.Level,

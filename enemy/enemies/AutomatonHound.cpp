@@ -43,7 +43,7 @@ void AutomatonHound::VerticalStrike(std::vector<Character*>& party, std::vector<
 
     int dmg = d.Damage_calc(
         d.BaseDmg_calc(status.Atk, 2.5f, 0),
-        d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+        d.DamageCalc_critMultiplier(false, status.CritDmg),
         d.DamageCoefficient_calc(status.Physical_DMG_Boost, 0.0f),
         d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(target->status.Level,
