@@ -37,6 +37,7 @@ public:
     void ActionValue_calc();
 
     void ActionPoints_again(Character* c);
+    int ActionPoints_additionalTurn(Character* c, const std::vector<Character*>& party);
 
     TurnUnit* getNext();
     std::vector<TurnUnit>& getUnit();

@@ -72,6 +72,31 @@ void ActionPoints::ActionPoints_again(Character* c){
     }
 }
 
+int ActionPoints::ActionPoints_additionalTurn(Character* c, const std::vector<Character*>& party){
+    int targetIndex = -1;
+
+    // 1. 渡された Character* がパーティの何番目かを探す
+    for (int i = 0; i < (int)party.size(); i++) {
+        if (party[i] == c) {
+            targetIndex = i;
+            break;
+        }
+    }
+
+    if (targetIndex == -1) {
+        return -1; // 見つからなかった場合のエラーハンドリング
+    }
+
+    // 2. APの回復（リセット）処理は一切行わない
+    // （現在の ap.current や共有スキルポイントの状態をそのまま維持する）
+
+    // 3. 必要に応じた追加ターンのフラグ更新など
+    c->isAdditionalTurn = true;
+
+    // 4. 次にアクティブにすべきキャラクターのインデックスを返す
+    return targetIndex;
+}
+
 void ActionPoints::ActionValue_Clamp(float* ActionValue){
     //*ActionValue = std::ceil(*ActionValue)  ceil関数 <cmath>をインクルードする必要があるよ
     float a = *ActionValue;
@@ -104,6 +129,11 @@ void ActionPoints::ActionValue_check(){
 TurnUnit* ActionPoints::getNext(){
     if(units.empty()) return nullptr;
     ActionPoints_sort();//ソートする
+    for(int i = 0; i < (int)units.size(); i++){
+        if(units[i].ActionPoints < 0){
+            units[i].ActionPoints = 0;//クランプ
+        }
+    }
     if(units[0].ActionValue <= 0){
          return &units[0];
     }

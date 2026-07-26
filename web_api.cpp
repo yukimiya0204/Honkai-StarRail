@@ -469,7 +469,11 @@ int doBasicAttack(int charIndex, int enemyIndex){
             //printf("[debug] 9-3: remainingExtraTurn = %d\n", party[i]->remainingExtraTurn);
             party[i]->remainingExtraTurn--;
             //printf("[debug] 9-4: remainingExtraTurn = %d\n", party[i]->remainingExtraTurn);
-            ap.ActionPoints_again(party[i]);
+            int nextIndex = ap.ActionPoints_additionalTurn(party[i], party);
+            if (nextIndex != -1) {
+                currentActiveIndex = nextIndex; // web_api.cpp 側の変数を安全に更新
+                printf("web_api.cpp 側の変数を安全に更新\n");
+            }
             return advanceUntilPlayerTurn();
         }
 
