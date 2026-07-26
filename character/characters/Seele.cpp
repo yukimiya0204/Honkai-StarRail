@@ -742,6 +742,7 @@ void Seele::onTurnEnd(std::vector<Enemy*>& targets, std::vector<Enemy*>& enemies
     for(auto& target: targets){
         printf("[auto debug]\n");
     }
+    
     if(!canFollowUp){
         for(auto& target : targets){
             printf("[onTurnEnd] %d, %d\n", target->status.CurrentHp, target->status.MaxHp);

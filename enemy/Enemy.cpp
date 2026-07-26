@@ -100,7 +100,7 @@ Enemy::Enemy()
         printf("current hp : %d\n", status.CurrentHp);
         if(status.CurrentHp == 0){
             printf("[takeDamage %s] currentHp : %d\n", name.c_str(), status.CurrentHp);
-            //IfKilledEnemy(party, enemies);
+            IfKilledEnemy(party, enemies);
         }
         printf("[DEBUG] From takeDamage1\n");
         //靭性削りは靭性があるだけ
