@@ -166,56 +166,81 @@ void AutomatonSpider::IfKilledEnemy(std::vector<Character*>& party, std::vector<
             break;
         }
     }
+    int left_search;
+    int right_search;
+    if(myIndex == 2){//中央の時
+        left_search = 2;
+        right_search = 2;
+    }else if(myIndex == 1){
+        left_search = 1;
+        right_search = 3;
+    }else if(myIndex == 0){
+        left_search = 0;
+        right_search = 4;
+    }else if(myIndex == 3){
+        left_search = 3;
+        right_search = 1;
+    }else if(myIndex == 4){
+        left_search = 4;
+        right_search = 0;
+    }
+    
 
     
 
     // 2. 隣接する敵（例: 左右のインデックス）にダメージを与える
     // 左側の敵がいる場合 (myIndex - 1)
-    if (myIndex - 1 >= 0) {
-        Enemy* leftEnemy = enemies[myIndex - 1];
-        if (leftEnemy != nullptr && leftEnemy->isAlive()) {
 
-            Damage d;
-            int dmg = d.Damage_calc(
-            d.BaseDmg_calc(status.MaxHp, 1.2f, 0),
-            d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
-            d.DamageCoefficient_calc(status.Fire_DMG_Boost, 0.0f),
-            d.WeakMultiplier(status.Weaken),
-            d.DamageCalc_defMultiplier(leftEnemy->status.Level,
-            status.Level, leftEnemy->status.RealDef, 0.0f, status.def_Ignore),
-            //次は属性耐性係数から
-            d.AttributeRes_calc(leftEnemy->status.Fire_RES, status.Fire_RES_PEN),
-            d.DMGTaken_calc(status.Fire_DMG_Taken, 0.0f),
-            d.DMG_Mitigation_Multiplier(leftEnemy->buffs),
-            1.0f,
-            &leftEnemy->status
-            );
-            leftEnemy->takeDamage(dmg, ELEMENT_FIRE, leftEnemy->id ,20, party, enemies);
-            BattleLog::addDamage(this->name, leftEnemy->name, dmg, false, "splash");
+    for(int i = 1; i <= left_search; i++){
+        if (myIndex - i >= 0) {
+            Enemy* leftEnemy = enemies[myIndex - i];
+            if (leftEnemy != nullptr && leftEnemy->isAlive()) {
+
+                Damage d;
+                int dmg = d.Damage_calc(
+                d.BaseDmg_calc(status.MaxHp, 1.2f, 0),
+                d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+                d.DamageCoefficient_calc(status.Fire_DMG_Boost, 0.0f),
+                d.WeakMultiplier(status.Weaken),
+                d.DamageCalc_defMultiplier(leftEnemy->status.Level,
+                status.Level, leftEnemy->status.RealDef, 0.0f, status.def_Ignore),
+                //次は属性耐性係数から
+                d.AttributeRes_calc(leftEnemy->status.Fire_RES, status.Fire_RES_PEN),
+                d.DMGTaken_calc(status.Fire_DMG_Taken, 0.0f),
+                d.DMG_Mitigation_Multiplier(leftEnemy->buffs),
+                1.0f,
+                &leftEnemy->status
+                );
+                leftEnemy->takeDamage(dmg, ELEMENT_FIRE, leftEnemy->id ,20, party, enemies);
+                BattleLog::addDamage(this->name, leftEnemy->name, dmg, false, "splash");
+                break;
+            }
         }
     }
-
-    // 右側の敵がいる場合 (myIndex + 1)
-    if (myIndex + 1 < (int)enemies.size()) {
-        Enemy* rightEnemy = enemies[myIndex + 1];
-        if (rightEnemy != nullptr && rightEnemy->isAlive()) {
-              Damage d;
-            int dmg = d.Damage_calc(
-            d.BaseDmg_calc(status.MaxHp, 1.2f, 0),
-            d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
-            d.DamageCoefficient_calc(status.Fire_DMG_Boost, 0.0f),
-            d.WeakMultiplier(status.Weaken),
-            d.DamageCalc_defMultiplier(rightEnemy->status.Level,
-            status.Level, rightEnemy->status.RealDef, 0.0f, status.def_Ignore),
-            //次は属性耐性係数から
-            d.AttributeRes_calc(rightEnemy->status.Fire_RES, status.Fire_RES_PEN),
-            d.DMGTaken_calc(status.Fire_DMG_Taken, 0.0f),
-            d.DMG_Mitigation_Multiplier(rightEnemy->buffs),
-            1.0f,
-            &rightEnemy->status
-            );
-            rightEnemy->takeDamage(dmg, ELEMENT_FIRE, rightEnemy->id ,20, party, enemies);
-            BattleLog::addDamage(this->name, rightEnemy->name, dmg, false, "splash");
+    for(int i = 1; i <= right_search; i++){
+        // 右側の敵がいる場合 (myIndex + 1)
+        if (myIndex + 1 < (int)enemies.size()) {
+            Enemy* rightEnemy = enemies[myIndex + 1];
+            if (rightEnemy != nullptr && rightEnemy->isAlive()) {
+                Damage d;
+                int dmg = d.Damage_calc(
+                d.BaseDmg_calc(status.MaxHp, 1.2f, 0),
+                d.DamageCalc_critMultiplier(status.CritRate, status.CritDmg),
+                d.DamageCoefficient_calc(status.Fire_DMG_Boost, 0.0f),
+                d.WeakMultiplier(status.Weaken),
+                d.DamageCalc_defMultiplier(rightEnemy->status.Level,
+                status.Level, rightEnemy->status.RealDef, 0.0f, status.def_Ignore),
+                //次は属性耐性係数から
+                d.AttributeRes_calc(rightEnemy->status.Fire_RES, status.Fire_RES_PEN),
+                d.DMGTaken_calc(status.Fire_DMG_Taken, 0.0f),
+                d.DMG_Mitigation_Multiplier(rightEnemy->buffs),
+                1.0f,
+                &rightEnemy->status
+                );
+                rightEnemy->takeDamage(dmg, ELEMENT_FIRE, rightEnemy->id ,20, party, enemies);
+                BattleLog::addDamage(this->name, rightEnemy->name, dmg, false, "splash");
+                break;
+            }
         }
     }
 }
