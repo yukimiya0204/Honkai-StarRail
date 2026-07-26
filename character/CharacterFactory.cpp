@@ -32,6 +32,7 @@ Character* CharacterFactory::create(const std::string& name) {
             name.c_str());
         return nullptr;
     }
+    printf("[create1] id : %d\n", c->id);
 
     // JSONからステータスを注入
     c->status = CharacterJson::loadCharacterStatus(name);
@@ -39,9 +40,9 @@ Character* CharacterFactory::create(const std::string& name) {
     // ★デバッグ：Statusに代入された後の値を出力 [CharacterFactory.cpp]からの呼び出し
     printf("[DEBUG] 代入後 MaxHp=%d Atk=%d Def=%d Spd=%d EP=%.1f Level=%d\n",
         c->status.Hp, c->status.Atk, c->status.Def, c->status.Spd, c->status.MaxEP, c->status.Level);
-
+    printf("[create2] id : %d\n", c->id);    
     LightCone lcData = LightConeJson::loadLightCone(name);
-   
+    printf("[create3] id : %d\n", c->id);
     printf("[DEBUG] 代入後 Hp=%d Atk=%d Def=%d Spd=%d EP=%.1f Level=%d\n\n",
     c->status.Hp, c->status.Atk, c->status.Def, c->status.Spd, c->status.MaxEP, c->status.Level);
 
@@ -53,6 +54,7 @@ Character* CharacterFactory::create(const std::string& name) {
          printf("[DEBUG] 代入後 Hp=%d Atk=%d Def=%d Spd=%d EP=%.1f Level=%d\n\n",
     c->status.Hp, c->status.Atk, c->status.Def, c->status.Spd, c->status.MaxEP, c->status.Level);
     }
+    printf("[create] id : %d\n", c->id);
 
     printf("[DEBUG] 代入後 Hp=%d Atk=%d Def=%d Spd=%d EP=%.1f Level=%d\n\n",
     c->status.Hp, c->status.Atk, c->status.Def, c->status.Spd, c->status.MaxEP, c->status.Level);
@@ -70,7 +72,7 @@ Character* CharacterFactory::create(const std::string& name) {
         relicSet.apply(c);   // ステータスに反映
         //printf("[cb]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", c->status.AddedHpNotGame, c->status.AddedAtkNotGame, c->status.AddedDefNotGame, c->status.AddedSpdNotGame);
     }
-     
+    printf("[create] id : %d\n", c->id);
     printf("[cc]AddedHpNotGame=%d AtkValue=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", c->status.AddedHpNotGame, c->status.AtkValue, c->status.AddedAtkNotGame, c->status.AddedDefNotGame, c->status.AddedSpdNotGame);
     
    
