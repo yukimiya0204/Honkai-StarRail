@@ -97,6 +97,7 @@ Enemy::Enemy()
 
         status.CurrentHp -= dmg;
         Status_ClampHp(&status);
+        printf("current hp : %d\n", status.CurrentHp);
         if(status.CurrentHp == 0){
             printf("[takeDamage %s] currentHp : %d\n", name.c_str(), status.CurrentHp);
             //IfKilledEnemy(party, enemies);

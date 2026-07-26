@@ -157,6 +157,7 @@ void AutomatonSpider::SelfExplotionModule_Act(std::vector<Character*>& party, st
 void AutomatonSpider::IfKilledEnemy(std::vector<Character*>& party, std::vector<Enemy*>& enemies) {
     // 1. 自身のインデックス（idx）を見つける
     printf("IfKilledEnemy\n");
+    printf("status currenthp : %d\n", status.CurrentHp);
     int myIndex = -1;
     for (size_t i = 0; i < enemies.size(); ++i) {
         // enemies[i] と自分自身 (this) のアドレスが一致するか比較
