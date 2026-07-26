@@ -116,8 +116,8 @@ Status CharacterJson::loadCharacterStatus(const std::string& name) {
         name.c_str());
 
       // ★デバッグ：Statusに代入された後の値を出力
-    //printf("[DEBUG] 代入後 MaxHp=%d Atk=%d Def=%d Spd=%d CritRate=%5f,CritDmg=%5f. MaxEP = %5f\n",
-    //   s.MaxHp, s.Atk, s.Def, s.Spd, s.CritRate, s.CritDmg, s.MaxEP);
+    printf("[DEBUG] 代入後 MaxHp=%d Atk=%d Def=%d Spd=%d CritRate=%5f,CritDmg=%5f. MaxEP = %5f\n",
+       s.MaxHp, s.Atk, s.Def, s.Spd, s.CritRate, s.CritDmg, s.MaxEP);
 
 
     return s;
