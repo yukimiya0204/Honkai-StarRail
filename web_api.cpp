@@ -41,12 +41,13 @@ void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCou
     // 選択された全員をstd::vectorに入れる
     std::vector<std::string> cNames;
     for(int i = 0; i < charCount; i++) cNames.push_back(std::string(charNames[i]));
-  
+    
 
     std::vector<std::string> eNames;
     for(int i = 0; i < enemyCount ; i++) eNames.push_back(std::string(enemyNames[i]));
 
     party = CharacterFactory::createParty(cNames);
+    for(auto& c : party) printf("id : %d\n", c->id);
     enemies = CharacterFactory::createEnemyParty(eNames);
 
     for(auto& c : party)   ap.Add_Character(c);
