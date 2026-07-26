@@ -111,9 +111,21 @@ void BattleSimulator::returnTarget(Character* c, int input, int selectEnemy,
 
     if(c->id == JsonLoader::nameToId("Seele") && input == 'q'){
         targetEnemies.push_back(enemies[selectEnemy]);
+        if(targetEnemies.empty()){
+            printf("[returnTarget] empty\n");
+        }
+        if(enemies[selectEnemy] == nullptr){
+            printf("[returnTarget] enemy empty\n");
+        }
         return;
     }else if(c->id == JsonLoader::nameToId("Seele") && input == 'e'){
         targetEnemies.push_back(enemies[selectEnemy]);
+        if(targetEnemies.empty()){
+            printf("[returnTarget] empty\n");
+        }
+        if(enemies[selectEnemy] == nullptr){
+            printf("[returnTarget] enemy empty\n");
+        }
         return ;
     }else if(c->id == JsonLoader::nameToId("Himeko") && input == 'q'){
         targetEnemies.push_back(enemies[selectEnemy]);
