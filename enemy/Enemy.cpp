@@ -90,7 +90,8 @@ Enemy::Enemy()
 
 
     //=======ダメージ・回復=======
-    void Enemy::takeDamage(int dmg, Element attackElem, int id, int reduce, 
+    void Enemy::takeDamage(int dmg, Element attackElem, int id, int reduce,
+        std::string type, 
         std::vector<Character*>& party, std::vector<Enemy*>& enemies){
         printf("[finalDmg]受け取り : %d\n", dmg);
         if(dmg < 0) dmg = 0;
@@ -101,7 +102,7 @@ Enemy::Enemy()
         if(status.CurrentHp == 0){
             printf("[takeDamage %s] currentHp : %d\n", name.c_str(), status.CurrentHp);
             IfKilledEnemy(party, enemies);
-            
+
         }
         printf("[DEBUG] From takeDamage1\n");
         //靭性削りは靭性があるだけ

@@ -9,4 +9,8 @@ public:
     ~AutomatonBeetle() override;
 
     void act(std::vector<Character*>& party, std::vector<Enemy*>& enemies) override;
+    void    takeDamage(int dmg, Element attackElem, int id, int reduce,
+                     std::string type,
+                     std::vector<Character*>& party, std::vector<Enemy*>& enemies) override;
+    bool HaveShield;
 };

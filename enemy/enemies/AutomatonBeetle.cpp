@@ -16,6 +16,7 @@ public:
 AutomatonBeetle::AutomatonBeetle(){
     name = "AutomatonBeetle";
     id   = 0;
+    HaveShield = false;
     // JSONからステータスを読む
     status = CharacterJson::loadEnemyStatus(name);
 
@@ -55,8 +56,43 @@ void AutomatonBeetle::act(std::vector<Character*>& party, std::vector<Enemy*>& e
 
     target->takeDamage(dmg, ELEMENT_PHYSICAL);
     BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
-
+    if(!HaveShield){
+        HaveShield = true;
+    }
     if(target->path == target->lightCone->path){
             target->lightCone->onHit(target, enemies);   // ← LightConeに追加
-        }
+    }
 }
+
+ //=======ダメージ・回復=======
+    void AutomatonBeetle::takeDamage(int dmg, Element attackElem, int id, int reduce,
+        std::string type, 
+        std::vector<Character*>& party, std::vector<Enemy*>& enemies){
+        printf("[finalDmg]受け取り : %d\n", dmg);
+        if(dmg < 0) dmg = 0;
+
+        status.CurrentHp -= dmg;
+        Status_ClampHp(&status);
+        printf("current hp : %d\n", status.CurrentHp);
+        if(status.CurrentHp == 0){
+            printf("[takeDamage %s] currentHp : %d\n", name.c_str(), status.CurrentHp);
+            IfKilledEnemy(party, enemies);
+
+        }
+        printf("[DEBUG] From takeDamage1\n");
+        //靭性削りは靭性があるだけ
+        printf("[toughness]%d / %d\n",status.Toughness, status.MaxToughness);
+        printf("istouheness : %d", isToughnessBreak());
+        if(!isToughnessBreak()){
+             //靭性削り
+              //printf("[DEBUG] From takeDamage2\n");
+        reduceToughness(reduce, attackElem, id);
+        }
+       
+
+
+        printf("[%s] %dダメージ -> HP %d / %d\n", 
+            name.c_str(), dmg,
+            status.CurrentHp, status.MaxHp);
+
+    }

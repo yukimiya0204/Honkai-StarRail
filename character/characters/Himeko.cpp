@@ -87,26 +87,26 @@ float Himeko::GiftTrajectoryTable() const {
 //-----------------------------------------------
 //追加能力１
 void Himeko::HimekoAdditional1(Enemy& target){
-        float roll = (float)rand()/(float)RAND_MAX;
-        if(roll <= 50.0f){
-            printf("[%s] skillDbuff\n", name.c_str());
-            BuffEntry buff;
-            buff.sourceId = id;   // Himeko固有のID
-            //buff.type     = DEBUFF_BURN;
-            buff.either   = DEBUFF;
-            buff.buffId   = DEBUFFID_HIMEKO_ADDITIONAL1;
-            buff.IsSkill   = true;
-            buff.value    = 0.30f;
-            buff.duration = 2;
-            buff.stack   = 0;
-            buff.durationType = DURATION_TYPE_TURN;
-            
-            target.removeBuffByBuffId(buff.buffId, buff.sourceId);
-            printf("[HimekoAdditional1]\n");
-            target.addBuff(buff);
-        }
-        
+    srand((unsigned int) time(NULL));
+    float roll = (float)rand()/(float)RAND_MAX;
+    if(roll <= 50.0f){
+        printf("[%s] skillDbuff\n", name.c_str());
+        BuffEntry buff;
+        buff.sourceId = id;   // Himeko固有のID
+        //buff.type     = DEBUFF_BURN;
+        buff.either   = DEBUFF;
+        buff.buffId   = DEBUFFID_HIMEKO_ADDITIONAL1;
+        buff.IsSkill   = true;
+        buff.value    = 0.30f;
+        buff.duration = 2;
+        buff.stack   = 0;
+        buff.durationType = DURATION_TYPE_TURN;
+    
+        target.removeBuffByBuffId(buff.buffId, buff.sourceId);
+        printf("[HimekoAdditional1]\n");
+        target.addBuff(buff);
     }
+}
 
 
 //追加能力２    
@@ -201,7 +201,7 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
         case 1: {basicTrajectry = BasicTrajectoryTable() * 0.60f;  printf("basicTrajectry%.3f\n", basicTrajectry); break;}
         default: break;
     }
-
+    srand((unsigned int) time(NULL));
     float roll = (float)rand()/(float)RAND_MAX;
     bool isCrit = false;
 
@@ -232,7 +232,7 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
     dmg_total += dmg;
 }
 
-    target.takeDamage(dmg_total, ELEMENT_FIRE, id, 10, party, enemies);
+    target.takeDamage(dmg_total, ELEMENT_FIRE, id, 10, "basic", party, enemies);
     BattleLog::addDamage(this->name, target.name, dmg_total, false, "basic_total");
     
     for(int i = 0; i < party.size(); i++){
@@ -320,7 +320,7 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
             case 6: {skillTrajectry = SkillTrajectoryTable("single") * 0.40f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
             default: break;
         }
-
+        srand((unsigned int) time(NULL));
         float roll = (float)rand()/(float)RAND_MAX;
         bool isCrit = false;
     
@@ -347,7 +347,7 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
         dmg_total += dmg;   
 
     }
-    target.takeDamage(dmg_total, ELEMENT_FIRE, id, 20, party, enemies);
+    target.takeDamage(dmg_total, ELEMENT_FIRE, id, 20, "skill", party, enemies);
     BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill_total");
 
     status.Skill_DMG_Boost -= dmgBoostAdd;
@@ -386,7 +386,7 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
                 case 2: {skillTrajectry = SkillTrajectoryTable("multi") * 0.60f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
                 default: break;
             }
-
+        srand((unsigned int) time(NULL));
         float roll = (float)rand()/(float)RAND_MAX;
         bool isCrit = false;
 
@@ -413,7 +413,7 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
         BattleLog::addDamage(this->name, target.name, dmg, isCrit, "skill");
     }
 
-        t->takeDamage(dmg_total, ELEMENT_FIRE, id, 10, party, enemies);
+        t->takeDamage(dmg_total, ELEMENT_FIRE, id, 10, "skill", party, enemies);
         BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill_total");
         status.Skill_DMG_Boost -= dmgBoostAdd;
 
@@ -462,6 +462,7 @@ void Himeko::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vecto
     consumeEP();
 
     for(auto& e : enemies){
+    srand((unsigned int) time(NULL));
     float roll = (float)rand()/(float)RAND_MAX;
     bool isCrit = false;
 
@@ -486,7 +487,7 @@ void Himeko::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vecto
         &e->getStatus()
     );
 
-    e->takeDamage(dmg, ELEMENT_FIRE, id, 20, party, enemies);
+    e->takeDamage(dmg, ELEMENT_FIRE, id, 20, "ult", party, enemies);
     BattleLog::addDamage(this->name, target.name, dmg, isCrit, "ult");
 
     for(int i = 0; i < party.size(); i++){
@@ -546,7 +547,7 @@ void Himeko::triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, std::v
                 case 3: {TriggerFollowTrajectry = GiftTrajectoryTable() * 0.60f;  printf("TriggerFollowTrajectry%.3f\n", TriggerFollowTrajectry); break;}
                 default: break;
             }
-
+    srand((unsigned int) time(NULL));
     float roll = (float)rand()/(float)RAND_MAX;
     bool isCrit = false;
 
@@ -572,7 +573,7 @@ void Himeko::triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, std::v
     
     BattleLog::addDamage(this->name, target.name, dmg, isCrit, "Himeko_additional");
     }
-    target.takeDamage(dmg_total, ELEMENT_FIRE, id, 10, party, enemies);
+    target.takeDamage(dmg_total, ELEMENT_FIRE, id, 10, "additional",party, enemies);
     BattleLog::addDamage(this->name, target.name, dmg_total, false, "Himeko_additional");
 
     for(int i = 0; i < party.size(); i++){

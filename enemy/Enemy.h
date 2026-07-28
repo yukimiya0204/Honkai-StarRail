@@ -35,7 +35,8 @@ public:
     void        resetFirstToughness();
 
     //=======ダメージ・回復=======
-    void        takeDamage(int dmg, Element attackElem, int id, int reduce,
+    virtual void    takeDamage(int dmg, Element attackElem, int id, int reduce,
+                     std::string type,
                      std::vector<Character*>& party, std::vector<Enemy*>& enemies);
     void        takeDebuff(int dmg);
     bool        isAlive()  const;
