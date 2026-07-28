@@ -73,14 +73,14 @@ void NightOnTheMilkyWay::onBreakEff(Character* character, std::vector<Enemy*>& e
 
 void NightOnTheMilkyWay::DebugPrintBefore(Character* character){
      //デバック用 最終的に反映される前のステータスを表示する
-    printf("反映前[%s]: AtkBoost: %.3f\nBasicBoost: %.3f\nSkillBoost: %.3f\nUltBoost: %.3f\n", name.c_str(), character->status.AtkBoost,
+    printf("[NightOnTheMilkyWay]反映前[%s]: AtkBoost: %.3f\nBasicBoost: %.3f\nSkillBoost: %.3f\nUltBoost: %.3f\n", name.c_str(), character->status.AtkBoost,
     character->status.Basic_DMG_Boost, character->status.Skill_DMG_Boost,
     character->status.Ult_DMG_Boost);
 }
 
 void NightOnTheMilkyWay::DebugPrintAfter(Character* character){
       //デバック用 最終的に反映されるステータスを表示する
-     printf("反映後[%s]: AtkBoost: %.3f\nBasicBoost: %.3f\nSkillBoost: %.3f\nUltBoost: %.3f\n", name.c_str(), character->status.AtkBoost,
+     printf("[NightOnTheMilkyWay]反映後[%s]: AtkBoost: %.3f\nBasicBoost: %.3f\nSkillBoost: %.3f\nUltBoost: %.3f\n", name.c_str(), character->status.AtkBoost,
     character->status.Basic_DMG_Boost, character->status.Skill_DMG_Boost,
     character->status.Ult_DMG_Boost);
 };

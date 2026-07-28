@@ -326,7 +326,7 @@ static int advanceUntilPlayerTurn(){
             Character* c = (Character*)next->unit;
             printf("[a] name : %s id : %d\n",c->name.c_str(), c->id);
             currentActiveIndex = getCharacterIndex(c);
-            if(c->isAdditionalTurn) printf("[oneMore] %s\n", c->name.c_str());
+            //if(c->isAdditionalTurn) printf("[oneMore] %s\n", c->name.c_str());
             return 0;
         } else {
             // 敵のターン → 自動で行動

@@ -112,6 +112,24 @@
         "Quantum_RES" : 0.0,
         "Imaginary_RES" : 0.20,
         "weakElements" : ["ICE", "LIGHTNING", "QUANTUM"]
+    },
+        "SilvermaneSoldier" : {
+        "Hp"       : 1152,
+        "level"    : 40,
+        "Atk"      : 155,
+        "Spd"      : 83,
+        "toughness": 20,
+        "EffectRes": 0.10,
+        "EffectHit": 0.0,
+
+        "Physical_RES" : 0.20,
+        "Fire_RES" : 0.20,
+        "Ice_RES"  :  0.40,
+        "Lightning_RES" : 0.20,
+        "Wind_RES" : 0.0,
+        "Quantum_RES" : 0.0,
+        "Imaginary_RES" : 0.20,
+        "weakElements" : ["WIND", "QUANTUM"]
     }
 
 
