@@ -43,6 +43,7 @@ void SilvermaneSoldier::act(std::vector<Character*>& party, std::vector<Enemy*>&
         0.9f,
         &target->status
     );
+    TirelessCharge(*target, enemies);
 
     target->takeDamage(dmg, ELEMENT_PHYSICAL);
     BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
