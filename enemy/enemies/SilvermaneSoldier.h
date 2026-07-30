@@ -9,4 +9,7 @@ public:
     ~SilvermaneSoldier() override;
 
     void act(std::vector<Character*>& party, std::vector<Enemy*>& enemies) override;
+    void TirelessCharge(Character& c, std::vector<Enemy*>& enemies) ;
+
 };
+

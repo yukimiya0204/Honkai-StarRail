@@ -29,7 +29,10 @@ std::string commentedBuff(BuffEntry& buff){
     case BUFFID_SEELE_GIFT_DMG_ALL_UP:
         oss << "BUFFID_SEELE_GIFT_DMG_ALL_UP  " << buff.value << "duration: " << buff.duration;
         break;
-    
+    //敵のバフ・デバフ
+    case  DEBUFFID_SILVERMANESOLDIER_DEF_BOOST_DOWN:
+        oss << "DEBUFFID_SILVERMANESOLDIER_DEF_BOOST_DOWN value" << buff.value << "duration " << buff.duration;
+        break; 
     default:
         break;
     }

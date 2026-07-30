@@ -51,3 +51,20 @@ void SilvermaneSoldier::act(std::vector<Character*>& party, std::vector<Enemy*>&
             target->lightCone->onHit(target, enemies);   // ← LightConeに追加
         }
 }
+
+
+void SilvermaneSoldier::TirelessCharge(Character& c, std::vector<Enemy*>& enemies){
+    BuffEntry buff;
+    buff.buffId = DEBUFFID_SILVERMANESOLDIER_DEF_BOOST_DOWN;
+    buff.sourceId = this->id;
+    buff.duration = 2;
+    buff.either = DEBUFF;
+    buff.durationType = DURATION_TYPE_TURN;
+    buff.IsSkill = false;
+    buff.stack = 0;
+    buff.type = DEBUFF_DEF_DOWN;
+    buff.value = 0.50f;
+
+    removeBuffByBuffId(buff.buffId, buff.sourceId);
+    addBuff(buff);
+}

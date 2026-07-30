@@ -137,7 +137,7 @@
 {
     "lightcones": [
         {
-            "owner"   : "",
+            "owner"   : "Seele",
             "classkey": "InTheNight",
             "name"    : "夜の帳の中で",
             "rank"    : 1,
@@ -148,7 +148,7 @@
             "_comment" : "ゼーレの餅　巡"
         },
         {
-            "owner"   : "",
+            "owner"   : "Himeko",
             "classkey": "NightOnTheMilkyWay",
             "name"    : "銀河鉄道の夜",
             "rank"    : 1,
