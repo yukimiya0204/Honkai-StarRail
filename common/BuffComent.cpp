@@ -9,7 +9,7 @@ std::string commentedBuff(BuffEntry& buff){
     switch (buff.buffId)
     {
     case DEBUFFID_HIMEKO_ADDITIONAL1:
-        oss << "姫子の昇格２  value: " << buff.value << "duration: " << buff.duration;
+        oss << "燃焼 (姫子の攻撃力%)" << buff.value << "残り" << buff.duration << "ターン";
         break;
     case BUFFID_HIMEKO_ADDITIONAL3:
         oss << "道標: 会心率 + " << buff.value << "%。";
