@@ -12,7 +12,7 @@ std::string commentedBuff(BuffEntry& buff){
         oss << "姫子の昇格２  value: " << buff.value << "duration: " << buff.duration;
         break;
     case BUFFID_HIMEKO_ADDITIONAL3:
-        oss << "BUFFID_HIMEKO_ADDITIONAL3  value: " << buff.value << "duration: " << buff.duration;
+        oss << "道標: 会心率 + " << buff.value << "%。";
         break;
     case BUFFID_HIMEKOLIGHTCONE_DMG_ALL_UP:
         oss << "BUFFID_HIMEKOLIGHTCONE_DMG_ALL_UP  value: " << buff.value << "duration" << buff.duration;
