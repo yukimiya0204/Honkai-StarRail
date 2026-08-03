@@ -207,11 +207,15 @@
         <!-- JSで4つのスロットを生成します -->
     </div>
 
-    <h3>光円錐スロット</h3>
-    <div class="card-row" id="lightcone-slots"></div>
+    <div style="margin: 10px 0 16px; color: #bbb;">
+        まず4つのスロットのうち1つを選択し、下のキャラクター一覧から1体を割り当ててください。
+    </div>
 
     <h3>キャラクターを選択</h3>
     <div class="card-row" id="available-chars"></div>
+
+    <h3>光円錐スロット</h3>
+    <div class="card-row" id="lightcone-slots"></div>
 
     <h3>光円錐を選択</h3>
     <div class="card-row" id="available-lightcones"></div>
@@ -219,13 +223,6 @@
     <div class="btn-row">
         <button class="btn-gold" onclick="goToEnemySelect()">次へ →</button>
     </div>
-</div>
-
-<!-- キャラクター選択用のポップアップ（モーダル） -->
-<div id="char-selection-modal" class="screen">
-    <h3>キャラクターを選択</h3>
-    <div class="card-row" id="available-chars"></div>
-    <button class="btn-blue" onclick="closeModal()">戻る</button>
 </div>
 
 <!-- ===== 画面2：敵選択 ===== -->
@@ -472,6 +469,12 @@ function renderAvailableChars() {
     const div = document.getElementById("available-chars");
     div.innerHTML = "";
 
+    const infoCard = document.createElement("div");
+    infoCard.className = "card";
+    infoCard.style.backgroundColor = "#222";
+    infoCard.innerHTML = `<div class="card-content"><b>スロット ${activeSlotIndex + 1} を選択中</b><div style="font-size:0.85em; color:#ccc; margin-top:6px;">選択した枠に割り当てるキャラクターを下から選んでください。</div></div>`;
+    div.appendChild(infoCard);
+
     // ★追加：空きにするボタン
     const emptyCard = document.createElement("div");
     emptyCard.className = "card";
@@ -479,7 +482,6 @@ function renderAvailableChars() {
     emptyCard.innerHTML = `<b>空にする</b>`;
     emptyCard.onclick = () => {
         partySlots[activeSlotIndex] = null; // スロットをnullに戻す
-        showScreen("screen-char");
         renderPartySlots();
     };
     div.appendChild(emptyCard);
