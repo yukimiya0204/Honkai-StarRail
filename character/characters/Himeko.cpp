@@ -146,7 +146,6 @@ void Himeko::applyAdditional3Boost(){
         buff.durationType = DURATION_TYPE_FOREVER;
     removeBuffByBuffId(buff.buffId);
     addBuff(buff);
-    applyBuffEffect(buff);
 
     
     //Status_ClampCrit(&status);   // 会心率を1.0fにクランプ 

@@ -68,7 +68,6 @@ void NightOnTheMilkyWay::onBreakEff(Character* character, std::vector<Enemy*>& e
             // 同じ光円錐からの同じバフだけ上書き
             character->removeBuffByBuffId(buff.buffId);
             character->addBuff(buff);
-            character->applyBuffEffect(buff);
 }
 
 void NightOnTheMilkyWay::DebugPrintBefore(Character* character){

@@ -91,7 +91,6 @@ void Seele::WhenKillEnemyBuff(){
     } else {
         printf("バフが一つもない、または対象IDが存在しないため、新規追加します。\n");
         addBuff(buff);
-        applyBuffEffect(buff);
     }
 
 }

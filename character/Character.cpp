@@ -159,6 +159,7 @@ void Character::Status_Spd_calc(bool isGame) {
 
 void Character::addBuff(BuffEntry buff){
     buffs.push_back(buff);
+    applyBuffEffect(buff);
 }
 
 

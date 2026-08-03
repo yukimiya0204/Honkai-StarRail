@@ -222,6 +222,7 @@ void Enemy::Status_Spd_calc(bool isGame) {
     
     void Enemy::addBuff(BuffEntry buff){
     buffs.push_back(buff);
+    applyBuffEffect(buff);
     }
 
     void Enemy::addSustainDebuff(BuffType debuff, int id, int duration){
