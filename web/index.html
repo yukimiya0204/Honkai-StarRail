@@ -653,10 +653,10 @@ function renderStatusPreviewOnBattle(state){
             <b>${c.name}</b>
             
             <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">基礎ステータス</div>
-            <div>HP: ${c.hp} + ${c.addedHp} (${c.addedHpNotGame} + ${c.addedHpGame})</div>
-            <div>攻撃力: ${c.atk} + ${c.addedAtk} (${c.addedAtkNotGame} + ${c.addedAtkGame}) -> ${c.realAtk}</div>
-            <div>防御力: ${c.def} + ${c.addedDef} (${c.addedDefNotGame} + ${c.addedDefGame})</div>
-            <div>速度: ${c.spd} + ${c.addedSpd} (${c.addedSpdNotGame} + ${c.addedSpdGame})</div>
+            <div>HP: ${c.realHp} (${c.hp} + ${c.addedHpGame})</div>
+            <div>攻撃力: ${c.realAtk} (${c.atk} + ${c.addedAtkGame})</div>
+            <div>防御力: ${c.realDef} (${c.def} + ${c.addedDefGame})</div>
+            <div>速度: ${c.realSpd} (${c.spd} + ${c.addedSpdGame})</div>
 
             <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">基礎ステータス％</div>
             <div>HP%: ${c.hpBoost.toFixed(1)}%</div>
