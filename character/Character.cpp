@@ -482,21 +482,24 @@ void Character::removeBuffEffect(const BuffEntry& buff){
 
 //バフ・デバフのidだけで識別する
 void Character::removeBuffByBuffId(BuffId buffid){
+    printf("[Character::removeBuffByBuffId] target=%d startSize=%zu\n", (int)buffid, buffs.size());
+
     // 同じbuffIdのバフだけ効果を除去
     for(auto& buff : buffs){
         if(buff.buffId == buffid){
+            printf("  removing effect: buffId=%d type=%d sourceId=%d\n", (int)buff.buffId, (int)buff.type, (int)buff.sourceId);
             removeBuffEffect(buff);
         }
     }
 
     // 同じbuffIdのバフだけ削除
-    buffs.erase(
-        std::remove_if(buffs.begin(), buffs.end(),
-            [buffid](const BuffEntry& b){
-                return b.buffId == buffid;
-            }),
-        buffs.end()
-    );
+    auto removed = std::remove_if(buffs.begin(), buffs.end(),
+        [buffid](const BuffEntry& b){
+            return b.buffId == buffid;
+        });
+
+    buffs.erase(removed, buffs.end());
+    printf("[Character::removeBuffByBuffId] endSize=%zu\n", buffs.size());
 }
 
 
