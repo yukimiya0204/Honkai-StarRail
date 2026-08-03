@@ -31,6 +31,26 @@
             min-width: 120px;
             cursor: pointer;
             transition: border-color 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+        .card.character-card {
+            background: rgba(42, 42, 74, 0.9);
+        }
+        .card.character-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: var(--card-bg, none);
+            background-size: cover;
+            background-position: center;
+            opacity: 0.18;
+            filter: brightness(0.75);
+            pointer-events: none;
+        }
+        .card .card-content {
+            position: relative;
+            z-index: 1;
         }
         .card:hover { border-color: #888; }
         .card.selected { border-color: #e0b84a; }
@@ -287,6 +307,10 @@ let activeEnemySlotIndex = 0; // 現在選択中の敵スロット
 
 const CHARS  = ["Himeko", "Seele"];//ゲームで使えるキャラクター
 const ENEMIES = ["AutomatonBeetle", "AutomatonSpider", "AutomatonHound", "SilvermaneSoldier"];//ゲームで使える敵
+const CHARACTER_IMAGES = {
+    Himeko: "images/himeko.png",
+    Seele: "images/seele.png"
+};
 // === ここから修正 ===
 // 既存のModuleがあれば維持し、なければ空のオブジェクトを作成
 window.Module = window.Module || {};//javascriptからC言語を操作するための橋
@@ -324,8 +348,13 @@ function renderPartySlots() {
         const card = document.createElement("div");
         card.className = "card";
 
+        if (charName && CHARACTER_IMAGES[charName]) {
+            card.classList.add("character-card");
+            card.style.setProperty("--card-bg", `url('${CHARACTER_IMAGES[charName]}')`);
+        }
+
         //カードの中身に名前を入れる
-        card.innerHTML = `<b>${charName || "空き"}</b>`;
+        card.innerHTML = `<div class="card-content"><b>${charName || "空き"}</b></div>`;
 
 
     //クリックされたときに何番目のカードをいじっているか、また操作できるキャラを画面に出す。
@@ -358,7 +387,11 @@ function renderAvailableChars() {
     CHARS.forEach(name => {
         const card = document.createElement("div");
         card.className = "card";
-        card.innerHTML = `<b>${name}</b>`;
+        if (CHARACTER_IMAGES[name]) {
+            card.classList.add("character-card");
+            card.style.setProperty("--card-bg", `url('${CHARACTER_IMAGES[name]}')`);
+        }
+        card.innerHTML = `<div class="card-content"><b>${name}</b></div>`;
         card.onclick = () => {
             // 選んだキャラの名前を、さっきメモした activeSlotIndex の位置に入れる
             partySlots[activeSlotIndex] = name;
