@@ -57,6 +57,7 @@ void SomethingIrreplaceable::onKill(Character* character, std::vector<Enemy*>& e
             buff.sourceId = id;
             buff.durationType = DURATION_TYPE_OWN_TURN;  
         character->addBuff(buff);
+        
 
         printf("[%s] 与ダメージ +%.0f%% (自ターン終了まで)\n",
         name.c_str(), getDmgBoost() * 100.0f);

@@ -562,11 +562,12 @@ function renderStatusPreview(state){
             <div>防御力: ${c.def} + ${c.addedDefNotGame}</div>
             <div>速度: ${c.spd} + ${c.addedSpdNotGame}</div>
 
-            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">基礎ステータス％</div>
-            <div>HP%: ${c.hpBoost.toFixed(1)}%</div>
-            <div>攻撃力%: ${c.atkBoost.toFixed(1)}%</div>
-            <div>防御力%: ${c.defBoost.toFixed(1)}%</div>
-            <div>速度%: ${c.spdBoost.toFixed(1)}%</div>
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">ステータス加算・バフ</div>
+            <div>HPバフ: ${c.hpBoost.toFixed(1)}% | 固定値: ${c.hpValue}</div>
+            <div>攻撃力バフ: ${c.atkBoost.toFixed(1)}% | 固定値: ${c.atkValue}</div>
+            <div>防御力バフ: ${c.defBoost.toFixed(1)}% | 固定値: ${c.defValue}</div>
+            <div>速度バフ: ${c.spdBoost.toFixed(1)}% | 固定値: ${c.spdValue}</div>
+            <div>治癒量バフ: ${c.healingBoost.toFixed(1)}%</div>
             
             <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">アドバンスステータス</div>
             <div>会心率: ${c.critRate.toFixed(1)}%</div>
@@ -594,12 +595,7 @@ function renderStatusPreview(state){
             <div>風属性耐性貫通: ${c.wind_RES_PEN.toFixed(1)}%</div>
             <div>量子属性耐性貫通: ${c.quantum_RES_PEN.toFixed(1)}%</div>
             <div>虚数属性耐性貫通: ${c.imaginary_RES_PEN.toFixed(1)}%</div>
-            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">ステータス加算・バフ</div>
-            <div>HPバフ: ${c.hpBoost.toFixed(1)}% | 固定値: ${c.hpValue}</div>
-            <div>攻撃力バフ: ${c.atkBoost.toFixed(1)}% | 固定値: ${c.atkValue}</div>
-            <div>防御力バフ: ${c.defBoost.toFixed(1)}% | 固定値: ${c.defValue}</div>
-            <div>速度バフ: ${c.spdBoost.toFixed(1)}% | 固定値: ${c.spdValue}</div>
-            <div>治癒量バフ: ${c.healingBoost.toFixed(1)}%</div>
+
             <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">追加ダメージ関連</div>
             <div>与ダメージバフ(通常): ${c.basic_DMG_Boost.toFixed(1)}%</div>
             <div>与ダメージバフ(スキル): ${c.skill_DMG_Boost.toFixed(1)}%</div>
@@ -658,11 +654,12 @@ function renderStatusPreviewOnBattle(state){
             <div>防御力: ${c.realDef} (${c.def} + ${c.addedDefGame})</div>
             <div>速度: ${c.realSpd} (${c.spd} + ${c.addedSpdGame})</div>
 
-            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">基礎ステータス％</div>
-            <div>HP%: ${c.hpBoost.toFixed(1)}%</div>
-            <div>攻撃力%: ${c.atkBoost.toFixed(1)}%</div>
-            <div>防御力%: ${c.defBoost.toFixed(1)}%</div>
-            <div>速度%: ${c.spdBoost.toFixed(1)}%</div>
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">ステータス加算・バフ</div>
+            <div>HPバフ: ${c.hpBoost.toFixed(1)}% | 固定値: ${c.hpValue}</div>
+            <div>攻撃力バフ: ${c.atkBoost.toFixed(1)}% | 固定値: ${c.atkValue}</div>
+            <div>防御力バフ: ${c.defBoost.toFixed(1)}% | 固定値: ${c.defValue}</div>
+            <div>速度バフ: ${c.spdBoost.toFixed(1)}% | 固定値: ${c.spdValue}</div>
+            <div>治癒量バフ: ${c.healingBoost.toFixed(1)}%</div>
             
             <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">アドバンスステータス</div>
             <div>会心率: ${c.critRate.toFixed(1)}%</div>
@@ -691,12 +688,7 @@ function renderStatusPreviewOnBattle(state){
             <div>量子属性耐性貫通: ${c.quantum_RES_PEN.toFixed(1)}%</div>
             <div>虚数属性耐性貫通: ${c.imaginary_RES_PEN.toFixed(1)}%</div>
 
-            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">ステータス加算・バフ</div>
-            <div>HPバフ: ${c.hpBoost.toFixed(1)}% | 固定値: ${c.hpValue}</div>
-            <div>攻撃力バフ: ${c.atkBoost.toFixed(1)}% | 固定値: ${c.atkValue}</div>
-            <div>防御力バフ: ${c.defBoost.toFixed(1)}% | 固定値: ${c.defValue}</div>
-            <div>速度バフ: ${c.spdBoost.toFixed(1)}% | 固定値: ${c.spdValue}</div>
-            <div>治癒量バフ: ${c.healingBoost.toFixed(1)}%</div>
+
             <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">追加ダメージ関連</div>
             <div>与ダメージバフ(通常): ${c.basic_DMG_Boost.toFixed(1)}%</div>
             <div>与ダメージバフ(スキル): ${c.skill_DMG_Boost.toFixed(1)}%</div>
