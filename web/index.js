@@ -4902,7 +4902,7 @@ function assignWasmExports(wasmExports) {
   assert(typeof wasmExports['memory'] != 'undefined', 'missing Wasm export: memory');
   assert(typeof wasmExports['__indirect_function_table'] != 'undefined', 'missing Wasm export: __indirect_function_table');
   _getCharacterIndex = Module['_getCharacterIndex'] = createExportWrapper('getCharacterIndex', wasmExports['getCharacterIndex'], 1);
-  _initBattle = Module['_initBattle'] = createExportWrapper('initBattle', wasmExports['initBattle'], 4);
+  _initBattle = Module['_initBattle'] = createExportWrapper('initBattle', wasmExports['initBattle'], 6);
   _status_CalcAgain = Module['_status_CalcAgain'] = createExportWrapper('status_CalcAgain', wasmExports['status_CalcAgain'], 1);
   _getBattleState = Module['_getBattleState'] = createExportWrapper('getBattleState', wasmExports['getBattleState'], 0);
   _startBattleLoop = Module['_startBattleLoop'] = createExportWrapper('startBattleLoop', wasmExports['startBattleLoop'], 0);

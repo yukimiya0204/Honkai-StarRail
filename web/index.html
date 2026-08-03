@@ -207,6 +207,9 @@
         <!-- JSで4つのスロットを生成します -->
     </div>
 
+    <h3>光円錐スロット</h3>
+    <div class="card-row" id="lightcone-slots"></div>
+
     <h3>キャラクターを選択</h3>
     <div class="card-row" id="available-chars"></div>
 
@@ -373,6 +376,7 @@ window.Module.onRuntimeInitialized =     function() {
     
     // ★buildCharList(); をこれに変更
     renderPartySlots();//キャラクターを編成する4つの枠を作る
+    renderLightconeSlots();//光円錐スロットを作る
     renderAvailableChars();
     renderAvailableLightcones();
     renderEnemySlots();//戦う敵のリストを作る
@@ -419,6 +423,7 @@ function renderPartySlots() {
         card.onclick = () => {
             activeSlotIndex = index;
             renderPartySlots();
+            renderLightconeSlots();
             renderAvailableChars();
             renderAvailableLightcones();
         };
@@ -428,6 +433,38 @@ function renderPartySlots() {
     if (activeSlotText) {
         activeSlotText.textContent = `選択中のスロット: ${activeSlotIndex + 1}`;
     }
+}
+
+function renderLightconeSlots() {
+    const div = document.getElementById("lightcone-slots");
+    if (!div) return;
+    div.innerHTML = "";
+
+    partySlots.forEach((charName, index) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        const lightcone = lightconeSlots[index] ? LIGHTCONES.find(lc => lc.classkey === lightconeSlots[index] || lc.name === lightconeSlots[index]) : null;
+        const lightconeLabel = lightcone ? getLightconeLabel(lightcone) : "光円錐未選択";
+        const title = charName ? charName : "空き";
+        card.innerHTML = `<div class="card-content"><b>${title}</b><div style="font-size: 0.85em; color: #ccc; margin-top: 6px;">${lightconeLabel}</div></div>`;
+
+        if (index === activeSlotIndex) {
+            card.classList.add("selected");
+        }
+
+        if (!charName) {
+            card.style.opacity = "0.45";
+            card.style.cursor = "not-allowed";
+        } else {
+            card.onclick = () => {
+                activeSlotIndex = index;
+                renderPartySlots();
+                renderLightconeSlots();
+                renderAvailableLightcones();
+            };
+        }
+        div.appendChild(card);
+    });
 }
 
 
@@ -477,6 +514,15 @@ function renderAvailableLightcones() {
         loading.className = "card";
         loading.innerHTML = `<div class="card-content"><b>読み込み中...</b></div>`;
         div.appendChild(loading);
+        return;
+    }
+
+    if (!partySlots[activeSlotIndex]) {
+        const empty = document.createElement("div");
+        empty.className = "card";
+        empty.style.backgroundColor = "#333";
+        empty.innerHTML = `<div class="card-content"><b>キャラクターを選択したスロットをクリックしてから光円錐を選択してください</b></div>`;
+        div.appendChild(empty);
         return;
     }
 
