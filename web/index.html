@@ -34,17 +34,19 @@
             position: relative;
             overflow: hidden;
         }
-        .card.character-card {
+        .card.character-card,
+        .card.enemy-card {
             background: rgba(42, 42, 74, 0.9);
         }
-        .card.character-card::before {
+        .card.character-card::before,
+        .card.enemy-card::before {
             content: "";
             position: absolute;
             inset: 0;
             background-image: var(--card-bg, none);
             background-size: cover;
             background-position: center;
-            opacity: var(--card-bg-opacity, 0.3);/*キャラクター選択のカードの画像の背景透明度調整パラメータ*/
+            opacity: var(--card-bg-opacity, 0.3);
             filter: brightness(0.75);
             pointer-events: none;
         }
@@ -304,13 +306,21 @@ let activeSlotIndex = 0;//現在どのスロットをいじっているか
 let enemySlots = [null, null, null, null, null]; // 敵用スロット（5枠）
 let activeEnemySlotIndex = 0; // 現在選択中の敵スロット
 
-
+//======画像の差し込み=====
 const CHARS  = ["Himeko", "Seele"];//ゲームで使えるキャラクター
 const ENEMIES = ["AutomatonBeetle", "AutomatonSpider", "AutomatonHound", "SilvermaneSoldier"];//ゲームで使える敵
 const CHARACTER_IMAGES = {
-    Himeko: "images/himeko.png",
-    Seele: "images/seele.png"
+    Himeko: "images/characterimages/himeko.png",
+    Seele: "images/characterimages/seele.png"
 };
+const ENEMY_IMAGES = {
+    AutomatonBeetle: "images/enemyimages/automaton_beetle.png",
+    AutomatonSpider: "images/enemyimages/automaton_spider.png",
+    AutomatonHound: "images/enemyimages/automaton_hound.png",
+    SilvermaneSoldier: "images/enemyimages/silvermane_soldier.png"
+};
+const CHARACTER_CARD_BG_OPACITY = 0.18;
+const ENEMY_CARD_BG_OPACITY = 0.18;
 // === ここから修正 ===
 // 既存のModuleがあれば維持し、なければ空のオブジェクトを作成
 window.Module = window.Module || {};//javascriptからC言語を操作するための橋
@@ -351,6 +361,7 @@ function renderPartySlots() {
         if (charName && CHARACTER_IMAGES[charName]) {
             card.classList.add("character-card");
             card.style.setProperty("--card-bg", `url('${CHARACTER_IMAGES[charName]}')`);
+            card.style.setProperty("--card-bg-opacity", CHARACTER_CARD_BG_OPACITY);
         }
 
         //カードの中身に名前を入れる
@@ -390,6 +401,7 @@ function renderAvailableChars() {
         if (CHARACTER_IMAGES[name]) {
             card.classList.add("character-card");
             card.style.setProperty("--card-bg", `url('${CHARACTER_IMAGES[name]}')`);
+            card.style.setProperty("--card-bg-opacity", CHARACTER_CARD_BG_OPACITY);
         }
         card.innerHTML = `<div class="card-content"><b>${name}</b></div>`;
         card.onclick = () => {
@@ -415,7 +427,12 @@ function renderEnemySlots() {
     enemySlots.forEach((enemyName, index) => {
         const card = document.createElement("div");
         card.className = "card";
-        card.innerHTML = `<b>${enemyName || "空き"}</b>`;
+        if (enemyName && ENEMY_IMAGES[enemyName]) {
+            card.classList.add("enemy-card");
+            card.style.setProperty("--card-bg", `url('${ENEMY_IMAGES[enemyName]}')`);
+            card.style.setProperty("--card-bg-opacity", ENEMY_CARD_BG_OPACITY);
+        }
+        card.innerHTML = `<div class="card-content"><b>${enemyName || "空き"}</b></div>`;
         card.onclick = () => {
             activeEnemySlotIndex = index;
             showScreen("enemy-selection-modal"); // 敵選択用モーダルへ
@@ -446,7 +463,12 @@ function renderAvailableEnemies() {
     ENEMIES.forEach(name => {
         const card = document.createElement("div");
         card.className = "card";
-        card.innerHTML = `<b>${name}</b>`;
+        if (ENEMY_IMAGES[name]) {
+            card.classList.add("enemy-card");
+            card.style.setProperty("--card-bg", `url('${ENEMY_IMAGES[name]}')`);
+            card.style.setProperty("--card-bg-opacity", ENEMY_CARD_BG_OPACITY);
+        }
+        card.innerHTML = `<div class="card-content"><b>${name}</b></div>`;
         card.onclick = () => {
             enemySlots[activeEnemySlotIndex] = name;
             renderEnemySlots();
