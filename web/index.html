@@ -191,6 +191,36 @@
             border-bottom: 1px solid #444;
         }
 
+        #screen-char {
+            position: relative;
+        }
+
+        .selection-panel {
+            position: absolute;
+            top: 180px;
+            left: 0;
+            right: 0;
+            z-index: 20;
+            background: rgba(10, 10, 30, 0.98);
+            border: 1px solid #444;
+            border-radius: 14px;
+            padding: 18px;
+            margin: 0 auto;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+            max-height: calc(100vh - 240px);
+            overflow-y: auto;
+        }
+        .selection-panel.hidden {
+            display: none;
+        }
+        .selection-panel h3 {
+            margin-top: 0;
+            margin-bottom: 14px;
+            color: #e0b84a;
+        }
+        .selection-panel .btn-row {
+            justify-content: flex-start;
+        }
 
     </style>
 </head>
@@ -208,16 +238,16 @@
     </div>
 
     <div style="margin: 10px 0 16px; color: #bbb;">
-        まず4つのスロットのうち1つを選択し、下のキャラクター一覧から1体を割り当ててください。
-    </div>
+            まず4つのスロットのうち1つを選択し、キャラクター一覧を表示してその中から1体を選んでください。
+        </div>
 
-    <h3>キャラクターを選択</h3>
-    <div class="card-row" id="available-chars"></div>
-
-    <h3>光円錐スロット</h3>
-    <div class="card-row" id="lightcone-slots"></div>
-
-    <h3>光円錐を選択</h3>
+        <div id="char-selection-panel" class="selection-panel hidden">
+            <h3>キャラクターを選択</h3>
+            <div class="card-row" id="available-chars"></div>
+            <div class="btn-row">
+                <button class="btn-blue" onclick="closeCharacterSelection()">戻る</button>
+            </div>
+        </div>
     <div class="card-row" id="available-lightcones"></div>
 
     <div class="btn-row">
@@ -315,6 +345,7 @@ let partySlots = [null, null, null, null];//パーティのスロット
 let activeSlotIndex = 0;//現在どのスロットをいじっているか
 let enemySlots = [null, null, null, null, null]; // 敵用スロット（5枠）
 let activeEnemySlotIndex = 0; // 現在選択中の敵スロット
+let isCharacterSelectionOpen = false;
 
 //======画像の差し込み=====
 const CHARS  = ["Himeko", "Seele"];//ゲームで使えるキャラクター
@@ -418,11 +449,7 @@ function renderPartySlots() {
         }
 
         card.onclick = () => {
-            activeSlotIndex = index;
-            renderPartySlots();
-            renderLightconeSlots();
-            renderAvailableChars();
-            renderAvailableLightcones();
+            openCharacterSelection(index);
         };
         div.appendChild(card);
     });
@@ -465,6 +492,26 @@ function renderLightconeSlots() {
 }
 
 
+function openCharacterSelection(index) {
+    activeSlotIndex = index;
+    isCharacterSelectionOpen = true;
+    renderPartySlots();
+    renderLightconeSlots();
+    renderAvailableChars();
+    renderAvailableLightcones();
+    const panel = document.getElementById("char-selection-panel");
+    if (panel) panel.classList.remove("hidden");
+}
+
+function closeCharacterSelection() {
+    isCharacterSelectionOpen = false;
+    const panel = document.getElementById("char-selection-panel");
+    if (panel) panel.classList.add("hidden");
+    renderPartySlots();
+    renderLightconeSlots();
+    renderAvailableLightcones();
+}
+
 function renderAvailableChars() {
     const div = document.getElementById("available-chars");
     div.innerHTML = "";
@@ -475,13 +522,12 @@ function renderAvailableChars() {
     infoCard.innerHTML = `<div class="card-content"><b>スロット ${activeSlotIndex + 1} を選択中</b><div style="font-size:0.85em; color:#ccc; margin-top:6px;">選択した枠に割り当てるキャラクターを下から選んでください。</div></div>`;
     div.appendChild(infoCard);
 
-    // ★追加：空きにするボタン
     const emptyCard = document.createElement("div");
     emptyCard.className = "card";
-    emptyCard.style.backgroundColor = "#555"; // 区別しやすくする
+    emptyCard.style.backgroundColor = "#555";
     emptyCard.innerHTML = `<b>空にする</b>`;
     emptyCard.onclick = () => {
-        partySlots[activeSlotIndex] = null; // スロットをnullに戻す
+        partySlots[activeSlotIndex] = null;
         renderPartySlots();
     };
     div.appendChild(emptyCard);
