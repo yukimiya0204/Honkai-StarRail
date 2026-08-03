@@ -17,6 +17,8 @@ public:
         const std::vector<std::string>& names
     );
 
+    static LightCone* createLightConeByKey(const std::string& key);
+
     static Enemy* createEnemy(const std::string& name);
     
     static std::vector<Enemy*> createEnemyParty(

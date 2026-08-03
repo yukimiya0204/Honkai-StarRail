@@ -32,7 +32,7 @@ int getCharacterIndex(Character* c){
 }
 
 EMSCRIPTEN_KEEPALIVE
-void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCount){
+void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCount, char** lightconeNames, int lightconeCount){
     CharacterFactory::destroyParty(party);
     party.clear();
     for(auto& e : enemies) delete e;
@@ -42,11 +42,19 @@ void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCou
     std::vector<std::string> cNames;
     for(int i = 0; i < charCount; i++) cNames.push_back(std::string(charNames[i]));
     
-
     std::vector<std::string> eNames;
     for(int i = 0; i < enemyCount ; i++) eNames.push_back(std::string(enemyNames[i]));
 
+    std::vector<std::string> lcKeys;
+    for(int i = 0; i < lightconeCount; i++) lcKeys.push_back(std::string(lightconeNames[i]));
+
     party = CharacterFactory::createParty(cNames);
+    for(int i = 0; i < (int)party.size(); i++){
+        if(i < (int)lcKeys.size() && !lcKeys[i].empty()){
+            LightCone* lc = CharacterFactory::createLightConeByKey(lcKeys[i]);
+            if(lc != nullptr) party[i]->equipLightCone(lc);
+        }
+    }
     for(auto& c : party) printf("id : %d\n", c->id);
     enemies = CharacterFactory::createEnemyParty(eNames);
 

@@ -200,9 +200,19 @@
 <!-- ===== 画面1：キャラ選択 ===== -->
 <div id="screen-char" class="screen active">
     <h3>パーティ編成 (最大4人)</h3>
+    <div id="active-slot-indicator" class="status-bar" style="margin-bottom: 12px;">
+        <span id="active-slot-text">選択中のスロット: 1</span>
+    </div>
     <div class="card-row" id="party-slots">
         <!-- JSで4つのスロットを生成します -->
     </div>
+
+    <h3>キャラクターを選択</h3>
+    <div class="card-row" id="available-chars"></div>
+
+    <h3>光円錐を選択</h3>
+    <div class="card-row" id="available-lightcones"></div>
+
     <div class="btn-row">
         <button class="btn-gold" onclick="goToEnemySelect()">次へ →</button>
     </div>
@@ -321,6 +331,36 @@ const ENEMY_IMAGES = {
 };
 const CHARACTER_CARD_BG_OPACITY = 0.18;
 const ENEMY_CARD_BG_OPACITY = 0.18;
+const LIGHTCONES = [];
+let lightconeSlots = [null, null, null, null];
+let lightconesLoaded = false;
+
+function getLightconeLabel(lc) {
+    return lc.name ? lc.name : lc.classkey ? lc.classkey : "不明";
+}
+
+async function loadLightcones() {
+    try {
+        const response = await fetch("../loader/data/lightcones.json");
+        if (!response.ok) throw new Error(`lightcones.json の読み込みに失敗しました: ${response.status}`);
+        const data = await response.json();
+        LIGHTCONES.length = 0;
+        for (const item of data.lightcones || []) {
+            LIGHTCONES.push({
+                owner: item.owner || "",
+                name: item.name || "",
+                classkey: item.classkey || "",
+                rank: item.rank || 1,
+                level: item.level || 80
+            });
+        }
+        lightconesLoaded = true;
+        renderAvailableLightcones();
+    } catch (err) {
+        console.error(err);
+    }
+}
+
 // === ここから修正 ===
 // 既存のModuleがあれば維持し、なければ空のオブジェクトを作成
 window.Module = window.Module || {};//javascriptからC言語を操作するための橋
@@ -333,7 +373,10 @@ window.Module.onRuntimeInitialized =     function() {
     
     // ★buildCharList(); をこれに変更
     renderPartySlots();//キャラクターを編成する4つの枠を作る
+    renderAvailableChars();
+    renderAvailableLightcones();
     renderEnemySlots();//戦う敵のリストを作る
+    loadLightcones();
 };
 
 window.Module.print = function(text) {
@@ -364,18 +407,27 @@ function renderPartySlots() {
             card.style.setProperty("--card-bg-opacity", CHARACTER_CARD_BG_OPACITY);
         }
 
-        //カードの中身に名前を入れる
-        card.innerHTML = `<div class="card-content"><b>${charName || "空き"}</b></div>`;
+        const lightconeName = lightconeSlots[index] ? LIGHTCONES.find(lc => lc.classkey === lightconeSlots[index] || lc.name === lightconeSlots[index]) : null;
+        const lightconeText = lightconeName ? getLightconeLabel(lightconeName) : "光円錐未選択";
 
+        card.innerHTML = `<div class="card-content"><b>${charName || "空き"}</b><div style="font-size: 0.85em; color: #ccc; margin-top: 6px;">${lightconeText}</div></div>`;
 
-    //クリックされたときに何番目のカードをいじっているか、また操作できるキャラを画面に出す。
+        if (index === activeSlotIndex) {
+            card.classList.add("selected");
+        }
+
         card.onclick = () => {
             activeSlotIndex = index;
-            showScreen("char-selection-modal");
+            renderPartySlots();
             renderAvailableChars();
+            renderAvailableLightcones();
         };
         div.appendChild(card);
     });
+    const activeSlotText = document.getElementById("active-slot-text");
+    if (activeSlotText) {
+        activeSlotText.textContent = `選択中のスロット: ${activeSlotIndex + 1}`;
+    }
 }
 
 
@@ -403,12 +455,61 @@ function renderAvailableChars() {
             card.style.setProperty("--card-bg", `url('${CHARACTER_IMAGES[name]}')`);
             card.style.setProperty("--card-bg-opacity", CHARACTER_CARD_BG_OPACITY);
         }
+        if (partySlots[activeSlotIndex] === name) {
+            card.classList.add("selected");
+        }
         card.innerHTML = `<div class="card-content"><b>${name}</b></div>`;
         card.onclick = () => {
-            // 選んだキャラの名前を、さっきメモした activeSlotIndex の位置に入れる
             partySlots[activeSlotIndex] = name;
-            showScreen("screen-char");
             renderPartySlots();
+            renderAvailableChars();
+        };
+        div.appendChild(card);
+    });
+}
+
+function renderAvailableLightcones() {
+    const div = document.getElementById("available-lightcones");
+    if (!div) return;
+    div.innerHTML = "";
+    if (!lightconesLoaded) {
+        const loading = document.createElement("div");
+        loading.className = "card";
+        loading.innerHTML = `<div class="card-content"><b>読み込み中...</b></div>`;
+        div.appendChild(loading);
+        return;
+    }
+
+    const emptyCard = document.createElement("div");
+    emptyCard.className = "card";
+    emptyCard.innerHTML = `<div class="card-content"><b>光円錐なし</b></div>`;
+    if (!lightconeSlots[activeSlotIndex]) {
+        emptyCard.classList.add("selected");
+    }
+    emptyCard.onclick = () => {
+        lightconeSlots[activeSlotIndex] = null;
+        renderPartySlots();
+        renderAvailableLightcones();
+    };
+    div.appendChild(emptyCard);
+
+    LIGHTCONES.forEach(lc => {
+        const card = document.createElement("div");
+        card.className = "card";
+        if (lc.classkey && ENEMY_IMAGES[lc.classkey]) {
+            card.classList.add("enemy-card");
+            card.style.setProperty("--card-bg", `url('${ENEMY_IMAGES[lc.classkey]}')`);
+            card.style.setProperty("--card-bg-opacity", ENEMY_CARD_BG_OPACITY);
+        }
+        const lightconeKey = lc.classkey || lc.name;
+        if (lightconeSlots[activeSlotIndex] === lightconeKey) {
+            card.classList.add("selected");
+        }
+        card.innerHTML = `<div class="card-content"><b>${getLightconeLabel(lc)}</b><div style="font-size: 0.85em; color: #ccc; margin-top: 6px;">${lc.classkey || "classkeyなし"}</div></div>`;
+        card.onclick = () => {
+            lightconeSlots[activeSlotIndex] = lightconeKey;
+            renderPartySlots();
+            renderAvailableLightcones();
         };
         div.appendChild(card);
     });
@@ -551,10 +652,15 @@ function goToStatusConfirm(){
     // 1. スロットから選択中（null以外）のリストを作成
     const selectedChars = partySlots.filter(name => name !== null);
     const selectedEnemies = enemySlots.filter(name => name !== null);
+    const selectedLightcones = partySlots.reduce((acc, name, idx) => {
+        if (name !== null) acc.push(lightconeSlots[idx] || "");
+        return acc;
+    }, []);
 
         // ★ ここでログを出して確認！
     console.log("選択された味方:", selectedChars);
     console.log("選択された敵:", selectedEnemies);
+    console.log("選択された光円錐:", selectedLightcones);
     
    if (selectedChars.length === 0 || selectedEnemies.length === 0) {
         alert("味方と敵をそれぞれ選択してください。");
@@ -579,12 +685,14 @@ function goToStatusConfirm(){
 
     const charData = prepareWasmData(selectedChars);
     const enemyData = prepareWasmData(selectedEnemies);
+    const lightconeData = prepareWasmData(selectedLightcones);
 
     // 3. C++呼び出し
     try {
         Module._initBattle(
             charData.arrayPtr, charData.count, 
-            enemyData.arrayPtr, enemyData.count
+            enemyData.arrayPtr, enemyData.count,
+            lightconeData.arrayPtr, lightconeData.count
         );
     } catch (e) {
         console.error("C++エラー:", e);
@@ -594,6 +702,8 @@ function goToStatusConfirm(){
         Module._free(charData.arrayPtr);
         enemyData.ptrs.forEach(p => Module._free(p));
         Module._free(enemyData.arrayPtr);
+        lightconeData.ptrs.forEach(p => Module._free(p));
+        Module._free(lightconeData.arrayPtr);
     }
 
     Module._status_CalcAgain(false);
