@@ -557,21 +557,20 @@ void Enemy::removeBuffEffect(const BuffEntry& buff){
     }
 }
 //同じバフを上書きする
-void Enemy::removeBuffByBuffId(BuffId buffid, Unit_ID sourceId){
-
-    // 同じtypeかつ同じsourceIdのバフだけ効果を除去
+void Enemy::removeBuffByBuffId(BuffId buffid){
+    // 同じbuffIdのバフだけ効果を除去
     for(auto& buff : buffs){
-        if(buff.buffId == buffid && buff.sourceId == sourceId){
+        if(buff.buffId == buffid){
             removeBuffEffect(buff);
         }
     }
     printf("[removeBuffByBuffId]\n");
 
-    // 同じtypeかつ同じsourceIdのバフだけ削除
+    // 同じbuffIdのバフだけ削除
     buffs.erase(
         std::remove_if(buffs.begin(), buffs.end(),
-            [buffid, sourceId](const BuffEntry& b){
-                return b.buffId == buffid && b.sourceId == sourceId;
+            [buffid](const BuffEntry& b){
+                return b.buffId == buffid;
             }),
         buffs.end()
     );

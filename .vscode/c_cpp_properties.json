@@ -1,0 +1,18 @@
+{
+  "configurations": [
+    {
+      "name": "Emscripten",
+      "compilerPath": "C:/Users/yukiy/AppData/Local/Programs/Microsoft VS Code/emsdk/upstream/emscripten/emcc.bat",
+      "intelliSenseMode": "windows-clang-x64",
+      "cppStandard": "c++17",
+      "compileCommands": "${workspaceFolder}/.tmp/compile_commands.json",
+      "browse": {
+        "path": [
+          "${workspaceFolder}"
+        ],
+        "limitSymbolsToIncludedHeaders": false
+      }
+    }
+  ],
+  "version": 4
+}

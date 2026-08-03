@@ -58,7 +58,7 @@ public:
     void tickBuffsOwnTurn();
     void applyBuffEffect(const BuffEntry& buff);
     void removeBuffEffect(const BuffEntry& buff);
-    void removeBuffByBuffId(BuffId buffid, Unit_ID sourceid);
+    void removeBuffByBuffId(BuffId buffid);
     void tickDebuffs(const BattleContext& ctx);
     bool isFrozen() const;
     bool isImprisoned() const;

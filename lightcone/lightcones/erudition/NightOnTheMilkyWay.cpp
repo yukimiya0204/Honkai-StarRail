@@ -66,7 +66,7 @@ void NightOnTheMilkyWay::onBreakEff(Character* character, std::vector<Enemy*>& e
             buff.durationType = DURATION_TYPE_TURN;
 
             // 同じ光円錐からの同じバフだけ上書き
-            character->removeBuffByBuffId(buff.buffId, buff.sourceId);
+            character->removeBuffByBuffId(buff.buffId);
             character->addBuff(buff);
             character->applyBuffEffect(buff);
 }

@@ -481,23 +481,22 @@ void Character::removeBuffEffect(const BuffEntry& buff){
 
 
 //バフ・デバフのidだけで識別する
-void Character::removeBuffByBuffId(BuffId buffid, Unit_ID sourceId){
-     // 同じtypeかつ同じsourceIdのバフだけ効果を除去
+void Character::removeBuffByBuffId(BuffId buffid){
+    // 同じbuffIdのバフだけ効果を除去
     for(auto& buff : buffs){
-        if(buff.buffId == buffid && buff.sourceId == sourceId){
+        if(buff.buffId == buffid){
             removeBuffEffect(buff);
         }
     }
 
-    // 同じtypeかつ同じsourceIdのバフだけ削除
+    // 同じbuffIdのバフだけ削除
     buffs.erase(
         std::remove_if(buffs.begin(), buffs.end(),
-            [buffid, sourceId](const BuffEntry& b){
-                return b.buffId == buffid && b.sourceId == sourceId;
+            [buffid](const BuffEntry& b){
+                return b.buffId == buffid;
             }),
         buffs.end()
     );
-
 }
 
 

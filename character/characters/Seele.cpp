@@ -110,7 +110,7 @@ void Seele::isZouhukuBuff(){
         buff.sourceId   = id;
         buff.durationType   = DURATION_TYPE_TURN;
         
-        removeBuffByBuffId(buff.buffId, buff.sourceId);
+        removeBuffByBuffId(buff.buffId);
         addBuff(buff);
         applyBuffEffect(buff);
     }
@@ -132,7 +132,7 @@ void Seele::addSpeedBoostBySkill(){
         buff.durationType = DURATION_TYPE_TURN;
 
         // 同じ光円錐からの同じバフだけ上書き
-    removeBuffByBuffId(buff.buffId, buff.sourceId);
+    removeBuffByBuffId(buff.buffId);
     addBuff(buff);
     applyBuffEffect(buff);            
 }
@@ -150,7 +150,7 @@ void Seele::isGiftTrajectory()  {
         buff.durationType = DURATION_TYPE_TURN;
 
         // 同じ光円錐からの同じバフだけ上書き
-        removeBuffByBuffId(buff.buffId, buff.sourceId);
+        removeBuffByBuffId(buff.buffId);
         addBuff(buff);
         applyBuffEffect(buff);
     }

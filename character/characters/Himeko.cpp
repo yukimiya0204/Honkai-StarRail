@@ -102,7 +102,7 @@ void Himeko::HimekoAdditional1(Enemy& target){
         buff.stack   = 0;
         buff.durationType = DURATION_TYPE_TURN;
     
-        target.removeBuffByBuffId(buff.buffId, buff.sourceId);
+        target.removeBuffByBuffId(buff.buffId);
         printf("[HimekoAdditional1]\n");
         target.addBuff(buff);
     }
@@ -128,7 +128,7 @@ void Himeko::applyAdditional3Boost(){
     if(!AdditionalAbility3_isOn || !isHpAbove80()) {
         for(size_t i = 0; i < this->buffs.size(); i++){
             if(buffs[i].buffId == BUFFID_HIMEKO_ADDITIONAL3){
-                removeBuffByBuffId(BUFFID_HIMEKO_ADDITIONAL3, this->id);
+                removeBuffByBuffId(BUFFID_HIMEKO_ADDITIONAL3);
             }
         }
         return;
@@ -144,7 +144,7 @@ void Himeko::applyAdditional3Boost(){
         buff.duration   = -1;
         buff.stack      = 0;
         buff.durationType = DURATION_TYPE_FOREVER;
-    removeBuffByBuffId(buff.buffId, buff.sourceId);
+    removeBuffByBuffId(buff.buffId);
     addBuff(buff);
     applyBuffEffect(buff);
 

@@ -1,0 +1,7 @@
+[
+  {
+    "directory": "C:/game/Honkai-StarRail",
+    "command": "emcc -std=c++17 -c web_api.cpp -o .tmp/web_api.o",
+    "file": "C:/game/Honkai-StarRail/web_api.cpp"
+  }
+]

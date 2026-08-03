@@ -57,7 +57,7 @@ public:
     
     // Character.h
     //void removeBuffByTypeAndSource(BuffType type, Unit_ID sourceId);
-    void removeBuffByBuffId(BuffId buffid, Unit_ID sourceId);
+    void removeBuffByBuffId(BuffId buffid);
     //デバック
     void printStatus();
     void printfBuffs();
