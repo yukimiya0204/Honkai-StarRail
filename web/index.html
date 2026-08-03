@@ -248,7 +248,13 @@
                 <button class="btn-blue" onclick="closeCharacterSelection()">戻る</button>
             </div>
         </div>
-    <div class="card-row" id="available-lightcones"></div>
+        <div id="lightcone-selection-panel" class="selection-panel hidden">
+            <h3>光円錐を選択</h3>
+            <div class="card-row" id="available-lightcones"></div>
+            <div class="btn-row">
+                <button class="btn-blue" onclick="closeLightconeSelection()">戻る</button>
+            </div>
+        </div>
 
     <div class="btn-row">
         <button class="btn-gold" onclick="goToEnemySelect()">次へ →</button>
@@ -481,20 +487,40 @@ function renderLightconeSlots() {
             card.style.cursor = "not-allowed";
         } else {
             card.onclick = () => {
-                activeSlotIndex = index;
-                renderPartySlots();
-                renderLightconeSlots();
-                renderAvailableLightcones();
+                openLightconeSelection(index);
             };
         }
         div.appendChild(card);
     });
 }
 
+function openLightconeSelection(index) {
+    activeSlotIndex = index;
+    isLightconeSelectionOpen = true;
+    isCharacterSelectionOpen = false;
+    const charPanel = document.getElementById("char-selection-panel");
+    if (charPanel) charPanel.classList.add("hidden");
+    renderPartySlots();
+    renderLightconeSlots();
+    renderAvailableLightcones();
+    const panel = document.getElementById("lightcone-selection-panel");
+    if (panel) panel.classList.remove("hidden");
+}
+
+function closeLightconeSelection() {
+    isLightconeSelectionOpen = false;
+    const panel = document.getElementById("lightcone-selection-panel");
+    if (panel) panel.classList.add("hidden");
+    renderPartySlots();
+    renderLightconeSlots();
+}
 
 function openCharacterSelection(index) {
     activeSlotIndex = index;
     isCharacterSelectionOpen = true;
+    isLightconeSelectionOpen = false;
+    const lightconePanel = document.getElementById("lightcone-selection-panel");
+    if (lightconePanel) lightconePanel.classList.add("hidden");
     renderPartySlots();
     renderLightconeSlots();
     renderAvailableChars();
@@ -529,6 +555,7 @@ function renderAvailableChars() {
     emptyCard.onclick = () => {
         partySlots[activeSlotIndex] = null;
         renderPartySlots();
+        closeCharacterSelection();
     };
     div.appendChild(emptyCard);
     //2. CHARSリストからキャラボタンを生成する 
@@ -547,7 +574,7 @@ function renderAvailableChars() {
         card.onclick = () => {
             partySlots[activeSlotIndex] = name;
             renderPartySlots();
-            renderAvailableChars();
+            closeCharacterSelection();
         };
         div.appendChild(card);
     });
@@ -584,6 +611,7 @@ function renderAvailableLightcones() {
         lightconeSlots[activeSlotIndex] = null;
         renderPartySlots();
         renderAvailableLightcones();
+        closeLightconeSelection();
     };
     div.appendChild(emptyCard);
 
@@ -604,6 +632,7 @@ function renderAvailableLightcones() {
             lightconeSlots[activeSlotIndex] = lightconeKey;
             renderPartySlots();
             renderAvailableLightcones();
+            closeLightconeSelection();
         };
         div.appendChild(card);
     });
