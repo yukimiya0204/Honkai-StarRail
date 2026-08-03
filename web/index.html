@@ -486,6 +486,16 @@ function renderLightconeSlots() {
         const lightcone = lightconeSlots[index] ? LIGHTCONES.find(lc => lc.classkey === lightconeSlots[index] || lc.name === lightconeSlots[index]) : null;
         const lightconeLabel = lightcone ? getLightconeLabel(lightcone) : "光円錐未選択";
         const title = charName ? charName : "空き";
+
+        if (lightcone) {
+            const imagePath = (lightcone.classkey && LIGHTCONE_IMAGES[lightcone.classkey]) || (lightcone.owner && CHARACTER_IMAGES[lightcone.owner]);
+            if (imagePath) {
+                card.classList.add("character-card");
+                card.style.setProperty("--card-bg", `url('${imagePath}')`);
+                card.style.setProperty("--card-bg-opacity", LIGHTCONE_CARD_BG_OPACITY);
+            }
+        }
+
         card.innerHTML = `<div class="card-content"><b>${title}</b><div style="font-size: 0.85em; color: #ccc; margin-top: 6px;">${lightconeLabel}</div></div>`;
 
         if (index === activeSlotIndex) {
