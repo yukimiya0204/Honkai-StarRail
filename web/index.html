@@ -237,8 +237,13 @@
         <!-- JSで4つのスロットを生成します -->
     </div>
 
+    <h3>光円錐装備</h3>
+    <div class="card-row" id="lightcone-slots">
+        <!-- JSで光円錐スロットを生成します -->
+    </div>
+
     <div style="margin: 10px 0 16px; color: #bbb;">
-            まず4つのスロットのうち1つを選択し、キャラクター一覧を表示してその中から1体を選んでください。
+            まず各スロットのキャラクターを選択し、続けてそのキャラクターに装備する光円錐を選択してください。
         </div>
 
         <div id="char-selection-panel" class="selection-panel hidden">
@@ -352,6 +357,7 @@ let activeSlotIndex = 0;//現在どのスロットをいじっているか
 let enemySlots = [null, null, null, null, null]; // 敵用スロット（5枠）
 let activeEnemySlotIndex = 0; // 現在選択中の敵スロット
 let isCharacterSelectionOpen = false;
+let isLightconeSelectionOpen = false;
 
 //======画像の差し込み=====
 const CHARS  = ["Himeko", "Seele"];//ゲームで使えるキャラクター
