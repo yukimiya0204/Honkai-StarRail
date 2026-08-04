@@ -52,6 +52,7 @@ public:
     void removeBuffEffect(const BuffEntry& buff);
     //デバフ管理
     void tickDebuffs(const BattleContext& ctx) ;   // DoT処理
+    void tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff) ;
     bool isFrozen()      const;
     bool isImprisoned()  const;
     

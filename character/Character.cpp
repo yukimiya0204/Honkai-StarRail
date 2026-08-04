@@ -504,11 +504,16 @@ void Character::removeBuffByBuffId(BuffId buffid){
 }
 
 
-
 //--------------------------
 //DoT処理 味方がうける処理
 //-------------------------
 void Character::tickDebuffs(const BattleContext& ctx) {
+    for(auto & buff : buffs){
+        if(buff.IsSkill){
+            tickSkillDebuffs(ctx, buff);
+            continue;
+        }
+    }
 
     for(auto& buff : buffs){
         switch(buff.type){
@@ -569,6 +574,23 @@ bool Character::isImprisoned() const {
         if(buff.type == DEBUFF_IMPRISMONMENT) return true;
     }
     return false;
+}
+
+void Character::tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff){
+
+    switch(buff.buffId){
+        case DEBUFFID_SILVERMANEGUNNER_BLEED:
+            Status* attackerstatus = ctx.getStatusById(buff.sourceId);
+            int dmg = SilvermaneGunnerSkillBleedDmg(attackerstatus, &status, buff.value);
+            takeDamage(dmg, ELEMENT_PHYSICAL);  
+            BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
+                dmg, false, "dot_burn");
+            printf("[スキル持続] %s に %d ダメージ (残り%dターン)\n",//デバック用
+               name.c_str(), dmg, buff.duration);
+            break;
+        default : break;
+    }
+    
 }
 
 void Character::equipLightCone(LightCone* lc){
