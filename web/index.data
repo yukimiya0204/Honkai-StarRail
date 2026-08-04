@@ -37,6 +37,15 @@
         "toughness": 20,
         "EffectRes": 0.10,
         "EffectHit": 0.0,
+        
+        "Bleed_RES": 0.0,
+        "Burn_RES": 0.0,
+        "Frozen_RES": 0.0,
+        "Shock_RES": 0.0,
+        "WindSheer_RES": 0.0,
+        "Entanglement_RES": 0.0,
+        "Imprisonment_RES": 0.0,
+        "ControlEffects_RES": 0.0,
 
         "Physical_RES" : 0.20,
         "Fire_RES" : 0.20,
@@ -57,6 +66,15 @@
         "EffectRes": 0.10,
         "EffectHit": 0.0,
 
+        "Bleed_RES": 0.0,
+        "Burn_RES": 0.0,
+        "Frozen_RES": 0.0,
+        "Shock_RES": 0.0,
+        "WindSheer_RES": 0.0,
+        "Entanglement_RES": 0.0,
+        "Imprisonment_RES": 0.0,
+        "ControlEffects_RES": 0.0,
+
         "Physical_RES" : 0.20,
         "Fire_RES" : 0.20,
         "Ice_RES"  :  0.20,
@@ -75,6 +93,15 @@
         "EffectRes": 0.10,
         "EffectHit": 0.0,
 
+        "Bleed_RES": 0.0,
+        "Burn_RES": 0.0,
+        "Frozen_RES": 0.0,
+        "Shock_RES": 0.0,
+        "WindSheer_RES": 0.0,
+        "Entanglement_RES": 0.0,
+        "Imprisonment_RES": 0.0,
+        "ControlEffects_RES": 0.0,
+
         "Physical_RES" : 0.0,
         "Fire_RES" : 0.20,
         "Ice_RES"  :  0.20,
@@ -85,16 +112,6 @@
         "weakElements" : ["PHYSICAL", "LIGHTNING"]
     },
     
-    
-    "Boss": {
-        "Hp"        : 5000,
-        "level"        : 80,
-        "Atk"          : 400,
-        "Def"          : 200,
-        "Spd"          : 60,
-        "toughness"    : 120,
-        "weakElements" : ["FIRE", "QUANTUM"]
-    },
     "FuriaeArcher" : {
         "Hp"       : 2303,
         "level"    : 40,
@@ -104,6 +121,15 @@
         "EffectRes": 0.10,
         "EffectHit": 0.0,
 
+        "Bleed_RES": 0.0,
+        "Burn_RES": 0.0,
+        "Frozen_RES": 0.0,
+        "Shock_RES": 0.0,
+        "WindSheer_RES": 0.0,
+        "Entanglement_RES": 0.0,
+        "Imprisonment_RES": 0.0,
+        "ControlEffects_RES": 0.0,
+        
         "Physical_RES" : 0.20,
         "Fire_RES" : 0.20,
         "Ice_RES"  :  0.0,
@@ -122,6 +148,15 @@
         "EffectRes": 0.10,
         "EffectHit": 0.0,
 
+        "Bleed_RES": 0.0,
+        "Burn_RES": 0.0,
+        "Frozen_RES": 0.0,
+        "Shock_RES": 0.0,
+        "WindSheer_RES": 0.0,
+        "Entanglement_RES": 0.0,
+        "Imprisonment_RES": 0.0,
+        "ControlEffects_RES": 0.0,
+
         "Physical_RES" : 0.20,
         "Fire_RES" : 0.20,
         "Ice_RES"  :  0.40,
@@ -139,6 +174,15 @@
         "toughness": 20,
         "EffectRes": 0.10,
         "EffectHit": 0.0,
+
+        "Bleed_RES": 0.0,
+        "Burn_RES": 0.0,
+        "Frozen_RES": 0.0,
+        "Shock_RES": 0.0,
+        "WindSheer_RES": 0.0,
+        "Entanglement_RES": 0.0,
+        "Imprisonment_RES": 0.0,
+        "ControlEffects_RES": 0.0,
 
         "Physical_RES" : 0.00,
         "Fire_RES" : 0.20,
