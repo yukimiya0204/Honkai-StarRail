@@ -192,7 +192,7 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
     applyAdditional3Boost();
     printf("[%s 会心率] : %.2f\n", name.c_str(), status.CritRate);
 
-    int dmg_total = 0;
+    float dmg_total =0;
 
     for(int i = 0; i < BasicAttackHitCount; i++){
     float basicTrajectry = 0.0f;
@@ -213,7 +213,7 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
     }
 
     //ダメージ計算
-    int dmg = d.Damage_calc(
+    float dmg = d.Damage_calc(
         d.BaseDmg_calc(status.RealAtk, basicTrajectry, 0),
         d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Basic_DMG_Boost),
@@ -227,13 +227,13 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
         d.BreakMulti_calc(target.status.Toughness),
         &target.getStatus()
     );
-    BattleLog::addDamage(this->name, target.name, dmg, isCrit, "basic");
+    BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "basic");
 
     dmg_total += dmg;
 }
 
     target.takeDamage(dmg_total, ELEMENT_FIRE, id, 10, "basic", party, enemies);
-    BattleLog::addDamage(this->name, target.name, dmg_total, false, "basic_total");
+    BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "basic_total");
     
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
@@ -306,7 +306,7 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
         }
     }
 
-    int dmg_total = 0;
+    float dmg_total =0;
 
     for(int i = 0; i < SkillHitCount_Main; i++){
         float skillTrajectry = 0.0f;
@@ -329,7 +329,7 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
             isCrit = true;    
         }
 
-        int dmg = d.Damage_calc(
+        float dmg = d.Damage_calc(
             d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
             d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
             d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
@@ -343,12 +343,12 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
             d.BreakMulti_calc(target.status.Toughness),
             &target.getStatus()
         );
-        BattleLog::addDamage(this->name, target.name, dmg, isCrit, "skill");
+        BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "skill");
         dmg_total += dmg;   
 
     }
     target.takeDamage(dmg_total, ELEMENT_FIRE, id, 20, "skill", party, enemies);
-    BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill_total");
+    BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "skill_total");
 
     status.Skill_DMG_Boost -= dmgBoostAdd;
 
@@ -376,7 +376,7 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
             }
         }
 
-         int dmg_total = 0;
+         float dmg_total =0;
 
         for(int i = 0; i < SkillHitCount_Sub; i++){
             float skillTrajectry = 0.0f;
@@ -395,7 +395,7 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
             isCrit = true;    
         }
 
-        int dmg = d.Damage_calc(
+        float dmg = d.Damage_calc(
             d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
             d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
             d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
@@ -410,11 +410,11 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
             &target.getStatus()
         );
         dmg_total += dmg;
-        BattleLog::addDamage(this->name, target.name, dmg, isCrit, "skill");
+        BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "skill");
     }
 
         t->takeDamage(dmg_total, ELEMENT_FIRE, id, 10, "skill", party, enemies);
-        BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill_total");
+        BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "skill_total");
         status.Skill_DMG_Boost -= dmgBoostAdd;
 
         for(int i = 0; i < party.size(); i++){
@@ -472,7 +472,7 @@ void Himeko::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vecto
     }
 
     //奥義ダメージ(全体攻撃・高倍率)
-    int dmg = d.Damage_calc(
+    float dmg = d.Damage_calc(
         d.BaseDmg_calc(status.RealAtk, UltTrajectoryTable(), 0),
         d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Ult_DMG_Boost),
@@ -488,7 +488,7 @@ void Himeko::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vecto
     );
 
     e->takeDamage(dmg, ELEMENT_FIRE, id, 20, "ult", party, enemies);
-    BattleLog::addDamage(this->name, target.name, dmg, isCrit, "ult");
+    BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "ult");
 
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && e->isToughnessBreak())
@@ -536,7 +536,7 @@ void Himeko::triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, std::v
     applyAdditional3Boost();
     printf("[%s 会心率] : %.2f\n", name.c_str(), status.CritRate);
 
-    int dmg_total = 0;
+    float dmg_total =0;
 
      for(int i = 0; i < TriggerFollowHitCount; i++){
             float TriggerFollowTrajectry = 0.0f;
@@ -555,7 +555,7 @@ void Himeko::triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, std::v
         printf("会心！！\n");
         isCrit = true;    
     }
-    int dmg = d.Damage_calc(
+    float dmg = d.Damage_calc(
         d.BaseDmg_calc(status.RealAtk, TriggerFollowTrajectry, 0),
         d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Fire_DMG_Boost),
@@ -571,10 +571,10 @@ void Himeko::triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, std::v
     );
     
     
-    BattleLog::addDamage(this->name, target.name, dmg, isCrit, "Himeko_additional");
+    BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "Himeko_additional");
     }
     target.takeDamage(dmg_total, ELEMENT_FIRE, id, 10, "additional",party, enemies);
-    BattleLog::addDamage(this->name, target.name, dmg_total, false, "Himeko_additional");
+    BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "Himeko_additional");
 
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())

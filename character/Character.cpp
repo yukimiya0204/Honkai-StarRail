@@ -532,7 +532,7 @@ void Character::tickDebuffs(const BattleContext& ctx) {
             {
                 // sourceId からアタッカーのステータスを取得
                 Status* attackerStatus = ctx.getStatusById(buff.sourceId);
-                int dmg = CalcBurnDmg(attackerStatus, &status);
+                float dmg = CalcBurnDmg(attackerStatus, &status);
                 takeDebuff(dmg, ELEMENT_FIRE);
                 BattleLog::addDamage(EnemyLoader::idToNameJp(buff.sourceId) ,JsonLoader::idToNameJp(id), 
                 dmg, false, "dot_burn");
@@ -545,7 +545,7 @@ void Character::tickDebuffs(const BattleContext& ctx) {
             {
                 // sourceId からアタッカーのステータスを取得
                 Status* attackerStatus = ctx.getStatusById(buff.sourceId);
-                int dmg = CalcShockDmg(attackerStatus, &status);
+                float dmg = CalcShockDmg(attackerStatus, &status);
                 takeDebuff(dmg, ELEMENT_LIGHTNING);
                 BattleLog::addDamage(EnemyLoader::idToNameJp(buff.sourceId) ,JsonLoader::idToNameJp(id), 
                 dmg, false, "dot_shock");
@@ -558,7 +558,7 @@ void Character::tickDebuffs(const BattleContext& ctx) {
             {
                 // sourceId からアタッカーのステータスを取得
                 Status* attackerStatus = ctx.getStatusById(buff.sourceId);
-                int dmg = CalcWindshearDmg(attackerStatus, &status, buff.stack);
+                float dmg = CalcWindshearDmg(attackerStatus, &status, buff.stack);
                 takeDebuff(dmg, ELEMENT_WIND);
                 BattleLog::addDamage(EnemyLoader::idToNameJp(buff.sourceId) ,JsonLoader::idToNameJp(id), 
                 dmg, false, "dot_shock");
@@ -592,7 +592,7 @@ void Character::tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff
         case DEBUFFID_SILVERMANEGUNNER_BLEED:
         {
             Status* attackerstatus = ctx.getStatusById(buff.sourceId);
-            int dmg = SilvermaneGunnerSkillBleedDmg(attackerstatus, &status, buff.value);
+            float dmg = SilvermaneGunnerSkillBleedDmg(attackerstatus, &status, buff.value);
             takeDamage(dmg, ELEMENT_PHYSICAL);  
             BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
             dmg, false, "dot_bleed");

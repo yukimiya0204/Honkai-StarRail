@@ -591,7 +591,7 @@ void Enemy::tickDebuffs(const BattleContext& ctx){
             {
                 // sourceId からアタッカーのステータスを取得
                 Status* attackerStatus = ctx.getStatusById(buff.sourceId);
-                int dmg = CalcBurnDmg(attackerStatus, &status);
+                float dmg = CalcBurnDmg(attackerStatus, &status);
                 takeDebuff(dmg);
                 BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
                 dmg, false, "dot_burn");
@@ -602,7 +602,7 @@ void Enemy::tickDebuffs(const BattleContext& ctx){
                case DEBUFF_SHOCK:
             {     
                 // sourceId からアタッカーのステータスを取得
-                Status* attackerStatus = ctx.getStatusById(buff.sourceId);                    int dmg = CalcShockDmg(attackerStatus, &status);
+                Status* attackerStatus = ctx.getStatusById(buff.sourceId);                    float dmg = CalcShockDmg(attackerStatus, &status);
                 takeDebuff(dmg);
                 BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
                 dmg, false, "dot_shock");
@@ -614,7 +614,7 @@ void Enemy::tickDebuffs(const BattleContext& ctx){
             {
                     // sourceId からアタッカーのステータスを取得
                 Status* attackerStatus = ctx.getStatusById(buff.sourceId);
-                int dmg = CalcWindshearDmg(attackerStatus, &status, buff.stack);
+                float dmg = CalcWindshearDmg(attackerStatus, &status, buff.stack);
                 takeDebuff(dmg);
                 BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
                 dmg, false, "dot_shock");
@@ -649,7 +649,7 @@ void Enemy::tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff){
         case DEBUFFID_HIMEKO_ADDITIONAL1:
         {
             Status* attackerStatus = ctx.getStatusById(buff.sourceId);
-            int dmg = HimekoSkillBurnDmg(attackerStatus, &status, buff.value);
+            float dmg = HimekoSkillBurnDmg(attackerStatus, &status, buff.value);
             takeDebuff(dmg);
             BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
                 dmg, false, "dot_burn");

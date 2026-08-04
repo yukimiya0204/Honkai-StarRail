@@ -346,7 +346,7 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
     //全体攻撃はBattleManagerからenemyリストを渡す設計に
     //変更することもできる
 
-    int dmg_total = 0;
+    float dmg_total =0;
 
     for(int i = 0; i < SkillkHitCount; i++){
         float skillTrajectry = 0.0f;
@@ -366,7 +366,7 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
             isCrit = true;    
         }
     
-    int dmg = d.Damage_calc(
+    float dmg = d.Damage_calc(
         d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
         d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
@@ -381,11 +381,11 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
     );
 
         dmg_total += dmg;
-        BattleLog::addDamage(this->name, target.name, dmg, isCrit, "skill");
+        BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "skill");
         }
     
     target.takeDamage(dmg_total, ELEMENT_QUANTUM, id, 20, "skill", party, enemies);
-    BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill_total");
+    BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "skill_total");
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
     if(target.isToughnessBreak()){
@@ -508,7 +508,7 @@ void Seele::useSkillByAttackMin(Enemy& target, std::vector<Enemy*>& enemies, std
     //全体攻撃はBattleManagerからenemyリストを渡す設計に
     //変更することもできる
 
-    int dmg_total = 0;
+    float dmg_total =0;
 
     for(int i = 0; i < SkillkHitCount; i++){
         float skillTrajectry = 0.0f;
@@ -528,7 +528,7 @@ void Seele::useSkillByAttackMin(Enemy& target, std::vector<Enemy*>& enemies, std
             isCrit = true;    
         }
     
-    int dmg = d.Damage_calc(
+    float dmg = d.Damage_calc(
         d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
         d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
@@ -542,10 +542,10 @@ void Seele::useSkillByAttackMin(Enemy& target, std::vector<Enemy*>& enemies, std
         &target.getStatus()
     );
     dmg_total +=dmg;
-    BattleLog::addDamage(this->name, target.name, dmg, isCrit, "skill");
+    BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "skill");
     }
     target.takeDamage(dmg_total, ELEMENT_QUANTUM, id, 20, "skill", party, enemies);
-    BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill_total");
+    BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "skill_total");
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
     if(target.isToughnessBreak()){
@@ -590,7 +590,7 @@ void Seele::useSkillByAttackZero(Enemy& target, std::vector<Enemy*>& enemies, st
     //全体攻撃はBattleManagerからenemyリストを渡す設計に
     //変更することもできる
 
-    int dmg_total = 0;
+    float dmg_total =0;
 
    for(int i = 0; i < SkillkHitCount; i++){
         float skillTrajectry = 0.0f;
@@ -610,7 +610,7 @@ void Seele::useSkillByAttackZero(Enemy& target, std::vector<Enemy*>& enemies, st
             isCrit = true;    
         }
     
-    int dmg = d.Damage_calc(
+    float dmg = d.Damage_calc(
         d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
         d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
@@ -624,12 +624,12 @@ void Seele::useSkillByAttackZero(Enemy& target, std::vector<Enemy*>& enemies, st
         &target.getStatus()
     );
     dmg_total += dmg;
-    BattleLog::addDamage(this->name, target.name, dmg, isCrit, "skill");
+    BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "skill");
 }
     target.takeDamage(dmg_total, ELEMENT_QUANTUM, id, 20, "skill", party, enemies);
 
     if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
-    BattleLog::addDamage(this->name, target.name, dmg_total, false, "skill_total");
+    BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "skill_total");
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
     if(target.isToughnessBreak()){
@@ -687,7 +687,7 @@ void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector
     }
 
     //奥義ダメージ(単体攻撃・高倍率)
-    int dmg = d.Damage_calc(
+    float dmg = d.Damage_calc(
         d.BaseDmg_calc(status.RealAtk, UltTrajectoryTable(), 0),
         d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Ult_DMG_Boost),
@@ -701,7 +701,7 @@ void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector
         &target.getStatus()
     );
 
-    BattleLog::addDamage(this->name, target.name, dmg, isCrit, "ult");
+    BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "ult");
     target.takeDamage(dmg, ELEMENT_QUANTUM, id, 30, "ult", party, enemies);
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================

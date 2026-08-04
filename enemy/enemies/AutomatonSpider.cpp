@@ -55,7 +55,7 @@ void AutomatonSpider::Ram_Act(std::vector<Character*>& party, std::vector<Enemy*
         printf("[%s] %s に攻撃！\n",
         name.c_str(), target->name.c_str());
 
-        int dmg = d.Damage_calc(
+        float dmg = d.Damage_calc(
         d.BaseDmg_calc(status.Atk, 2.0f, 0),
         d.DamageCalc_critMultiplier(false, status.CritDmg),
         d.DamageCoefficient_calc(status.Physical_DMG_Boost, 0.0f),
@@ -92,7 +92,7 @@ void AutomatonSpider::SelfExplotionModule_Act(std::vector<Character*>& party, st
     printf("[%s] %s に攻撃！\n",
     name.c_str(), target->name.c_str());
     
-     int dmg = d.Damage_calc(
+     float dmg = d.Damage_calc(
         d.BaseDmg_calc(status.Atk, 5.0f, 0),
         d.DamageCalc_critMultiplier(false, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, 0.0f),
@@ -122,7 +122,7 @@ void AutomatonSpider::SelfExplotionModule_Act(std::vector<Character*>& party, st
     }
     for(auto & t : targets){
         printf("[SelfExplotionModule_Act] %s\n", t->name.c_str());
-    int dmg = d.Damage_calc(
+    float dmg = d.Damage_calc(
         d.BaseDmg_calc(status.Atk, 5.0f, 0),
         d.DamageCalc_critMultiplier(false, status.CritDmg),
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, 0.0f),
@@ -197,7 +197,7 @@ void AutomatonSpider::IfKilledEnemy(std::vector<Character*>& party, std::vector<
             if (leftEnemy != nullptr && leftEnemy->isAlive()) {
 
                 Damage d;
-                int dmg = d.Damage_calc(
+                float dmg = d.Damage_calc(
                 d.BaseDmg_calc(status.MaxHp, 1.2f, 0),
                 d.DamageCalc_critMultiplier(false, status.CritDmg),
                 d.DamageCoefficient_calc(status.Fire_DMG_Boost, 0.0f),
@@ -223,7 +223,7 @@ void AutomatonSpider::IfKilledEnemy(std::vector<Character*>& party, std::vector<
             Enemy* rightEnemy = enemies[myIndex + 1];
             if (rightEnemy != nullptr && rightEnemy->isAlive()) {
                 Damage d;
-                int dmg = d.Damage_calc(
+                float dmg = d.Damage_calc(
                 d.BaseDmg_calc(status.MaxHp, 1.2f, 0),
                 d.DamageCalc_critMultiplier(false, status.CritDmg),
                 d.DamageCoefficient_calc(status.Fire_DMG_Boost, 0.0f),

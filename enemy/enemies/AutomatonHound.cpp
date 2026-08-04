@@ -41,7 +41,7 @@ void AutomatonHound::VerticalStrike(std::vector<Character*>& party, std::vector<
     printf("[%s] %s に攻撃！\n",
     name.c_str(), target->name.c_str());
 
-    int dmg = d.Damage_calc(
+    float dmg = d.Damage_calc(
         d.BaseDmg_calc(status.Atk, 2.5f, 0),
         d.DamageCalc_critMultiplier(false, status.CritDmg),
         d.DamageCoefficient_calc(status.Physical_DMG_Boost, 0.0f),

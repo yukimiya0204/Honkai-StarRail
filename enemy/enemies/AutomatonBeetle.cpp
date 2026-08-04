@@ -39,7 +39,7 @@ void AutomatonBeetle::act(std::vector<Character*>& party, std::vector<Enemy*>& e
 
     bool check = false;
 
-     int dmg = d.Damage_calc(
+     float dmg = d.Damage_calc(
         d.BaseDmg_calc(status.Atk, 3.0f, 0),
         d.DamageCalc_critMultiplier(check, status.CritDmg),
         d.DamageCoefficient_calc(status.Physical_DMG_Boost, 0.0f),
