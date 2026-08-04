@@ -70,7 +70,12 @@ void AutomatonBeetle::act(std::vector<Character*>& party, std::vector<Enemy*>& e
         std::vector<Character*>& party, std::vector<Enemy*>& enemies){
         printf("[finalDmg]受け取り : %d\n", dmg);
         if(dmg < 0) dmg = 0;
-
+        
+        if(HaveShield){
+            printf("[AutomatonBeetle]シールドあり\n");
+            HaveShield = false;
+            return;
+        }
         status.CurrentHp -= dmg;
         Status_ClampHp(&status);
         printf("current hp : %d\n", status.CurrentHp);

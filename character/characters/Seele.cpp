@@ -239,7 +239,7 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
     printf("[%s] 通常攻撃\n", name.c_str());
     printf("[target Level] : %d [Level] : %d\n", target.status.Level, status.Level);
 
-    int dmg_total = 0;
+    float dmg_total = 0.0f;
     
     for(int i = 0; i < BasicAttackHitCount; i++){
     float basicTrajectry = 0.0f;
@@ -257,7 +257,7 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
         isCrit = true;    
     }
     //ダメージ計算
-    int dmg = d.Damage_calc(
+    float dmg = d.Damage_calc(
         d.BaseDmg_calc(status.RealAtk, basicTrajectry, 0),
         d.DamageCalc_critMultiplier(isCrit, status.CritDmg),//
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Basic_DMG_Boost),
@@ -270,13 +270,13 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
         d.BreakMulti_calc(target.status.Toughness),
         &target.getStatus()
     );
-    BattleLog::addDamage(this->name, target.name, dmg, isCrit, "basic");
+    BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "basic");
     dmg_total += dmg;
 }
 
-    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id, 10, "basic", party, enemies);
+    target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, id, 10, "basic", party, enemies);
     printf("a\n");
-    BattleLog::addDamage(this->name, target.name, dmg_total, false, "basic_total");
+    BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "basic_total");
     printf("A\n");
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
     if(target.isToughnessBreak()){
