@@ -45,6 +45,14 @@ Status Status_init(){
     s.EnergyRegene = 1.0f;
     s.EffectHit = 0.0f;
     s.EffectRes = 0.0f;
+    s.BleedRes = 0.0f;
+    s.BurnRes = 0.0f;
+    s.FrozenRes = 0.0f;
+    s.ShockRes = 0.0f;
+    s.WindSheerRes = 0.0f;
+    s.EntanglementRes = 0.0f;
+    s.ImprisonmentRes = 0.0f;
+    s.ControlEffectsRes = 0.0f;
     s.Elation = 0.0f;
     //愉悦度
 
@@ -158,6 +166,14 @@ Status Status_add(Status a, Status b){
     result.EnergyRegene = a.EnergyRegene + b.EnergyRegene;
     result.EffectHit = a.EffectHit + b.EffectHit;
     result.EffectRes = a.EffectRes + b.EffectRes;
+    result.BleedRes = a.BleedRes + b.BleedRes;
+    result.BurnRes = a.BurnRes + b.BurnRes;
+    result.FrozenRes = a.FrozenRes + b.FrozenRes;
+    result.ShockRes = a.ShockRes + b.ShockRes;
+    result.WindSheerRes = a.WindSheerRes + b.WindSheerRes;
+    result.EntanglementRes = a.EntanglementRes + b.EntanglementRes;
+    result.ImprisonmentRes = a.ImprisonmentRes + b.ImprisonmentRes;
+    result.ControlEffectsRes = a.ControlEffectsRes + b.ControlEffectsRes;
     result.Elation = a.Elation + b.Elation;  //愉悦度
 
    

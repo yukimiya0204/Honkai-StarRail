@@ -55,19 +55,25 @@ void SilvermaneGunner::act(std::vector<Character*>& party, std::vector<Enemy*>& 
 }
 
 void SilvermaneGunner::Piercing_Grenade(Character& c, std::vector<Enemy*>& enemies){
-    BuffEntry buff;
-    buff.buffId = DEBUFFID_SILVERMANEGUNNER_BLEED;
-    buff.sourceId = this->id;
-    buff.duration = 2;
-    buff.either = DEBUFF;
-    buff.IsSkill = true;
-    buff.value = 0.15f;
-    buff.stack = 0;
-    buff.durationType = DURATION_TYPE_TURN;
+    float realchance = CalcRealChance(1.0f, status.EffectHit, c.status.EffectRes, c.status.BleedRes);
+    srand((unsigned int) time(NULL));
+    float roll = (float)rand()/(float)RAND_MAX;
 
-    c.removeBuffByBuffId(buff.buffId);
-    c.addBuff(buff);
-    printf("[Piercing_Grenade]追加した\n");
+    if(roll <= realchance){
+        BuffEntry buff;
+        buff.buffId = DEBUFFID_SILVERMANEGUNNER_BLEED;
+        buff.sourceId = this->id;
+        buff.duration = 2;
+        buff.either = DEBUFF;
+        buff.IsSkill = true;
+        buff.value = 0.15f;
+        buff.stack = 0;
+        buff.durationType = DURATION_TYPE_TURN;
+
+        c.removeBuffByBuffId(buff.buffId);
+        c.addBuff(buff);
+        printf("[Piercing_Grenade]追加した\n");
+    }
 }
 
 

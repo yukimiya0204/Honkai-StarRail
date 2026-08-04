@@ -87,9 +87,10 @@ float Himeko::GiftTrajectoryTable() const {
 //-----------------------------------------------
 //追加能力１
 void Himeko::HimekoAdditional1(Enemy& target){
+    float realchance = CalcRealChance(0.50f, status.EffectHit, target.status.EffectRes, target.status.BurnRes);
     srand((unsigned int) time(NULL));
     float roll = (float)rand()/(float)RAND_MAX;
-    if(roll <= 50.0f){
+    if(roll <= realchance){
         printf("[%s] skillDbuff\n", name.c_str());
         BuffEntry buff;
         buff.sourceId = id;   // Himeko固有のID

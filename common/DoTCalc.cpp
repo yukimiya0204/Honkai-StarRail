@@ -1,6 +1,17 @@
 #include "DoTCalc.h"
 #include "Table.h"
 #include "../battle/DamageCalc.h"
+//------------------------------------
+// デバフ付与確率
+//-------------------------------
+float CalcRealChance(const float basechance, const float effectHit, const float effectRes, const float DebuffRes){
+    //デバフ付与確率の計算
+    float realChance = basechance * (1.0f + effectHit) * (1.0f - effectRes) * (1.0f - DebuffRes);
+    if(realChance > 1.0f) realChance = 1.0f;
+    if(realChance < 0.0f) realChance = 0.0f;
+    return realChance;
+}
+
 //------------------------------------------------
 //弱点撃破による持続ダメージまたは付加ダメージ
 //------------------------------------------------

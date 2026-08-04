@@ -164,6 +164,14 @@ Status CharacterJson::loadEnemyStatus(const std::string& name) {
 
     s.EffectHit     = data.value("EffectHit", 0.0f);
     s.EffectRes     = data.value("EffectRes", 0.0f);
+    s.BleedRes      = data.value("BleedRes",  0.0f);
+    s.BurnRes       = data.value("BurnRes", 0.0f);
+    s.FrozenRes     = data.value("FrozenRes", 0.0f);
+    s.ShockRes      = data.value("ShockRes", 0.0f);
+    s.WindSheerRes  = data.value("WindSheerRes", 0.0f);
+    s.EntanglementRes = data.value("EntanglementRes", 0.0f);
+    s.ImprisonmentRes = data.value("ImprisonmentRes", 0.0f);
+    s.ControlEffectsRes = data.value("ControlEffectsRes", 0.0f);
 
     // 属性耐性
     s.Fire_RES      = data.value("Fire_RES", 0.0f);
