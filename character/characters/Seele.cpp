@@ -79,6 +79,7 @@ void Seele::WhenKillEnemyBuff(){
     
     if(existingBuff != nullptr){
         printf("既存のバフが見つかりました。更新します。\n");
+        removeBuffEffect(*existingBuff);
         // 値を更新
         existingBuff->value += buff.value;
         existingBuff->duration = buff.duration;
@@ -218,7 +219,7 @@ float Seele::GiftTrajectoryTable() const {
 
 
 void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vector<Character*>& party, int select){
-    
+
     if(isAdditionalTurn){
         printf("true\n");
     }
