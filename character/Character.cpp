@@ -69,6 +69,19 @@ bool Character::isAlive(){
     return Status_isAlive(&status);
 }
 
+void Character::takeDebuff(int dmg, Element element){
+    printf("[finalDmg]受け取り : %d\n", dmg);
+    if(dmg < 0) dmg = 0;
+
+    status.CurrentHp -= dmg;
+    Status_ClampHp(&status);
+    
+    printf("[%s] %dダメージ -> HP %d / %d\n", 
+        name.c_str(), dmg,
+        status.CurrentHp, status.MaxHp);
+
+}
+
 
 //isGameのtrueはあまり使わない
 void Character::Status_Atk_calc(bool isGame){
@@ -520,7 +533,7 @@ void Character::tickDebuffs(const BattleContext& ctx) {
                 // sourceId からアタッカーのステータスを取得
                 Status* attackerStatus = ctx.getStatusById(buff.sourceId);
                 int dmg = CalcBurnDmg(attackerStatus, &status);
-                takeDamage(dmg, ELEMENT_FIRE);
+                takeDebuff(dmg, ELEMENT_FIRE);
                 BattleLog::addDamage(EnemyLoader::idToNameJp(buff.sourceId) ,JsonLoader::idToNameJp(id), 
                 dmg, false, "dot_burn");
                 printf("[火傷] %s に %d ダメージ (残り%dターン)\n",//デバック用
@@ -533,7 +546,7 @@ void Character::tickDebuffs(const BattleContext& ctx) {
                 // sourceId からアタッカーのステータスを取得
                 Status* attackerStatus = ctx.getStatusById(buff.sourceId);
                 int dmg = CalcShockDmg(attackerStatus, &status);
-                takeDamage(dmg, ELEMENT_LIGHTNING);
+                takeDebuff(dmg, ELEMENT_LIGHTNING);
                 BattleLog::addDamage(EnemyLoader::idToNameJp(buff.sourceId) ,JsonLoader::idToNameJp(id), 
                 dmg, false, "dot_shock");
                 printf("[感電] %s に %d ダメージ (残り%dターン)\n",//デバック用
@@ -546,7 +559,7 @@ void Character::tickDebuffs(const BattleContext& ctx) {
                 // sourceId からアタッカーのステータスを取得
                 Status* attackerStatus = ctx.getStatusById(buff.sourceId);
                 int dmg = CalcWindshearDmg(attackerStatus, &status, buff.stack);
-                takeDamage(dmg, ELEMENT_WIND);
+                takeDebuff(dmg, ELEMENT_WIND);
                 BattleLog::addDamage(EnemyLoader::idToNameJp(buff.sourceId) ,JsonLoader::idToNameJp(id), 
                 dmg, false, "dot_shock");
                 printf("[風化] %s に %d ダメージ (残り%dターン)\n",

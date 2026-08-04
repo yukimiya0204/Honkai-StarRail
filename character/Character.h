@@ -37,6 +37,7 @@ public:
     bool isAdditionalTurn;
     int  remainingExtraTurn;  //追加ターンのストック数
 
+    void takeDebuff(int dmg, Element element);
     //生死判定
     bool isAlive();
     //バフ後のステータス再計算
