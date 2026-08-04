@@ -9,25 +9,25 @@ std::string commentedBuff(BuffEntry& buff){
     switch (buff.buffId)
     {
     case DEBUFFID_HIMEKO_ADDITIONAL1:
-        oss << "燃焼 (姫子の攻撃力%)" << buff.value << "残り" << buff.duration << "ターン";
+        oss << "燃焼 (姫子の攻撃力%)" << buff.value * 100 << "残り" << buff.duration << "ターン";
         break;
     case BUFFID_HIMEKO_ADDITIONAL3:
-        oss << "道標: 会心率 + " << buff.value << "%。";
+        oss << "道標: 会心率 + " << buff.value * 100 << "%。";
         break;
     case BUFFID_HIMEKOLIGHTCONE_DMG_ALL_UP:
-        oss << "BUFFID_HIMEKOLIGHTCONE_DMG_ALL_UP  value: " << buff.value << "duration" << buff.duration;
+        oss << "BUFFID_HIMEKOLIGHTCONE_DMG_ALL_UP  value: " << buff.value * 100 << "duration" << buff.duration;
         break;
     case BUFFID_SEELE_ADDITIONAL1:
-        oss << "BUFFID_SEELE_ADDITIONAL1  value: " << buff.value << "duration: " << buff.duration;
+        oss << "夜行: 与ダメージ + " << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
         break;
     case BUFFID_SEELE_ADDITIONAL2:
-        oss << "BUFFID_SEELE_ADDITIONAL2  value: " << buff.value << "duration: " << buff.duration;
+        oss << "増幅(追加能力2): 量子属性耐性貫通 + " << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
         break;
     case BUFFID_SEELE_SKILL_SPD_BOOST:
-        oss << "BUFFID_SEELE_SKILL_SPD_BOOST  " << buff.value << "duration: " << buff.duration;
+        oss << "加速: 速度 + " << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
         break;
     case BUFFID_SEELE_GIFT_DMG_ALL_UP:
-        oss << "BUFFID_SEELE_GIFT_DMG_ALL_UP  " << buff.value << "duration: " << buff.duration;
+        oss << "増幅(天賦): 与ダメージ + " << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
         break;
     //敵のバフ・デバフ
     case  DEBUFFID_SILVERMANESOLDIER_DEF_BOOST_DOWN:
