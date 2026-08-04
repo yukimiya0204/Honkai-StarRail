@@ -112,7 +112,6 @@ void Seele::isZouhukuBuff(){
         
         removeBuffByBuffId(buff.buffId);
         addBuff(buff);
-        applyBuffEffect(buff);
     }
 
     
@@ -133,8 +132,7 @@ void Seele::addSpeedBoostBySkill(){
 
         // 同じ光円錐からの同じバフだけ上書き
     removeBuffByBuffId(buff.buffId);
-    addBuff(buff);
-    applyBuffEffect(buff);            
+    addBuff(buff);       
 }
 
 
@@ -152,7 +150,6 @@ void Seele::isGiftTrajectory()  {
         // 同じ光円錐からの同じバフだけ上書き
         removeBuffByBuffId(buff.buffId);
         addBuff(buff);
-        applyBuffEffect(buff);
     }
     
 }
