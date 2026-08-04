@@ -174,10 +174,7 @@ void Character::tickBuffs(const BattleContext& ctx){
 
     // durationを減らして期限切れを削除
     for(auto& buff : buffs){
-        if(buff.durationType == DURATION_TYPE_TURN ) {
-            buff.duration--;
-            printf("[Duration] %dターン\n", buff.duration);//デバック
-        }
+        if(buff.durationType == DURATION_TYPE_TURN ) buff.duration--;
     }
 
     buffs.erase(
