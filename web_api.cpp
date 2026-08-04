@@ -107,7 +107,7 @@ for(int i = 0; i < party.size(); i++){
     */
     }
 
-    for(int i = 0; i < party.size(); i++){
+    for(int i = 0; i < enemies.size(); i++){
         Enemy* e = enemies[i]; 
         //ATK
         e->Status_Atk_calc(check);
@@ -117,7 +117,7 @@ for(int i = 0; i < party.size(); i++){
         e->Status_Hp_calc(check);
         // SPD
         e->Status_Spd_calc(check);
-        }   
+    }
     }
 
 EMSCRIPTEN_KEEPALIVE
