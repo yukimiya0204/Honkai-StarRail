@@ -320,14 +320,22 @@ static int advanceUntilPlayerTurn(){
         if(!next) continue;
         
         
-        for(int i = 0; i < party.size(); i++){
-            Character* c = party[i]; 
-            if(c == nullptr) continue;
-            if(c->lightCone == nullptr) continue;          // ← ガード追加
-            c->lightCone->onTurnStart(c, enemies);
-        }
+    for(int i = 0; i < party.size(); i++){
+        Character* c = party[i]; 
+        if(c == nullptr) continue;
+        if(c->lightCone == nullptr) continue;          // ← ガード追加
+        c->lightCone->onTurnStart(c, enemies);
+        
         status_CalcAgain(true);//ステータス再計算
         //バフ・デバフ表示
+
+        if(!c->isAdditionalTurn){
+            c->tickBuffs(context);
+            printf("[debug] 11: tickBuffs OK\n");
+            status_CalcAgain(true);//ステータス再計算
+        }
+    }
+
 
         if(next->isCharacter){
             //printf("check4\n");
@@ -339,6 +347,8 @@ static int advanceUntilPlayerTurn(){
         } else {
             // 敵のターン → 自動で行動
             Enemy* e = (Enemy*)next->unit;
+            //printf("check3\n");
+            e->tickBuffs(context);
             if(e->isToughnessBreak())   e->resetToughness();
             if(e->isAlive()){
                 e->act(party, enemies);
@@ -352,8 +362,7 @@ static int advanceUntilPlayerTurn(){
                 }
             }
 
-            //printf("check3\n");
-            e->tickBuffs(context);
+           
             sim.removeDeadEnemy(enemies, ap);
             // ActionPoints をリセット
             ap.ActionPoint_reset(next);
@@ -476,14 +485,6 @@ int doBasicAttack(int charIndex, int enemyIndex){
         }
     }
 
-    printf("[debug] 10: バフ処理\n");
-
-
-    if(!c->isAdditionalTurn){
-        c->tickBuffs(context);
-        printf("[debug] 11: tickBuffs OK\n");
-    }
-
     c->isAdditionalTurn = false;
 
     printf("[debug] 12: AP リセット\n");
@@ -544,11 +545,6 @@ int doSkill(int charIndex, int enemyIndex){
         }
     }
 
-    if(!c->isAdditionalTurn){
-        c->tickBuffs(context);
-
-        printf("[web_api.cpp] tickBuff 適用\n");
-    }
 
     c->isAdditionalTurn = false;
 
