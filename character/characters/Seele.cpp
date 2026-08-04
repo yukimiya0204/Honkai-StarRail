@@ -218,7 +218,7 @@ float Seele::GiftTrajectoryTable() const {
 
 
 void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vector<Character*>& party, int select){
-
+    status.HpBoost += 0.05f;
     if(isAdditionalTurn){
         printf("true\n");
     }
