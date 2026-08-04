@@ -480,8 +480,7 @@ int doBasicAttack(int charIndex, int enemyIndex){
 
 
     if(!c->isAdditionalTurn){
-        c->tickBuffs();
-        c->tickDebuffs(context);
+        c->tickBuffs(context);
         printf("[debug] 11: tickBuffs OK\n");
     }
 
@@ -546,8 +545,8 @@ int doSkill(int charIndex, int enemyIndex){
     }
 
     if(!c->isAdditionalTurn){
-        c->tickBuffs();
-        c->tickDebuffs(context);
+        c->tickBuffs(context);
+
         printf("[web_api.cpp] tickBuff 適用\n");
     }
 

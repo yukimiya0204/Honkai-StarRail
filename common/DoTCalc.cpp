@@ -58,8 +58,8 @@ int CalcWindshearDmg(const Status* attacker, const Status* defender, int &stack)
 //姫子用
 int HimekoSkillBurnDmg(const Status* himeko, const Status* enemy, float value){
     Damage d;
-    int finalDmg = d.Sustain_calc(himeko->RealAtk * (1.0f + value),//倍率30%　攻撃力 
-        (1 + himeko->BreakEff),
+    int finalDmg = d.Sustain_calc(himeko->RealAtk * value,//倍率30%　攻撃力 
+        (1.0f + himeko->BreakEff),
         d.DamageCalc_defMultiplier(enemy->Level,
         himeko->Level, enemy->Def, 0.0f, himeko->def_Ignore),
         //次は属性耐性係数から
@@ -68,5 +68,20 @@ int HimekoSkillBurnDmg(const Status* himeko, const Status* enemy, float value){
         d.BreakMulti_calc(enemy->Toughness)
     );
     
+    return finalDmg;
+}
+
+int SilvermaneGunnerSkillBleedDmg(const Status* silvermanegunner, const Status* character, float value){
+    Damage d;
+    int finalDmg = d.Sustain_calc(character->MaxHp * value,
+        (1.0f + silvermanegunner->BreakEff),
+        d.DamageCalc_defMultiplier(character->Level,
+        silvermanegunner->Level, character->Def, 0.0f, silvermanegunner->def_Ignore),
+        //次は属性耐性係数から
+        d.AttributeRes_calc(character->Fire_RES, silvermanegunner->Fire_RES_PEN),
+        d.DMGTaken_calc(silvermanegunner->Fire_DMG_Taken, 0.0f),
+        d.BreakMulti_calc(character->Toughness)
+    );
+
     return finalDmg;
 }

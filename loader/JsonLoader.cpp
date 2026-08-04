@@ -268,6 +268,7 @@ const std::vector<EnemyInfo> EnemyLoader::masterList = {
     {"AutomatonSpider", "オートマトン・スパイダー", 1},
     {"AutomatonHound", "オートマトン・ホウンド", 2},
     {"SilvermaneSoldier", "シルバーメイン戦士", 3},
+    {"SilvermaneGunner", "シルバーメイン・ガンナー", 4}
     // 必要に応じてここに追加していく
 };
 
