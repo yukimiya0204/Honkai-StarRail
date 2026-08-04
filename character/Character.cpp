@@ -585,7 +585,7 @@ void Character::tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff
             int dmg = SilvermaneGunnerSkillBleedDmg(attackerstatus, &status, buff.value);
             takeDamage(dmg, ELEMENT_PHYSICAL);  
             BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
-            dmg, false, "dot_burn");
+            dmg, false, "dot_bleed");
             printf("[スキル持続] %s に %d ダメージ (残り%dターン)\n",//デバック用
             name.c_str(), dmg, buff.duration);
             break;

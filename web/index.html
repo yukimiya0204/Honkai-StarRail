@@ -1226,6 +1226,10 @@ async function displayBattleLog(){
                 text = `◈ ${ev.attacker} → ${ev.target}  ${ev.damage}${ev.isCrit ? " 【会心！】" : ""}`;
                 type = "ult";
                 break;
+            case "dot_bleed":
+                text = `出血 [${ev.target}]  ${ev.damage}`;
+                 type = "dot";
+                break;
             case "dot_burn":
                 text = `🔥 火傷 [${ev.target}]  ${ev.damage}`;
                 type = "dot";
