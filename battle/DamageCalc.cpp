@@ -123,7 +123,7 @@ float Damage::Damage_calc(const float baseDmg, const float critMulti,
     printf("%.3f * %.3f * %.3f * %.3f * %.3f * %.3f * %.3f * %.3f * %.3f\n",baseDmg , critMulti, dmgCoefficient, WeakenMulti, defMulti, AttributeRes, DMGTaken, DMGMigrationMulti, breakMulti);
     float finalDmg = (
         baseDmg * critMulti * dmgCoefficient * WeakenMulti * defMulti * AttributeRes * DMGTaken * DMGMigrationMulti * breakMulti);
-    printf("[finalDmg]%d\n", finalDmg);
+    printf("[finalDmg]%f\n", finalDmg);
 
     
     return finalDmg;
