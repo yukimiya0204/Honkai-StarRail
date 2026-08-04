@@ -112,7 +112,7 @@ float Damage::BreakMulti_calc(const float toughness){
 //------------------------
 //
 //-------------------------
-int Damage::Damage_calc(const float baseDmg, const float critMulti,
+float Damage::Damage_calc(const float baseDmg, const float critMulti,
     const float dmgCoefficient, const float WeakenMulti,const float defMulti,
     const float AttributeRes, const float DMGTaken,
     const float DMGMigrationMulti, const float breakMulti, const Status* target){
@@ -121,7 +121,7 @@ int Damage::Damage_calc(const float baseDmg, const float critMulti,
     printf("damage_calc activated\n");
     
     printf("%.3f * %.3f * %.3f * %.3f * %.3f * %.3f * %.3f * %.3f * %.3f\n",baseDmg , critMulti, dmgCoefficient, WeakenMulti, defMulti, AttributeRes, DMGTaken, DMGMigrationMulti, breakMulti);
-    int finalDmg = (int)(
+    float finalDmg = (
         baseDmg * critMulti * dmgCoefficient * WeakenMulti * defMulti * AttributeRes * DMGTaken * DMGMigrationMulti * breakMulti);
     printf("[finalDmg]%d\n", finalDmg);
 
@@ -132,28 +132,28 @@ int Damage::Damage_calc(const float baseDmg, const float critMulti,
 //------------------------
 //持続ダメージ
 //-------------------------
-int Damage::Sustain_calc(const float baseDmg, 
+float Damage::Sustain_calc(const float baseDmg, 
          const float BreakEff, const float defMulti,
          const float AttributeRes, const float DMGTaken, const float breakMulti){
             //最終ダメージ
     
     printf("%.3f * %.3f * %.3f * %.3f * %.3f * %.3f\n",baseDmg , BreakEff, defMulti, AttributeRes, DMGTaken, breakMulti);
-    int finalDmg = (int)(
+    float finalDmg =(
         baseDmg * BreakEff * defMulti * AttributeRes * DMGTaken * breakMulti);
-    printf("[finalDmg]%d\n", finalDmg);
+    printf("[finalDmg]%f\n", finalDmg);
     
     return finalDmg;
          }
 
-int Damage::SkillSustain_calc(const float baseDmg,
+float Damage::SkillSustain_calc(const float baseDmg,
           const float dmgCoefficient, const float defMulti,
          const float AttributeRes, const float DMGTaken, const float breakMulti){
 
         
     printf("%.3f * %.3f * %.3f * %.3f * %.3f * %.3f\n",baseDmg , dmgCoefficient, defMulti, AttributeRes, DMGTaken, breakMulti);
-    int finalDmg = (int)(
+    float finalDmg =(
         baseDmg * dmgCoefficient * defMulti * AttributeRes * DMGTaken * breakMulti);
-    printf("[finalDmg]%d\n", finalDmg);
+    printf("[finalDmg]%f\n", finalDmg);
     
     return finalDmg;        
          }

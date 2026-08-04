@@ -38,7 +38,7 @@ public:
     virtual void    takeDamage(int dmg, Element attackElem, int id, int reduce,
                      std::string type,
                      std::vector<Character*>& party, std::vector<Enemy*>& enemies);
-    void        takeDebuff(int dmg);
+    void        takeDebuff(int dmg, Element element);
     bool        isAlive()  const;
 
     //===========ステータス取得============

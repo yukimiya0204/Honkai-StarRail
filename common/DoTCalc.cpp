@@ -18,7 +18,7 @@ float CalcRealChance(const float basechance, const float effectHit, const float 
 //燃焼　は持続ダメージのみ
 int CalcBurnDmg(const Status* attacker, Status* defender){
     Damage d;
-    int finalDmg = d.Sustain_calc(1 * levelStatusTable(attacker->Level - 1), 
+    float finalDmg =d.Sustain_calc(1 * levelStatusTable(attacker->Level - 1), 
         (1 + attacker->BreakEff),
         d.DamageCalc_defMultiplier(defender->Level,
         attacker->Level, defender->Def,0.0f, attacker->def_Ignore),
@@ -33,7 +33,7 @@ int CalcBurnDmg(const Status* attacker, Status* defender){
 //関電　は持続ダメージのみ
 int CalcShockDmg(const Status* attacker, Status* defender){
     Damage d;
-    int finalDmg = d.Sustain_calc(2 * levelStatusTable(attacker->Level - 1), 
+    float finalDmg =d.Sustain_calc(2 * levelStatusTable(attacker->Level - 1), 
         (1 + attacker->BreakEff),
         d.DamageCalc_defMultiplier(defender->Level,
         attacker->Level, defender->Def, 0.0f, attacker->def_Ignore),
@@ -47,7 +47,7 @@ int CalcShockDmg(const Status* attacker, Status* defender){
 //風化 は通常的に１スタック、精鋭/ボスに3スタック付与(最大5スタック)
 int CalcWindshearDmg(const Status* attacker, const Status* defender, int &stack){
     Damage d;
-    int finalDmg = d.Sustain_calc(1 * stack * levelStatusTable(attacker->Level - 1), 
+    float finalDmg =d.Sustain_calc(1 * stack * levelStatusTable(attacker->Level - 1), 
         (1 + attacker->BreakEff),
         d.DamageCalc_defMultiplier(defender->Level,
         attacker->Level, defender->Def, 0.0f, attacker->def_Ignore),
@@ -69,7 +69,7 @@ int CalcWindshearDmg(const Status* attacker, const Status* defender, int &stack)
 //姫子用
 int HimekoSkillBurnDmg(const Status* himeko, const Status* enemy, float value){
     Damage d;
-    int finalDmg = d.Sustain_calc(himeko->RealAtk * value,//倍率30%　攻撃力 
+    float finalDmg =d.Sustain_calc(himeko->RealAtk * value,//倍率30%　攻撃力 
         (1.0f + himeko->BreakEff),
         d.DamageCalc_defMultiplier(enemy->Level,
         himeko->Level, enemy->Def, 0.0f, himeko->def_Ignore),
@@ -84,7 +84,7 @@ int HimekoSkillBurnDmg(const Status* himeko, const Status* enemy, float value){
 
 int SilvermaneGunnerSkillBleedDmg(const Status* silvermanegunner, const Status* character, float value){
     Damage d;
-    int finalDmg = d.Sustain_calc(character->MaxHp * value,
+    float finalDmg =d.Sustain_calc(character->MaxHp * value,
         (1.0f + silvermanegunner->BreakEff),
         d.DamageCalc_defMultiplier(character->Level,
         silvermanegunner->Level, character->Def, 0.0f, silvermanegunner->def_Ignore),

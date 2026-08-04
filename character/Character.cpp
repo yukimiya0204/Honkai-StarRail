@@ -533,11 +533,11 @@ void Character::tickDebuffs(const BattleContext& ctx) {
                 // sourceId からアタッカーのステータスを取得
                 Status* attackerStatus = ctx.getStatusById(buff.sourceId);
                 float dmg = CalcBurnDmg(attackerStatus, &status);
-                takeDebuff(dmg, ELEMENT_FIRE);
+                takeDebuff((int)dmg, ELEMENT_FIRE);
                 BattleLog::addDamage(EnemyLoader::idToNameJp(buff.sourceId) ,JsonLoader::idToNameJp(id), 
-                dmg, false, "dot_burn");
+                (int)dmg, false, "dot_burn");
                 printf("[火傷] %s に %d ダメージ (残り%dターン)\n",//デバック用
-                    name.c_str(), dmg, buff.duration);
+                    name.c_str(), (int)dmg, buff.duration);
                 break;
             }
 
@@ -546,11 +546,11 @@ void Character::tickDebuffs(const BattleContext& ctx) {
                 // sourceId からアタッカーのステータスを取得
                 Status* attackerStatus = ctx.getStatusById(buff.sourceId);
                 float dmg = CalcShockDmg(attackerStatus, &status);
-                takeDebuff(dmg, ELEMENT_LIGHTNING);
+                takeDebuff((int)dmg, ELEMENT_LIGHTNING);
                 BattleLog::addDamage(EnemyLoader::idToNameJp(buff.sourceId) ,JsonLoader::idToNameJp(id), 
-                dmg, false, "dot_shock");
+                (int)dmg, false, "dot_shock");
                 printf("[感電] %s に %d ダメージ (残り%dターン)\n",//デバック用
-                    name.c_str(), dmg, buff.duration);
+                    name.c_str(), (int)dmg, buff.duration);
                 break;
             }
 
@@ -559,11 +559,11 @@ void Character::tickDebuffs(const BattleContext& ctx) {
                 // sourceId からアタッカーのステータスを取得
                 Status* attackerStatus = ctx.getStatusById(buff.sourceId);
                 float dmg = CalcWindshearDmg(attackerStatus, &status, buff.stack);
-                takeDebuff(dmg, ELEMENT_WIND);
+                takeDebuff((int)dmg, ELEMENT_WIND);
                 BattleLog::addDamage(EnemyLoader::idToNameJp(buff.sourceId) ,JsonLoader::idToNameJp(id), 
-                dmg, false, "dot_shock");
+                (int)dmg, false, "dot_shock");
                 printf("[風化] %s に %d ダメージ (残り%dターン)\n",
-                    name.c_str(), dmg, buff.duration);
+                    name.c_str(), (int)dmg, buff.duration);
                 break;
             }
 
@@ -593,11 +593,11 @@ void Character::tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff
         {
             Status* attackerstatus = ctx.getStatusById(buff.sourceId);
             float dmg = SilvermaneGunnerSkillBleedDmg(attackerstatus, &status, buff.value);
-            takeDamage(dmg, ELEMENT_PHYSICAL);  
+            takeDamage((int)dmg, ELEMENT_PHYSICAL);  
             BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
-            dmg, false, "dot_bleed");
+            (int)dmg, false, "dot_bleed");
             printf("[スキル持続] %s に %d ダメージ (残り%dターン)\n",//デバック用
-            name.c_str(), dmg, buff.duration);
+            name.c_str(), (int)dmg, buff.duration);
             break;
         }
         default : break;

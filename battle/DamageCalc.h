@@ -33,17 +33,17 @@ public:
     //撃破係数                                                                  //
     float BreakMulti_calc(const float toughness);
     //ダメージ計算　簡易版                                                       //
-    int Damage_calc( const float baseDmg, const float critMulti,
+    float Damage_calc( const float baseDmg, const float critMulti,
          const float dmgCoefficient, const float defMulti,
          const float WeakenMulti, const float AttributeRes, 
          const float DMGTaken, const float DMGMigrationMulti, const float breakMulti,
          const Status* target);
      //弱点撃破による持続ダメージ
-     int Sustain_calc(const float baseDmg, 
+    float Sustain_calc(const float baseDmg, 
          const float BreakEff, const float defMulti,
          const float AttributeRes, const float DMGTaken, const float breakMulti);
      //スキルによる持続ダメージ
-     int SkillSustain_calc(const float baseDmg,
+    float SkillSustain_calc(const float baseDmg,
           const float dmgCoefficient, const float defMulti,
          const float AttributeRes, const float DMGTaken, const float breakMulti);
  
