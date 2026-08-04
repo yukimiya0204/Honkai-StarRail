@@ -327,19 +327,19 @@ static int advanceUntilPlayerTurn(){
         c->lightCone->onTurnStart(c, enemies);
         
         status_CalcAgain(true);//ステータス再計算
-        //バフ・デバフ表示
-
-        if(!c->isAdditionalTurn){
-            c->tickBuffs(context);
-            printf("[debug] 11: tickBuffs OK\n");
-            status_CalcAgain(true);//ステータス再計算
-        }
+ 
     }
 
 
         if(next->isCharacter){
             //printf("check4\n");
             Character* c = (Character*)next->unit;
+            //バフ・デバフ
+            if(!c->isAdditionalTurn){
+                c->tickBuffs(context);
+                printf("[debug] 11: tickBuffs OK\n");
+                status_CalcAgain(true);//ステータス再計算
+            }
             printf("[a] name : %s id : %d\n",c->name.c_str(), c->id);
             currentActiveIndex = getCharacterIndex(c);
             //if(c->isAdditionalTurn) printf("[oneMore] %s\n", c->name.c_str());
