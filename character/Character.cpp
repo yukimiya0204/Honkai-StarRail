@@ -131,9 +131,7 @@ void Character::Status_Hp_calc(bool isGame) {
 
 void Character::Status_Def_calc(bool isGame) {
     if (isGame) {
-        status.AddedDefNotGame = status.DefValue;
-        status.AddedDefGame = (status.Def * status.DefBoost);
-        status.AddedDef = status.AddedDefGame + status.AddedDefNotGame; // ゲーム中の防御力増加分
+        status.AddedDef = (status.Def * status.DefBoost) + status.DefValue; // ゲーム中の防御力増加分
         status.RealDef = status.Def + status.AddedDef;                  // ゲーム中の防御力合計
     } else {
         status.AddedDefNotGame = status.DefValue + (status.Def * status.DefBoost);    // ゲーム外での防御力増加分
@@ -143,12 +141,10 @@ void Character::Status_Def_calc(bool isGame) {
 
 void Character::Status_Spd_calc(bool isGame) {
     if (isGame) {
-        status.AddedSpdNotGame = status.SpdValue;
-        status.AddedSpdGame = (status.Spd * status.SpdBoost);
-        status.AddedSpd = status.AddedSpdGame + status.AddedSpdNotGame; // ゲーム中の速度増加分
+        status.AddedSpd = (status.Spd * status.SpdBoost) + status.SpdValue; // ゲーム中の速度増加分
         status.RealSpd = status.Spd + status.AddedSpd;                  // ゲーム中の速度合計
     } else {
-        status.AddedSpdNotGame = status.SpdValue + (status.Spd * status.SpdBoost);                     // ゲーム外での速度増加分
+        status.AddedSpdNotGame = status.SpdValue + (status.Spd * status.SpdBoost);    // ゲーム外での速度増加分
         status.RealSpd = status.Spd + status.AddedSpdNotGame;          // ゲーム外での速度合計
     }
 }
