@@ -184,7 +184,7 @@ void Seele::takeDamage(int dmg, Element element){
 //---------------------------------------------------------
 // 通常攻撃 (Lv.1〜Lv.7)
 float Seele::BasicTrajectoryTable() const {
-    const float table[] = { 1.80f, 1.98f, 2.16f, 2.34f, 2.52f, 1.00f, 1.10f };
+    const float table[] = { 0.50f, 0.60f, 0.70f, 0.80f, 0.90f, 1.00f, 1.10f };
     return table[BasicTrajectory - 1];
 }
 

@@ -11,7 +11,7 @@
         "AbleEP"    : 120.0,
         "AtkBoost"  : 0.20,
         "DefBoost"  : 0.05,
-        "HpBoost"   : 0.05
+        "HpBoost"   : 0.0
 
     },
     "Himeko": {
