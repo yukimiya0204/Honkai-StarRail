@@ -65,7 +65,7 @@ void SilvermaneSoldier::TirelessCharge(Character& c, std::vector<Enemy*>& enemie
     buff.IsSkill = false;
     buff.stack = 0;
     buff.type = DEBUFF_DEF_DOWN;
-    buff.value = 0.50f;
+    buff.value = 0.15f;
 
     c.removeBuffByBuffId(buff.buffId);
     c.addBuff(buff);

@@ -46,12 +46,13 @@ public:
     void Status_Spd_calc(bool isGame); // ステータス管理：速度（バフ）計算
     //バフ管理
     void addBuff(BuffEntry buff);
-    void tickBuffs();          //ターン開始バフ
+    void tickBuffs(const BattleContext& ctx);          //ターン開始バフ
     void tickBuffsOwnTurn();   //ターン終了バフ
     void applyBuffEffect(const BuffEntry& buff);
     void removeBuffEffect(const BuffEntry& buff);
     //デバフ管理
     void tickDebuffs(const BattleContext& ctx) ;   // DoT処理
+    void tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff) ;
     bool isFrozen()      const;
     bool isImprisoned()  const;
     

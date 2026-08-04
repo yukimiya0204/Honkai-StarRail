@@ -8,5 +8,7 @@ int CalcBurnDmg(const Status* attacker, Status* defender);
 int CalcShockDmg(const Status* attacker, Status* defender);
 int CalcWindshearDmg(const Status* attacker, const Status* defender, int &stack);
 //一旦炎だけ
-int HimekoSkillBurnDmg(const Status* character, const Status* enemy, float value);
+int HimekoSkillBurnDmg(const Status* himeko, const Status* enemy, float value);
+
+int SilvermaneGunnerSkillBleedDmg(const Status* silvermanegunner, const Status* character, float value);
 
