@@ -164,16 +164,17 @@ void Character::addBuff(BuffEntry buff){
 
 
 
-void Character::tickBuffs(){
+void Character::tickBuffs(const BattleContext& ctx){
 
     // まず全バフの効果を status から取り除く
     for(auto& buff : buffs){
         removeBuffEffect(buff);
     }
+    tickDebuffs(ctx);
 
     // durationを減らして期限切れを削除
     for(auto& buff : buffs){
-        if(buff.durationType == DURATION_TYPE_TURN) buff.duration--;
+        if(buff.durationType == DURATION_TYPE_TURN ) buff.duration--;
     }
 
     buffs.erase(
@@ -186,6 +187,8 @@ void Character::tickBuffs(){
     for(auto& buff : buffs){
         applyBuffEffect(buff);
     }
+
+
 }
 
 void Character::tickBuffsOwnTurn(){
