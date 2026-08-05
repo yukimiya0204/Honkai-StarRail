@@ -57,7 +57,7 @@ Enemy::Enemy()
             status.Toughness -= finaltoughness;
             if(status.Toughness < 0) status.Toughness = 0;
 
-            printf("[%s] 靭性 %f 減少 -> %d / %d\n",
+            printf("[%s] 靭性 %f 減少 -> %f / %f\n",
                 name.c_str(), amount,
                 status.Toughness, status.MaxToughness);
 
@@ -682,7 +682,7 @@ void Enemy::tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff){
     void Enemy::printStatus() const{
         printf("===敵=== %s\n", name.c_str());
         Status_print(&status);
-        printf("靭性    : %d / %d\n", status.Toughness, status.MaxToughness);
+        printf("靭性    : %f / %f\n", status.Toughness, status.MaxToughness);
     
         printf("弱点    ：");
         for(int i = 0; i < weakCount; i++){
