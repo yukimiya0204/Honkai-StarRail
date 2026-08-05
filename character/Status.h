@@ -61,8 +61,8 @@ typedef struct{
     
 
 
-    int Toughness;
-    int MaxToughness;
+    float Toughness;
+    float MaxToughness;
 
     int Level;
 

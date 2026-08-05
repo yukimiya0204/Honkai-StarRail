@@ -48,7 +48,13 @@ Enemy::Enemy()
         }
 
         if(isWeak){
-            status.Toughness -= amount;
+            Damage d;
+            float abilitymultiplier = d.GetAbilityMultiplier(1.0f);//この中にはアビリティの属性値が入る。(指定されているとき)
+            float finaltoughness = d.CalcToughnessBreak(amount, 
+                0.0f, 0.0f, 0.0f, 0.0f, abilitymultiplier);
+            /*靭性削減値 = (基礎靭性削減値 + 加算靭性削減値) * (1 + 靭性削減増加％) 
+            * (1 + 弱点撃破効率％ + 靭性被ダメージ増加％) * アビリティ倍率*/
+            status.Toughness -= finaltoughness;
             if(status.Toughness < 0) status.Toughness = 0;
 
             printf("[%s] 靭性 %d 減少 -> %d / %d\n",
