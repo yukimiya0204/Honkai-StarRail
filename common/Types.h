@@ -19,7 +19,6 @@ typedef float       AVValue;            //行動値
 #define DEF_REDUCTION_BASE 20.0f
 #define ENEMY_ID_BASE   100
 #define LIGHTCONE_ID_BASE    200
-Unit_ID ENEMY_ID = 0;
 
 
 typedef enum{

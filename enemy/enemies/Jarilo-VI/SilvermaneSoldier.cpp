@@ -1,4 +1,5 @@
 #include "SilvermaneSoldier.h"
+#include "../../../common/EnemyIdGenerator.h"
 #include "../../../character/Character.h"
 #include "../../../battle/BattleLog.h"
 #include "../../../battle/DamageCalc.h"
@@ -7,7 +8,7 @@
 SilvermaneSoldier::SilvermaneSoldier(){
     name = "SilvermaneSoldier";
     id   = EnemyLoader::nameToId(name);
-    enemy_id = ENEMY_ID++;
+    enemy_id = get_next_enemyId();
     // JSONからステータスを読む
     status = CharacterJson::loadEnemyStatus(name);
 

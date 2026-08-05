@@ -1,4 +1,5 @@
 #include "AutomatonBeetle.h"
+#include "../../../common/EnemyIdGenerator.h"
 #include "../../../character/Character.h"
 #include "../../../battle/BattleLog.h"
 #include "../../../battle/DamageCalc.h"
@@ -16,7 +17,7 @@ public:
 AutomatonBeetle::AutomatonBeetle(){
     name = "AutomatonBeetle";
     id   = EnemyLoader::nameToId(name);
-    enemy_id = ENEMY_ID++;
+    enemy_id = get_next_enemyId();
     HaveShield = false;
     // JSONからステータスを読む
     status = CharacterJson::loadEnemyStatus(name);

@@ -1,4 +1,5 @@
 #include "AutomatonSpider.h"
+#include "../../../common/EnemyIdGenerator.h"
 #include "../../../character/Character.h"
 #include "../../../battle/BattleLog.h"
 #include "../../../battle/BattleSimulator.h"
@@ -9,7 +10,7 @@ AutomatonSpider::AutomatonSpider()
 {
     name = "AutomatonSpider";
     id = EnemyLoader::nameToId(name);
-    enemy_id = ENEMY_ID++;
+    enemy_id = get_next_enemyId();
     RamPercent = 2.0f;
     isModule = false;
     

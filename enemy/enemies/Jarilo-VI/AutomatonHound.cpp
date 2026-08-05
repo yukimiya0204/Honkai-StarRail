@@ -1,4 +1,5 @@
 #include "AutomatonHound.h"
+#include "../../../common/EnemyIdGenerator.h"
 #include "../../../character/Character.h"
 #include "../../../battle/BattleLog.h"
 #include "../../../battle/BattleSimulator.h"
@@ -9,7 +10,7 @@ AutomatonHound::AutomatonHound()
 {
     name = "AutomatonHound";
     id = EnemyLoader::nameToId(name);
-    enemy_id = ENEMY_ID++;
+    enemy_id = get_next_enemyId();
     status = CharacterJson::loadEnemyStatus(name);
 
     CharacterJson::loadEnemyWeakness(name, weakList,weakCount);

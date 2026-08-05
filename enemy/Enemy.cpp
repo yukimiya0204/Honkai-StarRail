@@ -11,6 +11,7 @@
 
 Enemy::Enemy()
     :id(0)
+    ,enemy_id(0)
     ,name("")
     ,weakCount(0)
     ,toughnessBreak(false)
