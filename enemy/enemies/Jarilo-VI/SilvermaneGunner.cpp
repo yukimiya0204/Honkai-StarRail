@@ -1,8 +1,8 @@
 #include "SilvermaneGunner.h"
-#include "../../character/Character.h"
-#include "../../battle/BattleLog.h"
-#include "../../battle/DamageCalc.h"
-#include "../../loader/jsonloader/CharacterJson.h"
+#include "../../../character/Character.h"
+#include "../../../battle/BattleLog.h"
+#include "../../../battle/DamageCalc.h"
+#include "../../../loader/jsonloader/CharacterJson.h"
 
 SilvermaneGunner::SilvermaneGunner(){
     name = "SilvermaneGunner";
