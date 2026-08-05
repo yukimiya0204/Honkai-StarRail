@@ -37,7 +37,7 @@ Enemy::Enemy()
     }
 
     //靭性を削る
-    void Enemy::reduceToughness(int amount, Element attackeElem, int id){
+    void Enemy::reduceToughness(float amount, Element attackeElem, int id){
         //弱点属性かチェック
         bool isWeak = false;
         for(int i = 0; i < weakCount; i++){
@@ -58,7 +58,7 @@ Enemy::Enemy()
             if(status.Toughness < 0) status.Toughness = 0;
 
             printf("[%s] 靭性 %f 減少 -> %f / %f\n",
-                name.c_str(), amount,
+                name.c_str(), finaltoughness,
                 status.Toughness, status.MaxToughness);
 
             //靭性が0になったら靭性破壊

@@ -30,7 +30,7 @@ public:
     //======靭性======
     bool        isToughnessBreak() const;
     bool        isFirstToughnessBreak() const;
-    void        reduceToughness(int amount, Element attackElem, int id);
+    void        reduceToughness(float amount, Element attackElem, int id);
     void        resetToughness();
     void        resetFirstToughness();
 
