@@ -9,6 +9,7 @@ AutomatonSpider::AutomatonSpider()
 {
     name = "AutomatonSpider";
     id = EnemyLoader::nameToId(name);
+    enemy_id = ENEMY_ID++;
     RamPercent = 2.0f;
     isModule = false;
     
@@ -71,6 +72,7 @@ void AutomatonSpider::Ram_Act(std::vector<Character*>& party, std::vector<Enemy*
         );
 
         target->takeDamage(dmg, ELEMENT_PHYSICAL);
+        onAttack(*target, enemies, party, idx);
         BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
 
         if(target->path == target->lightCone->path){

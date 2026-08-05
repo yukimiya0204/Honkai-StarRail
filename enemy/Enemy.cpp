@@ -234,9 +234,11 @@ void Enemy::Status_Spd_calc(bool isGame) {
 
         BuffEntry buff;
         buff.sourceId = id;   //自分自身の
+        buff.uniqueId = enemy_id;   //敵の固有ID
         buff.type     = debuff;
         buff.either   = DEBUFF;
-        buff.IsSkill   = false;
+        buff.IsSkill  = false;
+        buff.IsChar   = false;
         buff.value    = 0.0f;
         buff.duration = duration;
         buff.stack   = 0;
@@ -595,7 +597,7 @@ void Enemy::tickDebuffs(const BattleContext& ctx){
             case DEBUFF_BURN:
             {
                 // sourceId からアタッカーのステータスを取得
-                Status* attackerStatus = ctx.getStatusById(buff.sourceId);
+                Status* attackerStatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
                 float dmg = CalcBurnDmg(attackerStatus, &status);
                 takeDebuff((int)dmg, ELEMENT_FIRE);
                 BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
@@ -607,7 +609,7 @@ void Enemy::tickDebuffs(const BattleContext& ctx){
                case DEBUFF_SHOCK:
             {     
                 // sourceId からアタッカーのステータスを取得
-                Status* attackerStatus = ctx.getStatusById(buff.sourceId);                    float dmg = CalcShockDmg(attackerStatus, &status);
+                Status* attackerStatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);                    float dmg = CalcShockDmg(attackerStatus, &status);
                 takeDebuff((int)dmg, ELEMENT_LIGHTNING);
                 BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
                 (int)dmg, false, "dot_shock");
@@ -618,7 +620,7 @@ void Enemy::tickDebuffs(const BattleContext& ctx){
                case DEBUFF_WINDSHEAR:
             {
                     // sourceId からアタッカーのステータスを取得
-                Status* attackerStatus = ctx.getStatusById(buff.sourceId);
+                Status* attackerStatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
                 float dmg = CalcWindshearDmg(attackerStatus, &status, buff.stack);
                 takeDebuff((int)dmg, ELEMENT_WIND);
                 BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
@@ -653,7 +655,7 @@ void Enemy::tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff){
 
         case DEBUFFID_HIMEKO_ADDITIONAL1:
         {
-            Status* attackerStatus = ctx.getStatusById(buff.sourceId);
+            Status* attackerStatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
             float dmg = HimekoSkillBurnDmg(attackerStatus, &status, buff.value);
             takeDebuff((int)dmg, ELEMENT_FIRE);
             BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
@@ -666,6 +668,24 @@ void Enemy::tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff){
     }
 }
 
+//あるキャラが誰かに攻撃をしたときにバフを確認する。
+void Enemy::onAttack(Character& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select) {
+    for(auto & buff : buffs){
+        switch(buff.buffId){
+            case BUFFID_SILVERMANECANNONEER_SUPPORT:
+            {
+                for(auto & e : enemies){
+                    if(buff.sourceId == e->id && buff.uniqueId == e->enemy_id){
+                        e->followUp(target, party, enemies, select);
+                    }
+                }
+                break;
+            }
+            default : break;
+
+        }
+    }
+}
 
 
     //===========ステータス取得============

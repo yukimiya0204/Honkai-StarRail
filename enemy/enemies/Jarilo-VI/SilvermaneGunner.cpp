@@ -7,6 +7,7 @@
 SilvermaneGunner::SilvermaneGunner(){
     name = "SilvermaneGunner";
     id   = EnemyLoader::nameToId(name);
+    enemy_id = ENEMY_ID++;
     // JSONからステータスを読む
     status = CharacterJson::loadEnemyStatus(name);
 
@@ -46,6 +47,7 @@ void SilvermaneGunner::act(std::vector<Character*>& party, std::vector<Enemy*>& 
     Piercing_Grenade(*target, enemies);
 
     target->takeDamage(dmg, ELEMENT_PHYSICAL);
+    onAttack(*target, enemies, party, idx);
     BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
 
     if(target->path == target->lightCone->path){
@@ -62,10 +64,12 @@ void SilvermaneGunner::Piercing_Grenade(Character& c, std::vector<Enemy*>& enemi
     if(roll <= realchance){
         BuffEntry buff;
         buff.buffId = DEBUFFID_SILVERMANEGUNNER_BLEED;
-        buff.sourceId = this->id;
+        buff.sourceId = id;
+        buff.uniqueId = enemy_id;
         buff.duration = 2;
         buff.either = DEBUFF;
         buff.IsSkill = true;
+        buff.IsChar = false;
         buff.value = 0.15f;
         buff.stack = 0;
         buff.durationType = DURATION_TYPE_TURN;

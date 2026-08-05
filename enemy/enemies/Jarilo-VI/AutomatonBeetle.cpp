@@ -15,7 +15,8 @@ public:
 
 AutomatonBeetle::AutomatonBeetle(){
     name = "AutomatonBeetle";
-    id   = 0;
+    id   = EnemyLoader::nameToId(name);
+    enemy_id = ENEMY_ID++;
     HaveShield = false;
     // JSONからステータスを読む
     status = CharacterJson::loadEnemyStatus(name);
@@ -39,7 +40,7 @@ void AutomatonBeetle::act(std::vector<Character*>& party, std::vector<Enemy*>& e
 
     bool check = false;
 
-     float dmg = d.Damage_calc(
+    float dmg = d.Damage_calc(
         d.BaseDmg_calc(status.Atk, 3.0f, 0),
         d.DamageCalc_critMultiplier(check, status.CritDmg),
         d.DamageCoefficient_calc(status.Physical_DMG_Boost, 0.0f),
@@ -55,6 +56,8 @@ void AutomatonBeetle::act(std::vector<Character*>& party, std::vector<Enemy*>& e
     );
 
     target->takeDamage(dmg, ELEMENT_PHYSICAL);
+    onAttack(*target, enemies, party, idx);
+
     BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
     if(!HaveShield){
         HaveShield = true;
@@ -63,6 +66,7 @@ void AutomatonBeetle::act(std::vector<Character*>& party, std::vector<Enemy*>& e
             target->lightCone->onHit(target, enemies);   // ← LightConeに追加
     }
 }
+
 
  //=======ダメージ・回復=======
     void AutomatonBeetle::takeDamage(int dmg, Element attackElem, int id, float reduce,
@@ -89,8 +93,8 @@ void AutomatonBeetle::act(std::vector<Character*>& party, std::vector<Enemy*>& e
         printf("[toughness]%f / %f\n",status.Toughness, status.MaxToughness);
         printf("istouheness : %d", isToughnessBreak());
         if(!isToughnessBreak()){
-             //靭性削り
-              //printf("[DEBUG] From takeDamage2\n");
+            //靭性削り
+            //printf("[DEBUG] From takeDamage2\n");
         reduceToughness(reduce, attackElem, id);
         }
        

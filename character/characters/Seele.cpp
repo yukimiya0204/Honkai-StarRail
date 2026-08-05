@@ -63,6 +63,8 @@ void Seele::WhenKillEnemyBuff(){
         buff.value      = 0.50f;
         buff.duration   = 3;
         buff.sourceId   = id;
+        buff.IsSkill    = true;
+        buff.IsChar     = true;
         buff.durationType = DURATION_TYPE_TURN;
         buff.stack = 3;
     
@@ -108,6 +110,8 @@ void Seele::isZouhukuBuff(){
         buff.buffId     = BUFFID_SEELE_ADDITIONAL2;
         buff.duration   = 3;
         buff.sourceId   = id;
+        buff.IsSkill    = true;
+        buff.IsChar     = true;
         buff.durationType   = DURATION_TYPE_TURN;
         
         removeBuffByBuffId(buff.buffId);
@@ -127,6 +131,8 @@ void Seele::addSpeedBoostBySkill(){
         buff.buffId   = BUFFID_SEELE_SKILL_SPD_BOOST;
         buff.duration = 3;
         buff.sourceId = id;   // Seele固有のID
+        buff.IsSkill    = true;
+        buff.IsChar     = true;
         buff.stack    = 0;  
         buff.durationType = DURATION_TYPE_TURN;
 
@@ -145,6 +151,8 @@ void Seele::isGiftTrajectory()  {
         buff.buffId   = BUFFID_SEELE_GIFT_DMG_ALL_UP;
         buff.duration = 3;
         buff.sourceId = id;   // Seele固有のID
+        buff.IsSkill    = true;
+        buff.IsChar     = true;
         buff.durationType = DURATION_TYPE_TURN;
 
         // 同じ光円錐からの同じバフだけ上書き

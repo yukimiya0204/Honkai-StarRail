@@ -13,6 +13,7 @@
 FuriaeArcher::FuriaeArcher(){
     name = "FuriaeArcher";
     id   = EnemyLoader::nameToId(name);
+    enemy_id = ENEMY_ID++;
     // JSONからステータスを読む
     status = CharacterJson::loadEnemyStatus(name);
 
@@ -21,9 +22,11 @@ FuriaeArcher::FuriaeArcher(){
     
     BuffEntry buff;
         buff.sourceId = id;
+        buff.uniqueId = enemy_id;
         buff.duration = 3;
         buff.durationType = DURATION_TYPE_FOREVER;
         buff.stack = 3;
+        buff.IsChar = false;
         buff.value = 0.10f;
         buff.type = BUFF_DMG_MIGRATION_UP;
     buffs.push_back(buff);
@@ -58,6 +61,7 @@ void FuriaeArcher::act(std::vector<Character*>& party, std::vector<Enemy*>& enem
         );
         count++;
         party[i]->takeDamage(dmg, ELEMENT_PHYSICAL);
+        onAttack(*party[i], enemies, party, i);
         BattleLog::addDamage(this->name, party[i]->name, dmg, false, "enemy_basic");
 
         if(party[i]->path == party[i]->lightCone->path){
@@ -93,6 +97,7 @@ void FuriaeArcher::act(std::vector<Character*>& party, std::vector<Enemy*>& enem
     );
 
     target->takeDamage(dmg, ELEMENT_PHYSICAL);
+    onAttack(*target, enemies, party, idx);
     BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
 
     if(target->path == target->lightCone->path){

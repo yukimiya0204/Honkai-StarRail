@@ -127,9 +127,11 @@ typedef struct{
 
 typedef struct{
     Unit_ID sourceId;
+    Unit_ID uniqueId;
     BuffOrDebuff either;
     BuffId     buffId;
     BuffType type;
+    bool IsChar;
     bool IsSkill;
     float value;
     int duration;

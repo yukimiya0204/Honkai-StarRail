@@ -17,6 +17,7 @@ public:
     Enemy();
     virtual ~Enemy();
     Unit_ID id;
+    Unit_ID enemy_id;
 
     std::string name;
 
@@ -50,6 +51,8 @@ public:
 
     //==============行動==============
     virtual void act(std::vector<Character*>& party, std::vector<Enemy*>& enemies) {};
+    void onAttack(Character& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select) {};
+    virtual void followUp(Character& target, std::vector<Character*>& party, std::vector<Enemy*>& enemies, int select) {};
     virtual void IfKilledEnemy(std::vector<Character*>& party, std::vector<Enemy*>& enemies) {};
     //=============バフ・デバフ処理==========
     void addBuff(BuffEntry buff);
