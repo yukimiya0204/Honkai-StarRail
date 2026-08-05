@@ -211,7 +211,7 @@ void AutomatonSpider::IfKilledEnemy(std::vector<Character*>& party, std::vector<
                 1.0f,
                 &leftEnemy->status
                 );
-                leftEnemy->takeDamage(dmg, ELEMENT_FIRE, leftEnemy->id ,20,"splash", party, enemies);
+                leftEnemy->takeDamage(dmg, ELEMENT_FIRE, leftEnemy->id ,20.0f,"splash", party, enemies);
                 BattleLog::addDamage(this->name, leftEnemy->name, dmg, false, "splash");
                 break;
             }
