@@ -57,7 +57,7 @@ Enemy::Enemy()
             status.Toughness -= finaltoughness;
             if(status.Toughness < 0) status.Toughness = 0;
 
-            printf("[%s] 靭性 %d 減少 -> %d / %d\n",
+            printf("[%s] 靭性 %f 減少 -> %d / %d\n",
                 name.c_str(), amount,
                 status.Toughness, status.MaxToughness);
 
@@ -112,7 +112,7 @@ Enemy::Enemy()
         }
         printf("[DEBUG] From takeDamage1\n");
         //靭性削りは靭性があるだけ
-        printf("[toughness]%d / %d\n",status.Toughness, status.MaxToughness);
+        printf("[toughness]%f / %f\n",status.Toughness, status.MaxToughness);
         printf("istouheness : %d", isToughnessBreak());
         if(!isToughnessBreak()){
              //靭性削り

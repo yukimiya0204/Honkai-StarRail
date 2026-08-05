@@ -86,7 +86,7 @@ void AutomatonBeetle::act(std::vector<Character*>& party, std::vector<Enemy*>& e
         }
         printf("[DEBUG] From takeDamage1\n");
         //靭性削りは靭性があるだけ
-        printf("[toughness]%d / %d\n",status.Toughness, status.MaxToughness);
+        printf("[toughness]%f / %f\n",status.Toughness, status.MaxToughness);
         printf("istouheness : %d", isToughnessBreak());
         if(!isToughnessBreak()){
              //靭性削り
