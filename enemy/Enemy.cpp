@@ -598,7 +598,7 @@ void Enemy::tickDebuffs(const BattleContext& ctx){
             case DEBUFF_BURN:
             {
                 // sourceId からアタッカーのステータスを取得
-                Status* attackerStatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
+                Status* attackerStatus = ctx.getCharStatusById(buff.sourceId);
                 float dmg = CalcBurnDmg(attackerStatus, &status);
                 takeDebuff((int)dmg, ELEMENT_FIRE);
                 BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
@@ -610,7 +610,7 @@ void Enemy::tickDebuffs(const BattleContext& ctx){
                case DEBUFF_SHOCK:
             {     
                 // sourceId からアタッカーのステータスを取得
-                Status* attackerStatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);                    float dmg = CalcShockDmg(attackerStatus, &status);
+                Status* attackerStatus = ctx.getCharStatusById(buff.sourceId);                    float dmg = CalcShockDmg(attackerStatus, &status);
                 takeDebuff((int)dmg, ELEMENT_LIGHTNING);
                 BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
                 (int)dmg, false, "dot_shock");
@@ -621,7 +621,7 @@ void Enemy::tickDebuffs(const BattleContext& ctx){
                case DEBUFF_WINDSHEAR:
             {
                     // sourceId からアタッカーのステータスを取得
-                Status* attackerStatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
+                Status* attackerStatus = ctx.getCharStatusById(buff.sourceId);
                 float dmg = CalcWindshearDmg(attackerStatus, &status, buff.stack);
                 takeDebuff((int)dmg, ELEMENT_WIND);
                 BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
@@ -656,7 +656,7 @@ void Enemy::tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff){
 
         case DEBUFFID_HIMEKO_ADDITIONAL1:
         {
-            Status* attackerStatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
+            Status* attackerStatus = ctx.getCharStatusById(buff.sourceId);
             float dmg = HimekoSkillBurnDmg(attackerStatus, &status, buff.value);
             takeDebuff((int)dmg, ELEMENT_FIRE);
             BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
