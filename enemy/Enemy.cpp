@@ -183,9 +183,8 @@ void Enemy::Status_Atk_calc(bool isGame){
     
     //756 + 26
 void Enemy::Status_Hp_calc(bool isGame) {
-    if(isGame){
-    status.AddedHpGame = (status.Hp * status.HpBoost); // HP増加分
-    status.AddedHp = status.AddedHpGame + status.HpValue;
+    if(isGame){; 
+    status.AddedHp = (status.Hp * status.HpBoost) + status.HpValue;
     status.MaxHp = status.Hp + status.AddedHp;    // 最大HPに加算
     status.CurrentHp  += status.AddedHp;     // 現在HPに加算
     }else{
