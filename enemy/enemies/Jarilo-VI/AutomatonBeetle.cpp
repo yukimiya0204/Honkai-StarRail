@@ -65,7 +65,7 @@ void AutomatonBeetle::act(std::vector<Character*>& party, std::vector<Enemy*>& e
 }
 
  //=======ダメージ・回復=======
-    void AutomatonBeetle::takeDamage(int dmg, Element attackElem, int id, int reduce,
+    void AutomatonBeetle::takeDamage(int dmg, Element attackElem, int id, float reduce,
         std::string type, 
         std::vector<Character*>& party, std::vector<Enemy*>& enemies){
         printf("[finalDmg]受け取り : %d\n", dmg);

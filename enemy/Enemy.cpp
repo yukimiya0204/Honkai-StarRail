@@ -96,7 +96,7 @@ Enemy::Enemy()
 
 
     //=======ダメージ・回復=======
-    void Enemy::takeDamage(int dmg, Element attackElem, int id, int reduce,
+    void Enemy::takeDamage(int dmg, Element attackElem, int id, float reduce,
         std::string type, 
         std::vector<Character*>& party, std::vector<Enemy*>& enemies){
         printf("[finalDmg]受け取り : %d\n", dmg);
