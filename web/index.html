@@ -25,7 +25,7 @@
             display: flex; 
             gap: 10px; 
             flex-wrap: wrap;
-            }
+            justify-content: flex-start; /* ★追加：左寄せにして余った幅で引き伸ばさないようにする */ }
         .card {
             background: #2a2a4a;
             border: 2px solid #444;
@@ -38,7 +38,7 @@
             position: relative;
             overflow: hidden;
         } 
-        #party-slots .card{
+        #party-slots {
             width: 160px;
             height: 120px;
             padding: 0;
@@ -61,7 +61,7 @@
             padding: 0;
             display: flex;
             align-items: center;
-            justify-content: flex-start; /* ★追加：左寄せにして余った幅で引き伸ばさないようにする */
+            justify-content: center; /* ← 中央揃え */
             gap: 8px;
             background: #111827;
             border: 1px solid #1f2937;
