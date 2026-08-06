@@ -86,43 +86,12 @@ void Character::takeDebuff(int dmg, Element element){
 //isGameのtrueはあまり使わない
 void Character::Status_Atk_calc(bool isGame){
     if(isGame){
-        printf("[%s atk in game 1] AddedAtkNotGame=%d AddedAtkValue=%d AddedAtkGame=%d AddedAtk=%d Atk=%d\n",
-       name.c_str(),
-       status.AddedAtkNotGame,
-       status.AtkValue,
-       status.AddedAtkGame,
-       status.AddedAtk,
-       status.Atk);
     //status.AddedAtkGame = (status.Atk * status.AtkBoost);
     status.AddedAtk = (status.Atk * status.AtkBoost) + status.AtkValue;//ゲーム中の攻撃力増加分
     status.RealAtk  = status.Atk + status.AddedAtk;//ゲーム中の攻撃力合計
-
-    printf("[%s atk in game 2] AddedAtkNotGame=%d AddedAtkValue=%d AddedAtkGame=%d AddedAtk=%d Atk=%d\n",
-       name.c_str(),
-       status.AddedAtkNotGame,
-       status.AtkValue,
-       status.AddedAtkGame,
-       status.AddedAtk,
-       status.Atk);
     }else{
-    printf("[%s atk not in game 1] AddedAtkNotGame=%d AddedAtkValue=%d AddedAtkGame=%d AddedAtk=%d Atk=%d\n",
-       name.c_str(),
-       status.AddedAtkNotGame,
-       status.AtkValue,
-       status.AddedAtkGame,
-       status.AddedAtk,
-       status.Atk);
-        
     status.AddedAtkNotGame = status.AtkValue + (status.Atk * status.AtkBoost);//ゲーム中の攻撃力増加分
     status.RealAtk  = status.Atk + status.AddedAtkNotGame;//ゲーム中の攻撃力合計
-
-    printf("[%s atk not in game 2] AddedAtkNotGame=%d AddedAtkValue=%d AddedAtkGame=%d AddedAtk=%d Atk=%d\n",
-       name.c_str(),
-       status.AddedAtkNotGame,
-       status.AtkValue,
-       status.AddedAtkGame,
-       status.AddedAtk,
-       status.Atk);
     }
 }
 
@@ -531,7 +500,7 @@ void Character::tickDebuffs(const BattleContext& ctx) {
             case DEBUFF_BURN:
             {
                 // sourceId からアタッカーのステータスを取得
-                Status* attackerStatus = ctx.getStatusById(buff.sourceId);
+                Status* attackerStatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
                 float dmg = CalcBurnDmg(attackerStatus, &status);
                 takeDebuff((int)dmg, ELEMENT_FIRE);
                 BattleLog::addDamage(EnemyLoader::idToNameJp(buff.sourceId) ,JsonLoader::idToNameJp(id), 
@@ -544,7 +513,7 @@ void Character::tickDebuffs(const BattleContext& ctx) {
             case DEBUFF_SHOCK:
             {
                 // sourceId からアタッカーのステータスを取得
-                Status* attackerStatus = ctx.getStatusById(buff.sourceId);
+                Status* attackerStatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
                 float dmg = CalcShockDmg(attackerStatus, &status);
                 takeDebuff((int)dmg, ELEMENT_LIGHTNING);
                 BattleLog::addDamage(EnemyLoader::idToNameJp(buff.sourceId) ,JsonLoader::idToNameJp(id), 
@@ -557,7 +526,7 @@ void Character::tickDebuffs(const BattleContext& ctx) {
             case DEBUFF_WINDSHEAR:
             {
                 // sourceId からアタッカーのステータスを取得
-                Status* attackerStatus = ctx.getStatusById(buff.sourceId);
+                Status* attackerStatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
                 float dmg = CalcWindshearDmg(attackerStatus, &status, buff.stack);
                 takeDebuff((int)dmg, ELEMENT_WIND);
                 BattleLog::addDamage(EnemyLoader::idToNameJp(buff.sourceId) ,JsonLoader::idToNameJp(id), 
@@ -591,7 +560,7 @@ void Character::tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff
     switch(buff.buffId){
         case DEBUFFID_SILVERMANEGUNNER_BLEED:
         {
-            Status* attackerstatus = ctx.getStatusById(buff.sourceId);
+            Status* attackerstatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
             float dmg = SilvermaneGunnerSkillBleedDmg(attackerstatus, &status, buff.value);
             takeDamage((int)dmg, ELEMENT_PHYSICAL);  
             BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 

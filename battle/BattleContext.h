@@ -14,8 +14,9 @@ public:
 
     // 既存のメソッド
     Character* getCharacterById(Unit_ID id) const;
-    Enemy* getEnemyById(Unit_ID id) const;
-    Status* getStatusById(Unit_ID id) const;
+    Enemy* getEnemyById(Unit_ID id, Unit_ID enemy_id) const;
+    Status* getCharStatusById(Unit_ID id) const;
+    Status* getEnemyStatusById(Unit_ID id, Unit_ID enemy_id) const;
 
 private:
     std::vector<Character*>& party;

@@ -1,4 +1,3 @@
-// include/enemy/enemies/AutomatonBeetle.h
 #pragma once
 
 #include "../Enemy.h"

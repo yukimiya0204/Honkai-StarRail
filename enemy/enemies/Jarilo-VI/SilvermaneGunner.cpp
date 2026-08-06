@@ -1,23 +1,24 @@
-#include "SilvermaneSoldier.h"
-#include "../../character/Character.h"
-#include "../../battle/BattleLog.h"
-#include "../../battle/DamageCalc.h"
-#include "../../loader/jsonloader/CharacterJson.h"
+#include "SilvermaneGunner.h"
+#include "../../../common/EnemyIdGenerator.h"
+#include "../../../character/Character.h"
+#include "../../../battle/BattleLog.h"
+#include "../../../battle/DamageCalc.h"
+#include "../../../loader/jsonloader/CharacterJson.h"
 
-SilvermaneSoldier::SilvermaneSoldier(){
-    name = "SilvermaneSoldier";
+SilvermaneGunner::SilvermaneGunner(){
+    name = "SilvermaneGunner";
     id   = EnemyLoader::nameToId(name);
+    enemy_id = get_next_enemyId();
     // JSONからステータスを読む
     status = CharacterJson::loadEnemyStatus(name);
 
     // JSONから弱点を読む
     CharacterJson::loadEnemyWeakness(name, weakList, weakCount);
-    
 }
 
-SilvermaneSoldier::~SilvermaneSoldier() {}
+SilvermaneGunner::~SilvermaneGunner() {}
 
-void SilvermaneSoldier::act(std::vector<Character*>& party, std::vector<Enemy*>& enemies) {
+void SilvermaneGunner::act(std::vector<Character*>& party, std::vector<Enemy*>& enemies) {
     Damage d;
     // ランダムなキャラを攻撃
     srand((unsigned int) time(NULL));
@@ -44,36 +45,40 @@ void SilvermaneSoldier::act(std::vector<Character*>& party, std::vector<Enemy*>&
         &target->status
     );
     
-    TirelessCharge(*target, enemies);
+    Piercing_Grenade(*target, enemies);
 
     target->takeDamage(dmg, ELEMENT_PHYSICAL);
+    onAttack(*target, enemies, party, idx);
     BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
 
     if(target->path == target->lightCone->path){
             target->lightCone->onHit(target, enemies);   // ← LightConeに追加
         }
+
 }
 
-
-void SilvermaneSoldier::TirelessCharge(Character& c, std::vector<Enemy*>& enemies){
-    
-    float realchance = CalcRealChance(1.0f, status.EffectHit, c.status.EffectRes, 0.0f);
+void SilvermaneGunner::Piercing_Grenade(Character& c, std::vector<Enemy*>& enemies){
+    float realchance = CalcRealChance(1.0f, status.EffectHit, c.status.EffectRes, c.status.BleedRes);
     srand((unsigned int) time(NULL));
     float roll = (float)rand()/(float)RAND_MAX;
 
     if(roll <= realchance){
         BuffEntry buff;
-        buff.buffId = DEBUFFID_SILVERMANESOLDIER_DEF_BOOST_DOWN;
-        buff.sourceId = this->id;
+        buff.buffId = DEBUFFID_SILVERMANEGUNNER_BLEED;
+        buff.sourceId = id;
+        buff.uniqueId = enemy_id;
         buff.duration = 2;
         buff.either = DEBUFF;
-        buff.durationType = DURATION_TYPE_TURN;
-        buff.IsSkill = false;
-        buff.stack = 0;
-        buff.type = DEBUFF_DEF_DOWN;
+        buff.IsSkill = true;
+        buff.IsChar = false;
         buff.value = 0.15f;
+        buff.stack = 0;
+        buff.durationType = DURATION_TYPE_TURN;
 
         c.removeBuffByBuffId(buff.buffId);
         c.addBuff(buff);
+        printf("[Piercing_Grenade]追加した\n");
     }
 }
+
+

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../Enemy.h"
+#include "../../Enemy.h"
 
 enum{
     VERTICALSTRIKE,

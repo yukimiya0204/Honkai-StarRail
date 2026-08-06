@@ -1,8 +1,9 @@
 #include "AutomatonBeetle.h"
-#include "../../character/Character.h"
-#include "../../battle/BattleLog.h"
-#include "../../battle/DamageCalc.h"
-#include "../../loader/jsonloader/CharacterJson.h"
+#include "../../../common/EnemyIdGenerator.h"
+#include "../../../character/Character.h"
+#include "../../../battle/BattleLog.h"
+#include "../../../battle/DamageCalc.h"
+#include "../../../loader/jsonloader/CharacterJson.h"
 
 /*class AutomatonBeetle : public Enemy {
 public:
@@ -15,7 +16,8 @@ public:
 
 AutomatonBeetle::AutomatonBeetle(){
     name = "AutomatonBeetle";
-    id   = 0;
+    id   = EnemyLoader::nameToId(name);
+    enemy_id = get_next_enemyId();
     HaveShield = false;
     // JSONからステータスを読む
     status = CharacterJson::loadEnemyStatus(name);
@@ -39,7 +41,7 @@ void AutomatonBeetle::act(std::vector<Character*>& party, std::vector<Enemy*>& e
 
     bool check = false;
 
-     float dmg = d.Damage_calc(
+    float dmg = d.Damage_calc(
         d.BaseDmg_calc(status.Atk, 3.0f, 0),
         d.DamageCalc_critMultiplier(check, status.CritDmg),
         d.DamageCoefficient_calc(status.Physical_DMG_Boost, 0.0f),
@@ -55,6 +57,8 @@ void AutomatonBeetle::act(std::vector<Character*>& party, std::vector<Enemy*>& e
     );
 
     target->takeDamage(dmg, ELEMENT_PHYSICAL);
+    onAttack(*target, enemies, party, idx);
+
     BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
     if(!HaveShield){
         HaveShield = true;
@@ -64,8 +68,9 @@ void AutomatonBeetle::act(std::vector<Character*>& party, std::vector<Enemy*>& e
     }
 }
 
+
  //=======ダメージ・回復=======
-    void AutomatonBeetle::takeDamage(int dmg, Element attackElem, int id, int reduce,
+    void AutomatonBeetle::takeDamage(int dmg, Element attackElem, int id, float reduce,
         std::string type, 
         std::vector<Character*>& party, std::vector<Enemy*>& enemies){
         printf("[finalDmg]受け取り : %d\n", dmg);
@@ -86,11 +91,11 @@ void AutomatonBeetle::act(std::vector<Character*>& party, std::vector<Enemy*>& e
         }
         printf("[DEBUG] From takeDamage1\n");
         //靭性削りは靭性があるだけ
-        printf("[toughness]%d / %d\n",status.Toughness, status.MaxToughness);
+        printf("[toughness]%f / %f\n",status.Toughness, status.MaxToughness);
         printf("istouheness : %d", isToughnessBreak());
         if(!isToughnessBreak()){
-             //靭性削り
-              //printf("[DEBUG] From takeDamage2\n");
+            //靭性削り
+            //printf("[DEBUG] From takeDamage2\n");
         reduceToughness(reduce, attackElem, id);
         }
        

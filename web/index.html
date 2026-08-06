@@ -21,26 +21,109 @@
         .screen.active { display: block; }
 
         /* カード */
-        .card-row { display: flex; gap: 10px; flex-wrap: wrap; }
+        .card-row { 
+            display: flex; 
+            gap: 10px; 
+            flex-wrap: wrap;
+            justify-content: flex-start; /* ★追加：左寄せにして余った幅で引き伸ばさないようにする */ }
         .card {
             background: #2a2a4a;
             border: 2px solid #444;
             border-radius: 8px;
             padding: 12px;
-            flex: 1;
+            justify-content: flex-start;
+            flex: 0 0 auto;
             min-width: 120px;
             transition: border-color 0.2s;
             position: relative;
             overflow: hidden;
         }
+        #party-slots,
+        #enemy-slots,
+        #lightcone-slots {
+            justify-content: center; /* スロットを中央に配置する */
+        } 
+        #party-slots .card{
+            width: 160px;
+            height: 120px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center; /* ← 中央揃え */
+            gap: 8px;
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        #enemy-slots .card{
+            width: 160px;
+            height: 120px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center; /* ← 中央揃え */
+            gap: 8px;
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        #available-chars .card{
+            width: 140px;
+            height: 120px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center; /* ← 中央揃え */
+            gap: 8px;
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            flex: 0 0 auto;
+        }
         #lightcone-slots .card,
         #available-lightcones .card {
-            min-width: 160px;
-            min-height: 180px;
+            width: 160px;
+            height: 120px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center; /* ← 中央揃え */
+            gap: 8px;
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            flex: 0 0 auto;
         }
         .card.character-card,
         .card.enemy-card {
+            width: 160px;
+            height: 140px;
             background: rgba(42, 42, 74, 0.9);
+            border: 2px solid #444;
+            border-radius: 8px;
+            padding: 12px;
+            justify-content: flex-start;
+            flex: 0 0 auto;
         }
         .card.character-card::before,
         .card.enemy-card::before {
@@ -200,18 +283,18 @@
         }
 
         .selection-panel {
-            position: absolute;
-            top: 180px;
+            position: fixed;
+            top: 0;
             left: 0;
-            right: 0;
+            width: 50vw;
+            height: 50vw;
             z-index: 20;
-            background: rgba(10, 10, 30, 0.98);
+            background: rgba(10, 10, 30, 0.9);
             border: 1px solid #444;
-            border-radius: 14px;
+            border-right: 1px solid #444;
+            border-radius: 0 14px 14px 0;
             padding: 18px;
-            margin: 0 auto;
             box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-            max-height: calc(100vh - 240px);
             overflow-y: auto;
         }
         .selection-panel.hidden {
@@ -364,8 +447,9 @@ let isCharacterSelectionOpen = false;
 let isLightconeSelectionOpen = false;
 
 //======画像の差し込み=====
-const CHARS  = ["Himeko", "Seele"];//ゲームで使えるキャラクター
-const ENEMIES = ["AutomatonBeetle", "AutomatonSpider", "AutomatonHound", "SilvermaneSoldier", "SilvermaneGunner"];//ゲームで使える敵
+const CHARS  = ["Himeko", "Seele", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a"];//ゲームで使えるキャラクター
+const ENEMIES = ["AutomatonBeetle", "AutomatonSpider", "AutomatonHound", "SilvermaneSoldier",
+ "SilvermaneGunner", "SilvermaneCannoneer"];//ゲームで使える敵
 const CHARACTER_IMAGES = {
     Himeko: "images/characterimages/himeko.png",
     Seele: "images/characterimages/seele.png"
@@ -374,7 +458,9 @@ const ENEMY_IMAGES = {
     AutomatonBeetle: "images/enemyimages/automaton_beetle.png",
     AutomatonSpider: "images/enemyimages/automaton_spider.png",
     AutomatonHound: "images/enemyimages/automaton_hound.png",
-    SilvermaneSoldier: "images/enemyimages/silvermane_soldier.png"
+    SilvermaneSoldier: "images/enemyimages/silvermane_soldier.png",
+    SilvermaneGunner: "images/enemyimages/silvermane_gunner.png",
+    SilvermaneCannoneer: "images/enemyimages/silvermane_cannoneer.png"
 };
 const LIGHTCONE_IMAGES = {
     InTheNight: "images/lightconeimages/in_the_night.png",
