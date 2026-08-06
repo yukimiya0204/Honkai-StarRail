@@ -21,7 +21,8 @@
         .screen.active { display: block; }
 
         /* カード */
-        .card-row { display: flex; gap: 10px; flex-wrap: wrap; }
+        .card-row { display: flex; gap: 10px; flex-wrap: wrap; 
+        justify-content: flex-start; /* ★重要：最後の行の要素が引き伸ばされるのを防ぐ */}
         .card {
             background: #2a2a4a;
             border: 2px solid #444;
