@@ -21,15 +21,18 @@
         .screen.active { display: block; }
 
         /* カード */
-        .card-row { display: flex; gap: 10px; flex-wrap: wrap; }
+        .card-row { 
+            display: flex; 
+            gap: 10px; 
+            flex-wrap: wrap;
+            justify-content: flex-start; /* ★追加：左寄せにして余った幅で引き伸ばさないようにする */ }
         .card {
-            
             background: #2a2a4a;
             border: 2px solid #444;
             border-radius: 8px;
             padding: 12px;
             justify-content: flex-start;
-            flex: 1;
+            flex: 0 0 auto;
             min-width: 120px;
             transition: border-color 0.2s;
             position: relative;
@@ -52,6 +55,7 @@
             text-align: center;
             position: relative;
             overflow: hidden;
+            flex: 0 0 auto;
         }
         #lightcone-slots .card,
         #available-lightcones .card {
