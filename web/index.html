@@ -356,21 +356,29 @@
 <!-- ===== 画面2：敵選択 ===== -->
 <div id="screen-enemy" class="screen">
     <h3>敵編成 (最大5体)</h3>
+    <div id="active-enemy-slot-indicator" class="status-bar" style="margin-bottom: 12px;">
+        <span id="active-enemy-slot-text">選択中のスロット: 1</span>
+    </div>
     <div class="card-row" id="enemy-slots">
         <!-- JSで5つのスロットを生成します -->
     </div>
+
+    <div style="margin: 10px 0 16px; color: #bbb;">
+        各スロットをクリックして、配置する敵を選択してください。
+    </div>
+
+    <!-- 敵選択用のポップアップ（他の選択パネルと統一） -->
+    <div id="enemy-selection-modal" class="selection-panel hidden">
+        <h3>敵を選択</h3>
+        <div class="card-row" id="available-enemies"></div>
+        <div class="btn-row">
+            <button class="btn-blue" onclick="closeEnemyModal()">戻る</button>
+        </div>
+    </div>
+
     <div class="btn-row">
         <button class="btn-blue" onclick="goToCharSelect()">← 戻る</button>
         <button id="btn-next" class="btn-gold" onclick="goToStatusConfirm()">次へ →</button>
-    </div>
-</div>
-
-<!-- 敵選択用のポップアップ（モーダル） -->
-<div id="enemy-selection-modal" class="selection-panel hidden">
-    <h3>敵を選択</h3>
-    <div class="card-row" id="available-enemies"></div>
-    <div class="btn-row">
-        <button class="btn-blue" onclick="closeEnemyModal()">戻る</button>
     </div>
 </div>
 
