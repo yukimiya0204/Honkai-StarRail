@@ -63,6 +63,8 @@ void Seele::WhenKillEnemyBuff(){
         buff.value      = 0.50f;
         buff.duration   = 3;
         buff.sourceId   = id;
+        buff.IsSkill    = true;
+        buff.IsChar     = true;
         buff.durationType = DURATION_TYPE_TURN;
         buff.stack = 3;
     
@@ -108,6 +110,8 @@ void Seele::isZouhukuBuff(){
         buff.buffId     = BUFFID_SEELE_ADDITIONAL2;
         buff.duration   = 3;
         buff.sourceId   = id;
+        buff.IsSkill    = true;
+        buff.IsChar     = true;
         buff.durationType   = DURATION_TYPE_TURN;
         
         removeBuffByBuffId(buff.buffId);
@@ -127,6 +131,8 @@ void Seele::addSpeedBoostBySkill(){
         buff.buffId   = BUFFID_SEELE_SKILL_SPD_BOOST;
         buff.duration = 3;
         buff.sourceId = id;   // Seele固有のID
+        buff.IsSkill    = true;
+        buff.IsChar     = true;
         buff.stack    = 0;  
         buff.durationType = DURATION_TYPE_TURN;
 
@@ -145,6 +151,8 @@ void Seele::isGiftTrajectory()  {
         buff.buffId   = BUFFID_SEELE_GIFT_DMG_ALL_UP;
         buff.duration = 3;
         buff.sourceId = id;   // Seele固有のID
+        buff.IsSkill    = true;
+        buff.IsChar     = true;
         buff.durationType = DURATION_TYPE_TURN;
 
         // 同じ光円錐からの同じバフだけ上書き
@@ -274,7 +282,7 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
     dmg_total += dmg;
 }
 
-    target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, id, 10, "basic", party, enemies);
+    target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, id, 10.0f, "basic", party, enemies);
     printf("a\n");
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "basic_total");
     printf("A\n");
@@ -384,7 +392,7 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
         BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "skill");
         }
     
-    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id, 20, "skill", party, enemies);
+    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id, 20.0f, "skill", party, enemies);
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "skill_total");
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
@@ -544,7 +552,7 @@ void Seele::useSkillByAttackMin(Enemy& target, std::vector<Enemy*>& enemies, std
     dmg_total +=dmg;
     BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "skill");
     }
-    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id, 20, "skill", party, enemies);
+    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id, 20.0f, "skill", party, enemies);
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "skill_total");
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
@@ -626,7 +634,7 @@ void Seele::useSkillByAttackZero(Enemy& target, std::vector<Enemy*>& enemies, st
     dmg_total += dmg;
     BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "skill");
 }
-    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id, 20, "skill", party, enemies);
+    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id, 20.0f, "skill", party, enemies);
 
     if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "skill_total");
@@ -702,7 +710,7 @@ void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector
     );
 
     BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "ult");
-    target.takeDamage(dmg, ELEMENT_QUANTUM, id, 30, "ult", party, enemies);
+    target.takeDamage(dmg, ELEMENT_QUANTUM, id, 30.0f, "ult", party, enemies);
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
     if(target.isToughnessBreak()){

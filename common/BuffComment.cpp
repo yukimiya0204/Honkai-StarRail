@@ -1,6 +1,6 @@
 #include <sstream>
 
-#include "BuffComent.h"
+#include "BuffComment.h"
 #include "BuffId.h"
 
 
@@ -32,7 +32,10 @@ std::string commentedBuff(BuffEntry& buff){
     //敵のバフ・デバフ
     case  DEBUFFID_SILVERMANESOLDIER_DEF_BOOST_DOWN:
         oss << "DEBUFFID_SILVERMANESOLDIER_DEF_BOOST_DOWN value" << buff.value << "duration " << buff.duration;
-        break; 
+        break;
+    case BUFFID_SILVERMANECANNONEER_SUPPORT:
+        oss << "BUFFID_SILVERMANECANNONEER_SUPPORT";
+        break;
     case DEBUFFID_SILVERMANEGUNNER_BLEED:
         oss << "出血: 最大HPの" << buff.value << "%ダメージ" << "残り" <<buff.duration << "ターン"; 
         break;

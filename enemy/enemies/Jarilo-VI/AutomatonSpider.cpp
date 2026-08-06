@@ -1,14 +1,16 @@
 #include "AutomatonSpider.h"
-#include "../../character/Character.h"
-#include "../../battle/BattleLog.h"
-#include "../../battle/BattleSimulator.h"
-#include "../../battle/DamageCalc.h"
-#include "../../loader/jsonloader/CharacterJson.h"
+#include "../../../common/EnemyIdGenerator.h"
+#include "../../../character/Character.h"
+#include "../../../battle/BattleLog.h"
+#include "../../../battle/BattleSimulator.h"
+#include "../../../battle/DamageCalc.h"
+#include "../../../loader/jsonloader/CharacterJson.h"
 
 AutomatonSpider::AutomatonSpider()
 {
     name = "AutomatonSpider";
     id = EnemyLoader::nameToId(name);
+    enemy_id = get_next_enemyId();
     RamPercent = 2.0f;
     isModule = false;
     
@@ -71,6 +73,7 @@ void AutomatonSpider::Ram_Act(std::vector<Character*>& party, std::vector<Enemy*
         );
 
         target->takeDamage(dmg, ELEMENT_PHYSICAL);
+        onAttack(*target, enemies, party, idx);
         BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
 
         if(target->path == target->lightCone->path){
@@ -211,7 +214,7 @@ void AutomatonSpider::IfKilledEnemy(std::vector<Character*>& party, std::vector<
                 1.0f,
                 &leftEnemy->status
                 );
-                leftEnemy->takeDamage(dmg, ELEMENT_FIRE, leftEnemy->id ,20,"splash", party, enemies);
+                leftEnemy->takeDamage(dmg, ELEMENT_FIRE, leftEnemy->id ,20.0f,"splash", party, enemies);
                 BattleLog::addDamage(this->name, leftEnemy->name, dmg, false, "splash");
                 break;
             }

@@ -11,6 +11,7 @@
 
 Enemy::Enemy()
     :id(0)
+    ,enemy_id(0)
     ,name("")
     ,weakCount(0)
     ,toughnessBreak(false)
@@ -37,7 +38,7 @@ Enemy::Enemy()
     }
 
     //靭性を削る
-    void Enemy::reduceToughness(int amount, Element attackeElem, int id){
+    void Enemy::reduceToughness(float amount, Element attackeElem, int id){
         //弱点属性かチェック
         bool isWeak = false;
         for(int i = 0; i < weakCount; i++){
@@ -48,11 +49,17 @@ Enemy::Enemy()
         }
 
         if(isWeak){
-            status.Toughness -= amount;
+            Damage d;
+            float abilitymultiplier = d.GetAbilityMultiplier(1.0f);//この中にはアビリティの属性値が入る。(指定されているとき)
+            float finaltoughness = d.CalcToughnessBreak(amount, 
+                0.0f, 0.0f, 0.0f, 0.0f, abilitymultiplier);
+            /*靭性削減値 = (基礎靭性削減値 + 加算靭性削減値) * (1 + 靭性削減増加％) 
+            * (1 + 弱点撃破効率％ + 靭性被ダメージ増加％) * アビリティ倍率*/
+            status.Toughness -= finaltoughness;
             if(status.Toughness < 0) status.Toughness = 0;
 
-            printf("[%s] 靭性 %d 減少 -> %d / %d\n",
-                name.c_str(), amount,
+            printf("[%s] 靭性 %f 減少 -> %f / %f\n",
+                name.c_str(), finaltoughness,
                 status.Toughness, status.MaxToughness);
 
             //靭性が0になったら靭性破壊
@@ -90,7 +97,7 @@ Enemy::Enemy()
 
 
     //=======ダメージ・回復=======
-    void Enemy::takeDamage(int dmg, Element attackElem, int id, int reduce,
+    void Enemy::takeDamage(int dmg, Element attackElem, int id, float reduce,
         std::string type, 
         std::vector<Character*>& party, std::vector<Enemy*>& enemies){
         printf("[finalDmg]受け取り : %d\n", dmg);
@@ -106,7 +113,7 @@ Enemy::Enemy()
         }
         printf("[DEBUG] From takeDamage1\n");
         //靭性削りは靭性があるだけ
-        printf("[toughness]%d / %d\n",status.Toughness, status.MaxToughness);
+        printf("[toughness]%f / %f\n",status.Toughness, status.MaxToughness);
         printf("istouheness : %d", isToughnessBreak());
         if(!isToughnessBreak()){
              //靭性削り
@@ -183,9 +190,8 @@ void Enemy::Status_Atk_calc(bool isGame){
     
     //756 + 26
 void Enemy::Status_Hp_calc(bool isGame) {
-    if(isGame){
-    status.AddedHpGame = (status.Hp * status.HpBoost); // HP増加分
-    status.AddedHp = status.AddedHpGame + status.HpValue;
+    if(isGame){; 
+    status.AddedHp = (status.Hp * status.HpBoost) + status.HpValue;
     status.MaxHp = status.Hp + status.AddedHp;    // 最大HPに加算
     status.CurrentHp  += status.AddedHp;     // 現在HPに加算
     }else{
@@ -229,9 +235,11 @@ void Enemy::Status_Spd_calc(bool isGame) {
 
         BuffEntry buff;
         buff.sourceId = id;   //自分自身の
+        buff.uniqueId = enemy_id;   //敵の固有ID
         buff.type     = debuff;
         buff.either   = DEBUFF;
-        buff.IsSkill   = false;
+        buff.IsSkill  = false;
+        buff.IsChar   = false;
         buff.value    = 0.0f;
         buff.duration = duration;
         buff.stack   = 0;
@@ -590,7 +598,7 @@ void Enemy::tickDebuffs(const BattleContext& ctx){
             case DEBUFF_BURN:
             {
                 // sourceId からアタッカーのステータスを取得
-                Status* attackerStatus = ctx.getStatusById(buff.sourceId);
+                Status* attackerStatus = ctx.getCharStatusById(buff.sourceId);
                 float dmg = CalcBurnDmg(attackerStatus, &status);
                 takeDebuff((int)dmg, ELEMENT_FIRE);
                 BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
@@ -602,7 +610,7 @@ void Enemy::tickDebuffs(const BattleContext& ctx){
                case DEBUFF_SHOCK:
             {     
                 // sourceId からアタッカーのステータスを取得
-                Status* attackerStatus = ctx.getStatusById(buff.sourceId);                    float dmg = CalcShockDmg(attackerStatus, &status);
+                Status* attackerStatus = ctx.getCharStatusById(buff.sourceId);                    float dmg = CalcShockDmg(attackerStatus, &status);
                 takeDebuff((int)dmg, ELEMENT_LIGHTNING);
                 BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
                 (int)dmg, false, "dot_shock");
@@ -613,7 +621,7 @@ void Enemy::tickDebuffs(const BattleContext& ctx){
                case DEBUFF_WINDSHEAR:
             {
                     // sourceId からアタッカーのステータスを取得
-                Status* attackerStatus = ctx.getStatusById(buff.sourceId);
+                Status* attackerStatus = ctx.getCharStatusById(buff.sourceId);
                 float dmg = CalcWindshearDmg(attackerStatus, &status, buff.stack);
                 takeDebuff((int)dmg, ELEMENT_WIND);
                 BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
@@ -648,7 +656,7 @@ void Enemy::tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff){
 
         case DEBUFFID_HIMEKO_ADDITIONAL1:
         {
-            Status* attackerStatus = ctx.getStatusById(buff.sourceId);
+            Status* attackerStatus = ctx.getCharStatusById(buff.sourceId);
             float dmg = HimekoSkillBurnDmg(attackerStatus, &status, buff.value);
             takeDebuff((int)dmg, ELEMENT_FIRE);
             BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
@@ -661,6 +669,24 @@ void Enemy::tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff){
     }
 }
 
+//あるキャラが誰かに攻撃をしたときにバフを確認する。
+void Enemy::onAttack(Character& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select) {
+    for(auto & buff : buffs){
+        switch(buff.buffId){
+            case BUFFID_SILVERMANECANNONEER_SUPPORT:
+            {
+                for(auto & e : enemies){
+                    if(buff.sourceId == e->id && buff.uniqueId == e->enemy_id){
+                        e->followUp(target, party, enemies, select);
+                    }
+                }
+                break;
+            }
+            default : break;
+
+        }
+    }
+}
 
 
     //===========ステータス取得============
@@ -677,7 +703,7 @@ void Enemy::tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff){
     void Enemy::printStatus() const{
         printf("===敵=== %s\n", name.c_str());
         Status_print(&status);
-        printf("靭性    : %d / %d\n", status.Toughness, status.MaxToughness);
+        printf("靭性    : %f / %f\n", status.Toughness, status.MaxToughness);
     
         printf("弱点    ：");
         for(int i = 0; i < weakCount; i++){
