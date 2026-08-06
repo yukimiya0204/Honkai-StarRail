@@ -366,10 +366,12 @@
 </div>
 
 <!-- 敵選択用のポップアップ（モーダル） -->
-<div id="enemy-selection-modal" class="screen">
+<div id="enemy-selection-modal" class="selection-panel hidden">
     <h3>敵を選択</h3>
     <div class="card-row" id="available-enemies"></div>
-    <button class="btn-blue" onclick="closeEnemyModal()">戻る</button>
+    <div class="btn-row">
+        <button class="btn-blue" onclick="closeEnemyModal()">戻る</button>
+    </div>
 </div>
 
 <!-- ===== 画面3：ステータス確認 ===== -->
