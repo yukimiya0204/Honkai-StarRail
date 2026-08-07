@@ -164,7 +164,7 @@
         "weakElements" : ["PHYSICAL", "ICE"]
     },
         "Test" : {
-        "Hp"       : 1000000,
+        "Hp"       : 10000,
         "level"    : 40,
         "Atk"      : 155,
         "Spd"      : 100,
