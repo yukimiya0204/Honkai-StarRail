@@ -275,8 +275,25 @@
         }
 
         .turn-item {
-            padding: 5px;
-            border-bottom: 1px solid #444;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .turn-item-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 4px;
+            background: #222;
+            background-image: var(--turn-item-bg, none);
+            background-size: cover;
+            background-position: center;
+            border: 1px solid #666;
+            flex: 0 0 auto;
+        }
+
+        .turn-item-text {
+            flex: 1;
         }
 
         #screen-char {
@@ -1346,19 +1363,30 @@ function updateBattleUI(){
 // リストを描画する関数を新しく作る
 function renderTurnOrder(units) {
     const listElement = document.getElementById("turn-order-list");
-    listElement.innerHTML = ""; // 一度リストをクリア
+    listElement.innerHTML = "";
 
     units.forEach((unit) => {
         const li = document.createElement("li");
         li.className = "turn-item";
-        
-        // 名前と行動値を表示（例: 「ゼーレ (行動値: 50)」）
-        li.textContent = `${unit.name} (行動値: ${unit.actionValue})`;
-        
+
+        const icon = document.createElement("span");
+        icon.className = "turn-item-icon";
+
+        // キャラ優先で探し、なければ敵画像を使う
+        const imagePath = CHARACTER_IMAGES[unit.name] || ENEMY_IMAGES[unit.name];
+        if (imagePath) {
+            icon.style.setProperty("--turn-item-bg", `url('${imagePath}')`);
+        }
+
+        const text = document.createElement("span");
+        text.className = "turn-item-text";
+        text.textContent = `${unit.name} (行動値: ${unit.actionValue})`;
+
+        li.appendChild(icon);
+        li.appendChild(text);
         listElement.appendChild(li);
     });
 }
-
 // 1秒待機するヘルパー関数
 const sleep = (msec) => new Promise(resolve => setTimeout(resolve, msec));
 
