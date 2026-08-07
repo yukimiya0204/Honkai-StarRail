@@ -1378,7 +1378,7 @@ function renderTurnOrder(units) {
         const imagePath = CHARACTER_IMAGES[unit.name] || ENEMY_IMAGES[unit.name];
         if (imagePath) {
             li.style.setProperty("--turn-item-bg", `url('${imagePath}')`);
-            li.style.setProperty("--turn-item-bg-opacity", "0.4");
+            li.style.setProperty("--turn-item-bg-opacity", "0.7");
         }
 
         const text = document.createElement("span");
