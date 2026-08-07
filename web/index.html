@@ -144,6 +144,10 @@
         }
         .card:hover { border-color: #888; }
         .card.selected { border-color: #e0b84a; }
+        .card.ult-ready {
+            border-color: #2196f3;
+            box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.35), 0 0 12px rgba(33, 150, 243, 0.4);
+        }
         .card.dead { opacity: 0.4; }
         .card b { font-size: 16px; }
 
@@ -492,6 +496,8 @@
 let selectedChar  = "Himeko";//現在選択しているキャラ
 let selectedEnemy = "AutomatonBeetle";//現在選択している敵
 let selectedEnemyIndex = 0;//敵パーティの何番目にいるか
+let selectedUltimateCasterIndex = -1;
+let isUltimateMode = false;
 let currentChar   = 0;//パーティの何番目にいるか
 let battleActive  = false;//現在戦闘中かどうか
 let partySlots = [null, null, null, null];//パーティのスロット
@@ -1248,6 +1254,8 @@ function displayStatus(){
 function startBattle(){
     battleActive = true;
     selectedEnemyIndex = 0;
+    selectedUltimateCasterIndex = -1;
+    setUltimateMode(false);
     document.getElementById("result-msg").textContent = "";
     enableButtons();
     showScreen("screen-battle");
@@ -1270,6 +1278,9 @@ function updateBattleUI(){
     const state = JSON.parse(Module.UTF8ToString(ptr));
 
     const activeIndex = state.activeCharIndex;
+    if (activeIndex >= 0) {
+        currentChar = activeIndex;
+    }
     console.log("現在操作できるのはキャラクター番号:", activeIndex); 
 
     const activeChar = state.party[state.activeCharIndex];
@@ -1322,7 +1333,11 @@ function updateBattleUI(){
         const hpPct = c.maxHp > 0 ? (c.currentHp / c.maxHp * 100) : 0;
         const epPct = c.maxEp > 0 ? (c.ep / c.maxEp * 100) : 0;
         const card  = document.createElement("div");
-        card.className = "card battle-unit-card" + (i === currentChar ? " selected" : "");
+        card.className = "card battle-unit-card" + (i === currentChar ? " selected" : "") + (isUltimateMode && i === selectedUltimateCasterIndex ? " ult-ready" : "");
+        card.onclick = () => {
+            selectedUltimateCasterIndex = i;
+            updateBattleUI();
+        };
 
         const charBattleImage = CHARACTER_IMAGES[c.name];
         applyBattleCardBackground(card, charBattleImage, "character");
@@ -1568,15 +1583,63 @@ async function doSkill(){
     
 }
 
+function setUltimateMode(enabled){
+    isUltimateMode = enabled;
+
+    const attackBtn = document.getElementById("btn-attack");
+    const skillBtn = document.getElementById("btn-skill");
+    const ultBtn = document.getElementById("btn-ultimate");
+    if (!attackBtn || !skillBtn || !ultBtn) return;
+
+    if (enabled) {
+        attackBtn.style.display = "none";
+        skillBtn.style.display = "none";
+        ultBtn.textContent = "奥義発動";
+        ultBtn.classList.remove("btn-purple");
+        ultBtn.classList.add("btn-gold");
+    } else {
+        attackBtn.style.display = "";
+        skillBtn.style.display = "";
+        ultBtn.textContent = "奥義";
+        ultBtn.classList.add("btn-purple");
+        ultBtn.classList.remove("btn-gold");
+    }
+}
+
 // ===== 奥義 =====
-function doUltimate(){
+async function doUltimate(){
     const ptr = Module._getBattleState();
     const state = JSON.parse(Module.UTF8ToString(ptr));
-    const activeIndex = state.activeCharIndex;
-    
-    const result = Module._doUltimate(activeIndex, selectedEnemyIndex);
-    addLog(`[${state.party[activeIndex]?.name}] 奥義`, "ult");
+
+    if (!isUltimateMode) {
+        setUltimateMode(true);
+        if (selectedUltimateCasterIndex < 0 && state.activeCharIndex >= 0) {
+            selectedUltimateCasterIndex = state.activeCharIndex;
+        }
+        addLog("奥義モード: 味方と敵を選択して、もう一度奥義を押してください", "info");
+        updateBattleUI();
+        return;
+    }
+
+    if(selectedUltimateCasterIndex < 0){
+        addLog("奥義を使う味方を選択してください", "info");
+        return;
+    }
+
+    const casterIndex = selectedUltimateCasterIndex;
+    const caster = state.party[casterIndex];
+    if (!caster) {
+        addLog("奥義を使う味方が不正です", "info");
+        return;
+    }
+
+    const result = Module._doUltimate(casterIndex, selectedEnemyIndex);
+    addLog(`[${caster.name}] 奥義`, "ult");
+    await displayBattleLog();
     handleResult(result);
+
+    selectedUltimateCasterIndex = -1;
+    setUltimateMode(false);
     updateBattleUI();
 }
 
@@ -1601,6 +1664,8 @@ function handleResult(result){
 // ===== リセット =====
 function resetGame(){
     battleActive = false;
+    selectedUltimateCasterIndex = -1;
+    setUltimateMode(false);
 
     // C++側のインスタンスを削除してメモリをクリーンにする
     if (Module._resetBattle) {
