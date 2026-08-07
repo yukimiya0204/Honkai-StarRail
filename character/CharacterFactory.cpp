@@ -98,6 +98,7 @@ Enemy* CharacterFactory::createEnemy(const std::string& name){
     else if(name == "AutomatonHound") e = new AutomatonHound();
     else if(name == "SilvermaneSoldier") e = new SilvermaneSoldier();
     else if(name == "SilvermaneGunner") e = new SilvermaneGunner();
+    else if(name == "Test") e = new Test();
     else{
         printf("[%s]未知のキャラクター\n", name.c_str());
         return nullptr;
