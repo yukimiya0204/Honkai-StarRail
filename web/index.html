@@ -116,28 +116,20 @@
         }
         .card.character-card,
         .card.enemy-card {
-            width: 160px;
-            height: 140px;
-            background: rgba(42, 42, 74, 0.9);
-            border: 2px solid #444;
-            border-radius: 8px;
-            padding: 12px;
-            justify-content: flex-start;
-            flex: 0 0 auto;
+            position: relative;
+            isolation: isolate;
         }
         .card.character-card::before,
         .card.enemy-card::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background-image: var(--card-bg, none);
-            background-size: cover;
-            background-position: center;
-            opacity: var(--card-bg-opacity, 0.3);
-            filter: brightness(0.75);
-            pointer-events: none;
+           z-index: 0;
         }
         .card .card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 戦闘カードは直下要素も前面に固定（保険） */
+        #screen-battle .battle-unit-card > * {
             position: relative;
             z-index: 1;
         }
@@ -1280,11 +1272,13 @@ function updateBattleUI(){
         applyBattleCardBackground(card, enemyBattleImage, "enemy");
         
         card.innerHTML = `
-            <b>${e.name}</b>
-            <div>HP: ${e.currentHp} / ${e.maxHp}</div>
-            <div class="bar-wrap"><div class="bar hp-bar" style="width:${hpPct}%"></div></div>
-            <div>靭性: ${e.toughness} / ${e.maxToughness}</div>
-            <div class="bar-wrap"><div class="bar to-bar" style="width:${toPct}%"></div></div>
+            <div class="card-content">
+                <b>${e.name}</b>
+                <div>HP: ${e.currentHp} / ${e.maxHp}</div>
+                <div class="bar-wrap"><div class="bar hp-bar" style="width:${hpPct}%"></div></div>
+                <div>靭性: ${e.toughness} / ${e.maxToughness}</div>
+                <div class="bar-wrap"><div class="bar to-bar" style="width:${toPct}%"></div></div>
+            </div>
         `;
         enemyDiv.appendChild(card);
     });
@@ -1302,11 +1296,13 @@ function updateBattleUI(){
         applyBattleCardBackground(card, charBattleImage, "character");
 
         card.innerHTML = `
-            <b>${c.name}</b>
-            <div>HP: ${c.currentHp} / ${c.maxHp}</div>
-            <div class="bar-wrap"><div class="bar hp-bar" style="width:${hpPct}%"></div></div>
-            <div>EP: ${c.ep} / ${c.maxEp}</div>
-            <div class="bar-wrap"><div class="bar ep-bar" style="width:${epPct}%"></div></div>
+            <div class="card-content">
+                <b>${c.name}</b>
+                <div>HP: ${c.currentHp} / ${c.maxHp}</div>
+                <div class="bar-wrap"><div class="bar hp-bar" style="width:${hpPct}%"></div></div>
+                <div>EP: ${c.ep} / ${c.maxEp}</div>
+                <div class="bar-wrap"><div class="bar ep-bar" style="width:${epPct}%"></div></div>
+            </div>
         `;
         partyDiv.appendChild(card);
     });
