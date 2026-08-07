@@ -814,15 +814,11 @@ function renderAvailableEnemies() {
         renderEnemySlots();
         closeEnemySelection();
     };
-    emptyCard.onclick = () => {
-        enemySlots[activeEnemySlotIndex] = name;
-        renderEnemySlots();
-        closeEnemySelection();
-    };
+
     div.appendChild(emptyCard);
 
     // ENEMIESリストから生成
-    ENEMIES.forEach(name => {
+    ENEMIES.forEach((name, index) => {
         const card = document.createElement("div");
         card.className = "card" + (index === activeEnemySlotIndex ? " selected" : "");
         if (ENEMY_IMAGES[name]) {
@@ -834,14 +830,14 @@ function renderAvailableEnemies() {
         card.onclick = () => {
             enemySlots[activeEnemySlotIndex] = name;
             renderEnemySlots();
-            showScreen("screen-enemy");
+            closeEnemySelection();
         };
         div.appendChild(card);
     });
 }
 
 function closeEnemyModal() {
-    showScreen("screen-enemy");
+    closeEnemySelection();
 }
 
 
