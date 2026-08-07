@@ -359,17 +359,19 @@
     <div class="card-row" id="enemy-slots">
         <!-- JSで5つのスロットを生成します -->
     </div>
+
+    <div id="enemy-selection-modal" class="selection-panel hidden">
+        <h3>敵を選択</h3>
+        <div class="card-row" id="available-enemies"></div>
+        <div class="btn-row">
+            <button class="btn-blue" onclick="closeEnemyModal()">戻る</button>
+        </div>
+    </div>
+
     <div class="btn-row">
         <button class="btn-blue" onclick="goToCharSelect()">← 戻る</button>
-        <button id="btn-next" class="btn-gold" onclick="goToStatusConfirm()">次へ →</button>
+        <button class="btn-gold" onclick="goToStatusConfirm()">次へ →</button>
     </div>
-</div>
-
-<!-- 敵選択用のポップアップ（モーダル） -->
-<div id="enemy-selection-modal" class="screen">
-    <h3>敵を選択</h3>
-    <div class="card-row" id="available-enemies"></div>
-    <button class="btn-blue" onclick="closeEnemyModal()">戻る</button>
 </div>
 
 <!-- ===== 画面3：ステータス確認 ===== -->
@@ -445,6 +447,7 @@ let enemySlots = [null, null, null, null, null]; // 敵用スロット（5枠）
 let activeEnemySlotIndex = 0; // 現在選択中の敵スロット
 let isCharacterSelectionOpen = false;
 let isLightconeSelectionOpen = false;
+let isEnemySelectionOpen = false;
 
 //======画像の差し込み=====
 const CHARS  = ["Himeko", "Seele", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a"];//ゲームで使えるキャラクター
@@ -770,13 +773,31 @@ function renderEnemySlots() {
         }
         card.innerHTML = `<div class="card-content"><b>${enemyName || "空き"}</b></div>`;
         card.onclick = () => {
-            activeEnemySlotIndex = index;
-            showScreen("enemy-selection-modal"); // 敵選択用モーダルへ
-            renderAvailableEnemies();
+            openEnemySelection(index);
         };
         div.appendChild(card);
     });
 }
+
+function openEnemySelection(index) {
+    activeEnemySlotIndex = index;
+    isEnemySelectionOpen = true;
+
+    renderEnemySlots();
+    renderAvailableEnemies();
+
+    const panel = document.getElementById("enemy-selection-modal");
+    if (panel) panel.classList.remove("hidden");
+}
+
+function closeEnemySelection() {
+    isEnemySelectionOpen = false;
+
+    const panel = document.getElementById("enemy-selection-modal");
+    if (panel) panel.classList.add("hidden");
+
+    renderEnemySlots();
+};
 
 // ★敵用：選択可能な敵リストのレンダリング
 function renderAvailableEnemies() {
@@ -791,14 +812,19 @@ function renderAvailableEnemies() {
     emptyCard.onclick = () => {
         enemySlots[activeEnemySlotIndex] = null;
         renderEnemySlots();
-        showScreen("screen-enemy");
+        closeEnemySelection();
+    };
+    emptyCard.onclick = () => {
+        enemySlots[activeEnemySlotIndex] = name;
+        renderEnemySlots();
+        closeEnemySelection();
     };
     div.appendChild(emptyCard);
 
     // ENEMIESリストから生成
     ENEMIES.forEach(name => {
         const card = document.createElement("div");
-        card.className = "card";
+        card.className = "card" + (index === activeEnemySlotIndex ? " selected" : "");
         if (ENEMY_IMAGES[name]) {
             card.classList.add("enemy-card");
             card.style.setProperty("--card-bg", `url('${ENEMY_IMAGES[name]}')`);
@@ -864,6 +890,7 @@ function buildEnemyList(){
 }
 
 function goToCharSelect(){
+    closeEnemySelection();
     showScreen("screen-char");
 }
 
@@ -876,6 +903,7 @@ function allocateString(str) {
 }
 
 function goToStatusConfirm(){
+    closeEnemySelection();
     // モジュールの準備確認（ここが重要です）
     if (!Module._initBattle) {
         console.error("Wasmモジュールがまだ初期化されていません");
