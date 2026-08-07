@@ -121,7 +121,16 @@
         }
         .card.character-card::before,
         .card.enemy-card::before {
-           z-index: 0;
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: var(--card-bg, none);
+            background-size: cover;
+            background-position: center;
+            opacity: var(--card-bg-opacity, 0.3);
+            filter: brightness(0.75);
+            pointer-events: none;
+            z-index: 0;
         }
         .card .card-content {
             position: relative;
