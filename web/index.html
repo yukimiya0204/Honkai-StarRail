@@ -1239,7 +1239,7 @@ function applyBattleCardBackground(card, imagePath, type) {
 
     card.classList.add(type === "enemy" ? "enemy-card" : "character-card");
     card.style.setProperty("--card-bg", `url('${imagePath}')`);
-    card.style.setProperty("--card-bg-opacity", 0.5); // 透明度を調整
+    card.style.setProperty("--card-bg-opacity", 0.9); // 透明度を調整
 }
 
 function updateBattleUI(){
