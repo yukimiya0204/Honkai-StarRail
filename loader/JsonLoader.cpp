@@ -270,7 +270,7 @@ const std::vector<EnemyInfo> EnemyLoader::masterList = {
     {"SilvermaneCannoneer", "シルバーメイン・キャノニア", 23},
     {"SilvermaneGunner", "シルバーメイン・ガンナー", 24},
     {"SilvermaneSoldier", "シルバーメイン戦士", 25},
-    {"Test", "テスト", 100}
+    {"Test", "テスト", 2100}
     // 必要に応じてここに追加していく
 };
 

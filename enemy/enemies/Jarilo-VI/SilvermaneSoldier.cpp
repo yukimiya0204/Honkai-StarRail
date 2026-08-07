@@ -66,19 +66,18 @@ void SilvermaneSoldier::TirelessCharge(Character& c, std::vector<Enemy*>& enemie
 
     if(roll <= realchance){
         BuffEntry buff;
-            buff.sourceId = this->id;
-            buff.either = DEBUFF;
-            buff.buffId = DEBUFFID_SILVERMANESOLDIER_DEF_BOOST_DOWN;
-            buff.type = DEBUFF_DEF_DOWN;
-            buff.IsSkill = false;
-            buff.value = 0.15f;
-            buff.duration = 2;
-            buff.stack = 0;
+            buff.sourceId   = this->id;
+            buff.uniqueId   = enemy_id;
+            buff.either     = DEBUFF;
+            buff.buffId     = DEBUFFID_SILVERMANESOLDIER_DEF_BOOST_DOWN;
+            buff.type       = DEBUFF_DEF_DOWN;
+            buff.IsSkill    = true;
+            buff.IsChar     = false;
+            buff.value      = 0.15f;
+            buff.duration   = 2;
+            buff.stack      = 0;
             buff.durationType = DURATION_TYPE_TURN;
   
-
-
-
         c.removeBuffByBuffId(buff.buffId);
         c.addBuff(buff);
     }
