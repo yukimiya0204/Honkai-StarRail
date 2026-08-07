@@ -96,7 +96,7 @@ void SilvermaneCannoneer::Barrage(std::vector<Character*>& party, std::vector<En
         }
     }
 
-    if(idx + 1 <= (int)party.size()){
+    if(idx + 1 < (int)party.size()){
         Character* rightTarget = party[idx + 1];
         printf("[%s]に攻撃！\n", rightTarget->name.c_str());
 
@@ -199,7 +199,7 @@ void SilvermaneCannoneer::followUp(Character& target, std::vector<Character*>& p
         }
     }
 
-    if(select + 1 <= (int)party.size()){
+    if(select + 1 < (int)party.size()){
         Character* rightTarget = party[select + 1];
         printf("[%s]に攻撃！\n", rightTarget->name.c_str());
 
