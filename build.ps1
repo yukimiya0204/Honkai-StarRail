@@ -18,11 +18,8 @@ $sources = @(
     "enemy\enemies\Jarilo-VI\AutomatonHound.cpp",
     "enemy\enemies\Jarilo-VI\SilvermaneSoldier.cpp",
     "enemy\enemies\Jarilo-VI\SilvermaneGunner.cpp",
-<<<<<<< HEAD
-    "enemy\enemies\Test.cpp"
-=======
     "enemy\enemies\Jarilo-VI\SilvermaneCannoneer.cpp",
->>>>>>> d5cb7d70e4f4b072b7567099eb79ab00370164df
+    "enemy\enemies\Test.cpp",
     "loader\JsonLoader.cpp",
     "loader\jsonloader\RelicJson.cpp",
     "loader\jsonloader\CharacterJson.cpp",

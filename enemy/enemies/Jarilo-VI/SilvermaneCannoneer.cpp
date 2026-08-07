@@ -131,7 +131,7 @@ void SilvermaneCannoneer::CoveringSupport(std::vector<Character*>& party, std::v
 
     // カバーリングサポートの効果を適用する処理をここに追加
     BuffEntry buff;
-    buff.sourceId = id; 
+    buff.sourceId = this->id;
     buff.uniqueId = enemy_id;
     buff.either   = BUFF;
     buff.buffId   = BUFFID_SILVERMANECANNONEER_SUPPORT;

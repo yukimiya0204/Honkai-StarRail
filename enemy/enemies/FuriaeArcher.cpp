@@ -22,13 +22,8 @@ FuriaeArcher::FuriaeArcher(){
     CharacterJson::loadEnemyWeakness(name, weakList, weakCount);
     
     BuffEntry buff;
-<<<<<<< HEAD
         buff.sourceId = this->id;
         buff.either   = BUFF;
-=======
-        buff.sourceId = id;
-        buff.uniqueId = enemy_id;
->>>>>>> d5cb7d70e4f4b072b7567099eb79ab00370164df
         buff.duration = 3;
         buff.durationType = DURATION_TYPE_FOREVER;
         buff.stack = 3;

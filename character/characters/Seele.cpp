@@ -144,15 +144,15 @@ void Seele::addSpeedBoostBySkill(){
 void Seele::isGiftTrajectory()  {
     if(zouhuku){   
         BuffEntry buff;
-        buff.sourceId = this->id;   // Seele固有のID
-        buff.either   = BUFF;
-        buff.buffId   = BUFFID_SEELE_GIFT_DMG_ALL_UP;
-        buff.type     = BUFF_ELEMENT_DMG_ALL_UP;
-        buff.IsSkill   = true;
-        buff.value    = GiftTrajectoryTable();
-        buff.duration = 3;
-        buff.stack    = 0;
-        buff.durationType = DURATION_TYPE_TURN;
+            buff.sourceId = this->id;   // Seele固有のID
+            buff.either   = BUFF;
+            buff.buffId   = BUFFID_SEELE_GIFT_DMG_ALL_UP;
+            buff.type     = BUFF_ELEMENT_DMG_ALL_UP;
+            buff.IsSkill   = true;
+            buff.value    = GiftTrajectoryTable();
+            buff.duration = 3;
+            buff.stack    = 0;
+            buff.durationType = DURATION_TYPE_TURN;
 
         // 同じ光円錐からの同じバフだけ上書き
         removeBuffByBuffId(buff.buffId);
