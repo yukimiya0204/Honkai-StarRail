@@ -10,7 +10,6 @@
 #include "../enemy/enemies/Jarilo-VI/AutomatonHound.h"
 #include "../enemy/enemies/Jarilo-VI/SilvermaneSoldier.h"
 #include "../enemy/enemies/Jarilo-VI/SilvermaneGunner.h"
-#include "../enemy/enemies/Jarilo-VI/SilvermaneCannoneer.h"
 #include "../enemy/enemies/Test.h"
 #include "../loader/JsonLoader.h"
 #include "../loader/jsonloader/CharacterJson.h"
