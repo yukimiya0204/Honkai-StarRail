@@ -93,10 +93,10 @@ void Himeko::HimekoAdditional1(Enemy& target){
     if(roll <= realchance){
         printf("[%s] skillDbuff\n", name.c_str());
         BuffEntry buff;
-        buff.sourceId = id;   // Himeko固有のID
-        //buff.type     = DEBUFF_BURN;
+        buff.sourceId = this->id;   // Himeko固有のID
         buff.either   = DEBUFF;
         buff.buffId   = DEBUFFID_HIMEKO_ADDITIONAL1;
+        buff.type     = BUFF_DEBUFF_MAX;
         buff.IsSkill   = true;
         buff.value    = 0.30f;
         buff.duration = 2;
@@ -137,9 +137,9 @@ void Himeko::applyAdditional3Boost(){
 
     BuffEntry buff;
         buff.sourceId = this->id;   // Himeko固有のID
-        buff.type       = BUFF_CRIT_RATE_UP;
         buff.either     = BUFF;
         buff.buffId     = BUFFID_HIMEKO_ADDITIONAL3;
+        buff.type       = BUFF_CRIT_RATE_UP;
         buff.IsSkill    = true;
         buff.value      = 0.15f;
         buff.duration   = -1;

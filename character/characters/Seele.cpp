@@ -57,14 +57,15 @@ void Seele::WhenKillEnemyBuff(){
     if (!AdditionalAbility1_isOn) return;
     printf("WhenKillEnemyBuff On\n");
     BuffEntry buff;
-        buff.type       = BUFF_ELEMENT_DMG_ALL_UP;
+        buff.sourceId   = this->id;
         buff.either     = BUFF;
         buff.buffId     = BUFFID_SEELE_ADDITIONAL1;
+        buff.type       = BUFF_ELEMENT_DMG_ALL_UP;
+        buff.IsSkill    = true;
         buff.value      = 0.50f;
         buff.duration   = 3;
-        buff.sourceId   = id;
-        buff.durationType = DURATION_TYPE_TURN;
         buff.stack = 3;
+        buff.durationType = DURATION_TYPE_TURN;
     
     printf("complete preparation\n");
 
@@ -102,12 +103,14 @@ void Seele::WhenKillEnemyBuff(){
 void Seele::isZouhukuBuff(){
     if(zouhuku){
     BuffEntry buff;
-        buff.type       = BUFF_QUANTUM_RES;
-        buff.value      = 0.25f;
+        buff.sourceId   = this->id;
         buff.either     = BUFF;
         buff.buffId     = BUFFID_SEELE_ADDITIONAL2;
+        buff.type       = BUFF_QUANTUM_RES;
+        buff.IsSkill    = true;
+        buff.value      = 0.25f;
         buff.duration   = 3;
-        buff.sourceId   = id;
+        buff.stack      = 0;
         buff.durationType   = DURATION_TYPE_TURN;
         
         removeBuffByBuffId(buff.buffId);
@@ -121,12 +124,13 @@ void Seele::isZouhukuBuff(){
 void Seele::addSpeedBoostBySkill(){
 
     BuffEntry buff;
-        buff.type     = BUFF_SPD_UP;
-        buff.value    = 0.25f;
+        buff.sourceId = this->id;   // Seele固有のID
         buff.either   = BUFF;
         buff.buffId   = BUFFID_SEELE_SKILL_SPD_BOOST;
+        buff.type     = BUFF_SPD_UP;
+        buff.IsSkill   = true;
+        buff.value    = 0.25f;
         buff.duration = 3;
-        buff.sourceId = id;   // Seele固有のID
         buff.stack    = 0;  
         buff.durationType = DURATION_TYPE_TURN;
 
@@ -140,11 +144,14 @@ void Seele::addSpeedBoostBySkill(){
 void Seele::isGiftTrajectory()  {
     if(zouhuku){   
         BuffEntry buff;
-        buff.type     = BUFF_ELEMENT_DMG_ALL_UP;
-        buff.value    = GiftTrajectoryTable();
+        buff.sourceId = this->id;   // Seele固有のID
+        buff.either   = BUFF;
         buff.buffId   = BUFFID_SEELE_GIFT_DMG_ALL_UP;
+        buff.type     = BUFF_ELEMENT_DMG_ALL_UP;
+        buff.IsSkill   = true;
+        buff.value    = GiftTrajectoryTable();
         buff.duration = 3;
-        buff.sourceId = id;   // Seele固有のID
+        buff.stack    = 0;
         buff.durationType = DURATION_TYPE_TURN;
 
         // 同じ光円錐からの同じバフだけ上書き
