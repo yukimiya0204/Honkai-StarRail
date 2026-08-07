@@ -309,6 +309,35 @@
             justify-content: flex-start;
         }
 
+        :root {
+        --battle-card-width: 150px;
+        --battle-card-padding: 10px;
+        --battle-card-gap: 10px;
+        }
+
+        /* 戦闘画面の敵・味方は1行固定で中央寄せ */
+        #screen-battle #enemies,
+        #screen-battle #party {
+        justify-content: center;
+        flex-wrap: nowrap;
+        gap: var(--battle-card-gap);
+        }
+
+        /* 戦闘画面専用カードサイズ */
+        #screen-battle .battle-unit-card {
+        width: var(--battle-card-width);
+        min-width: var(--battle-card-width);
+        padding: var(--battle-card-padding);
+        }
+
+        /* 文字とバーを少しコンパクトに */
+        #screen-battle .battle-unit-card b {
+        font-size: 14px;
+        }
+        #screen-battle .battle-unit-card .bar-wrap {
+        height: 8px;
+        }
+
     </style>
 </head>
 <body>
@@ -1235,7 +1264,7 @@ function updateBattleUI(){
         const toPct = e.maxToughness > 0 ? (e.toughness / e.maxToughness * 100) : 0;
         
         const card = document.createElement("div");
-        card.className = "card" + (i === selectedEnemyIndex ? " selected" : "");
+        card.className = "card battle-unit-card" + (i === selectedEnemyIndex ? " selected" : "");
         card.onclick = () => { selectedEnemyIndex = i; updateBattleUI(); };
         
         card.innerHTML = `
@@ -1255,7 +1284,7 @@ function updateBattleUI(){
         const hpPct = c.maxHp > 0 ? (c.currentHp / c.maxHp * 100) : 0;
         const epPct = c.maxEp > 0 ? (c.ep / c.maxEp * 100) : 0;
         const card  = document.createElement("div");
-        card.className = "card" + (i === currentChar ? " selected" : "");
+        card.className = "card battle-unit-card" + (i === currentChar ? " selected" : "");
         card.innerHTML = `
             <b>${c.name}</b>
             <div>HP: ${c.currentHp} / ${c.maxHp}</div>
