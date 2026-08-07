@@ -159,7 +159,7 @@ Status CharacterJson::loadEnemyStatus(const std::string& name) {
     s.Atk           = data.value("Atk",       0);
     s.Def           = 200 + 10 * s.Level;
     s.Spd           = data.value("Spd",       0);
-    s.Toughness     = data.value("toughness", 0);
+    s.Toughness     = data.value("toughness", 0.0f);
     s.MaxToughness  = s.Toughness;
 
     s.EffectHit     = data.value("EffectHit", 0.0f);

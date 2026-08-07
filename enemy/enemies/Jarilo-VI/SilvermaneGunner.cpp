@@ -1,4 +1,5 @@
 #include "SilvermaneGunner.h"
+#include "../../../common/EnemyIdGenerator.h"
 #include "../../../character/Character.h"
 #include "../../../battle/BattleLog.h"
 #include "../../../battle/DamageCalc.h"
@@ -7,6 +8,7 @@
 SilvermaneGunner::SilvermaneGunner(){
     name = "SilvermaneGunner";
     id   = EnemyLoader::nameToId(name);
+    enemy_id = get_next_enemyId();
     // JSONからステータスを読む
     status = CharacterJson::loadEnemyStatus(name);
 
@@ -46,6 +48,7 @@ void SilvermaneGunner::act(std::vector<Character*>& party, std::vector<Enemy*>& 
     Piercing_Grenade(*target, enemies);
 
     target->takeDamage(dmg, ELEMENT_PHYSICAL);
+    onAttack(*target, enemies, party, idx);
     BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
 
     if(target->path == target->lightCone->path){
@@ -61,11 +64,20 @@ void SilvermaneGunner::Piercing_Grenade(Character& c, std::vector<Enemy*>& enemi
 
     if(roll <= realchance){
         BuffEntry buff;
+<<<<<<< HEAD
         buff.sourceId = this->id;
         buff.either   = DEBUFF;
         buff.buffId = DEBUFFID_SILVERMANEGUNNER_BLEED;
         buff.type = BUFF_DEBUFF_MAX;
+=======
+        buff.buffId = DEBUFFID_SILVERMANEGUNNER_BLEED;
+        buff.sourceId = id;
+        buff.uniqueId = enemy_id;
+        buff.duration = 2;
+        buff.either = DEBUFF;
+>>>>>>> d5cb7d70e4f4b072b7567099eb79ab00370164df
         buff.IsSkill = true;
+        buff.IsChar = false;
         buff.value = 0.15f;
         buff.duration = 2;
         buff.stack = 0;

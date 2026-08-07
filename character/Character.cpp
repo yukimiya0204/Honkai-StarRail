@@ -500,7 +500,7 @@ void Character::tickDebuffs(const BattleContext& ctx) {
             case DEBUFF_BURN:
             {
                 // sourceId からアタッカーのステータスを取得
-                Status* attackerStatus = ctx.getStatusById(buff.sourceId);
+                Status* attackerStatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
                 float dmg = CalcBurnDmg(attackerStatus, &status);
                 takeDebuff((int)dmg, ELEMENT_FIRE);
                 BattleLog::addDamage(EnemyLoader::idToNameJp(buff.sourceId) ,JsonLoader::idToNameJp(id), 
@@ -513,7 +513,7 @@ void Character::tickDebuffs(const BattleContext& ctx) {
             case DEBUFF_SHOCK:
             {
                 // sourceId からアタッカーのステータスを取得
-                Status* attackerStatus = ctx.getStatusById(buff.sourceId);
+                Status* attackerStatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
                 float dmg = CalcShockDmg(attackerStatus, &status);
                 takeDebuff((int)dmg, ELEMENT_LIGHTNING);
                 BattleLog::addDamage(EnemyLoader::idToNameJp(buff.sourceId) ,JsonLoader::idToNameJp(id), 
@@ -526,7 +526,7 @@ void Character::tickDebuffs(const BattleContext& ctx) {
             case DEBUFF_WINDSHEAR:
             {
                 // sourceId からアタッカーのステータスを取得
-                Status* attackerStatus = ctx.getStatusById(buff.sourceId);
+                Status* attackerStatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
                 float dmg = CalcWindshearDmg(attackerStatus, &status, buff.stack);
                 takeDebuff((int)dmg, ELEMENT_WIND);
                 BattleLog::addDamage(EnemyLoader::idToNameJp(buff.sourceId) ,JsonLoader::idToNameJp(id), 
@@ -560,7 +560,7 @@ void Character::tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff
     switch(buff.buffId){
         case DEBUFFID_SILVERMANEGUNNER_BLEED:
         {
-            Status* attackerstatus = ctx.getStatusById(buff.sourceId);
+            Status* attackerstatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
             float dmg = SilvermaneGunnerSkillBleedDmg(attackerstatus, &status, buff.value);
             takeDamage((int)dmg, ELEMENT_PHYSICAL);  
             BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 

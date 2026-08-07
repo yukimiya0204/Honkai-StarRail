@@ -1,4 +1,5 @@
 #include "AutomatonHound.h"
+#include "../../../common/EnemyIdGenerator.h"
 #include "../../../character/Character.h"
 #include "../../../battle/BattleLog.h"
 #include "../../../battle/BattleSimulator.h"
@@ -9,7 +10,7 @@ AutomatonHound::AutomatonHound()
 {
     name = "AutomatonHound";
     id = EnemyLoader::nameToId(name);
-
+    enemy_id = get_next_enemyId();
     status = CharacterJson::loadEnemyStatus(name);
 
     CharacterJson::loadEnemyWeakness(name, weakList,weakCount);
@@ -57,6 +58,7 @@ void AutomatonHound::VerticalStrike(std::vector<Character*>& party, std::vector<
     );
 
     target->takeDamage(dmg, ELEMENT_PHYSICAL);
+    onAttack(*target, enemies, party, idx);
     BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
 
     if(target->path == target->lightCone->path){

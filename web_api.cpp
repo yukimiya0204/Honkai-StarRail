@@ -4,7 +4,7 @@
 #include <vector>
 #include <sstream>
 
-#include "common/BuffComent.h"
+#include "common/BuffComment.h"
 #include "battle/BattleLog.h"
 #include "character/CharacterFactory.h"
 #include "battle/BattleSimulator.h"

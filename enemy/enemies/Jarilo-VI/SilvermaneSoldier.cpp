@@ -1,4 +1,5 @@
 #include "SilvermaneSoldier.h"
+#include "../../../common/EnemyIdGenerator.h"
 #include "../../../character/Character.h"
 #include "../../../battle/BattleLog.h"
 #include "../../../battle/DamageCalc.h"
@@ -7,6 +8,7 @@
 SilvermaneSoldier::SilvermaneSoldier(){
     name = "SilvermaneSoldier";
     id   = EnemyLoader::nameToId(name);
+    enemy_id = get_next_enemyId();
     // JSONからステータスを読む
     status = CharacterJson::loadEnemyStatus(name);
 
@@ -47,6 +49,7 @@ void SilvermaneSoldier::act(std::vector<Character*>& party, std::vector<Enemy*>&
     TirelessCharge(*target, enemies);
 
     target->takeDamage(dmg, ELEMENT_PHYSICAL);
+    onAttack(*target, enemies, party, idx);
     BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
 
     if(target->path == target->lightCone->path){
@@ -63,9 +66,21 @@ void SilvermaneSoldier::TirelessCharge(Character& c, std::vector<Enemy*>& enemie
 
     if(roll <= realchance){
         BuffEntry buff;
+<<<<<<< HEAD
         buff.sourceId = this->id;
         buff.either = DEBUFF;
         buff.buffId = DEBUFFID_SILVERMANESOLDIER_DEF_BOOST_DOWN;
+=======
+        buff.buffId = DEBUFFID_SILVERMANESOLDIER_DEF_BOOST_DOWN;
+        buff.sourceId = id;
+        buff.uniqueId = enemy_id;
+        buff.duration = 2;
+        buff.either = DEBUFF;
+        buff.durationType = DURATION_TYPE_TURN;
+        buff.IsSkill = false;
+        buff.IsChar = false;
+        buff.stack = 0;
+>>>>>>> d5cb7d70e4f4b072b7567099eb79ab00370164df
         buff.type = DEBUFF_DEF_DOWN;
         buff.IsSkill = false;
         buff.value = 0.15f;

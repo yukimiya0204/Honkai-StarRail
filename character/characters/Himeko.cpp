@@ -93,11 +93,16 @@ void Himeko::HimekoAdditional1(Enemy& target){
     if(roll <= realchance){
         printf("[%s] skillDbuff\n", name.c_str());
         BuffEntry buff;
+<<<<<<< HEAD
         buff.sourceId = this->id;   // Himeko固有のID
+=======
+        buff.sourceId = id;   // Himeko固有のID
+>>>>>>> d5cb7d70e4f4b072b7567099eb79ab00370164df
         buff.either   = DEBUFF;
         buff.buffId   = DEBUFFID_HIMEKO_ADDITIONAL1;
         buff.type     = BUFF_DEBUFF_MAX;
         buff.IsSkill   = true;
+        buff.IsChar     = true;
         buff.value    = 0.30f;
         buff.duration = 2;
         buff.stack   = 0;
@@ -141,6 +146,7 @@ void Himeko::applyAdditional3Boost(){
         buff.buffId     = BUFFID_HIMEKO_ADDITIONAL3;
         buff.type       = BUFF_CRIT_RATE_UP;
         buff.IsSkill    = true;
+        buff.IsChar      = true;
         buff.value      = 0.15f;
         buff.duration   = -1;
         buff.stack      = 0;
@@ -232,7 +238,7 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
     dmg_total += dmg;
 }
 
-    target.takeDamage(dmg_total, ELEMENT_FIRE, id, 10, "basic", party, enemies);
+    target.takeDamage(dmg_total, ELEMENT_FIRE, id, 10.0f, "basic", party, enemies);
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "basic_total");
     
     for(int i = 0; i < party.size(); i++){
@@ -347,7 +353,7 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
         dmg_total += dmg;   
 
     }
-    target.takeDamage(dmg_total, ELEMENT_FIRE, id, 20, "skill", party, enemies);
+    target.takeDamage(dmg_total, ELEMENT_FIRE, id, 20.0f, "skill", party, enemies);
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "skill_total");
 
     status.Skill_DMG_Boost -= dmgBoostAdd;
@@ -413,7 +419,7 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
         BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "skill");
     }
 
-        t->takeDamage(dmg_total, ELEMENT_FIRE, id, 10, "skill", party, enemies);
+        t->takeDamage(dmg_total, ELEMENT_FIRE, id, 10.0f, "skill", party, enemies);
         BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "skill_total");
         status.Skill_DMG_Boost -= dmgBoostAdd;
 
@@ -487,7 +493,7 @@ void Himeko::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vecto
         &e->getStatus()
     );
 
-    e->takeDamage(dmg, ELEMENT_FIRE, id, 20, "ult", party, enemies);
+    e->takeDamage(dmg, ELEMENT_FIRE, id, 20.0f, "ult", party, enemies);
     BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "ult");
 
     for(int i = 0; i < party.size(); i++){
@@ -573,7 +579,7 @@ void Himeko::triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, std::v
     
     BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "Himeko_additional");
     }
-    target.takeDamage(dmg_total, ELEMENT_FIRE, id, 10, "additional",party, enemies);
+    target.takeDamage(dmg_total, ELEMENT_FIRE, id, 10.0f, "additional",party, enemies);
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "Himeko_additional");
 
     for(int i = 0; i < party.size(); i++){

@@ -35,7 +35,7 @@
         "level"    : 40,
         "Atk"      : 155,
         "Spd"      : 100,
-        "toughness": 20,
+        "toughness": 20.0,
         "EffectRes": 0.10,
         "EffectHit": 0.0,
         
@@ -63,7 +63,7 @@
         "level"    : 40,
         "Atk"      : 155,
         "Spd"      : 83,
-        "toughness": 20,
+        "toughness": 20.0,
         "EffectRes": 0.10,
         "EffectHit": 0.0,
 
@@ -90,7 +90,7 @@
         "level"    : 40,
         "Atk"      : 155,
         "Spd"      : 100,
-        "toughness": 20,
+        "toughness": 20.0,
         "EffectRes": 0.10,
         "EffectHit": 0.0,
 
@@ -118,7 +118,7 @@
         "level"    : 40,
         "Atk"      : 155,
         "Spd"      : 100,
-        "toughness": 20,
+        "toughness": 20.0,
         "EffectRes": 0.10,
         "EffectHit": 0.0,
 
@@ -145,7 +145,7 @@
         "level"    : 40,
         "Atk"      : 155,
         "Spd"      : 83,
-        "toughness": 20,
+        "toughness": 20.0,
         "EffectRes": 0.10,
         "EffectHit": 0.0,
 
@@ -172,7 +172,7 @@
         "level"    : 40,
         "Atk"      : 155,
         "Spd"      : 100,
-        "toughness": 20,
+        "toughness": 20.0,
         "EffectRes": 0.10,
         "EffectHit": 0.0,
 
@@ -194,12 +194,21 @@
         "Imaginary_RES" : 0.20,
         "weakElements" : ["PHYSICAL", "ICE"]
     },
+<<<<<<< HEAD
         "Test" : {
         "Hp"       : 10000,
         "level"    : 40,
         "Atk"      : 155,
         "Spd"      : 100,
         "toughness": 20,
+=======
+        "SilvermaneCannoneer" : {
+        "Hp"       : 1860,
+        "level"    : 40,
+        "Atk"      : 155,
+        "Spd"      : 100,
+        "toughness": 30.0,
+>>>>>>> d5cb7d70e4f4b072b7567099eb79ab00370164df
         "EffectRes": 0.10,
         "EffectHit": 0.0,
 
@@ -218,8 +227,13 @@
         "Lightning_RES" : 0.20,
         "Wind_RES" : 0.20,
         "Quantum_RES" : 0.20,
+<<<<<<< HEAD
         "Imaginary_RES" : 0.20,
         "weakElements" : ["PHYSICAL", "ICE"]
+=======
+        "Imaginary_RES" : 0.0,
+        "weakElements" : ["PHYSICAL", "ICE", "IMAGINARY"]
+>>>>>>> d5cb7d70e4f4b072b7567099eb79ab00370164df
     }
 
 

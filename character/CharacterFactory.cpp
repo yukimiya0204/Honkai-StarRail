@@ -180,7 +180,6 @@ std::vector<Enemy*> CharacterFactory::createEnemyParty(
         Enemy* e = createEnemy(names[i]);
 
         if(e != nullptr){
-            e->id = ENEMY_ID_BASE + i;
             enemies.push_back(e);
         }
         
