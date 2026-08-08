@@ -96,7 +96,7 @@ void SilvermaneCannoneer::Barrage(std::vector<Character*>& party, std::vector<En
         }
     }
 
-    if(idx + 1 <= (int)party.size()){
+    if(idx + 1 < (int)party.size()){
         Character* rightTarget = party[idx + 1];
         printf("[%s]に攻撃！\n", rightTarget->name.c_str());
 
@@ -131,16 +131,20 @@ void SilvermaneCannoneer::CoveringSupport(std::vector<Character*>& party, std::v
 
     // カバーリングサポートの効果を適用する処理をここに追加
     BuffEntry buff;
-    buff.sourceId = id; 
-    buff.uniqueId = enemy_id;
-    buff.either   = BUFF;
-    buff.buffId   = BUFFID_SILVERMANECANNONEER_SUPPORT;
-    buff.IsSkill  = true;
-    buff.IsChar = false;
-    buff.stack   = 0;
+    buff.sourceId   = this->id;
+    buff.uniqueId   = enemy_id;
+    buff.either     = BUFF;
+    buff.buffId     = BUFFID_SILVERMANECANNONEER_SUPPORT;
+    buff.type       = BUFF_DEBUFF_MAX;
+    buff.IsChar     = false;
+    buff.IsSkill    = true;
+    buff.value      = 0.0f; 
+    buff.duration   = -1; 
+    buff.stack      = 0;
     buff.durationType = DURATION_TYPE_FOREVER;
     
     target->removeBuffByBuffId(buff.buffId);
+    addBuff(buff);
 }
 
 void SilvermaneCannoneer::followUp(Character& target, std::vector<Character*>& party, std::vector<Enemy*>& enemies, int select) {
@@ -195,7 +199,7 @@ void SilvermaneCannoneer::followUp(Character& target, std::vector<Character*>& p
         }
     }
 
-    if(select + 1 <= (int)party.size()){
+    if(select + 1 < (int)party.size()){
         Character* rightTarget = party[select + 1];
         printf("[%s]に攻撃！\n", rightTarget->name.c_str());
 

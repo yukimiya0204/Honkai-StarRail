@@ -26,6 +26,11 @@
             gap: 10px; 
             flex-wrap: wrap;
             justify-content: flex-start; /* ★追加：左寄せにして余った幅で引き伸ばさないようにする */ }
+        .card-row { 
+            display: flex; 
+            gap: 10px; 
+            flex-wrap: wrap;
+            justify-content: flex-start; /* ★追加：左寄せにして余った幅で引き伸ばさないようにする */ }
         .card {
             background: #2a2a4a;
             border: 2px solid #444;
@@ -33,10 +38,69 @@
             padding: 12px;
             justify-content: flex-start;
             flex: 0 0 auto;
+            justify-content: flex-start;
+            flex: 0 0 auto;
             min-width: 120px;
             transition: border-color 0.2s;
             position: relative;
             overflow: hidden;
+        }
+        #party-slots,
+        #enemy-slots,
+        #lightcone-slots {
+            justify-content: center; /* スロットを中央に配置する */
+        } 
+        #party-slots .card{
+            width: 160px;
+            height: 120px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center; /* ← 中央揃え */
+            gap: 8px;
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        #enemy-slots .card{
+            width: 160px;
+            height: 120px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center; /* ← 中央揃え */
+            gap: 8px;
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        #available-chars .card{
+            width: 140px;
+            height: 120px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center; /* ← 中央揃え */
+            gap: 8px;
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            flex: 0 0 auto;
         }
         #party-slots,
         #enemy-slots,
@@ -113,17 +177,27 @@
             position: relative;
             overflow: hidden;
             flex: 0 0 auto;
+            width: 160px;
+            height: 120px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center; /* ← 中央揃え */
+            gap: 8px;
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            flex: 0 0 auto;
         }
         .card.character-card,
         .card.enemy-card {
-            width: 160px;
-            height: 140px;
-            background: rgba(42, 42, 74, 0.9);
-            border: 2px solid #444;
-            border-radius: 8px;
-            padding: 12px;
-            justify-content: flex-start;
-            flex: 0 0 auto;
+            position: relative;
+            isolation: isolate;
         }
         .card.character-card::before,
         .card.enemy-card::before {
@@ -136,13 +210,24 @@
             opacity: var(--card-bg-opacity, 0.3);
             filter: brightness(0.75);
             pointer-events: none;
+            z-index: 0;
         }
         .card .card-content {
             position: relative;
             z-index: 1;
         }
+
+        /* 戦闘カードは直下要素も前面に固定（保険） */
+        #screen-battle .battle-unit-card > * {
+            position: relative;
+            z-index: 1;
+        }
         .card:hover { border-color: #888; }
         .card.selected { border-color: #e0b84a; }
+        .card.ult-ready {
+            border-color: #2196f3;
+            box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.35), 0 0 12px rgba(33, 150, 243, 0.4);
+        }
         .card.dead { opacity: 0.4; }
         .card b { font-size: 16px; }
 
@@ -274,8 +359,31 @@
         }
 
         .turn-item {
-            padding: 5px;
+            position: relative;
+            isolation: isolate;
+            padding: 6px 8px;
             border-bottom: 1px solid #444;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .turn-item::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: var(--turn-item-bg, none);
+            background-size: cover;
+            background-position: center;
+            opacity: var(--turn-item-bg-opacity, 0.35);
+            filter: brightness(0.7);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .turn-item-text {
+            position: relative;
+            z-index: 1;
+            display: block;
         }
 
         #screen-char {
@@ -285,12 +393,19 @@
         .selection-panel {
             position: fixed;
             top: 0;
+            position: fixed;
+            top: 0;
             left: 0;
+            width: 50vw;
+            height: 50vw;
             width: 50vw;
             height: 50vw;
             z-index: 20;
             background: rgba(10, 10, 30, 0.9);
+            background: rgba(10, 10, 30, 0.9);
             border: 1px solid #444;
+            border-right: 1px solid #444;
+            border-radius: 0 14px 14px 0;
             border-right: 1px solid #444;
             border-radius: 0 14px 14px 0;
             padding: 18px;
@@ -307,6 +422,35 @@
         }
         .selection-panel .btn-row {
             justify-content: flex-start;
+        }
+
+        :root {
+        --battle-card-width: 150px;
+        --battle-card-padding: 10px;
+        --battle-card-gap: 10px;
+        }
+
+        /* 戦闘画面の敵・味方は1行固定で中央寄せ */
+        #screen-battle #enemies,
+        #screen-battle #party {
+        justify-content: center;
+        flex-wrap: nowrap;
+        gap: var(--battle-card-gap);
+        }
+
+        /* 戦闘画面専用カードサイズ */
+        #screen-battle .battle-unit-card {
+        width: var(--battle-card-width);
+        min-width: var(--battle-card-width);
+        padding: var(--battle-card-padding);
+        }
+
+        /* 文字とバーを少しコンパクトに */
+        #screen-battle .battle-unit-card b {
+        font-size: 14px;
+        }
+        #screen-battle .battle-unit-card .bar-wrap {
+        height: 8px;
         }
 
     </style>
@@ -359,17 +503,19 @@
     <div class="card-row" id="enemy-slots">
         <!-- JSで5つのスロットを生成します -->
     </div>
+
+    <div id="enemy-selection-modal" class="selection-panel hidden">
+        <h3>敵を選択</h3>
+        <div class="card-row" id="available-enemies"></div>
+        <div class="btn-row">
+            <button class="btn-blue" onclick="closeEnemyModal()">戻る</button>
+        </div>
+    </div>
+
     <div class="btn-row">
         <button class="btn-blue" onclick="goToCharSelect()">← 戻る</button>
-        <button id="btn-next" class="btn-gold" onclick="goToStatusConfirm()">次へ →</button>
+        <button class="btn-gold" onclick="goToStatusConfirm()">次へ →</button>
     </div>
-</div>
-
-<!-- 敵選択用のポップアップ（モーダル） -->
-<div id="enemy-selection-modal" class="screen">
-    <h3>敵を選択</h3>
-    <div class="card-row" id="available-enemies"></div>
-    <button class="btn-blue" onclick="closeEnemyModal()">戻る</button>
 </div>
 
 <!-- ===== 画面3：ステータス確認 ===== -->
@@ -437,6 +583,8 @@
 let selectedChar  = "Himeko";//現在選択しているキャラ
 let selectedEnemy = "AutomatonBeetle";//現在選択している敵
 let selectedEnemyIndex = 0;//敵パーティの何番目にいるか
+let selectedUltimateCasterIndex = -1;
+let isUltimateMode = false;
 let currentChar   = 0;//パーティの何番目にいるか
 let battleActive  = false;//現在戦闘中かどうか
 let partySlots = [null, null, null, null];//パーティのスロット
@@ -445,11 +593,12 @@ let enemySlots = [null, null, null, null, null]; // 敵用スロット（5枠）
 let activeEnemySlotIndex = 0; // 現在選択中の敵スロット
 let isCharacterSelectionOpen = false;
 let isLightconeSelectionOpen = false;
+let isEnemySelectionOpen = false;
 
 //======画像の差し込み=====
 const CHARS  = ["Himeko", "Seele", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a"];//ゲームで使えるキャラクター
 const ENEMIES = ["AutomatonBeetle", "AutomatonSpider", "AutomatonHound", "SilvermaneSoldier",
- "SilvermaneGunner", "SilvermaneCannoneer"];//ゲームで使える敵
+ "SilvermaneGunner", "SilvermaneCannoneer", "Test"];//ゲームで使える敵
 const CHARACTER_IMAGES = {
     Himeko: "images/characterimages/himeko.png",
     Seele: "images/characterimages/seele.png"
@@ -466,6 +615,7 @@ const LIGHTCONE_IMAGES = {
     InTheNight: "images/lightconeimages/in_the_night.png",
     NightOnTheMilkyWay: "images/lightconeimages/night_on_the_milky_way.png"
 };
+
 const CHARACTER_CARD_BG_OPACITY = 0.9;
 const ENEMY_CARD_BG_OPACITY = 0.9;
 const LIGHTCONE_CARD_BG_OPACITY = 0.9;
@@ -770,13 +920,31 @@ function renderEnemySlots() {
         }
         card.innerHTML = `<div class="card-content"><b>${enemyName || "空き"}</b></div>`;
         card.onclick = () => {
-            activeEnemySlotIndex = index;
-            showScreen("enemy-selection-modal"); // 敵選択用モーダルへ
-            renderAvailableEnemies();
+            openEnemySelection(index);
         };
         div.appendChild(card);
     });
 }
+
+function openEnemySelection(index) {
+    activeEnemySlotIndex = index;
+    isEnemySelectionOpen = true;
+
+    renderEnemySlots();
+    renderAvailableEnemies();
+
+    const panel = document.getElementById("enemy-selection-modal");
+    if (panel) panel.classList.remove("hidden");
+}
+
+function closeEnemySelection() {
+    isEnemySelectionOpen = false;
+
+    const panel = document.getElementById("enemy-selection-modal");
+    if (panel) panel.classList.add("hidden");
+
+    renderEnemySlots();
+};
 
 // ★敵用：選択可能な敵リストのレンダリング
 function renderAvailableEnemies() {
@@ -791,14 +959,15 @@ function renderAvailableEnemies() {
     emptyCard.onclick = () => {
         enemySlots[activeEnemySlotIndex] = null;
         renderEnemySlots();
-        showScreen("screen-enemy");
+        closeEnemySelection();
     };
+
     div.appendChild(emptyCard);
 
     // ENEMIESリストから生成
-    ENEMIES.forEach(name => {
+    ENEMIES.forEach((name, index) => {
         const card = document.createElement("div");
-        card.className = "card";
+        card.className = "card" + (index === activeEnemySlotIndex ? " selected" : "");
         if (ENEMY_IMAGES[name]) {
             card.classList.add("enemy-card");
             card.style.setProperty("--card-bg", `url('${ENEMY_IMAGES[name]}')`);
@@ -808,14 +977,14 @@ function renderAvailableEnemies() {
         card.onclick = () => {
             enemySlots[activeEnemySlotIndex] = name;
             renderEnemySlots();
-            showScreen("screen-enemy");
+            closeEnemySelection();
         };
         div.appendChild(card);
     });
 }
 
 function closeEnemyModal() {
-    showScreen("screen-enemy");
+    closeEnemySelection();
 }
 
 
@@ -864,6 +1033,7 @@ function buildEnemyList(){
 }
 
 function goToCharSelect(){
+    closeEnemySelection();
     showScreen("screen-char");
 }
 
@@ -876,6 +1046,7 @@ function allocateString(str) {
 }
 
 function goToStatusConfirm(){
+    closeEnemySelection();
     // モジュールの準備確認（ここが重要です）
     if (!Module._initBattle) {
         console.error("Wasmモジュールがまだ初期化されていません");
@@ -1170,6 +1341,8 @@ function displayStatus(){
 function startBattle(){
     battleActive = true;
     selectedEnemyIndex = 0;
+    selectedUltimateCasterIndex = -1;
+    setUltimateMode(false);
     document.getElementById("result-msg").textContent = "";
     enableButtons();
     showScreen("screen-battle");
@@ -1179,11 +1352,22 @@ function startBattle(){
 }
 
 // ===== 戦闘UI更新 =====
+function applyBattleCardBackground(card, imagePath, type) {
+    if (!imagePath) return; // 差込がなければ何もしない
+
+    card.classList.add(type === "enemy" ? "enemy-card" : "character-card");
+    card.style.setProperty("--card-bg", `url('${imagePath}')`);
+    card.style.setProperty("--card-bg-opacity", 0.8); // 透明度を調整
+}
+
 function updateBattleUI(){
     const ptr = Module._getBattleState();
     const state = JSON.parse(Module.UTF8ToString(ptr));
 
     const activeIndex = state.activeCharIndex;
+    if (activeIndex >= 0) {
+        currentChar = activeIndex;
+    }
     console.log("現在操作できるのはキャラクター番号:", activeIndex); 
 
     const activeChar = state.party[state.activeCharIndex];
@@ -1211,15 +1395,20 @@ function updateBattleUI(){
         const toPct = e.maxToughness > 0 ? (e.toughness / e.maxToughness * 100) : 0;
         
         const card = document.createElement("div");
-        card.className = "card" + (i === selectedEnemyIndex ? " selected" : "");
+        card.className = "card battle-unit-card" + (i === selectedEnemyIndex ? " selected" : "");
         card.onclick = () => { selectedEnemyIndex = i; updateBattleUI(); };
+
+        const enemyBattleImage = ENEMY_IMAGES[e.name];
+        applyBattleCardBackground(card, enemyBattleImage, "enemy");
         
         card.innerHTML = `
-            <b>${e.name}</b>
-            <div>HP: ${e.currentHp} / ${e.maxHp}</div>
-            <div class="bar-wrap"><div class="bar hp-bar" style="width:${hpPct}%"></div></div>
-            <div>靭性: ${e.toughness} / ${e.maxToughness}</div>
-            <div class="bar-wrap"><div class="bar to-bar" style="width:${toPct}%"></div></div>
+            <div class="card-content">
+                <b>${e.name}</b>
+                <div>HP: ${e.currentHp} / ${e.maxHp}</div>
+                <div class="bar-wrap"><div class="bar hp-bar" style="width:${hpPct}%"></div></div>
+                <div>靭性: ${e.toughness} / ${e.maxToughness}</div>
+                <div class="bar-wrap"><div class="bar to-bar" style="width:${toPct}%"></div></div>
+            </div>
         `;
         enemyDiv.appendChild(card);
     });
@@ -1231,13 +1420,23 @@ function updateBattleUI(){
         const hpPct = c.maxHp > 0 ? (c.currentHp / c.maxHp * 100) : 0;
         const epPct = c.maxEp > 0 ? (c.ep / c.maxEp * 100) : 0;
         const card  = document.createElement("div");
-        card.className = "card" + (i === currentChar ? " selected" : "");
+        card.className = "card battle-unit-card" + (i === currentChar ? " selected" : "") + (isUltimateMode && i === selectedUltimateCasterIndex ? " ult-ready" : "");
+        card.onclick = () => {
+            selectedUltimateCasterIndex = i;
+            updateBattleUI();
+        };
+
+        const charBattleImage = CHARACTER_IMAGES[c.name];
+        applyBattleCardBackground(card, charBattleImage, "character");
+
         card.innerHTML = `
-            <b>${c.name}</b>
-            <div>HP: ${c.currentHp} / ${c.maxHp}</div>
-            <div class="bar-wrap"><div class="bar hp-bar" style="width:${hpPct}%"></div></div>
-            <div>EP: ${c.ep} / ${c.maxEp}</div>
-            <div class="bar-wrap"><div class="bar ep-bar" style="width:${epPct}%"></div></div>
+            <div class="card-content">
+                <b>${c.name}</b>
+                <div>HP: ${c.currentHp} / ${c.maxHp}</div>
+                <div class="bar-wrap"><div class="bar hp-bar" style="width:${hpPct}%"></div></div>
+                <div>EP: ${c.ep} / ${c.maxEp}</div>
+                <div class="bar-wrap"><div class="bar ep-bar" style="width:${epPct}%"></div></div>
+            </div>
         `;
         partyDiv.appendChild(card);
     });
@@ -1272,19 +1471,26 @@ function updateBattleUI(){
 // リストを描画する関数を新しく作る
 function renderTurnOrder(units) {
     const listElement = document.getElementById("turn-order-list");
-    listElement.innerHTML = ""; // 一度リストをクリア
+    listElement.innerHTML = "";
 
     units.forEach((unit) => {
         const li = document.createElement("li");
         li.className = "turn-item";
-        
-        // 名前と行動値を表示（例: 「ゼーレ (行動値: 50)」）
-        li.textContent = `${unit.name} (行動値: ${unit.actionValue})`;
-        
+
+        const imagePath = CHARACTER_IMAGES[unit.name] || ENEMY_IMAGES[unit.name];
+        if (imagePath) {
+            li.style.setProperty("--turn-item-bg", `url('${imagePath}')`);
+            li.style.setProperty("--turn-item-bg-opacity", "0.7");
+        }
+
+        const text = document.createElement("span");
+        text.className = "turn-item-text";
+        text.textContent = `${unit.name} (行動値: ${unit.actionValue})`;
+
+        li.appendChild(text);
         listElement.appendChild(li);
     });
 }
-
 // 1秒待機するヘルパー関数
 const sleep = (msec) => new Promise(resolve => setTimeout(resolve, msec));
 
@@ -1359,7 +1565,7 @@ async function displayBattleLog(){
             updateBattleUI()
             
             
-            await sleep(1000);
+            await sleep(400);
         
     }
 }
@@ -1464,15 +1670,63 @@ async function doSkill(){
     
 }
 
+function setUltimateMode(enabled){
+    isUltimateMode = enabled;
+
+    const attackBtn = document.getElementById("btn-attack");
+    const skillBtn = document.getElementById("btn-skill");
+    const ultBtn = document.getElementById("btn-ultimate");
+    if (!attackBtn || !skillBtn || !ultBtn) return;
+
+    if (enabled) {
+        attackBtn.style.display = "none";
+        skillBtn.style.display = "none";
+        ultBtn.textContent = "奥義発動";
+        ultBtn.classList.remove("btn-purple");
+        ultBtn.classList.add("btn-gold");
+    } else {
+        attackBtn.style.display = "";
+        skillBtn.style.display = "";
+        ultBtn.textContent = "奥義";
+        ultBtn.classList.add("btn-purple");
+        ultBtn.classList.remove("btn-gold");
+    }
+}
+
 // ===== 奥義 =====
-function doUltimate(){
+async function doUltimate(){
     const ptr = Module._getBattleState();
     const state = JSON.parse(Module.UTF8ToString(ptr));
-    const activeIndex = state.activeCharIndex;
-    
-    const result = Module._doUltimate(activeIndex, selectedEnemyIndex);
-    addLog(`[${state.party[activeIndex]?.name}] 奥義`, "ult");
+
+    if (!isUltimateMode) {
+        setUltimateMode(true);
+        if (selectedUltimateCasterIndex < 0 && state.activeCharIndex >= 0) {
+            selectedUltimateCasterIndex = state.activeCharIndex;
+        }
+        addLog("奥義モード: 味方と敵を選択して、もう一度奥義を押してください", "info");
+        updateBattleUI();
+        return;
+    }
+
+    if(selectedUltimateCasterIndex < 0){
+        addLog("奥義を使う味方を選択してください", "info");
+        return;
+    }
+
+    const casterIndex = selectedUltimateCasterIndex;
+    const caster = state.party[casterIndex];
+    if (!caster) {
+        addLog("奥義を使う味方が不正です", "info");
+        return;
+    }
+
+    const result = Module._doUltimate(casterIndex, selectedEnemyIndex);
+    addLog(`[${caster.name}] 奥義`, "ult");
+    await displayBattleLog();
     handleResult(result);
+
+    selectedUltimateCasterIndex = -1;
+    setUltimateMode(false);
     updateBattleUI();
 }
 
@@ -1497,6 +1751,8 @@ function handleResult(result){
 // ===== リセット =====
 function resetGame(){
     battleActive = false;
+    selectedUltimateCasterIndex = -1;
+    setUltimateMode(false);
 
     // C++側のインスタンスを削除してメモリをクリーンにする
     if (Module._resetBattle) {

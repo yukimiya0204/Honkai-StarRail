@@ -559,6 +559,7 @@ int doSkill(int charIndex, int enemyIndex){
 // ===== 奥義 =====
 EMSCRIPTEN_KEEPALIVE
 int doUltimate(int charIndex, int enemyIndex){
+    BattleLog::clear();
     if(charIndex < 0 || charIndex >= (int)party.size()) return 0;
     if(enemyIndex < 0 || enemyIndex >= (int)enemies.size()) return 0;
     Character* c = party[charIndex];

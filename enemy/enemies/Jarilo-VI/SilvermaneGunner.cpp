@@ -64,16 +64,17 @@ void SilvermaneGunner::Piercing_Grenade(Character& c, std::vector<Enemy*>& enemi
 
     if(roll <= realchance){
         BuffEntry buff;
-        buff.buffId = DEBUFFID_SILVERMANEGUNNER_BLEED;
-        buff.sourceId = id;
-        buff.uniqueId = enemy_id;
-        buff.duration = 2;
-        buff.either = DEBUFF;
-        buff.IsSkill = true;
-        buff.IsChar = false;
-        buff.value = 0.15f;
-        buff.stack = 0;
-        buff.durationType = DURATION_TYPE_TURN;
+            buff.sourceId   = this->id;
+            buff.uniqueId   = enemy_id;
+            buff.either     = DEBUFF;
+            buff.buffId     = DEBUFFID_SILVERMANEGUNNER_BLEED;
+            buff.type       = BUFF_DEBUFF_MAX;
+            buff.IsChar     = false;
+            buff.IsSkill    = true;
+            buff.value      = 0.15f;
+            buff.duration   = 2;
+            buff.stack      = 0;
+            buff.durationType = DURATION_TYPE_TURN;
 
         c.removeBuffByBuffId(buff.buffId);
         c.addBuff(buff);

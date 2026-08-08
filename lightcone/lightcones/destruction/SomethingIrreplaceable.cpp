@@ -51,10 +51,14 @@ void SomethingIrreplaceable::onKill(Character* character, std::vector<Enemy*>& e
         Status_ClampHp(&(character->status));
 
          BuffEntry buff;
+            buff.sourceId = character->id;
+            buff.either     = BUFF;
+            buff.buffId     = BUFFID_SOMETHINGIRREPLACEABLE_DMG_UP;
             buff.type     = BUFF_DMG_ALL_UP;
+            buff.IsSkill    = false;
             buff.value    = getDmgBoost();
             buff.duration = -1;
-            buff.sourceId = id;
+            buff.stack    = 0;
             buff.durationType = DURATION_TYPE_OWN_TURN;  
         character->addBuff(buff);
         
