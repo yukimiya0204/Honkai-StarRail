@@ -6,10 +6,12 @@
 #include "../character/characters/Himeko.h"
 #include "../character/characters/Seele.h"
 #include "../enemy/enemies/Jarilo-VI/AutomatonBeetle.h"
-#include "../enemy/enemies/Jarilo-VI/AutomatonSpider.h"
 #include "../enemy/enemies/Jarilo-VI/AutomatonHound.h"
-#include "../enemy/enemies/Jarilo-VI/SilvermaneSoldier.h"
+#include "../enemy/enemies/Jarilo-VI/AutomatonSpider.h"
+#include "../enemy/enemies/Jarilo-VI/SilvermaneCannoneer.h"
 #include "../enemy/enemies/Jarilo-VI/SilvermaneGunner.h"
+#include "../enemy/enemies/Jarilo-VI/SilvermaneSoldier.h"
+#include "../enemy/enemies/Test.h"
 #include "../loader/JsonLoader.h"
 #include "../loader/jsonloader/CharacterJson.h"
 #include "../loader/jsonloader/LightConeJson.h"
@@ -93,10 +95,12 @@ Character* CharacterFactory::create(const std::string& name) {
 Enemy* CharacterFactory::createEnemy(const std::string& name){
     Enemy* e = nullptr;
     if(name == "AutomatonBeetle") e = new AutomatonBeetle();
-    else if(name == "AutomatonSpider") e = new AutomatonSpider();
     else if(name == "AutomatonHound") e = new AutomatonHound();
-    else if(name == "SilvermaneSoldier") e = new SilvermaneSoldier();
+    else if(name == "AutomatonSpider") e = new AutomatonSpider();
+    else if(name == "SilvermaneCannoneer") e = new SilvermaneCannoneer();
     else if(name == "SilvermaneGunner") e = new SilvermaneGunner();
+    else if(name == "SilvermaneSoldier") e = new SilvermaneSoldier();
+    else if(name == "Test") e = new Test();
     else{
         printf("[%s]未知のキャラクター\n", name.c_str());
         return nullptr;

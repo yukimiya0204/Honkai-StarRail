@@ -39,6 +39,9 @@ std::string commentedBuff(BuffEntry& buff){
     case DEBUFFID_SILVERMANEGUNNER_BLEED:
         oss << "出血: 最大HPの" << buff.value << "%ダメージ" << "残り" <<buff.duration << "ターン"; 
         break;
+    //光円錐
+    case BUFFID_SOMETHINGIRREPLACEABLE_DMG_UP:
+        break;
     default:
         break;
     }

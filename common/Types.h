@@ -185,6 +185,7 @@ typedef enum{
     DEBUFF_WINDSHEAR,
     DEBUFF_ENTANGLE,
     DEBUFF_IMPRISMONMENT,
+    
     BUFF_DEBUFF_MAX    
 }BuffType;
 
