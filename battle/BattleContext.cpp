@@ -9,18 +9,21 @@ Character* BattleContext::getCharacterById(Unit_ID id) const {
     return nullptr;
 }
 
-Enemy* BattleContext::getEnemyById(Unit_ID id) const {
+Enemy* BattleContext::getEnemyById(Unit_ID id, Unit_ID enemy_id) const {
     for(auto* e : enemies) { // メンバ変数の enemies を使用
-        if(e->id == id) return e;
+        if(e->id == id && e->enemy_id == enemy_id) return e;
     }
     return nullptr;
 }
 
-Status* BattleContext::getStatusById(Unit_ID id) const {
+Status* BattleContext::getCharStatusById(Unit_ID id) const {
     Character* c = getCharacterById(id);
     if(c != nullptr) return &c->status;
+    return nullptr;
+}
 
-    Enemy* e = getEnemyById(id);
+Status* BattleContext::getEnemyStatusById(Unit_ID id, Unit_ID enemy_id) const {
+    Enemy* e = getEnemyById(id, enemy_id);
     if(e != nullptr) return &e->status;
 
     return nullptr;

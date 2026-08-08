@@ -145,17 +145,18 @@ float Damage::Sustain_calc(const float baseDmg,
     return finalDmg;
          }
 
-float Damage::SkillSustain_calc(const float baseDmg,
-          const float dmgCoefficient, const float defMulti,
-         const float AttributeRes, const float DMGTaken, const float breakMulti){
+//------------------------
+//靭性削減公式
+//-----------------------
+float Damage::CalcToughnessBreak(const float baseToughness, 
+         const float additiveToughness, const float toughnessReductionIncrease,
+         const float weaknessBreakEfficiency, const float ToughnessVulnerability, const float AbilityMultiplier){
+    printf("[靭性削減] (%.3f + %.3f) * (1 + %.3f) * (1 + %.3f + %.3f) * %.3f\n", baseToughness, additiveToughness, toughnessReductionIncrease, weaknessBreakEfficiency, ToughnessVulnerability, AbilityMultiplier);
+    float finalToughness = (baseToughness + additiveToughness) * (1 + toughnessReductionIncrease) * (1 + weaknessBreakEfficiency + ToughnessVulnerability) * AbilityMultiplier;
+    printf("[finalToughness]%f\n", finalToughness);
+    return finalToughness;
+}
 
-        
-    printf("%.3f * %.3f * %.3f * %.3f * %.3f * %.3f\n",baseDmg , dmgCoefficient, defMulti, AttributeRes, DMGTaken, breakMulti);
-    float finalDmg =(
-        baseDmg * dmgCoefficient * defMulti * AttributeRes * DMGTaken * breakMulti);
-    printf("[finalDmg]%f\n", finalDmg);
-    
-    return finalDmg;        
-         }
-
-
+float Damage::GetAbilityMultiplier(const float amount){
+    return amount;
+}

@@ -40,12 +40,13 @@ public:
          const Status* target);
      //弱点撃破による持続ダメージ
     float Sustain_calc(const float baseDmg, 
-         const float BreakEff, const float defMulti,
+         const float additive, const float defMulti,
          const float AttributeRes, const float DMGTaken, const float breakMulti);
-     //スキルによる持続ダメージ
-    float SkillSustain_calc(const float baseDmg,
-          const float dmgCoefficient, const float defMulti,
-         const float AttributeRes, const float DMGTaken, const float breakMulti);
- 
+     
+     float CalcToughnessBreak(const float baseToughness, 
+         const float additiveToughness, const float toughnessReductionIncrease,
+         const float weaknessBreakEfficiency, const float ToughnessVulnerability, const float AbilityMultiplier);
+
+     float GetAbilityMultiplier(const float amount);
 
 };

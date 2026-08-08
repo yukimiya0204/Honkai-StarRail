@@ -18,7 +18,8 @@ $sources = @(
     "enemy\enemies\Jarilo-VI\AutomatonHound.cpp",
     "enemy\enemies\Jarilo-VI\SilvermaneSoldier.cpp",
     "enemy\enemies\Jarilo-VI\SilvermaneGunner.cpp",
-    "enemy\enemies\Test.cpp"
+    "enemy\enemies\Jarilo-VI\SilvermaneCannoneer.cpp",
+    "enemy\enemies\Test.cpp",
     "loader\JsonLoader.cpp",
     "loader\jsonloader\RelicJson.cpp",
     "loader\jsonloader\CharacterJson.cpp",
@@ -29,9 +30,10 @@ $sources = @(
     "lightcone\lightcones\erudition\NightOnTheMilkyWay.cpp",
     "lightcone\lightcones\destruction\SomethingIrreplaceable.cpp",
     "lightcone\lightcones\hunt\InTheNight.cpp",
-    "common\BuffComent.cpp",
+    "common\BuffComment.cpp",
     "common\Table.cpp",
-    "common\DoTCalc.cpp"
+    "common\DoTCalc.cpp",
+    "common\EnemyIdgenerator.cpp"
 )
 
 $objDir = "obj_wasm"

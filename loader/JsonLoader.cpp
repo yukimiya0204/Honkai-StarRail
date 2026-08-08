@@ -184,23 +184,23 @@ struct CharInfo {
 
 // --- マスターリスト（ここを編集するだけですべて自動反映されます） ---
 static const std::vector<CharInfo> masterList = {
-    {"Trailblazer", "開拓者", 0}, {"Himeko", "姫子", 1}, {"Welt", "ヴェルト", 2},
-    {"March 7th", "三月なのか", 3}, {"Dan Heng", "丹恒", 4}, {"Arlan", "アーラン", 5},
-    {"Asta", "アスター", 6}, {"Herta", "ヘルタ", 7}, {"Bronya", "ブローニャ", 8},
-    {"Seele", "ゼーレ", 9}, {"Tingyun", "停雲", 10}, {"Pela", "ペラ", 11},
-    {"Sampo", "サンポ", 12}, {"Jing Yuan", "景元", 13}, {"Sushang", "素裳", 14},
-    {"Bailu", "白露", 15}, {"Yanqing", "彦卿", 16}, {"Silver Wolf", "銀狼", 17},
-    {"Luocha", "羅刹", 18}, {"Yukong", "御空", 19}, {"Blade", "刃", 20},
-    {"Kafka", "カフカ", 21}, {"Luka", "ルカ", 22}, {"Dan Heng Imbibitor Lunae", "丹恒・飲月", 23},
-    {"Fu Xuan", "符玄", 24}, {"Lynx", "リンクス", 25}, {"Jingliu", "鏡流", 26},
-    {"Topaz & Numby", "トパーズ＆カブ", 27}, {"Guinaifen", "桂乃芬", 28},
-    {"Huohuo", "フォフォ", 29}, {"Argenti", "アルジェンティ", 30}, {"Hanya", "寒鴉", 31},
-    {"Ruan Mei", "ルアン・メェイ", 32}, {"Dr. Ratio", "Dr.レイシオ", 33},
-    {"Xueyi", "雪衣", 34}, {"Black Swan", "ブラックスワン", 35}, {"Misha", "ミーシャ", 36},
-    {"Sparkle", "花火", 37}, {"Acheron", "黄泉", 38}, {"Gallagher", "ギャラガー", 39},
-    {"Aventurine", "アベンチュリン", 40}, {"Robin", "ロビン", 41}, {"Boothill", "ブートヒル", 42},
-    {"Firefly", "ホタル", 43}, {"Jade", "ジェイド", 44}, {"Yunli", "雲璃", 45},
-    {"Jiaoqiu", "椒丘", 46}, {"Feixiao", "飛霄", 47}, {"Lingsha", "霊砂", 48}
+    {"Trailblazer", "開拓者", 10}, {"Himeko", "姫子", 11}, {"Welt", "ヴェルト", 12},
+    {"March 7th", "三月なのか", 13}, {"Dan Heng", "丹恒", 14}, {"Arlan", "アーラン", 15},
+    {"Asta", "アスター", 16}, {"Herta", "ヘルタ", 117}, {"Bronya", "ブローニャ", 118},
+    {"Seele", "ゼーレ", 19}, {"Tingyun", "停雲", 110}, {"Pela", "ペラ", 111},
+    {"Sampo", "サンポ", 112}, {"Jing Yuan", "景元", 113}, {"Sushang", "素裳", 114},
+    {"Bailu", "白露", 115}, {"Yanqing", "彦卿", 116}, {"Silver Wolf", "銀狼", 117},
+    {"Luocha", "羅刹", 118}, {"Yukong", "御空", 119}, {"Blade", "刃", 120},
+    {"Kafka", "カフカ", 121}, {"Luka", "ルカ", 122}, {"Dan Heng Imbibitor Lunae", "丹恒・飲月", 123},
+    {"Fu Xuan", "符玄", 124}, {"Lynx", "リンクス", 125}, {"Jingliu", "鏡流", 126},
+    {"Topaz & Numby", "トパーズ＆カブ", 127}, {"Guinaifen", "桂乃芬", 128},
+    {"Huohuo", "フォフォ", 129}, {"Argenti", "アルジェンティ", 130}, {"Hanya", "寒鴉", 131},
+    {"Ruan Mei", "ルアン・メェイ", 132}, {"Dr. Ratio", "Dr.レイシオ", 133},
+    {"Xueyi", "雪衣", 134}, {"Black Swan", "ブラックスワン", 135}, {"Misha", "ミーシャ", 136},
+    {"Sparkle", "花火", 137}, {"Acheron", "黄泉", 138}, {"Gallagher", "ギャラガー", 139},
+    {"Aventurine", "アベンチュリン", 140}, {"Robin", "ロビン", 141}, {"Boothill", "ブートヒル", 142},
+    {"Firefly", "ホタル", 143}, {"Jade", "ジェイド", 144}, {"Yunli", "雲璃", 145},
+    {"Jiaoqiu", "椒丘", 146}, {"Feixiao", "飛霄", 147}, {"Lingsha", "霊砂", 148}
 };
 
 // --- static メンバ変数の実体定義 ---
@@ -264,12 +264,13 @@ std::string JsonLoader::idToNameJp(const Unit_ID id) {
 
 // --- マスターリスト（ここを編集して敵を追加・変更します） ---
 const std::vector<EnemyInfo> EnemyLoader::masterList = {
-    {"AutomatonBeetle", "オートマトン・ビートル", 0},
-    {"AutomatonSpider", "オートマトン・スパイダー", 1},
-    {"AutomatonHound", "オートマトン・ホウンド", 2},
-    {"SilvermaneSoldier", "シルバーメイン戦士", 3},
-    {"SilvermaneGunner", "シルバーメイン・ガンナー", 4},
-    {"Test", "テスト", 100}
+    {"AutomatonBeetle", "オートマトン・ビートル", 20},
+    {"AutomatonHound", "オートマトン・ホウンド", 21},
+    {"AutomatonSpider", "オートマトン・スパイダー", 22},
+    {"SilvermaneCannoneer", "シルバーメイン・キャノニア", 23},
+    {"SilvermaneGunner", "シルバーメイン・ガンナー", 24},
+    {"SilvermaneSoldier", "シルバーメイン戦士", 25},
+    {"Test", "テスト", 2100}
     // 必要に応じてここに追加していく
 };
 
