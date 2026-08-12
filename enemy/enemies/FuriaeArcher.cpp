@@ -9,6 +9,7 @@
 #include "../../battle/BattleLog.h"
 #include "../../battle/DamageCalc.h"
 #include "../../loader/jsonloader/CharacterJson.h"
+#include "../../battle/BattleContext.h"
 
 
 FuriaeArcher::FuriaeArcher(){
@@ -38,7 +39,10 @@ FuriaeArcher::FuriaeArcher(){
 
 FuriaeArcher::~FuriaeArcher() {}
 
-void FuriaeArcher::act(std::vector<Character*>& party, std::vector<Enemy*>& enemies) {
+void FuriaeArcher::act(BattleContext& ctx) {
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
+
     Damage d;
     
     bool check = false;
@@ -61,12 +65,15 @@ void FuriaeArcher::act(std::vector<Character*>& party, std::vector<Enemy*>& enem
             &party[i]->status
         );
         count++;
-        party[i]->takeDamage(dmg, ELEMENT_PHYSICAL);
-        onAttack(*party[i], enemies, party, i);
+        party[i]->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
+        onAttack(*party[i], ctx, i);
         BattleLog::addDamage(this->name, party[i]->name, dmg, false, "enemy_basic");
 
-        if(party[i]->path == party[i]->lightCone->path){
-                party[i]->lightCone->onHit(party[i], enemies);   // ← LightConeに追加
+        for(int i = 0; i < party.size(); i++){
+            party[i]->onTakeDamaged(*this, ctx, i);
+            if(party[i]->path == party[i]->lightCone->path){
+                party[i]->lightCone->onHit(party[i], ctx);   // ← LightConeに追加
+            }
         }
     }
 
@@ -80,30 +87,33 @@ void FuriaeArcher::act(std::vector<Character*>& party, std::vector<Enemy*>& enem
             name.c_str(), target->name.c_str());
         
         
-    bool check = false;
+        bool check = false;
 
-    float dmg = d.Damage_calc(
-        d.BaseDmg_calc(status.Atk, 3.0f, 0),
-        d.DamageCalc_critMultiplier(check, status.CritDmg),
-        d.DamageCoefficient_calc(status.Physical_DMG_Boost, 0.0f),
-        d.WeakMultiplier(status.Weaken),
-        d.DamageCalc_defMultiplier(target->status.Level,
-        status.Level, target->status.RealDef, 0.0f, status.def_Ignore),
-        //次は属性耐性係数から
-        d.AttributeRes_calc(target->status.Physical_RES, status.Physical_RES_PEN),
-        d.DMGTaken_calc(status.Physical_DMG_Taken, 0.0f),
-        d.DMG_Mitigation_Multiplier(target->buffs),
-        0.9f,
-        &target->status
-    );
+        float dmg = d.Damage_calc(
+            d.BaseDmg_calc(status.Atk, 3.0f, 0),
+            d.DamageCalc_critMultiplier(check, status.CritDmg),
+            d.DamageCoefficient_calc(status.Physical_DMG_Boost, 0.0f),
+            d.WeakMultiplier(status.Weaken),
+            d.DamageCalc_defMultiplier(target->status.Level,
+            status.Level, target->status.RealDef, 0.0f, status.def_Ignore),
+            //次は属性耐性係数から
+            d.AttributeRes_calc(target->status.Physical_RES, status.Physical_RES_PEN),
+            d.DMGTaken_calc(status.Physical_DMG_Taken, 0.0f),
+            d.DMG_Mitigation_Multiplier(target->buffs),
+            0.9f,
+            &target->status
+        );
 
-    target->takeDamage(dmg, ELEMENT_PHYSICAL);
-    onAttack(*target, enemies, party, idx);
-    BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
+        target->takeDamage(dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
+        onAttack(*target, ctx, idx);
+        BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
 
-    if(target->path == target->lightCone->path){
-            target->lightCone->onHit(target, enemies);   // ← LightConeに追加
+        for(int i = 0; i < party.size(); i++){
+            party[i]->onTakeDamaged(*this, ctx, i);
+            if(party[i]->path == party[i]->lightCone->path){
+                party[i]->lightCone->onHit(party[i], ctx);   // ← LightConeに追加
+            }
         }
-    }
 
+    }
 }

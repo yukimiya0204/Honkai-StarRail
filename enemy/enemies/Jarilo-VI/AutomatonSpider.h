@@ -13,10 +13,10 @@ public:
     AutomatonSpider();
     ~AutomatonSpider() override;
 
-    void act(std::vector<Character*>& party, std::vector<Enemy*>& enemies) override;
-    void IfKilledEnemy(std::vector<Character*>& party, std::vector<Enemy*>& enemies)  override;
-    void Ram_Act(std::vector<Character*>& party, std::vector<Enemy*>& enemies);
-    void SelfExplotionModule_Act(std::vector<Character*>& party, std::vector<Enemy*>& enemies);
+    void act(BattleContext& ctx) override;
+    void IfKilledEnemy(BattleContext& ctx)  override;
+    void Ram_Act(BattleContext& ctx);
+    void SelfExplotionModule_Act(BattleContext& ctx);
     
 private:
     float RamPercent;//Ramの攻撃力の何パーセント使うか

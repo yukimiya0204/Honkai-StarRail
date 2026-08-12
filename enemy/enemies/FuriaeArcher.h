@@ -7,7 +7,7 @@ public:
     FuriaeArcher();
     ~FuriaeArcher() override;
 
-    void act(std::vector<Character*>& party, std::vector<Enemy*>& enemies) override;
+    void act(BattleContext& ctx) override;
     int skillHit;
     bool isArmer;
     int ArmerStack; 

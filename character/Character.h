@@ -47,13 +47,14 @@ public:
     void Status_Spd_calc(bool isGame); // ステータス管理：速度（バフ）計算
     //バフ管理
     void addBuff(BuffEntry buff);
-    void tickBuffs(const BattleContext& ctx);          //ターン開始バフ
+    void tickBuffs(BattleContext& ctx);          //ターン開始バフ
     void tickBuffsOwnTurn();   //ターン終了バフ
     void applyBuffEffect(const BuffEntry& buff);
     void removeBuffEffect(const BuffEntry& buff);
+    BuffEntry* searchBuff(BuffId buffid, Enemy* target);
     //デバフ管理
-    void tickDebuffs(const BattleContext& ctx) ;   // DoT処理
-    void tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff) ;
+    void tickDebuffs(BattleContext& ctx) ;   // DoT処理
+    void tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff) ;
     bool isFrozen()      const;
     bool isImprisoned()  const;
     
@@ -66,12 +67,13 @@ public:
     //光円錐装備 
     void equipLightCone(LightCone* lc);
     //純粋仮想関数
-    virtual void useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,  std::vector<Character*>& party, int select) = 0;
-    virtual void useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select) = 0;
-    virtual void useUltimate(Enemy& target, std::vector<Enemy*>& enemies,  std::vector<Character*>& party, int select) = 0;
-    virtual void onTurnStart(Enemy& target, std::vector<Enemy*>& enemies,  std::vector<Character*>& party, int select) = 0;
-    virtual void onTurnEnd(std::vector<Enemy*>& targets, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select) = 0;
+    virtual void useBasicAttack(Enemy& target, BattleContext& ctx, int select) = 0;
+    virtual void useSkill(Enemy& target, BattleContext& ctx, int select) = 0;
+    virtual void useUltimate(Enemy& target, BattleContext& ctx, int select) = 0;
+    virtual void onTurnStart(Enemy& target, BattleContext& ctx, int select) = 0;
+    virtual void onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onTakeDamaged(Enemy& target, BattleContext& ctx, int select) = 0;
 
-    virtual void takeDamage(int dmg, Element element) = 0;
+    virtual void takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element) = 0;
 
 };

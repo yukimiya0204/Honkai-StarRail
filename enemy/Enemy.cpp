@@ -7,6 +7,7 @@
 #include "../loader/JsonLoader.h"
 #include "../battle/BattleLog.h"
 #include "../battle/DamageCalc.h"
+#include "../battle/BattleContext.h"
 
 
 Enemy::Enemy()
@@ -98,8 +99,7 @@ Enemy::Enemy()
 
     //=======ダメージ・回復=======
     void Enemy::takeDamage(int dmg, Element attackElem, int id, float reduce,
-        std::string type, 
-        std::vector<Character*>& party, std::vector<Enemy*>& enemies){
+        std::string type, BattleContext& ctx){
         printf("[finalDmg]受け取り : %d\n", dmg);
         if(dmg < 0) dmg = 0;
 
@@ -108,7 +108,7 @@ Enemy::Enemy()
         printf("current hp : %d\n", status.CurrentHp);
         if(status.CurrentHp == 0){
             printf("[takeDamage %s] currentHp : %d\n", name.c_str(), status.CurrentHp);
-            IfKilledEnemy(party, enemies);
+            IfKilledEnemy(ctx);
 
         }
         printf("[DEBUG] From takeDamage1\n");
@@ -670,14 +670,16 @@ void Enemy::tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff){
 }
 
 //あるキャラが誰かに攻撃をしたときにバフを確認する。
-void Enemy::onAttack(Character& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select) {
+void Enemy::onAttack(Character& target, BattleContext& ctx, int select) {
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    
     for(auto & buff : buffs){
         switch(buff.buffId){
             case BUFFID_SILVERMANECANNONEER_SUPPORT:
             {
                 for(auto & e : enemies){
                     if(buff.sourceId == e->id && buff.uniqueId == e->enemy_id){
-                        e->followUp(target, party, enemies, select);
+                        e->followUp(target, ctx, select);
                     }
                 }
                 break;

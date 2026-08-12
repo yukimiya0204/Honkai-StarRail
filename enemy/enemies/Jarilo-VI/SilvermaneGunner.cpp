@@ -4,6 +4,7 @@
 #include "../../../battle/BattleLog.h"
 #include "../../../battle/DamageCalc.h"
 #include "../../../loader/jsonloader/CharacterJson.h"
+#include "../../../battle/BattleContext.h"
 
 SilvermaneGunner::SilvermaneGunner(){
     name = "SilvermaneGunner";
@@ -18,7 +19,10 @@ SilvermaneGunner::SilvermaneGunner(){
 
 SilvermaneGunner::~SilvermaneGunner() {}
 
-void SilvermaneGunner::act(std::vector<Character*>& party, std::vector<Enemy*>& enemies) {
+void SilvermaneGunner::act(BattleContext& ctx) {
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
+
     Damage d;
     // ランダムなキャラを攻撃
     srand((unsigned int) time(NULL));
@@ -45,19 +49,22 @@ void SilvermaneGunner::act(std::vector<Character*>& party, std::vector<Enemy*>& 
         &target->status
     );
     
-    Piercing_Grenade(*target, enemies);
+    Piercing_Grenade(*target, ctx);
 
-    target->takeDamage(dmg, ELEMENT_PHYSICAL);
-    onAttack(*target, enemies, party, idx);
+    target->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
+    onAttack(*target, ctx, idx);
     BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
 
-    if(target->path == target->lightCone->path){
-            target->lightCone->onHit(target, enemies);   // ← LightConeに追加
+    for(int i = 0; i < party.size(); i++){
+        party[i]->onTakeDamaged(*this, ctx, i);
+        if(party[i]->path == party[i]->lightCone->path){
+            party[i]->lightCone->onHit(party[i], ctx);   // ← LightConeに追加
         }
+    }
 
 }
 
-void SilvermaneGunner::Piercing_Grenade(Character& c, std::vector<Enemy*>& enemies){
+void SilvermaneGunner::Piercing_Grenade(Character& c, BattleContext& ctx){
     float realchance = CalcRealChance(1.0f, status.EffectHit, c.status.EffectRes, c.status.BleedRes);
     srand((unsigned int) time(NULL));
     float roll = (float)rand()/(float)RAND_MAX;

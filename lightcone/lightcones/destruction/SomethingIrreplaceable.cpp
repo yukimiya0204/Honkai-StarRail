@@ -1,6 +1,7 @@
 #include "SomethingIrreplaceable.h"
 #include "../../../character/Character.h"   
 #include "../../../enemy/Enemy.h"
+#include "../../../battle/BattleContext.h"
 #include <cstdio>
 
 SomethingIrreplaceable::SomethingIrreplaceable(int rank) {
@@ -38,13 +39,13 @@ void SomethingIrreplaceable::onEquip(Character* character){
     character->status.AtkBoost += AttackBoost;
 }
 
-void SomethingIrreplaceable::onTurnStart(Character* character, std::vector<Enemy*>& enemies){
+void SomethingIrreplaceable::onTurnStart(Character* character, BattleContext& ctx){
     if(buffOn){
         buffOn = false;
     }
 }
 
-void SomethingIrreplaceable::onKill(Character* character, std::vector<Enemy*>& enemies){
+void SomethingIrreplaceable::onKill(Character* character, BattleContext& ctx){
     if(!buffOn){
         buffOn = true;
         character->status.CurrentHp += character->status.Atk * HpHeal;
@@ -67,6 +68,6 @@ void SomethingIrreplaceable::onKill(Character* character, std::vector<Enemy*>& e
         name.c_str(), getDmgBoost() * 100.0f);
     }
 };
-void SomethingIrreplaceable::onHit(Character* character, std::vector<Enemy*>& enemies){
+void SomethingIrreplaceable::onHit(Character* character, BattleContext& ctx){
 
 };

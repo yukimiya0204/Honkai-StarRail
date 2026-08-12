@@ -10,10 +10,8 @@ class ActionPoints;
 class BattleSimulator{
 public: 
     BattleSimulator();
-    void ProcessCharacter(Character* c, int input, int selectEnemy, std::vector<Enemy*>& enemies, std::vector<Character*>& party);
-    void returnTarget(Character* c, int input, int selectEnemy,
-         std::vector<Enemy*>& enemies, std::vector<Character*>& party,
-         std::vector<Enemy*>& targetEnemies);
+    void ProcessCharacter(Character* c, int input, int selectEnemy, BattleContext& ctx);
+
     
     void ProcessEnemy(Enemy* e);
 
@@ -22,10 +20,7 @@ public:
     void gainSP();
     void consumeSP();
     
-    void removeDeadEnemy(std::vector<Enemy*>& enemies, ActionPoints& ap);
-    // 選択した敵とその隣接敵を返す
-    std::vector<Enemy*> getAdjacentTargets(Enemy* e, std::vector<Enemy*>& enemies, int selectEnemy);
-    std::vector<Character*> getAdjacentCharacters(Character* c,std::vector<Character*>& party, int selectEnemy);
+    void removeDeadEnemy(BattleContext& ctx);
     int SkillPoints;
         
     

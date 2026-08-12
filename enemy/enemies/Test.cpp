@@ -8,6 +8,7 @@
 #include "../../battle/BattleLog.h"
 #include "../../battle/DamageCalc.h"
 #include "../../loader/jsonloader/CharacterJson.h"
+#include "../../battle/BattleContext.h"
 
 
 Test::Test(){
@@ -23,6 +24,6 @@ Test::Test(){
 
 Test::~Test() {}
 
-void Test::act(std::vector<Character*>& party, std::vector<Enemy*>& enemies) {
+void Test::act(BattleContext& ctx) {
     return; 
 }

@@ -4,6 +4,7 @@
 #include "../../../battle/BattleLog.h"
 #include "../../../battle/DamageCalc.h"
 #include "../../../loader/jsonloader/CharacterJson.h"
+#include "../../../battle/BattleContext.h"
 
 SilvermaneCannoneer::SilvermaneCannoneer(){
     name = "SilvermaneCannoneer";
@@ -18,24 +19,30 @@ SilvermaneCannoneer::SilvermaneCannoneer(){
 
 SilvermaneCannoneer::~SilvermaneCannoneer() {}
 
-void SilvermaneCannoneer::act(std::vector<Character*>& party, std::vector<Enemy*>& enemies) {
+void SilvermaneCannoneer::act(BattleContext& ctx) {
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
+
     srand((unsigned int) time(NULL));
     int select = rand() % SILVERMANECANNONEER_MAX;
 
     if(select == BARRAGE){
         srand((unsigned int) time(NULL));
         int idx = rand() % party.size();
-        Barrage(party, enemies, idx);
+        Barrage(ctx, idx);
     }else if(select == COVERINGSUPPORT){
         srand((unsigned int) time(NULL));
         int idx = rand() % enemies.size();
-        CoveringSupport(party, enemies, idx);
+        CoveringSupport(ctx, idx);
 
     }    
 
 }
 
-void SilvermaneCannoneer::Barrage(std::vector<Character*>& party, std::vector<Enemy*>& enemies, int idx) {
+void SilvermaneCannoneer::Barrage(BattleContext& ctx, int idx) {
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
+
     Damage d;
 
     Character* target = party[idx];
@@ -61,12 +68,15 @@ void SilvermaneCannoneer::Barrage(std::vector<Character*>& party, std::vector<En
         &target->status
     );
 
-    target->takeDamage(dmg, ELEMENT_PHYSICAL);
-    onAttack(*target, enemies, party, idx);
+    target->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
+    onAttack(*target, ctx, idx);
     BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
 
-    if(target->path == target->lightCone->path){
-            target->lightCone->onHit(target, enemies);   // ← LightConeに追加
+    for(int i = 0; i < party.size(); i++){
+        party[i]->onTakeDamaged(*this, ctx, i);
+        if(party[i]->path == party[i]->lightCone->path){
+            party[i]->lightCone->onHit(party[i], ctx);   // ← LightConeに追加
+        }
     }
     
     if(idx - 1 >= 0){
@@ -88,11 +98,14 @@ void SilvermaneCannoneer::Barrage(std::vector<Character*>& party, std::vector<En
             &leftTarget->status
         );
 
-        leftTarget->takeDamage(dmg, ELEMENT_PHYSICAL);
+        leftTarget->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
         BattleLog::addDamage(this->name, leftTarget->name, dmg, false, "enemy_basic");
 
-        if(leftTarget->path == leftTarget->lightCone->path){
-                leftTarget->lightCone->onHit(leftTarget, enemies);   // ← LightConeに追加
+        for(int i = 0; i < party.size(); i++){
+            party[i]->onTakeDamaged(*this, ctx, i);
+            if(party[i]->path == party[i]->lightCone->path){
+                party[i]->lightCone->onHit(party[i], ctx);   // ← LightConeに追加
+            }
         }
     }
 
@@ -114,16 +127,22 @@ void SilvermaneCannoneer::Barrage(std::vector<Character*>& party, std::vector<En
             &rightTarget->status
         );
 
-        rightTarget->takeDamage(dmg, ELEMENT_PHYSICAL);
+        rightTarget->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
         BattleLog::addDamage(this->name, rightTarget->name, dmg, false, "enemy_basic");
 
-        if(rightTarget->path == rightTarget->lightCone->path){
-                rightTarget->lightCone->onHit(rightTarget, enemies);   // ← LightConeに追加
+        for(int i = 0; i < party.size(); i++){
+            party[i]->onTakeDamaged(*this, ctx, i);
+            if(party[i]->path == party[i]->lightCone->path){
+                party[i]->lightCone->onHit(party[i], ctx);   // ← LightConeに追加
+            }
         }
     }
 }
 
-void SilvermaneCannoneer::CoveringSupport(std::vector<Character*>& party, std::vector<Enemy*>& enemies, int idx) {
+void SilvermaneCannoneer::CoveringSupport(BattleContext& ctx, int idx) {
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
+
     Enemy* target = enemies[idx];
 
     printf("[%s] %s にカバーリングサポート！\n",
@@ -144,11 +163,14 @@ void SilvermaneCannoneer::CoveringSupport(std::vector<Character*>& party, std::v
     buff.durationType = DURATION_TYPE_FOREVER;
     
     target->removeBuffByBuffId(buff.buffId);
-    addBuff(buff);
+    target->addBuff(buff);
 }
 
-void SilvermaneCannoneer::followUp(Character& target, std::vector<Character*>& party, std::vector<Enemy*>& enemies, int select) {
-   Damage d;
+void SilvermaneCannoneer::followUp(Character& target, BattleContext& ctx, int select) {
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
+
+    Damage d;
    
     int dmg = d.Damage_calc(
         d.BaseDmg_calc(status.Atk, 2.2f, 0),
@@ -165,11 +187,14 @@ void SilvermaneCannoneer::followUp(Character& target, std::vector<Character*>& p
         &target.status
     );
 
-    target.takeDamage(dmg, ELEMENT_PHYSICAL);
+    target.takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
     BattleLog::addDamage(this->name, target.name, dmg, false, "enemy_basic");
 
-    if(target.path == target.lightCone->path){
-            target.lightCone->onHit(&target, enemies);   // ← LightConeに追加
+    for(int i = 0; i < party.size(); i++){
+        party[i]->onTakeDamaged(*this, ctx, i);
+        if(party[i]->path == party[i]->lightCone->path){
+            party[i]->lightCone->onHit(party[i], ctx);   // ← LightConeに追加
+        }
     }
 
     if(select - 1 >= 0){
@@ -191,11 +216,14 @@ void SilvermaneCannoneer::followUp(Character& target, std::vector<Character*>& p
             &leftTarget->status
         );
 
-        leftTarget->takeDamage(dmg, ELEMENT_PHYSICAL);
+        leftTarget->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
         BattleLog::addDamage(this->name, leftTarget->name, dmg, false, "enemy_basic");
 
-        if(leftTarget->path == leftTarget->lightCone->path){
-                leftTarget->lightCone->onHit(leftTarget, enemies);   // ← LightConeに追加
+        for(int i = 0; i < party.size(); i++){
+            party[i]->onTakeDamaged(*this, ctx, i);
+            if(party[i]->path == party[i]->lightCone->path){
+                party[i]->lightCone->onHit(party[i], ctx);   // ← LightConeに追加
+            }
         }
     }
 
@@ -217,11 +245,14 @@ void SilvermaneCannoneer::followUp(Character& target, std::vector<Character*>& p
             &rightTarget->status
         );
 
-        rightTarget->takeDamage(dmg, ELEMENT_PHYSICAL);
+        rightTarget->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
         BattleLog::addDamage(this->name, rightTarget->name, dmg, false, "enemy_basic");
 
-        if(rightTarget->path == rightTarget->lightCone->path){
-                rightTarget->lightCone->onHit(rightTarget, enemies);   // ← LightConeに追加
+        for(int i = 0; i < party.size(); i++){
+            party[i]->onTakeDamaged(*this, ctx, i);
+            if(party[i]->path == party[i]->lightCone->path){
+                party[i]->lightCone->onHit(party[i], ctx);   // ← LightConeに追加
+            }
         }
     }
     

@@ -10,10 +10,10 @@ public:
 
     // スキル・奥義使用時にATKブーストを付与
     void onEquip(Character* character)    override;
-    void onBasicAttack(Character* character, std::vector<Enemy*>& enemies)    override;
-    void onSkill(Character* character, std::vector<Enemy*>& enemies)    override;
-    void onUltimate(Character* character, std::vector<Enemy*>& enemies)    override;
-    void onUltimateEnd(Character* character, std::vector<Enemy*>& enemies)    override;
+    void onBasicAttack(Character* character, BattleContext& ctx)    override;
+    void onSkill(Character* character, BattleContext& ctx)    override;
+    void onUltimate(Character* character, BattleContext& ctx)    override;
+    void onUltimateEnd(Character* character, BattleContext& ctx)    override;
 
 private:
     float getDmgBoost() const;   // 重層数に応じたブースト値

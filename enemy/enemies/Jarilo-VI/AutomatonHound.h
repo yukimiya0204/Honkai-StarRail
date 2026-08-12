@@ -13,9 +13,9 @@ public:
     AutomatonHound();
     ~AutomatonHound() override;
 
-    void act(std::vector<Character*>& party, std::vector<Enemy*>& enemies) override;
-    void VerticalStrike(std::vector<Character*>& party, std::vector<Enemy*>& enemies);
-    void SelfHealingModule(std::vector<Character*>& party, std::vector<Enemy*>& enemies);
+    void act(BattleContext& ctx) override;
+    void VerticalStrike(BattleContext& ctx);
+    void SelfHealingModule(BattleContext& ctx);
     
 private:
    

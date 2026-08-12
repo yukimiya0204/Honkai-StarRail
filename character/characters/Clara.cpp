@@ -1,0 +1,408 @@
+#include <cstdio>
+#include <ctime>
+
+#include "Clara.h"
+#include "../../battle/BattleLog.h"
+#include "../../common/DoTCalc.h"
+#include "../../battle/DamageCalc.h"
+#include "../../battle/BattleSimulator.h"
+#include "../../loader/JsonLoader.h"
+#include "../../battle/BattleContext.h"
+
+Clara::Clara(){
+    //Character基底クラスのメンバを設定
+    name = "Clara";
+    id   = JsonLoader::nameToId(name);
+    element = ELEMENT_FIRE;
+    path = PATH_ERUDITION;
+
+    //ステータスはCharacterFactory::create()で注入されるので
+    //設定しない
+    //軌跡レベル　上から通常　スキル　ウルト　天賦　秘技
+    BasicTrajectory = 6; //1~ 7
+    SkillTrajectory = 10;//1~ 12
+    SkillSvargTrajectory = 10;
+    UltDmgReduceTrajectory = 10;//1~ 12
+    UltSvargTrajectory = 10;//1~ 12
+    GiftTrajectory = 10;//1~ 12
+    SecretTrajectory = false;//bool型
+
+    BasicAttackHitCount = 1;
+    SkillHitCount       = 4;
+
+    UltStackCount = 0; //奥義スタック数
+}
+
+Clara::~Clara(){
+    //何もしない
+}
+
+
+
+float Clara::BasicTrajectoryTable() const {
+    // Lv.1～Lv.7: 50%, 60%, 70%, 80%, 90%, 100%, 110%
+    const float table[] = { 0.50f, 0.60f, 0.70f, 0.80f, 0.90f, 1.00f, 1.10f };
+    return table[BasicTrajectory - 1];
+}
+
+float Clara::SkillTrajectoryTable() const {
+    // Lv.1～Lv.12: 60, 66, 72, 78, 84, 90, 97.5, 105, 112.5, 120, 126, 132
+    const float table[] = { 0.60f, 0.66f, 0.72f, 0.78f, 0.84f, 0.90f, 0.975f, 1.05f, 1.125f, 1.20f, 1.26f, 1.32f };
+    return table[SkillTrajectory - 1];
+}
+
+float Clara::SkillSvargTrajectoryTable() const {
+    // Lv.1～Lv.12: 60, 66, 72, 78, 84, 90, 97.5, 105, 112.5, 120, 126, 132
+    const float table[] = { 0.60f, 0.66f, 0.72f, 0.78f, 0.84f, 0.90f, 0.975f, 1.05f, 1.125f, 1.20f, 1.26f, 1.32f };
+    return table[SkillSvargTrajectory - 1];
+}
+
+float Clara::UltDmgReduceTrajectoryTable() const {
+    // Lv.1～Lv.12: 15, 16, 17, 18, 19, 20, 21.25, 22.5, 23.75, 25, 26, 27
+    const float table[] = { 0.15f, 0.16f, 0.17f, 0.18f, 0.19f, 0.20f, 0.2125f, 0.225f, 0.2375f, 0.25f, 0.26f, 0.27f };
+    return table[UltDmgReduceTrajectory - 1];
+}
+
+float Clara::UltSvargTrajectoryTable() const {
+    // Lv.1～Lv.12: 96, 102.4, 108.8, 115.2, 121.6, 128, 136, 144, 152, 160, 166.4, 172.8
+    const float table[] = { 0.96f, 1.024f, 1.088f, 1.152f, 1.216f, 1.28f, 1.36f, 1.44f, 1.52f, 1.60f, 1.664f, 1.728f };
+    return table[UltSvargTrajectory - 1];
+}
+
+float Clara::GiftTrajectoryTable() const {
+    // Lv.1～Lv.12: 80, 88, 96, 104, 112, 120, 130, 140, 150, 160, 168, 176
+    const float table[] = { 0.80f, 0.88f, 0.96f, 1.04f, 1.12f, 1.20f, 1.30f, 1.40f, 1.50f, 1.60f, 1.68f, 1.76f };
+    return table[GiftTrajectory - 1];
+}
+
+void Clara::applyDmgMigrationBuff() {
+    BuffEntry buff;
+    buff.sourceId = this->id;
+    buff.uniqueId = -1; 
+    buff.either = BUFF;
+    buff.buffId = BUFFID_CLARA_DMG_MIGRATION;
+    buff.type = BUFF_DMG_MIGRATION_UP;
+    buff.IsChar = true;
+    buff.IsSkill = true;
+    buff.value = UltDmgReduceTrajectoryTable(); 
+    buff.duration = 2;
+    buff.stack = -1;
+    buff.durationType = DURATION_TYPE_TURN;
+    printf("[%s] ダメージ移行バフが適用されました。\n", name.c_str());
+
+    removeBuffByBuffId(BUFFID_CLARA_DMG_MIGRATION);
+    addBuff(buff);
+}
+
+void Clara::applyCounterAttackBuff(Enemy& target) {
+    BuffEntry buff;
+    buff.sourceId = this->id;
+    buff.uniqueId = -1; 
+    buff.either = DEBUFF;
+    buff.buffId = BUFFID_CLARA_COUNTER_MARK;
+    buff.type = BUFF_DEBUFF_MAX;
+    buff.IsChar = true;
+    buff.IsSkill = true;
+    buff.value = 0.0f; // 50%の反撃ダメージ
+    buff.duration = -1; // 2ターン持続
+    buff.stack = -1; // スタックなし
+    buff.durationType = DURATION_TYPE_FOREVER; // 永続
+
+    printf("[%s] 反撃バフが適用されました。\n", name.c_str());
+
+    removeBuffByBuffId(BUFFID_CLARA_COUNTER_MARK);
+    addBuff(buff);
+}
+
+void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
+    std::vector<Character*> party = ctx.getParty();
+    std::vector<Enemy*> enemies = ctx.getEnemies();
+    
+    if(path == lightCone->path) lightCone->onBasicAttack(this, ctx);
+    // Implementation of Clara's basic attack
+    Damage d;
+    printf("[%s] 通常攻撃\n", name.c_str());
+
+    srand((unsigned int)time(NULL));
+    float roll = (float)rand() / (float)RAND_MAX;
+    bool isCrit = false;
+
+    if(roll < status.CritRate){
+        printf("会心！！\n");
+        isCrit = true;    
+    }
+
+    float dmg = d.Damage_calc(
+        d.BaseDmg_calc(status.RealAtk, BasicTrajectoryTable(), 0.0f),
+        d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
+        d.DamageCoefficient_calc(status.Physical_DMG_Boost, status.Basic_DMG_Boost),
+        d.WeakMultiplier(status.Weaken),
+        d.DamageCalc_defMultiplier(target.status.Level,
+        status.Level, target.status.RealDef, 0.0f, status.def_Ignore),
+        d.AttributeRes_calc(target.status.Physical_RES, status.Physical_RES_PEN),
+        d.DMGTaken_calc(target.status.Physical_DMG_Taken, status.Basic_DMG_Taken),
+        d.DMG_Mitigation_Multiplier(target.buffs),
+        d.BreakMulti_calc(target.status.Toughness),
+        &target.status
+    );
+    target.takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 10.0f, "basic", ctx);
+    BattleLog::addDamage(this->name, target.name, static_cast<int>(dmg), isCrit, "basic_total");
+    
+
+    gainEP(20.0f);
+
+    for(int i = 0; i < party.size(); i++){
+        if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
+            party[i]->lightCone->onBreakEff(party[i], ctx);
+    }
+
+
+    for(int i = 0; i < party.size(); i++){
+        if(party[i]->path == party[i]->lightCone->path){
+            if(!target.isAlive()) party[i]->lightCone->onKill(party[i], ctx);
+            lightCone->onBasicAttackEnd(this, ctx);
+        }
+    }
+
+}
+
+
+
+void Clara::useSkill(Enemy& target, BattleContext& ctx, int select){
+    std::vector<Character*> party = ctx.getParty();
+    std::vector<Enemy*> enemies = ctx.getEnemies();
+
+    if(path == lightCone->path) lightCone->onSkill(this, ctx);
+    // Implementation of Clara's skill
+    Damage d;
+    printf("[%s] スキル\n", name.c_str());
+
+    float dmg_total = 0.0f;
+
+    for(auto e : enemies){
+        float skillTrajectry = 0.0f;   
+        skillTrajectry = SkillTrajectoryTable() * 0.25f;  printf("skillTrajectry%.3f\n", skillTrajectry);
+        for(int i = 0; i < SkillHitCount; i++){
+             srand((unsigned int)time(NULL));
+            float roll = (float)rand() / (float)RAND_MAX;
+            bool isCrit = false;
+    
+            if(roll < status.CritRate){
+                printf("会心！！\n");
+                isCrit = true;    
+            }        
+
+            float dmg = d.Damage_calc(
+                d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0.0f),
+                d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
+                d.DamageCoefficient_calc(status.Physical_DMG_Boost, status.Skill_DMG_Boost),
+                d.WeakMultiplier(status.Weaken),
+                d.DamageCalc_defMultiplier(e->status.Level,
+                status.Level, e->status.RealDef, 0.0f, status.def_Ignore),
+                d.AttributeRes_calc(e->status.Physical_RES, status.Physical_RES_PEN),
+                d.DMGTaken_calc(e->status.Physical_DMG_Taken, status.Skill_DMG_Taken),
+                d.DMG_Mitigation_Multiplier(e->buffs),
+                d.BreakMulti_calc(e->status.Toughness),
+                &e->status
+            );
+            BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg), isCrit, "skill");
+            dmg_total += dmg;
+        }
+        e->takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id, 10.0f, "skill", ctx);
+        BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg_total), false, "skill_total");
+        
+        
+        if(BuffEntry* buff = searchBuff(BUFFID_CLARA_COUNTER_MARK, e); buff != nullptr){
+            float basicTrajectry = 0.0f;   
+            basicTrajectry = SkillSvargTrajectoryTable() * 0.25f;  printf("basicTrajectry%.3f\n", basicTrajectry);
+            for(int i = 0; i < SkillHitCount; i++){
+                srand((unsigned int)time(NULL));
+                float roll = (float)rand() / (float)RAND_MAX;
+                bool isCrit = false;
+        
+                if(roll < status.CritRate){
+                    printf("会心！！\n");
+                    isCrit = true;    
+                }        
+
+                float dmg = d.Damage_calc(
+                    d.BaseDmg_calc(status.RealAtk, SkillSvargTrajectoryTable(), 0.0f),
+                    d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
+                    d.DamageCoefficient_calc(status.Physical_DMG_Boost, status.Skill_DMG_Boost),
+                    d.WeakMultiplier(status.Weaken),
+                    d.DamageCalc_defMultiplier(e->status.Level,
+                    status.Level, e->status.RealDef, 0.0f, status.def_Ignore),
+                    d.AttributeRes_calc(e->status.Physical_RES, status.Physical_RES_PEN),
+                    d.DMGTaken_calc(e->status.Physical_DMG_Taken, status.Skill_DMG_Taken),
+                    d.DMG_Mitigation_Multiplier(e->buffs),
+                    d.BreakMulti_calc(e->status.Toughness),
+                    &e->status
+                );
+                BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg), isCrit, "skill");
+                dmg_total += dmg;
+            }
+            e->takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id, 10.0f, "skill", ctx);
+            BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg_total), false, "skill_total");
+            if(buff->buffId == BUFFID_CLARA_COUNTER_MARK){
+                e->removeBuffByBuffId(BUFFID_CLARA_COUNTER_MARK);
+            }
+
+        }
+
+        for(int i = 0; i < party.size(); i++){
+            if(party[i]->path == party[i]->lightCone->path && e->isToughnessBreak())
+                party[i]->lightCone->onBreakEff(party[i], ctx);
+        }
+
+
+        for(int i = 0; i < party.size(); i++){
+            if(party[i]->path == party[i]->lightCone->path){
+                if(!e->isAlive()) party[i]->lightCone->onKill(party[i], ctx);
+                party[i]->lightCone->onBasicAttackEnd(this, ctx);
+            }
+        } 
+
+    }
+
+}
+
+void Clara::useUltimate(Enemy& target, BattleContext& ctx, int select){
+    std::vector<Character*> party = ctx.getParty();
+    std::vector<Enemy*> enemies = ctx.getEnemies();
+
+    applyDmgMigrationBuff();
+    if(path == lightCone->path) lightCone->onUltimate(this, ctx);
+    
+    printf("[%s] 奥義\n", name.c_str());
+    UltStackCount = 2;
+}
+
+void Clara::onTakeDamaged(Enemy& target, BattleContext& ctx, int select){
+    std::vector<Character*> party = ctx.getParty();
+    std::vector<Enemy*> enemies = ctx.getEnemies();
+    
+
+    if(UltStackCount > 0)
+    {
+        useCounterAttackByStack(target, ctx);
+    }
+    else if(UltStackCount == 0)
+    {
+        useCounterAttack(target, ctx);
+    }
+}
+
+
+
+void Clara::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element){
+    std::vector<Enemy*> enemies = ctx.getEnemies();
+
+    onTakeDamaged(*ctx.getEnemyById(id, enemy_id), ctx, 0);
+    
+
+    if(dmg < 0) dmg = 0;
+
+    status.CurrentHp -= dmg;
+    Status_ClampHp(&status);
+
+    if(status.CurrentHp == 0){
+        
+    }
+
+    printf("[%s] %dダメージ -> %d/%d\n",
+    name.c_str(), dmg, 
+    status.CurrentHp, status.MaxHp);
+    
+}
+
+
+void Clara::useCounterAttack(Enemy& target, BattleContext& ctx){
+    Damage d;
+    printf("[%s] 反撃\n", name.c_str());
+
+    {
+        Enemy* e = &target;
+        float counterTrajectory = 0.0f;   
+        counterTrajectory = GiftTrajectoryTable();  printf("counterTrajectory%.3f\n", counterTrajectory);
+
+        srand((unsigned int)time(NULL));
+        float roll = (float)rand() / (float)RAND_MAX;
+        bool isCrit = false;
+
+        if(roll < status.CritRate){
+            printf("会心！！\n");
+            isCrit = true;    
+        }        
+
+        float dmg = d.Damage_calc(
+            d.BaseDmg_calc(status.RealAtk, counterTrajectory, 0.0f),
+            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
+            d.DamageCoefficient_calc(status.Physical_DMG_Boost, status.Follow_DMG_Boost),
+            d.WeakMultiplier(status.Weaken),
+            d.DamageCalc_defMultiplier(e->status.Level,
+            status.Level, e->status.RealDef, 0.0f, status.def_Ignore),
+            d.AttributeRes_calc(e->status.Physical_RES, status.Physical_RES_PEN),
+            d.DMGTaken_calc(e->status.Physical_DMG_Taken, status.Follow_DMG_Taken),
+            d.DMG_Mitigation_Multiplier(e->buffs),
+            d.BreakMulti_calc(e->status.Toughness),
+            &e->status
+        );
+        BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg), isCrit, "counter_attack");
+        e->takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 5.0f, "counter_attack", ctx);
+    }
+}
+
+void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx){
+    Damage d;
+    printf("[%s] 反撃（スタック）\n", name.c_str());
+
+    {
+        Enemy* e = &target;
+        float counterTrajectory = 0.0f;   
+        counterTrajectory = GiftTrajectoryTable() + UltSvargTrajectoryTable();  printf("counterTrajectory%.3f\n", counterTrajectory);
+
+
+        srand((unsigned int)time(NULL));
+        float roll = (float)rand() / (float)RAND_MAX;
+        bool isCrit = false;
+
+        if(roll < status.CritRate){
+            printf("会心！！\n");
+            isCrit = true;    
+        }        
+
+        float dmg = d.Damage_calc(
+            d.BaseDmg_calc(status.RealAtk, counterTrajectory, 0.0f),
+            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
+            d.DamageCoefficient_calc(status.Physical_DMG_Boost, status.Follow_DMG_Boost),
+            d.WeakMultiplier(status.Weaken),
+            d.DamageCalc_defMultiplier(e->status.Level,
+            status.Level, e->status.RealDef, 0.0f, status.def_Ignore),
+            d.AttributeRes_calc(e->status.Physical_RES, status.Physical_RES_PEN),
+            d.DMGTaken_calc(e->status.Physical_DMG_Taken, status.Follow_DMG_Taken),
+            d.DMG_Mitigation_Multiplier(e->buffs),
+            d.BreakMulti_calc(e->status.Toughness),
+            &e->status
+        );
+        BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg), isCrit, "counter_attack_stack");
+        e->takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 10.0f, "counter_attack_stack", ctx);
+
+        int targetIndex = ctx.getEnemyIndex(e);
+        std::vector<Enemy*> targetEnemies = ctx.getAdjacentTargets(e, ctx, targetIndex);
+        dmg *= 0.5f; // 隣接する敵へのダメージは半分にする
+
+        if(!targetEnemies.empty()){
+            printf("[%s] 隣接する敵にも反撃（スタック）\n", name.c_str());
+        }
+        
+        for(auto adjacentEnemy : targetEnemies){
+            BattleLog::addDamage(this->name, adjacentEnemy->name, static_cast<int>(dmg), isCrit, "counter_attack_stack_adjacent");
+            adjacentEnemy->takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 0.0f, "counter_attack_stack_adjacent", ctx);
+        }
+    }
+
+    UltStackCount--;
+}
+
+
+

@@ -9,6 +9,7 @@
 #include "character/CharacterFactory.h"
 #include "battle/BattleSimulator.h"
 #include "battle/ActionPoints.h"
+#include "battle/BattleContext.h"
 
 
 static std::vector<Character*> party;
@@ -16,7 +17,7 @@ static std::vector<Enemy*>     enemies;
 static BattleSimulator         sim;
 static ActionPoints            ap;
 int currentActiveIndex = -1;
-BattleContext context(party, enemies);
+BattleContext ctx(party, enemies, sim, ap);
 
 extern "C" {
 EMSCRIPTEN_KEEPALIVE
@@ -324,7 +325,7 @@ static int advanceUntilPlayerTurn(){
         Character* c = party[i]; 
         if(c == nullptr) continue;
         if(c->lightCone == nullptr) continue;          // ← ガード追加
-        c->lightCone->onTurnStart(c, enemies);
+        c->lightCone->onTurnStart(c, ctx);
         
         status_CalcAgain(true);//ステータス再計算
  
@@ -336,7 +337,7 @@ static int advanceUntilPlayerTurn(){
             Character* c = (Character*)next->unit;
             //バフ・デバフ
             if(!c->isAdditionalTurn){
-                c->tickBuffs(context);
+                c->tickBuffs(ctx);
                 printf("[debug] 11: tickBuffs OK\n");
                 status_CalcAgain(true);//ステータス再計算
             }
@@ -348,11 +349,11 @@ static int advanceUntilPlayerTurn(){
             // 敵のターン → 自動で行動
             Enemy* e = (Enemy*)next->unit;
             //printf("check3\n");
-            e->tickBuffs(context);
+            e->tickBuffs(ctx);
             if(e->isToughnessBreak())   e->resetToughness();
             if(e->isAlive()){
-                e->act(party, enemies);
-                //sim.removeDeadEnemy(party, ap);
+                e->act(ctx);
+                //sim.removeDeadEnemy(ctx);
             }
 
             // 倒された味方をチェック
@@ -363,7 +364,7 @@ static int advanceUntilPlayerTurn(){
             }
 
            
-            sim.removeDeadEnemy(enemies, ap);
+            sim.removeDeadEnemy(ctx);
             // ActionPoints をリセット
             ap.ActionPoint_reset(next);
             ap.ActionPoints_plus();
@@ -380,16 +381,6 @@ void startBattleLoop(){
 
       printf("[startBattleLoop] 開始 party=%d enemies=%d\n",
         (int)party.size(), (int)enemies.size());
-    /*
-    if(party.empty()){
-        printf("[startBattleLoop] party が空！initBattle が呼ばれていない可能性\n");
-        return;
-    }
-    if(enemies.empty()){
-        printf("[startBattleLoop] enemies が空！\n");
-        return;
-    }
-    */
 
     //printf("[startBattleLoop] ActionPoints_plus 前\n");
     ap.ActionPoints_plus();
@@ -422,15 +413,16 @@ int doBasicAttack(int charIndex, int enemyIndex){
     printf("[doskill] name : %s id : %d\n",c->name.c_str(), c->id);
 
     std::vector<Enemy*> targetEnemies;
-    sim.ProcessCharacter(c, 'q', enemyIndex, enemies, party);
+    
+    sim.ProcessCharacter(c, 'q', enemyIndex, ctx);
     printf("[debug] 4: ProcessCharacter OK\n");
-
-    sim.returnTarget(c, 'q', enemyIndex, enemies, party, targetEnemies);
+    
+    targetEnemies = ctx.returnTarget(c, 'q', enemyIndex, ctx);
 
     for(auto& member : party){
-        member->onTurnEnd(targetEnemies, enemies, party, enemyIndex);
+        member->onTurnEnd(targetEnemies, ctx, enemyIndex);
     }
-    sim.removeDeadEnemy(enemies, ap);
+    sim.removeDeadEnemy(ctx);
     printf("[debug] 8: removeDeadEnemy OK enemies.size()=%d\n",
         (int)enemies.size());
 
@@ -508,16 +500,16 @@ int doSkill(int charIndex, int enemyIndex){
     printf("[doskill] name : %s id : %d\n",c->name.c_str(), c->id);
     std::vector<Enemy*> targetEnemies;
 
-    sim.ProcessCharacter(c, 'e', enemyIndex, enemies, party);
-    sim.returnTarget(c, 'e', enemyIndex, enemies, party, targetEnemies);
+    sim.ProcessCharacter(c, 'e', enemyIndex, ctx);
+    targetEnemies = ctx.returnTarget(c, 'e', enemyIndex, ctx);
     if(targetEnemies.empty()){
         printf("empty\n");
     }
     
     for(auto& member : party){
-        member->onTurnEnd(targetEnemies, enemies, party, enemyIndex);
+        member->onTurnEnd(targetEnemies, ctx, enemyIndex);
     }
-    sim.removeDeadEnemy(enemies, ap);
+    sim.removeDeadEnemy(ctx);
 
     //printf("[Skill後]check3\n");
     //再行動処理
@@ -565,8 +557,8 @@ int doUltimate(int charIndex, int enemyIndex){
     Character* c = party[charIndex];
     if(!c->canUseUltimate()) return 0;
 
-    c->useUltimate(*enemies[enemyIndex], enemies, party, enemyIndex);//ポインタ型の調整がうまくできてないので後で修正する　
-    sim.removeDeadEnemy(enemies, ap);
+    c->useUltimate(*enemies[enemyIndex], ctx, enemyIndex);//ポインタ型の調整がうまくできてないので後で修正する　
+    sim.removeDeadEnemy(ctx);
 
     // 奥義はターンを消費しない（割り込み）ので ActionPoint_reset しない
 

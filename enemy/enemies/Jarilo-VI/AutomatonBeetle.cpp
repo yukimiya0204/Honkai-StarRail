@@ -4,6 +4,7 @@
 #include "../../../battle/BattleLog.h"
 #include "../../../battle/DamageCalc.h"
 #include "../../../loader/jsonloader/CharacterJson.h"
+#include "../../../battle/BattleContext.h"
 
 /*class AutomatonBeetle : public Enemy {
 public:
@@ -29,7 +30,10 @@ AutomatonBeetle::AutomatonBeetle(){
 
 AutomatonBeetle::~AutomatonBeetle() {}
 
-void AutomatonBeetle::act(std::vector<Character*>& party, std::vector<Enemy*>& enemies) {
+void AutomatonBeetle::act(BattleContext& ctx) {
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    
     Damage d;
     // ランダムなキャラを攻撃
     srand((unsigned int) time(NULL));
@@ -56,23 +60,28 @@ void AutomatonBeetle::act(std::vector<Character*>& party, std::vector<Enemy*>& e
         &target->status
     );
 
-    target->takeDamage(dmg, ELEMENT_PHYSICAL);
-    onAttack(*target, enemies, party, idx);
+    target->takeDamage(static_cast<int>(dmg), id, enemy_id, ctx, ELEMENT_PHYSICAL);
+    onAttack(*target, ctx, idx);
 
     BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
     if(!HaveShield){
         HaveShield = true;
     }
-    if(target->path == target->lightCone->path){
-            target->lightCone->onHit(target, enemies);   // ← LightConeに追加
+    for(int i = 0; i < party.size(); i++){
+        party[i]->onTakeDamaged(*this, ctx, i);
+        if(party[i]->path == party[i]->lightCone->path){
+            party[i]->lightCone->onHit(party[i], ctx);   // ← LightConeに追加
+        }
     }
 }
 
 
  //=======ダメージ・回復=======
     void AutomatonBeetle::takeDamage(int dmg, Element attackElem, int id, float reduce,
-        std::string type, 
-        std::vector<Character*>& party, std::vector<Enemy*>& enemies){
+        std::string type, BattleContext& ctx){
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
+
         printf("[finalDmg]受け取り : %d\n", dmg);
         if(dmg < 0) dmg = 0;
         
@@ -86,7 +95,7 @@ void AutomatonBeetle::act(std::vector<Character*>& party, std::vector<Enemy*>& e
         printf("current hp : %d\n", status.CurrentHp);
         if(status.CurrentHp == 0){
             printf("[takeDamage %s] currentHp : %d\n", name.c_str(), status.CurrentHp);
-            IfKilledEnemy(party, enemies);
+            IfKilledEnemy(ctx);
 
         }
         printf("[DEBUG] From takeDamage1\n");

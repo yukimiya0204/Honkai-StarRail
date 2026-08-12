@@ -7,6 +7,7 @@
 #include "../../battle/DamageCalc.h"
 #include "../../battle/BattleSimulator.h"
 #include "../../loader/JsonLoader.h"
+#include "../../battle/BattleContext.h"
 
 
 
@@ -183,7 +184,7 @@ void Seele::additionalTurn(){
     }
 }
 
-void Seele::takeDamage(int dmg, Element element){
+void Seele::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element){
     if(dmg < 0) dmg = 0;
 
     status.CurrentHp -= dmg;
@@ -230,7 +231,10 @@ float Seele::GiftTrajectoryTable() const {
 
 
 
-void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vector<Character*>& party, int select){
+void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
+
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
 
     if(isAdditionalTurn){
         printf("true\n");
@@ -247,7 +251,7 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
     }
 
 
-    if(path == lightCone->path) lightCone->onBasicAttack(this, enemies);
+    if(path == lightCone->path) lightCone->onBasicAttack(this, ctx);
 
     
     Damage d;
@@ -289,7 +293,7 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
     dmg_total += dmg;
 }
 
-    target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, id, 10.0f, "basic", party, enemies);
+    target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, this->id, 10.0f, "basic", ctx);
     printf("a\n");
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "basic_total");
     printf("A\n");
@@ -300,14 +304,13 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
             printf("A[%d]\n", i);
             if(party[i]->path == party[i]->lightCone->path){
                 printf("[lightcone BreakEff]%d回\n",i);
-                party[i]->lightCone->onBreakEff(party[i], enemies);
+                party[i]->lightCone->onBreakEff(party[i], ctx);
             }
         }
     }
     //=========================================================
 
     //通常攻撃でエネルギーを回復
-    printf("a\n");
     gainEP(20.0f);
 
 
@@ -315,7 +318,7 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
         printf("[WhenkillEnemyBuff]\n");
         WhenKillEnemyBuff();
         if(path == lightCone->path){
-            lightCone->onKill(this, enemies);   // ← LightConeに追加
+            lightCone->onKill(this, ctx);   // ← LightConeに追加
         }
         
         //追加ターン
@@ -334,7 +337,10 @@ void Seele::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies,std::vect
 
 
 
-void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
+void Seele::useSkill(Enemy& target, BattleContext& ctx, int select){
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
+
     if(isAdditionalTurn){
         printf("true\n");
     }
@@ -349,7 +355,7 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
         printf("canFollowUp を false にしました。\n");        
     }
 
-    if(path == lightCone->path) lightCone->onSkill(this, enemies);
+    if(path == lightCone->path) lightCone->onSkill(this, ctx);
 
 
     printf("[%s] スキル:\n", name.c_str());
@@ -357,9 +363,7 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
 
     Damage d;
     
-    //スキルダメージ(全体攻撃)
-    //全体攻撃はBattleManagerからenemyリストを渡す設計に
-    //変更することもできる
+    //スキルダメージ
 
     float dmg_total =0;
 
@@ -399,7 +403,7 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
         BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "skill");
         }
     
-    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id, 20.0f, "skill", party, enemies);
+    target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, this->id, 20.0f, "skill", ctx);
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "skill_total");
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
@@ -408,7 +412,7 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
             printf("A[%d]\n", i);
             if(party[i]->path == party[i]->lightCone->path){
                 printf("[lightcone BreakEff]%d回",i);
-                party[i]->lightCone->onBreakEff(party[i], enemies);
+                party[i]->lightCone->onBreakEff(party[i], ctx);
             }
             printf("a[%d]\n", i);
         }
@@ -418,13 +422,13 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
     //エネルギー回復
     gainEP(30.0f);
 
-    if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
+    if(path == lightCone->path) lightCone->onSkillEnd(this, ctx);
 
     if(!target.isAlive()){  
         printf("[WhenkillEnemyBuff]\n");
         WhenKillEnemyBuff();
         if(path == lightCone->path){
-            lightCone->onKill(this, enemies);   // ← LightConeに追加
+            lightCone->onKill(this, ctx);   // ← LightConeに追加
         }
         //追加ターン
         if(!isAdditionalTurn){
@@ -442,9 +446,11 @@ void Seele::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Ch
 
 
 
-void Seele::useSkillByAttack(std::vector<Enemy*>& target, std::vector<Enemy*>& enemies,
-     std::vector<Character*>& party, int select)
+void Seele::useSkillByAttack(std::vector<Enemy*>& target, BattleContext& ctx, int select)
 {
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    
     // ===== ガード =====
     if(target.empty() && enemies.empty()){
         printf("[Seele useSkillByAttack] 対象なし\n");
@@ -482,7 +488,7 @@ void Seele::useSkillByAttack(std::vector<Enemy*>& target, std::vector<Enemy*>& e
         if(subTarget){
             printf("[Seele] 代替追撃対象: %s HP=%d\n",
                 subTarget->name.c_str(), subTarget->status.CurrentHp);
-            useSkillByAttackZero(*subTarget, enemies, party, select);
+            useSkillByAttackZero(*subTarget, ctx, select);
         } else {
             // enemies 全体も全滅
             printf("[Seele] 全敵が倒れているため追撃なし\n");
@@ -502,19 +508,23 @@ void Seele::useSkillByAttack(std::vector<Enemy*>& target, std::vector<Enemy*>& e
 
         printf("[Seele] 追撃対象（最小HP）: %s HP=%d\n",
             minEnemy->name.c_str(), minEnemy->status.CurrentHp);
-        useSkillByAttackMin(*minEnemy, enemies, party, select);
+        useSkillByAttackMin(*minEnemy, ctx, select);
     }
 
 }
 
 
 
-void Seele::useSkillByAttackMin(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
+void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select){
+    
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
+
     if(!canFollowUp) {printf("[useSkillByAttackMin] return"); return;}
 
     printf("[%s] スキル:追加攻撃\n", name.c_str());
     addSpeedBoostBySkill();
-    if(path == lightCone->path) lightCone->onSkill(this, enemies);
+    if(path == lightCone->path) lightCone->onSkill(this, ctx);
 
     
     Damage d;
@@ -559,7 +569,7 @@ void Seele::useSkillByAttackMin(Enemy& target, std::vector<Enemy*>& enemies, std
     dmg_total +=dmg;
     BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "skill");
     }
-    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id, 20.0f, "skill", party, enemies);
+    target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, this->id, 20.0f, "skill", ctx);
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "skill_total");
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
@@ -567,7 +577,7 @@ void Seele::useSkillByAttackMin(Enemy& target, std::vector<Enemy*>& enemies, std
         for(int i = 0; i < party.size(); i++){
             if(party[i]->path == party[i]->lightCone->path){
                 printf("[lightcone BreakEff]%d回",i);
-                party[i]->lightCone->onBreakEff(party[i], enemies);
+                party[i]->lightCone->onBreakEff(party[i], ctx);
             }
         }
     }
@@ -575,13 +585,13 @@ void Seele::useSkillByAttackMin(Enemy& target, std::vector<Enemy*>& enemies, std
     
     //エネルギー回復
     gainEP(30.0f);
-    if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
+    if(path == lightCone->path) lightCone->onSkillEnd(this, ctx);
 
     if(!target.isAlive()){
         zouhuku = true;
         WhenKillEnemyBuff();
         if(path == lightCone->path){
-            lightCone->onKill(this, enemies);   // ← LightConeに追加
+            lightCone->onKill(this, ctx);   // ← LightConeに追加
         }
         isGiftTrajectory();//天賦
         isZouhukuBuff();//昇格４
@@ -592,12 +602,16 @@ void Seele::useSkillByAttackMin(Enemy& target, std::vector<Enemy*>& enemies, std
     }
 }
 
-void Seele::useSkillByAttackZero(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
+void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select){
+
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
+
     if(!canFollowUp) {printf("[useSkillByAttackZero] return"); return;}
     printf("[%s] スキル:追加攻撃\n", name.c_str());
     addSpeedBoostBySkill();
     
-    if(path == lightCone->path) lightCone->onSkill(this, enemies);
+    if(path == lightCone->path) lightCone->onSkill(this, ctx);
 
     Damage d;
     
@@ -641,9 +655,9 @@ void Seele::useSkillByAttackZero(Enemy& target, std::vector<Enemy*>& enemies, st
     dmg_total += dmg;
     BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "skill");
 }
-    target.takeDamage(dmg_total, ELEMENT_QUANTUM, id, 20.0f, "skill", party, enemies);
+    target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, this->id, 20.0f, "skill", ctx);
 
-    if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
+    if(path == lightCone->path) lightCone->onSkillEnd(this, ctx);
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "skill_total");
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
@@ -651,20 +665,20 @@ void Seele::useSkillByAttackZero(Enemy& target, std::vector<Enemy*>& enemies, st
         for(int i = 0; i < party.size(); i++){
             if(party[i]->path == party[i]->lightCone->path){
                 printf("[lightcone BreakEff]%d回",i);
-                party[i]->lightCone->onBreakEff(party[i], enemies);
+                party[i]->lightCone->onBreakEff(party[i], ctx);
             }
         }
     }
     //=========================================================
     //エネルギー回復
     gainEP(30.0f);
-    if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
+    if(path == lightCone->path) lightCone->onSkillEnd(this, ctx);
 
     if(!target.isAlive()){
         zouhuku = true;
         WhenKillEnemyBuff();
         if(path == lightCone->path){
-            lightCone->onKill(this, enemies);   // ← LightConeに追加
+            lightCone->onKill(this, ctx);   // ← LightConeに追加
         }
        
         isGiftTrajectory();//天賦
@@ -678,7 +692,8 @@ void Seele::useSkillByAttackZero(Enemy& target, std::vector<Enemy*>& enemies, st
 
 
 
-void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
+void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select){
+    std::vector<Character*>& party = ctx.getParty();
     //-----確定で増幅状態になる------
     zouhuku = true;
     isGiftTrajectory();
@@ -686,7 +701,7 @@ void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector
     zouhuku = false;
     //-----------------------------
     
-    if(path == lightCone->path) lightCone->onUltimate(this, enemies);
+    if(path == lightCone->path) lightCone->onUltimate(this, ctx);
     printf("[%s] 奥義：乱れ蝶\n", name.c_str());
     Damage d;
     //エネルギー消費
@@ -717,14 +732,14 @@ void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector
     );
 
     BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "ult");
-    target.takeDamage(dmg, ELEMENT_QUANTUM, id, 30.0f, "ult", party, enemies);
+    target.takeDamage(dmg, ELEMENT_QUANTUM, this->id, 30.0f, "ult", ctx);
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
     if(target.isToughnessBreak()){
         for(int i = 0; i < party.size(); i++){
             if(party[i]->path == party[i]->lightCone->path){
                 printf("[lightcone BreakEff]%d回",i);
-                party[i]->lightCone->onBreakEff(party[i], enemies);
+                party[i]->lightCone->onBreakEff(party[i], ctx);
             }
         }
     }
@@ -732,23 +747,23 @@ void Seele::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector
 
     //エネルギー回復
     gainEP(5.0f);
-    if(path == lightCone->path) lightCone->onUltimateEnd(this, enemies);
+    if(path == lightCone->path) lightCone->onUltimateEnd(this, ctx);
 
     if(!target.isAlive()){
         WhenKillEnemyBuff();
         if(path == lightCone->path){
-            lightCone->onKill(this, enemies);   // ← LightConeに追加
+            lightCone->onKill(this, ctx);   // ← LightConeに追加
         }
             additionalTurn();
     }
 }
 
 
-void Seele::onTurnStart(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select) {
+void Seele::onTurnStart(Enemy& target, BattleContext& ctx, int select) {
     // ターン開始時の処理（なければ空でOK）
 }
 
-void Seele::onTurnEnd(std::vector<Enemy*>& targets, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
+void Seele::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select){
     //if(canFollowUp) { printf("[onTurnEnd]true\n"); return;}
     //else{printf("[onTurnEnd] false\n");}
     printf("[onTurnEnd] debug\n");
@@ -765,7 +780,7 @@ void Seele::onTurnEnd(std::vector<Enemy*>& targets, std::vector<Enemy*>& enemies
             if(target->status.CurrentHp < (target->status.MaxHp * 0.50f)){
                 printf("[Seele onTurnEnd] canFollowUp が立った\n");
                 canFollowUp = true;
-                useSkillByAttack(targets, enemies, party, select);
+                useSkillByAttack(targets, ctx, select);
                 break;
             }
         }

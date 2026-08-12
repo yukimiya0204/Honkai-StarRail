@@ -7,6 +7,7 @@
 #include "../../battle/DamageCalc.h"
 #include "../../battle/BattleSimulator.h"
 #include "../../loader/JsonLoader.h"
+#include "../../battle/BattleContext.h"
 
 
 
@@ -166,7 +167,7 @@ bool Himeko::isHpAbove80() const {
     return hpRate >= 0.80f;
 }
 
-void Himeko::takeDamage(int dmg, Element element){
+void Himeko::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element){
     if(dmg < 0) dmg = 0;
 
     status.CurrentHp -= dmg;
@@ -186,8 +187,12 @@ void Himeko::takeDamage(int dmg, Element element){
 //通常攻撃、スキル、ウルト、天賦詳細
 //---------------------------------------------------------
 
-void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
-    if(path == lightCone->path) lightCone->onBasicAttack(this, enemies);
+void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
+    
+    std::vector<Character*> party = ctx.getParty();
+    std::vector<Enemy*> enemies = ctx.getEnemies();
+
+    if(path == lightCone->path) lightCone->onBasicAttack(this, ctx);
     Damage d;
     printf("[%s] 通常攻撃\n", name.c_str());
     printf("[target Level] : %d [Level] : %d\n", target.status.Level, status.Level);
@@ -236,12 +241,12 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
     dmg_total += dmg;
 }
 
-    target.takeDamage(dmg_total, ELEMENT_FIRE, id, 10.0f, "basic", party, enemies);
+    target.takeDamage((int)dmg_total, ELEMENT_FIRE, this->id, 10.0f, "basic", ctx);
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "basic_total");
     
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
-            party[i]->lightCone->onBreakEff(party[i], enemies);
+            party[i]->lightCone->onBreakEff(party[i], ctx);
     }
     
     
@@ -249,14 +254,14 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
      // ===== 昇格6：HP80%以上なら会心率+15% =====
     applyAdditional3Boost();
 
-    if(path == lightCone->path) lightCone->onBasicAttackEnd(this, enemies);
+    if(path == lightCone->path) lightCone->onBasicAttackEnd(this, ctx);
     if(AdditionalAbility1_isOn){
         HimekoAdditional1(target);   
     }
 
     if(!target.isAlive()){
         if(path == lightCone->path){
-            lightCone->onKill(this, enemies);   // ← LightConeに追加
+            lightCone->onKill(this, ctx);   // ← LightConeに追加
         }
     }
 
@@ -277,7 +282,7 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
     }
     //追撃が発動できるなら発動
     if(canFollowUp){
-        triggerFollowUp(target, enemies, party, select);
+        triggerFollowUp(target, ctx, select);
     }
 
 
@@ -285,13 +290,16 @@ void Himeko::useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::ve
 
 }
 
-void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
-    if(path == lightCone->path) lightCone->onSkill(this, enemies);
+void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select){
+    std::vector<Character*> party = ctx.getParty();
+    std::vector<Enemy*> enemies = ctx.getEnemies();
+    BattleSimulator& sim = ctx.getBattleSimulator();
+
+    if(path == lightCone->path) lightCone->onSkill(this, ctx);
     printf("[%s] スキル:灼熱の波動\n", name.c_str());
 
     Damage d;
-    BattleSimulator himeko_bt;
-    std::vector<Enemy*> targets = himeko_bt.getAdjacentTargets(&target, enemies, select);
+    std::vector<Enemy*> targets = sim.getAdjacentTargets(&target, ctx, select);
     //スキルダメージ(全体攻撃)
     //全体攻撃はBattleManagerからenemyリストを渡す設計に
     //変更することもできる
@@ -351,7 +359,7 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
         dmg_total += dmg;   
 
     }
-    target.takeDamage(dmg_total, ELEMENT_FIRE, id, 20.0f, "skill", party, enemies);
+    target.takeDamage((int)dmg_total, ELEMENT_FIRE, this->id, 20.0f, "skill", ctx);
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "skill_total");
 
     status.Skill_DMG_Boost -= dmgBoostAdd;
@@ -362,7 +370,7 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
     //===================================
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
-            party[i]->lightCone->onBreakEff(party[i], enemies);
+            party[i]->lightCone->onBreakEff(party[i], ctx);
     }
 
 
@@ -373,7 +381,7 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
     for(auto t : targets){
         float dmgBoostAdd = 0.0f;
         if(AdditionalAbility2_isOn){
-            if(hasBurnOrHimekoDebuff(target)){
+            if(hasBurnOrHimekoDebuff(*t)){
                 dmgBoostAdd = 0.20f;
                 status.Skill_DMG_Boost += dmgBoostAdd;
                 printf("[昇格4] 燃焼/デバフ確認 → スキルダメージ +20%% [%.2f]\n", status.Skill_DMG_Boost);
@@ -405,44 +413,44 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
             d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
             d.WeakMultiplier(status.Weaken),
             d.DamageCalc_defMultiplier(t->status.Level,
-            status.Level, target.status.Def, 0.0f, status.def_Ignore),
+            status.Level, t->status.RealDef, 0.0f, status.def_Ignore),
             //次は属性耐性係数から
             d.AttributeRes_calc(t->status.Fire_RES, status.Fire_RES_PEN),
             d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
-            d.DMG_Mitigation_Multiplier(target.buffs),
+            d.DMG_Mitigation_Multiplier(t->buffs),
             d.BreakMulti_calc(t->status.Toughness),
-            &target.getStatus()
+            &t->getStatus()
         );
         dmg_total += dmg;
-        BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "skill");
+        BattleLog::addDamage(this->name, t->name, (int)dmg, isCrit, "skill");
     }
 
-        t->takeDamage(dmg_total, ELEMENT_FIRE, id, 10.0f, "skill", party, enemies);
-        BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "skill_total");
+        t->takeDamage((int)dmg_total, ELEMENT_FIRE, this->id, 10.0f, "skill", ctx);
+        BattleLog::addDamage(this->name, t->name, (int)dmg_total, false, "skill_total");
         status.Skill_DMG_Boost -= dmgBoostAdd;
 
         for(int i = 0; i < party.size(); i++){
             if(party[i]->path == party[i]->lightCone->path && t->isToughnessBreak())
-            party[i]->lightCone->onBreakEff(party[i], enemies);
+            party[i]->lightCone->onBreakEff(party[i], ctx);
         }
 
-        HimekoAdditional1(target);
+        HimekoAdditional1(*t);
          // ===== 昇格6：HP80%以上なら会心率+15% =====
         applyAdditional3Boost();
     }
-    if(path == lightCone->path) lightCone->onSkillEnd(this, enemies);
+    if(path == lightCone->path) lightCone->onSkillEnd(this, ctx);
     
     for(auto t: targets){
         if(!t->isAlive()){
             if(path == lightCone->path){
-                lightCone->onKill(this, enemies);   // ← LightConeに追加
+                lightCone->onKill(this, ctx);   // ← LightConeに追加
                 break;
             }
         }
     }
 
     if(canFollowUp){
-        triggerFollowUp(target, enemies, party, select);
+        triggerFollowUp(target, ctx, select);
     }
     
 
@@ -450,9 +458,11 @@ void Himeko::useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<C
     gainEP(30.0f);
 }
 
-void Himeko::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
+void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select){
+    std::vector<Character*> party = ctx.getParty();
+    std::vector<Enemy*> enemies = ctx.getEnemies();
    
-    if(path == lightCone->path) lightCone->onUltimate(this, enemies);
+    if(path == lightCone->path) lightCone->onUltimate(this, ctx);
 
     printf("[%s] 奥義：終末の業火\n", name.c_str());
     Damage d;
@@ -482,7 +492,7 @@ void Himeko::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vecto
         d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Ult_DMG_Boost),
         d.WeakMultiplier(status.Weaken),
         d.DamageCalc_defMultiplier(e->status.Level,
-        status.Level, target.status.Def, 0.0f, status.def_Ignore),
+        status.Level, e->status.RealDef, 0.0f, status.def_Ignore),
         //次は属性耐性係数から
         d.AttributeRes_calc(e->status.Fire_RES, status.Fire_RES_PEN),
         d.DMGTaken_calc(status.Fire_DMG_Taken, status.Ult_DMG_Taken),
@@ -491,12 +501,12 @@ void Himeko::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vecto
         &e->getStatus()
     );
 
-    e->takeDamage(dmg, ELEMENT_FIRE, id, 20.0f, "ult", party, enemies);
-    BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "ult");
+    e->takeDamage((int)dmg, ELEMENT_FIRE, this->id, 20.0f, "ult", ctx);
+    BattleLog::addDamage(this->name, e->name, (int)dmg, isCrit, "ult");
 
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && e->isToughnessBreak())
-            party[i]->lightCone->onBreakEff(party[i], enemies);
+            party[i]->lightCone->onBreakEff(party[i], ctx);
     }
 
     HimekoAdditional1(*e);
@@ -504,11 +514,11 @@ void Himeko::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vecto
     applyAdditional3Boost();
 }
     
-    if(path == lightCone->path) lightCone->onUltimateEnd(this, enemies);
+    if(path == lightCone->path) lightCone->onUltimateEnd(this, ctx);
     for(auto t: enemies){
         if(!t->isAlive()){
             if(path == lightCone->path){
-                lightCone->onKill(this, enemies);   // ← LightConeに追加
+                lightCone->onKill(this, ctx);   // ← LightConeに追加
                 break;
             }
         }
@@ -525,14 +535,16 @@ void Himeko::useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vecto
         name.c_str(), trailblazingCharges);
     
     if(canFollowUp){
-        triggerFollowUp(target, enemies, party, select);
+        triggerFollowUp(target, ctx, select);
     }
     //エネルギー回復
     gainEP(5.0f);
 
 }
 
-void Himeko::triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select){
+void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select){
+    std::vector<Character*> party = ctx.getParty();
+
     Damage d;
     printf("[%s] 追撃発動！\n", name.c_str());
 
@@ -577,12 +589,12 @@ void Himeko::triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, std::v
     
     BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "Himeko_additional");
     }
-    target.takeDamage(dmg_total, ELEMENT_FIRE, id, 10.0f, "additional",party, enemies);
+    target.takeDamage((int)dmg_total, ELEMENT_FIRE, this->id, 10.0f, "additional", ctx);
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "Himeko_additional");
 
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
-        party[i]->lightCone->onBreakEff(party[i], enemies);
+        party[i]->lightCone->onBreakEff(party[i], ctx);
     }
     HimekoAdditional1(target);
      // ===== 昇格6：HP80%以上なら会心率+15% =====
@@ -596,9 +608,9 @@ void Himeko::triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, std::v
     gainEP(10.0f);
 }
 
-void Himeko::onTurnStart(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select) {
+void Himeko::onTurnStart(Enemy& target, BattleContext& ctx, int select) {
     // ターン開始時の処理（なければ空でOK）
 }
-void Himeko::onTurnEnd(std::vector<Enemy*>& targets, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select) {
+void Himeko::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) {
     // ターン終了時の処理（なければ空でOK）
 }

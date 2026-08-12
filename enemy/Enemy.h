@@ -6,9 +6,9 @@
 
 #include "../common/Element.h"
 #include "../common/DoTCalc.h"
-#include "../battle/BattleContext.h"
 
 
+class BattleContext;
 class Character;
 
 
@@ -37,8 +37,7 @@ public:
 
     //=======ダメージ・回復=======
     virtual void    takeDamage(int dmg, Element attackElem, int id, float reduce,
-                     std::string type,
-                     std::vector<Character*>& party, std::vector<Enemy*>& enemies);
+                     std::string type, BattleContext& ctx);
     void        takeDebuff(int dmg, Element element);
     bool        isAlive()  const;
 
@@ -50,10 +49,10 @@ public:
     void Status_Spd_calc(bool isGame); // ステータス管理：速度（バフ）計算
 
     //==============行動==============
-    virtual void act(std::vector<Character*>& party, std::vector<Enemy*>& enemies) {};
-    void onAttack(Character& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select);
-    virtual void followUp(Character& target, std::vector<Character*>& party, std::vector<Enemy*>& enemies, int select) {};
-    virtual void IfKilledEnemy(std::vector<Character*>& party, std::vector<Enemy*>& enemies) {};
+    virtual void act(BattleContext& ctx) {};
+    void onAttack(Character& target, BattleContext& ctx, int select);
+    virtual void followUp(Character& target, BattleContext& ctx, int select) {};
+    virtual void IfKilledEnemy(BattleContext& ctx) {};
     //=============バフ・デバフ処理==========
     void addBuff(BuffEntry buff);
     void addSustainDebuff(BuffType debuff, int id, int duration);

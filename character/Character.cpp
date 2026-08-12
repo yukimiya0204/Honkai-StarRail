@@ -140,7 +140,7 @@ void Character::addBuff(BuffEntry buff){
 
 
 
-void Character::tickBuffs(const BattleContext& ctx){
+void Character::tickBuffs(BattleContext& ctx){
 
     // まず全バフの効果を status から取り除く
     for(auto& buff : buffs){
@@ -482,11 +482,21 @@ void Character::removeBuffByBuffId(BuffId buffid){
     printf("[Character::removeBuffByBuffId] endSize=%zu\n", buffs.size());
 }
 
+BuffEntry* Character::searchBuff(BuffId buffid, Enemy* enemy){
+    if(enemy == nullptr) return nullptr;
+    for(auto& buff : enemy->buffs){
+        if(buff.buffId == buffid){
+            return &buff;
+        }
+    }
+    return nullptr;
+}
+
 
 //--------------------------
 //DoT処理 味方がうける処理
 //-------------------------
-void Character::tickDebuffs(const BattleContext& ctx) {
+void Character::tickDebuffs(BattleContext& ctx) {
     for(auto & buff : buffs){
         if(buff.IsSkill){
             tickSkillDebuffs(ctx, buff);
@@ -555,14 +565,14 @@ bool Character::isImprisoned() const {
     return false;
 }
 
-void Character::tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff){
+void Character::tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff){
 
     switch(buff.buffId){
         case DEBUFFID_SILVERMANEGUNNER_BLEED:
         {
             Status* attackerstatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
             float dmg = SilvermaneGunnerSkillBleedDmg(attackerstatus, &status, buff.value);
-            takeDamage((int)dmg, ELEMENT_PHYSICAL);  
+            takeDebuff((int)dmg, ELEMENT_PHYSICAL);  
             BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
             (int)dmg, false, "dot_bleed");
             printf("[スキル持続] %s に %d ダメージ (残り%dターン)\n",//デバック用
