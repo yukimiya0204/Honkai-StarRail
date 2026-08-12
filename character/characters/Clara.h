@@ -15,6 +15,8 @@ class Clara : public Character{
         void useBasicAttack(Enemy& target, BattleContext& ctx, int select)  override;
         void useSkill(Enemy& target, BattleContext& ctx, int select)        override;
         void useUltimate(Enemy& target, BattleContext& ctx, int select)     override;
+        void onTurnStart(Enemy& target, BattleContext& ctx, int select) override;
+        void onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
         void onTakeDamaged(Enemy& target, BattleContext& ctx, int select) override;
         
         void takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element) override;

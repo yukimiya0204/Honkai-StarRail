@@ -789,3 +789,6 @@ void Seele::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int sele
     }
 }
 
+void Seele::onTakeDamaged(Enemy& target, BattleContext& ctx, int select) {
+    // ダメージを受けたときの処理（なければ空でOK）
+}

@@ -18,9 +18,10 @@ public:
     void useUltimate(Enemy& target, BattleContext& ctx, int select)     override;
     void onTurnStart(Enemy& target, BattleContext& ctx, int select) override;
     void onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
+    void onTakeDamaged(Enemy& target, BattleContext& ctx, int select) override;
     void HimekoAdditional1(Enemy& target);//追加能力１
     void takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element) override;
-
+    
 private:
     //姫子固有のステート
     int     trailblazingCharges; //炎核スタック(0 ~ 3)

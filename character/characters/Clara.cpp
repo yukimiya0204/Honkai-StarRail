@@ -276,6 +276,11 @@ void Clara::useUltimate(Enemy& target, BattleContext& ctx, int select){
     printf("[%s] 奥義\n", name.c_str());
     UltStackCount = 2;
 }
+void Clara::onTurnStart(Enemy& target, BattleContext& ctx, int select) {
+}
+
+void Clara::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) {
+}
 
 void Clara::onTakeDamaged(Enemy& target, BattleContext& ctx, int select){
     std::vector<Character*> party = ctx.getParty();
@@ -291,7 +296,6 @@ void Clara::onTakeDamaged(Enemy& target, BattleContext& ctx, int select){
         useCounterAttack(target, ctx);
     }
 }
-
 
 
 void Clara::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element){

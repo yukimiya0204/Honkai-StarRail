@@ -299,7 +299,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select){
     printf("[%s] スキル:灼熱の波動\n", name.c_str());
 
     Damage d;
-    std::vector<Enemy*> targets = sim.getAdjacentTargets(&target, ctx, select);
+    std::vector<Enemy*> targets = ctx.getAdjacentTargets(&target, ctx, select);
     //スキルダメージ(全体攻撃)
     //全体攻撃はBattleManagerからenemyリストを渡す設計に
     //変更することもできる
@@ -613,4 +613,7 @@ void Himeko::onTurnStart(Enemy& target, BattleContext& ctx, int select) {
 }
 void Himeko::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) {
     // ターン終了時の処理（なければ空でOK）
+}
+void Himeko::onTakeDamaged(Enemy& target, BattleContext& ctx, int select) {
+    // ダメージを受けた時の処理（なければ空でOK）
 }
