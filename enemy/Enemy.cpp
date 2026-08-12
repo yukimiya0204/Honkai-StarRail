@@ -195,7 +195,7 @@ void Enemy::Status_Hp_calc(bool isGame) {
     status.MaxHp = status.Hp + status.AddedHp;    // 最大HPに加算
     status.CurrentHp  += status.AddedHp;     // 現在HPに加算
     }else{
-    status.AddedHpNotGame = status.HpValue + (status.HpValue * status.HpBoost); // HP増加分
+    status.AddedHpNotGame = (status.Hp * status.HpBoost) + status.HpValue; // HP増加分
     status.MaxHp = status.Hp + status.AddedHpNotGame;    // 最大HPに加算
     status.CurrentHp =  status.MaxHp;     // 現在HPに加算
     }
