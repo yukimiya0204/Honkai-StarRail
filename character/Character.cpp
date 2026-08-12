@@ -101,7 +101,7 @@ void Character::Status_Hp_calc(bool isGame) {
     if(isGame){
     status.AddedHp = (status.Hp * status.HpBoost) + status.HpValue; // HP増加分
     status.MaxHp = status.Hp + status.AddedHp;    // 最大HPに加算
-    status.CurrentHp  += status.AddedHp;     // 現在HPに加算
+    Status_ClampHp(&status);
     }else{
     status.AddedHpNotGame = (status.Hp * status.HpBoost) + status.HpValue; // HP増加分
     status.MaxHp = status.Hp + status.AddedHpNotGame;    // 最大HPに加算
