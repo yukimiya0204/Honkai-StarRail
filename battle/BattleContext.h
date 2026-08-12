@@ -4,6 +4,8 @@
 #include "../character/Character.h"
 #include "../enemy/Enemy.h"
 
+class BattleSimulator;
+class ActionPoints;
 
 
 class BattleContext {

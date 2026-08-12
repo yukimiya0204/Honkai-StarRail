@@ -123,18 +123,3 @@ void BattleContext::debugReturnTarget(std::vector<Enemy*>& targetEnemies, int se
     }
 }
 
-std::vector<Character*>& BattleContext::getParty() {
-    return party;
-}
-
-std::vector<Enemy*>& BattleContext::getEnemies() {
-    return enemies;
-}
-
-BattleSimulator& BattleContext::getBattleSimulator() {
-    return battleSimulator;
-}
-
-ActionPoints& BattleContext::getActionPoints() {
-    return actionPoints;
-}
