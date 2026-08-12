@@ -41,7 +41,7 @@
         "AbleEP"   : 110.0,
         "Physical_DMG_Boost": 0.144,
         "AtkBoost" : 0.28,
-        "HpBoost"   : 0.0
+        "HpBoost"   : 0.1
 
     }
 }{
