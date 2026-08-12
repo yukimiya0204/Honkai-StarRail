@@ -200,7 +200,7 @@ static const std::vector<CharInfo> masterList = {
     {"Sparkle", "花火", 137}, {"Acheron", "黄泉", 138}, {"Gallagher", "ギャラガー", 139},
     {"Aventurine", "アベンチュリン", 140}, {"Robin", "ロビン", 141}, {"Boothill", "ブートヒル", 142},
     {"Firefly", "ホタル", 143}, {"Jade", "ジェイド", 144}, {"Yunli", "雲璃", 145},
-    {"Jiaoqiu", "椒丘", 146}, {"Feixiao", "飛霄", 147}, {"Lingsha", "霊砂", 148}
+    {"Jiaoqiu", "椒丘", 146}, {"Feixiao", "飛霄", 147}, {"Lingsha", "霊砂", 148}, {"Clara", "クララ", 149}
 };
 
 // --- static メンバ変数の実体定義 ---
