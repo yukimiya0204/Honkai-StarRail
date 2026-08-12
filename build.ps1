@@ -11,7 +11,7 @@ $sources = @(
     "character\CharacterFactory.cpp",
     "character\characters\Himeko.cpp",
     "character\characters\Seele.cpp",
-    "charater\characters\Clara.cpp",
+    "character\characters\Clara.cpp",
     "character\Status.cpp",
     "enemy\Enemy.cpp",
     "enemy\enemies\Jarilo-VI\AutomatonBeetle.cpp",
