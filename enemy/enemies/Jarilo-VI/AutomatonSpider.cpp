@@ -100,7 +100,7 @@ void AutomatonSpider::SelfExplotionModule_Act(BattleContext& ctx){
     int idx = rand() % party.size();
     printf("[SelfExplotionModule_Act] select = %d\n", idx);
     Character* target = party[idx];
-    std::vector<Character*> targets = sim.getAdjacentCharacters(target, ctx, idx);
+    std::vector<Character*> targets = ctx.getAdjacentCharacters(target, ctx, idx);
 
     printf("[%s] %s に攻撃！\n",
     name.c_str(), target->name.c_str());
