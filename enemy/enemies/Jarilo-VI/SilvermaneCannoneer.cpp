@@ -68,9 +68,9 @@ void SilvermaneCannoneer::Barrage(BattleContext& ctx, int idx) {
         &target->status
     );
 
+    BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
     target->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
     onAttack(*target, ctx, idx);
-    BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
 
     for(int i = 0; i < party.size(); i++){
         party[i]->onTakeDamaged(*this, ctx, i);
@@ -98,8 +98,8 @@ void SilvermaneCannoneer::Barrage(BattleContext& ctx, int idx) {
             &leftTarget->status
         );
 
-        leftTarget->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
         BattleLog::addDamage(this->name, leftTarget->name, dmg, false, "enemy_basic");
+        leftTarget->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
 
         for(int i = 0; i < party.size(); i++){
             party[i]->onTakeDamaged(*this, ctx, i);
@@ -127,8 +127,8 @@ void SilvermaneCannoneer::Barrage(BattleContext& ctx, int idx) {
             &rightTarget->status
         );
 
-        rightTarget->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
         BattleLog::addDamage(this->name, rightTarget->name, dmg, false, "enemy_basic");
+        rightTarget->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
 
         for(int i = 0; i < party.size(); i++){
             party[i]->onTakeDamaged(*this, ctx, i);
@@ -187,8 +187,8 @@ void SilvermaneCannoneer::followUp(Character& target, BattleContext& ctx, int se
         &target.status
     );
 
-    target.takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
     BattleLog::addDamage(this->name, target.name, dmg, false, "enemy_basic");
+    target.takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
 
     for(int i = 0; i < party.size(); i++){
         party[i]->onTakeDamaged(*this, ctx, i);
@@ -216,8 +216,8 @@ void SilvermaneCannoneer::followUp(Character& target, BattleContext& ctx, int se
             &leftTarget->status
         );
 
-        leftTarget->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
         BattleLog::addDamage(this->name, leftTarget->name, dmg, false, "enemy_basic");
+        leftTarget->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
 
         for(int i = 0; i < party.size(); i++){
             party[i]->onTakeDamaged(*this, ctx, i);
@@ -245,8 +245,8 @@ void SilvermaneCannoneer::followUp(Character& target, BattleContext& ctx, int se
             &rightTarget->status
         );
 
-        rightTarget->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
         BattleLog::addDamage(this->name, rightTarget->name, dmg, false, "enemy_basic");
+        rightTarget->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
 
         for(int i = 0; i < party.size(); i++){
             party[i]->onTakeDamaged(*this, ctx, i);

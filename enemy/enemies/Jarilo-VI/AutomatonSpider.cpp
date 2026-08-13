@@ -77,9 +77,9 @@ void AutomatonSpider::Ram_Act(BattleContext& ctx){
         &target->status
     );
 
+    BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
     target->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
     onAttack(*target, ctx, idx);
-    BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
 
     for(int i = 0; i < party.size(); i++){
         party[i]->onTakeDamaged(*this, ctx, i);
@@ -120,8 +120,8 @@ void AutomatonSpider::SelfExplotionModule_Act(BattleContext& ctx){
         &target->status
         );
 
-        target->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_FIRE);
         BattleLog::addDamage(this->name, target->name, dmg, false, "splash");
+        target->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_FIRE);
         printf("爆発モジュール起動\n");
 
         for(int i = 0; i < party.size(); i++){
@@ -149,8 +149,8 @@ void AutomatonSpider::SelfExplotionModule_Act(BattleContext& ctx){
         &t->status
         );
 
-        t->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_FIRE);
         BattleLog::addDamage(this->name, t->name, dmg, false, "splash");
+        t->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_FIRE);
         printf("爆発モジュール起動\n");
 
         for(int i = 0; i < party.size(); i++){
@@ -229,8 +229,8 @@ void AutomatonSpider::IfKilledEnemy(BattleContext& ctx) {
                 1.0f,
                 &leftEnemy->status
                 );
-                leftEnemy->takeDamage((int)dmg, ELEMENT_FIRE, leftEnemy->id ,20.0f,"splash", ctx);
                 BattleLog::addDamage(this->name, leftEnemy->name, dmg, false, "splash");
+                leftEnemy->takeDamage((int)dmg, ELEMENT_FIRE, leftEnemy->id ,20.0f,"splash", ctx);
                 break;
             }
         }
@@ -255,8 +255,8 @@ void AutomatonSpider::IfKilledEnemy(BattleContext& ctx) {
                 1.0f,
                 &rightEnemy->status
                 );
-                rightEnemy->takeDamage((int)dmg, ELEMENT_FIRE, rightEnemy->id ,20,"splash", ctx);
                 BattleLog::addDamage(this->name, rightEnemy->name, dmg, false, "splash");
+                rightEnemy->takeDamage((int)dmg, ELEMENT_FIRE, rightEnemy->id ,20,"splash", ctx);
                 break;
             }
         }

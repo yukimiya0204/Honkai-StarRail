@@ -61,9 +61,9 @@ void AutomatonHound::VerticalStrike(BattleContext& ctx){
         &target->status
     );
 
+    BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
     target->takeDamage(static_cast<int>(dmg), id, enemy_id, ctx, ELEMENT_PHYSICAL);
     onAttack(*target, ctx, idx);
-    BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
 
     for(int i = 0; i < party.size(); i++){
         party[i]->onTakeDamaged(*this, ctx, i);
