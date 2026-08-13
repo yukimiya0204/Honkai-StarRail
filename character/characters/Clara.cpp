@@ -283,9 +283,6 @@ void Clara::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int sele
 }
 
 void Clara::onTakeDamaged(Enemy& target, BattleContext& ctx, int select){
-    std::vector<Character*> party = ctx.getParty();
-    std::vector<Enemy*> enemies = ctx.getEnemies();
-    
 
     if(UltStackCount > 0)
     {
@@ -300,8 +297,6 @@ void Clara::onTakeDamaged(Enemy& target, BattleContext& ctx, int select){
 
 void Clara::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element){
     std::vector<Enemy*> enemies = ctx.getEnemies();
-
-    onTakeDamaged(*ctx.getEnemyById(id, enemy_id), ctx, 0);
     
 
     if(dmg < 0) dmg = 0;
@@ -316,6 +311,7 @@ void Clara::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx
     printf("[%s] %dダメージ -> %d/%d\n",
     name.c_str(), dmg, 
     status.CurrentHp, status.MaxHp);
+    onTakeDamaged(*ctx.getEnemyById(id, enemy_id), ctx, 0);
     
 }
 
