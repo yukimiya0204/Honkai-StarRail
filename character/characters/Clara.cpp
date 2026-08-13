@@ -351,8 +351,8 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx){
             d.BreakMulti_calc(e->status.Toughness),
             &e->status
         );
-        BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg), isCrit, "counter_attack");
-        e->takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 5.0f, "counter_attack", ctx);
+        BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg), isCrit, "counter");
+        e->takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 5.0f, "counter", ctx);
     }
 }
 
@@ -388,8 +388,8 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx){
             d.BreakMulti_calc(e->status.Toughness),
             &e->status
         );
-        BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg), isCrit, "counter_attack_stack");
-        e->takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 10.0f, "counter_attack_stack", ctx);
+        BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg), isCrit, "counter");
+        e->takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 10.0f, "counter", ctx);
 
         int targetIndex = ctx.getEnemyIndex(e);
         std::vector<Enemy*> targetEnemies = ctx.getAdjacentTargets(e, ctx, targetIndex);
@@ -400,8 +400,8 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx){
         }
         
         for(auto adjacentEnemy : targetEnemies){
-            BattleLog::addDamage(this->name, adjacentEnemy->name, static_cast<int>(dmg), isCrit, "counter_attack_stack_adjacent");
-            adjacentEnemy->takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 0.0f, "counter_attack_stack_adjacent", ctx);
+            BattleLog::addDamage(this->name, adjacentEnemy->name, static_cast<int>(dmg), isCrit, "counter");
+            adjacentEnemy->takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 0.0f, "counter", ctx);
         }
     }
 
