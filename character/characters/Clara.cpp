@@ -315,7 +315,6 @@ void Clara::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx
     printf("[%s] %dダメージ -> %d/%d\n",
     name.c_str(), dmg, 
     status.CurrentHp, status.MaxHp);
-    onTakeDamaged(*ctx.getEnemyById(id, enemy_id), ctx, 0);
     
 }
 
