@@ -294,6 +294,7 @@ void Clara::onTakeDamaged(Enemy& target, BattleContext& ctx, int select){
     else if(UltStackCount == 0)
     {
         useCounterAttack(target, ctx);
+        printf("[%s] 反撃スタックが0になったため、反撃を行いました。\n", name.c_str());
     }
 }
 
