@@ -240,9 +240,8 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
 
     dmg_total += dmg;
 }
-
-    target.takeDamage((int)dmg_total, ELEMENT_FIRE, this->id, 10.0f, "basic", ctx);
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "basic_total");
+    target.takeDamage((int)dmg_total, ELEMENT_FIRE, this->id, 10.0f, "basic", ctx);
     
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
@@ -359,8 +358,9 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select){
         dmg_total += dmg;   
 
     }
-    target.takeDamage((int)dmg_total, ELEMENT_FIRE, this->id, 20.0f, "skill", ctx);
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "skill_total");
+    target.takeDamage((int)dmg_total, ELEMENT_FIRE, this->id, 20.0f, "skill", ctx);
+    
 
     status.Skill_DMG_Boost -= dmgBoostAdd;
 
@@ -421,12 +421,13 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select){
             d.BreakMulti_calc(t->status.Toughness),
             &t->getStatus()
         );
-        dmg_total += dmg;
         BattleLog::addDamage(this->name, t->name, (int)dmg, isCrit, "skill");
+        dmg_total += dmg;
+        
     }
-
-        t->takeDamage((int)dmg_total, ELEMENT_FIRE, this->id, 10.0f, "skill", ctx);
         BattleLog::addDamage(this->name, t->name, (int)dmg_total, false, "skill_total");
+        t->takeDamage((int)dmg_total, ELEMENT_FIRE, this->id, 10.0f, "skill", ctx);
+        
         status.Skill_DMG_Boost -= dmgBoostAdd;
 
         for(int i = 0; i < party.size(); i++){
@@ -500,9 +501,9 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select){
         d.BreakMulti_calc(e->status.Toughness),
         &e->getStatus()
     );
-
-    e->takeDamage((int)dmg, ELEMENT_FIRE, this->id, 20.0f, "ult", ctx);
     BattleLog::addDamage(this->name, e->name, (int)dmg, isCrit, "ult");
+    e->takeDamage((int)dmg, ELEMENT_FIRE, this->id, 20.0f, "ult", ctx);
+    
 
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && e->isToughnessBreak())
@@ -588,9 +589,11 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select){
     
     
     BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "Himeko_additional");
+    dmg_total += dmg;
     }
-    target.takeDamage((int)dmg_total, ELEMENT_FIRE, this->id, 10.0f, "additional", ctx);
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "Himeko_additional");
+    target.takeDamage((int)dmg_total, ELEMENT_FIRE, this->id, 10.0f, "additional", ctx);
+    
 
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())

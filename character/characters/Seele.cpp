@@ -292,11 +292,9 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
     BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "basic");
     dmg_total += dmg;
 }
-
-    target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, this->id, 10.0f, "basic", ctx);
-    printf("a\n");
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "basic_total");
-    printf("A\n");
+    target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, this->id, 10.0f, "basic", ctx);
+
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
     if(target.isToughnessBreak()){
         printf("A\n");
@@ -398,13 +396,13 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select){
         d.BreakMulti_calc(target.status.Toughness),
         &target.getStatus()
     );
-
-        dmg_total += dmg;
-        BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "skill");
-        }
-    
-    target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, this->id, 20.0f, "skill", ctx);
+    BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "skill");
+    dmg_total += dmg;
+        
+    }
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "skill_total");
+    target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, this->id, 20.0f, "skill", ctx);
+    
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
     if(target.isToughnessBreak()){
@@ -566,11 +564,13 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select){
         d.BreakMulti_calc(target.status.Toughness),
         &target.getStatus()
     );
-    dmg_total +=dmg;
     BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "skill");
+    dmg_total +=dmg;
+    
     }
-    target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, this->id, 20.0f, "skill", ctx);
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "skill_total");
+    target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, this->id, 20.0f, "skill", ctx);
+    
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
     if(target.isToughnessBreak()){
@@ -652,13 +652,15 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select){
         d.BreakMulti_calc(target.status.Toughness),
         &target.getStatus()
     );
-    dmg_total += dmg;
     BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit, "skill");
-}
+    dmg_total += dmg;
+    
+    }
+    BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "skill_total");
     target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, this->id, 20.0f, "skill", ctx);
 
     if(path == lightCone->path) lightCone->onSkillEnd(this, ctx);
-    BattleLog::addDamage(this->name, target.name, (int)dmg_total, false, "skill_total");
+    
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
     if(target.isToughnessBreak()){

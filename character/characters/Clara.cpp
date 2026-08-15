@@ -145,8 +145,9 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
         d.BreakMulti_calc(target.status.Toughness),
         &target.status
     );
-    target.takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 10.0f, "basic", ctx);
     BattleLog::addDamage(this->name, target.name, static_cast<int>(dmg), isCrit, "basic_total");
+    target.takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 10.0f, "basic", ctx);
+    
     
 
     gainEP(20.0f);
@@ -208,8 +209,9 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select){
             BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg), isCrit, "skill");
             dmg_total += dmg;
         }
-        e->takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id, 10.0f, "skill", ctx);
         BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg_total), false, "skill_total");
+        e->takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id, 10.0f, "skill", ctx);
+       
         
         
         if(BuffEntry* buff = searchBuff(BUFFID_CLARA_COUNTER_MARK, e); buff != nullptr){
@@ -241,8 +243,9 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select){
                 BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg), isCrit, "skill");
                 dmg_total += dmg;
             }
-            e->takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id, 10.0f, "skill", ctx);
             BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg_total), false, "skill_total");
+            e->takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id, 10.0f, "skill", ctx);
+            
             if(buff->buffId == BUFFID_CLARA_COUNTER_MARK){
                 e->removeBuffByBuffId(BUFFID_CLARA_COUNTER_MARK);
             }
