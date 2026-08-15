@@ -67,7 +67,6 @@ void AutomatonBeetle::act(BattleContext& ctx) {
         HaveShield = true;
     }
     for(int i = 0; i < party.size(); i++){
-        party[i]->onTakeDamaged(*this, ctx, i);
         if(party[i]->path == party[i]->lightCone->path){
             party[i]->lightCone->onHit(party[i], ctx);   // ← LightConeに追加
         }
