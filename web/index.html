@@ -1339,7 +1339,7 @@ function displayStatus(){
 
 
 // ===== 戦闘開始 =====
-function startBattle(){
+async function startBattle(){
     battleActive = true;
     selectedEnemyIndex = 0;
     selectedUltimateCasterIndex = -1;
@@ -1349,6 +1349,7 @@ function startBattle(){
     showScreen("screen-battle");
     addLog("⚔️ 戦闘開始！", "win");
     Module._startBattleLoop();   // ← 追加
+    await displayBattleLog();
     updateBattleUI();
 }
 
