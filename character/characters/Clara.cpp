@@ -132,7 +132,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
         printf("会心！！\n");
         isCrit = true;    
     }
-
+    gainEP(10.0f);
     float dmg = d.Damage_calc(
         d.BaseDmg_calc(status.RealAtk, BasicTrajectoryTable(), 0.0f),
         d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
@@ -151,7 +151,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
         target.status.MaxHp,  math.sub(target.status.CurrentHp, dmg), target.status.MaxToughness,
         math.sub(target.status.Toughness, 10.0f), status.MaxEP, status.CurrentEP, "basic_total");
     target.takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 10.0f, "basic", ctx);
-    gainEP(20.0f);
+    
     
 
     
@@ -181,7 +181,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select){
     // Implementation of Clara's skill
     Damage d;
     printf("[%s] スキル\n", name.c_str());
-
+    gainEP(20.0f);
     float dmg_total = 0.0f;
 
     for(auto e : enemies){
@@ -282,7 +282,6 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select){
         } 
 
     }
-    gainEP(20.0f);
 
 }
 
@@ -340,7 +339,7 @@ void Clara::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx
 void Clara::useCounterAttack(Enemy& target, BattleContext& ctx){
     Damage d;
     printf("[%s] 反撃\n", name.c_str());
-
+    gainEP(10.0f);
     {
         Enemy* e = &target;
         float counterTrajectory = 0.0f;   
@@ -368,7 +367,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx){
             d.BreakMulti_calc(e->status.Toughness),
             &e->status
         );
-        gainEP(10.0f);
+        
         BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg), isCrit,
             e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg)), e->status.MaxToughness,
             math.sub(e->status.Toughness, 10.0f), status.MaxEP, status.CurrentEP, "counter");
@@ -379,6 +378,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx){
 void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx){
     Damage d;
     printf("[%s] 反撃（スタック）\n", name.c_str());
+    gainEP(10.0f);
 
     {
         Enemy* e = &target;
