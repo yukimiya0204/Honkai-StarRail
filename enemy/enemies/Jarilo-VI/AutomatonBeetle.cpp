@@ -61,8 +61,8 @@ void AutomatonBeetle::act(BattleContext& ctx) {
     );
 
     BattleLog::addDamage(this->name, target->name, dmg, false, 
-        target->status.MaxHp, math.sub(target->status.CurrentHp, dmg), target->status.MaxToughness,
-        target->status.Toughness, status.MaxEP, status.CurrentEP, "enemy_basic");
+        target->status.MaxHp, math.sub(target->status.CurrentHp, dmg), status.MaxToughness,
+        status.Toughness, target->status.MaxEP, target->status.CurrentEP, "enemy_basic");
     target->takeDamage(static_cast<int>(dmg), id, enemy_id, ctx, ELEMENT_PHYSICAL);
     onAttack(*target, ctx, idx);
     if(!HaveShield){
