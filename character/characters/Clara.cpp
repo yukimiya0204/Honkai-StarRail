@@ -146,14 +146,15 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
         d.BreakMulti_calc(target.status.Toughness),
         &target.status
     );
+    gainEP(20.0f);
     BattleLog::addDamage(this->name, target.name, static_cast<int>(dmg), isCrit,
         target.status.MaxHp,  math.sub(target.status.CurrentHp, dmg), target.status.MaxToughness,
-        math.sub(target.status.Toughness, 10.0f), status.MaxEP, math.add(status.CurrentEP, 20.0f), "basic_total");
+        math.sub(target.status.Toughness, 10.0f), status.MaxEP, status.CurrentEP, "basic_total");
     target.takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 10.0f, "basic", ctx);
     
     
 
-    gainEP(20.0f);
+    
 
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
@@ -366,7 +367,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx){
         );
         BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg), isCrit,
             e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg)), e->status.MaxToughness,
-            math.sub(e->status.Toughness, 10.0f), e->status.MaxEP, math.add(status.CurrentEP, 10.0f), "counter");
+            math.sub(e->status.Toughness, 10.0f), status.MaxEP, math.add(status.CurrentEP, 10.0f), "counter");
         e->takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 5.0f, "counter", ctx);
     }
 }
@@ -405,7 +406,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx){
         );
         BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg), isCrit,
             e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg)), e->status.MaxToughness,
-            math.sub(e->status.Toughness, 10.0f), e->status.MaxEP, math.sub(e->status.CurrentEP, 10.0f), "counter");
+            math.sub(e->status.Toughness, 10.0f), status.MaxEP, math.add(status.CurrentEP, 10.0f), "counter");
         e->takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 10.0f, "counter", ctx);
 
         int targetIndex = ctx.getEnemyIndex(e);
@@ -419,7 +420,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx){
         for(auto adjacentEnemy : targetEnemies){
             BattleLog::addDamage(this->name, adjacentEnemy->name, static_cast<int>(dmg), isCrit,
                 adjacentEnemy->status.MaxHp, math.sub(adjacentEnemy->status.CurrentHp, static_cast<int>(dmg)), adjacentEnemy->status.MaxToughness,
-                math.sub(adjacentEnemy->status.Toughness, 10.0f), adjacentEnemy->status.MaxEP, math.sub(adjacentEnemy->status.CurrentEP, 0.0f), "counter");
+                math.sub(adjacentEnemy->status.Toughness, 10.0f), status.MaxEP, math.add(status.CurrentEP, 0.0f), "counter");
             adjacentEnemy->takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 0.0f, "counter", ctx);
         }
     }
