@@ -366,7 +366,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx){
         );
         BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg), isCrit,
             e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg)), e->status.MaxToughness,
-            math.sub(e->status.Toughness, 10.0f), e->status.MaxEP, math.sub(e->status.CurrentEP, 10.0f), "counter");
+            math.sub(e->status.Toughness, 10.0f), e->status.MaxEP, math.add(status.CurrentEP, 10.0f), "counter");
         e->takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 5.0f, "counter", ctx);
     }
 }
