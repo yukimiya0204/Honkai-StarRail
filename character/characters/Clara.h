@@ -12,6 +12,7 @@ class Clara : public Character{
         Clara();
         ~Clara() override;
         
+        
         void useBasicAttack(Enemy& target, BattleContext& ctx, int select)  override;
         void useSkill(Enemy& target, BattleContext& ctx, int select)        override;
         void useUltimate(Enemy& target, BattleContext& ctx, int select)     override;

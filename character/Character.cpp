@@ -514,7 +514,8 @@ void Character::tickDebuffs(BattleContext& ctx) {
                 float dmg = CalcBurnDmg(attackerStatus, &status);
                 takeDebuff((int)dmg, ELEMENT_FIRE);
                 BattleLog::addDamage(EnemyLoader::idToNameJp(buff.sourceId) ,JsonLoader::idToNameJp(id), 
-                (int)dmg, false, "dot_burn");
+                (int)dmg, false, status.MaxHp, status.CurrentHp, status.MaxToughness, status.Toughness, 
+                status.MaxEP, status.CurrentEP, "dot_burn");
                 printf("[火傷] %s に %d ダメージ (残り%dターン)\n",//デバック用
                     name.c_str(), (int)dmg, buff.duration);
                 break;
@@ -527,7 +528,8 @@ void Character::tickDebuffs(BattleContext& ctx) {
                 float dmg = CalcShockDmg(attackerStatus, &status);
                 takeDebuff((int)dmg, ELEMENT_LIGHTNING);
                 BattleLog::addDamage(EnemyLoader::idToNameJp(buff.sourceId) ,JsonLoader::idToNameJp(id), 
-                (int)dmg, false, "dot_shock");
+                (int)dmg, false, status.MaxHp, status.CurrentHp, status.MaxToughness, status.Toughness, 
+                status.MaxEP, status.CurrentEP, "dot_shock");
                 printf("[感電] %s に %d ダメージ (残り%dターン)\n",//デバック用
                     name.c_str(), (int)dmg, buff.duration);
                 break;
@@ -540,7 +542,8 @@ void Character::tickDebuffs(BattleContext& ctx) {
                 float dmg = CalcWindshearDmg(attackerStatus, &status, buff.stack);
                 takeDebuff((int)dmg, ELEMENT_WIND);
                 BattleLog::addDamage(EnemyLoader::idToNameJp(buff.sourceId) ,JsonLoader::idToNameJp(id), 
-                (int)dmg, false, "dot_shock");
+                (int)dmg, false, status.MaxHp, status.CurrentHp, status.MaxToughness, status.Toughness, 
+                status.MaxEP, status.CurrentEP, "dot_windshear");
                 printf("[風化] %s に %d ダメージ (残り%dターン)\n",
                     name.c_str(), (int)dmg, buff.duration);
                 break;
@@ -574,7 +577,8 @@ void Character::tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff){
             float dmg = SilvermaneGunnerSkillBleedDmg(attackerstatus, &status, buff.value);
             takeDebuff((int)dmg, ELEMENT_PHYSICAL);  
             BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
-            (int)dmg, false, "dot_bleed");
+            (int)dmg, false, status.MaxHp, status.CurrentHp, status.MaxToughness, status.Toughness, 
+            status.MaxEP, status.CurrentEP, "dot_bleed");
             printf("[スキル持続] %s に %d ダメージ (残り%dターン)\n",//デバック用
             name.c_str(), (int)dmg, buff.duration);
             break;

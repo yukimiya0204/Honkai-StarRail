@@ -9,6 +9,12 @@ struct DamageEvent{
     std::string targetName;
     int damage;
     bool isCrit;
+    int MaxHp;
+    int currentHp;
+    int MaxToughness;
+    int currentToughness;
+    float MaxEP;
+    float currentEP;
     std::string type;
 };
 
@@ -23,6 +29,12 @@ public:
         const std::string& target,
         int damage,
         bool isCrit,
+        int MaxHp,
+        int currentHp,
+        int MaxToughness,
+        int currentToughness,
+        float MaxEP,
+        float currentEP,
         const std::string& type
     );
     

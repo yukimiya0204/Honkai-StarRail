@@ -5,6 +5,7 @@
 
 
 #include "../lightcone/LightCone.h"
+#include "../common/Math.h"
 
 class BattleContext;
 class Enemy;
@@ -17,7 +18,8 @@ public:
     Path        path;
     bool        isCharacter;
     Status      status;
-    
+    Math        math;
+
     LightCone* lightCone;
     std::vector<BuffEntry> buffs;
     //コンストラクタ・デストラクタ
