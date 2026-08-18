@@ -602,7 +602,9 @@ void Enemy::tickDebuffs(const BattleContext& ctx){
                 float dmg = CalcBurnDmg(attackerStatus, &status);
                 takeDebuff((int)dmg, ELEMENT_FIRE);
                 BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
-                (int)dmg, false, "dot_burn");
+                (int)dmg, false, 
+                status.MaxHp, math.sub(status.CurrentHp, dmg), status.MaxToughness,
+                status.Toughness, status.MaxEP, status.CurrentEP, "dot_burn");
                 printf("[火傷] %s に %d ダメージ (残り%dターン)\n",//デバック用
                     EnemyLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
                 break;
@@ -613,7 +615,9 @@ void Enemy::tickDebuffs(const BattleContext& ctx){
                 Status* attackerStatus = ctx.getCharStatusById(buff.sourceId);                    float dmg = CalcShockDmg(attackerStatus, &status);
                 takeDebuff((int)dmg, ELEMENT_LIGHTNING);
                 BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
-                (int)dmg, false, "dot_shock");
+                (int)dmg, false,
+                status.MaxHp, math.sub(status.CurrentHp, dmg), status.MaxToughness,
+                status.Toughness, status.MaxEP, status.CurrentEP, "dot_shock");
                 printf("[感電] %s に %d ダメージ (残り%dターン)\n",//デバック用
                 name.c_str(), (int)dmg, buff.duration);
                 break;
@@ -625,7 +629,9 @@ void Enemy::tickDebuffs(const BattleContext& ctx){
                 float dmg = CalcWindshearDmg(attackerStatus, &status, buff.stack);
                 takeDebuff((int)dmg, ELEMENT_WIND);
                 BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
-                (int)dmg, false, "dot_windshear");
+                (int)dmg, false,
+                status.MaxHp, math.sub(status.CurrentHp, dmg), status.MaxToughness,
+                status.Toughness, status.MaxEP, status.CurrentEP, "dot_windshear");
                 printf("[風化] %s に %d ダメージ (残り%dターン)\n",
                 name.c_str(), (int)dmg, buff.duration);
                 break;
@@ -660,7 +666,9 @@ void Enemy::tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff){
             float dmg = HimekoSkillBurnDmg(attackerStatus, &status, buff.value);
             takeDebuff((int)dmg, ELEMENT_FIRE);
             BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
-                (int)dmg, false, "dot_burn");
+                (int)dmg, false,
+                status.MaxHp, math.sub(status.CurrentHp, dmg), status.MaxToughness,
+                status.Toughness, status.MaxEP, status.CurrentEP, "dot_burn");
             printf("[スキル持続] %s に %d ダメージ (残り%dターン)\n",//デバック用
                name.c_str(), (int)dmg, buff.duration);
             break;
