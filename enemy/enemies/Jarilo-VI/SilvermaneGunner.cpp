@@ -51,7 +51,9 @@ void SilvermaneGunner::act(BattleContext& ctx) {
     
     Piercing_Grenade(*target, ctx);
 
-    BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
+    BattleLog::addDamage(this->name, target->name, dmg, false,
+        target->status.MaxHp, math.sub(target->status.CurrentHp, dmg), target->status.MaxToughness,
+        target->status.Toughness, status.MaxEP, status.CurrentEP, "enemy_basic");
     target->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
     onAttack(*target, ctx, idx);
 

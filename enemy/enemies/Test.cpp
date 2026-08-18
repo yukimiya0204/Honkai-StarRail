@@ -33,8 +33,10 @@ void Test::act(BattleContext& ctx) {
 
     int dmg = 10;
 
-    BattleLog::addDamage(this->name, target->name, dmg, false, "basic");
-    target->takeDamage(dmg, id, enemy_id,ctx, ELEMENT_PHYSICAL);
+    BattleLog::addDamage(this->name, target->name, dmg, false,
+        target->status.MaxHp, math.sub(target->status.CurrentHp, dmg), target->status.MaxToughness,
+        target->status.Toughness, status.MaxEP, status.CurrentEP, "basic");
+    target->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
     
 
     return; 

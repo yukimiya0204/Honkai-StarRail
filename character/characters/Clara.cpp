@@ -148,7 +148,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
     );
     BattleLog::addDamage(this->name, target.name, static_cast<int>(dmg), isCrit,
         target.status.MaxHp,  math.sub(target.status.CurrentHp, dmg), target.status.MaxToughness,
-        math.sub(target.status.Toughness, 10.0f), target.status.MaxEP, math.add(target.status.CurrentEP, 20.0f), "basic_total");
+        math.sub(target.status.Toughness, 10.0f), status.MaxEP, math.add(status.CurrentEP, 20.0f), "basic_total");
     target.takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 10.0f, "basic", ctx);
     
     
@@ -212,12 +212,12 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select){
             dmg_total += dmg;
             BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg), isCrit,
                 e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_total)), e->status.MaxToughness,
-                e->status.Toughness, e->status.MaxEP, e->status.CurrentEP, "skill");
+                e->status.Toughness, status.MaxEP, status.CurrentEP, "skill");
             
         }
         BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg_total), false,
             e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_total)), e->status.MaxToughness,
-            math.sub(e->status.Toughness, 10.0f), e->status.MaxEP, math.add(e->status.CurrentEP, 20.0f), "skill_total");
+            math.sub(e->status.Toughness, 10.0f), status.MaxEP, math.add(status.CurrentEP, 20.0f), "skill_total");
 
         e->takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id, 10.0f, "skill", ctx);
        
@@ -251,12 +251,12 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select){
                 );
                 BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg), isCrit,
                     e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_total)), e->status.MaxToughness,
-                    e->status.Toughness, e->status.MaxEP, e->status.CurrentEP, "skill");
+                    e->status.Toughness, status.MaxEP, status.CurrentEP, "skill");
                 dmg_total += dmg;
             }
             BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg_total), false,
                 e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_total)), e->status.MaxToughness,
-                math.sub(e->status.Toughness, 0.0f), e->status.MaxEP, math.add(e->status.CurrentEP, 0.0f), "skill_total");
+                math.sub(e->status.Toughness, 0.0f), status.MaxEP, math.add(status.CurrentEP, 0.0f), "skill_total");
             e->takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id, 10.0f, "skill", ctx);
             
             if(buff->buffId == BUFFID_CLARA_COUNTER_MARK){

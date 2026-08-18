@@ -61,7 +61,9 @@ void AutomatonHound::VerticalStrike(BattleContext& ctx){
         &target->status
     );
 
-    BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
+    BattleLog::addDamage(this->name, target->name, dmg, false,
+        target->status.MaxHp, math.sub(target->status.CurrentHp, dmg), target->status.MaxToughness,
+        target->status.Toughness, status.MaxEP, status.CurrentEP, "enemy_basic");
     target->takeDamage(static_cast<int>(dmg), id, enemy_id, ctx, ELEMENT_PHYSICAL);
     onAttack(*target, ctx, idx);
 
@@ -82,7 +84,9 @@ void AutomatonHound::SelfHealingModule(BattleContext& ctx){
     int heal = this->status.MaxHp * 0.25f;
     printf("[SelfHealingModule] 味方(敵)の全体ヒール\n");
     for(auto & enemy: enemies){
-        BattleLog::addDamage(this->name, enemy->name, heal, false, "heal");
+        BattleLog::addDamage(this->name, enemy->name, heal, false,
+            enemy->status.MaxHp, math.sub(enemy->status.CurrentHp, -heal), enemy->status.MaxToughness,
+            enemy->status.Toughness, status.MaxEP, status.CurrentEP, "heal");
         enemy->status.CurrentHp += heal;
         Status_ClampHp(&(enemy->status));
         

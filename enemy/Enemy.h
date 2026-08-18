@@ -6,6 +6,7 @@
 
 #include "../common/Element.h"
 #include "../common/DoTCalc.h"
+#include "../common/Math.h"
 
 
 class BattleContext;
@@ -18,10 +19,11 @@ public:
     virtual ~Enemy();
     Unit_ID id;
     Unit_ID enemy_id;
-
     std::string name;
-
     Status      status;
+
+    Math      math;
+
     std::vector<BuffEntry> buffs;
 
     //==== 弱点 ====

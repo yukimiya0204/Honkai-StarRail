@@ -65,7 +65,9 @@ void FuriaeArcher::act(BattleContext& ctx) {
             &party[i]->status
         );
         count++;
-        BattleLog::addDamage(this->name, party[i]->name, dmg, false, "enemy_basic");
+        BattleLog::addDamage(this->name, party[i]->name, dmg, false,
+            party[i]->status.MaxHp, math.sub(party[i]->status.CurrentHp, dmg), party[i]->status.MaxToughness,
+            party[i]->status.Toughness, status.MaxEP, status.CurrentEP, "enemy_basic");
         party[i]->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
         onAttack(*party[i], ctx, i);
 
@@ -104,8 +106,10 @@ void FuriaeArcher::act(BattleContext& ctx) {
             &target->status
         );
 
-        BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
-        target->takeDamage(dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
+        BattleLog::addDamage(this->name, target->name, dmg, false,
+            target->status.MaxHp, math.sub(target->status.CurrentHp, dmg), target->status.MaxToughness,
+            target->status.Toughness, status.MaxEP, status.CurrentEP, "enemy_basic");
+        target->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
         onAttack(*target, ctx, idx);
 
         for(int i = 0; i < party.size(); i++){
