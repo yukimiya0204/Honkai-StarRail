@@ -533,7 +533,7 @@
     <div id="status-previewOnBattle"></div>
     <div class="btn-row">
         <button class="btn-blue" onclick="goToEnemySelect()">← 戻る</button>
-        <button class="btn-green" onclick="startBattle()">⚔️ 戦闘続行</button>
+        <button class="btn-green" onclick="resumeBattle()">⚔️ 戦闘続行</button>
     </div>
 </div>
 
@@ -1350,6 +1350,11 @@ async function startBattle(){
     addLog("⚔️ 戦闘開始！", "win");
     Module._startBattleLoop();   // ← 追加
     await displayBattleLog();
+    updateBattleUI();
+}
+
+function resumeBattle(){
+    showScreen("screen-battle");
     updateBattleUI();
 }
 
