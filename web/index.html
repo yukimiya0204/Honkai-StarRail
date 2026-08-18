@@ -1362,6 +1362,51 @@ function applyBattleCardBackground(card, imagePath, type) {
     card.style.setProperty("--card-bg-opacity", 0.8); // 透明度を調整
 }
 
+// ===== HP/EP/SP表示更新 =====
+// target内のhp-bar/ep-barと#sp-displayを、渡された値で更新する共通関数
+// ===== HP/EP/SP/靭性表示更新 =====
+// target内のhp-bar/ep-bar/to-barと#sp-displayを、渡された値で更新する共通関数
+// 各値はnull/undefinedなら更新をスキップする（一部の情報しかないイベントで他の値を壊さないため）
+function renderStatusBars(target, maxHp, hp, sp, ep, maxEp, toughness, maxToughness){
+    if(target){
+        if(maxHp != null && hp != null){
+            const hpPct = maxHp > 0 ? (hp / maxHp * 100) : 0;
+            const hpText = target.querySelector(".hp-text");
+            const hpBar  = target.querySelector(".hp-bar");
+            if(hpText) hpText.textContent = `HP: ${hp} / ${maxHp}`;
+            if(hpBar)  hpBar.style.width = hpPct + "%";
+        }
+
+        if(ep != null && maxEp != null){
+            const epPct = maxEp > 0 ? (ep / maxEp * 100) : 0;
+            const epText = target.querySelector(".ep-text");
+            const epBar  = target.querySelector(".ep-bar");
+            if(epText) epText.textContent = `EP: ${ep} / ${maxEp}`;
+            if(epBar)  epBar.style.width = epPct + "%";
+        }
+
+        if(toughness != null && maxToughness != null){
+            const toPct = maxToughness > 0 ? (toughness / maxToughness * 100) : 0;
+            const toText = target.querySelector(".toughness-text");
+            const toBar  = target.querySelector(".to-bar");
+            if(toText) toText.textContent = `靭性: ${toughness} / ${maxToughness}`;
+            if(toBar)  toBar.style.width = toPct + "%";
+        }
+    }
+
+    // spがnull/undefinedの場合はSP表示を更新しない（敌カードなどSPを持たないユニット用）
+    if(sp != null){
+        const spDisplay = document.getElementById("sp-display");
+        if(spDisplay) spDisplay.textContent = `SP: ${sp} / 5`;
+    }
+}
+
+// ユニット名からパーティ/敵カードを検索する（同名ユニットが複数ある場合は最初の1件を返す）
+function findUnitCardByName(name){
+    if(!name) return null;
+    return document.querySelector(`.battle-unit-card[data-unit-name="${CSS.escape(name)}"]`);
+}
+
 function updateBattleUI(){
     const ptr = Module._getBattleState();
     const state = JSON.parse(Module.UTF8ToString(ptr));
@@ -1391,13 +1436,9 @@ function updateBattleUI(){
     const enemyDiv = document.getElementById("enemies");
     enemyDiv.innerHTML = "";
     state.enemies.forEach((e, i) => {
-      // e.currentHp と e.maxHp を計算に使う
-        const hpPct = e.maxHp > 0 ? (e.currentHp / e.maxHp * 100) : 0;
-        // e.toughness と e.maxToughness を計算に使う（変数名も合わせる）
-        const toPct = e.maxToughness > 0 ? (e.toughness / e.maxToughness * 100) : 0;
-        
         const card = document.createElement("div");
         card.className = "card battle-unit-card" + (i === selectedEnemyIndex ? " selected" : "");
+        card.dataset.unitName = e.name;
         card.onclick = () => { selectedEnemyIndex = i; updateBattleUI(); };
 
         const enemyBattleImage = ENEMY_IMAGES[e.name];
@@ -1406,23 +1447,23 @@ function updateBattleUI(){
         card.innerHTML = `
             <div class="card-content">
                 <b>${e.name}</b>
-                <div>HP: ${e.currentHp} / ${e.maxHp}</div>
-                <div class="bar-wrap"><div class="bar hp-bar" style="width:${hpPct}%"></div></div>
-                <div>靭性: ${e.toughness} / ${e.maxToughness}</div>
-                <div class="bar-wrap"><div class="bar to-bar" style="width:${toPct}%"></div></div>
+                <div class="hp-text"></div>
+                <div class="bar-wrap"><div class="bar hp-bar"></div></div>
+                <div class="toughness-text"></div>
+                <div class="bar-wrap"><div class="bar to-bar"></div></div>
             </div>
         `;
         enemyDiv.appendChild(card);
+        renderStatusBars(card, e.maxHp, e.currentHp, null, null, null, e.toughness, e.maxToughness);
     });
 
     // パーティ
     const partyDiv = document.getElementById("party");
     partyDiv.innerHTML = "";
     state.party.forEach((c, i) => {
-        const hpPct = c.maxHp > 0 ? (c.currentHp / c.maxHp * 100) : 0;
-        const epPct = c.maxEp > 0 ? (c.ep / c.maxEp * 100) : 0;
         const card  = document.createElement("div");
         card.className = "card battle-unit-card" + (i === currentChar ? " selected" : "") + (isUltimateMode && i === selectedUltimateCasterIndex ? " ult-ready" : "");
+        card.dataset.unitName = c.name;
         card.onclick = () => {
             selectedUltimateCasterIndex = i;
             updateBattleUI();
@@ -1434,19 +1475,19 @@ function updateBattleUI(){
         card.innerHTML = `
             <div class="card-content">
                 <b>${c.name}</b>
-                <div>HP: ${c.currentHp} / ${c.maxHp}</div>
-                <div class="bar-wrap"><div class="bar hp-bar" style="width:${hpPct}%"></div></div>
-                <div>EP: ${c.ep} / ${c.maxEp}</div>
-                <div class="bar-wrap"><div class="bar ep-bar" style="width:${epPct}%"></div></div>
+                <div class="hp-text"></div>
+                <div class="bar-wrap"><div class="bar hp-bar"></div></div>
+                <div class="ep-text"></div>
+                <div class="bar-wrap"><div class="bar ep-bar"></div></div>
             </div>
         `;
         partyDiv.appendChild(card);
+        renderStatusBars(card, c.maxHp, c.currentHp, c.sp, c.ep, c.maxEp);
     });
 
-    // SP
+    // SP（表示は現在操作中キャラのSPを使う。renderStatusBars内で#sp-displayが更新される）
     if(state.party.length > 0){
-        document.getElementById("sp-display").textContent =
-            `SP: ${state.party[currentChar].sp} / 5`;
+        renderStatusBars(null, 0, 0, state.party[currentChar].sp, 0, 0);
     }
 
     // 勝敗
@@ -1469,6 +1510,7 @@ function updateBattleUI(){
         selectedEnemyIndex = Math.max(0, state.enemies.length - 1);
     }
 }
+
 
 // リストを描画する関数を新しく作る
 function renderTurnOrder(units) {
@@ -1564,12 +1606,17 @@ async function displayBattleLog(){
         }
         addLog(text, type);
 
-            updateBattleUI()
-            
-            
+            // イベントの名前で対象カードを特定し、そのイベント自体が持つHP/靭性/EPでバーを更新する
+            const targetCard = findUnitCardByName(ev.target);
+            renderStatusBars(targetCard, ev.MaxHp, ev.currentHp, null, null, null, ev.currentToughness, ev.MaxToughness);
+
+            const attackerCard = findUnitCardByName(ev.attacker);
+            renderStatusBars(attackerCard, null, null, null, ev.currentEP, ev.MaxEP);
+
             await sleep(400);
         
     }
+    updateBattleUI();
 }
 
 
