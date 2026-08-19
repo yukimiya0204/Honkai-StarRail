@@ -17,6 +17,7 @@ Enemy::Enemy()
     ,weakCount(0)
     ,toughnessBreak(false)
     ,firstToughnessBreak(false)
+    ,isTakenDamage(true)
     {
         status = Status_init();
 

@@ -77,7 +77,7 @@ void AutomatonBeetle::act(BattleContext& ctx) {
 
 
  //=======ダメージ・回復=======
-    void AutomatonBeetle::takeDamage(int dmg, Element attackElem, int id, float reduce,
+void AutomatonBeetle::takeDamage(int dmg, Element attackElem, int id, float reduce,
         std::string type, BattleContext& ctx){
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
@@ -112,6 +112,10 @@ void AutomatonBeetle::act(BattleContext& ctx) {
 
         printf("[%s] %dダメージ -> HP %d / %d\n", 
             name.c_str(), dmg,
-            status.CurrentHp, status.MaxHp);
+        status.CurrentHp, status.MaxHp);
 
-    }
+}
+
+bool AutomatonBeetle::isTargetable() const {
+    return isTakenDamage && !HaveShield;
+}

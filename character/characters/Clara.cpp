@@ -146,10 +146,11 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
         d.BreakMulti_calc(target.status.Toughness),
         &target.status
     );
-    
-    BattleLog::addDamage(this->name, target.name, static_cast<int>(dmg), isCrit,
+    if(target.isTargetable()){
+        BattleLog::addDamage(this->name, target.name, static_cast<int>(dmg), isCrit,
         target.status.MaxHp,  math.sub(target.status.CurrentHp, dmg), target.status.MaxToughness,
         target.status.Toughness, status.MaxEP, status.CurrentEP, "basic_total");
+    }
     target.takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 10.0f, "basic", ctx);
     
     
