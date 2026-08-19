@@ -1348,6 +1348,8 @@ async function startBattle(){
     enableButtons();
     showScreen("screen-battle");
     addLog("⚔️ 戦闘開始！", "win");
+
+    updateBattleUI();
     Module._startBattleLoop();   // ← 追加
     await displayBattleLog();
     updateBattleUI();
