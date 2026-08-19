@@ -123,7 +123,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
     // Implementation of Clara's basic attack
     Damage d;
     printf("[%s] 通常攻撃\n", name.c_str());
-    gainEP(10.0f);
+    gainEP(100.0f);
 
     if(!target.isTargetable())
     {
