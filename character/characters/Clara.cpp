@@ -123,6 +123,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
     // Implementation of Clara's basic attack
     Damage d;
     printf("[%s] 通常攻撃\n", name.c_str());
+    gainEP(10.0f);
 
     srand((unsigned int)time(NULL));
     float roll = (float)rand() / (float)RAND_MAX;
@@ -155,7 +156,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
         target.status.MaxHp,  target.status.CurrentHp, target.status.MaxToughness,
         target.status.Toughness, status.MaxEP, status.CurrentEP, "basic_total");
     }
-    gainEP(10.0f);
+    
     target.takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 10.0f, "basic", ctx);
     
     
@@ -345,6 +346,7 @@ void Clara::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx
 void Clara::useCounterAttack(Enemy& target, BattleContext& ctx){
     Damage d;
     printf("[%s] 反撃\n", name.c_str());
+    gainEP(5.0f);
    
     {
         Enemy* e = &target;
@@ -384,7 +386,6 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx){
                 e->status.MaxHp, e->status.CurrentHp, e->status.MaxToughness,
                 e->status.Toughness, status.MaxEP, status.CurrentEP, "counter");
         }
-        gainEP(5.0f);
         e->takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 5.0f, "counter", ctx);
     }
 }
