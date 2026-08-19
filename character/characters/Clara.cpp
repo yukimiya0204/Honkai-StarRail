@@ -150,6 +150,10 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
         BattleLog::addDamage(this->name, target.name, static_cast<int>(dmg), isCrit,
         target.status.MaxHp,  math.sub(target.status.CurrentHp, dmg), target.status.MaxToughness,
         target.status.Toughness, status.MaxEP, status.CurrentEP, "basic_total");
+    }else{
+        BattleLog::addDamage(this->name, target.name, 0, isCrit,
+        target.status.MaxHp,  target.status.CurrentHp, target.status.MaxToughness,
+        target.status.Toughness, status.MaxEP, status.CurrentEP, "basic_total");
     }
     gainEP(10.0f);
     target.takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 10.0f, "basic", ctx);
@@ -373,6 +377,11 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx){
             printf("[%d] can attack\n", e->isTargetable());
             BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg), isCrit,
                 e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg)), e->status.MaxToughness,
+                e->status.Toughness, status.MaxEP, status.CurrentEP, "counter");
+        }else{
+            printf("[%d] cannot attack\n", e->isTargetable());
+            BattleLog::addDamage(this->name, e->name, 0, isCrit,
+                e->status.MaxHp, e->status.CurrentHp, e->status.MaxToughness,
                 e->status.Toughness, status.MaxEP, status.CurrentEP, "counter");
         }
         gainEP(5.0f);
