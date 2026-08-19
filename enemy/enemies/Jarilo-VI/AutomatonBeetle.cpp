@@ -63,11 +63,12 @@ void AutomatonBeetle::act(BattleContext& ctx) {
     BattleLog::addDamage(this->name, target->name, dmg, false, 
         target->status.MaxHp, math.sub(target->status.CurrentHp, dmg), status.MaxToughness,
         status.Toughness, target->status.MaxEP, target->status.CurrentEP, "enemy_basic");
-    target->takeDamage(static_cast<int>(dmg), id, enemy_id, ctx, ELEMENT_PHYSICAL);
-    onAttack(*target, ctx, idx);
     if(!HaveShield){
         HaveShield = true;
     }
+    target->takeDamage(static_cast<int>(dmg), id, enemy_id, ctx, ELEMENT_PHYSICAL);
+    onAttack(*target, ctx, idx);
+
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path){
             party[i]->lightCone->onHit(party[i], ctx);   // ← LightConeに追加
