@@ -132,7 +132,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
         printf("会心！！\n");
         isCrit = true;    
     }
-    gainEP(10.0f);
+    
     float dmg = d.Damage_calc(
         d.BaseDmg_calc(status.RealAtk, BasicTrajectoryTable(), 0.0f),
         d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
@@ -340,7 +340,7 @@ void Clara::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx
 void Clara::useCounterAttack(Enemy& target, BattleContext& ctx){
     Damage d;
     printf("[%s] 反撃\n", name.c_str());
-    gainEP(10.0f);
+   
     {
         Enemy* e = &target;
         float counterTrajectory = 0.0f;   
