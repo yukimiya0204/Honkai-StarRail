@@ -151,6 +151,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
         target.status.MaxHp,  math.sub(target.status.CurrentHp, dmg), target.status.MaxToughness,
         target.status.Toughness, status.MaxEP, status.CurrentEP, "basic_total");
     }
+    gainEP(10.0f);
     target.takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 10.0f, "basic", ctx);
     
     
@@ -374,6 +375,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx){
                 e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg)), e->status.MaxToughness,
                 e->status.Toughness, status.MaxEP, status.CurrentEP, "counter");
         }
+        gainEP(5.0f);
         e->takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 5.0f, "counter", ctx);
     }
 }
