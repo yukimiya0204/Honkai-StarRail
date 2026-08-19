@@ -9,11 +9,13 @@
 #include "../../battle/DamageCalc.h"
 #include "../../loader/jsonloader/CharacterJson.h"
 #include "../../battle/BattleContext.h"
+#include "../../common/EnemyIdGenerator.h"
 
 
 Test::Test(){
     name = "Test";
     id   = EnemyLoader::nameToId(name);
+    enemy_id = get_next_enemyId();
     // JSONからステータスを読む
     status = CharacterJson::loadEnemyStatus(name);
 

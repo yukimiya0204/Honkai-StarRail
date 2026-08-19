@@ -115,6 +115,7 @@ void Clara::applyCounterAttackBuff(Enemy& target) {
     target.addBuff(buff);
 }
 
+
 void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
     std::vector<Character*> party = ctx.getParty();
     std::vector<Enemy*> enemies = ctx.getEnemies();
