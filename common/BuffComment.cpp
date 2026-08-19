@@ -12,7 +12,7 @@ std::string commentedBuff(BuffEntry& buff){
     case BUFFID_CLARA_DMG_MIGRATION:
         oss << "ダメージ軽減: 与ダメージの" << buff.value * 100 << "を軽減する。残り" << buff.duration << "ターン";
         break;
-    case BUFFID_CLARA_COUNTER_MARK:
+    case DEBUFFID_CLARA_COUNTER_MARK:
         oss << "クラーラのカウンターマーク" ;
         break;
         //姫子

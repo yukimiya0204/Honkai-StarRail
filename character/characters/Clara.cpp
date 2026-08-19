@@ -100,7 +100,7 @@ void Clara::applyCounterAttackBuff(Enemy& target) {
     buff.sourceId = this->id;
     buff.uniqueId = -1; 
     buff.either = DEBUFF;
-    buff.buffId = BUFFID_CLARA_COUNTER_MARK;
+    buff.buffId = DEBUFFID_CLARA_COUNTER_MARK;
     buff.type = BUFF_DEBUFF_MAX;
     buff.IsChar = true;
     buff.IsSkill = true;
@@ -111,8 +111,8 @@ void Clara::applyCounterAttackBuff(Enemy& target) {
 
     printf("[%s] 反撃バフが適用されました。\n", name.c_str());
 
-    removeBuffByBuffId(BUFFID_CLARA_COUNTER_MARK);
-    addBuff(buff);
+    target.removeBuffByBuffId(DEBUFFID_CLARA_COUNTER_MARK);
+    target.addBuff(buff);
 }
 
 void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
@@ -246,7 +246,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select){
         
             
             
-            if(BuffEntry* buff = searchBuff(BUFFID_CLARA_COUNTER_MARK, e); buff != nullptr){
+            if(BuffEntry* buff = searchBuff(DEBUFFID_CLARA_COUNTER_MARK, e); buff != nullptr){
                 float basicTrajectry = 0.0f;   
                 basicTrajectry = SkillSvargTrajectoryTable() * 0.25f;  printf("basicTrajectry%.3f\n", basicTrajectry);
                 for(int i = 0; i < SkillHitCount; i++){
@@ -284,8 +284,8 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select){
                 e->takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id, 10.0f, "skill", ctx);
                 
                 
-                if(buff->buffId == BUFFID_CLARA_COUNTER_MARK){
-                    e->removeBuffByBuffId(BUFFID_CLARA_COUNTER_MARK);
+                if(buff->buffId == DEBUFFID_CLARA_COUNTER_MARK){
+                    e->removeBuffByBuffId(DEBUFFID_CLARA_COUNTER_MARK);
                 }
 
             }
