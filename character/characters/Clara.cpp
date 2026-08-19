@@ -125,41 +125,46 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
     printf("[%s] 通常攻撃\n", name.c_str());
     gainEP(10.0f);
 
-    srand((unsigned int)time(NULL));
-    float roll = (float)rand() / (float)RAND_MAX;
-    bool isCrit = false;
-
-    if(roll < status.CritRate){
-        printf("会心！！\n");
-        isCrit = true;    
-    }
-    
-    float dmg = d.Damage_calc(
-        d.BaseDmg_calc(status.RealAtk, BasicTrajectoryTable(), 0.0f),
-        d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-        d.DamageCoefficient_calc(status.Physical_DMG_Boost, status.Basic_DMG_Boost),
-        d.WeakMultiplier(status.Weaken),
-        d.DamageCalc_defMultiplier(target.status.Level,
-        status.Level, target.status.RealDef, 0.0f, status.def_Ignore),
-        d.AttributeRes_calc(target.status.Physical_RES, status.Physical_RES_PEN),
-        d.DMGTaken_calc(target.status.Physical_DMG_Taken, status.Basic_DMG_Taken),
-        d.DMG_Mitigation_Multiplier(target.buffs),
-        d.BreakMulti_calc(target.status.Toughness),
-        &target.status
-    );
-    if(target.isTargetable()){
-        BattleLog::addDamage(this->name, target.name, static_cast<int>(dmg), isCrit,
-        target.status.MaxHp,  math.sub(target.status.CurrentHp, dmg), target.status.MaxToughness,
-        target.status.Toughness, status.MaxEP, status.CurrentEP, "basic_total");
-    }else{
-        BattleLog::addDamage(this->name, target.name, 0, isCrit,
+    if(!target.isTargetable())
+    {
+        BattleLog::addDamage(this->name, target.name, 0, false,
         target.status.MaxHp,  target.status.CurrentHp, target.status.MaxToughness,
         target.status.Toughness, status.MaxEP, status.CurrentEP, "basic_total");
     }
+    else
+    {
+         srand((unsigned int)time(NULL));
+        float roll = (float)rand() / (float)RAND_MAX;
+        bool isCrit = false;
+
+        if(roll < status.CritRate){
+            printf("会心！！\n");
+            isCrit = true;    
+        }
+        
+        float dmg = d.Damage_calc(
+            d.BaseDmg_calc(status.RealAtk, BasicTrajectoryTable(), 0.0f),
+            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
+            d.DamageCoefficient_calc(status.Physical_DMG_Boost, status.Basic_DMG_Boost),
+            d.WeakMultiplier(status.Weaken),
+            d.DamageCalc_defMultiplier(target.status.Level,
+            status.Level, target.status.RealDef, 0.0f, status.def_Ignore),
+            d.AttributeRes_calc(target.status.Physical_RES, status.Physical_RES_PEN),
+            d.DMGTaken_calc(target.status.Physical_DMG_Taken, status.Basic_DMG_Taken),
+            d.DMG_Mitigation_Multiplier(target.buffs),
+            d.BreakMulti_calc(target.status.Toughness),
+            &target.status
+        );
     
-    target.takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 10.0f, "basic", ctx);
+            BattleLog::addDamage(this->name, target.name, static_cast<int>(dmg), isCrit,
+            target.status.MaxHp,  math.sub(target.status.CurrentHp, dmg), target.status.MaxToughness,
+            target.status.Toughness, status.MaxEP, status.CurrentEP, "basic_total");
+        
+        target.takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 10.0f, "basic", ctx);
+    }
+       
     
-    
+
 
     
 
@@ -191,49 +196,19 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select){
     gainEP(20.0f);
     float dmg_total = 0.0f;
 
+
+
     for(auto e : enemies){
-        float skillTrajectry = 0.0f;   
-        skillTrajectry = SkillTrajectoryTable() * 0.25f;  printf("skillTrajectry%.3f\n", skillTrajectry);
-        for(int i = 0; i < SkillHitCount; i++){
-             srand((unsigned int)time(NULL));
-            float roll = (float)rand() / (float)RAND_MAX;
-            bool isCrit = false;
-    
-            if(roll < status.CritRate){
-                printf("会心！！\n");
-                isCrit = true;    
-            }        
-
-            float dmg = d.Damage_calc(
-                d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0.0f),
-                d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-                d.DamageCoefficient_calc(status.Physical_DMG_Boost, status.Skill_DMG_Boost),
-                d.WeakMultiplier(status.Weaken),
-                d.DamageCalc_defMultiplier(e->status.Level,
-                status.Level, e->status.RealDef, 0.0f, status.def_Ignore),
-                d.AttributeRes_calc(e->status.Physical_RES, status.Physical_RES_PEN),
-                d.DMGTaken_calc(e->status.Physical_DMG_Taken, status.Skill_DMG_Taken),
-                d.DMG_Mitigation_Multiplier(e->buffs),
-                d.BreakMulti_calc(e->status.Toughness),
-                &e->status
-            );
-            dmg_total += dmg;
-            BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg), isCrit,
-                e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_total)), e->status.MaxToughness,
-                e->status.Toughness, status.MaxEP, status.CurrentEP, "skill");
-            
+        if(!e->isTargetable())
+        {
+            BattleLog::addDamage(this->name, e->name, 0, false,
+            e->status.MaxHp,  e->status.CurrentHp, e->status.MaxToughness,
+            e->status.Toughness, status.MaxEP, status.CurrentEP, "skill_total");
         }
-        BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg_total), false,
-            e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_total)), e->status.MaxToughness,
-            e->status.Toughness, status.MaxEP, math.add(status.CurrentEP, 20.0f), "skill_total");
-
-        e->takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id, 10.0f, "skill", ctx);
-       
-        
-        
-        if(BuffEntry* buff = searchBuff(BUFFID_CLARA_COUNTER_MARK, e); buff != nullptr){
-            float basicTrajectry = 0.0f;   
-            basicTrajectry = SkillSvargTrajectoryTable() * 0.25f;  printf("basicTrajectry%.3f\n", basicTrajectry);
+        else
+        {
+            float skillTrajectry = 0.0f;   
+            skillTrajectry = SkillTrajectoryTable() * 0.25f;  printf("skillTrajectry%.3f\n", skillTrajectry);
             for(int i = 0; i < SkillHitCount; i++){
                 srand((unsigned int)time(NULL));
                 float roll = (float)rand() / (float)RAND_MAX;
@@ -245,7 +220,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select){
                 }        
 
                 float dmg = d.Damage_calc(
-                    d.BaseDmg_calc(status.RealAtk, SkillSvargTrajectoryTable(), 0.0f),
+                    d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0.0f),
                     d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
                     d.DamageCoefficient_calc(status.Physical_DMG_Boost, status.Skill_DMG_Boost),
                     d.WeakMultiplier(status.Weaken),
@@ -257,23 +232,66 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select){
                     d.BreakMulti_calc(e->status.Toughness),
                     &e->status
                 );
+                dmg_total += dmg;
                 BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg), isCrit,
                     e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_total)), e->status.MaxToughness,
                     e->status.Toughness, status.MaxEP, status.CurrentEP, "skill");
-                dmg_total += dmg;
+                
             }
-        
             BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg_total), false,
                 e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_total)), e->status.MaxToughness,
-                e->status.Toughness, status.MaxEP, status.CurrentEP, "skill_total");
+                e->status.Toughness, status.MaxEP, math.add(status.CurrentEP, 20.0f), "skill_total");
+
             e->takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id, 10.0f, "skill", ctx);
+        
             
             
-            if(buff->buffId == BUFFID_CLARA_COUNTER_MARK){
-                e->removeBuffByBuffId(BUFFID_CLARA_COUNTER_MARK);
+            if(BuffEntry* buff = searchBuff(BUFFID_CLARA_COUNTER_MARK, e); buff != nullptr){
+                float basicTrajectry = 0.0f;   
+                basicTrajectry = SkillSvargTrajectoryTable() * 0.25f;  printf("basicTrajectry%.3f\n", basicTrajectry);
+                for(int i = 0; i < SkillHitCount; i++){
+                    srand((unsigned int)time(NULL));
+                    float roll = (float)rand() / (float)RAND_MAX;
+                    bool isCrit = false;
+            
+                    if(roll < status.CritRate){
+                        printf("会心！！\n");
+                        isCrit = true;    
+                    }        
+
+                    float dmg = d.Damage_calc(
+                        d.BaseDmg_calc(status.RealAtk, SkillSvargTrajectoryTable(), 0.0f),
+                        d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
+                        d.DamageCoefficient_calc(status.Physical_DMG_Boost, status.Skill_DMG_Boost),
+                        d.WeakMultiplier(status.Weaken),
+                        d.DamageCalc_defMultiplier(e->status.Level,
+                        status.Level, e->status.RealDef, 0.0f, status.def_Ignore),
+                        d.AttributeRes_calc(e->status.Physical_RES, status.Physical_RES_PEN),
+                        d.DMGTaken_calc(e->status.Physical_DMG_Taken, status.Skill_DMG_Taken),
+                        d.DMG_Mitigation_Multiplier(e->buffs),
+                        d.BreakMulti_calc(e->status.Toughness),
+                        &e->status
+                    );
+                    BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg), isCrit,
+                        e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_total)), e->status.MaxToughness,
+                        e->status.Toughness, status.MaxEP, status.CurrentEP, "skill");
+                    dmg_total += dmg;
+                }
+            
+                BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg_total), false,
+                    e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_total)), e->status.MaxToughness,
+                    e->status.Toughness, status.MaxEP, status.CurrentEP, "skill_total");
+                e->takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id, 10.0f, "skill", ctx);
+                
+                
+                if(buff->buffId == BUFFID_CLARA_COUNTER_MARK){
+                    e->removeBuffByBuffId(BUFFID_CLARA_COUNTER_MARK);
+                }
+
             }
 
         }
+        
 
         for(int i = 0; i < party.size(); i++){
             if(party[i]->path == party[i]->lightCone->path && e->isToughnessBreak())
