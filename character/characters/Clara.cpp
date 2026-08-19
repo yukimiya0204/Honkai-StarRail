@@ -104,7 +104,7 @@ void Clara::applyCounterAttackBuff(Enemy& target) {
     buff.type = BUFF_DEBUFF_MAX;
     buff.IsChar = true;
     buff.IsSkill = true;
-    buff.value = 0.0f; // 50%の反撃ダメージ
+    buff.value = 0.0f; 
     buff.duration = -1; // 2ターン持続
     buff.stack = -1; // スタックなし
     buff.durationType = DURATION_TYPE_FOREVER; // 永続

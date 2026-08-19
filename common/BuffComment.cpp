@@ -7,7 +7,15 @@
 std::string commentedBuff(BuffEntry& buff){
     std::ostringstream oss;
     switch (buff.buffId)
-    {
+    {//キャラクターのバフ・デバフ
+        //クラーラ
+    case BUFFID_CLARA_DMG_MIGRATION:
+        oss << "ダメージ軽減: 与ダメージの" << buff.value * 100 << "を軽減する。残り" << buff.duration << "ターン";
+        break;
+    case BUFFID_CLARA_COUNTER_MARK:
+        oss << "クラーラのカウンターマーク" ;
+        break;
+        //姫子
     case DEBUFFID_HIMEKO_ADDITIONAL1:
         oss << "燃焼 (姫子の攻撃力%)" << buff.value * 100 << "残り" << buff.duration << "ターン";
         break;
@@ -17,6 +25,7 @@ std::string commentedBuff(BuffEntry& buff){
     case BUFFID_HIMEKOLIGHTCONE_DMG_ALL_UP:
         oss << "BUFFID_HIMEKOLIGHTCONE_DMG_ALL_UP  value: " << buff.value * 100 << "duration" << buff.duration;
         break;
+        //ゼーレ
     case BUFFID_SEELE_ADDITIONAL1:
         oss << "夜行: 与ダメージ + " << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
         break;
