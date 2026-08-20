@@ -95,21 +95,9 @@ void AutomatonBeetle::takeDamage(int dmg, Element attackElem, int id, float redu
         Status_ClampHp(&status);
         printf("current hp : %d\n", status.CurrentHp);
         if(status.CurrentHp == 0){
-            printf("[takeDamage %s] currentHp : %d\n", name.c_str(), status.CurrentHp);
             IfKilledEnemy(ctx);
 
         }
-        printf("[DEBUG] From takeDamage1\n");
-        //靭性削りは靭性があるだけ
-        printf("[toughness]%f / %f\n",status.Toughness, status.MaxToughness);
-        printf("istouheness : %d", isToughnessBreak());
-        if(!isToughnessBreak()){
-            //靭性削り
-            //printf("[DEBUG] From takeDamage2\n");
-        reduceToughness(reduce, attackElem, id);
-        }
-       
-
 
         printf("[%s] %dダメージ -> HP %d / %d\n", 
             name.c_str(), dmg,

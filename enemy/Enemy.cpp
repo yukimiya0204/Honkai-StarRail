@@ -112,16 +112,6 @@ Enemy::Enemy()
             IfKilledEnemy(ctx);
 
         }
-        printf("[DEBUG] From takeDamage1\n");
-        //靭性削りは靭性があるだけ
-        printf("[toughness]%f / %f\n",status.Toughness, status.MaxToughness);
-        printf("istouheness : %d", isToughnessBreak());
-        if(!isToughnessBreak()){
-             //靭性削り
-              //printf("[DEBUG] From takeDamage2\n");
-        reduceToughness(reduce, attackElem, id);
-        }
-       
 
 
         printf("[%s] %dダメージ -> HP %d / %d\n", 
