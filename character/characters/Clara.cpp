@@ -13,8 +13,8 @@ Clara::Clara(){
     //Character基底クラスのメンバを設定
     name = "Clara";
     id   = JsonLoader::nameToId(name);
-    element = ELEMENT_FIRE;
-    path = PATH_ERUDITION;
+    element = ELEMENT_PHYSICAL;
+    path = PATH_DESTRUCTION;
 
     //ステータスはCharacterFactory::create()で注入されるので
     //設定しない
