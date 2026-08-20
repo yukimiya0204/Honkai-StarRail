@@ -93,7 +93,7 @@ Enemy::Enemy()
     void Enemy::resetToughness(){
         status.Toughness = status.MaxToughness;
         toughnessBreak = false;
-        printf("[%s] 靭性回復\n", name.c_str());
+        printf("[%s] %.1f 靭性回復\n", name.c_str(), status.Toughness);
     }
 
 
