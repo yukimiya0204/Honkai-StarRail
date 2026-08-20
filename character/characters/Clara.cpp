@@ -125,6 +125,11 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
     Damage d;
     printf("[%s] 通常攻撃\n", name.c_str());
     gainEP(100.0f);
+    if(!target.isToughnessBreak()){
+        //靭性削り
+        target.reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
+        }
+       
 
     if(!target.isTargetable())
     {
@@ -156,7 +161,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
             d.BreakMulti_calc(target.status.Toughness),
             &target.status
         );
-    
+
             BattleLog::addDamage(this->name, target.name, static_cast<int>(dmg), isCrit,
             target.status.MaxHp,  math.sub(target.status.CurrentHp, dmg), target.status.MaxToughness,
             target.status.Toughness, status.MaxEP, status.CurrentEP, "basic_total");
