@@ -292,9 +292,9 @@
             "_comment" : "姫子の餅　知恵"
         },
         {
-            "owner"    : "",
+            "owner"    : "Clara",
             "classkey" : "SomethingIrreplaceable",
-            "name"     : "かけがえないもの",
+            "name"     : "かけがえのないもの",
             "rank"     : 1,
             "level"   : 80,
             "Hp"   : 1164,
