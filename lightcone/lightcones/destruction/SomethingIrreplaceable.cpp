@@ -6,8 +6,8 @@
 
 SomethingIrreplaceable::SomethingIrreplaceable(int rank) {
     id = LIGHTCONE_ID_Something_Irreplaceable;
-    classkey   = "かけがえのないもの";
-    name       = "SomethingIrreplaceable";
+    classkey   = "SomethingIrreplaceable";
+    name       = "かけがえのないもの";
     this->rank = rank;
     path       = PATH_DESTRUCTION;
 
