@@ -125,12 +125,8 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
     Damage d;
     printf("[%s] 通常攻撃\n", name.c_str());
     gainEP(100.0f);
-    if(!target.isToughnessBreak()){
-        //靭性削り
-        target.reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
-        }
-       
 
+    
     if(!target.isTargetable())
     {
         BattleLog::addDamage(this->name, target.name, 0, false,
@@ -161,6 +157,10 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
             d.BreakMulti_calc(target.status.Toughness),
             &target.status
         );
+        if(!target.isToughnessBreak()){
+            //靭性削り
+            target.reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
+        }
 
             BattleLog::addDamage(this->name, target.name, static_cast<int>(dmg), isCrit,
             target.status.MaxHp,  math.sub(target.status.CurrentHp, dmg), target.status.MaxToughness,
@@ -202,8 +202,6 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select){
     gainEP(20.0f);
     float dmg_total = 0.0f;
 
-
-
     for(auto e : enemies){
         if(!e->isTargetable())
         {
@@ -243,6 +241,10 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select){
                     e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_total)), e->status.MaxToughness,
                     e->status.Toughness, status.MaxEP, status.CurrentEP, "skill");
                 
+            }
+            if(e->isToughnessBreak()){
+                //靭性削り
+                e->reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
             }
             BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg_total), false,
                 e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_total)), e->status.MaxToughness,
@@ -373,10 +375,17 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx){
     Damage d;
     printf("[%s] 反撃\n", name.c_str());
     gainEP(5.0f);
-   
+    Enemy* e = &target;
+    if(!e->isTargetable())
     {
-        Enemy* e = &target;
-        float counterTrajectory = 0.0f;   
+         printf("[%d] cannot attack\n", e->isTargetable());
+        BattleLog::addDamage(this->name, e->name, 0, false,
+            e->status.MaxHp, e->status.CurrentHp, e->status.MaxToughness,
+            e->status.Toughness, status.MaxEP, status.CurrentEP, "counter");
+    }
+    else
+    {
+        float counterTrajectory = 0.0f;
         counterTrajectory = GiftTrajectoryTable();  printf("counterTrajectory%.3f\n", counterTrajectory);
 
         srand((unsigned int)time(NULL));
@@ -401,31 +410,42 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx){
             d.BreakMulti_calc(e->status.Toughness),
             &e->status
         );
-        if(e->isTargetable()){
-            printf("[%d] can attack\n", e->isTargetable());
-            BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg), isCrit,
-                e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg)), e->status.MaxToughness,
-                e->status.Toughness, status.MaxEP, status.CurrentEP, "counter");
-        }else{
-            printf("[%d] cannot attack\n", e->isTargetable());
-            BattleLog::addDamage(this->name, e->name, 0, isCrit,
-                e->status.MaxHp, e->status.CurrentHp, e->status.MaxToughness,
-                e->status.Toughness, status.MaxEP, status.CurrentEP, "counter");
+
+        if(e->isToughnessBreak()){
+            //靭性削り
+            e->reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
         }
+
+            
+        BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg), isCrit,
+            e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg)), e->status.MaxToughness,
+            e->status.Toughness, status.MaxEP, status.CurrentEP, "counter");
+       
         e->takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 5.0f, "counter", ctx);
     }
 }
+        
+        
+
 
 void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx){
     Damage d;
     printf("[%s] 反撃（スタック）\n", name.c_str());
     gainEP(10.0f);
+    Enemy* e = &target;
 
+    if(!e->isTargetable())
     {
-        Enemy* e = &target;
+         printf("[%d] cannot attack\n", e->isTargetable());
+        BattleLog::addDamage(this->name, e->name, 0, false,
+            e->status.MaxHp, e->status.CurrentHp, e->status.MaxToughness,
+            e->status.Toughness, status.MaxEP, status.CurrentEP, "counter");
+    }
+    else
+    {
+       
         float counterTrajectory = 0.0f;   
-        counterTrajectory = GiftTrajectoryTable() + UltSvargTrajectoryTable();  printf("counterTrajectory%.3f\n", counterTrajectory);
-
+        counterTrajectory = GiftTrajectoryTable() + UltSvargTrajectoryTable();  
 
         srand((unsigned int)time(NULL));
         float roll = (float)rand() / (float)RAND_MAX;
@@ -449,7 +469,12 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx){
             d.BreakMulti_calc(e->status.Toughness),
             &e->status
         );
-        gainEP(10.0f);
+
+        if(e->isToughnessBreak()){
+            //靭性削り
+            e->reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
+        }
+
         BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg), isCrit,
             e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg)), e->status.MaxToughness,
             e->status.Toughness, status.MaxEP, status.CurrentEP, "counter");
@@ -464,6 +489,12 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx){
         }
         
         for(auto adjacentEnemy : targetEnemies){
+
+        if(adjacentEnemy->isToughnessBreak()){
+            //靭性削り
+            adjacentEnemy->reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
+        }
+
             BattleLog::addDamage(this->name, adjacentEnemy->name, static_cast<int>(dmg), isCrit,
                 adjacentEnemy->status.MaxHp, math.sub(adjacentEnemy->status.CurrentHp, static_cast<int>(dmg)), adjacentEnemy->status.MaxToughness,
                 adjacentEnemy->status.Toughness, status.MaxEP, status.CurrentEP, "counter");
