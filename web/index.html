@@ -614,7 +614,8 @@ const ENEMY_IMAGES = {
 };
 const LIGHTCONE_IMAGES = {
     InTheNight: "images/lightconeimages/in_the_night.png",
-    NightOnTheMilkyWay: "images/lightconeimages/night_on_the_milky_way.png"
+    NightOnTheMilkyWay: "images/lightconeimages/night_on_the_milky_way.png",
+    SomethingIrreplaceable: "images/lightconeimages/something_irreplaceable.png"
 };
 
 const CHARACTER_CARD_BG_OPACITY = 0.9;
@@ -1616,7 +1617,7 @@ async function displayBattleLog(){
             // イベントの名前で対象カードを特定し、そのイベント自体が持つHP/靭性/EPでバーを更新する
             const targetCard = findUnitCardByName(ev.target);
             renderStatusBars(targetCard, ev.MaxHp, ev.currentHp, null, null, null, ev.currentToughness, ev.MaxToughness);
-            
+
             renderStatusBars(targetCard, null, null, null, ev.currentEP, ev.MaxEP);
             renderStatusBars(targetCard, null, null, null, null, null, ev.currentToughness, ev.MaxToughness);
             
