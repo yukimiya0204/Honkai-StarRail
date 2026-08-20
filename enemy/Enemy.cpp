@@ -58,14 +58,14 @@ Enemy::Enemy()
             /*靭性削減値 = (基礎靭性削減値 + 加算靭性削減値) * (1 + 靭性削減増加％) 
             * (1 + 弱点撃破効率％ + 靭性被ダメージ増加％) * アビリティ倍率*/
             status.Toughness -= finaltoughness;
-            if(status.Toughness < 0) status.Toughness = 0;
+            if(status.Toughness < 0.0f) status.Toughness = 0.0f;
 
             printf("[%s] 靭性 %f 減少 -> %f / %f\n",
                 name.c_str(), finaltoughness,
                 status.Toughness, status.MaxToughness);
 
             //靭性が0になったら靭性破壊
-            if(status.Toughness == 0 && !toughnessBreak){
+            if(status.Toughness <= 0.0f && !toughnessBreak){
                 toughnessBreak = true;
                 firstToughnessBreak = true;
                 printf("[%s] 靭性破壊!\n", name.c_str());

@@ -35,6 +35,7 @@ void Test::act(BattleContext& ctx) {
 
     int dmg = 10;
 
+
     BattleLog::addDamage(this->name, target->name, dmg, false,
         target->status.MaxHp, math.sub(target->status.CurrentHp, dmg), status.MaxToughness,
         status.Toughness, target->status.MaxEP, target->status.CurrentEP, "basic");

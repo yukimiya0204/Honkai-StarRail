@@ -242,7 +242,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select){
                     e->status.Toughness, status.MaxEP, status.CurrentEP, "skill");
                 
             }
-            if(e->isToughnessBreak()){
+            if(!e->isToughnessBreak()){
                 //靭性削り
                 e->reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
             }
@@ -411,7 +411,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx){
             &e->status
         );
 
-        if(e->isToughnessBreak()){
+        if(!e->isToughnessBreak()){
             //靭性削り
             e->reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
         }
@@ -470,7 +470,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx){
             &e->status
         );
 
-        if(e->isToughnessBreak()){
+        if(!e->isToughnessBreak()){
             //靭性削り
             e->reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
         }
@@ -490,7 +490,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx){
         
         for(auto adjacentEnemy : targetEnemies){
 
-        if(adjacentEnemy->isToughnessBreak()){
+        if(!adjacentEnemy->isToughnessBreak()){
             //靭性削り
             adjacentEnemy->reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
         }
