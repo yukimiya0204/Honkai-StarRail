@@ -25,6 +25,8 @@ private:
     float getHpBoost() const;   // 重層数に応じたHP回復量
     float getDmgBoost() const; //重層数に応じた与ダメブースト値
 
+    void applyAttackBoostBuff(Character* character, BattleContext& ctx);
+
     float AttackBoost;
     float DmgBoost;
     float HpHeal;

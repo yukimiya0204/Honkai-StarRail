@@ -35,17 +35,7 @@ float SomethingIrreplaceable::getHpBoost() const {
     return table[rank - 1];
 }
 
-void SomethingIrreplaceable::onEquip(Character* character){
-    character->status.AtkBoost += AttackBoost;
-}
-
-void SomethingIrreplaceable::onTurnStart(Character* character, BattleContext& ctx){
-    if(buffOn){
-        buffOn = false;
-    }
-}
-
-void SomethingIrreplaceable::onKill(Character* character, BattleContext& ctx){
+void SomethingIrreplaceable::applyAttackBoostBuff(Character* character, BattleContext& ctx) {
     if(!buffOn){
         buffOn = true;
         character->status.CurrentHp += character->status.Atk * HpHeal;
@@ -67,7 +57,26 @@ void SomethingIrreplaceable::onKill(Character* character, BattleContext& ctx){
         printf("[%s] 与ダメージ +%.0f%% (自ターン終了まで)\n",
         name.c_str(), getDmgBoost() * 100.0f);
     }
+}
+
+void SomethingIrreplaceable::onEquip(Character* character){
+    character->status.AtkBoost += AttackBoost;
+}
+
+void SomethingIrreplaceable::onTurnStart(Character* character, BattleContext& ctx){
+    if(buffOn){
+        buffOn = false;
+    }
+}
+
+void SomethingIrreplaceable::onKill(Character* character, BattleContext& ctx){
+    applyAttackBoostBuff(character, ctx);
+    character->status.CurrentHp += character->status.Atk * HpHeal;
+    Status_ClampHp(&(character->status));
+    
 };
 void SomethingIrreplaceable::onHit(Character* character, BattleContext& ctx){
-
+    applyAttackBoostBuff(character, ctx);
+    character->status.CurrentHp += character->status.Atk * HpHeal;
+    Status_ClampHp(&(character->status));
 };
