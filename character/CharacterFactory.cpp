@@ -20,6 +20,7 @@
 #include "../relic/RelicSet.h"
 #include "../lightcone/lightcones/hunt/InTheNight.h"
 #include "../lightcone/lightcones/erudition/NightOnTheMilkyWay.h"
+#include "../lightcone/lightcones/destruction/SomethingIrreplaceable.h"
 
 
 //////////////////////
@@ -125,6 +126,7 @@ LightCone* CharacterFactory::createLightCone(
 
     if (data.classkey == "InTheNight") lc = new InTheNight(data.rank);
     else if(data.classkey == "NightOnTheMilkyWay") lc = new NightOnTheMilkyWay(data.rank);
+    else if(data.classkey == "SomethingIrreplaceable") lc = new SomethingIrreplaceable(data.rank);
     //else if (data.name == "MomentOfVictory") lc = new MomentOfVictory(data.rank);
     else {
         printf("[CharacterFactory] 未知の光円錐: %s\n", data.name.c_str());
