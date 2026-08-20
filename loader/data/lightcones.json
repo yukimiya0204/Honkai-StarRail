@@ -1,7 +1,7 @@
 {
     "lightcones": [
         {
-            "owner"   : "Seele",
+            "owner"   : "",
             "classkey": "InTheNight",
             "name"    : "夜の帳の中で",
             "rank"    : 1,
@@ -12,7 +12,7 @@
             "_comment" : "ゼーレの餅　巡"
         },
         {
-            "owner"   : "Himeko",
+            "owner"   : "",
             "classkey": "NightOnTheMilkyWay",
             "name"    : "銀河鉄道の夜",
             "rank"    : 1,
@@ -24,8 +24,8 @@
         },
         {
             "owner"    : "",
-            "name"     : "SomethingIrreplaceable",
-            "classkey" : "",
+            "classkey" : "SomethingIrreplaceable",
+            "name"     : "かけがえないもの",
             "rank"     : 1,
             "level"   : 80,
             "Hp"   : 1164,
