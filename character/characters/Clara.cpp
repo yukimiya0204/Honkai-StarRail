@@ -86,9 +86,9 @@ void Clara::applyUltDmgMigrationBuff() {
     buff.IsChar = true;
     buff.IsSkill = true;
     buff.value = UltDmgReduceTrajectoryTable(); 
-    buff.duration = 2; // 永続
+    buff.duration = 2; 
     buff.stack = -1;
-    buff.durationType = DURATION_TYPE_FOREVER; // 永続
+    buff.durationType = DURATION_TYPE_TURN; 
     printf("[%s] ダメージ移行バフが適用されました。\n", name.c_str());
 
     removeBuffByBuffId(BUFFID_CLARA_DMG_MIGRATION_ULT);
@@ -124,9 +124,9 @@ void Clara::applyCounterAttackStackBuff() {
     buff.IsChar = true;
     buff.IsSkill = true;
     buff.value = 0.0f; 
-    buff.duration = -1; // 永続
+    buff.duration = 2; 
     buff.stack = 2; // スタック数を1に設定
-    buff.durationType = DURATION_TYPE_FOREVER; // 永続
+    buff.durationType = DURATION_TYPE_TURN; // ターン終了時に消える
     printf("[%s] 反撃スタックバフが適用されました。\n", name.c_str());
 
     removeBuffByBuffId(BUFFID_CLARA_COUNTER_STACK);
@@ -482,7 +482,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
         printf("[%s] 反撃スタックが0のため、反撃を行いました。\n", name.c_str());
         return ;
     }
-    
+
     buff.stack -= 1; // スタックを1減らす
 
     if(!e->isTargetable())
