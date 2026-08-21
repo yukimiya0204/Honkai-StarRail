@@ -30,7 +30,7 @@ Clara::Clara(){
     BasicAttackHitCount = 1;
     SkillHitCount       = 4;
 
-    UltStackCount = 0; //奥義スタック数
+    applyTalentDmgMigrationBuff();//天賦のダメージ軽減を常時適用する
 
 }
 
@@ -76,22 +76,60 @@ float Clara::GiftTrajectoryTable() const {
     return table[GiftTrajectory - 1];
 }
 
-void Clara::applyDmgMigrationBuff() {
+void Clara::applyUltDmgMigrationBuff() {
     BuffEntry buff;
     buff.sourceId = this->id;
     buff.uniqueId = -1; 
     buff.either = BUFF;
-    buff.buffId = BUFFID_CLARA_DMG_MIGRATION;
+    buff.buffId = BUFFID_CLARA_DMG_MIGRATION_ULT;
     buff.type = BUFF_DMG_MIGRATION_UP;
     buff.IsChar = true;
     buff.IsSkill = true;
     buff.value = UltDmgReduceTrajectoryTable(); 
-    buff.duration = 2;
+    buff.duration = 2; // 永続
     buff.stack = -1;
-    buff.durationType = DURATION_TYPE_TURN;
+    buff.durationType = DURATION_TYPE_FOREVER; // 永続
     printf("[%s] ダメージ移行バフが適用されました。\n", name.c_str());
 
-    removeBuffByBuffId(BUFFID_CLARA_DMG_MIGRATION);
+    removeBuffByBuffId(BUFFID_CLARA_DMG_MIGRATION_ULT);
+    addBuff(buff);
+}
+
+void Clara::applyTalentDmgMigrationBuff() {
+    BuffEntry buff;
+    buff.sourceId = this->id;
+    buff.uniqueId = -1; 
+    buff.either = BUFF;
+    buff.buffId = BUFFID_CLARA_DMG_MIGRATION_TALENT;
+    buff.type = BUFF_DMG_MIGRATION_UP;
+    buff.IsChar = true;
+    buff.IsSkill = true;
+    buff.value = 0.10f; 
+    buff.duration = -1; // 永続
+    buff.stack = -1;
+    buff.durationType = DURATION_TYPE_FOREVER; // 永続
+    printf("[%s] ダメージ移行バフが適用されました。\n", name.c_str());
+
+    removeBuffByBuffId(BUFFID_CLARA_DMG_MIGRATION_TALENT);
+    addBuff(buff);
+}
+
+void Clara::applyCounterAttackStackBuff() {
+    BuffEntry buff;
+    buff.sourceId = this->id;
+    buff.uniqueId = -1; 
+    buff.either = BUFF;
+    buff.buffId = BUFFID_CLARA_COUNTER_STACK;
+    buff.type = BUFF_DEBUFF_MAX;
+    buff.IsChar = true;
+    buff.IsSkill = true;
+    buff.value = 0.0f; 
+    buff.duration = -1; // 永続
+    buff.stack = 2; // スタック数を1に設定
+    buff.durationType = DURATION_TYPE_FOREVER; // 永続
+    printf("[%s] 反撃スタックバフが適用されました。\n", name.c_str());
+
+    removeBuffByBuffId(BUFFID_CLARA_COUNTER_STACK);
     addBuff(buff);
 }
 
@@ -114,6 +152,8 @@ void Clara::applyCounterAttackBuff(Enemy& target) {
     target.removeBuffByBuffId(DEBUFFID_CLARA_COUNTER_MARK);
     target.addBuff(buff);
 }
+
+
 
 
 void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
@@ -322,13 +362,14 @@ void Clara::useUltimate(Enemy& target, BattleContext& ctx, int select){
     std::vector<Character*> party = ctx.getParty();
     std::vector<Enemy*> enemies = ctx.getEnemies();
 
-    applyDmgMigrationBuff();
+    applyUltDmgMigrationBuff();
+    applyCounterAttackStackBuff();
     if(path == lightCone->path) lightCone->onUltimate(this, ctx);
     
-    printf("[%s] 奥義\n", name.c_str());
-    UltStackCount = 2;
 }
+    
 void Clara::onTurnStart(Enemy& target, BattleContext& ctx, int select) {
+
 }
 
 void Clara::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) {
@@ -336,14 +377,18 @@ void Clara::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int sele
 
 void Clara::onTakeDamaged(Enemy& target, BattleContext& ctx, int select){
 
-    if(UltStackCount > 0)
-    {
-        useCounterAttackByStack(target, ctx);
+
+    for(BuffEntry& buff : buffs){
+        if(buff.buffId == BUFFID_CLARA_COUNTER_STACK && buff.stack > 0){
+            useCounterAttackByStack(target, ctx, buff);
+            return ;
+        }
     }
-    else if(UltStackCount == 0)
+
     {
         useCounterAttack(target, ctx);
         printf("[%s] 反撃スタックが0になったため、反撃を行いました。\n", name.c_str());
+        return ;
     }
 }
 
@@ -428,15 +473,21 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx){
         
 
 
-void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx){
+void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry& buff){
     Damage d;
     printf("[%s] 反撃（スタック）\n", name.c_str());
     gainEP(10.0f);
     Enemy* e = &target;
+    if(buff.stack <= 0){
+        printf("[%s] 反撃スタックが0のため、反撃を行いました。\n", name.c_str());
+        return ;
+    }
+    
+    buff.stack -= 1; // スタックを1減らす
 
     if(!e->isTargetable())
     {
-         printf("[%d] cannot attack\n", e->isTargetable());
+        printf("[%d] cannot attack\n", e->isTargetable());
         BattleLog::addDamage(this->name, e->name, 0, false,
             e->status.MaxHp, e->status.CurrentHp, e->status.MaxToughness,
             e->status.Toughness, status.MaxEP, status.CurrentEP, "counter");
@@ -484,16 +535,21 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx){
         std::vector<Enemy*> targetEnemies = ctx.getAdjacentTargets(e, ctx, targetIndex);
         dmg *= 0.5f; // 隣接する敵へのダメージは半分にする
 
-        if(!targetEnemies.empty()){
-            printf("[%s] 隣接する敵にも反撃（スタック）\n", name.c_str());
-        }
+
         
         for(auto adjacentEnemy : targetEnemies){
+            if(!adjacentEnemy->isTargetable())
+            {
+                BattleLog::addDamage(this->name, adjacentEnemy->name, 0, false,
+                    adjacentEnemy->status.MaxHp, adjacentEnemy->status.CurrentHp, adjacentEnemy->status.MaxToughness,
+                    adjacentEnemy->status.Toughness, status.MaxEP, status.CurrentEP, "counter");
+                    continue;
+            }
 
-        if(!adjacentEnemy->isToughnessBreak()){
-            //靭性削り
-            adjacentEnemy->reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
-        }
+            if(!adjacentEnemy->isToughnessBreak()){
+                //靭性削り
+                adjacentEnemy->reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
+            }
 
             BattleLog::addDamage(this->name, adjacentEnemy->name, static_cast<int>(dmg), isCrit,
                 adjacentEnemy->status.MaxHp, math.sub(adjacentEnemy->status.CurrentHp, static_cast<int>(dmg)), adjacentEnemy->status.MaxToughness,
@@ -502,7 +558,6 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx){
         }
     }
 
-    UltStackCount--;
 }
 
 

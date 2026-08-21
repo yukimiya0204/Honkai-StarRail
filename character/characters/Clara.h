@@ -32,9 +32,10 @@ class Clara : public Character{
 
         void applyUltDmgMigrationBuff();
         void applyTalentDmgMigrationBuff();
+        void applyCounterAttackStackBuff();
         void applyCounterAttackBuff(Enemy& target);
         void useCounterAttack(Enemy& target, BattleContext& ctx);
-        void useCounterAttackByStack(Enemy& target, BattleContext& ctx);
+        void useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry& buff);
         
 
     int BasicTrajectory;
@@ -49,9 +50,5 @@ class Clara : public Character{
 
     int BasicAttackHitCount;
     int SkillHitCount;
-
-    int UltStackCount; //奥義スタック数
-        
-        
-        
+       
 };
