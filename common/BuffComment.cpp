@@ -15,6 +15,9 @@ std::string commentedBuff(BuffEntry& buff){
     case BUFFID_CLARA_DMG_MIGRATION_TALENT:
         oss << "庇護: 受けるダメージ-" << buff.value * 100 << "%。";
         break;
+    case BUFFID_CLARA_COUNTER_STACK:
+        oss << "強化反撃: 自身以外の味方が攻撃を受けてもカウンターを行い、カウンターのダメージ倍率がアップする。残り" << buff.stack << "回。" << "残り" << buff.duration << "ターン";
+        break;
     case DEBUFFID_CLARA_COUNTER_MARK:
         oss << "クラーラのカウンターマーク" ;
         break;
@@ -53,7 +56,7 @@ std::string commentedBuff(BuffEntry& buff){
         break;
     //光円錐
     case BUFFID_SOMETHINGIRREPLACEABLE_DMG_UP:
-        oss << "ダメージアップ: 与ダメージ+" << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
+        oss << "クラーラ餅: 与ダメージ+" << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
         break;
     default:
         break;
