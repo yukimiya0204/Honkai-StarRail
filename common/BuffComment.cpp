@@ -9,8 +9,11 @@ std::string commentedBuff(BuffEntry& buff){
     switch (buff.buffId)
     {//キャラクターのバフ・デバフ
         //クラーラ
-    case BUFFID_CLARA_DMG_MIGRATION:
-        oss << "ダメージ軽減: 与ダメージの" << buff.value * 100 << "を軽減する。残り" << buff.duration << "ターン";
+    case BUFFID_CLARA_DMG_MIGRATION_ULT:
+        oss << "命令じゃなくて約束: 受けるダメージが" << buff.value * 100 << "%ダウン。残り" << buff.duration << "ターン";
+        break;
+    case BUFFID_CLARA_DMG_MIGRATION_TALENT:
+        oss << "庇護: 受けるダメージ-" << buff.value * 100 << "%。";
         break;
     case DEBUFFID_CLARA_COUNTER_MARK:
         oss << "クラーラのカウンターマーク" ;
@@ -50,6 +53,7 @@ std::string commentedBuff(BuffEntry& buff){
         break;
     //光円錐
     case BUFFID_SOMETHINGIRREPLACEABLE_DMG_UP:
+        oss << "ダメージアップ: 与ダメージ+" << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
         break;
     default:
         break;
