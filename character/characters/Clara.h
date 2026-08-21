@@ -44,6 +44,7 @@ class Clara : public Character{
     int UltDmgReduceTrajectory;
     int UltSvargTrajectory;
     int GiftTrajectory;
+    float CounterAttackDamageMultiplier; // 反撃ダメージ倍率 この倍率は一定であり、軌跡の3である。
     //秘技
     bool SecretTrajectory;
 

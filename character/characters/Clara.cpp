@@ -27,10 +27,15 @@ Clara::Clara(){
     GiftTrajectory = 10;//1~ 12
     SecretTrajectory = false;//bool型
 
+    CounterAttackDamageMultiplier = 0.30f; // 反撃ダメージ倍率 この倍率は一定であり、軌跡の3である。
+
     BasicAttackHitCount = 1;
     SkillHitCount       = 4;
 
     applyTalentDmgMigrationBuff();//天賦のダメージ軽減を常時適用する
+    for(auto buff : buffs){
+        printf("[%s] バフID: %d, タイプ: %d, 値: %.2f, 残りターン: %d\n", name.c_str(), buff.buffId, buff.type, buff.value, buff.duration);
+    }
 
 }
 
