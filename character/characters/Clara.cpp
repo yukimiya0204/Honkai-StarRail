@@ -27,16 +27,20 @@ Clara::Clara(){
     GiftTrajectory = 10;//1~ 12
     SecretTrajectory = false;//bool型
 
-    CounterAttackDamageMultiplier = 0.30f; // 反撃ダメージ倍率 この倍率は一定であり、軌跡の3である。
+    CounterAttackDamageMultiplier = 0.0f; 
 
     BasicAttackHitCount = 1;
     SkillHitCount       = 4;
 
     applyTalentDmgMigrationBuff();//天賦のダメージ軽減を常時適用する
+    applyAdditional3Buff();//追加能力３を常時適用する
     for(auto buff : buffs){
         printf("[%s] バフID: %d, タイプ: %d, 値: %.2f, 残りターン: %d\n", name.c_str(), buff.buffId, buff.type, buff.value, buff.duration);
     }
 
+    if(isBuffActive(BUFFID_CLARA_ADDITIONAL3)){
+        CounterAttackDamageMultiplier = 0.30f; // 反撃ダメージ倍率　追加能力の3である。
+    }
 }
 
 Clara::~Clara(){
@@ -148,14 +152,33 @@ void Clara::applyCounterAttackBuff(Enemy& target) {
     buff.IsChar = true;
     buff.IsSkill = true;
     buff.value = 0.0f; 
-    buff.duration = -1; // 2ターン持続
-    buff.stack = -1; // スタックなし
+    buff.duration = -1; 
+    buff.stack = -1; 
     buff.durationType = DURATION_TYPE_FOREVER; // 永続
 
     printf("[%s] 反撃バフが適用されました。\n", name.c_str());
 
     target.removeBuffByBuffId(DEBUFFID_CLARA_COUNTER_MARK);
     target.addBuff(buff);
+}
+
+void Clara::applyAdditional3Buff() {
+    BuffEntry buff;
+    buff.sourceId = this->id;
+    buff.uniqueId = -1; 
+    buff.either = BUFF;
+    buff.buffId = BUFFID_CLARA_ADDITIONAL3;
+    buff.type = BUFF_DEBUFF_MAX;
+    buff.IsChar = true;
+    buff.IsSkill = true;
+    buff.value = 0.30f; 
+    buff.duration = -1; 
+    buff.stack = -1; 
+    buff.durationType = DURATION_TYPE_FOREVER; // 永続
+    printf("[%s] 追加3バフが適用されました。\n", name.c_str());
+
+    removeBuffByBuffId(BUFFID_CLARA_ADDITIONAL3);
+    addBuff(buff);
 }
 
 
@@ -383,12 +406,12 @@ void Clara::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int sele
 void Clara::onTakeDamaged(Enemy& target, BattleContext& ctx, int select){
 
 
-    for(BuffEntry& buff : buffs){
-        if(buff.buffId == BUFFID_CLARA_COUNTER_STACK && buff.stack > 0){
-            useCounterAttackByStack(target, ctx, buff);
-            return ;
-        }
+
+    if(isBuffActive(BUFFID_CLARA_COUNTER_STACK) && hasBuffStack(BUFFID_CLARA_COUNTER_STACK)){
+        useCounterAttackByStack(target, ctx, getBuff(BUFFID_CLARA_COUNTER_STACK));
+        return ;
     }
+     
 
     {
         useCounterAttack(target, ctx);

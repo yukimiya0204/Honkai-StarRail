@@ -588,6 +588,34 @@ void Character::tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff){
     
 }
 
+
+bool Character::isBuffActive(BuffId buffid) const {
+    for(const auto& buff : buffs){
+        if(buff.buffId == buffid){
+            return true;
+        }
+    }
+    return false;
+}
+
+bool Character::hasBuffStack(BuffId buffid)const {  
+    for(const auto& buff : buffs){
+        if(buff.buffId == buffid && buff.stack > 0){
+            return true;
+        }
+    }
+    return false;
+}
+
+BuffEntry& Character::getBuff(BuffId buffid) {
+    for(auto& buff : buffs){
+        if(buff.buffId == buffid){
+            return buff;
+        }
+    }
+    throw std::runtime_error("Buff not found");
+}
+
 void Character::equipLightCone(LightCone* lc){
     if(lightCone != nullptr){
         printf("[%s]%sを外す", name.c_str(), lightCone->name.c_str());

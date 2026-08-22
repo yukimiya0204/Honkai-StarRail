@@ -34,6 +34,7 @@ class Clara : public Character{
         void applyTalentDmgMigrationBuff();
         void applyCounterAttackStackBuff();
         void applyCounterAttackBuff(Enemy& target);
+        void applyAdditional3Buff();
         void useCounterAttack(Enemy& target, BattleContext& ctx);
         void useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry& buff);
         
@@ -44,7 +45,7 @@ class Clara : public Character{
     int UltDmgReduceTrajectory;
     int UltSvargTrajectory;
     int GiftTrajectory;
-    float CounterAttackDamageMultiplier; // 反撃ダメージ倍率 この倍率は一定であり、軌跡の3である。
+    float CounterAttackDamageMultiplier; // 反撃ダメージ倍率 この倍率は一定であり、追加能力の3である。
     //秘技
     bool SecretTrajectory;
 

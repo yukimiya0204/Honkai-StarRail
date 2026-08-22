@@ -59,7 +59,10 @@ public:
     void tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff) ;
     bool isFrozen()      const;
     bool isImprisoned()  const;
-    
+    //バフ・デバフの有効判定
+    bool isBuffActive(BuffId buffid) const;
+    bool hasBuffStack(BuffId buffid) const;
+    BuffEntry& getBuff(BuffId buffid);
     // Character.h
     //void removeBuffByTypeAndSource(BuffType type, Unit_ID sourceId);
     void removeBuffByBuffId(BuffId buffid);
