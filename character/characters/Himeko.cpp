@@ -195,7 +195,8 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
     if(path == lightCone->path) lightCone->onBasicAttack(this, ctx);
     Damage d;
     printf("[%s] 通常攻撃\n", name.c_str());
-    printf("[target Level] : %d [Level] : %d\n", target.status.Level, status.Level);
+    //通常攻撃でエネルギーを回復
+    gainEP(20.0f);
 
     // ===== 昇格6：HP80%以上なら会心率+15% =====
     applyAdditional3Boost();
@@ -236,16 +237,23 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
         d.BreakMulti_calc(target.status.Toughness),
         &target.getStatus()
     );
+
     BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit,
         target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
         target.status.Toughness, target.status.MaxEP, target.status.CurrentEP, "basic");
 
     dmg_total += dmg;
-}
+    }
+
+    if(!target.isToughnessBreak()){
+        //靭性削り
+        target.reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
+    }
+    
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false,
         target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
         target.status.Toughness, target.status.MaxEP, target.status.CurrentEP, "basic_total");
-    target.takeDamage((int)dmg_total, ELEMENT_FIRE, this->id, 10.0f, "basic", ctx);
+    target.takeDamage((int)dmg_total, ELEMENT_FIRE, this->id, "basic", ctx);
     
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
@@ -268,9 +276,6 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
         }
     }
 
-
-    //通常攻撃でエネルギーを回復
-    gainEP(20.0f);
 
     //敵が弱点撃破されていたら炎核スタックを積む
     if(target.isToughnessBreak()){
@@ -302,6 +307,8 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select){
     printf("[%s] スキル:灼熱の波動\n", name.c_str());
 
     Damage d;
+    //エネルギー回復
+    gainEP(30.0f);
     std::vector<Enemy*> targets = ctx.getAdjacentTargets(&target, ctx, select);
     //スキルダメージ(全体攻撃)
     //全体攻撃はBattleManagerからenemyリストを渡す設計に
@@ -364,10 +371,14 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select){
         dmg_total += dmg;   
 
     }
+    if(!target.isToughnessBreak()){
+        //靭性削り
+        target.reduceToughness(20.0f, ELEMENT_PHYSICAL, id);
+    }
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false,
         target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
         target.status.Toughness, target.status.MaxEP, target.status.CurrentEP, "skill_total");
-    target.takeDamage((int)dmg_total, ELEMENT_FIRE, this->id, 20.0f, "skill", ctx);
+    target.takeDamage((int)dmg_total, ELEMENT_FIRE, this->id, "skill", ctx);
     
 
     status.Skill_DMG_Boost -= dmgBoostAdd;
@@ -434,11 +445,16 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select){
             t->status.Toughness, t->status.MaxEP, t->status.CurrentEP, "skill");
         dmg_total += dmg;
         
-    }
+        }
+
+        if(t->isToughnessBreak()){
+            //靭性削り
+            t->reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
+        }
         BattleLog::addDamage(this->name, t->name, (int)dmg_total, false,
             t->status.CurrentHp, t->status.MaxHp, t->status.MaxToughness,
             t->status.Toughness, t->status.MaxEP, t->status.CurrentEP, "skill_total");
-        t->takeDamage((int)dmg_total, ELEMENT_FIRE, this->id, 10.0f, "skill", ctx);
+        t->takeDamage((int)dmg_total, ELEMENT_FIRE, this->id,  "skill", ctx);
         
         status.Skill_DMG_Boost -= dmgBoostAdd;
 
@@ -467,8 +483,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select){
     }
     
 
-    //エネルギー回復
-    gainEP(30.0f);
+
 }
 
 void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select){
@@ -479,14 +494,16 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select){
 
     printf("[%s] 奥義：終末の業火\n", name.c_str());
     Damage d;
-    //エネルギー消費
+    consumeEP();
+    //エネルギー回復
+    gainEP(5.0f);
    
     // ===== 昇格6：HP80%以上なら会心率+15% =====
     applyAdditional3Boost();
     printf("[%s 会心率] : %.2f\n", name.c_str(), status.CritRate);
     
 
-    consumeEP();
+ 
 
     for(auto& e : enemies){
     srand((unsigned int) time(NULL));
@@ -513,10 +530,15 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select){
         d.BreakMulti_calc(e->status.Toughness),
         &e->getStatus()
     );
+
+    if(!e->isToughnessBreak()){
+        //靭性削り
+        e->reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
+    }
     BattleLog::addDamage(this->name, e->name, (int)dmg, isCrit,
         e->status.CurrentHp, e->status.MaxHp, e->status.MaxToughness,
         e->status.Toughness, e->status.MaxEP, e->status.CurrentEP, "ult");
-    e->takeDamage((int)dmg, ELEMENT_FIRE, this->id, 20.0f, "ult", ctx);
+    e->takeDamage((int)dmg, ELEMENT_FIRE, this->id, "ult", ctx);
     
 
     for(int i = 0; i < party.size(); i++){
@@ -552,8 +574,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select){
     if(canFollowUp){
         triggerFollowUp(target, ctx, select);
     }
-    //エネルギー回復
-    gainEP(5.0f);
+
 
 }
 
@@ -562,14 +583,15 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select){
 
     Damage d;
     printf("[%s] 追撃発動！\n", name.c_str());
-
+    
+    gainEP(10.0f);
      // ===== 昇格6：HP80%以上なら会心率+15% =====
     applyAdditional3Boost();
     printf("[%s 会心率] : %.2f\n", name.c_str(), status.CritRate);
 
     float dmg_total =0;
 
-     for(int i = 0; i < TriggerFollowHitCount; i++){
+    for(int i = 0; i < TriggerFollowHitCount; i++){
             float TriggerFollowTrajectry = 0.0f;
             switch(i){ //SkillTrajectoryTableを追加攻撃用のテーブルに変更する
                 case 0: {TriggerFollowTrajectry = GiftTrajectoryTable() * 0.20f;  printf("TriggerFollowTrajectry%.3f\n", TriggerFollowTrajectry); break;}
@@ -607,10 +629,15 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select){
         target.status.Toughness, target.status.MaxEP, target.status.CurrentEP, "Himeko_additional");
     dmg_total += dmg;
     }
+
+    if(!target.isToughnessBreak()){
+        //靭性削り
+        target.reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
+    }
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false,
         target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
         target.status.Toughness, target.status.MaxEP, target.status.CurrentEP, "Himeko_additional");
-    target.takeDamage((int)dmg_total, ELEMENT_FIRE, this->id, 10.0f, "additional", ctx);
+    target.takeDamage((int)dmg_total, ELEMENT_FIRE, this->id, "additional", ctx);
     
 
     for(int i = 0; i < party.size(); i++){
@@ -625,8 +652,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select){
     //フラグをリセット
     canFollowUp = false;
 
-    //追撃でもエネルギー回復
-    gainEP(10.0f);
+
 }
 
 void Himeko::onTurnStart(Enemy& target, BattleContext& ctx, int select) {

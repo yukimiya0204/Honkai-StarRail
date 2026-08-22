@@ -235,7 +235,7 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
 
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
-
+    /*
     if(isAdditionalTurn){
         printf("true\n");
     }
@@ -243,12 +243,13 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
     if(isAdditionalTurn){
         printf("true\n");
     }
-    
+    */
 
     if(canFollowUp && !isAdditionalTurn) {
         canFollowUp =false; //追加攻撃フラグリセット
         printf("canFollowUp を false にしました。\n");        
     }
+        
 
 
     if(path == lightCone->path) lightCone->onBasicAttack(this, ctx);
@@ -256,48 +257,53 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
     
     Damage d;
     printf("[%s] 通常攻撃\n", name.c_str());
-    printf("[target Level] : %d [Level] : %d\n", target.status.Level, status.Level);
+    //通常攻撃でエネルギーを回復
+    gainEP(20.0f);
 
     float dmg_total = 0.0f;
     
     for(int i = 0; i < BasicAttackHitCount; i++){
-    float basicTrajectry = 0.0f;
-    switch(i){
-        case 0: {basicTrajectry = BasicTrajectoryTable() * 0.30f;  printf("basicTrajectry0%.3f\n", basicTrajectry); break;}
-        case 1: {basicTrajectry = BasicTrajectoryTable() * 0.70f;  printf("basicTrajectry0%.3f\n", basicTrajectry); break;}
-        default: break;
-    }
-    srand((unsigned int) time(NULL));
-    float roll = (float)rand()/(float)RAND_MAX;
-    bool isCrit = false;
+        float basicTrajectry = 0.0f;
+        switch(i){
+            case 0: {basicTrajectry = BasicTrajectoryTable() * 0.30f;  printf("basicTrajectry0%.3f\n", basicTrajectry); break;}
+            case 1: {basicTrajectry = BasicTrajectoryTable() * 0.70f;  printf("basicTrajectry0%.3f\n", basicTrajectry); break;}
+            default: break;
+        }
+        srand((unsigned int) time(NULL));
+        float roll = (float)rand()/(float)RAND_MAX;
+        bool isCrit = false;
 
-    if(roll < status.CritRate){
-        printf("会心！！\n");
-        isCrit = true;    
+        if(roll < status.CritRate){
+            printf("会心！！\n");
+            isCrit = true;    
+        }
+        //ダメージ計算
+        float dmg = d.Damage_calc(
+            d.BaseDmg_calc(status.RealAtk, basicTrajectry, 0),
+            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),//
+            d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Basic_DMG_Boost),
+            d.WeakMultiplier(status.Weaken),
+            d.DamageCalc_defMultiplier(target.status.Level,//
+            status.Level, target.status.Def, 0.0f, status.def_Ignore),
+            d.AttributeRes_calc(target.status.Fire_RES, status.Fire_RES_PEN),
+            d.DMGTaken_calc(status.Fire_DMG_Taken, status.Basic_DMG_Taken),//
+            d.DMG_Mitigation_Multiplier(target.buffs),
+            d.BreakMulti_calc(target.status.Toughness),
+            &target.getStatus()
+        );
+        BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit,
+            target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
+            target.status.Toughness, target.status.MaxEP, target.status.CurrentEP, "basic");
+        dmg_total += dmg;
     }
-    //ダメージ計算
-    float dmg = d.Damage_calc(
-        d.BaseDmg_calc(status.RealAtk, basicTrajectry, 0),
-        d.DamageCalc_critMultiplier(isCrit, status.CritDmg),//
-        d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Basic_DMG_Boost),
-        d.WeakMultiplier(status.Weaken),
-        d.DamageCalc_defMultiplier(target.status.Level,//
-        status.Level, target.status.Def, 0.0f, status.def_Ignore),
-        d.AttributeRes_calc(target.status.Fire_RES, status.Fire_RES_PEN),
-        d.DMGTaken_calc(status.Fire_DMG_Taken, status.Basic_DMG_Taken),//
-        d.DMG_Mitigation_Multiplier(target.buffs),
-        d.BreakMulti_calc(target.status.Toughness),
-        &target.getStatus()
-    );
-    BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit,
-        target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
-        target.status.Toughness, target.status.MaxEP, target.status.CurrentEP, "basic");
-    dmg_total += dmg;
-}
+    if(!target.isToughnessBreak()){
+        //靭性削り
+        target.reduceToughness(10.0f, ELEMENT_QUANTUM, id);
+    }
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false,
         target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
         target.status.Toughness, target.status.MaxEP, target.status.CurrentEP, "basic_total");
-    target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, this->id, 10.0f, "basic", ctx);
+    target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, this->id, "basic", ctx);
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
     if(target.isToughnessBreak()){
@@ -312,8 +318,7 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
     }
     //=========================================================
 
-    //通常攻撃でエネルギーを回復
-    gainEP(20.0f);
+
 
 
    if(!target.isAlive()){  
@@ -342,7 +347,7 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
 void Seele::useSkill(Enemy& target, BattleContext& ctx, int select){
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
-
+/*
     if(isAdditionalTurn){
         printf("true\n");
     }
@@ -351,7 +356,7 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select){
         printf("true\n");
     }
     
-
+*/
     if(canFollowUp && !isAdditionalTurn) {
         canFollowUp =false; //追加攻撃フラグリセット
         printf("canFollowUp を false にしました。\n");        
@@ -364,9 +369,9 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select){
     addSpeedBoostBySkill();
 
     Damage d;
+    //エネルギー回復
+    gainEP(30.0f);
     
-    //スキルダメージ
-
     float dmg_total =0;
 
     for(int i = 0; i < SkillkHitCount; i++){
@@ -387,29 +392,33 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select){
             isCrit = true;    
         }
     
-    float dmg = d.Damage_calc(
-        d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
-        d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-        d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
-        d.WeakMultiplier(status.Weaken),
-        d.DamageCalc_defMultiplier(target.status.Level,
-        status.Level,  target.status.Def, 0.0f, status.def_Ignore),
-        d.AttributeRes_calc(target.status.Fire_RES, status.Fire_RES_PEN),
-        d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
-        d.DMG_Mitigation_Multiplier(buffs),
-        d.BreakMulti_calc(target.status.Toughness),
-        &target.getStatus()
-    );
-    BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit,
-        target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
-        target.status.Toughness, target.status.MaxEP, target.status.CurrentEP, "skill");
-    dmg_total += dmg;
-        
+        float dmg = d.Damage_calc(
+            d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
+            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
+            d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
+            d.WeakMultiplier(status.Weaken),
+            d.DamageCalc_defMultiplier(target.status.Level,
+            status.Level,  target.status.Def, 0.0f, status.def_Ignore),
+            d.AttributeRes_calc(target.status.Fire_RES, status.Fire_RES_PEN),
+            d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
+            d.DMG_Mitigation_Multiplier(buffs),
+            d.BreakMulti_calc(target.status.Toughness),
+            &target.getStatus()
+        );
+        BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit,
+            target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
+            target.status.Toughness, target.status.MaxEP, target.status.CurrentEP, "skill");
+        dmg_total += dmg;   
+    }
+
+    if(!target.isToughnessBreak()){
+        //靭性削り
+        target.reduceToughness(20.0f, ELEMENT_QUANTUM, id);
     }
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false,
         target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
         target.status.Toughness, target.status.MaxEP, target.status.CurrentEP, "skill_total");
-    target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, this->id, 20.0f, "skill", ctx);
+    target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, this->id, "skill", ctx);
     
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
@@ -425,8 +434,7 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select){
     }
     //=========================================================
 
-    //エネルギー回復
-    gainEP(30.0f);
+
 
     if(path == lightCone->path) lightCone->onSkillEnd(this, ctx);
 
@@ -534,10 +542,8 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select){
 
     
     Damage d;
-    
-    //スキルダメージ(単体攻撃)
-    //全体攻撃はBattleManagerからenemyリストを渡す設計に
-    //変更することもできる
+    //エネルギー回復
+    gainEP(30.0f);
 
     float dmg_total =0;
 
@@ -559,29 +565,34 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select){
             isCrit = true;    
         }
     
-    float dmg = d.Damage_calc(
-        d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
-        d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-        d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
-        d.WeakMultiplier(status.Weaken),
-        d.DamageCalc_defMultiplier(target.status.Level,
-        status.Level,  target.status.Def, 0.0f, status.def_Ignore),
-        d.AttributeRes_calc(target.status.Fire_RES, status.Fire_RES_PEN),
-        d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
-        d.DMG_Mitigation_Multiplier(buffs),
-        d.BreakMulti_calc(target.status.Toughness),
-        &target.getStatus()
-    );
-    BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit,
-        target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
-        target.status.Toughness, target.status.MaxEP, target.status.CurrentEP, "skill");
-    dmg_total +=dmg;
-    
+        float dmg = d.Damage_calc(
+            d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
+            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
+            d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
+            d.WeakMultiplier(status.Weaken),
+            d.DamageCalc_defMultiplier(target.status.Level,
+            status.Level,  target.status.Def, 0.0f, status.def_Ignore),
+            d.AttributeRes_calc(target.status.Fire_RES, status.Fire_RES_PEN),
+            d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
+            d.DMG_Mitigation_Multiplier(buffs),
+            d.BreakMulti_calc(target.status.Toughness),
+            &target.getStatus()
+        );
+        BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit,
+            target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
+            target.status.Toughness, target.status.MaxEP, target.status.CurrentEP, "skill");
+        dmg_total +=dmg;
     }
+
+    if(!target.isToughnessBreak()){
+        //靭性削り
+        target.reduceToughness(20.0f, ELEMENT_QUANTUM, id);
+    }
+
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false,
         target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
         target.status.Toughness, target.status.MaxEP, target.status.CurrentEP, "skill_total");
-    target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, this->id, 20.0f, "skill", ctx);
+    target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, this->id, "skill", ctx);
     
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
@@ -626,10 +637,8 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select){
     if(path == lightCone->path) lightCone->onSkill(this, ctx);
 
     Damage d;
-    
-    //スキルダメージ(単体攻撃)
-    //全体攻撃はBattleManagerからenemyリストを渡す設計に
-    //変更することもできる
+    //エネルギー回復
+    gainEP(30.0f);
 
     float dmg_total =0;
 
@@ -651,29 +660,34 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select){
             isCrit = true;    
         }
     
-    float dmg = d.Damage_calc(
-        d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
-        d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-        d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
-        d.WeakMultiplier(status.Weaken),
-        d.DamageCalc_defMultiplier(target.status.Level,
-        status.Level,  target.status.Def, 0.0f, status.def_Ignore),
-        d.AttributeRes_calc(target.status.Fire_RES, status.Fire_RES_PEN),
-        d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
-        d.DMG_Mitigation_Multiplier(buffs),
-        d.BreakMulti_calc(target.status.Toughness),
-        &target.getStatus()
-    );
-    BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit,
-        target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
-        target.status.Toughness, target.status.MaxEP, target.status.CurrentEP, "skill");
-    dmg_total += dmg;
-    
+        float dmg = d.Damage_calc(
+            d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
+            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
+            d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
+            d.WeakMultiplier(status.Weaken),
+            d.DamageCalc_defMultiplier(target.status.Level,
+            status.Level,  target.status.Def, 0.0f, status.def_Ignore),
+            d.AttributeRes_calc(target.status.Fire_RES, status.Fire_RES_PEN),
+            d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
+            d.DMG_Mitigation_Multiplier(buffs),
+            d.BreakMulti_calc(target.status.Toughness),
+            &target.getStatus()
+        );
+        BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit,
+            target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
+            target.status.Toughness, target.status.MaxEP, target.status.CurrentEP, "skill");
+        dmg_total += dmg;
+        
+    }
+
+    if(!target.isToughnessBreak()){
+        //靭性削り
+        target.reduceToughness(10.0f, ELEMENT_QUANTUM, id);
     }
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false,
         target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
         target.status.Toughness, target.status.MaxEP, target.status.CurrentEP, "skill_total");
-    target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, this->id, 20.0f, "skill", ctx);
+    target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, this->id, "skill", ctx);
 
     if(path == lightCone->path) lightCone->onSkillEnd(this, ctx);
     
@@ -688,8 +702,7 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select){
         }
     }
     //=========================================================
-    //エネルギー回復
-    gainEP(30.0f);
+
     if(path == lightCone->path) lightCone->onSkillEnd(this, ctx);
 
     if(!target.isAlive()){
@@ -723,8 +736,10 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select){
     printf("[%s] 奥義：乱れ蝶\n", name.c_str());
     Damage d;
     //エネルギー消費
-
     consumeEP();
+    //エネルギー回復
+    gainEP(5.0f);
+
     srand((unsigned int) time(NULL));
     float roll = (float)rand()/(float)RAND_MAX;
     bool isCrit = false;
@@ -749,10 +764,14 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select){
         &target.getStatus()
     );
 
+    if(!target.isToughnessBreak()){
+        //靭性削り
+        target.reduceToughness(30.0f, ELEMENT_QUANTUM, id);
+    }
     BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit,
         target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
         target.status.Toughness, target.status.MaxEP, target.status.CurrentEP, "ult");
-    target.takeDamage(dmg, ELEMENT_QUANTUM, this->id, 30.0f, "ult", ctx);
+    target.takeDamage(dmg, ELEMENT_QUANTUM, this->id, "ult", ctx);
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
     if(target.isToughnessBreak()){
@@ -765,8 +784,6 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select){
     }
     //=========================================================
 
-    //エネルギー回復
-    gainEP(5.0f);
     if(path == lightCone->path) lightCone->onUltimateEnd(this, ctx);
 
     if(!target.isAlive()){
