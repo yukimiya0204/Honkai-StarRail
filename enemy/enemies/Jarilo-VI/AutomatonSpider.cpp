@@ -55,8 +55,13 @@ void AutomatonSpider::Ram_Act(BattleContext& ctx){
     std::vector<Enemy*>& enemies = ctx.getEnemies();
 
     Damage d;
-    srand((unsigned int) time(NULL));
-    int idx = rand() % party.size();
+    int idx;
+    do{
+         // ランダムなキャラを攻撃
+        srand((unsigned int) time(NULL));
+        idx = rand() % party.size();
+    }while(party[idx]->isAlive() == false);
+   
     Character* target = party[idx];
 
     printf("[%s] %s に攻撃！\n",
@@ -98,8 +103,12 @@ void AutomatonSpider::SelfExplotionModule_Act(BattleContext& ctx){
     BattleSimulator& sim = ctx.getBattleSimulator();
     
     Damage d;
-    srand((unsigned int) time(NULL));
-    int idx = rand() % party.size();
+    int idx;
+    do{
+         // ランダムなキャラを攻撃
+        srand((unsigned int) time(NULL));
+        idx = rand() % party.size();
+    }while(party[idx]->isAlive() == false);
     printf("[SelfExplotionModule_Act] select = %d\n", idx);
     Character* target = party[idx];
     std::vector<Character*> targets = ctx.getAdjacentCharacters(target, ctx, idx);

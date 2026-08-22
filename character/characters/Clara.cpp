@@ -234,7 +234,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
             target.status.MaxHp,  math.sub(target.status.CurrentHp, dmg), target.status.MaxToughness,
             target.status.Toughness, status.MaxEP, status.CurrentEP, "basic_total");
         
-        target.takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 10.0f, "basic", ctx);
+        target.takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, "basic", ctx);
     }
        
     
@@ -267,7 +267,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select){
     // Implementation of Clara's skill
     Damage d;
     printf("[%s] スキル\n", name.c_str());
-    gainEP(20.0f);
+    gainEP(30.0f);
     float dmg_total = 0.0f;
 
     for(auto e : enemies){
@@ -316,9 +316,9 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select){
             }
             BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg_total), false,
                 e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_total)), e->status.MaxToughness,
-                e->status.Toughness, status.MaxEP, math.add(status.CurrentEP, 20.0f), "skill_total");
+                e->status.Toughness, status.MaxEP, status.CurrentEP, "skill_total");
 
-            e->takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id, 10.0f, "skill", ctx);
+            e->takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id, "skill", ctx);
         
             
             
@@ -357,7 +357,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select){
                 BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg_total), false,
                     e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_total)), e->status.MaxToughness,
                     e->status.Toughness, status.MaxEP, status.CurrentEP, "skill_total");
-                e->takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id, 10.0f, "skill", ctx);
+                e->takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id, "skill", ctx);
                 
                 
                 if(buff->buffId == DEBUFFID_CLARA_COUNTER_MARK){
@@ -389,6 +389,8 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select){
 void Clara::useUltimate(Enemy& target, BattleContext& ctx, int select){
     std::vector<Character*> party = ctx.getParty();
     std::vector<Enemy*> enemies = ctx.getEnemies();
+    consumeEP();
+    gainEP(5.0f);
 
     applyUltDmgMigrationBuff();
     applyCounterAttackStackBuff();
@@ -494,7 +496,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx){
             e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg)), e->status.MaxToughness,
             e->status.Toughness, status.MaxEP, status.CurrentEP, "counter");
        
-        e->takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 5.0f, "counter", ctx);
+        e->takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id,  "counter", ctx);
     }
 }
         
@@ -504,8 +506,9 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx){
 void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry& buff){
     Damage d;
     printf("[%s] 反撃（スタック）\n", name.c_str());
-    gainEP(10.0f);
+    gainEP(5.0f);
     Enemy* e = &target;
+    //ガード
     if(buff.stack <= 0){
         printf("[%s] 反撃スタックが0のため、反撃を行いました。\n", name.c_str());
         return ;
@@ -557,7 +560,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
         BattleLog::addDamage(this->name, e->name, static_cast<int>(dmg), isCrit,
             e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg)), e->status.MaxToughness,
             e->status.Toughness, status.MaxEP, status.CurrentEP, "counter");
-        e->takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 10.0f, "counter", ctx);
+        e->takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id,  "counter", ctx);
 
         int targetIndex = ctx.getEnemyIndex(e);
         std::vector<Enemy*> targetEnemies = ctx.getAdjacentTargets(e, ctx, targetIndex);
@@ -582,7 +585,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
             BattleLog::addDamage(this->name, adjacentEnemy->name, static_cast<int>(dmg), isCrit,
                 adjacentEnemy->status.MaxHp, math.sub(adjacentEnemy->status.CurrentHp, static_cast<int>(dmg)), adjacentEnemy->status.MaxToughness,
                 adjacentEnemy->status.Toughness, status.MaxEP, status.CurrentEP, "counter");
-            adjacentEnemy->takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, 0.0f, "counter", ctx);
+            adjacentEnemy->takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id,  "counter", ctx);
         }
     }
 

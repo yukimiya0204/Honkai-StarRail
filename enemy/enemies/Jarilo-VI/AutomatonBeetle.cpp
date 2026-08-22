@@ -35,9 +35,13 @@ void AutomatonBeetle::act(BattleContext& ctx) {
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     
     Damage d;
-    // ランダムなキャラを攻撃
-    srand((unsigned int) time(NULL));
-    int idx = rand() % party.size();
+    int idx;
+    do{
+         // ランダムなキャラを攻撃
+        srand((unsigned int) time(NULL));
+        idx = rand() % party.size();
+    }while(party[idx]->isAlive() == false);
+   
     Character* target = party[idx];
 
     printf("[%s] %s に攻撃！\n",

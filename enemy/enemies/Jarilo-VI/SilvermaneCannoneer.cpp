@@ -27,8 +27,13 @@ void SilvermaneCannoneer::act(BattleContext& ctx) {
     int select = rand() % SILVERMANECANNONEER_MAX;
 
     if(select == BARRAGE){
-        srand((unsigned int) time(NULL));
-        int idx = rand() % party.size();
+        int idx;
+        do{
+            // ランダムなキャラを攻撃
+            srand((unsigned int) time(NULL));
+            idx = rand() % party.size();
+        }while(party[idx]->isAlive() == false);
+        
         Barrage(ctx, idx);
     }else if(select == COVERINGSUPPORT){
         srand((unsigned int) time(NULL));

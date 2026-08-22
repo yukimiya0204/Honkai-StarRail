@@ -99,7 +99,7 @@ Enemy::Enemy()
 
 
     //=======ダメージ・回復=======
-    void Enemy::takeDamage(int dmg, Element attackElem, int id, float reduce,
+    void Enemy::takeDamage(int dmg, Element attackElem, int id,
         std::string type, BattleContext& ctx){
         printf("[finalDmg]受け取り : %d\n", dmg);
         if(dmg < 0) dmg = 0;
