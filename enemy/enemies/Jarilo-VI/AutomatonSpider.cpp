@@ -247,7 +247,7 @@ void AutomatonSpider::IfKilledEnemy(BattleContext& ctx) {
                 BattleLog::addDamage(this->name, leftEnemy->name, dmg, false,
                     leftEnemy->status.MaxHp, math.sub(leftEnemy->status.CurrentHp, dmg), leftEnemy->status.MaxToughness,
                     leftEnemy->status.Toughness, status.MaxEP, status.CurrentEP, "splash");
-                leftEnemy->takeDamage((int)dmg, ELEMENT_FIRE, leftEnemy->id ,20.0f,"splash", ctx);
+                leftEnemy->takeDamage((int)dmg, ELEMENT_FIRE, leftEnemy->id , "splash", ctx);
                 break;
             }
         }
@@ -275,7 +275,7 @@ void AutomatonSpider::IfKilledEnemy(BattleContext& ctx) {
                 BattleLog::addDamage(this->name, rightEnemy->name, dmg, false,
                     rightEnemy->status.MaxHp, math.sub(rightEnemy->status.CurrentHp, dmg), rightEnemy->status.MaxToughness,
                     rightEnemy->status.Toughness, status.MaxEP, status.CurrentEP, "splash");
-                rightEnemy->takeDamage((int)dmg, ELEMENT_FIRE, rightEnemy->id ,20,"splash", ctx);
+                rightEnemy->takeDamage((int)dmg, ELEMENT_FIRE, rightEnemy->id , "splash", ctx);
                 break;
             }
         }
