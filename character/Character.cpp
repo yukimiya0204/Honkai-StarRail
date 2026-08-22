@@ -155,7 +155,7 @@ void Character::tickBuffs(BattleContext& ctx){
 
     buffs.erase(
         std::remove_if(buffs.begin(), buffs.end(),
-            [](const BuffEntry& b){ return b.duration <= 0; }),
+            [](const BuffEntry& b){ return b.durationType == DURATION_TYPE_TURN && b.duration <= 0; }),
         buffs.end()
     );
 
