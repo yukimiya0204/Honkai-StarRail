@@ -56,7 +56,13 @@ void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCou
             if(lc != nullptr) party[i]->equipLightCone(lc);
         }
     }
-    for(auto& c : party) printf("id : %d\n", c->id);
+    for(auto& c : party) {
+        printf("id : %d\n", c->id);
+        for(auto& buff : c->buffs){
+            printf("[%s] バフID: %d, タイプ: %d, 値: %.2f, 残りターン: %d\n", c->name.c_str(), buff.buffId, buff.type, buff.value, buff.duration);
+        }
+    }
+    
     enemies = CharacterFactory::createEnemyParty(eNames);
 
     for(auto& c : party)   ap.Add_Character(c);
