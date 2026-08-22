@@ -18,6 +18,9 @@ std::string commentedBuff(BuffEntry& buff){
     case BUFFID_CLARA_COUNTER_STACK:
         oss << "強化反撃: 自身以外の味方が攻撃を受けてもカウンターを行い、カウンターのダメージ倍率がアップする。残り" << buff.stack << "回。" << "残り" << buff.duration << "ターン";
         break;
+    case BUFFID_CLARA_ADDITIONAL3:
+        oss << "追加能力3: 反撃のダメージ倍率 +" << buff.value * 100 << "%。";
+        break;
     case DEBUFFID_CLARA_COUNTER_MARK:
         oss << "クラーラのカウンターマーク" ;
         break;
