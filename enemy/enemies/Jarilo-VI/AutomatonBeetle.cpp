@@ -82,7 +82,7 @@ void AutomatonBeetle::act(BattleContext& ctx) {
 
 
  //=======ダメージ・回復=======
-void AutomatonBeetle::takeDamage(int dmg, Element attackElem, int id, float reduce,
+void AutomatonBeetle::takeDamage(int dmg, Element attackElem, int id,
         std::string type, BattleContext& ctx){
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();

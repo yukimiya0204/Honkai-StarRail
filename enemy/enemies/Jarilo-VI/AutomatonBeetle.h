@@ -9,7 +9,7 @@ public:
     ~AutomatonBeetle() override;
 
     void act(BattleContext& ctx) override;
-    void takeDamage(int dmg, Element attackElem, int id, float reduce,
+    void takeDamage(int dmg, Element attackElem, int id,
                      std::string type, BattleContext& ctx) override;
     bool isTargetable() const override ; // ターゲット可能かどうかを返す
     bool HaveShield;
