@@ -247,7 +247,7 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
 
     if(!target.isToughnessBreak()){
         //靭性削り
-        target.reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
+        target.reduceToughness(10.0f, ELEMENT_FIRE, id);
     }
     
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false,
@@ -373,7 +373,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select){
     }
     if(!target.isToughnessBreak()){
         //靭性削り
-        target.reduceToughness(20.0f, ELEMENT_PHYSICAL, id);
+        target.reduceToughness(20.0f, ELEMENT_FIRE, id);
     }
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false,
         target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
@@ -449,7 +449,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select){
 
         if(t->isToughnessBreak()){
             //靭性削り
-            t->reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
+            t->reduceToughness(10.0f, ELEMENT_FIRE, id);
         }
         BattleLog::addDamage(this->name, t->name, (int)dmg_total, false,
             t->status.CurrentHp, t->status.MaxHp, t->status.MaxToughness,
@@ -533,7 +533,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select){
 
     if(!e->isToughnessBreak()){
         //靭性削り
-        e->reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
+        e->reduceToughness(10.0f, ELEMENT_FIRE, id);
     }
     BattleLog::addDamage(this->name, e->name, (int)dmg, isCrit,
         e->status.CurrentHp, e->status.MaxHp, e->status.MaxToughness,
@@ -632,7 +632,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select){
 
     if(!target.isToughnessBreak()){
         //靭性削り
-        target.reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
+        target.reduceToughness(10.0f, ELEMENT_FIRE, id);
     }
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false,
         target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
