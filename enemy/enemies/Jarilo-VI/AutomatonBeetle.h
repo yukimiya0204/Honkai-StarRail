@@ -1,6 +1,7 @@
 // include/enemy/enemies/AutomatonBeetle.h
 #pragma once
 
+
 #include "../../Enemy.h"
 
 class AutomatonBeetle : public Enemy {

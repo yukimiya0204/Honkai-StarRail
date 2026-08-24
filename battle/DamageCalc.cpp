@@ -160,3 +160,17 @@ float Damage::CalcToughnessBreak(const float baseToughness,
 float Damage::GetAbilityMultiplier(const float amount){
     return amount;
 }
+
+//------------------------
+//アグロ値の計算
+//-----------------------
+float Damage::AggroCalc(const float baseAggro, const float aggroModifier){
+    float finalAggro = baseAggro * (1 + aggroModifier); 
+    return finalAggro;
+}
+
+float Damage::AggroChanceCalc(const float characterAggro, const float totalAggro){
+    if(totalAggro <= 0.0f) return 0.0f;
+    float aggroChance = (characterAggro / totalAggro) * 100.0f;
+    return aggroChance;
+}

@@ -1,3 +1,5 @@
+#include <random>
+
 #include "AutomatonBeetle.h"
 #include "../../../common/EnemyIdGenerator.h"
 #include "../../../character/Character.h"
@@ -36,8 +38,13 @@ void AutomatonBeetle::act(BattleContext& ctx) {
     
     Damage d;
     int idx;
+
     do{
-         // ランダムなキャラを攻撃
+        //std::random_device rd;
+        //std::mt19937 gen(rd());
+        //std::uniform_int_distribution<>
+        
+        // ランダムなキャラを攻撃
         srand((unsigned int) time(NULL));
         idx = rand() % party.size();
     }while(party[idx]->isAlive() == false);

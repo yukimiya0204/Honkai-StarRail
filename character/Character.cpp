@@ -616,6 +616,21 @@ BuffEntry& Character::getBuff(BuffId buffid) {
     throw std::runtime_error("Buff not found");
 }
 
+float Character::getBaseAggro(Path path) const {
+    switch(path){
+        case PATH_ABUNDANCE: return 4.0f;
+        case PATH_DESTRUCTION: return 5.0f;
+        case PATH_ERUDITION: return 3.0f;
+        case PATH_HARMONY: return 4.0f;
+        case PATH_NIHILITY: return 4.0f;
+        case PATH_PRESERVATION: return 6.0f;
+        case PATH_REMEMBRANCE: return 4.0f;
+        case PATH_THEHUNT: return 3.0f;
+        default: { printf("[警告] 未知の運命: %d\n", path); return 0.0f; }
+    }
+}
+
+
 void Character::equipLightCone(LightCone* lc){
     if(lightCone != nullptr){
         printf("[%s]%sを外す", name.c_str(), lightCone->name.c_str());

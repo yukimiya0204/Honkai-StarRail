@@ -63,9 +63,9 @@ public:
     bool isBuffActive(BuffId buffid) const;
     bool hasBuffStack(BuffId buffid) const;
     BuffEntry& getBuff(BuffId buffid);
-    // Character.h
-    //void removeBuffByTypeAndSource(BuffType type, Unit_ID sourceId);
     void removeBuffByBuffId(BuffId buffid);
+    //アグロ値の取得
+    float getBaseAggro(Path path) const;
     //デバック
     void printStatus();
     void printfBuffs();

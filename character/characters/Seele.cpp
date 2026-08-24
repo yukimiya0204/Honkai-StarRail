@@ -20,6 +20,7 @@ Seele::Seele(){
     printf("[Seele コンストラクタ]id : %d\n", id);
     element = ELEMENT_QUANTUM;
     path = PATH_THEHUNT;
+    status.BaseAggro = getBaseAggro(path); //アグロ値の初期化
 
     //固有ステート初期化
      

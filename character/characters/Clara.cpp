@@ -15,6 +15,7 @@ Clara::Clara(){
     id   = JsonLoader::nameToId(name);
     element = ELEMENT_PHYSICAL;
     path = PATH_DESTRUCTION;
+    status.BaseAggro = getBaseAggro(path); //アグロ値の初期化
 
     //ステータスはCharacterFactory::create()で注入されるので
     //設定しない
@@ -192,7 +193,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
     // Implementation of Clara's basic attack
     Damage d;
     printf("[%s] 通常攻撃\n", name.c_str());
-    gainEP(100.0f);
+    gainEP(10.0f);
 
     
     if(!target.isTargetable())

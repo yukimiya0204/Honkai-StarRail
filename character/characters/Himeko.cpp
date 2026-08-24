@@ -19,6 +19,7 @@ Himeko::Himeko(){
     id   = JsonLoader::nameToId(name);
     element = ELEMENT_FIRE;
     path = PATH_ERUDITION;
+    status.BaseAggro = getBaseAggro(path); //アグロ値の初期化
 
     //固有ステート初期化
         trailblazingCharges = 0;

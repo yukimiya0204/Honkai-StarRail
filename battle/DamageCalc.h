@@ -49,4 +49,9 @@ public:
 
      float GetAbilityMultiplier(const float amount);
 
+     //アグロ値の計算
+    float AggroCalc(const float baseAggro, const float aggroModifier);
+    //アグロの確立の計算
+    float AggroChanceCalc(const float characterAggro, const float totalAggro);
+
 };
