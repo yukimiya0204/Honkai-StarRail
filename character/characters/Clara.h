@@ -31,6 +31,7 @@ class Clara : public Character{
         float GiftTrajectoryTable() const;
 
         void applyUltDmgMigrationBuff();
+        void applyUltAggroUpBuff();
         void applyTalentDmgMigrationBuff();
         void applyCounterAttackStackBuff();
         void applyCounterAttackBuff(Enemy& target);

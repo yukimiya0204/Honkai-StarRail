@@ -76,7 +76,7 @@ var ENVIRONMENT_IS_SHELL = !ENVIRONMENT_IS_WEB && !ENVIRONMENT_IS_NODE && !ENVIR
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-// include: C:\Users\yukiy\AppData\Local\Temp\tmpjoo7mvm1.js
+// include: C:\Users\yukiy\AppData\Local\Temp\tmpfdyx465s.js
 
   if (!Module['expectedDataFileDownloads']) Module['expectedDataFileDownloads'] = 0;
   Module['expectedDataFileDownloads']++;
@@ -205,21 +205,21 @@ Module['FS_createPath']("/loader", "data", true, true);
 
   })();
 
-// end include: C:\Users\yukiy\AppData\Local\Temp\tmpjoo7mvm1.js
-// include: C:\Users\yukiy\AppData\Local\Temp\tmpk9rn7636.js
+// end include: C:\Users\yukiy\AppData\Local\Temp\tmpfdyx465s.js
+// include: C:\Users\yukiy\AppData\Local\Temp\tmpmnry0pwi.js
 
     // All the pre-js content up to here must remain later on, we need to run
     // it.
     if ((typeof ENVIRONMENT_IS_WASM_WORKER != 'undefined' && ENVIRONMENT_IS_WASM_WORKER) || (typeof ENVIRONMENT_IS_PTHREAD != 'undefined' && ENVIRONMENT_IS_PTHREAD) || (typeof ENVIRONMENT_IS_AUDIO_WORKLET != 'undefined' && ENVIRONMENT_IS_AUDIO_WORKLET)) Module['preRun'] = [];
     var necessaryPreJSTasks = Module['preRun'].slice();
-  // end include: C:\Users\yukiy\AppData\Local\Temp\tmpk9rn7636.js
-// include: C:\Users\yukiy\AppData\Local\Temp\tmpg9gf30yu.js
+  // end include: C:\Users\yukiy\AppData\Local\Temp\tmpmnry0pwi.js
+// include: C:\Users\yukiy\AppData\Local\Temp\tmpufultuy_.js
 
     if (!Module['preRun']) throw 'Module.preRun should exist because file support used it; did a pre-js delete it?';
     necessaryPreJSTasks.forEach((task) => {
       if (Module['preRun'].indexOf(task) < 0) throw 'All preRun tasks that exist before user pre-js code should remain after; did you replace Module or modify Module.preRun?';
     });
-  // end include: C:\Users\yukiy\AppData\Local\Temp\tmpg9gf30yu.js
+  // end include: C:\Users\yukiy\AppData\Local\Temp\tmpufultuy_.js
 
 
 var programArgs = [];
@@ -4282,6 +4282,9 @@ relative:(from, to) => {
   }
   
 
+  
+  var _random_get = (buffer, size) => randomFill(HEAPU8.subarray(buffer, buffer + size));
+
 
   
   
@@ -4959,7 +4962,9 @@ var wasmImports = {
   /** @export */
   fd_seek: _fd_seek,
   /** @export */
-  fd_write: _fd_write
+  fd_write: _fd_write,
+  /** @export */
+  random_get: _random_get
 };
 
 

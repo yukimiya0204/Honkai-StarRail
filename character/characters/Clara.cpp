@@ -105,6 +105,25 @@ void Clara::applyUltDmgMigrationBuff() {
     addBuff(buff);
 }
 
+void Clara::applyUltAggroUpBuff() {
+    BuffEntry buff;
+    buff.sourceId = this->id;
+    buff.uniqueId = -1; 
+    buff.either = BUFF;
+    buff.buffId = BUFFID_CLARA_AGGRO_UP_ULT;
+    buff.type = BUFF_AGGRO_UP;
+    buff.IsChar = true;
+    buff.IsSkill = true;
+    buff.value = 0.20f; // アグロ +20%
+    buff.duration = 2; 
+    buff.stack = -1;
+    buff.durationType = DURATION_TYPE_TURN; 
+    printf("[%s] アグロ上昇バフが適用されました。\n", name.c_str());
+
+    removeBuffByBuffId(BUFFID_CLARA_AGGRO_UP_ULT);
+    addBuff(buff);
+}
+
 void Clara::applyTalentDmgMigrationBuff() {
     BuffEntry buff;
     buff.sourceId = this->id;

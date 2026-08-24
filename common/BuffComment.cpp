@@ -12,6 +12,9 @@ std::string commentedBuff(BuffEntry& buff){
     case BUFFID_CLARA_DMG_MIGRATION_ULT:
         oss << "命令じゃなくて約束: 受けるダメージが" << buff.value * 100 << "%ダウン。残り" << buff.duration << "ターン";
         break;
+    case BUFFID_CLARA_AGGRO_UP_ULT:
+        oss << "命令じゃなくて約束: アグロ +" << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
+        break;
     case BUFFID_CLARA_DMG_MIGRATION_TALENT:
         oss << "庇護: 受けるダメージ-" << buff.value * 100 << "%。";
         break;

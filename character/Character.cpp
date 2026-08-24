@@ -318,6 +318,14 @@ void Character::applyBuffEffect(const BuffEntry& buff){
         case DEBUFF_FOLLOW_DMG_TAKEN_DOWN: status.Follow_DMG_Taken -= buff.value; break;
         case DEBUFF_DOT_DMG_TAKEN_DOWN: status.Dot_DMG_Taken -= buff.value; break;
         case DEBUFF_ADDITIONAL_DMG_TAKEN_DOWN: status.Additional_DMG_Taken -= buff.value; break;
+
+        //=====ダメージ軽減=====
+        case BUFF_DMG_MIGRATION_UP: status.Dmg_Migration += buff.value; break;
+
+        //=====アグロ・ヘイト=====
+        case BUFF_AGGRO_UP: status.AggroModifier += buff.value; break;
+        case DEBUFF_AGGRO_DOWN: status.AggroModifier -= buff.value; break;
+
         default: break;
     }
 }
@@ -454,6 +462,14 @@ void Character::removeBuffEffect(const BuffEntry& buff){
         case DEBUFF_FOLLOW_DMG_TAKEN_DOWN: status.Follow_DMG_Taken += buff.value; break;
         case DEBUFF_DOT_DMG_TAKEN_DOWN: status.Dot_DMG_Taken += buff.value; break;
         case DEBUFF_ADDITIONAL_DMG_TAKEN_DOWN: status.Additional_DMG_Taken += buff.value; break;
+
+        //=====ダメージ軽減=====
+        case BUFF_DMG_MIGRATION_UP: status.Dmg_Migration -= buff.value; break;
+
+        //=====アグロ・ヘイト=====
+        case BUFF_AGGRO_UP: status.AggroModifier -= buff.value; break;
+        case DEBUFF_AGGRO_DOWN: status.AggroModifier += buff.value; break;
+        
         default: break;
     }
 }
