@@ -1,9 +1,11 @@
 #include <cstdio>
 #include <stdlib.h>
+#include <random>
 #include <algorithm>
 
 #include "DamageCalc.h"
 #include "../common/Types.h"
+#include "../character/Character.h"
 
 
 Damage::Damage(){
@@ -173,4 +175,31 @@ float Damage::AggroChanceCalc(const float characterAggro, const float totalAggro
     if(totalAggro <= 0.0f) return 0.0f;
     float aggroChance = (characterAggro / totalAggro) * 100.0f;
     return aggroChance;
+}
+
+float Damage::AggroTargetSelect(std::vector<Character*>& party)
+{
+     //-----ランダムなキャラを攻撃-----
+    int idx;
+    std::vector<float> aggroValues(party.size());
+    float totalAggro = 0.0f;
+    for(int i = 0; i < party.size(); i++){
+        float aggro = AggroCalc(party[i]->status.BaseAggro, party[i]->status.AggroModifier);
+        aggroValues[i] = aggro;
+        totalAggro += aggro;
+    }
+
+    for(int i = 0; i < party.size(); i++){
+        aggroValues[i] = AggroChanceCalc(aggroValues[i], totalAggro);
+    }
+
+    do{
+
+        std::random_device rd;
+        std::mt19937 gen(rd());
+        std::uniform_int_distribution<> dist(0, party.size() - 1);
+        idx = dist(gen);
+        
+    }while(party[idx]->isAlive() == false);
+    return idx;
 }

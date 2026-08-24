@@ -294,7 +294,7 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
         );
         BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit,
             target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
-            target.status.Toughness, target.status.MaxEP, target.status.CurrentEP, "basic");
+            target.status.Toughness, status.MaxEP, status.CurrentEP, "basic");
         dmg_total += dmg;
     }
     if(!target.isToughnessBreak()){
@@ -303,7 +303,7 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
     }
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false,
         target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
-        target.status.Toughness, target.status.MaxEP, target.status.CurrentEP, "basic_total");
+        target.status.Toughness, status.MaxEP, status.CurrentEP, "basic_total");
     target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, this->id, "basic", ctx);
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
@@ -408,7 +408,7 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select){
         );
         BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit,
             target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
-            target.status.Toughness, target.status.MaxEP, target.status.CurrentEP, "skill");
+            target.status.Toughness, status.MaxEP, status.CurrentEP, "skill");
         dmg_total += dmg;   
     }
 
@@ -418,7 +418,7 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select){
     }
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false,
         target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
-        target.status.Toughness, target.status.MaxEP, target.status.CurrentEP, "skill_total");
+        target.status.Toughness, status.MaxEP, status.CurrentEP, "skill_total");
     target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, this->id, "skill", ctx);
     
 
@@ -581,7 +581,7 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select){
         );
         BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit,
             target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
-            target.status.Toughness, target.status.MaxEP, target.status.CurrentEP, "skill");
+            target.status.Toughness, status.MaxEP, status.CurrentEP, "skill");
         dmg_total +=dmg;
     }
 
@@ -592,7 +592,7 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select){
 
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false,
         target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
-        target.status.Toughness, target.status.MaxEP, target.status.CurrentEP, "skill_total");
+        target.status.Toughness, status.MaxEP, status.CurrentEP, "skill_total");
     target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, this->id, "skill", ctx);
     
 
@@ -676,7 +676,7 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select){
         );
         BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit,
             target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
-            target.status.Toughness, target.status.MaxEP, target.status.CurrentEP, "skill");
+            target.status.Toughness, status.MaxEP, status.CurrentEP, "skill");
         dmg_total += dmg;
         
     }
@@ -687,7 +687,7 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select){
     }
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false,
         target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
-        target.status.Toughness, target.status.MaxEP, target.status.CurrentEP, "skill_total");
+        target.status.Toughness, status.MaxEP, status.CurrentEP, "skill_total");
     target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, this->id, "skill", ctx);
 
     if(path == lightCone->path) lightCone->onSkillEnd(this, ctx);
@@ -771,7 +771,7 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select){
     }
     BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit,
         target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
-        target.status.Toughness, target.status.MaxEP, target.status.CurrentEP, "ult");
+        target.status.Toughness, status.MaxEP, status.CurrentEP, "ult");
     target.takeDamage(dmg, ELEMENT_QUANTUM, this->id, "ult", ctx);
 
     //=======初めて靭性破壊をしたときの光円錐の追加効果=================
