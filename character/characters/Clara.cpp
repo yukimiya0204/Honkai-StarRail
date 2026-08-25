@@ -213,7 +213,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
     Damage d;
     printf("[%s] 通常攻撃\n", name.c_str());
     gainEP(10.0f);
-
+    printf("A\n");
     
     if(!target.isTargetable())
     {
@@ -223,7 +223,8 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
     }
     else
     {
-         srand((unsigned int)time(NULL));
+        printf("[%s] 通常攻撃対象: %s\n", name.c_str(), target.name.c_str());
+        srand((unsigned int)time(NULL));
         float roll = (float)rand() / (float)RAND_MAX;
         bool isCrit = false;
 
