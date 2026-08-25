@@ -64,6 +64,7 @@ void AutomatonBeetle::act(BattleContext& ctx) {
         target->status.MaxHp, math.sub(target->status.CurrentHp, dmg), status.MaxToughness,
         status.Toughness, target->status.MaxEP, target->status.CurrentEP, "enemy_basic");
     if(!HaveShield){
+        printf("[%s] シールドなし -> バリア付与\n", name.c_str());
         HaveShield = true;
     }
     target->takeDamage(static_cast<int>(dmg), id, enemy_id, ctx, ELEMENT_PHYSICAL);
@@ -106,5 +107,11 @@ void AutomatonBeetle::takeDamage(int dmg, Element attackElem, int id,
 }
 
 bool AutomatonBeetle::isTargetable() const {
-    return !HaveShield;
+
+    if(HaveShield){
+        printf("[%s] シールドあり -> 攻撃不可\n", name.c_str());
+        return false;
+    }
+
+    return true;
 }

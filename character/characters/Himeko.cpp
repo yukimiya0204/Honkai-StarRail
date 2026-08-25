@@ -203,7 +203,7 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
     
     if(!target.isTargetable()){
         BattleLog::addDamage(this->name, target.name, 0, false,
-            target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
+            target.status.MaxHp, target.status.CurrentHp, target.status.MaxToughness,
             target.status.Toughness, status.MaxEP, status.CurrentEP, "basic");
         
     }
@@ -246,7 +246,7 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
             );
 
             BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit,
-                target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
+                target.status.MaxHp, math.sub(target.status.CurrentHp, dmg), target.status.MaxToughness,
                 target.status.Toughness, status.MaxEP, status.CurrentEP, "basic");
 
             dmg_total += dmg;
@@ -258,7 +258,7 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
         }
         
         BattleLog::addDamage(this->name, target.name, (int)dmg_total, false,
-            target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
+            target.status.MaxHp, math.sub(target.status.CurrentHp, dmg_total), target.status.MaxToughness,
             target.status.Toughness, status.MaxEP, status.CurrentEP, "basic_total");
         target.takeDamage((int)dmg_total, ELEMENT_FIRE, this->id, "basic", ctx);
     }
@@ -377,7 +377,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select){
                 &target.getStatus()
             );
             BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit,
-                target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
+                target.status.MaxHp, math.sub(target.status.CurrentHp, dmg), target.status.MaxToughness,
                 target.status.Toughness, status.MaxEP, status.CurrentEP, "skill");
             dmg_total += dmg;   
 
@@ -387,7 +387,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select){
             target.reduceToughness(20.0f, ELEMENT_FIRE, id);
         }
         BattleLog::addDamage(this->name, target.name, (int)dmg_total, false,
-            target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
+            target.status.MaxHp, math.sub(target.status.CurrentHp, dmg_total), target.status.MaxToughness,
             target.status.Toughness, status.MaxEP, status.CurrentEP, "skill_total");
         target.takeDamage((int)dmg_total, ELEMENT_FIRE, this->id, "skill", ctx);
     }
@@ -461,7 +461,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select){
                 &t->getStatus()
             );
             BattleLog::addDamage(this->name, t->name, (int)dmg, isCrit,
-                t->status.CurrentHp, t->status.MaxHp, t->status.MaxToughness,
+                t->status.MaxHp, math.sub(t->status.CurrentHp, dmg), t->status.MaxToughness,
                 t->status.Toughness, status.MaxEP, status.CurrentEP, "skill");
             dmg_total += dmg;
             
@@ -472,7 +472,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select){
                 t->reduceToughness(10.0f, ELEMENT_FIRE, id);
             }
             BattleLog::addDamage(this->name, t->name, (int)dmg_total, false,
-                t->status.CurrentHp, t->status.MaxHp, t->status.MaxToughness,
+                t->status.MaxHp, math.sub(t->status.CurrentHp, dmg_total), t->status.MaxToughness,
                 t->status.Toughness, status.MaxEP, status.CurrentEP, "skill_total");
             t->takeDamage((int)dmg_total, ELEMENT_FIRE, this->id,  "skill", ctx);
             
@@ -528,7 +528,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select){
     
         if(!e->isTargetable()){
             BattleLog::addDamage(this->name, e->name, 0, false,
-                e->status.CurrentHp, e->status.MaxHp, e->status.MaxToughness,
+                e->status.MaxHp, math.sub(e->status.CurrentHp, 0), e->status.MaxToughness,
                 e->status.Toughness, status.MaxEP, status.CurrentEP, "ult");
         }
         
@@ -562,7 +562,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select){
                 e->reduceToughness(10.0f, ELEMENT_FIRE, id);
             }
             BattleLog::addDamage(this->name, e->name, (int)dmg, isCrit,
-                e->status.CurrentHp, e->status.MaxHp, e->status.MaxToughness,
+                e->status.MaxHp, math.sub(e->status.CurrentHp, (int)dmg), e->status.MaxToughness,
                 e->status.Toughness, status.MaxEP, status.CurrentEP, "ult");
             e->takeDamage((int)dmg, ELEMENT_FIRE, this->id, "ult", ctx);
             
@@ -651,7 +651,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select){
     
     
     BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit,
-        target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
+        target.status.MaxHp, math.sub(target.status.CurrentHp, (int)dmg), target.status.MaxToughness,
         target.status.Toughness, status.MaxEP, status.CurrentEP, "Himeko_additional");
     dmg_total += dmg;
     }
@@ -661,7 +661,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select){
         target.reduceToughness(10.0f, ELEMENT_FIRE, id);
     }
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false,
-        target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
+        target.status.MaxHp, math.sub(target.status.CurrentHp, (int)dmg_total), target.status.MaxToughness,
         target.status.Toughness, status.MaxEP, status.CurrentEP, "Himeko_additional");
     target.takeDamage((int)dmg_total, ELEMENT_FIRE, this->id, "additional", ctx);
     
