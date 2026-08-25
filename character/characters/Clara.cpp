@@ -219,6 +219,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
         BattleLog::addDamage(this->name, target.name, 0, false,
         target.status.MaxHp,  target.status.CurrentHp, target.status.MaxToughness,
         target.status.Toughness, status.MaxEP, status.CurrentEP, "basic_total");
+        target.takeDamage(0, ELEMENT_PHYSICAL, this->id,  "basic_total", ctx);
     }
     else
     {
@@ -296,6 +297,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select){
             BattleLog::addDamage(this->name, e->name, 0, false,
             e->status.MaxHp,  e->status.CurrentHp, e->status.MaxToughness,
             e->status.Toughness, status.MaxEP, status.CurrentEP, "skill_total");
+            e->takeDamage(0, ELEMENT_PHYSICAL, this->id,  "skill_total", ctx);
         }
         else
         {
@@ -453,10 +455,6 @@ void Clara::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx
     status.CurrentHp -= dmg;
     Status_ClampHp(&status);
 
-    if(status.CurrentHp == 0){
-        
-    }
-
     printf("[%s] %dダメージ -> %d/%d\n",
     name.c_str(), dmg, 
     status.CurrentHp, status.MaxHp);
@@ -474,10 +472,11 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx){
     Enemy* e = &target;
     if(e->isTargetable() == false)
     {
-         printf("[%d] cannot attack\n", e->isTargetable());
+         printf("cannot attack\n");
         BattleLog::addDamage(this->name, e->name, 0, false,
             e->status.MaxHp, e->status.CurrentHp, e->status.MaxToughness,
             e->status.Toughness, status.MaxEP, status.CurrentEP, "counter");
+        e->takeDamage(0, ELEMENT_PHYSICAL, this->id,  "counter", ctx);
     }
     else
     {
@@ -543,6 +542,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
         BattleLog::addDamage(this->name, e->name, 0, false,
             e->status.MaxHp, e->status.CurrentHp, e->status.MaxToughness,
             e->status.Toughness, status.MaxEP, status.CurrentEP, "counter");
+        e->takeDamage(0, ELEMENT_PHYSICAL, this->id,  "counter", ctx);
     }
     else
     {
@@ -595,7 +595,8 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
                 BattleLog::addDamage(this->name, adjacentEnemy->name, 0, false,
                     adjacentEnemy->status.MaxHp, adjacentEnemy->status.CurrentHp, adjacentEnemy->status.MaxToughness,
                     adjacentEnemy->status.Toughness, status.MaxEP, status.CurrentEP, "counter");
-                    continue;
+                adjacentEnemy->takeDamage(0, ELEMENT_PHYSICAL, this->id,  "counter", ctx);
+                continue;
             }
 
             if(!adjacentEnemy->isToughnessBreak()){
