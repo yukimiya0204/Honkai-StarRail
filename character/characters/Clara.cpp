@@ -472,7 +472,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx){
     printf("[%s] 反撃\n", name.c_str());
     gainEP(5.0f);
     Enemy* e = &target;
-    if(!e->isTargetable())
+    if(e->isTargetable() == false)
     {
          printf("[%d] cannot attack\n", e->isTargetable());
         BattleLog::addDamage(this->name, e->name, 0, false,
