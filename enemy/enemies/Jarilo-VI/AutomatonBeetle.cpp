@@ -106,5 +106,5 @@ void AutomatonBeetle::takeDamage(int dmg, Element attackElem, int id,
 }
 
 bool AutomatonBeetle::isTargetable() const {
-    return !HaveShield;
+    return true;
 }
