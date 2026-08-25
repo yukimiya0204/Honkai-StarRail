@@ -213,8 +213,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
     Damage d;
     printf("[%s] 通常攻撃\n", name.c_str());
     gainEP(10.0f);
-    printf("A\n");
-    
+
     if(target.isTargetable() == false)
     {
         BattleLog::addDamage(this->name, target.name, 0, false,
@@ -344,8 +343,8 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select){
             
             
             if(BuffEntry* buff = searchBuff(DEBUFFID_CLARA_COUNTER_MARK, e); buff != nullptr){
-                float basicTrajectry = 0.0f;   
-                basicTrajectry = SkillSvargTrajectoryTable() * 0.25f;  printf("basicTrajectry%.3f\n", basicTrajectry);
+                float skillTrajectry = 0.0f;   
+                skillTrajectry = SkillSvargTrajectoryTable() * 0.25f;  printf("skillTrajectry%.3f\n", skillTrajectry);
                 for(int i = 0; i < SkillHitCount; i++){
                     srand((unsigned int)time(NULL));
                     float roll = (float)rand() / (float)RAND_MAX;
@@ -357,7 +356,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select){
                     }        
 
                     float dmg = d.Damage_calc(
-                        d.BaseDmg_calc(status.RealAtk, SkillSvargTrajectoryTable(), 0.0f),
+                        d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0.0f),
                         d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
                         d.DamageCoefficient_calc(status.Physical_DMG_Boost, status.Skill_DMG_Boost),
                         d.WeakMultiplier(status.Weaken),

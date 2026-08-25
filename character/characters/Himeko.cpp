@@ -194,67 +194,74 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
     std::vector<Enemy*> enemies = ctx.getEnemies();
 
     if(path == lightCone->path) lightCone->onBasicAttack(this, ctx);
+    // ===== 昇格6：HP80%以上なら会心率+15% =====
+    applyAdditional3Boost();
     Damage d;
     printf("[%s] 通常攻撃\n", name.c_str());
     //通常攻撃でエネルギーを回復
     gainEP(20.0f);
-
-    // ===== 昇格6：HP80%以上なら会心率+15% =====
-    applyAdditional3Boost();
-    printf("[%s 会心率] : %.2f\n", name.c_str(), status.CritRate);
-
-    float dmg_total =0;
-
-    for(int i = 0; i < BasicAttackHitCount; i++){
-    float basicTrajectry = 0.0f;
-    switch(i){
-        case 0: {basicTrajectry = BasicTrajectoryTable() * 0.40f;  printf("basicTrajectry%.3f\n", basicTrajectry); break;}
-        case 1: {basicTrajectry = BasicTrajectoryTable() * 0.60f;  printf("basicTrajectry%.3f\n", basicTrajectry); break;}
-        default: break;
-    }
-    srand((unsigned int) time(NULL));
-    float roll = (float)rand()/(float)RAND_MAX;
-    bool isCrit = false;
-
-    if(roll < status.CritRate){
-        printf("%.3f\n", status.CritRate);
-        
-        printf("会心！！\n");
-        isCrit = true;    
-    }
-
-    //ダメージ計算
-    float dmg = d.Damage_calc(
-        d.BaseDmg_calc(status.RealAtk, basicTrajectry, 0),
-        d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-        d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Basic_DMG_Boost),
-        d.WeakMultiplier(status.Weaken),
-        d.DamageCalc_defMultiplier(target.status.Level,
-        status.Level, target.status.Def, 0.0f, status.def_Ignore),
-        //次は属性耐性係数から
-        d.AttributeRes_calc(target.status.Fire_RES, status.Fire_RES_PEN),
-        d.DMGTaken_calc(status.Fire_DMG_Taken, status.Basic_DMG_Taken),
-        d.DMG_Mitigation_Multiplier(target.buffs),
-        d.BreakMulti_calc(target.status.Toughness),
-        &target.getStatus()
-    );
-
-    BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit,
-        target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
-        target.status.Toughness, status.MaxEP, status.CurrentEP, "basic");
-
-    dmg_total += dmg;
-    }
-
-    if(!target.isToughnessBreak()){
-        //靭性削り
-        target.reduceToughness(10.0f, ELEMENT_FIRE, id);
-    }
     
-    BattleLog::addDamage(this->name, target.name, (int)dmg_total, false,
-        target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
-        target.status.Toughness, status.MaxEP, status.CurrentEP, "basic_total");
-    target.takeDamage((int)dmg_total, ELEMENT_FIRE, this->id, "basic", ctx);
+    if(!target.isTargetable()){
+        BattleLog::addDamage(this->name, target.name, 0, false,
+            target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
+            target.status.Toughness, status.MaxEP, status.CurrentEP, "basic");
+        
+    }
+    else
+    {
+        float dmg_total = 0.0f;
+
+        for(int i = 0; i < BasicAttackHitCount; i++){
+            float basicTrajectry = 0.0f;
+            switch(i){
+                case 0: {basicTrajectry = BasicTrajectoryTable() * 0.40f;  printf("basicTrajectry%.3f\n", basicTrajectry); break;}
+                case 1: {basicTrajectry = BasicTrajectoryTable() * 0.60f;  printf("basicTrajectry%.3f\n", basicTrajectry); break;}
+                default: break;
+            }
+            srand((unsigned int) time(NULL));
+            float roll = (float)rand()/(float)RAND_MAX;
+            bool isCrit = false;
+
+            if(roll < status.CritRate){
+                printf("%.3f\n", status.CritRate);
+                
+                printf("会心！！\n");
+                isCrit = true;    
+            }
+
+            //ダメージ計算
+            float dmg = d.Damage_calc(
+                d.BaseDmg_calc(status.RealAtk, basicTrajectry, 0),
+                d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
+                d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Basic_DMG_Boost),
+                d.WeakMultiplier(status.Weaken),
+                d.DamageCalc_defMultiplier(target.status.Level,
+                status.Level, target.status.Def, 0.0f, status.def_Ignore),
+                //次は属性耐性係数から
+                d.AttributeRes_calc(target.status.Fire_RES, status.Fire_RES_PEN),
+                d.DMGTaken_calc(status.Fire_DMG_Taken, status.Basic_DMG_Taken),
+                d.DMG_Mitigation_Multiplier(target.buffs),
+                d.BreakMulti_calc(target.status.Toughness),
+                &target.getStatus()
+            );
+
+            BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit,
+                target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
+                target.status.Toughness, status.MaxEP, status.CurrentEP, "basic");
+
+            dmg_total += dmg;
+        }
+
+        if(!target.isToughnessBreak()){
+            //靭性削り
+            target.reduceToughness(10.0f, ELEMENT_FIRE, id);
+        }
+        
+        BattleLog::addDamage(this->name, target.name, (int)dmg_total, false,
+            target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
+            target.status.Toughness, status.MaxEP, status.CurrentEP, "basic_total");
+        target.takeDamage((int)dmg_total, ELEMENT_FIRE, this->id, "basic", ctx);
+    }
     
     for(int i = 0; i < party.size(); i++){
         if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
@@ -263,7 +270,7 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
     
     
 
-     // ===== 昇格6：HP80%以上なら会心率+15% =====
+    // ===== 昇格6：HP80%以上なら会心率+15% =====
     applyAdditional3Boost();
 
     if(path == lightCone->path) lightCone->onBasicAttackEnd(this, ctx);
@@ -294,9 +301,6 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
         triggerFollowUp(target, ctx, select);
     }
 
-
-    printf("DEBUG: Enemy HP is now %d\n", target.status.CurrentHp); // ★これを追加
-
 }
 
 void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select){
@@ -312,8 +316,6 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select){
     gainEP(30.0f);
     std::vector<Enemy*> targets = ctx.getAdjacentTargets(&target, ctx, select);
     //スキルダメージ(全体攻撃)
-    //全体攻撃はBattleManagerからenemyリストを渡す設計に
-    //変更することもできる
 
     // ===== 昇格6：HP80%以上なら会心率+15% =====
     applyAdditional3Boost();
@@ -329,58 +331,66 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select){
         }
     }
 
-    float dmg_total =0;
-
-    for(int i = 0; i < SkillHitCount_Main; i++){
-        float skillTrajectry = 0.0f;
-        switch(i){
-            case 0: {skillTrajectry = SkillTrajectoryTable("single") * 0.20f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
-            case 1: {skillTrajectry= SkillTrajectoryTable("single") * 0.20f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
-            case 2: {skillTrajectry = SkillTrajectoryTable("single") * 0.05f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
-            case 3: {skillTrajectry= SkillTrajectoryTable("single") * 0.05f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
-            case 4: {skillTrajectry = SkillTrajectoryTable("single") * 0.05f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
-            case 5: {skillTrajectry= SkillTrajectoryTable("single") * 0.05f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
-            case 6: {skillTrajectry = SkillTrajectoryTable("single") * 0.40f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
-            default: break;
-        }
-        srand((unsigned int) time(NULL));
-        float roll = (float)rand()/(float)RAND_MAX;
-        bool isCrit = false;
-    
-        if(roll < status.CritRate){
-            printf("会心！！\n");
-            isCrit = true;    
-        }
-
-        float dmg = d.Damage_calc(
-            d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
-            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-            d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
-            d.WeakMultiplier(status.Weaken),
-            d.DamageCalc_defMultiplier(target.status.Level,
-            status.Level, target.status.Def, 0.0f, status.def_Ignore),
-            //次は属性耐性係数から
-            d.AttributeRes_calc(target.status.Fire_RES, status.Fire_RES_PEN),
-            d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
-            d.DMG_Mitigation_Multiplier(target.buffs),
-            d.BreakMulti_calc(target.status.Toughness),
-            &target.getStatus()
-        );
-        BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit,
+    if(!target.isTargetable()){
+        BattleLog::addDamage(this->name, target.name, 0, false,
             target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
             target.status.Toughness, status.MaxEP, status.CurrentEP, "skill");
-        dmg_total += dmg;   
+    }
+    else
+    {
 
+        float dmg_total = 0;
+
+        for(int i = 0; i < SkillHitCount_Main; i++){
+            float skillTrajectry = 0.0f;
+            switch(i){
+                case 0: {skillTrajectry = SkillTrajectoryTable("single") * 0.20f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
+                case 1: {skillTrajectry= SkillTrajectoryTable("single") * 0.20f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
+                case 2: {skillTrajectry = SkillTrajectoryTable("single") * 0.05f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
+                case 3: {skillTrajectry= SkillTrajectoryTable("single") * 0.05f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
+                case 4: {skillTrajectry = SkillTrajectoryTable("single") * 0.05f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
+                case 5: {skillTrajectry= SkillTrajectoryTable("single") * 0.05f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
+                case 6: {skillTrajectry = SkillTrajectoryTable("single") * 0.40f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
+                default: break;
+            }
+            srand((unsigned int) time(NULL));
+            float roll = (float)rand()/(float)RAND_MAX;
+            bool isCrit = false;
+        
+            if(roll < status.CritRate){
+                printf("会心！！\n");
+                isCrit = true;    
+            }
+
+            float dmg = d.Damage_calc(
+                d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
+                d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
+                d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
+                d.WeakMultiplier(status.Weaken),
+                d.DamageCalc_defMultiplier(target.status.Level,
+                status.Level, target.status.Def, 0.0f, status.def_Ignore),
+                //次は属性耐性係数から
+                d.AttributeRes_calc(target.status.Fire_RES, status.Fire_RES_PEN),
+                d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
+                d.DMG_Mitigation_Multiplier(target.buffs),
+                d.BreakMulti_calc(target.status.Toughness),
+                &target.getStatus()
+            );
+            BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit,
+                target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
+                target.status.Toughness, status.MaxEP, status.CurrentEP, "skill");
+            dmg_total += dmg;   
+
+        }
+        if(!target.isToughnessBreak()){
+            //靭性削り
+            target.reduceToughness(20.0f, ELEMENT_FIRE, id);
+        }
+        BattleLog::addDamage(this->name, target.name, (int)dmg_total, false,
+            target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
+            target.status.Toughness, status.MaxEP, status.CurrentEP, "skill_total");
+        target.takeDamage((int)dmg_total, ELEMENT_FIRE, this->id, "skill", ctx);
     }
-    if(!target.isToughnessBreak()){
-        //靭性削り
-        target.reduceToughness(20.0f, ELEMENT_FIRE, id);
-    }
-    BattleLog::addDamage(this->name, target.name, (int)dmg_total, false,
-        target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
-        target.status.Toughness, status.MaxEP, status.CurrentEP, "skill_total");
-    target.takeDamage((int)dmg_total, ELEMENT_FIRE, this->id, "skill", ctx);
-    
 
     status.Skill_DMG_Boost -= dmgBoostAdd;
 
@@ -399,82 +409,92 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select){
     applyAdditional3Boost();
 
     for(auto t : targets){
-        float dmgBoostAdd = 0.0f;
-        if(AdditionalAbility2_isOn){
-            if(hasBurnOrHimekoDebuff(*t)){
-                dmgBoostAdd = 0.20f;
-                status.Skill_DMG_Boost += dmgBoostAdd;
-                printf("[昇格4] 燃焼/デバフ確認 → スキルダメージ +20%% [%.2f]\n", status.Skill_DMG_Boost);
+
+        if(!t->isTargetable()){
+            BattleLog::addDamage(this->name, t->name, 0, false,
+                t->status.CurrentHp, t->status.MaxHp, t->status.MaxToughness,
+                t->status.Toughness, status.MaxEP, status.CurrentEP, "skill");
+        }
+        else
+        {
+
+            float dmgBoostAdd = 0.0f;
+            if(AdditionalAbility2_isOn){
+                if(hasBurnOrHimekoDebuff(*t)){
+                    dmgBoostAdd = 0.20f;
+                    status.Skill_DMG_Boost += dmgBoostAdd;
+                    printf("[昇格4] 燃焼/デバフ確認 → スキルダメージ +20%% [%.2f]\n", status.Skill_DMG_Boost);
+                }
             }
-        }
 
-         float dmg_total =0;
+            float dmg_total =0;
 
-        for(int i = 0; i < SkillHitCount_Sub; i++){
-            float skillTrajectry = 0.0f;
-            switch(i){
-                case 0: {skillTrajectry = SkillTrajectoryTable("multi") * 0.20f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
-                case 1: {skillTrajectry= SkillTrajectoryTable("multi") * 0.20f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
-                case 2: {skillTrajectry = SkillTrajectoryTable("multi") * 0.60f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
-                default: break;
+            for(int i = 0; i < SkillHitCount_Sub; i++){
+                float skillTrajectry = 0.0f;
+                switch(i){
+                    case 0: {skillTrajectry = SkillTrajectoryTable("multi") * 0.20f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
+                    case 1: {skillTrajectry= SkillTrajectoryTable("multi") * 0.20f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
+                    case 2: {skillTrajectry = SkillTrajectoryTable("multi") * 0.60f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
+                    default: break;
+                }
+            srand((unsigned int) time(NULL));
+            float roll = (float)rand()/(float)RAND_MAX;
+            bool isCrit = false;
+
+            if(roll < status.CritRate){
+                printf("会心！！\n");
+                isCrit = true;    
             }
-        srand((unsigned int) time(NULL));
-        float roll = (float)rand()/(float)RAND_MAX;
-        bool isCrit = false;
 
-        if(roll < status.CritRate){
-            printf("会心！！\n");
-            isCrit = true;    
+            float dmg = d.Damage_calc(
+                d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
+                d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
+                d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
+                d.WeakMultiplier(status.Weaken),
+                d.DamageCalc_defMultiplier(t->status.Level,
+                status.Level, t->status.RealDef, 0.0f, status.def_Ignore),
+                //次は属性耐性係数から
+                d.AttributeRes_calc(t->status.Fire_RES, status.Fire_RES_PEN),
+                d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
+                d.DMG_Mitigation_Multiplier(t->buffs),
+                d.BreakMulti_calc(t->status.Toughness),
+                &t->getStatus()
+            );
+            BattleLog::addDamage(this->name, t->name, (int)dmg, isCrit,
+                t->status.CurrentHp, t->status.MaxHp, t->status.MaxToughness,
+                t->status.Toughness, status.MaxEP, status.CurrentEP, "skill");
+            dmg_total += dmg;
+            
+            }
+
+            if(t->isToughnessBreak()){
+                //靭性削り
+                t->reduceToughness(10.0f, ELEMENT_FIRE, id);
+            }
+            BattleLog::addDamage(this->name, t->name, (int)dmg_total, false,
+                t->status.CurrentHp, t->status.MaxHp, t->status.MaxToughness,
+                t->status.Toughness, status.MaxEP, status.CurrentEP, "skill_total");
+            t->takeDamage((int)dmg_total, ELEMENT_FIRE, this->id,  "skill", ctx);
+            
+            status.Skill_DMG_Boost -= dmgBoostAdd;
+
+            for(int i = 0; i < party.size(); i++){
+                if(party[i]->path == party[i]->lightCone->path && t->isToughnessBreak())
+                party[i]->lightCone->onBreakEff(party[i], ctx);
+            }
+
+            HimekoAdditional1(*t);
+            // ===== 昇格6：HP80%以上なら会心率+15% =====
+            applyAdditional3Boost();
         }
-
-        float dmg = d.Damage_calc(
-            d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
-            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-            d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
-            d.WeakMultiplier(status.Weaken),
-            d.DamageCalc_defMultiplier(t->status.Level,
-            status.Level, t->status.RealDef, 0.0f, status.def_Ignore),
-            //次は属性耐性係数から
-            d.AttributeRes_calc(t->status.Fire_RES, status.Fire_RES_PEN),
-            d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
-            d.DMG_Mitigation_Multiplier(t->buffs),
-            d.BreakMulti_calc(t->status.Toughness),
-            &t->getStatus()
-        );
-        BattleLog::addDamage(this->name, t->name, (int)dmg, isCrit,
-            t->status.CurrentHp, t->status.MaxHp, t->status.MaxToughness,
-            t->status.Toughness, status.MaxEP, status.CurrentEP, "skill");
-        dmg_total += dmg;
+        if(path == lightCone->path) lightCone->onSkillEnd(this, ctx);
         
-        }
-
-        if(t->isToughnessBreak()){
-            //靭性削り
-            t->reduceToughness(10.0f, ELEMENT_FIRE, id);
-        }
-        BattleLog::addDamage(this->name, t->name, (int)dmg_total, false,
-            t->status.CurrentHp, t->status.MaxHp, t->status.MaxToughness,
-            t->status.Toughness, status.MaxEP, status.CurrentEP, "skill_total");
-        t->takeDamage((int)dmg_total, ELEMENT_FIRE, this->id,  "skill", ctx);
-        
-        status.Skill_DMG_Boost -= dmgBoostAdd;
-
-        for(int i = 0; i < party.size(); i++){
-            if(party[i]->path == party[i]->lightCone->path && t->isToughnessBreak())
-            party[i]->lightCone->onBreakEff(party[i], ctx);
-        }
-
-        HimekoAdditional1(*t);
-         // ===== 昇格6：HP80%以上なら会心率+15% =====
-        applyAdditional3Boost();
-    }
-    if(path == lightCone->path) lightCone->onSkillEnd(this, ctx);
-    
-    for(auto t: targets){
-        if(!t->isAlive()){
-            if(path == lightCone->path){
-                lightCone->onKill(this, ctx);   // ← LightConeに追加
-                break;
+        for(auto t: targets){
+            if(!t->isAlive()){
+                if(path == lightCone->path){
+                    lightCone->onKill(this, ctx);   // ← LightConeに追加
+                    break;
+                }
             }
         }
     }
@@ -503,54 +523,59 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select){
     applyAdditional3Boost();
     printf("[%s 会心率] : %.2f\n", name.c_str(), status.CritRate);
     
-
- 
-
-    for(auto& e : enemies){
-    srand((unsigned int) time(NULL));
-    float roll = (float)rand()/(float)RAND_MAX;
-    bool isCrit = false;
-
-    if(roll < status.CritRate){
-        printf("会心！！\n");
-        isCrit = true;    
-    }
-
-    //奥義ダメージ(全体攻撃・高倍率)
-    float dmg = d.Damage_calc(
-        d.BaseDmg_calc(status.RealAtk, UltTrajectoryTable(), 0),
-        d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-        d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Ult_DMG_Boost),
-        d.WeakMultiplier(status.Weaken),
-        d.DamageCalc_defMultiplier(e->status.Level,
-        status.Level, e->status.RealDef, 0.0f, status.def_Ignore),
-        //次は属性耐性係数から
-        d.AttributeRes_calc(e->status.Fire_RES, status.Fire_RES_PEN),
-        d.DMGTaken_calc(status.Fire_DMG_Taken, status.Ult_DMG_Taken),
-        d.DMG_Mitigation_Multiplier(buffs),
-        d.BreakMulti_calc(e->status.Toughness),
-        &e->getStatus()
-    );
-
-    if(!e->isToughnessBreak()){
-        //靭性削り
-        e->reduceToughness(10.0f, ELEMENT_FIRE, id);
-    }
-    BattleLog::addDamage(this->name, e->name, (int)dmg, isCrit,
-        e->status.CurrentHp, e->status.MaxHp, e->status.MaxToughness,
-        e->status.Toughness, status.MaxEP, status.CurrentEP, "ult");
-    e->takeDamage((int)dmg, ELEMENT_FIRE, this->id, "ult", ctx);
     
+    for(auto& e : enemies){
+    
+        if(!e->isTargetable()){
+            BattleLog::addDamage(this->name, e->name, 0, false,
+                e->status.CurrentHp, e->status.MaxHp, e->status.MaxToughness,
+                e->status.Toughness, status.MaxEP, status.CurrentEP, "ult");
+        }
+        
+            srand((unsigned int) time(NULL));
+            float roll = (float)rand()/(float)RAND_MAX;
+            bool isCrit = false;
 
-    for(int i = 0; i < party.size(); i++){
-        if(party[i]->path == party[i]->lightCone->path && e->isToughnessBreak())
-            party[i]->lightCone->onBreakEff(party[i], ctx);
-    }
+            if(roll < status.CritRate){
+                printf("会心！！\n");
+                isCrit = true;    
+            }
 
-    HimekoAdditional1(*e);
-     // ===== 昇格6：HP80%以上なら会心率+15% =====
-    applyAdditional3Boost();
-}
+            //奥義ダメージ(全体攻撃・高倍率)
+            float dmg = d.Damage_calc(
+                d.BaseDmg_calc(status.RealAtk, UltTrajectoryTable(), 0),
+                d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
+                d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Ult_DMG_Boost),
+                d.WeakMultiplier(status.Weaken),
+                d.DamageCalc_defMultiplier(e->status.Level,
+                status.Level, e->status.RealDef, 0.0f, status.def_Ignore),
+                //次は属性耐性係数から
+                d.AttributeRes_calc(e->status.Fire_RES, status.Fire_RES_PEN),
+                d.DMGTaken_calc(status.Fire_DMG_Taken, status.Ult_DMG_Taken),
+                d.DMG_Mitigation_Multiplier(buffs),
+                d.BreakMulti_calc(e->status.Toughness),
+                &e->getStatus()
+            );
+
+            if(!e->isToughnessBreak()){
+                //靭性削り
+                e->reduceToughness(10.0f, ELEMENT_FIRE, id);
+            }
+            BattleLog::addDamage(this->name, e->name, (int)dmg, isCrit,
+                e->status.CurrentHp, e->status.MaxHp, e->status.MaxToughness,
+                e->status.Toughness, status.MaxEP, status.CurrentEP, "ult");
+            e->takeDamage((int)dmg, ELEMENT_FIRE, this->id, "ult", ctx);
+            
+
+            for(int i = 0; i < party.size(); i++){
+                if(party[i]->path == party[i]->lightCone->path && e->isToughnessBreak())
+                    party[i]->lightCone->onBreakEff(party[i], ctx);
+            }
+
+            HimekoAdditional1(*e);
+            // ===== 昇格6：HP80%以上なら会心率+15% =====
+            applyAdditional3Boost();
+            }
     
     if(path == lightCone->path) lightCone->onUltimateEnd(this, ctx);
     for(auto t: enemies){
