@@ -81,12 +81,7 @@ void FuriaeArcher::act(BattleContext& ctx) {
 
     while(count < 5){
         
-        int idx;
-        do{
-            // ランダムなキャラを攻撃
-            srand((unsigned int) time(NULL));
-            idx = rand() % party.size();
-        }while(party[idx]->isAlive() == false);
+        int idx = d.AggroTargetSelect(party);
    
         Character* target = party[idx];
 

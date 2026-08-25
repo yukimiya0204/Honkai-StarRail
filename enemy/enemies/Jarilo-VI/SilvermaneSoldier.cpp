@@ -25,12 +25,7 @@ void SilvermaneSoldier::act(BattleContext& ctx) {
     std::vector<Enemy*>& enemies = ctx.getEnemies();
 
     Damage d;
-    int idx;
-    do{
-         // ランダムなキャラを攻撃
-        srand((unsigned int) time(NULL));
-        idx = rand() % party.size();
-    }while(party[idx]->isAlive() == false);
+    int idx = d.AggroTargetSelect(party);  
     Character* target = party[idx];
 
     printf("[%s] %s に攻撃！\n",

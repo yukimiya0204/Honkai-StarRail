@@ -55,12 +55,7 @@ void AutomatonSpider::Ram_Act(BattleContext& ctx){
     std::vector<Enemy*>& enemies = ctx.getEnemies();
 
     Damage d;
-    int idx;
-    do{
-         // ランダムなキャラを攻撃
-        srand((unsigned int) time(NULL));
-        idx = rand() % party.size();
-    }while(party[idx]->isAlive() == false);
+    int idx = d.AggroTargetSelect(party);  
    
     Character* target = party[idx];
 
@@ -103,13 +98,8 @@ void AutomatonSpider::SelfExplotionModule_Act(BattleContext& ctx){
     BattleSimulator& sim = ctx.getBattleSimulator();
     
     Damage d;
-    int idx;
-    do{
-         // ランダムなキャラを攻撃
-        srand((unsigned int) time(NULL));
-        idx = rand() % party.size();
-    }while(party[idx]->isAlive() == false);
-    printf("[SelfExplotionModule_Act] select = %d\n", idx);
+    int idx = d.AggroTargetSelect(party);  
+
     Character* target = party[idx];
     std::vector<Character*> targets = ctx.getAdjacentCharacters(target, ctx, idx);
 
@@ -188,9 +178,7 @@ void AutomatonSpider::IfKilledEnemy(BattleContext& ctx) {
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
 
-    // 1. 自身のインデックス（idx）を見つける
-    printf("IfKilledEnemy\n");
-    printf("status currenthp : %d\n", status.CurrentHp);
+    
     int myIndex = -1;
     for (size_t i = 0; i < enemies.size(); ++i) {
         // enemies[i] と自分自身 (this) のアドレスが一致するか比較

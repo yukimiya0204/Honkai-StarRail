@@ -413,6 +413,7 @@ void Clara::useUltimate(Enemy& target, BattleContext& ctx, int select){
     gainEP(5.0f);
 
     applyUltDmgMigrationBuff();
+    applyUltAggroUpBuff();
     applyCounterAttackStackBuff();
     if(path == lightCone->path) lightCone->onUltimate(this, ctx);
     

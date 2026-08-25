@@ -15,7 +15,7 @@ public:
 
     void act(BattleContext& ctx) override;
     void followUp(Character& target, BattleContext& ctx, int select) override;
-    void Barrage(BattleContext& ctx, int idx);
+    void Barrage(BattleContext& ctx);
     void CoveringSupport(BattleContext& ctx, int idx);
 
 };

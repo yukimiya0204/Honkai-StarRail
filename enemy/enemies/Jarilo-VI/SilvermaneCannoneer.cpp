@@ -26,15 +26,8 @@ void SilvermaneCannoneer::act(BattleContext& ctx) {
     srand((unsigned int) time(NULL));
     int select = rand() % SILVERMANECANNONEER_MAX;
 
-    if(select == BARRAGE){
-        int idx;
-        do{
-            // ランダムなキャラを攻撃
-            srand((unsigned int) time(NULL));
-            idx = rand() % party.size();
-        }while(party[idx]->isAlive() == false);
-        
-        Barrage(ctx, idx);
+    if(select == BARRAGE){ 
+        Barrage(ctx);
     }else if(select == COVERINGSUPPORT){
         srand((unsigned int) time(NULL));
         int idx = rand() % enemies.size();
@@ -44,12 +37,12 @@ void SilvermaneCannoneer::act(BattleContext& ctx) {
 
 }
 
-void SilvermaneCannoneer::Barrage(BattleContext& ctx, int idx) {
+void SilvermaneCannoneer::Barrage(BattleContext& ctx) {
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
 
     Damage d;
-
+    int idx = d.AggroTargetSelect(party);  
     Character* target = party[idx];
 
     printf("[%s] %s に攻撃！\n",
