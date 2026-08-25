@@ -215,7 +215,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
     gainEP(10.0f);
     printf("A\n");
     
-    if(!target.isTargetable())
+    if(target.isTargetable() == false)
     {
         BattleLog::addDamage(this->name, target.name, 0, false,
         target.status.MaxHp,  target.status.CurrentHp, target.status.MaxToughness,
