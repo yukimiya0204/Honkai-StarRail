@@ -88,7 +88,7 @@ void AutomatonBeetle::takeDamage(int dmg, Element attackElem, int id,
         if(dmg < 0) dmg = 0;
         
         if(HaveShield){
-            printf("[AutomatonBeetle]シールドあり\n");
+            printf("[AutomatonBeetle]シールドをはがした\n");
             HaveShield = false;
             return;
         }

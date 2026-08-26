@@ -293,7 +293,7 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
             &target.getStatus()
         );
         BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit,
-            target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
+            target.status.MaxHp, math.sub(target.status.CurrentHp, (int)dmg), target.status.MaxToughness,
             target.status.Toughness, status.MaxEP, status.CurrentEP, "basic");
         dmg_total += dmg;
     }
@@ -302,7 +302,7 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select){
         target.reduceToughness(10.0f, ELEMENT_QUANTUM, id);
     }
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false,
-        target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
+        target.status.MaxHp, math.sub(target.status.CurrentHp, (int)dmg_total), target.status.MaxToughness,
         target.status.Toughness, status.MaxEP, status.CurrentEP, "basic_total");
     target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, this->id, "basic", ctx);
 
@@ -407,7 +407,7 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select){
             &target.getStatus()
         );
         BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit,
-            target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
+            target.status.MaxHp, math.sub(target.status.CurrentHp, (int)dmg), target.status.MaxToughness,
             target.status.Toughness, status.MaxEP, status.CurrentEP, "skill");
         dmg_total += dmg;   
     }
@@ -417,7 +417,7 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select){
         target.reduceToughness(20.0f, ELEMENT_QUANTUM, id);
     }
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false,
-        target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
+        target.status.MaxHp, math.sub(target.status.CurrentHp, (int)dmg_total), target.status.MaxToughness,
         target.status.Toughness, status.MaxEP, status.CurrentEP, "skill_total");
     target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, this->id, "skill", ctx);
     
@@ -580,7 +580,7 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select){
             &target.getStatus()
         );
         BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit,
-            target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
+            target.status.MaxHp, math.sub(target.status.CurrentHp, (int)dmg), target.status.MaxToughness,
             target.status.Toughness, status.MaxEP, status.CurrentEP, "skill");
         dmg_total +=dmg;
     }
@@ -591,7 +591,7 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select){
     }
 
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false,
-        target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
+        target.status.MaxHp, math.sub(target.status.CurrentHp, (int)dmg_total), target.status.MaxToughness,
         target.status.Toughness, status.MaxEP, status.CurrentEP, "skill_total");
     target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, this->id, "skill", ctx);
     
@@ -675,7 +675,7 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select){
             &target.getStatus()
         );
         BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit,
-            target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
+            target.status.MaxHp, math.sub(target.status.CurrentHp, (int)dmg), target.status.MaxToughness,
             target.status.Toughness, status.MaxEP, status.CurrentEP, "skill");
         dmg_total += dmg;
         
@@ -686,7 +686,7 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select){
         target.reduceToughness(10.0f, ELEMENT_QUANTUM, id);
     }
     BattleLog::addDamage(this->name, target.name, (int)dmg_total, false,
-        target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
+        target.status.MaxHp, math.sub(target.status.CurrentHp, (int)dmg_total), target.status.MaxToughness,
         target.status.Toughness, status.MaxEP, status.CurrentEP, "skill_total");
     target.takeDamage((int)dmg_total, ELEMENT_QUANTUM, this->id, "skill", ctx);
 
@@ -770,7 +770,7 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select){
         target.reduceToughness(30.0f, ELEMENT_QUANTUM, id);
     }
     BattleLog::addDamage(this->name, target.name, (int)dmg, isCrit,
-        target.status.CurrentHp, target.status.MaxHp, target.status.MaxToughness,
+        target.status.MaxHp, math.sub(target.status.CurrentHp, (int)dmg), target.status.MaxToughness,
         target.status.Toughness, status.MaxEP, status.CurrentEP, "ult");
     target.takeDamage(dmg, ELEMENT_QUANTUM, this->id, "ult", ctx);
 
