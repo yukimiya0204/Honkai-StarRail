@@ -44,11 +44,12 @@ int BattleContext::getEnemyIndex(Enemy* e) const {
     return -1; // 見つからなかった場合
 }
 
-std::vector<Enemy*> BattleContext::getAdjacentTargets(Enemy* e,
+std::vector<Enemy*>& BattleContext::getAdjacentTargets(Enemy* e,
      BattleContext& ctx, int selectEnemy)
 {
     
-    std::vector<Enemy*> targets;
+    static std::vector<Enemy*> targets;
+    targets.clear();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     int size = (int)enemies.size();
 
@@ -63,10 +64,11 @@ std::vector<Enemy*> BattleContext::getAdjacentTargets(Enemy* e,
     return targets;
 }
 
-std::vector<Character*> BattleContext::getAdjacentCharacters(Character* c,
+std::vector<Character*>& BattleContext::getAdjacentCharacters(Character* c,
      BattleContext& ctx, int selectEnemy)
 {
-    std::vector<Character*> targets;
+    static std::vector<Character*> targets;
+    targets.clear();
     std::vector<Character*>& party = ctx.getParty();
     int size = (int)party.size();
 
@@ -82,11 +84,12 @@ std::vector<Character*> BattleContext::getAdjacentCharacters(Character* c,
 }
 
 //通常攻撃とスキルによる攻撃を受ける敵の配列　ultは別
-std::vector<Enemy*> BattleContext::returnTarget(Character* c, int input, int selectEnemy, 
+std::vector<Enemy*>& BattleContext::returnTarget(Character* c, int input, int selectEnemy, 
     BattleContext& ctx){
 
         std::vector<Enemy*>& enemies = ctx.getEnemies();
-        std::vector<Enemy*> targetEnemies;
+        static std::vector<Enemy*> targetEnemies;
+        targetEnemies.clear();
         
         //printf("c : %d nametoid : %d\n", c->id, JsonLoader::nameToId("Seele"));
         //printf("[returnTarget] %s\n", enemies[selectEnemy]->name.c_str());

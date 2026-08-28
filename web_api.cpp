@@ -54,6 +54,7 @@ void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCou
         if(i < (int)lcKeys.size() && !lcKeys[i].empty()){
             LightCone* lc = CharacterFactory::createLightConeByKey(lcKeys[i]);
             if(lc != nullptr) party[i]->equipLightCone(lc);
+            if(party[i]->path == lc->path) party[i]->isSamePath = true;
         }
     }
     for(auto& c : party) {

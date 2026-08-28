@@ -218,12 +218,12 @@ void Clara::applyAdditional3Buff()
 
 void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select) 
 {
-    std::vector<Character*> party = ctx.getParty();
-    std::vector<Enemy*> enemies = ctx.getEnemies();
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
     //遺物の処理
 
     //光円錐の処理
-    if(path == lightCone->path) lightCone->onBasicAttack(this, ctx);
+    if(isSamePath) lightCone->onBasicAttack(this, ctx);
     //キャラの処理
 
     //EPの追加
@@ -232,13 +232,15 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     Damage d;
     printf("[%s] 通常攻撃\n", name.c_str());
 
+    float dmg_total = 0.0f;
+
     //敵が攻撃可能でないとき
     if(target.isTargetable() == false)
     {
         //ログに記録
         BattleLog::addDamage
         (
-        this->name, target.name, 0, false,
+        this->name, target.name, static_cast<int>(dmg_total), false,
         target.status.MaxHp,  target.status.CurrentHp, 
         target.status.MaxToughness, target.status.Toughness, 
         status.MaxEP, status.CurrentEP, 
@@ -246,7 +248,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         );
 
         //ダメージを与える
-        target.takeDamage(0, ELEMENT_PHYSICAL, this->id,  "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id,  "basic_total", ctx);
     }
     //敵が攻撃可能なとき
     else 
@@ -275,6 +277,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             d.BreakMulti_calc(target.status.Toughness),
             &target.status
         );
+        dmg_total += dmg;
         //靭性削り
         if(!target.isToughnessBreak())
         {
@@ -283,35 +286,38 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage
         (
-            this->name, target.name, static_cast<int>(dmg), isCrit,
-            target.status.MaxHp,  math.sub(target.status.CurrentHp, dmg), 
+            this->name, target.name, static_cast<int>(dmg_total), isCrit,
+            target.status.MaxHp,  math.sub(target.status.CurrentHp, dmg_total), 
             target.status.MaxToughness, target.status.Toughness, 
             status.MaxEP, status.CurrentEP, 
             "basic_total"
         );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id, "basic_total", ctx);
-    
-        //靭性破壊時の光円錐の処理
-        for(int i = 0; i < party.size(); i++)
-        {
-            if(party[i]->path == party[i]->lightCone->path && target.isToughnessBreak())
-                party[i]->lightCone->onBreakEff(party[i], ctx);
-        }
+        target.takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id, "basic_total", ctx);
 
     }
+    //遺物の処理
        
     //光円錐の処理
     for(int i = 0; i < party.size(); i++)
     {
-        if(party[i]->path == party[i]->lightCone->path)
+        if(party[i]->isSamePath)
         {
-            if(!target.isAlive()) party[i]->lightCone->onKill(party[i], ctx);
-            lightCone->onBasicAttackEnd(this, ctx);
+            if(target.isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx);
+            if(!target.isAlive())                   party[i]->lightCone->onKill(party[i], ctx);
+            
         }
     }
+    //このキャラの光円錐の処理
+    if(isSamePath) lightCone->onBasicAttack(this, ctx);
 
-    //遺物の処理
+    //キャラの処理
+
+    //弱点撃破していたらfirstToughnessをリセット
+    if(target.isFirstToughnessBreak())
+    {
+        target.resetFirstToughness();
+    }
 
 }
 
@@ -319,13 +325,13 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
 void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
 {
-    std::vector<Character*> party = ctx.getParty();
-    std::vector<Enemy*> enemies = ctx.getEnemies();
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
 
     //遺物の処理
 
     //光円錐の処理
-    if(path == lightCone->path) lightCone->onSkill(this, ctx);
+    if(isSamePath) lightCone->onSkill(this, ctx);
     //キャラの処理
 
     //EPの追加
@@ -338,20 +344,21 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
 
     for(auto e : enemies)
     {
+        float dmg_personal = 0.0f;
         //敵が攻撃可能でないとき
         if(!e->isTargetable())
         {
             //ログに記録
             BattleLog::addDamage
             (
-                this->name, e->name, 0, false,
-                e->status.MaxHp,  e->status.CurrentHp, 
+                this->name, e->name, static_cast<int>(dmg_personal), false,
+                e->status.MaxHp,  math.sub(e->status.CurrentHp, dmg_personal),
                 e->status.MaxToughness, e->status.Toughness, 
                 status.MaxEP, status.CurrentEP, 
                 "skill_total"
             );
             //ダメージを与える
-            e->takeDamage(0, ELEMENT_PHYSICAL, this->id,  "skill_total", ctx);
+            e->takeDamage(static_cast<int>(dmg_personal), ELEMENT_PHYSICAL, this->id,  "skill_total", ctx);
         }
         //敵が攻撃可能なとき
         else
@@ -386,41 +393,24 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
                     d.BreakMulti_calc(e->status.Toughness),
                     &e->status
                 );
-                dmg_total += dmg;
+                dmg_personal += dmg;
                 //ログに記録
                 BattleLog::addDamage
                 (
                     this->name, e->name, static_cast<int>(dmg), isCrit,
-                    e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_total)), 
+                    e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg)), 
                     e->status.MaxToughness, e->status.Toughness, 
                     status.MaxEP, status.CurrentEP, 
                     "skill"
                 );
                 
             }
-            //靭性削り
-            if(!e->isToughnessBreak())
-            {
-                e->reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
-            }
-            //ログに記録
-            BattleLog::addDamage
-            (
-                this->name, e->name, static_cast<int>(dmg_total), false,
-                e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_total)), 
-                e->status.MaxToughness, e->status.Toughness, 
-                status.MaxEP, status.CurrentEP, 
-                "skill_total"
-            );
-            //ダメージを与える
-            e->takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id, "skill", ctx);
-        
             
             //MARKが付与されている場合、追加でダメージを与える
             if(BuffEntry* buff = searchBuff(DEBUFFID_CLARA_COUNTER_MARK, e); buff != nullptr)
             {
                 float skillTrajectry = 0.0f;   
-                skillTrajectry = SkillSvargTrajectoryTable() * 0.25f;  printf("skillTrajectry%.3f\n", skillTrajectry);
+                skillTrajectry = SkillSvargTrajectoryTable() * 0.25f;  
                 
                 for(int i = 0; i < SkillHitCount; i++)
                 {
@@ -449,29 +439,19 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
                         d.BreakMulti_calc(e->status.Toughness),
                         &e->status
                     );
+                    dmg_personal += dmg;
                     //ログに記録
                     BattleLog::addDamage
                     (
                         this->name, e->name, static_cast<int>(dmg), isCrit,
-                        e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_total)),
+                        e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg)),
                         e->status.MaxToughness, e->status.Toughness, 
                         status.MaxEP, status.CurrentEP, 
                         "skill"
                     );
 
-                    dmg_total += dmg;
+                    
                 }
-                //ログに記録
-                BattleLog::addDamage
-                (
-                    this->name, e->name, static_cast<int>(dmg_total), false,
-                    e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_total)), 
-                    e->status.MaxToughness, e->status.Toughness, 
-                    status.MaxEP, status.CurrentEP, 
-                    "skill_total"
-                );
-                //ダメージを与える
-                e->takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id, "skill", ctx);
                 
                 //MARKを削除する
                 if(buff->buffId == DEBUFFID_CLARA_COUNTER_MARK)
@@ -480,38 +460,61 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
                 }
 
             }
+            //靭性削り
+            if(!e->isToughnessBreak())
+            {
+                e->reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
+            }
+            //ログに記録
+            BattleLog::addDamage
+            (
+                this->name, e->name, static_cast<int>(dmg_personal), false,
+                e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_personal)), 
+                e->status.MaxToughness, e->status.Toughness, 
+                status.MaxEP, status.CurrentEP, 
+                "skill_total"
+            );
+            //ダメージを与える
+            e->takeDamage(static_cast<int>(dmg_personal), ELEMENT_PHYSICAL, this->id, "skill_total", ctx);
         }
+
+        //すべての敵に与えたダメージを合計する
+        dmg_total += dmg_personal;
         
-        //敵単体に対する光円錐の処理
+        //敵１体に対する処理
+        //遺物の処理
+        //光円錐の処理
         for(int i = 0; i < party.size(); i++)
         {
-            if(party[i]->path == party[i]->lightCone->path)
+            if(party[i]->isSamePath)
             {
-                if(e->isToughnessBreak())           party[i]->lightCone->onBreakEff(party[i], ctx);  // 靭性破壊時の処理
+                if(e->isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx); // 靭性破壊時の処理
                 if(!e->isAlive())                   party[i]->lightCone->onKill(party[i], ctx);      // 敵撃破時の処理
             }
         }
+        //キャラの処理
+        //弱点撃破していたらfirstToughnessをリセット
+        if(e->isFirstToughnessBreak())
+        {
+            e->resetFirstToughness();
+        }
     }
     //すべての敵の攻撃が終了した
+    //遺物の処理
     //光円錐の処理
-    for(int i = 0; i < party.size(); i++)
-    {
-        if(party[i]->path == party[i]->lightCone->path)
-        {
-            party[i]->lightCone->onSkillEnd(this, ctx); //スキル終了後の処理
-        }
-    } 
+    if(isSamePath) lightCone->onSkillEnd(this, ctx);
+    //キャラの処理
 
 }
 
 void Clara::useUltimate(Enemy& target, BattleContext& ctx, int select)
 {
-    std::vector<Character*> party = ctx.getParty();
-    std::vector<Enemy*> enemies = ctx.getEnemies();
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
     //遺物の処理
     
     //光円錐の処理
-    if(path == lightCone->path) lightCone->onUltimate(this, ctx);
+    if(isSamePath) lightCone->onUltimate(this, ctx);
     //キャラの処理
 
     //EPの消費と追加
@@ -522,6 +525,9 @@ void Clara::useUltimate(Enemy& target, BattleContext& ctx, int select)
     applyUltDmgMigrationBuff();         //ダメージ軽減バフ
     applyUltAggroUpBuff();              //ヘイト値上昇バフ
     applyCounterAttackStackBuff();      //反撃スタックバフ
+
+    //光円錐の処理
+    //遺物の処理
 }
     
 void Clara::onTurnStart(Enemy& target, BattleContext& ctx, int select) 
@@ -552,7 +558,7 @@ void Clara::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
 //CharacterクラスのtakeDamageをオーバーライドする
 void Clara::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
 {
-    std::vector<Enemy*> enemies = ctx.getEnemies();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
     //遺物の処理
     //光円錐の処理
     //キャラの処理
@@ -576,7 +582,7 @@ void Clara::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx
 
 void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
 {
-    std::vector<Character*> party = ctx.getParty();
+    std::vector<Character*>& party = ctx.getParty();
     
     Enemy* e = &target;
 
@@ -592,20 +598,22 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
     Damage d;
     printf("[%s] 反撃\n", name.c_str());
 
+    float dmg_total = 0.0f;
+
     // 敵が攻撃可能でないとき
     if(e->isTargetable() == false)
     {
         // ログに記録
         BattleLog::addDamage
         (
-            this->name, e->name, 0, false,
+            this->name, e->name, static_cast<int>(dmg_total), false,
             e->status.MaxHp, e->status.CurrentHp,
             e->status.MaxToughness, e->status.Toughness, 
             status.MaxEP, status.CurrentEP, 
             "counter"
         );
         //ダメージを与える
-        e->takeDamage(0, ELEMENT_PHYSICAL, this->id,  "counter", ctx);
+        e->takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id,  "counter", ctx);
     }
     // 敵が攻撃可能なとき
     else
@@ -638,6 +646,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
             d.BreakMulti_calc(e->status.Toughness),
             &e->status
         );
+        dmg_total += dmg;
 
         //靭性削り
         if(!e->isToughnessBreak())
@@ -648,28 +657,34 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
         // ログに記録
         BattleLog::addDamage
         (
-            this->name, e->name, static_cast<int>(dmg), isCrit,
-            e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg)),
+            this->name, e->name, static_cast<int>(dmg_total), isCrit,
+            e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_total)),
             e->status.MaxToughness, e->status.Toughness, 
             status.MaxEP, status.CurrentEP, 
             "counter"
         );
 
         //ダメージを与える
-        e->takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id,  "counter", ctx);
-        
-        //敵単体に対する光円錐の処理
-        for(int i = 0; i < party.size(); i++)
+        e->takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id,  "counter", ctx);
+    }
+    //遺物の処理
+
+    // 光円錐の処理
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i]->isSamePath)
         {
-            if(party[i]->path == party[i]->lightCone->path)
-            {
-                if(e->isToughnessBreak())           party[i]->lightCone->onBreakEff(party[i], ctx);  // 靭性破壊時の処理
-                if(!e->isAlive())                   party[i]->lightCone->onKill(party[i], ctx);      // 敵撃破時の処理
-            }
+            if(e->isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx);  // 靭性破壊時の処理
+            if(!e->isAlive())                   party[i]->lightCone->onKill(party[i], ctx);      // 敵撃破時の処理
         }
     }
-    // 光円錐の処理
-    // 遺物の処理
+    //キャラの処理
+
+    //弱点撃破していたらfirstToughnessをリセット
+    if(e->isFirstToughnessBreak())
+    {
+        e->resetFirstToughness();
+    }
 }
         
         
@@ -677,24 +692,29 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
 
 void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry& buff)
 {
-    std::vector<Character*> party = ctx.getParty();
+    std::vector<Character*>& party = ctx.getParty();
     Enemy* e = &target;
 
     // 遺物の処理
-    // 光円錐の処理
-    // EPの追加
-    gainEP(5.0f);
-    Damage d;
-    printf("[%s] 反撃（スタック）\n", name.c_str());
 
-    //ガード
-    if(buff.stack <= 0)
+    // 光円錐の処理
+
+    //キャラの処理
+    if(buff.stack <= 0) // 反撃スタックが0の場合
     {
-        printf("[%s] 反撃スタックが0のため、反撃を行いました。\n", name.c_str());
+        printf("[%s] 反撃スタックが0のため、反撃を行えませんでした。\n", name.c_str());
         return ;
     }
 
     buff.stack -= 1; // スタックを1減らす
+
+    // EPの追加
+    gainEP(5.0f);
+
+    Damage d;
+    printf("[%s] 反撃（スタック）\n", name.c_str());
+
+    float dmg_total = 0.0f;
 
     // 敵が攻撃可能でないとき
     if(!e->isTargetable())
@@ -702,20 +722,21 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
         // ログに記録
         BattleLog::addDamage
         (
-            this->name, e->name, 0, false,
+            this->name, e->name, static_cast<int>(dmg_total), false,
             e->status.MaxHp, e->status.CurrentHp, 
             e->status.MaxToughness, e->status.Toughness, 
             status.MaxEP, status.CurrentEP, 
             "counter"
         );
         //ダメージを与える
-        e->takeDamage(0, ELEMENT_PHYSICAL, this->id,  "counter", ctx);
+        e->takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id,  "counter", ctx);
     }
     // 敵が攻撃可能なとき
     else
     {
         float counterTrajectory = 0.0f;   
         counterTrajectory = GiftTrajectoryTable() + UltSvargTrajectoryTable();  
+
         // 乱数の初期化と会心判定
         srand((unsigned int)time(NULL));
         float roll = (float)rand() / (float)RAND_MAX;
@@ -742,6 +763,8 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
             &e->status
         );
 
+        dmg_total += dmg;
+
         //靭性削り
         if(!e->isToughnessBreak())
         {
@@ -751,81 +774,142 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
         // ログに記録
         BattleLog::addDamage
         (
-            this->name, e->name, static_cast<int>(dmg), isCrit,
-            e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg)), 
+            this->name, e->name, static_cast<int>(dmg_total), isCrit,
+            e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_total)), 
             e->status.MaxToughness, e->status.Toughness, 
             status.MaxEP, status.CurrentEP, 
             "counter"
         );
         //ダメージを与える
-        e->takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id,  "counter", ctx);
+        e->takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id,  "counter", ctx);
+        //敵１体に対する処理
+        //遺物の処理
+        //光円錐の処理
+        for(int i = 0; i < party.size(); i++)
+        {
+            if(party[i]->isSamePath)
+            {
+                if(e->isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx);  // 靭性破壊時の処理
+                if(!e->isAlive())                   party[i]->lightCone->onKill(party[i], ctx);      // 敵撃破時の処理
+            }
+        }
+        //キャラの処理
+        //弱点撃破していたらfirstToughnessをリセット
+        if(e->isFirstToughnessBreak())
+        {
+            e->resetFirstToughness();
+        }
 
         int targetIndex = ctx.getEnemyIndex(e);
         //隣接する敵を取得する
-        std::vector<Enemy*> targetEnemies = ctx.getAdjacentTargets(e, ctx, targetIndex);
-        dmg *= 0.5f;            // 隣接する敵へのダメージは半分にする
+        std::vector<Enemy*>& targetEnemies = ctx.getAdjacentTargets(e, ctx, targetIndex);
 
-
-        //隣接する敵へのダメージ処理
+        //隣接する敵へのダメージ処理1
         for(auto adjacentEnemy : targetEnemies)
         {   
+            float dmg_personal = 0.0f;
             // 敵が攻撃可能でないとき
             if(!adjacentEnemy->isTargetable())
             {
                 // ログに記録
                 BattleLog::addDamage
                 (
-                    this->name, adjacentEnemy->name, 0, false,
+                    this->name, adjacentEnemy->name, static_cast<int>(dmg_personal), false,
                     adjacentEnemy->status.MaxHp, adjacentEnemy->status.CurrentHp, 
                     adjacentEnemy->status.MaxToughness, adjacentEnemy->status.Toughness, 
                     status.MaxEP, status.CurrentEP, 
                     "counter"
                 );
                 //ダメージを与える
-                adjacentEnemy->takeDamage(0, ELEMENT_PHYSICAL, this->id,  "counter", ctx);
-                continue;
+                adjacentEnemy->takeDamage(static_cast<int>(dmg_personal), ELEMENT_PHYSICAL, this->id,  "counter", ctx);
+            }
+            else
+            {
+                float counterTrajectory = 0.0f;   
+                counterTrajectory = GiftTrajectoryTable() + UltSvargTrajectoryTable();  
+
+                // 乱数の初期化と会心判定
+                srand((unsigned int)time(NULL));
+                float roll = (float)rand() / (float)RAND_MAX;
+                bool isCrit = false;
+
+                if(roll < status.CritRate)
+                {
+                    isCrit = true;    
+                }        
+
+                //ダメージ計算
+                float dmg = d.Damage_calc
+                (
+                    d.BaseDmg_calc(status.RealAtk, counterTrajectory, 0.0f),
+                    d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
+                    d.DamageCoefficient_calc(status.Physical_DMG_Boost, status.Follow_DMG_Boost),
+                    d.WeakMultiplier(status.Weaken),
+                    d.DamageCalc_defMultiplier(adjacentEnemy->status.Level,
+                    status.Level, adjacentEnemy->status.RealDef, 0.0f, status.def_Ignore),
+                    d.AttributeRes_calc(adjacentEnemy->status.Physical_RES, status.Physical_RES_PEN),
+                    d.DMGTaken_calc(adjacentEnemy->status.Physical_DMG_Taken, status.Follow_DMG_Taken),
+                    d.DMG_Mitigation_Multiplier(adjacentEnemy->buffs),
+                    d.BreakMulti_calc(adjacentEnemy->status.Toughness),
+                    &adjacentEnemy->status
+                );
+
+                dmg_personal += dmg;
+                // ログに記録
+                BattleLog::addDamage
+                (
+                    this->name, adjacentEnemy->name, static_cast<int>(dmg), isCrit,
+                    adjacentEnemy->status.MaxHp, math.sub(adjacentEnemy->status.CurrentHp, static_cast<int>(dmg)), 
+                    adjacentEnemy->status.MaxToughness, adjacentEnemy->status.Toughness, 
+                    status.MaxEP, status.CurrentEP, 
+                    "counter"
+                );
+
             }
 
-            //靭性削り
-            if(!adjacentEnemy->isToughnessBreak())
-            {
-                adjacentEnemy->reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
-            }
-            // ログに記録
+            //ログに記録
             BattleLog::addDamage
             (
-                this->name, adjacentEnemy->name, static_cast<int>(dmg), isCrit,
-                adjacentEnemy->status.MaxHp, math.sub(adjacentEnemy->status.CurrentHp, static_cast<int>(dmg)), 
+                this->name, adjacentEnemy->name, static_cast<int>(dmg_personal), false,
+                adjacentEnemy->status.MaxHp, math.sub(adjacentEnemy->status.CurrentHp, static_cast<int>(dmg_personal)), 
                 adjacentEnemy->status.MaxToughness, adjacentEnemy->status.Toughness, 
                 status.MaxEP, status.CurrentEP, 
                 "counter"
             );
+            
             //ダメージを与える
-            adjacentEnemy->takeDamage(static_cast<int>(dmg), ELEMENT_PHYSICAL, this->id,  "counter", ctx);
+            adjacentEnemy->takeDamage(static_cast<int>(dmg_personal), ELEMENT_PHYSICAL, this->id,  "counter", ctx);
 
-            //敵単体に対する光円錐の処理
+            //すべての敵に与えたダメージを合計する
+            dmg_total += dmg_personal;
+
+            //敵１体に対する処理
+            //遺物の処理
+            //光円錐の処理
             for(int i = 0; i < party.size(); i++)
             {
-                if(party[i]->path == party[i]->lightCone->path)
+                if(party[i]->isSamePath)
                 {
                     if(adjacentEnemy->isToughnessBreak())   party[i]->lightCone->onBreakEff(party[i], ctx);  // 靭性破壊時の処理
                     if(!adjacentEnemy->isAlive())           party[i]->lightCone->onKill(party[i], ctx);      // 敵撃破時の処理
                 }
             }
-        }
-         //敵単体に対する光円錐の処理
-        for(int i = 0; i < party.size(); i++)
-        {
-            if(party[i]->path == party[i]->lightCone->path)
+            //キャラの処理
+            //弱点撃破していたらfirstToughnessをリセット
+            for(auto& adjacentEnemy : targetEnemies)
             {
-                if(e->isToughnessBreak())   party[i]->lightCone->onBreakEff(party[i], ctx);  // 靭性破壊時の処理
-                if(!e->isAlive())           party[i]->lightCone->onKill(party[i], ctx);      // 敵撃破時の処理
+                if(adjacentEnemy->isFirstToughnessBreak())
+                {
+                    adjacentEnemy->resetFirstToughness();
+                }
             }
         }
     }
-
-    // 光円錐の処理
-    // 遺物の処理
+    //すべての隣接する敵の攻撃が終了した
+    //遺物の処理
+    //光円錐の処理
+    //キャラの処理
+    
 
 }
 

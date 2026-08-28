@@ -16,6 +16,7 @@ public:
     std::string name;
     Element     element;
     Path        path;
+    bool        isSamePath;
     bool        isCharacter;
     Status      status;
     Math        math;

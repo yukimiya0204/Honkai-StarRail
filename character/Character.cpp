@@ -16,6 +16,7 @@ Character::Character()
     ,name("")
     ,element(ELEMENT_PHYSICAL)
     ,path(PATH_THEHUNT)
+    ,isSamePath(false)
     ,lightCone(nullptr) 
     ,oneMore(false)
     ,isAdditionalTurn(false)
@@ -39,15 +40,6 @@ void Character::heal(int amount){
     name.c_str(), amount,
     status.CurrentHp, status.MaxHp);
 }
-/*
-int Character::addActionPoint(){
-    return ActionPoints += status.Spd;
-}
-
-float Character::getAV() const{
-    return (BASE_AV - ActionPoints)/status.Spd;
-}
-*/
 
 void Character::gainEP(float amount){
     status.CurrentEP += amount;
