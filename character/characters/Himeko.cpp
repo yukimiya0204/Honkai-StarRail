@@ -189,6 +189,9 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
+    float dmg_total = 0.0f;
+    float dmg = 0.0f;
+    float basicTrajectry = 0.0f;
 
     //遺物の処理
     //光円錐の処理
@@ -202,7 +205,6 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     Damage d;
     printf("[%s] 通常攻撃\n", name.c_str());
 
-    float dmg_total = 0.0f;
     
     //敵が攻撃可能でないとき
     if(!target.isTargetable())
@@ -214,16 +216,15 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             target.status.MaxHp, target.status.CurrentHp, 
             target.status.MaxToughness, target.status.Toughness, 
             status.MaxEP, status.CurrentEP, 
-            "basic"
+            "basic_total"
         );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), ELEMENT_FIRE, this->id, "basic", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), ELEMENT_FIRE, this->id, "basic_total", ctx);
     }
     else
     {
         for(int i = 0; i < BasicAttackHitCount; i++)
         {
-            float basicTrajectry = 0.0f;
             switch(i)
             {
                 case 0: {basicTrajectry = BasicTrajectoryTable() * 0.40f;  printf("basicTrajectry%.3f\n", basicTrajectry); break;}
@@ -241,7 +242,7 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             }
 
             //ダメージ計算
-            float dmg = d.Damage_calc
+            dmg = d.Damage_calc
             (
                 d.BaseDmg_calc(status.RealAtk, basicTrajectry, 0),
                 d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
@@ -339,6 +340,9 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     std::vector<Enemy*>& targets = ctx.getAdjacentTargets(&target, ctx, select);
     BattleSimulator& sim = ctx.getBattleSimulator();
+    float dmg_total = 0.0f;
+    float dmg = 0.0f;
+    float skillTrajectry = 0.0f;
 
     //遺物の処理
     //光円錐の処理
@@ -357,8 +361,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
 
     Damage d;
     printf("[%s] スキル:灼熱の波動\n", name.c_str());
-    
-    float dmg_total = 0.0f;
+
     
     if(!target.isTargetable())
     {
@@ -377,7 +380,6 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
 
         for(int i = 0; i < SkillHitCount_Main; i++)
         {
-            float skillTrajectry = 0.0f;
             switch(i)
             {
                 case 0: {skillTrajectry = SkillTrajectoryTable("single") * 0.20f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
@@ -399,7 +401,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
                 isCrit = true;    
             }
             //ダメージ計算
-            float dmg = d.Damage_calc
+            dmg = d.Damage_calc
             (
                 d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
                 d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
@@ -497,6 +499,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
             status.Skill_DMG_Boost += dmgBoostAdd;
             printf("[昇格4] 燃焼/デバフ確認 → スキルダメージ +20%% [%.2f]\n", status.Skill_DMG_Boost);
         }
+
         if(!t->isTargetable())
         {
             //ログに記録
@@ -515,7 +518,6 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
         {
             for(int i = 0; i < SkillHitCount_Sub; i++)
             {
-                float skillTrajectry = 0.0f;
                 switch(i)
                 {
                     case 0: {skillTrajectry = SkillTrajectoryTable("multi") * 0.20f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
@@ -534,7 +536,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
                 }
 
                 //ダメージ計算
-                float dmg = d.Damage_calc
+                dmg = d.Damage_calc
                 (
                     d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
                     d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
@@ -620,6 +622,9 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
 {
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
+    float dmg_total = 0.0f;
+    float dmg = 0.0f;
+
    
     //遺物の処理
     //光円錐の処理
@@ -634,7 +639,6 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
     Damage d;
     printf("[%s] 奥義：終末の業火\n", name.c_str());
 
-    float dmg_total = 0.0f;
     
     for(auto& e : enemies)
     {
@@ -649,10 +653,10 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
                 e->status.MaxHp, math.sub(e->status.CurrentHp, 0), 
                 e->status.MaxToughness, e->status.Toughness, 
                 status.MaxEP, status.CurrentEP, 
-                "ult"
+                "ult_total"
             );
             //ダメージを与える
-            e->takeDamage(static_cast<int>(dmg_personal), ELEMENT_FIRE, this->id, "ult", ctx);
+            e->takeDamage(static_cast<int>(dmg_personal), ELEMENT_FIRE, this->id, "ult_total", ctx);
         }
         else
         {
@@ -667,7 +671,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
             }
 
             //ダメージ計算
-            float dmg = d.Damage_calc
+            dmg = d.Damage_calc
             (
                 d.BaseDmg_calc(status.RealAtk, UltTrajectoryTable(), 0),
                 d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
@@ -696,10 +700,10 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
                 e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_personal)),
                 e->status.MaxToughness, e->status.Toughness, 
                 status.MaxEP, status.CurrentEP, 
-                "ult"
+                "ult_total"
             );
             //ダメージを与える
-            e->takeDamage(static_cast<int>(dmg_personal), ELEMENT_FIRE, this->id, "ult", ctx);
+            e->takeDamage(static_cast<int>(dmg_personal), ELEMENT_FIRE, this->id, "ult_total", ctx);
         }
         dmg_total += dmg_personal;
         //敵１体に対する処理
@@ -716,6 +720,8 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
         //キャラの処理
         HimekoAdditional1(*e);
     }
+
+
     
     //すべての敵の攻撃が終了した
     //遺物の処理
@@ -751,6 +757,10 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
 void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
 {
     std::vector<Character*>& party = ctx.getParty();
+    float dmg_total = 0.0f;
+    float dmg = 0.0f;
+    float TriggerFollowTrajectry = 0.0f;
+
     //遺物の処理
     //光円錐の処理
     //キャラの処理
@@ -761,7 +771,6 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
     Damage d;
     printf("[%s] 追撃発動！\n", name.c_str());
 
-    float dmg_total =0;
     if(!target.isTargetable())
     {
         //ログに記録
@@ -780,7 +789,6 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
     {
         for(int i = 0; i < TriggerFollowHitCount; i++)
         {
-            float TriggerFollowTrajectry = 0.0f;
             switch(i) //SkillTrajectoryTableを追加攻撃用のテーブルに変更する
             {
                 case 0: {TriggerFollowTrajectry = GiftTrajectoryTable() * 0.20f;  printf("TriggerFollowTrajectry%.3f\n", TriggerFollowTrajectry); break;}
@@ -800,7 +808,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
             }
 
             //ダメージ計算
-            float dmg = d.Damage_calc
+            dmg = d.Damage_calc
             (
                 d.BaseDmg_calc(status.RealAtk, TriggerFollowTrajectry, 0),
                 d.DamageCalc_critMultiplier(isCrit, status.CritDmg),

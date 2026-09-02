@@ -248,6 +248,9 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
+    float dmg_total = 0.0f;
+    float dmg = 0.0f;
+    float basicTrajectry = 0.0f;
 
     //遺物の処理
     
@@ -266,7 +269,6 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     Damage d;
     printf("[%s] 通常攻撃\n", name.c_str());
 
-    float dmg_total = 0.0f;
     
     if(!target.isTargetable())
     {
@@ -286,7 +288,6 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     {
         for(int i = 0; i < BasicAttackHitCount; i++)
         {
-            float basicTrajectry = 0.0f;
             switch(i)
             {
                 case 0: {basicTrajectry = BasicTrajectoryTable() * 0.30f;  printf("basicTrajectry0%.3f\n", basicTrajectry); break;}
@@ -303,7 +304,7 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
                 isCrit = true;    
             }
             //ダメージ計算
-            float dmg = d.Damage_calc
+            dmg = d.Damage_calc
             (
                 d.BaseDmg_calc(status.RealAtk, basicTrajectry, 0),
                 d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
@@ -390,6 +391,9 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
 {
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
+    float dmg_total = 0.0f;
+    float dmg = 0.0f;
+    float skillTrajectry = 0.0f;
     
     //遺物の処理
     //光円錐の処理
@@ -406,7 +410,6 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
     Damage d;
     printf("[%s] スキル:\n", name.c_str());
     
-    float dmg_total =0;
 
     if(!target.isTargetable())
     {
@@ -426,7 +429,6 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
     {
         for(int i = 0; i < SkillkHitCount; i++)
         {
-            float skillTrajectry = 0.0f;
             switch(i)
             {
                 case 0: {skillTrajectry = SkillTrajectoryTable() * 0.20f;  printf("skillTrajectry0%.3f\n", skillTrajectry); break;}
@@ -445,7 +447,7 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
                 isCrit = true;    
             }
             //ダメージ計算
-            float dmg = d.Damage_calc
+            dmg = d.Damage_calc
             (
                 d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
                 d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
@@ -536,6 +538,7 @@ void Seele::useSkillByAttack(std::vector<Enemy*>& target, BattleContext& ctx, in
 {
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
+
     
     // ===== ガード =====
     if(target.empty() && enemies.empty())
@@ -618,6 +621,10 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
     
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
+    float dmg_total = 0.0f;
+    float dmg = 0.0f;
+    float skillTrajectry = 0.0f;
+
     //遺物の処理
     //光円錐の処理
     if(path == lightCone->path) lightCone->onSkill(this, ctx);
@@ -630,7 +637,6 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
     Damage d;
     printf("[%s] スキル:追加攻撃\n", name.c_str());
 
-    float dmg_total =0;
 
     if(!target.isTargetable())
     {
@@ -650,7 +656,6 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
     {
         for(int i = 0; i < SkillkHitCount; i++)
         {
-            float skillTrajectry = 0.0f;
             switch(i){
                 case 0: {skillTrajectry = SkillTrajectoryTable() * 0.20f;  printf("skillTrajectry0%.3f\n", skillTrajectry); break;}
                 case 1: {skillTrajectry = SkillTrajectoryTable() * 0.10f;  printf("skillTrajectry0%.3f\n", skillTrajectry); break;}
@@ -669,7 +674,7 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
             }
 
             //ダメージ計算
-            float dmg = d.Damage_calc
+            dmg = d.Damage_calc
             (
                 d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
                 d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
@@ -756,6 +761,9 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
 
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
+    float dmg_total = 0.0f;
+    float dmg = 0.0f;
+    float skillTrajectry = 0.0f;
 
     //遺物の処理
     //光円錐の処理
@@ -769,7 +777,6 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
     Damage d;
     printf("[%s] スキル:追加攻撃\n", name.c_str());
 
-    float dmg_total =0;
 
     if(!target.isTargetable())
     {
@@ -789,7 +796,6 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
     {
         for(int i = 0; i < SkillkHitCount; i++)
         {
-            float skillTrajectry = 0.0f;
             switch(i)
             {
                 case 0: {skillTrajectry = SkillTrajectoryTable() * 0.20f;  printf("skillTrajectry0%.3f\n", skillTrajectry); break;}
@@ -808,7 +814,7 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
                 isCrit = true;    
             }
             //ダメージ計算
-            float dmg = d.Damage_calc
+            dmg = d.Damage_calc
             (
                 d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
                 d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
@@ -895,6 +901,9 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
 void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
 {
     std::vector<Character*>& party = ctx.getParty();
+    float dmg_total = 0.0f;
+    float dmg = 0.0f;
+    float ultTrajectry = 0.0f;
     //遺物の処理
     //光円錐の処理
     if(isSamePath) lightCone->onUltimate(this, ctx);
@@ -913,7 +922,6 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
     Damage d;
     printf("[%s] 奥義：乱れ蝶\n", name.c_str());
 
-    float dmg_total = 0.0f;
 
     if(!target.isTargetable())
     {
@@ -924,10 +932,10 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
             status.MaxEP, status.CurrentEP, 
-            "ult"
+            "ult_total"
         );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), ELEMENT_QUANTUM, this->id, "ult", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), ELEMENT_QUANTUM, this->id, "ult_total", ctx);
     }
     else
     {
@@ -943,7 +951,7 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
         }
 
         //ダメージ計算
-        float dmg = d.Damage_calc
+        dmg = d.Damage_calc
         (
             d.BaseDmg_calc(status.RealAtk, UltTrajectoryTable(), 0),
             d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
@@ -973,11 +981,11 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)), 
             target.status.MaxToughness, target.status.Toughness, 
             status.MaxEP, status.CurrentEP, 
-            "ult"
+            "ult_total"
         );
 
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), ELEMENT_QUANTUM, this->id, "ult", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), ELEMENT_QUANTUM, this->id, "ult_total", ctx);
     }
     //遺物の処理    
 

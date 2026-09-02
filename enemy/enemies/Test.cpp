@@ -30,7 +30,7 @@ void Test::act(BattleContext& ctx) {
     std::vector<Character*>& party = ctx.getParty();
 
     srand((unsigned int) time(NULL));
-    int idx = rand() % ctx.getParty().size();
+    int idx = rand() % party.size();
     Character* target = party[idx];
 
     int dmg = 10;

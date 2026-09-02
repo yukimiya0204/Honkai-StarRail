@@ -220,6 +220,9 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
+    float dmg_total = 0.0f;
+    float dmg = 0.0f;
+
     //遺物の処理
 
     //光円錐の処理
@@ -232,7 +235,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     Damage d;
     printf("[%s] 通常攻撃\n", name.c_str());
 
-    float dmg_total = 0.0f;
+    
 
     //敵が攻撃可能でないとき
     if(target.isTargetable() == false)
@@ -263,7 +266,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             isCrit = true;    
         }
         //ダメージ計算
-        float dmg = d.Damage_calc
+        dmg = d.Damage_calc
         (
             d.BaseDmg_calc(status.RealAtk, BasicTrajectoryTable(), 0.0f),
             d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
@@ -327,6 +330,9 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
 {
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
+    float dmg_total = 0.0f;
+    float dmg = 0.0f;
+    float skillTrajectry = 0.0f;  
 
     //遺物の処理
 
@@ -339,8 +345,6 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
     //スキルの処理
     Damage d;
     printf("[%s] スキル\n", name.c_str());
-
-    float dmg_total = 0.0f;
 
     for(auto e : enemies)
     {
@@ -363,7 +367,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
         //敵が攻撃可能なとき
         else
         {
-            float skillTrajectry = 0.0f;   
+             
             skillTrajectry = SkillTrajectoryTable() * 0.25f;
             //SkillHitCount回攻撃する  
             for(int i = 0; i < SkillHitCount; i++)
@@ -379,7 +383,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
                 }        
 
                 //ダメージ計算
-                float dmg = d.Damage_calc
+                dmg = d.Damage_calc
                 (
                     d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0.0f),
                     d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
@@ -408,8 +412,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
             
             //MARKが付与されている場合、追加でダメージを与える
             if(BuffEntry* buff = searchBuff(DEBUFFID_CLARA_COUNTER_MARK, e); buff != nullptr)
-            {
-                float skillTrajectry = 0.0f;   
+            {  
                 skillTrajectry = SkillSvargTrajectoryTable() * 0.25f;  
                 
                 for(int i = 0; i < SkillHitCount; i++)
@@ -425,7 +428,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
                     }        
 
                     //ダメージ計算
-                    float dmg = d.Damage_calc
+                    dmg = d.Damage_calc
                     (
                         d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0.0f),
                         d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
@@ -583,8 +586,10 @@ void Clara::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx
 void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
 {
     std::vector<Character*>& party = ctx.getParty();
-    
     Enemy* e = &target;
+    float dmg_total = 0.0f;
+    float dmg = 0.0f;
+    float counterTrajectory = 0.0f;
 
     // 遺物の処理
 
@@ -598,7 +603,6 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
     Damage d;
     printf("[%s] 反撃\n", name.c_str());
 
-    float dmg_total = 0.0f;
 
     // 敵が攻撃可能でないとき
     if(e->isTargetable() == false)
@@ -618,7 +622,6 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
     // 敵が攻撃可能なとき
     else
     {
-        float counterTrajectory = 0.0f;
         counterTrajectory = GiftTrajectoryTable();  
 
         // 乱数の初期化と会心判定
@@ -632,7 +635,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
         }        
 
         //ダメージ計算
-        float dmg = d.Damage_calc
+        dmg = d.Damage_calc
         (
             d.BaseDmg_calc(status.RealAtk, counterTrajectory, 0.0f),
             d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
@@ -694,6 +697,9 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
 {
     std::vector<Character*>& party = ctx.getParty();
     Enemy* e = &target;
+    float dmg_total = 0.0f;
+    float dmg = 0.0f;
+    float counterTrajectory = 0.0f;
 
     // 遺物の処理
 
@@ -714,7 +720,6 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
     Damage d;
     printf("[%s] 反撃（スタック）\n", name.c_str());
 
-    float dmg_total = 0.0f;
 
     // 敵が攻撃可能でないとき
     if(!e->isTargetable())
@@ -733,8 +738,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
     }
     // 敵が攻撃可能なとき
     else
-    {
-        float counterTrajectory = 0.0f;   
+    {   
         counterTrajectory = GiftTrajectoryTable() + UltSvargTrajectoryTable();  
 
         // 乱数の初期化と会心判定
@@ -748,7 +752,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
         }        
 
         //ダメージ計算
-        float dmg = d.Damage_calc
+        dmg = d.Damage_calc
         (
             d.BaseDmg_calc(status.RealAtk, counterTrajectory, 0.0f),
             d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
@@ -825,7 +829,6 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
             }
             else
             {
-                float counterTrajectory = 0.0f;   
                 counterTrajectory = GiftTrajectoryTable() + UltSvargTrajectoryTable();  
 
                 // 乱数の初期化と会心判定
@@ -839,7 +842,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
                 }        
 
                 //ダメージ計算
-                float dmg = d.Damage_calc
+                dmg = d.Damage_calc
                 (
                     d.BaseDmg_calc(status.RealAtk, counterTrajectory, 0.0f),
                     d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
