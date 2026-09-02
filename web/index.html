@@ -653,11 +653,8 @@
                 <div id="unit-status-content"></div>
             </div>
 
-            <div class="round-btn-row">
-                <button id="btn-attack"   class="round-btn round-attack" onclick="doAttack()">通常</button>
-                <button id="btn-skill"    class="round-btn round-skill"  onclick="doSkill()">スキル</button>
-                <button id="btn-ultimate" class="round-btn round-ult"    onclick="doUltimate()">必殺技</button>
-            </div>
+            <!-- 通常/スキル、または必殺技モード中はキャラ固有の必殺技ボタンをここに動的表示 -->
+            <div id="action-btn-row" class="round-btn-row"></div>
         </div>
     </div>
 
@@ -676,6 +673,7 @@ let selectedEnemyIndex = 0;//敵パーティの何番目にいるか
 let selectedCharIndex = 0;//パーティの何番目にいるか
 let selectedUltimateCasterIndex = -1;
 let isUltimateMode = false;
+let ultimateTargetIndex = -1;//必殺技モード中に選択した敵のインデックス（未選択なら-1）
 let currentChar   = 0;//パーティの何番目にいるか
 let battleActive  = false;//現在戦闘中かどうか
 let partySlots = [null, null, null, null];//パーティのスロット
@@ -703,6 +701,14 @@ const ENEMY_IMAGES = {
     SilvermaneGunner: "images/enemyimages/silvermane_gunner.png",
     SilvermaneCannoneer: "images/enemyimages/silvermane_cannoneer.png"
 };
+
+// キャラごとの必殺技ボタン設定（敵ターゲットが必要かどうかで挙動が変わる）
+const CHARACTER_ULTIMATE_OPTIONS = {
+    Clara:  [{ label: "必殺技", requiresTarget: false }],
+    Seele:  [{ label: "必殺技", requiresTarget: true }],
+    Himeko: [{ label: "必殺技", requiresTarget: true }]
+};
+const DEFAULT_ULTIMATE_OPTIONS = [{ label: "必殺技", requiresTarget: true }];
 const LIGHTCONE_IMAGES = {
     InTheNight: "images/lightconeimages/in_the_night.png",
     NightOnTheMilkyWay: "images/lightconeimages/night_on_the_milky_way.png",
@@ -1449,6 +1455,7 @@ async function startBattle(){
     battleActive = true;
     selectedEnemyIndex = 0;
     selectedUltimateCasterIndex = -1;
+    ultimateTargetIndex = -1;
     setUltimateMode(false);
     document.getElementById("result-msg").textContent = "";
     enableButtons();
@@ -1552,7 +1559,12 @@ function updateBattleUI(){
         const card = document.createElement("div");
         card.className = "card battle-unit-card" + (i === selectedEnemyIndex ? " selected" : "");
         card.dataset.unitName = e.name;
-        card.onclick = () => { selectedEnemyIndex = i; showUnitStatusPanel(e, true); updateBattleUI(); };
+        card.onclick = () => {
+            selectedEnemyIndex = i;
+            if (isUltimateMode) ultimateTargetIndex = i; // 必殺技モード中は対象選択として記録する
+            showUnitStatusPanel(e, true);
+            updateBattleUI();
+        };
 
         const enemyBattleImage = ENEMY_IMAGES[e.name];
         applyBattleCardBackground(card, enemyBattleImage, "enemy");
@@ -1581,6 +1593,9 @@ function updateBattleUI(){
             selectedUltimateCasterIndex = i;
             showUnitStatusPanel(c, false);
             updateBattleUI();
+        };
+        card.ondblclick = () => {
+            enterUltimateMode(i); // ダブルクリックでそのキャラの必殺技モードへ入る
         };
 
         const charBattleImage = CHARACTER_IMAGES[c.name];
@@ -1617,12 +1632,15 @@ function updateBattleUI(){
         document.getElementById("result-msg").style.color = "#f44336";
         disableButtons();
         addLog("💀 敗北...", "lose");
+
     }
 */
     // 敵が減ったときに選択インデックスを補正
     if(selectedEnemyIndex >= state.enemies.length){
         selectedEnemyIndex = Math.max(0, state.enemies.length - 1);
     }
+
+    renderActionButtons();
 }
 
 
@@ -1840,51 +1858,101 @@ async function doSkill(){
 
 function setUltimateMode(enabled){
     isUltimateMode = enabled;
-
-    const attackBtn = document.getElementById("btn-attack");
-    const skillBtn = document.getElementById("btn-skill");
-    const ultBtn = document.getElementById("btn-ultimate");
-    if (!attackBtn || !skillBtn || !ultBtn) return;
-
-    attackBtn.disabled = enabled;
-    skillBtn.disabled = enabled;
-    ultBtn.classList.toggle("active", enabled);
 }
 
-// ===== 奥義 =====
-async function doUltimate(){
-    const ptr = Module._getBattleState();
-    const state = JSON.parse(Module.UTF8ToString(ptr));
+// 通常/スキル、または必殺技モード中はキャラ固有の必殺技ボタンを描画する
+function renderActionButtons(){
+    const container = document.getElementById("action-btn-row");
+    if (!container) return;
+    container.innerHTML = "";
 
     if (!isUltimateMode) {
-        setUltimateMode(true);
-        if (selectedUltimateCasterIndex < 0 && state.activeCharIndex >= 0) {
-            selectedUltimateCasterIndex = state.activeCharIndex;
-        }
-        addLog("奥義モード: 味方と敵を選択して、もう一度奥義を押してください", "info");
-        updateBattleUI();
+        const atk = document.createElement("button");
+        atk.id = "btn-attack";
+        atk.className = "round-btn round-attack";
+        atk.textContent = "通常";
+        atk.onclick = doAttack;
+        container.appendChild(atk);
+
+        const skl = document.createElement("button");
+        skl.id = "btn-skill";
+        skl.className = "round-btn round-skill";
+        skl.textContent = "スキル";
+        skl.onclick = doSkill;
+        container.appendChild(skl);
         return;
     }
 
-    if(selectedUltimateCasterIndex < 0){
-        addLog("奥義を使う味方を選択してください", "info");
+    const ptr = Module._getBattleState();
+    const state = JSON.parse(Module.UTF8ToString(ptr));
+    const caster = state.party[selectedUltimateCasterIndex];
+    const options = (caster && CHARACTER_ULTIMATE_OPTIONS[caster.name]) || DEFAULT_ULTIMATE_OPTIONS;
+
+    options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "round-btn round-ult active";
+        btn.textContent = opt.label;
+        btn.onclick = () => confirmUltimate(opt);
+        container.appendChild(btn);
+    });
+}
+
+// パーティカードのダブルクリックで、そのキャラの必殺技モードに入る
+function enterUltimateMode(casterIndex){
+    const ptr = Module._getBattleState();
+    const state = JSON.parse(Module.UTF8ToString(ptr));
+    const caster = state.party[casterIndex];
+    if (!caster) return;
+    if (caster.ep < caster.maxEp) {
+        addLog(`${caster.name} はまだ必殺技を使用できません`, "info");
         return;
     }
 
+    selectedUltimateCasterIndex = casterIndex;
+    ultimateTargetIndex = -1;
+    isUltimateMode = true;
+    addLog(`[${caster.name}] 必殺技モード`, "info");
+    updateBattleUI();
+}
+
+function exitUltimateMode(){
+    isUltimateMode = false;
+    selectedUltimateCasterIndex = -1;
+    ultimateTargetIndex = -1;
+}
+
+// ===== 必殺技（キャラ固有ボタンから呼ばれる） =====
+async function confirmUltimate(opt){
+    if (selectedUltimateCasterIndex < 0) return;
+
+    const ptr = Module._getBattleState();
+    const state = JSON.parse(Module.UTF8ToString(ptr));
     const casterIndex = selectedUltimateCasterIndex;
     const caster = state.party[casterIndex];
-    if (!caster) {
-        addLog("奥義を使う味方が不正です", "info");
+    if (!caster) return;
+
+    let targetIndex;
+    if (opt.requiresTarget) {
+        if (ultimateTargetIndex < 0) {
+            addLog("敵を選択してください", "info");
+            return; // 対象未選択のときは発動しない
+        }
+        targetIndex = ultimateTargetIndex;
+    } else {
+        targetIndex = state.enemies.length > 0 ? 0 : -1;
+    }
+
+    if (targetIndex < 0 || targetIndex >= state.enemies.length) {
+        addLog("対象の敵がいません", "info");
         return;
     }
 
-    const result = Module._doUltimate(casterIndex, selectedEnemyIndex);
-    addLog(`[${caster.name}] 奥義`, "ult");
+    const result = Module._doUltimate(casterIndex, targetIndex);
+    addLog(`[${caster.name}] 必殺技`, "ult");
     await displayBattleLog();
     handleResult(result);
 
-    selectedUltimateCasterIndex = -1;
-    setUltimateMode(false);
+    exitUltimateMode();
     updateBattleUI();
 }
 
@@ -1910,6 +1978,7 @@ function handleResult(result){
 function resetGame(){
     battleActive = false;
     selectedUltimateCasterIndex = -1;
+    ultimateTargetIndex = -1;
     setUltimateMode(false);
 
     // C++側のインスタンスを削除してメモリをクリーンにする
@@ -1947,15 +2016,18 @@ function addLog(text, type){
 }
 
 function enableButtons(){
-    ["btn-attack","btn-skill","btn-ultimate"].forEach(id => {
-        document.getElementById(id).disabled = false;
+    ["btn-attack","btn-skill"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = false;
     });
 }
 
 function disableButtons(){
-    ["btn-attack","btn-skill","btn-ultimate"].forEach(id => {
-        document.getElementById(id).disabled = true;
+    ["btn-attack","btn-skill"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = true;
     });
+    if (isUltimateMode) exitUltimateMode();
 }
 </script>
 </body>

@@ -633,6 +633,9 @@ const char* getBattleLog(){
         
         // ap（ActionPoints）もリセット
         ap = ActionPoints();
+
+        // 3. 戦闘ログもクリアする（クリアしないと前回の戦闘のログが残り続ける）
+        BattleLog::clear();
     }
 
     
