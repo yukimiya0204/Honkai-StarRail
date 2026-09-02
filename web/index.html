@@ -481,6 +481,7 @@
         .battle-center #log {
             flex: 1;
             min-height: 0;
+            max-height: 60vh;
             margin-top: 10px;
         }
         .battle-right {
@@ -2012,6 +2013,12 @@ function addLog(text, type){
     div.className = "log-" + type;
     div.textContent = text;
     log.appendChild(div);
+
+    // ログが200行を超えたら古い行から削除する
+    while (log.children.length > 200) {
+        log.removeChild(log.firstChild);
+    }
+
     log.scrollTop = log.scrollHeight;
 }
 
