@@ -462,14 +462,26 @@
             flex-direction: column;
             gap: 14px;
         }
-        .battle-left #log {
+        .battle-left .turn-list {
             flex: 1;
             min-height: 0;
-            font-size: 15px;
+            overflow-y: auto;
+        }
+        .battle-left #btn-reset {
+            flex: none;
+            padding: 10px;
+            font-size: 14px;
         }
         .battle-center {
             flex: 1;
             min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        .battle-center #log {
+            flex: 1;
+            min-height: 0;
+            margin-top: 10px;
         }
         .battle-right {
             width: 440px;
@@ -605,17 +617,16 @@
 <!-- ===== 画面4：戦闘 ===== -->
 <div id="screen-battle" class="screen">
     <div class="battle-grid">
-        <!-- 左列：速度表 → ログ → リセット（重ならず縦に並ぶ） -->
+        <!-- 左列：速度表 → リセット（重ならず縦に並ぶ） -->
         <div class="battle-left">
             <div id="turn-order-container" class="turn-list">
                 <h3>行動準</h3>
                 <ul id="turn-order-list"></ul>
             </div>
-            <div id="log"></div>
             <button id="btn-reset" class="btn-red" onclick="resetGame()">リセット</button>
         </div>
 
-        <!-- 中央列：敵・パーティ -->
+        <!-- 中央列：敵・パーティ・ログ（SPの下に配置） -->
         <div class="battle-center">
             <div id="current-action-unit" class="action-display">
                 現在行動中: <span id="active-char-name">なし</span>
@@ -631,6 +642,8 @@
             <div class="status-bar">
                 <span class="sp-display" id="sp-display">SP: 0 / 5</span>
             </div>
+
+            <div id="log"></div>
         </div>
 
         <!-- 右列：ステータス（常時表示） → 通常/スキル/必殺技 -->
