@@ -293,11 +293,9 @@
             border: 1px solid #333;
             border-radius: 6px;
             padding: 10px;
-            height: 180px;
             overflow-y: auto;
             font-family: monospace;
             font-size: 13px;
-            margin-top: 10px;
         }
         .log-info   { color: #aaa; }
         .log-damage { color: #f44336; }
@@ -328,28 +326,21 @@
 
         /*速度表*/
         .action-display{
-            position: absolute;
-            top: 10px;
-            left: 10px;
-
             background-color: rgba(0, 0, 0, 0.7);/* 半透明の黒背景 */
             color: #e0b84a;
             padding: 10px 20px;
             border: 1px solid #e0b84a;
             border-radius: 5px;
             font-weight: bold;
-            z-index: 100;
+            margin-bottom: 10px;
         }
 
         .turn-list{
-            position: absolute;
-            top: 60px;
-            left: 10px;
             background: rgba(0, 0, 0, 0.8);
             color: white;
             padding: 10px;
             border: 1px solid #e0b84a;
-            width: 150px;
+            width: 100%;
         }
 
         #turn-order-list {
@@ -456,21 +447,29 @@
         height: 8px;
         }
 
-        /* 戦闘画面レイアウト：中央（敵・味方・ログ）と右側（ステータス・行動ボタン） */
-        .battle-body {
+        /* 戦闘画面レイアウト：左（速度表・ログ・リセット）中央（敵・味方）右（ステータス・行動ボタン） */
+        .battle-grid {
             display: flex;
             gap: 20px;
-            align-items: flex-start;
             margin-top: 10px;
+            min-height: 560px;
         }
-        .battle-field {
+        .battle-left {
+            width: 200px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .battle-left #log {
+            flex: 1;
+            min-height: 0;
+        }
+        .battle-center {
             flex: 1;
             min-width: 0;
         }
-        #screen-battle #log {
-            max-width: 480px;
-        }
-        .battle-side-panel {
+        .battle-right {
             width: 320px;
             flex-shrink: 0;
             display: flex;
@@ -479,10 +478,11 @@
             gap: 16px;
         }
 
-        /* キャラ/敵クリックで表示するステータスパネル（縦は縦スクロール、横は底辺にスクロールバー） */
+        /* キャラ/敵クリックで表示するステータスパネル（常時表示、縦は縦スクロール、横は底辺にスクロールバー） */
         .unit-status-panel {
             width: 100%;
-            max-height: 480px;
+            flex: 1;
+            min-height: 0;
             overflow-y: auto;
             overflow-x: auto;
             background: #111827;
@@ -490,7 +490,6 @@
             border-radius: 8px;
             padding: 12px;
         }
-        .unit-status-panel.hidden { display: none; }
         .unit-status-panel h3 { margin-top: 0; color: #e0b84a; }
 
         /* 右下の丸型アクションボタン */
@@ -602,20 +601,24 @@
 
 <!-- ===== 画面4：戦闘 ===== -->
 <div id="screen-battle" class="screen">
-    <!-- ★ここに追加：左上の行動中キャラ表示エリア -->
-    <div id="current-action-unit" class="action-display">
-        現在行動中: <span id="active-char-name">なし</span>
-    </div>
+    <div class="battle-grid">
+        <!-- 左列：速度表 → ログ → リセット（重ならず縦に並ぶ） -->
+        <div class="battle-left">
+            <div id="turn-order-container" class="turn-list">
+                <h3>行動準</h3>
+                <ul id="turn-order-list"></ul>
+            </div>
+            <div id="log"></div>
+            <button id="btn-reset" class="btn-red" onclick="resetGame()">リセット</button>
+        </div>
 
-    <div id="turn-order-container" class="turn-list">
-        <h3>行動準</h3>
-        <ul id="turn-order-list"></ul>
-    </div>
+        <!-- 中央列：敵・パーティ -->
+        <div class="battle-center">
+            <div id="current-action-unit" class="action-display">
+                現在行動中: <span id="active-char-name">なし</span>
+            </div>
+            <div id="result-msg"></div>
 
-    <div id="result-msg"></div>
-
-    <div class="battle-body">
-        <div class="battle-field">
             <h3>敵</h3>
             <div class="card-row" id="enemies"></div>
 
@@ -625,12 +628,11 @@
             <div class="status-bar">
                 <span class="sp-display" id="sp-display">SP: 0 / 5</span>
             </div>
-
-            <div id="log"></div>
         </div>
 
-        <div class="battle-side-panel">
-            <div id="unit-status-panel" class="unit-status-panel hidden">
+        <!-- 右列：ステータス（常時表示） → 通常/スキル/必殺技 -->
+        <div class="battle-right">
+            <div id="unit-status-panel" class="unit-status-panel">
                 <h3 id="unit-status-title">ステータス</h3>
                 <div id="unit-status-content"></div>
             </div>
@@ -644,7 +646,6 @@
     </div>
 
     <div class="btn-row">
-        <button id="btn-reset" class="btn-red" onclick="resetGame()">リセット</button>
         <button id="btn-status" class="btn-blue" onclick="displayStatus()">ステータス画面</button>
     </div>
 </div>
@@ -1403,14 +1404,12 @@ function renderStatusPreviewOnBattle(state){
 
 // 戦闘画面でキャラ/敵カードをクリックしたときに右側パネルへ個別ステータスを表示する
 function showUnitStatusPanel(unit, isEnemy){
-    const panel = document.getElementById("unit-status-panel");
     const title = document.getElementById("unit-status-title");
     const content = document.getElementById("unit-status-content");
-    if (!panel || !title || !content) return;
+    if (!title || !content) return;
 
     title.textContent = `${unit.name} のステータス`;
     content.innerHTML = isEnemy ? enemyStatusHtml(unit) : characterStatusHtml(unit);
-    panel.classList.remove("hidden");
 }
 
 function displayStatus(){
@@ -1904,7 +1903,11 @@ function resetGame(){
 
     document.getElementById("log").innerHTML = "";
     document.getElementById("result-msg").textContent = "";
-    
+
+    // 選択中キャラがいない状態に戻す（カード枠は常に表示したまま中身だけ空にする）
+    document.getElementById("unit-status-title").textContent = "ステータス";
+    document.getElementById("unit-status-content").innerHTML = "";
+
     showScreen("screen-char");
     renderPartySlots();
     renderEnemySlots();
