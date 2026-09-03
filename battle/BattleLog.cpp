@@ -12,8 +12,14 @@ void BattleLog::addDamage(
     const std::string& targetName,
     int damage,
     bool isCrit,
+    int MaxHp,
+    int currentHp,
+    int MaxToughness,
+    int currentToughness, 
+    float MaxEP,
+    float currentEP,
     const std::string& type){
-        events.push_back({attackerName, targetName, damage, isCrit, type});
+        events.push_back({attackerName, targetName, damage, isCrit, MaxHp, currentHp, MaxToughness, currentToughness, MaxEP, currentEP, type});
     }
 
 void BattleLog::addFinalDamage(
@@ -34,6 +40,12 @@ std::string BattleLog::toJson(){
             << "\"target\":\""   << e.targetName   << "\","
             << "\"damage\":"     << e.damage        << ","
             << "\"isCrit\":"     << (e.isCrit ? "true" : "false") << ","
+            << "\"MaxHp\":"      << e.MaxHp         << ","
+            << "\"currentHp\":"  << e.currentHp     << ","
+            << "\"MaxToughness\":" << e.MaxToughness << ","
+            << "\"currentToughness\":" << e.currentToughness << ","
+            << "\"MaxEP\":"      << e.MaxEP         << ","
+            << "\"currentEP\":"  << e.currentEP     << ","
             << "\"type\":\""     << e.type          << "\""
             << "}";
     }

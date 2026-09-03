@@ -112,6 +112,12 @@ Status CharacterJson::loadCharacterStatus(const std::string& name) {
     s.Follow_DMG_Taken     = data.value("Follow_DMG_Taken", 0.0f);
     s.Dot_DMG_Taken        = data.value("Dot_DMG_Taken", 0.0f);
     s.Additional_DMG_Taken = data.value("Additional_DMG_Taken", 0.0f);
+
+    s.Dmg_Migration = data.value("Dmg_Migration", 0.0f);
+    s.Weaken        = data.value("Weaken", 0.0f);
+
+    s.AggroModifier = data.value("AggroModifier", 0.0f);
+
     printf("[JsonLoader] %s のステータスを読み込みました\n",
         name.c_str());
 

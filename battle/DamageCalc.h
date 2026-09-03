@@ -3,6 +3,7 @@
 #include <string>
 
 #include "../character/Status.h"
+class Character;
 
 class Damage{
 public:
@@ -48,5 +49,12 @@ public:
          const float weaknessBreakEfficiency, const float ToughnessVulnerability, const float AbilityMultiplier);
 
      float GetAbilityMultiplier(const float amount);
+
+     //アグロ値の計算
+    float AggroCalc(const float baseAggro, const float aggroModifier);
+    //アグロの確立の計算
+    float AggroChanceCalc(const float characterAggro, const float totalAggro);
+    //アグロによるキャラクターの決定関数
+    float AggroTargetSelect(std::vector<Character*>& party);
 
 };

@@ -9,7 +9,8 @@
             background: #1a1a2e;
             color: #eee;
             font-family: sans-serif;
-            max-width: 900px;
+            max-width: 1800px;
+            width: 96vw;
             margin: 0 auto;
             padding: 20px;
         }
@@ -276,12 +277,15 @@
             padding: 2px 6px;
             border-radius: 4px;
             font-size: 0.8em;
-            margin-right: 4px;
             display: inline-block;
+            width: fit-content;
         }
         .buff-list {
             margin-top: 5px;
             min-height: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
         }
 
         /* ログ */
@@ -290,11 +294,9 @@
             border: 1px solid #333;
             border-radius: 6px;
             padding: 10px;
-            height: 180px;
             overflow-y: auto;
             font-family: monospace;
             font-size: 13px;
-            margin-top: 10px;
         }
         .log-info   { color: #aaa; }
         .log-damage { color: #f44336; }
@@ -325,28 +327,21 @@
 
         /*速度表*/
         .action-display{
-            position: absolute;
-            top: 10px;
-            left: 10px;
-
             background-color: rgba(0, 0, 0, 0.7);/* 半透明の黒背景 */
             color: #e0b84a;
             padding: 10px 20px;
             border: 1px solid #e0b84a;
             border-radius: 5px;
             font-weight: bold;
-            z-index: 100;
+            margin-bottom: 10px;
         }
 
         .turn-list{
-            position: absolute;
-            top: 60px;
-            left: 10px;
             background: rgba(0, 0, 0, 0.8);
             color: white;
             padding: 10px;
             border: 1px solid #e0b84a;
-            width: 150px;
+            width: 100%;
         }
 
         #turn-order-list {
@@ -425,9 +420,9 @@
         }
 
         :root {
-        --battle-card-width: 150px;
-        --battle-card-padding: 10px;
-        --battle-card-gap: 10px;
+        --battle-card-width: 200px;
+        --battle-card-padding: 14px;
+        --battle-card-gap: 16px;
         }
 
         /* 戦闘画面の敵・味方は1行固定で中央寄せ */
@@ -452,6 +447,88 @@
         #screen-battle .battle-unit-card .bar-wrap {
         height: 8px;
         }
+
+        /* 戦闘画面レイアウト：左（速度表・ログ・リセット）中央（敵・味方）右（ステータス・行動ボタン） */
+        .battle-grid {
+            display: flex;
+            gap: 24px;
+            margin-top: 10px;
+            height: 78vh;
+        }
+        .battle-left {
+            width: 280px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .battle-left .turn-list {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+        }
+        .battle-left #btn-reset {
+            flex: none;
+            padding: 10px;
+            font-size: 14px;
+        }
+        .battle-center {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        .battle-center #log {
+            flex: 1;
+            min-height: 0;
+            max-height: 60vh;
+            margin-top: 10px;
+        }
+        .battle-right {
+            width: 440px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* キャラ/敵クリックで表示するステータスパネル（常時表示、縦は縦スクロール、横は底辺にスクロールバー） */
+        .unit-status-panel {
+            width: 100%;
+            flex: 1;
+            min-height: 0;
+            max-height: 70vh;
+            overflow-y: auto;
+            overflow-x: auto;
+            background: #111827;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 12px;
+        }
+        .unit-status-panel h3 { margin-top: 0; color: #e0b84a; }
+
+        /* 右下の丸型アクションボタン */
+        .round-btn-row {
+            display: flex;
+            gap: 24px;
+        }
+        .round-btn {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: none;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            flex: none;
+            color: white;
+        }
+        .round-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .round-attack { background: #4caf50; }
+        .round-skill  { background: #2196f3; }
+        .round-ult    { background: #e0b84a; color: #1a1a2e; }
+        .round-ult.active { box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.6); }
 
     </style>
 </head>
@@ -533,58 +610,71 @@
     <div id="status-previewOnBattle"></div>
     <div class="btn-row">
         <button class="btn-blue" onclick="goToEnemySelect()">← 戻る</button>
-        <button class="btn-green" onclick="startBattle()">⚔️ 戦闘続行</button>
+        <button class="btn-green" onclick="resumeBattle()">⚔️ 戦闘続行</button>
     </div>
 </div>
 
 
 <!-- ===== 画面4：戦闘 ===== -->
 <div id="screen-battle" class="screen">
-    <!-- ★ここに追加：左上の行動中キャラ表示エリア -->
-    <div id="current-action-unit" class="action-display">
-        現在行動中: <span id="active-char-name">なし</span>
-    </div>
+    <div class="battle-grid">
+        <!-- 左列：速度表 → リセット（重ならず縦に並ぶ） -->
+        <div class="battle-left">
+            <div id="turn-order-container" class="turn-list">
+                <h3>行動準</h3>
+                <ul id="turn-order-list"></ul>
+            </div>
+            <button id="btn-reset" class="btn-red" onclick="resetGame()">リセット</button>
+        </div>
 
-    <div id="turn-order-container" class="turn-list">
-        <h3>行動準</h3>
-        <ul id="turn-order-list"></ul>
-        </ul>
-    </div>
+        <!-- 中央列：敵・パーティ・ログ（SPの下に配置） -->
+        <div class="battle-center">
+            <div id="current-action-unit" class="action-display">
+                現在行動中: <span id="active-char-name">なし</span>
+            </div>
+            <div id="result-msg"></div>
 
-    <div id="result-msg"></div>
+            <h3>敵</h3>
+            <div class="card-row" id="enemies"></div>
 
-    <h3>敵</h3>
-    <div class="card-row" id="enemies"></div>
+            <h3>パーティ</h3>
+            <div class="card-row" id="party"></div>
 
-    <h3>パーティ</h3>
-    <div class="card-row" id="party"></div>
+            <div class="status-bar">
+                <span class="sp-display" id="sp-display">SP: 0 / 5</span>
+            </div>
 
-    <div class="status-bar">
-        <span class="sp-display" id="sp-display">SP: 0 / 5</span>
+            <div id="log"></div>
+        </div>
+
+        <!-- 右列：ステータス（常時表示） → 通常/スキル/必殺技 -->
+        <div class="battle-right">
+            <div id="unit-status-panel" class="unit-status-panel">
+                <h3 id="unit-status-title">ステータス</h3>
+                <div id="unit-status-content"></div>
+            </div>
+
+            <!-- 通常/スキル、または必殺技モード中はキャラ固有の必殺技ボタンをここに動的表示 -->
+            <div id="action-btn-row" class="round-btn-row"></div>
+        </div>
     </div>
 
     <div class="btn-row">
-        <button id="btn-attack"   class="btn-green"  onclick="doAttack()">通常攻撃</button>
-        <button id="btn-skill"    class="btn-blue"   onclick="doSkill()">スキル</button>
-        <button id="btn-ultimate" class="btn-purple" onclick="doUltimate()">奥義</button>
+        <button id="btn-status" class="btn-blue" onclick="displayStatus()">ステータス画面</button>
     </div>
-
-    <div class="btn-row">
-        <button id="btn-reset", class="btn-red" onclick="resetGame()">リセット</button>
-        <button id="btn-status",class="btn-blue" onclick="displayStatus()">ステータス画面</button>
-    </div>
-
-    <div id="log"></div>
 </div>
 
 <script src="index.js"></script>
 <script>
+
 // ===== 状態管理 =====
 let selectedChar  = "Himeko";//現在選択しているキャラ
 let selectedEnemy = "AutomatonBeetle";//現在選択している敵
 let selectedEnemyIndex = 0;//敵パーティの何番目にいるか
+let selectedCharIndex = 0;//パーティの何番目にいるか
 let selectedUltimateCasterIndex = -1;
 let isUltimateMode = false;
+let ultimateTargetIndex = -1;//必殺技モード中に選択した敵のインデックス（未選択なら-1）
 let currentChar   = 0;//パーティの何番目にいるか
 let battleActive  = false;//現在戦闘中かどうか
 let partySlots = [null, null, null, null];//パーティのスロット
@@ -596,12 +686,13 @@ let isLightconeSelectionOpen = false;
 let isEnemySelectionOpen = false;
 
 //======画像の差し込み=====
-const CHARS  = ["Himeko", "Seele", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a"];//ゲームで使えるキャラクター
+const CHARS  = ["Himeko", "Seele", "Clara", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a"];//ゲームで使えるキャラクター
 const ENEMIES = ["AutomatonBeetle", "AutomatonSpider", "AutomatonHound", "SilvermaneSoldier",
  "SilvermaneGunner", "SilvermaneCannoneer", "Test"];//ゲームで使える敵
 const CHARACTER_IMAGES = {
     Himeko: "images/characterimages/himeko.png",
-    Seele: "images/characterimages/seele.png"
+    Seele: "images/characterimages/seele.png",
+    Clara: "images/characterimages/clara.png"
 };
 const ENEMY_IMAGES = {
     AutomatonBeetle: "images/enemyimages/automaton_beetle.png",
@@ -611,9 +702,18 @@ const ENEMY_IMAGES = {
     SilvermaneGunner: "images/enemyimages/silvermane_gunner.png",
     SilvermaneCannoneer: "images/enemyimages/silvermane_cannoneer.png"
 };
+
+// キャラごとの必殺技ボタン設定（敵ターゲットが必要かどうかで挙動が変わる）
+const CHARACTER_ULTIMATE_OPTIONS = {
+    Clara:  [{ label: "必殺技", requiresTarget: false }],
+    Seele:  [{ label: "必殺技", requiresTarget: true }],
+    Himeko: [{ label: "必殺技", requiresTarget: true }]
+};
+const DEFAULT_ULTIMATE_OPTIONS = [{ label: "必殺技", requiresTarget: true }];
 const LIGHTCONE_IMAGES = {
     InTheNight: "images/lightconeimages/in_the_night.png",
-    NightOnTheMilkyWay: "images/lightconeimages/night_on_the_milky_way.png"
+    NightOnTheMilkyWay: "images/lightconeimages/night_on_the_milky_way.png",
+    SomethingIrreplaceable: "images/lightconeimages/something_irreplaceable.png"
 };
 
 const CHARACTER_CARD_BG_OPACITY = 0.9;
@@ -1212,11 +1312,9 @@ function renderStatusPreview(state){
     div.innerHTML = html;
 }
 
-function renderStatusPreviewOnBattle(state){
-    const div = document.getElementById("status-previewOnBattle");
-    let html = "<h3>パーティ</h3><div class='card-row'>";
-    state.party.forEach(c => {
-        html += `<div class="card">
+// パーティメンバー1人分のステータスHTMLを生成する（戦闘中ステータス画面／個別ステータスパネル共通）
+function characterStatusHtml(c){
+    return `<div class="card">
             <b>${c.name}</b>
             
             <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">基礎ステータス</div>
@@ -1294,17 +1392,16 @@ function renderStatusPreviewOnBattle(state){
             <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">保有バフ</div>
             <div class="buff-list">
                 ${c.buffs && c.buffs.length > 0 
-                    ? c.buffs.map(b => `<span class="buff-item">${b}</span>`).join(' ') 
+                    ? c.buffs.map(b => `<span class="buff-item">${b}</span>`).join('') 
                 : '<span style="color: #666;">なし</span>'}
             </div>
 
             </div>`;
+}
 
-
-    });
-    html += "</div><h3>敵</h3><div class='card-row'>";
-    state.enemies.forEach(e => {
-        html += `<div class="card">
+// 敵1体分のステータスHTMLを生成する（戦闘中ステータス画面／個別ステータスパネル共通）
+function enemyStatusHtml(e){
+    return `<div class="card">
             <b>${e.name}</b>
             <div>HP: ${e.hp} </div>
             <div>Level: ${e.level} </div>
@@ -1312,13 +1409,30 @@ function renderStatusPreviewOnBattle(state){
             <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">保有バフ</div>
             <div class="buff-list">
                 ${e.buffs && e.buffs.length > 0 
-                    ? e.buffs.map(b => `<span class="buff-item">${b}</span>`).join(' ') 
+                    ? e.buffs.map(b => `<span class="buff-item">${b}</span>`).join('') 
                 : '<span style="color: #666;">なし</span>'}
             </div>
         </div>`;
-    });
+}
+
+function renderStatusPreviewOnBattle(state){
+    const div = document.getElementById("status-previewOnBattle");
+    let html = "<h3>パーティ</h3><div class='card-row'>";
+    state.party.forEach(c => { html += characterStatusHtml(c); });
+    html += "</div><h3>敵</h3><div class='card-row'>";
+    state.enemies.forEach(e => { html += enemyStatusHtml(e); });
     html += "</div>";
     div.innerHTML = html;
+}
+
+// 戦闘画面でキャラ/敵カードをクリックしたときに右側パネルへ個別ステータスを表示する
+function showUnitStatusPanel(unit, isEnemy){
+    const title = document.getElementById("unit-status-title");
+    const content = document.getElementById("unit-status-content");
+    if (!title || !content) return;
+
+    title.textContent = `${unit.name} のステータス`;
+    content.innerHTML = isEnemy ? enemyStatusHtml(unit) : characterStatusHtml(unit);
 }
 
 function displayStatus(){
@@ -1338,16 +1452,25 @@ function displayStatus(){
 
 
 // ===== 戦闘開始 =====
-function startBattle(){
+async function startBattle(){
     battleActive = true;
     selectedEnemyIndex = 0;
     selectedUltimateCasterIndex = -1;
+    ultimateTargetIndex = -1;
     setUltimateMode(false);
     document.getElementById("result-msg").textContent = "";
     enableButtons();
     showScreen("screen-battle");
     addLog("⚔️ 戦闘開始！", "win");
+
+    updateBattleUI();
     Module._startBattleLoop();   // ← 追加
+    await displayBattleLog();
+    updateBattleUI();
+}
+
+function resumeBattle(){
+    showScreen("screen-battle");
     updateBattleUI();
 }
 
@@ -1358,6 +1481,51 @@ function applyBattleCardBackground(card, imagePath, type) {
     card.classList.add(type === "enemy" ? "enemy-card" : "character-card");
     card.style.setProperty("--card-bg", `url('${imagePath}')`);
     card.style.setProperty("--card-bg-opacity", 0.8); // 透明度を調整
+}
+
+// ===== HP/EP/SP表示更新 =====
+// target内のhp-bar/ep-barと#sp-displayを、渡された値で更新する共通関数
+// ===== HP/EP/SP/靭性表示更新 =====
+// target内のhp-bar/ep-bar/to-barと#sp-displayを、渡された値で更新する共通関数
+// 各値はnull/undefinedなら更新をスキップする（一部の情報しかないイベントで他の値を壊さないため）
+function renderStatusBars(target, maxHp, hp, sp, ep, maxEp, toughness, maxToughness){
+    if(target){
+        if(maxHp != null && hp != null){
+            const hpPct = maxHp > 0 ? (hp / maxHp * 100) : 0;
+            const hpText = target.querySelector(".hp-text");
+            const hpBar  = target.querySelector(".hp-bar");
+            if(hpText) hpText.textContent = `HP: ${hp} / ${maxHp}`;
+            if(hpBar)  hpBar.style.width = hpPct + "%";
+        }
+
+        if(ep != null && maxEp != null){
+            const epPct = maxEp > 0 ? (ep / maxEp * 100) : 0;
+            const epText = target.querySelector(".ep-text");
+            const epBar  = target.querySelector(".ep-bar");
+            if(epText) epText.textContent = `EP: ${ep} / ${maxEp}`;
+            if(epBar)  epBar.style.width = epPct + "%";
+        }
+
+        if(toughness != null && maxToughness != null){
+            const toPct = maxToughness > 0 ? (toughness / maxToughness * 100) : 0;
+            const toText = target.querySelector(".toughness-text");
+            const toBar  = target.querySelector(".to-bar");
+            if(toText) toText.textContent = `靭性: ${toughness} / ${maxToughness}`;
+            if(toBar)  toBar.style.width = toPct + "%";
+        }
+    }
+
+    // spがnull/undefinedの場合はSP表示を更新しない（敌カードなどSPを持たないユニット用）
+    if(sp != null){
+        const spDisplay = document.getElementById("sp-display");
+        if(spDisplay) spDisplay.textContent = `SP: ${sp} / 5`;
+    }
+}
+
+// ユニット名からパーティ/敵カードを検索する（同名ユニットが複数ある場合は最初の1件を返す）
+function findUnitCardByName(name){
+    if(!name) return null;
+    return document.querySelector(`.battle-unit-card[data-unit-name="${CSS.escape(name)}"]`);
 }
 
 function updateBattleUI(){
@@ -1389,14 +1557,15 @@ function updateBattleUI(){
     const enemyDiv = document.getElementById("enemies");
     enemyDiv.innerHTML = "";
     state.enemies.forEach((e, i) => {
-      // e.currentHp と e.maxHp を計算に使う
-        const hpPct = e.maxHp > 0 ? (e.currentHp / e.maxHp * 100) : 0;
-        // e.toughness と e.maxToughness を計算に使う（変数名も合わせる）
-        const toPct = e.maxToughness > 0 ? (e.toughness / e.maxToughness * 100) : 0;
-        
         const card = document.createElement("div");
         card.className = "card battle-unit-card" + (i === selectedEnemyIndex ? " selected" : "");
-        card.onclick = () => { selectedEnemyIndex = i; updateBattleUI(); };
+        card.dataset.unitName = e.name;
+        card.onclick = () => {
+            selectedEnemyIndex = i;
+            if (isUltimateMode) ultimateTargetIndex = i; // 必殺技モード中は対象選択として記録する
+            showUnitStatusPanel(e, true);
+            updateBattleUI();
+        };
 
         const enemyBattleImage = ENEMY_IMAGES[e.name];
         applyBattleCardBackground(card, enemyBattleImage, "enemy");
@@ -1404,26 +1573,30 @@ function updateBattleUI(){
         card.innerHTML = `
             <div class="card-content">
                 <b>${e.name}</b>
-                <div>HP: ${e.currentHp} / ${e.maxHp}</div>
-                <div class="bar-wrap"><div class="bar hp-bar" style="width:${hpPct}%"></div></div>
-                <div>靭性: ${e.toughness} / ${e.maxToughness}</div>
-                <div class="bar-wrap"><div class="bar to-bar" style="width:${toPct}%"></div></div>
+                <div class="hp-text"></div>
+                <div class="bar-wrap"><div class="bar hp-bar"></div></div>
+                <div class="toughness-text"></div>
+                <div class="bar-wrap"><div class="bar to-bar"></div></div>
             </div>
         `;
         enemyDiv.appendChild(card);
+        renderStatusBars(card, e.maxHp, e.currentHp, null, null, null, e.toughness, e.maxToughness);
     });
 
     // パーティ
     const partyDiv = document.getElementById("party");
     partyDiv.innerHTML = "";
     state.party.forEach((c, i) => {
-        const hpPct = c.maxHp > 0 ? (c.currentHp / c.maxHp * 100) : 0;
-        const epPct = c.maxEp > 0 ? (c.ep / c.maxEp * 100) : 0;
         const card  = document.createElement("div");
         card.className = "card battle-unit-card" + (i === currentChar ? " selected" : "") + (isUltimateMode && i === selectedUltimateCasterIndex ? " ult-ready" : "");
+        card.dataset.unitName = c.name;
         card.onclick = () => {
             selectedUltimateCasterIndex = i;
+            showUnitStatusPanel(c, false);
             updateBattleUI();
+        };
+        card.ondblclick = () => {
+            enterUltimateMode(i); // ダブルクリックでそのキャラの必殺技モードへ入る
         };
 
         const charBattleImage = CHARACTER_IMAGES[c.name];
@@ -1432,19 +1605,19 @@ function updateBattleUI(){
         card.innerHTML = `
             <div class="card-content">
                 <b>${c.name}</b>
-                <div>HP: ${c.currentHp} / ${c.maxHp}</div>
-                <div class="bar-wrap"><div class="bar hp-bar" style="width:${hpPct}%"></div></div>
-                <div>EP: ${c.ep} / ${c.maxEp}</div>
-                <div class="bar-wrap"><div class="bar ep-bar" style="width:${epPct}%"></div></div>
+                <div class="hp-text"></div>
+                <div class="bar-wrap"><div class="bar hp-bar"></div></div>
+                <div class="ep-text"></div>
+                <div class="bar-wrap"><div class="bar ep-bar"></div></div>
             </div>
         `;
         partyDiv.appendChild(card);
+        renderStatusBars(card, c.maxHp, c.currentHp, c.sp, c.ep, c.maxEp);
     });
 
-    // SP
+    // SP（表示は現在操作中キャラのSPを使う。renderStatusBars内で#sp-displayが更新される）
     if(state.party.length > 0){
-        document.getElementById("sp-display").textContent =
-            `SP: ${state.party[currentChar].sp} / 5`;
+        renderStatusBars(null, 0, 0, state.party[currentChar].sp, 0, 0);
     }
 
     // 勝敗
@@ -1460,13 +1633,17 @@ function updateBattleUI(){
         document.getElementById("result-msg").style.color = "#f44336";
         disableButtons();
         addLog("💀 敗北...", "lose");
+
     }
 */
     // 敵が減ったときに選択インデックスを補正
     if(selectedEnemyIndex >= state.enemies.length){
         selectedEnemyIndex = Math.max(0, state.enemies.length - 1);
     }
+
+    renderActionButtons();
 }
+
 
 // リストを描画する関数を新しく作る
 function renderTurnOrder(units) {
@@ -1562,14 +1739,21 @@ async function displayBattleLog(){
         }
         addLog(text, type);
 
-            updateBattleUI()
+            // イベントの名前で対象カードを特定し、そのイベント自体が持つHP/靭性/EPでバーを更新する
+            const targetCard = findUnitCardByName(ev.target);
+            renderStatusBars(targetCard, ev.MaxHp, ev.currentHp, null, null, null, ev.currentToughness, ev.MaxToughness);
+            renderStatusBars(targetCard, null, null, null, ev.currentEP, ev.MaxEP);
+            renderStatusBars(targetCard, null, null, null, null, null, ev.currentToughness, ev.MaxToughness);
             
-            
-            await sleep(400);
+            const attackerCard = findUnitCardByName(ev.attacker);
+            renderStatusBars(attackerCard, null, null, null, ev.currentEP, ev.MaxEP);
+            renderStatusBars(attackerCard, null, null, ev.currentSP, null, null);
+            renderStatusBars(attackerCard, null, null, null, null, null, ev.currentToughness, ev.MaxToughness);
+            await sleep(300);
         
     }
+    updateBattleUI();
 }
-
 
 
 // ===== 行動 =====
@@ -1672,61 +1856,101 @@ async function doSkill(){
 
 function setUltimateMode(enabled){
     isUltimateMode = enabled;
-
-    const attackBtn = document.getElementById("btn-attack");
-    const skillBtn = document.getElementById("btn-skill");
-    const ultBtn = document.getElementById("btn-ultimate");
-    if (!attackBtn || !skillBtn || !ultBtn) return;
-
-    if (enabled) {
-        attackBtn.style.display = "none";
-        skillBtn.style.display = "none";
-        ultBtn.textContent = "奥義発動";
-        ultBtn.classList.remove("btn-purple");
-        ultBtn.classList.add("btn-gold");
-    } else {
-        attackBtn.style.display = "";
-        skillBtn.style.display = "";
-        ultBtn.textContent = "奥義";
-        ultBtn.classList.add("btn-purple");
-        ultBtn.classList.remove("btn-gold");
-    }
 }
 
-// ===== 奥義 =====
-async function doUltimate(){
-    const ptr = Module._getBattleState();
-    const state = JSON.parse(Module.UTF8ToString(ptr));
+// 通常/スキル、または必殺技モード中はキャラ固有の必殺技ボタンを描画する
+function renderActionButtons(){
+    const container = document.getElementById("action-btn-row");
+    if (!container) return;
+    container.innerHTML = "";
 
     if (!isUltimateMode) {
-        setUltimateMode(true);
-        if (selectedUltimateCasterIndex < 0 && state.activeCharIndex >= 0) {
-            selectedUltimateCasterIndex = state.activeCharIndex;
-        }
-        addLog("奥義モード: 味方と敵を選択して、もう一度奥義を押してください", "info");
-        updateBattleUI();
+        const atk = document.createElement("button");
+        atk.id = "btn-attack";
+        atk.className = "round-btn round-attack";
+        atk.textContent = "通常";
+        atk.onclick = doAttack;
+        container.appendChild(atk);
+
+        const skl = document.createElement("button");
+        skl.id = "btn-skill";
+        skl.className = "round-btn round-skill";
+        skl.textContent = "スキル";
+        skl.onclick = doSkill;
+        container.appendChild(skl);
         return;
     }
 
-    if(selectedUltimateCasterIndex < 0){
-        addLog("奥義を使う味方を選択してください", "info");
+    const ptr = Module._getBattleState();
+    const state = JSON.parse(Module.UTF8ToString(ptr));
+    const caster = state.party[selectedUltimateCasterIndex];
+    const options = (caster && CHARACTER_ULTIMATE_OPTIONS[caster.name]) || DEFAULT_ULTIMATE_OPTIONS;
+
+    options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "round-btn round-ult active";
+        btn.textContent = opt.label;
+        btn.onclick = () => confirmUltimate(opt);
+        container.appendChild(btn);
+    });
+}
+
+// パーティカードのダブルクリックで、そのキャラの必殺技モードに入る
+function enterUltimateMode(casterIndex){
+    const ptr = Module._getBattleState();
+    const state = JSON.parse(Module.UTF8ToString(ptr));
+    const caster = state.party[casterIndex];
+    if (!caster) return;
+    if (caster.ep < caster.maxEp) {
+        addLog(`${caster.name} はまだ必殺技を使用できません`, "info");
         return;
     }
 
+    selectedUltimateCasterIndex = casterIndex;
+    ultimateTargetIndex = -1;
+    isUltimateMode = true;
+    addLog(`[${caster.name}] 必殺技モード`, "info");
+    updateBattleUI();
+}
+
+function exitUltimateMode(){
+    isUltimateMode = false;
+    selectedUltimateCasterIndex = -1;
+    ultimateTargetIndex = -1;
+}
+
+// ===== 必殺技（キャラ固有ボタンから呼ばれる） =====
+async function confirmUltimate(opt){
+    if (selectedUltimateCasterIndex < 0) return;
+
+    const ptr = Module._getBattleState();
+    const state = JSON.parse(Module.UTF8ToString(ptr));
     const casterIndex = selectedUltimateCasterIndex;
     const caster = state.party[casterIndex];
-    if (!caster) {
-        addLog("奥義を使う味方が不正です", "info");
+    if (!caster) return;
+
+    let targetIndex;
+    if (opt.requiresTarget) {
+        if (ultimateTargetIndex < 0) {
+            addLog("敵を選択してください", "info");
+            return; // 対象未選択のときは発動しない
+        }
+        targetIndex = ultimateTargetIndex;
+    } else {
+        targetIndex = state.enemies.length > 0 ? 0 : -1;
+    }
+
+    if (targetIndex < 0 || targetIndex >= state.enemies.length) {
+        addLog("対象の敵がいません", "info");
         return;
     }
 
-    const result = Module._doUltimate(casterIndex, selectedEnemyIndex);
-    addLog(`[${caster.name}] 奥義`, "ult");
+    const result = Module._doUltimate(casterIndex, targetIndex);
+    addLog(`[${caster.name}] 必殺技`, "ult");
     await displayBattleLog();
     handleResult(result);
 
-    selectedUltimateCasterIndex = -1;
-    setUltimateMode(false);
+    exitUltimateMode();
     updateBattleUI();
 }
 
@@ -1752,6 +1976,7 @@ function handleResult(result){
 function resetGame(){
     battleActive = false;
     selectedUltimateCasterIndex = -1;
+    ultimateTargetIndex = -1;
     setUltimateMode(false);
 
     // C++側のインスタンスを削除してメモリをクリーンにする
@@ -1761,7 +1986,11 @@ function resetGame(){
 
     document.getElementById("log").innerHTML = "";
     document.getElementById("result-msg").textContent = "";
-    
+
+    // 選択中キャラがいない状態に戻す（カード枠は常に表示したまま中身だけ空にする）
+    document.getElementById("unit-status-title").textContent = "ステータス";
+    document.getElementById("unit-status-content").innerHTML = "";
+
     showScreen("screen-char");
     renderPartySlots();
     renderEnemySlots();
@@ -1781,19 +2010,28 @@ function addLog(text, type){
     div.className = "log-" + type;
     div.textContent = text;
     log.appendChild(div);
+
+    // ログが200行を超えたら古い行から削除する
+    while (log.children.length > 200) {
+        log.removeChild(log.firstChild);
+    }
+
     log.scrollTop = log.scrollHeight;
 }
 
 function enableButtons(){
-    ["btn-attack","btn-skill","btn-ultimate"].forEach(id => {
-        document.getElementById(id).disabled = false;
+    ["btn-attack","btn-skill"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = false;
     });
 }
 
 function disableButtons(){
-    ["btn-attack","btn-skill","btn-ultimate"].forEach(id => {
-        document.getElementById(id).disabled = true;
+    ["btn-attack","btn-skill"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = true;
     });
+    if (isUltimateMode) exitUltimateMode();
 }
 </script>
 </body>

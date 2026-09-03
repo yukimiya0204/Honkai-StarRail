@@ -5,6 +5,7 @@
 
 #include "../character/characters/Himeko.h"
 #include "../character/characters/Seele.h"
+#include "../character/characters/Clara.h"
 #include "../enemy/enemies/Jarilo-VI/AutomatonBeetle.h"
 #include "../enemy/enemies/Jarilo-VI/AutomatonHound.h"
 #include "../enemy/enemies/Jarilo-VI/AutomatonSpider.h"
@@ -19,6 +20,7 @@
 #include "../relic/RelicSet.h"
 #include "../lightcone/lightcones/hunt/InTheNight.h"
 #include "../lightcone/lightcones/erudition/NightOnTheMilkyWay.h"
+#include "../lightcone/lightcones/destruction/SomethingIrreplaceable.h"
 
 
 //////////////////////
@@ -31,6 +33,7 @@ Character* CharacterFactory::create(const std::string& name) {
 
     if (name == "Himeko") c = new Himeko();
     else if( name == "Seele") c = new Seele();
+    else if( name == "Clara") c = new Clara();
     else {
         printf("[CharacterFactory] 未知のキャラ: %s\n",
             name.c_str());
@@ -123,6 +126,7 @@ LightCone* CharacterFactory::createLightCone(
 
     if (data.classkey == "InTheNight") lc = new InTheNight(data.rank);
     else if(data.classkey == "NightOnTheMilkyWay") lc = new NightOnTheMilkyWay(data.rank);
+    else if(data.classkey == "SomethingIrreplaceable") lc = new SomethingIrreplaceable(data.rank);
     //else if (data.name == "MomentOfVictory") lc = new MomentOfVictory(data.rank);
     else {
         printf("[CharacterFactory] 未知の光円錐: %s\n", data.name.c_str());

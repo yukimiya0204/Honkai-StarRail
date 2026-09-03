@@ -7,8 +7,8 @@ public:
     SilvermaneGunner();
     ~SilvermaneGunner() override;
 
-    void act(std::vector<Character*>& party, std::vector<Enemy*>& enemies) override;
-    void Piercing_Grenade(Character& c, std::vector<Enemy*>& enemies);
+    void act(BattleContext& ctx) override;
+    void Piercing_Grenade(Character& c, BattleContext& ctx);
 
 };
 

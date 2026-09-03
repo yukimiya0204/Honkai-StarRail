@@ -12,16 +12,18 @@ public:
     Seele();
     ~Seele() override;
 
-    void useBasicAttack(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select)  override;
-    void useSkill(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select)        override;
-    void useSkillByAttack(std::vector<Enemy*>& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select) ; 
-    void useSkillByAttackZero(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select);
-    void useSkillByAttackMin(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select);
-    void useUltimate(Enemy& target, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select)     override;
-    void onTurnStart(Enemy& target, std::vector<Enemy*>& enemies,  std::vector<Character*>& party, int select) override;
-    void onTurnEnd(std::vector<Enemy*>& targets, std::vector<Enemy*>& enemies, std::vector<Character*>& party, int select) override;
-
-    void takeDamage(int dmg, Element element) override;
+    void useBasicAttack(Enemy& target, BattleContext& ctx, int select)                          override;
+    void useSkill(Enemy& target, BattleContext& ctx, int select)                                override;
+    void useSkillToCharacter(Character& target, BattleContext& ctx, int select)                 override;
+    void useSkillByAttack(std::vector<Enemy*>& target, BattleContext& ctx, int select) ; 
+    void useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select);
+    void useSkillByAttackMin(Enemy& target, BattleContext& ctx , int select);
+    void useUltimate(Enemy& target, BattleContext& ctx, int select)                             override;
+    void useUltimateToCharacter(Character& target, BattleContext& ctx, int select)              override;
+    void onTurnStart(Enemy& target, BattleContext& ctx, int select)                             override;
+    void onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)                override;
+    void onTakeDamaged(Enemy& target, BattleContext& ctx, int select)                           override;
+    void takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element) override;
 
 private:
     //ゼーレ固有のステート

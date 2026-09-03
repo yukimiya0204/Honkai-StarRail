@@ -13,10 +13,10 @@ public:
     SilvermaneCannoneer();
     ~SilvermaneCannoneer() override;
 
-    void act(std::vector<Character*>& party, std::vector<Enemy*>& enemies) override;
-    void followUp(Character& target, std::vector<Character*>& party, std::vector<Enemy*>& enemies, int select) override;
-    void Barrage(std::vector<Character*>& party, std::vector<Enemy*>& enemies, int idx);
-    void CoveringSupport(std::vector<Character*>& party, std::vector<Enemy*>& enemies, int idx);
+    void act(BattleContext& ctx) override;
+    void followUp(Character& target, BattleContext& ctx, int select) override;
+    void Barrage(BattleContext& ctx);
+    void CoveringSupport(BattleContext& ctx, int idx);
 
 };
 

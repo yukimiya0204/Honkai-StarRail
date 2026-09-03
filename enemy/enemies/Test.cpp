@@ -8,11 +8,14 @@
 #include "../../battle/BattleLog.h"
 #include "../../battle/DamageCalc.h"
 #include "../../loader/jsonloader/CharacterJson.h"
+#include "../../battle/BattleContext.h"
+#include "../../common/EnemyIdGenerator.h"
 
 
 Test::Test(){
     name = "Test";
     id   = EnemyLoader::nameToId(name);
+    enemy_id = get_next_enemyId();
     // JSONからステータスを読む
     status = CharacterJson::loadEnemyStatus(name);
 
@@ -23,6 +26,22 @@ Test::Test(){
 
 Test::~Test() {}
 
-void Test::act(std::vector<Character*>& party, std::vector<Enemy*>& enemies) {
+void Test::act(BattleContext& ctx) {
+    std::vector<Character*>& party = ctx.getParty();
+
+    srand((unsigned int) time(NULL));
+    int idx = rand() % party.size();
+    Character* target = party[idx];
+
+    int dmg = 10;
+
+
+    BattleLog::addDamage(this->name, target->name, dmg, false,
+        target->status.MaxHp, math.sub(target->status.CurrentHp, dmg), status.MaxToughness,
+        status.Toughness, target->status.MaxEP, target->status.CurrentEP, "basic");
+    printf("靭性 : %f / %f\n", status.Toughness, status.MaxToughness);
+    target->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
+    
+
     return; 
 }

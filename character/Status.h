@@ -58,7 +58,6 @@ typedef struct{
     int HpValue;
     Rate SpdBoost;  //速度上昇率
     int SpdValue;
-    
 
 
     float Toughness;
@@ -122,7 +121,9 @@ typedef struct{
     //弱体化
     Rate Weaken;
 
-    
+    //アグロ値（ヘイト値）
+    float BaseAggro;
+    Rate  AggroModifier; 
 }Status;
 
 typedef struct{
