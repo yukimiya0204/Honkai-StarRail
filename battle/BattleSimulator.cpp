@@ -33,36 +33,40 @@ void BattleSimulator::ProcessCharacter(Character* c, int input, int selectEnemy,
 
     switch (input)
     {
-    case 'b':   Enemy* target = enemies[selectEnemy];
-                c->useBasicAttack(*target, ctx, selectEnemy);
-                //通常攻撃でSPを回復
-                printf("[gainSP]前\n");
-                gainSP();
-                printf("[SPを追加した] %d / %d\n", SkillPoints, MAX_SKILL_POINTS);
-                
+    case 'b':   
+    {
+        Enemy* target = enemies[selectEnemy];
+        c->useBasicAttack(*target, ctx, selectEnemy);
+        gainSP();            //通常攻撃でSPを回復
+        printf("[SPを追加した] %d / %d\n", SkillPoints, MAX_SKILL_POINTS);      
         break;
-    case 'e':   Enemy* target = enemies[selectEnemy];
-                if(canUseSkill()){ 
-                    c->useSkill(*target, ctx, selectEnemy);
-                    consumeSP();
-                     //残りSPを表示
-                    printf("[%s] SP残り: %d\n", c->name.c_str(), SkillPoints);      
-                }
+    }
+    case 'e':   
+    {
+        Enemy* target = enemies[selectEnemy];
+        if(canUseSkill())
+        { 
+            c->useSkill(*target, ctx, selectEnemy);
+            consumeSP();
+            printf("[%s] SP残り: %d\n", c->name.c_str(), SkillPoints);   //残りSPを表示    
+        }
+        break; 
+    }
+    case 'c':   
+    {
+        Character* targetChar = party[selectEnemy];
+        if(canUseSkill())
+        { 
+            c->useSkillToCharacter(*targetChar, ctx, selectEnemy);
+            consumeSP();
+            printf("[%s] SP残り: %d\n", c->name.c_str(), SkillPoints);  //残りSPを表示    
+        }   
         break;
-    case 'c':   Character* targetChar = party[selectEnemy];
-                if(canUseSkill()){ 
-                    c->useSkillToCharacter(*targetChar, ctx, selectEnemy);
-                    consumeSP();
-                     //残りSPを表示
-                    printf("[%s] SP残り: %d\n", c->name.c_str(), SkillPoints);      
-                }
-              
-        break;
+    }
     default:
         break;
     }
      c->tickBuffsOwnTurn();
-    
 }
 
 void BattleSimulator::removeDeadEnemy(BattleContext& ctx){
