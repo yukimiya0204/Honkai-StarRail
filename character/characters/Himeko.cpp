@@ -900,3 +900,13 @@ void Himeko::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ct
     name.c_str(), dmg, 
     status.CurrentHp, status.MaxHp);
 }
+
+void Himeko::useSkillToCharacter(Character& target, BattleContext& ctx, int select)
+{
+    // 他のキャラクターにスキルを使用する場合の処理（ないので空でOK）  
+}
+
+void Himeko::useUltimateToCharacter(Character& target, BattleContext& ctx, int select)
+{
+    // 他のキャラクターに必殺技を使用する場合の処理（ないので空でOK）  
+}

@@ -912,8 +912,17 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
     //遺物の処理
     //光円錐の処理
     //キャラの処理
-    
 
+}
+
+void Clara::useSkillToCharacter(Character& target, BattleContext& ctx, int select)
+{
+   // 他のキャラクターにスキルを使用する場合の処理（ないので空でOK）  
+}
+
+void Clara::useUltimateToCharacter(Character& target, BattleContext& ctx, int select)
+{
+   // 他のキャラクターに必殺技を使用する場合の処理（ないので空でOK）  
 }
 
 

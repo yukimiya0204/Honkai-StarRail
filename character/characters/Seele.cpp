@@ -1072,3 +1072,14 @@ void Seele::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx
     //光円錐の処理
     //遺物の処理
 }
+
+
+void Seele::useSkillToCharacter(Character& target, BattleContext& ctx, int select)
+{
+    // 他のキャラクターにスキルを使用する場合の処理（ないので空でOK）   
+}
+
+void Seele::useUltimateToCharacter(Character& target, BattleContext& ctx, int select)
+{   
+    // 他のキャラクターに必殺技を使用する場合の処理（ないので空でOK）  
+}
