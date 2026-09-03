@@ -15,8 +15,8 @@ public:
         
         
     void useBasicAttack(Enemy& target, BattleContext& ctx, int select)  override;
-    void useSkill(Enemy& target, BattleContext& ctx, int select)        override;
-    void useUltimate(Enemy& target, BattleContext& ctx, int select)     override;
+    void useSkillToCharacter(Character& target, BattleContext& ctx, int select)        override;
+    void useUltimateToCharacter(Character& target, BattleContext& ctx, int select)     override;
     void onTurnStart(Enemy& target, BattleContext& ctx, int select) override;
     void onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
     void onTakeDamaged(Enemy& target, BattleContext& ctx, int select) override;
@@ -26,9 +26,16 @@ public:
 private:
     float BasicTrajectoryTable() const;
     float SkillTrajectoryTable()const;
-    float UltTrajectoryTable() const;
+    float UltAtttackBoostTrajectoryTable() const;
+    float UltCritDmgTrajectoryTable() const;
+    float UltConstantCritDmgTrajectoryTable() const;
     float GiftTrajectoryTable() const;
 
+    void applySkillDefuseDebuff(Character& target, BattleContext& ctx);
+    void applySkillActImmediatelyBuff(Character& target, BattleContext& ctx);
+    void applySkillBuff(Character& target, BattleContext& ctx);
+    void applyUltAttackBoostBuff(Character& target, BattleContext& ctx);
+    void applyUltCritDamageBuff(Character& target, BattleContext& ctx);
     int BasicTrajectory;
     int SkillTrajectory;
     int UltTrajectory;

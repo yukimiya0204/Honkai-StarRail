@@ -28,27 +28,34 @@ void BattleSimulator::ProcessCharacter(Character* c, int input, int selectEnemy,
 
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     std::vector<Character*>& party = ctx.getParty();
-
-    Enemy* target = enemies[selectEnemy];
     
     printf("[%s]のターン", c->name.c_str());
 
     switch (input)
     {
-    case 'q':   c->useBasicAttack(*target, ctx, selectEnemy);
+    case 'b':   Enemy* target = enemies[selectEnemy];
+                c->useBasicAttack(*target, ctx, selectEnemy);
                 //通常攻撃でSPを回復
                 printf("[gainSP]前\n");
                 gainSP();
                 printf("[SPを追加した] %d / %d\n", SkillPoints, MAX_SKILL_POINTS);
                 
         break;
-    case 'e':   if(canUseSkill()){ 
+    case 'e':   Enemy* target = enemies[selectEnemy];
+                if(canUseSkill()){ 
                     c->useSkill(*target, ctx, selectEnemy);
                     consumeSP();
                      //残りSPを表示
                     printf("[%s] SP残り: %d\n", c->name.c_str(), SkillPoints);      
                 }
-                //SPを減らす
+        break;
+    case 'c':   Character* targetChar = party[selectEnemy];
+                if(canUseSkill()){ 
+                    c->useSkillToCharacter(*targetChar, ctx, selectEnemy);
+                    consumeSP();
+                     //残りSPを表示
+                    printf("[%s] SP残り: %d\n", c->name.c_str(), SkillPoints);      
+                }
               
         break;
     default:

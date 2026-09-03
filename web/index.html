@@ -1742,12 +1742,12 @@ async function displayBattleLog(){
             // イベントの名前で対象カードを特定し、そのイベント自体が持つHP/靭性/EPでバーを更新する
             const targetCard = findUnitCardByName(ev.target);
             renderStatusBars(targetCard, ev.MaxHp, ev.currentHp, null, null, null, ev.currentToughness, ev.MaxToughness);
-
             renderStatusBars(targetCard, null, null, null, ev.currentEP, ev.MaxEP);
+            renderStatusBars(targetCard, null, null, ev.currentSP, null, null);//
             renderStatusBars(targetCard, null, null, null, null, null, ev.currentToughness, ev.MaxToughness);
             
             const attackerCard = findUnitCardByName(ev.attacker);
-        
+            renderStatusBars(attackerCard, ev.MaxHp, ev.currentHp, null, null, null, ev.currentToughness, ev.MaxToughness);//
             renderStatusBars(attackerCard, null, null, null, ev.currentEP, ev.MaxEP);
             renderStatusBars(attackerCard, null, null, ev.currentSP, null, null);
             renderStatusBars(attackerCard, null, null, null, null, null, ev.currentToughness, ev.MaxToughness);
@@ -1756,7 +1756,6 @@ async function displayBattleLog(){
     }
     updateBattleUI();
 }
-
 
 
 // ===== 行動 =====
