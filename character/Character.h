@@ -54,7 +54,6 @@ public:
     void tickBuffsOwnTurn();   //ターン終了バフ
     void applyBuffEffect(const BuffEntry& buff);
     void removeBuffEffect(const BuffEntry& buff);
-    BuffEntry* searchBuff(BuffId buffid, Enemy* target);
     //デバフ管理
     void tickDebuffs(BattleContext& ctx) ;   // DoT処理
     void tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff) ;
@@ -63,7 +62,9 @@ public:
     //バフ・デバフの有効判定
     bool isBuffActive(BuffId buffid) const;
     bool hasBuffStack(BuffId buffid) const;
+    bool searchBuffToCharacter(BuffId buffid, const Character& character) const;
     BuffEntry& getBuff(BuffId buffid);
+    BuffEntry* searchBuff(BuffId buffid, Enemy* target);
     void removeBuffByBuffId(BuffId buffid);
     //アグロ値の取得
     float getBaseAggro(Path path) const;
@@ -78,6 +79,9 @@ public:
     virtual void useSkillToCharacter(Character& target, BattleContext& ctx, int select) = 0;
     virtual void useUltimate(Enemy& target, BattleContext& ctx, int select) = 0;
     virtual void useUltimateToCharacter(Character& target, BattleContext& ctx, int select) = 0;
+    virtual void onBattleStart(BattleContext& ctx) = 0;
+    virtual void onAlive(BattleContext& ctx) = 0;
+    virtual void onDead(BattleContext& ctx) = 0;    
     virtual void onTurnStart(Enemy& target, BattleContext& ctx, int select) = 0;
     virtual void onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
     virtual void onTakeDamaged(Enemy& target, BattleContext& ctx, int select) = 0;
