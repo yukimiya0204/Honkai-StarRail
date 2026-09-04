@@ -68,6 +68,9 @@ void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCou
 
     for(auto& c : party)   ap.Add_Character(c);
     for(auto& e : enemies) ap.Add_Enemy(e);
+
+    for(auto& c : party) c->onBattleStart(ctx);
+    
 }
 
 EMSCRIPTEN_KEEPALIVE
@@ -310,15 +313,6 @@ static int advanceUntilPlayerTurn(){
     const int MAX_AUTO_TURNS = 5000;
     printf("DEBUG: Entering loop. Party size: %zu, Enemies size: %zu\n", party.size(), enemies.size());
     for(int i = 0; i < MAX_AUTO_TURNS; i++){
-
-        if(i == 0)//戦闘開始だけ発動する
-        {
-            printf("DEBUG: Battle start triggered.\n");
-            for(auto& c : party)
-            {
-                c->onBattleStart(ctx);
-            }
-        }
         
         // 勝敗チェック
         if(enemies.empty()) return 1;
