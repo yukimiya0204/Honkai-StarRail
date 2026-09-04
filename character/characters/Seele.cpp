@@ -1017,9 +1017,6 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
 }
 
 
-void Seele::onTurnStart(BattleContext& ctx) 
-{
-}
 
 //ターン終了時にHPが50%未満の敵がいる場合、追加攻撃の準備をする
 void Seele::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
@@ -1099,6 +1096,3 @@ void Seele::onTurnStart(BattleContext& ctx)
 {
 }
 
-void Seele::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
-{
-}
