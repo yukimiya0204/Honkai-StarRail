@@ -313,6 +313,7 @@ static int advanceUntilPlayerTurn(){
 
         if(i == 0)//戦闘開始だけ発動する
         {
+            printf("DEBUG: Battle start triggered.\n");
             for(auto& c : party)
             {
                 c->onBattleStart(ctx);
