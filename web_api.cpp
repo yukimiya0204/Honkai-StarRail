@@ -311,12 +311,20 @@ static int advanceUntilPlayerTurn(){
     printf("DEBUG: Entering loop. Party size: %zu, Enemies size: %zu\n", party.size(), enemies.size());
     for(int i = 0; i < MAX_AUTO_TURNS; i++){
 
+        if(i == 0)//戦闘開始だけ発動する
+        {
+            for(auto& c : party)
+            {
+                c->onBattleStart(ctx);
+            }
+        }
         
         // 勝敗チェック
         if(enemies.empty()) return 1;
         bool allDead = true;
         for(auto& c : party){
             if(c->isAlive()){ allDead = false; break; }
+            else            {c->onDead();}
         }
         if(allDead) return 2;
         // ActionPoints を進める
@@ -331,6 +339,8 @@ static int advanceUntilPlayerTurn(){
     for(int i = 0; i < party.size(); i++){
         Character* c = party[i]; 
         if(c == nullptr) continue;
+        if(!c->isAlive()) continue;
+        c->onAlive(ctx);
         if(c->lightCone == nullptr) continue;          // ← ガード追加
         c->lightCone->onTurnStart(c, ctx);
         
@@ -345,7 +355,6 @@ static int advanceUntilPlayerTurn(){
             //バフ・デバフ
             if(!c->isAdditionalTurn){
                 c->tickBuffs(ctx);
-                printf("[debug] 11: tickBuffs OK\n");
                 status_CalcAgain(true);//ステータス再計算
             }
             printf("[a] name : %s id : %d\n",c->name.c_str(), c->id);

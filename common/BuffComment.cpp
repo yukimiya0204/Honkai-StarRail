@@ -50,6 +50,16 @@ std::string commentedBuff(BuffEntry& buff){
     case BUFFID_SEELE_GIFT_DMG_ALL_UP:
         oss << "増幅(天賦): 与ダメージ + " << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
         break;
+    //ブローニャ
+    case BUFFID_BRONYA_ADDITIONAL1:
+        oss << "追加能力1: 全属性ダメージup +" << buff.value * 100 << "%。";
+        break;
+    case BUFFID_BRONYA_ADDITIONAL2:
+        oss << "追加能力2: 通常攻撃のときは強制的に会心率100%。";
+        break;
+    case BUFFID_BRONYA_ADDITIONAL3:
+        oss << "追加能力3: ";
+        break;
     //敵のバフ・デバフ
     case  DEBUFFID_SILVERMANESOLDIER_DEF_BOOST_DOWN:
         oss << "DEBUFFID_SILVERMANESOLDIER_DEF_BOOST_DOWN value" << buff.value << "duration " << buff.duration;
