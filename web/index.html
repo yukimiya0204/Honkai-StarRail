@@ -710,6 +710,14 @@ const CHARACTER_ULTIMATE_OPTIONS = {
     Himeko: [{ label: "必殺技", requiresTarget: true }]
 };
 const DEFAULT_ULTIMATE_OPTIONS = [{ label: "必殺技", requiresTarget: true }];
+
+// キャラクター名ごとに、通常時に表示する行動ボタンを定義する
+const CHARACTER_ACTION_OPTIONS = {
+    Clara:  ["basic", "skill", "ultimate"],
+    Seele:  ["basic", "skill", "ultimate"],
+    Himeko: ["basic", "skill", "ultimate"]
+};
+const DEFAULT_ACTION_OPTIONS = ["basic", "skill", "ultimate"];
 const LIGHTCONE_IMAGES = {
     InTheNight: "images/lightconeimages/in_the_night.png",
     NightOnTheMilkyWay: "images/lightconeimages/night_on_the_milky_way.png",
@@ -1858,26 +1866,47 @@ function setUltimateMode(enabled){
     isUltimateMode = enabled;
 }
 
-// 通常/スキル、または必殺技モード中はキャラ固有の必殺技ボタンを描画する
+function getActionOptions(characterName){
+    return CHARACTER_ACTION_OPTIONS[characterName] || DEFAULT_ACTION_OPTIONS;
+}
+
+// アクティブキャラクター名に応じた行動ボタンを描画する
 function renderActionButtons(){
     const container = document.getElementById("action-btn-row");
     if (!container) return;
     container.innerHTML = "";
 
     if (!isUltimateMode) {
-        const atk = document.createElement("button");
-        atk.id = "btn-attack";
-        atk.className = "round-btn round-attack";
-        atk.textContent = "通常";
-        atk.onclick = doAttack;
-        container.appendChild(atk);
+        const ptr = Module._getBattleState();
+        const state = JSON.parse(Module.UTF8ToString(ptr));
+        const activeIndex = state.activeCharIndex;
+        const activeChar = state.party[activeIndex];
+        const options = getActionOptions(activeChar && activeChar.name);
 
-        const skl = document.createElement("button");
-        skl.id = "btn-skill";
-        skl.className = "round-btn round-skill";
-        skl.textContent = "スキル";
-        skl.onclick = doSkill;
-        container.appendChild(skl);
+        options.forEach(action => {
+            const btn = document.createElement("button");
+            btn.className = "round-btn";
+
+            if (action === "basic") {
+                btn.id = "btn-attack";
+                btn.classList.add("round-attack");
+                btn.textContent = "通常";
+                btn.onclick = doAttack;
+            } else if (action === "skill") {
+                btn.id = "btn-skill";
+                btn.classList.add("round-skill");
+                btn.textContent = "スキル";
+                btn.onclick = doSkill;
+            } else if (action === "ultimate") {
+                btn.id = "btn-ultimate";
+                btn.classList.add("round-ult");
+                btn.textContent = "必殺技";
+                btn.disabled = !activeChar || activeChar.ep < activeChar.maxEp;
+                btn.onclick = () => enterUltimateMode(activeIndex);
+            }
+
+            container.appendChild(btn);
+        });
         return;
     }
 
