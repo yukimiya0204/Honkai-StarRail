@@ -761,20 +761,30 @@ async function loadLightcones() {
 // 既存のModuleがあれば維持し、なければ空のオブジェクトを作成
 window.Module = window.Module || {};//javascriptからC言語を操作するための橋
 
+let selectionUIInitialized = false;
+
+function initializeSelectionUI() {
+    if (selectionUIInitialized) return;
+    selectionUIInitialized = true;
+    renderPartySlots();
+    renderLightconeSlots();
+    renderAvailableChars();
+    renderAvailableLightcones();
+    renderEnemySlots();
+    loadLightcones();
+}
+
 //onRuntimeInitialilzedはc++の立ち上げが完了したときに次のfunctionが実行される
 window.Module.onRuntimeInitialized =     function() {
     addLog("シミュレーター起動", "info");
     const btn = document.getElementById("btn-next");
     if(btn) btn.disabled = false;
-    
-    // ★buildCharList(); をこれに変更
-    renderPartySlots();//キャラクターを編成する4つの枠を作る
-    renderLightconeSlots();//光円錐スロットを作る
-    renderAvailableChars();
-    renderAvailableLightcones();
-    renderEnemySlots();//戦う敵のリストを作る
-    loadLightcones();
+
+    initializeSelectionUI();
 };
+
+// index.jsの初期化が先に完了しても編成画面を表示できるようにする
+initializeSelectionUI();
 
 window.Module.print = function(text) {
     addLog(text, "info");
