@@ -311,7 +311,7 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage
         (
-            this->name, target.name, static_cast<int>(dmg), isCrit,
+            this->name, target.name, static_cast<int>(dmg_total), isCrit,
             target.status.MaxHp,  math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
             target.status.MaxToughness, target.status.Toughness, 
             status.MaxEP, status.CurrentEP, 
@@ -465,5 +465,12 @@ void Bronya::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
 
 void Bronya::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
 {
+    if(dmg < 0) dmg = 0;
 
+    status.CurrentHp -= dmg;
+    Status_ClampHp(&status);
+
+    printf("[%s] %dダメージ -> %d/%d\n",
+    name.c_str(), dmg,
+    status.CurrentHp, status.MaxHp);
 }
