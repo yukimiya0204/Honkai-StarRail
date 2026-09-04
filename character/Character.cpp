@@ -615,6 +615,20 @@ bool Character::hasBuffStack(BuffId buffid)const {
     return false;
 }
 
+bool Character::searchBuffToCharacter(BuffId buffid, const Character& character)const
+{
+    bool isHave = false;
+    for(auto& buff : character.buffs)
+    {
+        if(buff.buffId == buffid)
+        {
+            isHave = true;
+            return isHave;
+        }
+    }
+    return isHave;
+}
+
 BuffEntry& Character::getBuff(BuffId buffid) {
     for(auto& buff : buffs){
         if(buff.buffId == buffid){

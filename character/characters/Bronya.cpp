@@ -29,6 +29,10 @@ Bronya::Bronya()
 
     BasicAttackHitCount = 1;
 
+    AdditionalAbility1_isOn = true;
+    AdditionalAbility2_isOn = true;
+    AdditionalAbility3_isOn = true;
+
 }
 
 Bronya::~Bronya()
@@ -189,6 +193,63 @@ void Bronya::applyUltCritDamageBuff(Character& target, BattleContext& ctx)
 }
 
 
+
+void Bronya::applyBronyaAdditional1(Character& target, BattleContext& ctx)
+{
+    if(!AdditionalAbility1_isOn) return;
+    if(searchBuffToCharacter(BUFFID_BRONYA_ADDITIONAL1, target)) return;
+
+    BuffEntry buff;
+    buff.sourceId = this->id;
+    buff.uniqueId = -1; 
+    buff.either = BUFF;
+    buff.buffId = BUFFID_BRONYA_ADDITIONAL1;
+    buff.type = BUFF_ELEMENT_DMG_ALL_UP;
+    buff.IsChar = true;
+    buff.IsSkill = true;
+    buff.value = 0.10f;
+    buff.duration = -1; 
+    buff.stack = -1; 
+    buff.durationType = DURATION_TYPE_FOREVER;
+
+    printf("[%s] ダメージバフが適用されました。\n", name.c_str());
+    
+    target.addBuff(buff);   
+    
+}
+
+//追加能力2 通常攻撃のときは強制的に会心率100%
+float Bronya::applyBronyaAdditional2() const
+{
+    if(AdditionalAbility2_isOn)    return 1.0f;                //必ず1.0f(会心率100%)
+    else                    return status.CritRate;     //現在の会心率を返す
+}
+
+
+void Bronya::applyBronyaAdditional3(Character& target, BattleContext& ctx) 
+{
+    if(!AdditionalAbility3_isOn) return;
+
+    BuffEntry buff;
+    buff.sourceId = this->id;
+    buff.uniqueId = -1; 
+    buff.either = BUFF;
+    buff.buffId = BUFFID_BRONYA_ADDITIONAL3;
+    buff.type = BUFF_DEF_UP;
+    buff.IsChar = true;
+    buff.IsSkill = true;
+    buff.value = 0.20f;
+    buff.duration = 2; 
+    buff.stack = -1; 
+    buff.durationType = DURATION_TYPE_TURN;
+
+    printf("[%s] ダメージバフが適用されました。\n", name.c_str());
+
+    target.addBuff(buff);   
+   
+}
+
+
 void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
     std::vector<Character*>& party = ctx.getParty();
@@ -225,7 +286,7 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         float roll = (float)rand() / (float)RAND_MAX;
         bool isCrit = false;
 
-        if(roll < status.CritRate)
+        if(roll < applyBronyaAdditional2())
         {
             isCrit = true;    
         }
@@ -347,4 +408,33 @@ void Bronya::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
     if(isSamePath) lightCone->onUltimateEnd(this, ctx);
     //キャラの処理
 
+}
+
+void Bronya::onBattleStart(BattleContext& ctx)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    for(auto& c : party)
+    {
+        applyBronyaAdditional1(*c, ctx);
+        applyBronyaAdditional3(*c, ctx);        
+    }
+}
+
+void Bronya::onAlive(BattleContext& ctx)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    for(auto& c: party)
+    {
+        applyBronyaAdditional1(*c,ctx);
+    }
+}
+
+void Bronya::onDead(BattleContext& ctx)
+{
+    std::vector<Character*>& party = ctx.getParty();
+
+    for(auto& c : party)
+    {
+        c->removeBuffByBuffId(BUFFID_BRONYA_ADDITIONAL1);
+    }
 }

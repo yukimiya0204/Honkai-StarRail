@@ -1017,7 +1017,7 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
 }
 
 
-void Seele::onTurnStart(Enemy& target, BattleContext& ctx, int select) 
+void Seele::onTurnStart(BattleContext& ctx) 
 {
 }
 

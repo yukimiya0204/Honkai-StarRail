@@ -12,16 +12,17 @@ public:
     Himeko();
     ~Himeko() override;
 
-  //基底クラスの純粋仮想関数を実装
-    void useBasicAttack(Enemy& target, BattleContext& ctx, int select)                      override;
-    void useSkill(Enemy& target, BattleContext& ctx, int select)                            override;
-    void useSkillToCharacter(Character& target, BattleContext& ctx, int select)             override;
-    void useUltimate(Enemy& target, BattleContext& ctx, int select)                         override;
-    void useUltimateToCharacter(Character& target, BattleContext& ctx, int select)          override;
-    void onTurnStart(Enemy& target, BattleContext& ctx, int select)                         override;
-    void onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)            override;
-    void onTakeDamaged(Enemy& target, BattleContext& ctx, int select)                       override;
-    void HimekoAdditional1(Enemy& target);//追加能力１
+    void useBasicAttack(Enemy& target, BattleContext& ctx, int select)                          override;
+    void useSkill(Enemy& target, BattleContext& ctx, int select)                                override; 
+    void useSkillToCharacter(Character& target, BattleContext& ctx, int select)                 override;
+    void useUltimate(Enemy& target, BattleContext& ctx, int select)                             override;
+    void useUltimateToCharacter(Character& target, BattleContext& ctx, int select)              override;
+    void onBattleStart(BattleContext& ctx)                                                      override;
+    void onAlive(BattleContext& ctx)                                                            override;
+    void onDead(BattleContext& ctx)                                                             override;
+    void onTurnStart(BattleContext& ctx)                                                        override;
+    void onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)                override;
+    void onTakeDamaged(Enemy& target, BattleContext& ctx, int select)                           override;
     void takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element) override;
     
 private:
@@ -35,7 +36,7 @@ private:
     float UltTrajectoryTable() const;
     float GiftTrajectoryTable() const;
     bool hasBurnOrHimekoDebuff(const Enemy& target) const;//追加能力２
-
+    void HimekoAdditional1(Enemy& target);
     void applyAdditional3Boost();    // 追加能力３
     void removeAdditional3Boost(float added);  // 追加能力３
     bool isHpAbove80() const; // 追加能力３

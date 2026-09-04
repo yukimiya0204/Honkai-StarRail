@@ -878,7 +878,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
 
 }
 
-void Himeko::onTurnStart(Enemy& target, BattleContext& ctx, int select) {
+void Himeko::onTurnStart(BattleContext& ctx) {
     // ターン開始時の処理（なければ空でOK）
 }
 void Himeko::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) {
