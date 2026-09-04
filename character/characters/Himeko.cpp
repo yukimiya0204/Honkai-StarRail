@@ -910,3 +910,16 @@ void Himeko::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
 {
     // 他のキャラクターに必殺技を使用する場合の処理（ないので空でOK）  
 }
+
+void Himeko::onBattleStart(BattleContext& ctx)
+{
+    
+}
+void Himeko::onAlive(BattleContext& ctx)
+{
+
+}
+void Himeko::onDead(BattleContext& ctx)
+{
+    
+}

@@ -1083,3 +1083,22 @@ void Seele::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
 {   
     // 他のキャラクターに必殺技を使用する場合の処理（ないので空でOK）  
 }
+
+void Seele::onBattleStart(BattleContext& ctx)
+{
+}
+
+void Seele::onAlive(BattleContext& ctx)
+{
+}
+
+void Seele::onDead(BattleContext& ctx)
+{
+}
+void Seele::onTurnStart(BattleContext& ctx)
+{
+}
+
+void Seele::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}

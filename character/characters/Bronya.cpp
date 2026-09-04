@@ -438,3 +438,32 @@ void Bronya::onDead(BattleContext& ctx)
         c->removeBuffByBuffId(BUFFID_BRONYA_ADDITIONAL1);
     }
 }
+
+void Bronya::useSkill(Enemy& target, BattleContext& ctx, int select)
+{
+
+}
+
+void Bronya::useUltimate(Enemy& target, BattleContext& ctx, int select)
+{
+
+}
+
+void Bronya::onTurnStart(BattleContext& ctx)
+{
+
+}
+void Bronya::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+
+}
+
+void Bronya::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
+{
+
+}
+
+void Bronya::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
+{
+
+}

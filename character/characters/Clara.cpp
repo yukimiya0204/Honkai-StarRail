@@ -533,13 +533,7 @@ void Clara::useUltimate(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
 }
     
-void Clara::onTurnStart(Enemy& target, BattleContext& ctx, int select) 
-{
-}
 
-void Clara::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) 
-{
-}
 
 void Clara::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
 {
@@ -925,5 +919,23 @@ void Clara::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
    // 他のキャラクターに必殺技を使用する場合の処理（ないので空でOK）  
 }
 
+void Clara::onBattleStart(BattleContext& ctx)
+{
+}
+
+void Clara::onAlive(BattleContext& ctx)
+{
+}
+
+void Clara::onDead(BattleContext& ctx)
+{
+}
+void Clara::onTurnStart(BattleContext& ctx)
+{
+}
+
+void Clara::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) 
+{
+}
 
 
