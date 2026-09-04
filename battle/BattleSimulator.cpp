@@ -49,7 +49,8 @@ void BattleSimulator::ProcessCharacter(Character* c, int input, int selectEnemy,
     default:
         break;
     }
-     c->tickBuffsOwnTurn();
+    
+    c->tickBuffsOwnTurn();
     
 }
 

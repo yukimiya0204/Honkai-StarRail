@@ -71,11 +71,7 @@ var ENVIRONMENT_IS_SHELL = !ENVIRONMENT_IS_WEB && !ENVIRONMENT_IS_NODE && !ENVIR
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-<<<<<<< HEAD
-// include: C:\Users\河田\AppData\Local\Temp\tmpl5oq1izt.js
-=======
-// include: C:\Users\yukiy\AppData\Local\Temp\tmpsr1da4h0.js
->>>>>>> f784c6ebdd2e0e9d4cbdf1b193bf2048a540b8d5
+// include: C:\Users\河田\AppData\Local\Temp\tmpcw_iptz3.js
 
   if (!Module['expectedDataFileDownloads']) Module['expectedDataFileDownloads'] = 0;
   Module['expectedDataFileDownloads']++;
@@ -204,35 +200,21 @@ Module['FS_createPath']("/loader", "data", true, true);
 
   })();
 
-<<<<<<< HEAD
-// end include: C:\Users\河田\AppData\Local\Temp\tmpl5oq1izt.js
-// include: C:\Users\河田\AppData\Local\Temp\tmpjhx21ve9.js
-=======
-// end include: C:\Users\yukiy\AppData\Local\Temp\tmpsr1da4h0.js
-// include: C:\Users\yukiy\AppData\Local\Temp\tmphv9v752b.js
->>>>>>> f784c6ebdd2e0e9d4cbdf1b193bf2048a540b8d5
+// end include: C:\Users\河田\AppData\Local\Temp\tmpcw_iptz3.js
+// include: C:\Users\河田\AppData\Local\Temp\tmp_ufti8st.js
 
     // All the pre-js content up to here must remain later on, we need to run
     // it.
     if ((typeof ENVIRONMENT_IS_WASM_WORKER != 'undefined' && ENVIRONMENT_IS_WASM_WORKER) || (typeof ENVIRONMENT_IS_PTHREAD != 'undefined' && ENVIRONMENT_IS_PTHREAD) || (typeof ENVIRONMENT_IS_AUDIO_WORKLET != 'undefined' && ENVIRONMENT_IS_AUDIO_WORKLET)) Module['preRun'] = [];
     var necessaryPreJSTasks = Module['preRun'].slice();
-<<<<<<< HEAD
-  // end include: C:\Users\河田\AppData\Local\Temp\tmpjhx21ve9.js
-// include: C:\Users\河田\AppData\Local\Temp\tmpqugn769j.js
-=======
-  // end include: C:\Users\yukiy\AppData\Local\Temp\tmphv9v752b.js
-// include: C:\Users\yukiy\AppData\Local\Temp\tmp9h1h540h.js
->>>>>>> f784c6ebdd2e0e9d4cbdf1b193bf2048a540b8d5
+  // end include: C:\Users\河田\AppData\Local\Temp\tmp_ufti8st.js
+// include: C:\Users\河田\AppData\Local\Temp\tmp2te1dnvi.js
 
     if (!Module['preRun']) throw 'Module.preRun should exist because file support used it; did a pre-js delete it?';
     necessaryPreJSTasks.forEach((task) => {
       if (Module['preRun'].indexOf(task) < 0) throw 'All preRun tasks that exist before user pre-js code should remain after; did you replace Module or modify Module.preRun?';
     });
-<<<<<<< HEAD
-  // end include: C:\Users\河田\AppData\Local\Temp\tmpqugn769j.js
-=======
-  // end include: C:\Users\yukiy\AppData\Local\Temp\tmp9h1h540h.js
->>>>>>> f784c6ebdd2e0e9d4cbdf1b193bf2048a540b8d5
+  // end include: C:\Users\河田\AppData\Local\Temp\tmp2te1dnvi.js
 
 
 var programArgs = [];
