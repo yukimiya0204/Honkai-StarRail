@@ -686,13 +686,14 @@ let isLightconeSelectionOpen = false;
 let isEnemySelectionOpen = false;
 
 //======画像の差し込み=====
-const CHARS  = ["Himeko", "Seele", "Clara", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a"];//ゲームで使えるキャラクター
+const CHARS  = ["Himeko", "Seele", "Clara", "Bronya", "a", "a", "a", "a", "a", "a", "a", "a", "a"];//ゲームで使えるキャラクター
 const ENEMIES = ["AutomatonBeetle", "AutomatonSpider", "AutomatonHound", "SilvermaneSoldier",
  "SilvermaneGunner", "SilvermaneCannoneer", "Test"];//ゲームで使える敵
 const CHARACTER_IMAGES = {
     Himeko: "images/characterimages/himeko.png",
     Seele: "images/characterimages/seele.png",
-    Clara: "images/characterimages/clara.png"
+    Clara: "images/characterimages/clara.png",
+    Bronya: "images/characterimages/bronya.png"
 };
 const ENEMY_IMAGES = {
     AutomatonBeetle: "images/enemyimages/automaton_beetle.png",
@@ -707,6 +708,7 @@ const ENEMY_IMAGES = {
 const CHARACTER_ULTIMATE_OPTIONS = {
     Clara:  [{ label: "必殺技", requiresTarget: false }],
     Seele:  [{ label: "必殺技", requiresTarget: true }],
+    Bronya: [{ label: "必殺技", requiresTarget: true }],
     Himeko: [{ label: "必殺技", requiresTarget: true }]
 };
 const DEFAULT_ULTIMATE_OPTIONS = [{ label: "必殺技", requiresTarget: true }];
@@ -715,7 +717,8 @@ const DEFAULT_ULTIMATE_OPTIONS = [{ label: "必殺技", requiresTarget: true }];
 const CHARACTER_ACTION_OPTIONS = {
     Clara:  ["basic", "skill"],
     Seele:  ["basic", "skill"],
-    Himeko: ["basic", "skill"]
+    Himeko: ["basic", "skill"],
+    Bronya: ["basic", "skill"]
 };
 const DEFAULT_ACTION_OPTIONS = ["basic", "skill"];
 const LIGHTCONE_IMAGES = {
@@ -1609,6 +1612,7 @@ function updateBattleUI(){
         card.className = "card battle-unit-card" + (i === currentChar ? " selected" : "") + (isUltimateMode && i === selectedUltimateCasterIndex ? " ult-ready" : "");
         card.dataset.unitName = c.name;
         card.onclick = () => {
+            selectedCharIndex = i;
             selectedUltimateCasterIndex = i;
             showUnitStatusPanel(c, false);
             updateBattleUI();
@@ -1844,15 +1848,27 @@ async function doSkill(){
     if (activeIndex < 0) return;
 
     const attacker = state.party[activeIndex];
-    const target = state.enemies[selectedEnemyIndex];
-
-    if (!attacker || !target) {
-        console.error("キャラクターまたは敵の選択が不正です");
+    if (!attacker) {
+        console.error("操作中のキャラクターが見つかりません");
         return;
     }
 
-    // 3. C++側の通常攻撃を実行
-    const res = Module._doSkill(activeIndex, selectedEnemyIndex);
+    const isBronyaSkill = attacker.name === "Bronya";
+    const target = isBronyaSkill
+        ? state.party[selectedCharIndex]
+        : state.enemies[selectedEnemyIndex];
+
+    if (!target) {
+        console.error(isBronyaSkill
+            ? "スキル対象の味方が見つかりません"
+            : "スキル対象の敵が見つかりません");
+        return;
+    }
+
+    // ブローニャのスキルは味方を対象にするため、Character版を呼び出す
+    const res = isBronyaSkill
+        ? Module._doSkillToUs(activeIndex, selectedCharIndex)
+        : Module._doSkill(activeIndex, selectedEnemyIndex);
 
     // 4. C++側が収集した詳細なログ（通常攻撃 → 反撃 → 状態異常など）を表示
     await displayBattleLog();

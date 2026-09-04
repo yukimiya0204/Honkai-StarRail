@@ -12,6 +12,7 @@ $sources = @(
     "character\characters\Himeko.cpp",
     "character\characters\Seele.cpp",
     "character\characters\Clara.cpp",
+    "character\characters\Bronya.cpp",
     "character\Status.cpp",
     "enemy\Enemy.cpp",
     "enemy\enemies\Jarilo-VI\AutomatonBeetle.cpp",
@@ -78,7 +79,7 @@ Write-Host "リンク中..." -ForegroundColor Cyan
 $objStr = $objs -join " "
 Invoke-Expression ("emcc $objStr -o web\index.js " +
     "-s WASM=1 " +
-    "-s EXPORTED_FUNCTIONS=""['_initBattle','_getBattleState','_startBattleLoop','_doBasicAttack','_doSkill','_doUltimate','_checkBattleResult','_malloc','_free']"" " +
+    "-s EXPORTED_FUNCTIONS=""['_initBattle','_getBattleState','_startBattleLoop','_doBasicAttack','_doSkill','_doSkillToUs','_doUltimate','_checkBattleResult','_malloc','_free']"" " +
     "-s EXPORTED_RUNTIME_METHODS=""['setValue','getValue','UTF8ToString','lengthBytesUTF8','stringToUTF8']"" " +
     "--preload-file loader\data " +
     "-s NO_EXIT_RUNTIME=1 " +
