@@ -713,11 +713,11 @@ const DEFAULT_ULTIMATE_OPTIONS = [{ label: "必殺技", requiresTarget: true }];
 
 // キャラクター名ごとに、通常時に表示する行動ボタンを定義する
 const CHARACTER_ACTION_OPTIONS = {
-    Clara:  ["basic", "skill", "ultimate"],
-    Seele:  ["basic", "skill", "ultimate"],
-    Himeko: ["basic", "skill", "ultimate"]
+    Clara:  ["basic", "skill"],
+    Seele:  ["basic", "skill"],
+    Himeko: ["basic", "skill"]
 };
-const DEFAULT_ACTION_OPTIONS = ["basic", "skill", "ultimate"];
+const DEFAULT_ACTION_OPTIONS = ["basic", "skill"];
 const LIGHTCONE_IMAGES = {
     InTheNight: "images/lightconeimages/in_the_night.png",
     NightOnTheMilkyWay: "images/lightconeimages/night_on_the_milky_way.png",
@@ -1477,11 +1477,11 @@ async function startBattle(){
     ultimateTargetIndex = -1;
     setUltimateMode(false);
     document.getElementById("result-msg").textContent = "";
-    enableButtons();
     showScreen("screen-battle");
     addLog("⚔️ 戦闘開始！", "win");
 
     updateBattleUI();
+    enableButtons();
     Module._startBattleLoop();   // ← 追加
     await displayBattleLog();
     updateBattleUI();
@@ -1928,6 +1928,7 @@ function renderActionButtons(){
     options.forEach(opt => {
         const btn = document.createElement("button");
         btn.className = "round-btn round-ult active";
+        btn.id = "btn-ultimate";
         btn.textContent = opt.label;
         btn.onclick = () => confirmUltimate(opt);
         container.appendChild(btn);
