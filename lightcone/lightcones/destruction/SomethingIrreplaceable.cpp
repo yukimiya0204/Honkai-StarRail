@@ -1,12 +1,13 @@
 #include "SomethingIrreplaceable.h"
 #include "../../../character/Character.h"   
 #include "../../../enemy/Enemy.h"
+#include "../../../battle/BattleContext.h"
 #include <cstdio>
 
 SomethingIrreplaceable::SomethingIrreplaceable(int rank) {
     id = LIGHTCONE_ID_Something_Irreplaceable;
-    classkey   = "かけがえのないもの";
-    name       = "SomethingIrreplaceable";
+    classkey   = "SomethingIrreplaceable";
+    name       = "かけがえのないもの";
     this->rank = rank;
     path       = PATH_DESTRUCTION;
 
@@ -34,17 +35,7 @@ float SomethingIrreplaceable::getHpBoost() const {
     return table[rank - 1];
 }
 
-void SomethingIrreplaceable::onEquip(Character* character){
-    character->status.AtkBoost += AttackBoost;
-}
-
-void SomethingIrreplaceable::onTurnStart(Character* character, std::vector<Enemy*>& enemies){
-    if(buffOn){
-        buffOn = false;
-    }
-}
-
-void SomethingIrreplaceable::onKill(Character* character, std::vector<Enemy*>& enemies){
+void SomethingIrreplaceable::applyAttackBoostBuff(Character* character, BattleContext& ctx) {
     if(!buffOn){
         buffOn = true;
         character->status.CurrentHp += character->status.Atk * HpHeal;
@@ -54,7 +45,7 @@ void SomethingIrreplaceable::onKill(Character* character, std::vector<Enemy*>& e
             buff.sourceId = character->id;
             buff.either     = BUFF;
             buff.buffId     = BUFFID_SOMETHINGIRREPLACEABLE_DMG_UP;
-            buff.type     = BUFF_DMG_ALL_UP;
+            buff.type     = BUFF_ELEMENT_DMG_ALL_UP;
             buff.IsSkill    = false;
             buff.value    = getDmgBoost();
             buff.duration = -1;
@@ -66,7 +57,26 @@ void SomethingIrreplaceable::onKill(Character* character, std::vector<Enemy*>& e
         printf("[%s] 与ダメージ +%.0f%% (自ターン終了まで)\n",
         name.c_str(), getDmgBoost() * 100.0f);
     }
-};
-void SomethingIrreplaceable::onHit(Character* character, std::vector<Enemy*>& enemies){
+}
 
+void SomethingIrreplaceable::onEquip(Character* character){
+    character->status.AtkBoost += AttackBoost;
+}
+
+void SomethingIrreplaceable::onTurnStart(Character* character, BattleContext& ctx){
+    if(buffOn){
+        buffOn = false;
+    }
+}
+
+void SomethingIrreplaceable::onKill(Character* character, BattleContext& ctx){
+    applyAttackBoostBuff(character, ctx);
+    character->status.CurrentHp += character->status.Atk * HpHeal;
+    Status_ClampHp(&(character->status));
+    
+};
+void SomethingIrreplaceable::onHit(Character* character, BattleContext& ctx){
+    applyAttackBoostBuff(character, ctx);
+    character->status.CurrentHp += character->status.Atk * HpHeal;
+    Status_ClampHp(&(character->status));
 };

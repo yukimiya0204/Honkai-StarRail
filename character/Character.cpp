@@ -16,6 +16,7 @@ Character::Character()
     ,name("")
     ,element(ELEMENT_PHYSICAL)
     ,path(PATH_THEHUNT)
+    ,isSamePath(false)
     ,lightCone(nullptr) 
     ,oneMore(false)
     ,isAdditionalTurn(false)
@@ -39,15 +40,6 @@ void Character::heal(int amount){
     name.c_str(), amount,
     status.CurrentHp, status.MaxHp);
 }
-/*
-int Character::addActionPoint(){
-    return ActionPoints += status.Spd;
-}
-
-float Character::getAV() const{
-    return (BASE_AV - ActionPoints)/status.Spd;
-}
-*/
 
 void Character::gainEP(float amount){
     status.CurrentEP += amount;
@@ -101,9 +93,9 @@ void Character::Status_Hp_calc(bool isGame) {
     if(isGame){
     status.AddedHp = (status.Hp * status.HpBoost) + status.HpValue; // HP増加分
     status.MaxHp = status.Hp + status.AddedHp;    // 最大HPに加算
-    status.CurrentHp  += status.AddedHp;     // 現在HPに加算
+    Status_ClampHp(&status);
     }else{
-    status.AddedHpNotGame = status.HpValue + (status.HpValue * status.HpBoost); // HP増加分
+    status.AddedHpNotGame = (status.Hp * status.HpBoost) + status.HpValue; // HP増加分
     status.MaxHp = status.Hp + status.AddedHpNotGame;    // 最大HPに加算
     status.CurrentHp =  status.MaxHp;     // 現在HPに加算
     }
@@ -140,7 +132,7 @@ void Character::addBuff(BuffEntry buff){
 
 
 
-void Character::tickBuffs(const BattleContext& ctx){
+void Character::tickBuffs(BattleContext& ctx){
 
     // まず全バフの効果を status から取り除く
     for(auto& buff : buffs){
@@ -155,7 +147,7 @@ void Character::tickBuffs(const BattleContext& ctx){
 
     buffs.erase(
         std::remove_if(buffs.begin(), buffs.end(),
-            [](const BuffEntry& b){ return b.duration <= 0; }),
+            [](const BuffEntry& b){ return b.durationType == DURATION_TYPE_TURN && b.duration <= 0; }),
         buffs.end()
     );
 
@@ -318,6 +310,14 @@ void Character::applyBuffEffect(const BuffEntry& buff){
         case DEBUFF_FOLLOW_DMG_TAKEN_DOWN: status.Follow_DMG_Taken -= buff.value; break;
         case DEBUFF_DOT_DMG_TAKEN_DOWN: status.Dot_DMG_Taken -= buff.value; break;
         case DEBUFF_ADDITIONAL_DMG_TAKEN_DOWN: status.Additional_DMG_Taken -= buff.value; break;
+
+        //=====ダメージ軽減=====
+        case BUFF_DMG_MIGRATION_UP: status.Dmg_Migration += buff.value; break;
+
+        //=====アグロ・ヘイト=====
+        case BUFF_AGGRO_UP: status.AggroModifier += buff.value; break;
+        case DEBUFF_AGGRO_DOWN: status.AggroModifier -= buff.value; break;
+
         default: break;
     }
 }
@@ -454,6 +454,14 @@ void Character::removeBuffEffect(const BuffEntry& buff){
         case DEBUFF_FOLLOW_DMG_TAKEN_DOWN: status.Follow_DMG_Taken += buff.value; break;
         case DEBUFF_DOT_DMG_TAKEN_DOWN: status.Dot_DMG_Taken += buff.value; break;
         case DEBUFF_ADDITIONAL_DMG_TAKEN_DOWN: status.Additional_DMG_Taken += buff.value; break;
+
+        //=====ダメージ軽減=====
+        case BUFF_DMG_MIGRATION_UP: status.Dmg_Migration -= buff.value; break;
+
+        //=====アグロ・ヘイト=====
+        case BUFF_AGGRO_UP: status.AggroModifier -= buff.value; break;
+        case DEBUFF_AGGRO_DOWN: status.AggroModifier += buff.value; break;
+        
         default: break;
     }
 }
@@ -482,11 +490,21 @@ void Character::removeBuffByBuffId(BuffId buffid){
     printf("[Character::removeBuffByBuffId] endSize=%zu\n", buffs.size());
 }
 
+BuffEntry* Character::searchBuff(BuffId buffid, Enemy* enemy){
+    if(enemy == nullptr) return nullptr;
+    for(auto& buff : enemy->buffs){
+        if(buff.buffId == buffid){
+            return &buff;
+        }
+    }
+    return nullptr;
+}
+
 
 //--------------------------
 //DoT処理 味方がうける処理
 //-------------------------
-void Character::tickDebuffs(const BattleContext& ctx) {
+void Character::tickDebuffs(BattleContext& ctx) {
     for(auto & buff : buffs){
         if(buff.IsSkill){
             tickSkillDebuffs(ctx, buff);
@@ -504,7 +522,8 @@ void Character::tickDebuffs(const BattleContext& ctx) {
                 float dmg = CalcBurnDmg(attackerStatus, &status);
                 takeDebuff((int)dmg, ELEMENT_FIRE);
                 BattleLog::addDamage(EnemyLoader::idToNameJp(buff.sourceId) ,JsonLoader::idToNameJp(id), 
-                (int)dmg, false, "dot_burn");
+                (int)dmg, false, status.MaxHp, status.CurrentHp, status.MaxToughness, status.Toughness, 
+                status.MaxEP, status.CurrentEP, "dot_burn");
                 printf("[火傷] %s に %d ダメージ (残り%dターン)\n",//デバック用
                     name.c_str(), (int)dmg, buff.duration);
                 break;
@@ -517,7 +536,8 @@ void Character::tickDebuffs(const BattleContext& ctx) {
                 float dmg = CalcShockDmg(attackerStatus, &status);
                 takeDebuff((int)dmg, ELEMENT_LIGHTNING);
                 BattleLog::addDamage(EnemyLoader::idToNameJp(buff.sourceId) ,JsonLoader::idToNameJp(id), 
-                (int)dmg, false, "dot_shock");
+                (int)dmg, false, status.MaxHp, status.CurrentHp, status.MaxToughness, status.Toughness, 
+                status.MaxEP, status.CurrentEP, "dot_shock");
                 printf("[感電] %s に %d ダメージ (残り%dターン)\n",//デバック用
                     name.c_str(), (int)dmg, buff.duration);
                 break;
@@ -530,7 +550,8 @@ void Character::tickDebuffs(const BattleContext& ctx) {
                 float dmg = CalcWindshearDmg(attackerStatus, &status, buff.stack);
                 takeDebuff((int)dmg, ELEMENT_WIND);
                 BattleLog::addDamage(EnemyLoader::idToNameJp(buff.sourceId) ,JsonLoader::idToNameJp(id), 
-                (int)dmg, false, "dot_shock");
+                (int)dmg, false, status.MaxHp, status.CurrentHp, status.MaxToughness, status.Toughness, 
+                status.MaxEP, status.CurrentEP, "dot_windshear");
                 printf("[風化] %s に %d ダメージ (残り%dターン)\n",
                     name.c_str(), (int)dmg, buff.duration);
                 break;
@@ -555,16 +576,17 @@ bool Character::isImprisoned() const {
     return false;
 }
 
-void Character::tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff){
+void Character::tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff){
 
     switch(buff.buffId){
         case DEBUFFID_SILVERMANEGUNNER_BLEED:
         {
             Status* attackerstatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
             float dmg = SilvermaneGunnerSkillBleedDmg(attackerstatus, &status, buff.value);
-            takeDamage((int)dmg, ELEMENT_PHYSICAL);  
+            takeDebuff((int)dmg, ELEMENT_PHYSICAL);  
             BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
-            (int)dmg, false, "dot_bleed");
+            (int)dmg, false, status.MaxHp, status.CurrentHp, status.MaxToughness, status.Toughness, 
+            status.MaxEP, status.CurrentEP, "dot_bleed");
             printf("[スキル持続] %s に %d ダメージ (残り%dターン)\n",//デバック用
             name.c_str(), (int)dmg, buff.duration);
             break;
@@ -573,6 +595,49 @@ void Character::tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff
     }
     
 }
+
+
+bool Character::isBuffActive(BuffId buffid) const {
+    for(const auto& buff : buffs){
+        if(buff.buffId == buffid){
+            return true;
+        }
+    }
+    return false;
+}
+
+bool Character::hasBuffStack(BuffId buffid)const {  
+    for(const auto& buff : buffs){
+        if(buff.buffId == buffid && buff.stack > 0){
+            return true;
+        }
+    }
+    return false;
+}
+
+BuffEntry& Character::getBuff(BuffId buffid) {
+    for(auto& buff : buffs){
+        if(buff.buffId == buffid){
+            return buff;
+        }
+    }
+    throw std::runtime_error("Buff not found");
+}
+
+float Character::getBaseAggro(Path path) const {
+    switch(path){
+        case PATH_ABUNDANCE: return 4.0f;
+        case PATH_DESTRUCTION: return 5.0f;
+        case PATH_ERUDITION: return 3.0f;
+        case PATH_HARMONY: return 4.0f;
+        case PATH_NIHILITY: return 4.0f;
+        case PATH_PRESERVATION: return 6.0f;
+        case PATH_REMEMBRANCE: return 4.0f;
+        case PATH_THEHUNT: return 3.0f;
+        default: { printf("[警告] 未知の運命: %d\n", path); return 0.0f; }
+    }
+}
+
 
 void Character::equipLightCone(LightCone* lc){
     if(lightCone != nullptr){

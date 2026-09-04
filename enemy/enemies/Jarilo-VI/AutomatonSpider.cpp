@@ -5,6 +5,7 @@
 #include "../../../battle/BattleSimulator.h"
 #include "../../../battle/DamageCalc.h"
 #include "../../../loader/jsonloader/CharacterJson.h"
+#include "../../../battle/BattleContext.h"
 
 AutomatonSpider::AutomatonSpider()
 {
@@ -24,17 +25,17 @@ AutomatonSpider::~AutomatonSpider()
 }
 
 
-void AutomatonSpider::act(std::vector<Character*>& party, std::vector<Enemy*>& enemies){
+void AutomatonSpider::act(BattleContext& ctx) {
     //自己爆発モジュール状態なら自爆
     if(isModule){
-        AutomatonSpider::SelfExplotionModule_Act(party, enemies);
+        AutomatonSpider::SelfExplotionModule_Act(ctx);
         return;
     }
     srand((unsigned int) time(NULL));
     int select = rand() % AUTOMATONSPIDER_MAX;
     printf("[AutmatonSpider] select = %d\n", select);
     if(select == RAM){
-     AutomatonSpider::Ram_Act(party, enemies);
+     AutomatonSpider::Ram_Act(ctx);
      return;
     }else if(select == TIMEMODULE){
         if(isModule){
@@ -48,16 +49,20 @@ void AutomatonSpider::act(std::vector<Character*>& party, std::vector<Enemy*>& e
 }
 
 //通常攻撃
-void AutomatonSpider::Ram_Act(std::vector<Character*>& party, std::vector<Enemy*>& enemies){
-        Damage d;
-        srand((unsigned int) time(NULL));
-        int idx = rand() % party.size();
-        Character* target = party[idx];
+void AutomatonSpider::Ram_Act(BattleContext& ctx){
 
-        printf("[%s] %s に攻撃！\n",
-        name.c_str(), target->name.c_str());
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
 
-        float dmg = d.Damage_calc(
+    Damage d;
+    int idx = d.AggroTargetSelect(party);  
+   
+    Character* target = party[idx];
+
+    printf("[%s] %s に攻撃！\n",
+    name.c_str(), target->name.c_str());
+
+    float dmg = d.Damage_calc(
         d.BaseDmg_calc(status.Atk, 2.0f, 0),
         d.DamageCalc_critMultiplier(false, status.CritDmg),
         d.DamageCoefficient_calc(status.Physical_DMG_Boost, 0.0f),
@@ -70,27 +75,33 @@ void AutomatonSpider::Ram_Act(std::vector<Character*>& party, std::vector<Enemy*
         d.DMG_Mitigation_Multiplier(target->buffs),
         1.0f,
         &target->status
-        );
+    );
 
-        target->takeDamage(dmg, ELEMENT_PHYSICAL);
-        onAttack(*target, enemies, party, idx);
-        BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
+    BattleLog::addDamage(this->name, target->name, dmg, false,
+        target->status.MaxHp, math.sub(target->status.CurrentHp, dmg), target->status.MaxToughness,
+        target->status.Toughness, status.MaxEP, status.CurrentEP, "enemy_basic");
+    target->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
+    onAttack(*target, ctx, idx);
 
-        if(target->path == target->lightCone->path){
-                target->lightCone->onHit(target, enemies);   // ← LightConeに追加
+    for(int i = 0; i < party.size(); i++){
+        party[i]->onTakeDamaged(*this, ctx, i);
+        if(party[i]->path == party[i]->lightCone->path){
+            party[i]->lightCone->onHit(party[i], ctx);   // ← LightConeに追加
         }
     }
+}
 
 //自爆モジュール
-void AutomatonSpider::SelfExplotionModule_Act(std::vector<Character*>& party, std::vector<Enemy*>& enemies){
-
+void AutomatonSpider::SelfExplotionModule_Act(BattleContext& ctx){
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    BattleSimulator& sim = ctx.getBattleSimulator();
+    
     Damage d;
-    BattleSimulator AutomatonSpider_bt;
-    srand((unsigned int) time(NULL));
-    int idx = rand() % party.size();
-    printf("[SelfExplotionModule_Act] select = %d\n", idx);
+    int idx = d.AggroTargetSelect(party);  
+
     Character* target = party[idx];
-    std::vector<Character*> targets = AutomatonSpider_bt.getAdjacentCharacters(target, party, idx);
+    std::vector<Character*> targets = ctx.getAdjacentCharacters(target, ctx, idx);
 
     printf("[%s] %s に攻撃！\n",
     name.c_str(), target->name.c_str());
@@ -110,19 +121,20 @@ void AutomatonSpider::SelfExplotionModule_Act(std::vector<Character*>& party, st
         &target->status
         );
 
-        target->takeDamage(dmg, ELEMENT_FIRE);
-        BattleLog::addDamage(this->name, target->name, dmg, false, "splash");
+        BattleLog::addDamage(this->name, target->name, dmg, false,
+            target->status.MaxHp, math.sub(target->status.CurrentHp, dmg), target->status.MaxToughness,
+            target->status.Toughness, status.MaxEP, status.CurrentEP, "splash");
+        target->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_FIRE);
         printf("爆発モジュール起動\n");
 
-        if(target->path == target->lightCone->path){
-                target->lightCone->onHit(target, enemies);   // ← LightConeに追加
+        for(int i = 0; i < party.size(); i++){
+            party[i]->onTakeDamaged(*this, ctx, i);
+            if(party[i]->path == party[i]->lightCone->path){
+                party[i]->lightCone->onHit(party[i], ctx);   // ← LightConeに追加
+            }
         }
 
-    
 
-    for(int i = 0; i < targets.size(); i++){
-    printf("[SelfExplotionModule_Act] targets[%d] = %s\n", i, targets[i]->name.c_str());
-    }
     for(auto & t : targets){
         printf("[SelfExplotionModule_Act] %s\n", t->name.c_str());
     float dmg = d.Damage_calc(
@@ -140,12 +152,17 @@ void AutomatonSpider::SelfExplotionModule_Act(std::vector<Character*>& party, st
         &t->status
         );
 
-        t->takeDamage(dmg, ELEMENT_FIRE);
-        BattleLog::addDamage(this->name, t->name, dmg, false, "splash");
+        BattleLog::addDamage(this->name, t->name, dmg, false,
+            t->status.MaxHp, math.sub(t->status.CurrentHp, dmg), t->status.MaxToughness,
+            t->status.Toughness, status.MaxEP, status.CurrentEP, "splash");
+        t->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_FIRE);
         printf("爆発モジュール起動\n");
 
-        if(t->path == t->lightCone->path){
-                t->lightCone->onHit(t, enemies);   // ← LightConeに追加
+        for(int i = 0; i < party.size(); i++){
+            party[i]->onTakeDamaged(*this, ctx, i);
+            if(party[i]->path == party[i]->lightCone->path){
+                party[i]->lightCone->onHit(party[i], ctx);   // ← LightConeに追加
+            }
         }
     }
 
@@ -157,10 +174,11 @@ void AutomatonSpider::SelfExplotionModule_Act(std::vector<Character*>& party, st
 
 
 //死んだらモジュール
-void AutomatonSpider::IfKilledEnemy(std::vector<Character*>& party, std::vector<Enemy*>& enemies) {
-    // 1. 自身のインデックス（idx）を見つける
-    printf("IfKilledEnemy\n");
-    printf("status currenthp : %d\n", status.CurrentHp);
+void AutomatonSpider::IfKilledEnemy(BattleContext& ctx) {
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
+
+    
     int myIndex = -1;
     for (size_t i = 0; i < enemies.size(); ++i) {
         // enemies[i] と自分自身 (this) のアドレスが一致するか比較
@@ -214,8 +232,10 @@ void AutomatonSpider::IfKilledEnemy(std::vector<Character*>& party, std::vector<
                 1.0f,
                 &leftEnemy->status
                 );
-                leftEnemy->takeDamage(dmg, ELEMENT_FIRE, leftEnemy->id ,20.0f,"splash", party, enemies);
-                BattleLog::addDamage(this->name, leftEnemy->name, dmg, false, "splash");
+                BattleLog::addDamage(this->name, leftEnemy->name, dmg, false,
+                    leftEnemy->status.MaxHp, math.sub(leftEnemy->status.CurrentHp, dmg), leftEnemy->status.MaxToughness,
+                    leftEnemy->status.Toughness, status.MaxEP, status.CurrentEP, "splash");
+                leftEnemy->takeDamage((int)dmg, ELEMENT_FIRE, leftEnemy->id , "splash", ctx);
                 break;
             }
         }
@@ -240,8 +260,10 @@ void AutomatonSpider::IfKilledEnemy(std::vector<Character*>& party, std::vector<
                 1.0f,
                 &rightEnemy->status
                 );
-                rightEnemy->takeDamage(dmg, ELEMENT_FIRE, rightEnemy->id ,20,"splash", party, enemies);
-                BattleLog::addDamage(this->name, rightEnemy->name, dmg, false, "splash");
+                BattleLog::addDamage(this->name, rightEnemy->name, dmg, false,
+                    rightEnemy->status.MaxHp, math.sub(rightEnemy->status.CurrentHp, dmg), rightEnemy->status.MaxToughness,
+                    rightEnemy->status.Toughness, status.MaxEP, status.CurrentEP, "splash");
+                rightEnemy->takeDamage((int)dmg, ELEMENT_FIRE, rightEnemy->id , "splash", ctx);
                 break;
             }
         }

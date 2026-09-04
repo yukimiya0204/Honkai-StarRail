@@ -131,6 +131,9 @@ Status Status_init(){
     //弱体化
     s.Weaken = 0.0f;
 
+    //アグロ値（ヘイト値）
+    s.BaseAggro = 0.0f;
+
     return s;
 }
 
@@ -265,6 +268,9 @@ Status Status_add(Status a, Status b){
     
     result.Dmg_Migration = a.Dmg_Migration + b.Dmg_Migration;
     result.Weaken = a.Weaken + b.Weaken;
+
+    result.BaseAggro = a.BaseAggro + b.BaseAggro;
+    result.AggroModifier = a.AggroModifier + b.AggroModifier;
     return result;
 }
 

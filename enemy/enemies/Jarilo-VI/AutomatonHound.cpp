@@ -5,6 +5,7 @@
 #include "../../../battle/BattleSimulator.h"
 #include "../../../battle/DamageCalc.h"
 #include "../../../loader/jsonloader/CharacterJson.h"
+#include "../../../battle/BattleContext.h"
 
 AutomatonHound::AutomatonHound()
 {
@@ -20,23 +21,26 @@ AutomatonHound::~AutomatonHound()
 {
 }
 
-void AutomatonHound::act(std::vector<Character*>& party, std::vector<Enemy*>& enemies){
+void AutomatonHound::act(BattleContext& ctx){
     srand((unsigned int) time(NULL));
     int selection = rand() % AUTOMATONHOUND_MAX;
     printf("[AutomatonHound act] select = %d\n", selection);
     
     if(selection == VERTICALSTRIKE){
-        AutomatonHound::VerticalStrike(party, enemies);
+        AutomatonHound::VerticalStrike(ctx);
         
     }else if(selection == SELEFHEALINGMODULE){
-        
+        AutomatonHound::SelfHealingModule(ctx);
     }
 } 
 
-void AutomatonHound::VerticalStrike(std::vector<Character*>& party, std::vector<Enemy*>& enemies){
+void AutomatonHound::VerticalStrike(BattleContext& ctx){
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
+
     Damage d;
-    srand((unsigned int) time(NULL));
-    int idx = rand() % party.size();
+    int idx = d.AggroTargetSelect(party);  
+   
     Character* target = party[idx];
 
     printf("[%s] %s に攻撃！\n",
@@ -57,23 +61,35 @@ void AutomatonHound::VerticalStrike(std::vector<Character*>& party, std::vector<
         &target->status
     );
 
-    target->takeDamage(dmg, ELEMENT_PHYSICAL);
-    onAttack(*target, enemies, party, idx);
-    BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
+    BattleLog::addDamage(this->name, target->name, dmg, false,
+        target->status.MaxHp, math.sub(target->status.CurrentHp, dmg), target->status.MaxToughness,
+        target->status.Toughness, status.MaxEP, status.CurrentEP, "enemy_basic");
+    target->takeDamage(static_cast<int>(dmg), id, enemy_id, ctx, ELEMENT_PHYSICAL);
+    onAttack(*target, ctx, idx);
 
-    if(target->path == target->lightCone->path){
-        target->lightCone->onHit(target, enemies);   // ← LightConeに追加
+    for(int i = 0; i < party.size(); i++){
+        party[i]->onTakeDamaged(*this, ctx, i);
+        if(party[i]->path == party[i]->lightCone->path){
+            party[i]->lightCone->onHit(party[i], ctx);   // ← LightConeに追加
+        }
     }
+
+    
 }
 
-void AutomatonHound::SelfHealingModule(std::vector<Character*>& party, std::vector<Enemy*>& enemies){
+void AutomatonHound::SelfHealingModule(BattleContext& ctx){
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
+
     int heal = this->status.MaxHp * 0.25f;
     printf("[SelfHealingModule] 味方(敵)の全体ヒール\n");
     for(auto & enemy: enemies){
-        printf("[SelfHealingModule] for文の中\n");
+        BattleLog::addDamage(this->name, enemy->name, heal, false,
+            enemy->status.MaxHp, math.sub(enemy->status.CurrentHp, -heal), enemy->status.MaxToughness,
+            enemy->status.Toughness, status.MaxEP, status.CurrentEP, "heal");
         enemy->status.CurrentHp += heal;
         Status_ClampHp(&(enemy->status));
-        BattleLog::addDamage(this->name, enemy->name, heal, false, "heal");
+        
     }
 }
 

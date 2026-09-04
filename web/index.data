@@ -28,6 +28,21 @@
         "AtkBoost" : 0.0,
         "EffectRes": 0.0
 
+    },
+    "Clara": {
+        "Hp"    : 10000,
+        "level"    : 80,
+        "Atk"      : 737,
+        "Def"      : 485,
+        "Spd"      : 90,
+        "CritRate" : 0.05,
+        "CritDmg"  : 0.50,
+        "MaxEP"    : 110.0,
+        "AbleEP"   : 110.0,
+        "Physical_DMG_Boost": 0.144,
+        "AtkBoost" : 0.28,
+        "HpBoost"   : 0.10
+
     }
 }{
     "AutomatonBeetle": {
@@ -255,7 +270,7 @@
 {
     "lightcones": [
         {
-            "owner"   : "Seele",
+            "owner"   : "",
             "classkey": "InTheNight",
             "name"    : "夜の帳の中で",
             "rank"    : 1,
@@ -266,7 +281,7 @@
             "_comment" : "ゼーレの餅　巡"
         },
         {
-            "owner"   : "Himeko",
+            "owner"   : "",
             "classkey": "NightOnTheMilkyWay",
             "name"    : "銀河鉄道の夜",
             "rank"    : 1,
@@ -277,9 +292,9 @@
             "_comment" : "姫子の餅　知恵"
         },
         {
-            "owner"    : "",
-            "name"     : "SomethingIrreplaceable",
-            "classkey" : "",
+            "owner"    : "Clara",
+            "classkey" : "SomethingIrreplaceable",
+            "name"     : "かけがえのないもの",
             "rank"     : 1,
             "level"   : 80,
             "Hp"   : 1164,

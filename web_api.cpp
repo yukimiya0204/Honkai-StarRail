@@ -9,6 +9,7 @@
 #include "character/CharacterFactory.h"
 #include "battle/BattleSimulator.h"
 #include "battle/ActionPoints.h"
+#include "battle/BattleContext.h"
 
 
 static std::vector<Character*> party;
@@ -16,7 +17,7 @@ static std::vector<Enemy*>     enemies;
 static BattleSimulator         sim;
 static ActionPoints            ap;
 int currentActiveIndex = -1;
-BattleContext context(party, enemies);
+BattleContext ctx(party, enemies, sim, ap);
 
 extern "C" {
 EMSCRIPTEN_KEEPALIVE
@@ -53,9 +54,16 @@ void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCou
         if(i < (int)lcKeys.size() && !lcKeys[i].empty()){
             LightCone* lc = CharacterFactory::createLightConeByKey(lcKeys[i]);
             if(lc != nullptr) party[i]->equipLightCone(lc);
+            if(party[i]->path == lc->path) party[i]->isSamePath = true;
         }
     }
-    for(auto& c : party) printf("id : %d\n", c->id);
+    for(auto& c : party) {
+        printf("id : %d\n", c->id);
+        for(auto& buff : c->buffs){
+            printf("[initBattle][%s] バフID: %d, タイプ: %d, 値: %.2f, 残りターン: %d\n", c->name.c_str(), buff.buffId, buff.type, buff.value, buff.duration);
+        }
+    }
+    
     enemies = CharacterFactory::createEnemyParty(eNames);
 
     for(auto& c : party)   ap.Add_Character(c);
@@ -324,7 +332,7 @@ static int advanceUntilPlayerTurn(){
         Character* c = party[i]; 
         if(c == nullptr) continue;
         if(c->lightCone == nullptr) continue;          // ← ガード追加
-        c->lightCone->onTurnStart(c, enemies);
+        c->lightCone->onTurnStart(c, ctx);
         
         status_CalcAgain(true);//ステータス再計算
  
@@ -336,7 +344,7 @@ static int advanceUntilPlayerTurn(){
             Character* c = (Character*)next->unit;
             //バフ・デバフ
             if(!c->isAdditionalTurn){
-                c->tickBuffs(context);
+                c->tickBuffs(ctx);
                 printf("[debug] 11: tickBuffs OK\n");
                 status_CalcAgain(true);//ステータス再計算
             }
@@ -348,11 +356,11 @@ static int advanceUntilPlayerTurn(){
             // 敵のターン → 自動で行動
             Enemy* e = (Enemy*)next->unit;
             //printf("check3\n");
-            e->tickBuffs(context);
+            e->tickBuffs(ctx);
             if(e->isToughnessBreak())   e->resetToughness();
             if(e->isAlive()){
-                e->act(party, enemies);
-                //sim.removeDeadEnemy(party, ap);
+                e->act(ctx);
+                //sim.removeDeadEnemy(ctx);
             }
 
             // 倒された味方をチェック
@@ -363,7 +371,7 @@ static int advanceUntilPlayerTurn(){
             }
 
            
-            sim.removeDeadEnemy(enemies, ap);
+            sim.removeDeadEnemy(ctx);
             // ActionPoints をリセット
             ap.ActionPoint_reset(next);
             ap.ActionPoints_plus();
@@ -376,129 +384,77 @@ static int advanceUntilPlayerTurn(){
 
 // ===== 戦闘初期化（ActionPointsの最初のターンを進める）=====
 EMSCRIPTEN_KEEPALIVE
-void startBattleLoop(){
-
-      printf("[startBattleLoop] 開始 party=%d enemies=%d\n",
-        (int)party.size(), (int)enemies.size());
-    /*
-    if(party.empty()){
-        printf("[startBattleLoop] party が空！initBattle が呼ばれていない可能性\n");
-        return;
-    }
-    if(enemies.empty()){
-        printf("[startBattleLoop] enemies が空！\n");
-        return;
-    }
-    */
-
-    //printf("[startBattleLoop] ActionPoints_plus 前\n");
+void startBattleLoop()
+{
     ap.ActionPoints_plus();
-    //printf("[startBattleLoop] ActionPoints_plus 後\n");
-
     ap.ActionValue_calc();
-    //printf("[startBattleLoop] ActionValue_calc 後\n");
-
     advanceUntilPlayerTurn();
-    //printf("[startBattleLoop] advanceUntilPlayerTurn 後\n");
 }
 
 
 
 // ===== 通常攻撃 =====
 EMSCRIPTEN_KEEPALIVE
-int doBasicAttack(int charIndex, int enemyIndex){
+int doBasicAttack(int charIndex, int enemyIndex)
+{
     printf("[debug] 1: 開始\n");
 
     if(charIndex  < 0 || charIndex  >= (int)party.size())   return 0;
     if(enemyIndex < 0 || enemyIndex >= (int)enemies.size()) return 0;
 
     BattleLog::clear();
-    printf("[debug] 2: インデックス確認OK charIndex=%d enemyIndex=%d\n",
-        charIndex, enemyIndex);
-    //printf("[debug] party.size()=%d enemies.size()=%d\n",
-    //    (int)party.size(), (int)enemies.size());
 
     Character* c = party[charIndex];
-    printf("[doskill] name : %s id : %d\n",c->name.c_str(), c->id);
-
     std::vector<Enemy*> targetEnemies;
-    sim.ProcessCharacter(c, 'q', enemyIndex, enemies, party);
-    printf("[debug] 4: ProcessCharacter OK\n");
+    
+    sim.ProcessCharacter(c, 'b', enemyIndex, ctx);
+    targetEnemies = ctx.returnTarget(c, 'b', enemyIndex, ctx);
 
-    sim.returnTarget(c, 'q', enemyIndex, enemies, party, targetEnemies);
-
-    for(auto& member : party){
-        member->onTurnEnd(targetEnemies, enemies, party, enemyIndex);
+    for(auto& member : party)
+    {
+        member->onTurnEnd(targetEnemies, ctx, enemyIndex);
     }
-    sim.removeDeadEnemy(enemies, ap);
-    printf("[debug] 8: removeDeadEnemy OK enemies.size()=%d\n",
-        (int)enemies.size());
-
-
+    sim.removeDeadEnemy(ctx);
 
     // 再行動処理
-    for(int i = 0; i < (int)party.size(); i++){
-        //printf("[debug] 9 remain[%d] = %d\n", i, party[i]->remainingExtraTurn);
-        //デバック
-        /*if(party[i]->oneMore){
-            printf("[%s %d -1] onemore は立っている\n",party[i]->name.c_str(), i);
-        }else{
-            printf("[%s %d -1] onemore は立っていない\n",party[i]->name.c_str(), i);
-        }
-        */
+    for(int i = 0; i < (int)party.size(); i++)
+    {
 
         if(party[i]->remainingExtraTurn > 0
             && !party[i]->oneMore
             &&  party[i]->isAdditionalTurn){
             party[i]->oneMore = true;
-            printf("[debug] 9-1 oneMoreを立てる remain = %d\n", party[i]->remainingExtraTurn);
+            printf("[debug]oneMoreを立てる remain = %d\n", party[i]->remainingExtraTurn);
         }
-        
-        //printf("[debug] 9 remain[%d] = %d\n", i, party[i]->remainingExtraTurn);
-        /*
-        if(party[i]->oneMore){
-            printf("[%s %d -1] onemore は立っている\n",party[i]->name.c_str(), i);
-        }else{
-            printf("[%s %d -1] onemore は立っていない\n",party[i]->name.c_str(), i);
-        }
-        */
 
-        if(party[i]->oneMore && party[i]->remainingExtraTurn > 0){
+        if(party[i]->oneMore && party[i]->remainingExtraTurn > 0)
+        {
             //printf("[debug] 9-2: 再行動 i=%d\n", i);
             party[i]->oneMore = false;
             party[i]->isAdditionalTurn = true;
-            //printf("[debug] 9-3: remainingExtraTurn = %d\n", party[i]->remainingExtraTurn);
             party[i]->remainingExtraTurn--;
-            //printf("[debug] 9-4: remainingExtraTurn = %d\n", party[i]->remainingExtraTurn);
-            //int nextIndex = ap.ActionPoints_additionalTurn(party[i], party);
             int nextIndex = i;
-            if (nextIndex != -1) {
+            if (nextIndex != -1) 
+            {
                 currentActiveIndex = nextIndex; // web_api.cpp 側の変数を安全に更新
-                printf("web_api.cpp 側の変数を安全に更新\n");
             }
             return 0;
-        }
-
-        //デバック
-        if(party[i]->oneMore){
-            printf("[%s %d - 3] onemore は立っている\n",party[i]->name.c_str(), i);
         }
     }
 
     c->isAdditionalTurn = false;
 
-    printf("[debug] 12: AP リセット\n");
     ap.ActionPoint_reset_byCharacter(c);
     ap.ActionPoints_plus();
     ap.ActionValue_calc();
 
-    printf("[debug] 13: advanceUntilPlayerTurn 呼び出し\n");
     return advanceUntilPlayerTurn();
 }
 
 // ===== スキル =====
 EMSCRIPTEN_KEEPALIVE
-int doSkill(int charIndex, int enemyIndex){
+int doSkill(int charIndex, int enemyIndex)
+{
     BattleLog::clear();
     if(charIndex  < 0 || charIndex  >= (int)party.size())   return 0;
     if(enemyIndex < 0 || enemyIndex >= (int)enemies.size()) return 0;
@@ -508,20 +464,23 @@ int doSkill(int charIndex, int enemyIndex){
     printf("[doskill] name : %s id : %d\n",c->name.c_str(), c->id);
     std::vector<Enemy*> targetEnemies;
 
-    sim.ProcessCharacter(c, 'e', enemyIndex, enemies, party);
-    sim.returnTarget(c, 'e', enemyIndex, enemies, party, targetEnemies);
-    if(targetEnemies.empty()){
+    sim.ProcessCharacter(c, 'e', enemyIndex, ctx);
+    targetEnemies = ctx.returnTarget(c, 'e', enemyIndex, ctx);
+    if(targetEnemies.empty())
+    {
         printf("empty\n");
     }
     
-    for(auto& member : party){
-        member->onTurnEnd(targetEnemies, enemies, party, enemyIndex);
+    for(auto& member : party)
+    {
+        member->onTurnEnd(targetEnemies, ctx, enemyIndex);
     }
-    sim.removeDeadEnemy(enemies, ap);
+    sim.removeDeadEnemy(ctx);
 
     //printf("[Skill後]check3\n");
     //再行動処理
-    for(int i = 0; i < (int)party.size(); i++){
+    for(int i = 0; i < (int)party.size(); i++)
+    {
          if(party[i]->remainingExtraTurn > 0
             && !party[i]->oneMore
             &&  party[i]->isAdditionalTurn){
@@ -529,22 +488,67 @@ int doSkill(int charIndex, int enemyIndex){
             printf("[debug] 9-1 oneMoreを立てる remain = %d\n", party[i]->remainingExtraTurn);
         }
 
-        if(party[i]->oneMore && party[i]->remainingExtraTurn > 0){
-            //printf("[debug] 9-2: 再行動 i=%d\n", i);
+        if(party[i]->oneMore && party[i]->remainingExtraTurn > 0)
+        {
             party[i]->oneMore = false;
             party[i]->isAdditionalTurn = true;
-            //printf("[debug] 9-3: remainingExtraTurn = %d\n", party[i]->remainingExtraTurn);
             party[i]->remainingExtraTurn--;
-            //printf("[debug] 9-4: remainingExtraTurn = %d\n", party[i]->remainingExtraTurn);
+
+            ap.ActionPoints_again(party[i]);
+            return 0;
+        }
+    }
+
+
+    c->isAdditionalTurn = false;
+
+    ap.ActionPoint_reset_byCharacter(c);
+    ap.ActionPoints_plus();
+    ap.ActionValue_calc();
+
+    return advanceUntilPlayerTurn();
+}
+
+// ===== 味方に対するスキル =====
+EMSCRIPTEN_KEEPALIVE
+int doSkillToUs(int charIndex, int targetCharIndex)
+{
+    BattleLog::clear();
+    if(charIndex  < 0 || charIndex  >= (int)party.size())   return 0;
+    if(targetCharIndex < 0 || targetCharIndex >= (int)party.size()) return 0;
+    if(!sim.canUseSkill()) return 0;
+
+    Character* c = party[charIndex];
+    Character* target = party[targetCharIndex];
+    printf("[doskillToUs] name : %s id : %d\n",c->name.c_str(), c->id);
+    std::vector<Character*> targetCharacters;
+
+    sim.ProcessCharacter(c, 'c', targetCharIndex, ctx);
+    
+    // 再行動処理
+    for(int i = 0; i < (int)party.size(); i++){
+         if(party[i]->remainingExtraTurn > 0
+            && !party[i]->oneMore
+            &&  party[i]->isAdditionalTurn)
+            {
+                party[i]->oneMore = true;
+                printf("[debug] 9-1 oneMoreを立てる remain = %d\n", party[i]->remainingExtraTurn);
+            }
+
+        if(party[i]->oneMore && party[i]->remainingExtraTurn > 0)
+        {
+            party[i]->oneMore = false;
+            party[i]->isAdditionalTurn = true;
+            party[i]->remainingExtraTurn--;
             ap.ActionPoints_again(party[i]);
             return 0;
         }
         //デバック
-        if(party[i]->oneMore){
+        if(party[i]->oneMore)
+        {
             printf("[%s %d - 3] onemore は立っている\n",party[i]->name.c_str(), i);
         }
     }
-
 
     c->isAdditionalTurn = false;
 
@@ -556,7 +560,7 @@ int doSkill(int charIndex, int enemyIndex){
     return advanceUntilPlayerTurn();
 }
 
-// ===== 奥義 =====
+// ===== 必殺技 =====
 EMSCRIPTEN_KEEPALIVE
 int doUltimate(int charIndex, int enemyIndex){
     BattleLog::clear();
@@ -565,10 +569,10 @@ int doUltimate(int charIndex, int enemyIndex){
     Character* c = party[charIndex];
     if(!c->canUseUltimate()) return 0;
 
-    c->useUltimate(*enemies[enemyIndex], enemies, party, enemyIndex);//ポインタ型の調整がうまくできてないので後で修正する　
-    sim.removeDeadEnemy(enemies, ap);
+    c->useUltimate(*enemies[enemyIndex], ctx, enemyIndex);//ポインタ型の調整がうまくできてないので後で修正する　
+    sim.removeDeadEnemy(ctx);
 
-    // 奥義はターンを消費しない（割り込み）ので ActionPoint_reset しない
+    // 必殺技はターンを消費しない（割り込み）ので ActionPoint_reset しない
 
     for(int i = 0; i < party.size(); i++){
         if(party[i]->oneMore){
@@ -579,6 +583,32 @@ int doUltimate(int charIndex, int enemyIndex){
 
     return advanceUntilPlayerTurn();
 }
+
+// ===== 味方に対しての必殺技 =====
+EMSCRIPTEN_KEEPALIVE
+int doUltimateToUs(int charIndex, int targetCharIndex){
+    BattleLog::clear();
+    if(charIndex < 0 || charIndex >= (int)party.size()) return 0;
+    if(targetCharIndex < 0 || targetCharIndex >= (int)party.size()) return 0;
+    Character* c = party[charIndex];
+    Character* target = party[targetCharIndex];
+    if(!c->canUseUltimate()) return 0;
+
+    c->useUltimateToCharacter(*target, ctx, targetCharIndex);//ポインタ型の調整がうまくできてないので後で修正する
+    sim.removeDeadEnemy(ctx);
+
+    // 必殺技はターンを消費しない（割り込み）ので ActionPoint_reset しない
+
+    for(int i = 0; i < party.size(); i++){
+        if(party[i]->oneMore){
+            ap.ActionPoints_again(party[i]);
+            return advanceUntilPlayerTurn();
+        }
+    }
+
+    return advanceUntilPlayerTurn();
+}
+
 
 
 EMSCRIPTEN_KEEPALIVE
@@ -634,6 +664,9 @@ const char* getBattleLog(){
         
         // ap（ActionPoints）もリセット
         ap = ActionPoints();
+
+        // 3. 戦闘ログもクリアする（クリアしないと前回の戦闘のログが残り続ける）
+        BattleLog::clear();
     }
 
     

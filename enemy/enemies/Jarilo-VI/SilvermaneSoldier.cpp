@@ -4,6 +4,7 @@
 #include "../../../battle/BattleLog.h"
 #include "../../../battle/DamageCalc.h"
 #include "../../../loader/jsonloader/CharacterJson.h"
+#include "../../../battle/BattleContext.h"
 
 SilvermaneSoldier::SilvermaneSoldier(){
     name = "SilvermaneSoldier";
@@ -19,11 +20,12 @@ SilvermaneSoldier::SilvermaneSoldier(){
 
 SilvermaneSoldier::~SilvermaneSoldier() {}
 
-void SilvermaneSoldier::act(std::vector<Character*>& party, std::vector<Enemy*>& enemies) {
+void SilvermaneSoldier::act(BattleContext& ctx) {
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
+
     Damage d;
-    // ランダムなキャラを攻撃
-    srand((unsigned int) time(NULL));
-    int idx = rand() % party.size();
+    int idx = d.AggroTargetSelect(party);  
     Character* target = party[idx];
 
     printf("[%s] %s に攻撃！\n",
@@ -46,19 +48,24 @@ void SilvermaneSoldier::act(std::vector<Character*>& party, std::vector<Enemy*>&
         &target->status
     );
     
-    TirelessCharge(*target, enemies);
+    TirelessCharge(*target, ctx);
 
-    target->takeDamage(dmg, ELEMENT_PHYSICAL);
-    onAttack(*target, enemies, party, idx);
-    BattleLog::addDamage(this->name, target->name, dmg, false, "enemy_basic");
+    BattleLog::addDamage(this->name, target->name, dmg, false,
+        target->status.MaxHp, math.sub(target->status.CurrentHp, dmg), target->status.MaxToughness,
+        target->status.Toughness, status.MaxEP, status.CurrentEP, "enemy_basic");
+    target->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
+    onAttack(*target, ctx, idx);
 
-    if(target->path == target->lightCone->path){
-            target->lightCone->onHit(target, enemies);   // ← LightConeに追加
+    for(int i = 0; i < party.size(); i++){
+        party[i]->onTakeDamaged(*this, ctx, i);
+        if(party[i]->path == party[i]->lightCone->path){
+            party[i]->lightCone->onHit(party[i], ctx);   // ← LightConeに追加
         }
+    }
 }
 
 
-void SilvermaneSoldier::TirelessCharge(Character& c, std::vector<Enemy*>& enemies){
+void SilvermaneSoldier::TirelessCharge(Character& c, BattleContext& ctx) {
     
     float realchance = CalcRealChance(1.0f, status.EffectHit, c.status.EffectRes, 0.0f);
     srand((unsigned int) time(NULL));

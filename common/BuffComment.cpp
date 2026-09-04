@@ -7,7 +7,27 @@
 std::string commentedBuff(BuffEntry& buff){
     std::ostringstream oss;
     switch (buff.buffId)
-    {
+    {//キャラクターのバフ・デバフ
+        //クラーラ
+    case BUFFID_CLARA_DMG_MIGRATION_ULT:
+        oss << "命令じゃなくて約束: 受けるダメージが" << buff.value * 100 << "%ダウン。残り" << buff.duration << "ターン";
+        break;
+    case BUFFID_CLARA_AGGRO_UP_ULT:
+        oss << "命令じゃなくて約束: アグロ +" << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
+        break;
+    case BUFFID_CLARA_DMG_MIGRATION_TALENT:
+        oss << "庇護: 受けるダメージ-" << buff.value * 100 << "%。";
+        break;
+    case BUFFID_CLARA_COUNTER_STACK:
+        oss << "強化反撃: 自身以外の味方が攻撃を受けてもカウンターを行い、カウンターのダメージ倍率がアップする。残り" << buff.stack << "回。" << "残り" << buff.duration << "ターン";
+        break;
+    case BUFFID_CLARA_ADDITIONAL3:
+        oss << "追加能力3: 反撃のダメージ倍率 +" << buff.value * 100 << "%。";
+        break;
+    case DEBUFFID_CLARA_COUNTER_MARK:
+        oss << "クラーラのカウンターマーク" ;
+        break;
+        //姫子
     case DEBUFFID_HIMEKO_ADDITIONAL1:
         oss << "燃焼 (姫子の攻撃力%)" << buff.value * 100 << "残り" << buff.duration << "ターン";
         break;
@@ -17,6 +37,7 @@ std::string commentedBuff(BuffEntry& buff){
     case BUFFID_HIMEKOLIGHTCONE_DMG_ALL_UP:
         oss << "BUFFID_HIMEKOLIGHTCONE_DMG_ALL_UP  value: " << buff.value * 100 << "duration" << buff.duration;
         break;
+        //ゼーレ
     case BUFFID_SEELE_ADDITIONAL1:
         oss << "夜行: 与ダメージ + " << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
         break;
@@ -41,6 +62,7 @@ std::string commentedBuff(BuffEntry& buff){
         break;
     //光円錐
     case BUFFID_SOMETHINGIRREPLACEABLE_DMG_UP:
+        oss << "クラーラ餅: 与ダメージ+" << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
         break;
     default:
         break;

@@ -178,6 +178,12 @@ typedef enum{
     //--- BUFF ---
     BUFF_DMG_MIGRATION_UP,
 
+//===アグロ・ヘイト===
+    //--- BUFF ---
+    BUFF_AGGRO_UP,
+    //--- DEBUFF ---
+    DEBUFF_AGGRO_DOWN,
+
 //==== 状態異常 ====
     DEBUFF_BURN,
     DEBUFF_FREEZE,

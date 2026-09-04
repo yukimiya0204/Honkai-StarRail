@@ -1,4 +1,5 @@
 #include "BattleSimulator.h"
+#include "BattleContext.h"
 #include "ActionPoints.h"
 #include "../loader/JsonLoader.h"
 
@@ -23,41 +24,57 @@ void BattleSimulator::consumeSP(){
 
 //通常の場合　通常攻撃　と　戦闘スキル
 void BattleSimulator::ProcessCharacter(Character* c, int input, int selectEnemy, 
-    std::vector<Enemy*>& enemies, std::vector<Character*>& party){
-    Enemy* target = enemies[selectEnemy];
+    BattleContext& ctx){
+
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    std::vector<Character*>& party = ctx.getParty();
     
     printf("[%s]のターン", c->name.c_str());
 
     switch (input)
     {
-    case 'q':   c->useBasicAttack(*target, enemies, party, selectEnemy);
-                //通常攻撃でSPを回復
-                printf("[gainSP]前\n");
-                gainSP();
-                printf("[SPを追加した] %d / %d\n", SkillPoints, MAX_SKILL_POINTS);
-                
+    case 'b':   
+    {
+        Enemy* target = enemies[selectEnemy];
+        c->useBasicAttack(*target, ctx, selectEnemy);
+        gainSP();            //通常攻撃でSPを回復
+        printf("[SPを追加した] %d / %d\n", SkillPoints, MAX_SKILL_POINTS);      
         break;
-    case 'e':   if(canUseSkill()){ 
-                    c->useSkill(*target, enemies, party,selectEnemy);
-                    consumeSP();
-                     //残りSPを表示
-                    printf("[%s] SP残り: %d\n", c->name.c_str(), SkillPoints);      
-                }
-                //SPを減らす
-              
+    }
+    case 'e':   
+    {
+        Enemy* target = enemies[selectEnemy];
+        if(canUseSkill())
+        { 
+            c->useSkill(*target, ctx, selectEnemy);
+            consumeSP();
+            printf("[%s] SP残り: %d\n", c->name.c_str(), SkillPoints);   //残りSPを表示    
+        }
+        break; 
+    }
+    case 'c':   
+    {
+        Character* targetChar = party[selectEnemy];
+        if(canUseSkill())
+        { 
+            c->useSkillToCharacter(*targetChar, ctx, selectEnemy);
+            consumeSP();
+            printf("[%s] SP残り: %d\n", c->name.c_str(), SkillPoints);  //残りSPを表示    
+        }   
         break;
+    }
     default:
         break;
     }
     
     c->tickBuffsOwnTurn();
-    
 }
 
-void BattleSimulator::removeDeadEnemy(
-    std::vector<Enemy*>& enemies,
-    ActionPoints& ap
-){
+void BattleSimulator::removeDeadEnemy(BattleContext& ctx){
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    ActionPoints& ap = ctx.getActionPoints();
+
+    
     for(int i = (int)enemies.size() - 1; i >= 0; i--){
         if(!Status_isAlive(&enemies[i]->status)){
             printf("[%s]を倒した\n", enemies[i]->name.c_str());
@@ -70,81 +87,6 @@ void BattleSimulator::removeDeadEnemy(
     }
 }
 
-std::vector<Enemy*> BattleSimulator::getAdjacentTargets(Enemy* e,
-     std::vector<Enemy*>& enemies, int selectEnemy)
-{
-    std::vector<Enemy*> targets;
-    int size = (int)enemies.size();
-
-    if(selectEnemy -1 >= 0){
-        targets.push_back(enemies[selectEnemy - 1]);
-    }
-
-    if(selectEnemy + 1 < size){
-        targets.push_back(enemies[selectEnemy + 1]);
-    }
-    
-    return targets;
-}
-
-std::vector<Character*> BattleSimulator::getAdjacentCharacters(Character* c,
-     std::vector<Character*>& party, int selectEnemy)
-{
-    std::vector<Character*> targets;
-    int size = (int)party.size();
-
-    if(selectEnemy -1 >= 0){
-        targets.push_back(party[selectEnemy - 1]);
-    }
-
-    if(selectEnemy + 1 < size){
-        targets.push_back(party[selectEnemy + 1]);
-    }
-    
-    return targets;
-}
 
 
-//通常攻撃とスキルによる攻撃を受ける敵の配列　ultは別
-void BattleSimulator::returnTarget(Character* c, int input, int selectEnemy, 
-    std::vector<Enemy*>& enemies, std::vector<Character*>& party,
-    std::vector<Enemy*>& targetEnemies){
-        printf("a\n");
-        printf("c : %d nametoid : %d\n", c->id, JsonLoader::nameToId("Seele"));
-        printf("[returnTarget] %s\n", enemies[selectEnemy]->name.c_str());
-    
-    //ゼーレ
-        if(c->id == JsonLoader::nameToId("Seele") && input == 'q'){
-        targetEnemies.push_back(enemies[selectEnemy]);
-        printf("c : %d nametoid : %d\n", c->id, JsonLoader::nameToId("Seele"));
-        if(targetEnemies.empty()){
-            printf("[returnTarget] empty\n");
-        }else{
-            printf("[returnTarget] %s\n", enemies[selectEnemy]->name.c_str());
-        }
-        if(enemies[selectEnemy] == nullptr){
-            printf("[returnTarget] enemy empty\n");
-        }
-        return;
-    }else if(c->id == JsonLoader::nameToId("Seele") && input == 'e'){
-        targetEnemies.push_back(enemies[selectEnemy]);
-        printf("c : %d nametoid : %d\n", c->id, JsonLoader::nameToId("Seele"));
-        if(targetEnemies.empty()){
-            printf("[returnTarget] empty\n");
-        }
-        if(enemies[selectEnemy] == nullptr){
-            printf("[returnTarget] enemy empty\n");
-        }
-        return ;
-    //姫子
-    }else if(c->id == JsonLoader::nameToId("Himeko") && input == 'q'){
-        targetEnemies.push_back(enemies[selectEnemy]);
-        return ;
-    }else if(c->id == JsonLoader::nameToId("Himeko") && input == 'e'){
-        targetEnemies.push_back(enemies[selectEnemy]);
-        targetEnemies = getAdjacentTargets(enemies[selectEnemy], enemies, selectEnemy);
-        return ;
-    }else{
-        return ;
-    }
-}
+

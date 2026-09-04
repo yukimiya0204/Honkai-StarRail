@@ -4,6 +4,7 @@
 #include "../../../character/Character.h"
 #include "../../../enemy/Enemy.h"
 #include "../../../common/DoTCalc.h"
+#include "../../../battle/BattleContext.h"
 
 
 NightOnTheMilkyWay::NightOnTheMilkyWay(int rank) {
@@ -29,7 +30,8 @@ float NightOnTheMilkyWay::getDmgBoost() const {
     return table[rank - 1];
 }
 
-void NightOnTheMilkyWay::onTurnStart(Character* character, std::vector<Enemy*>& enemies){
+void NightOnTheMilkyWay::onTurnStart(Character* character, BattleContext& ctx){
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
 
     DebugPrintBefore(character);  
 
@@ -52,7 +54,7 @@ void NightOnTheMilkyWay::onTurnStart(Character* character, std::vector<Enemy*>& 
 
 }
 
-void NightOnTheMilkyWay::onBreakEff(Character* character, std::vector<Enemy*>& enemies){
+void NightOnTheMilkyWay::onBreakEff(Character* character, BattleContext& ctx){
 
             printf("[onBreakEff] buff前\n");
 

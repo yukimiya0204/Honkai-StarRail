@@ -28,5 +28,20 @@
         "AtkBoost" : 0.0,
         "EffectRes": 0.0
 
+    },
+    "Clara": {
+        "Hp"    : 10000,
+        "level"    : 80,
+        "Atk"      : 737,
+        "Def"      : 485,
+        "Spd"      : 90,
+        "CritRate" : 0.05,
+        "CritDmg"  : 0.50,
+        "MaxEP"    : 110.0,
+        "AbleEP"   : 110.0,
+        "Physical_DMG_Boost": 0.144,
+        "AtkBoost" : 0.28,
+        "HpBoost"   : 0.10
+
     }
 }

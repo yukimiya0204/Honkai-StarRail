@@ -4,21 +4,41 @@
 #include "../character/Character.h"
 #include "../enemy/Enemy.h"
 
+class BattleSimulator;
+class ActionPoints;
 
 
 class BattleContext {
 public:
     // コンストラクタでデータをセットする
-    BattleContext(std::vector<Character*>& p, std::vector<Enemy*>& e) 
-        : party(p), enemies(e) {}
+    BattleContext(std::vector<Character*>& p, std::vector<Enemy*>& e, BattleSimulator& sim, ActionPoints& ap) 
+        : party(p), enemies(e), battleSimulator(sim), actionPoints(ap) {}
 
     // 既存のメソッド
     Character* getCharacterById(Unit_ID id) const;
     Enemy* getEnemyById(Unit_ID id, Unit_ID enemy_id) const;
     Status* getCharStatusById(Unit_ID id) const;
     Status* getEnemyStatusById(Unit_ID id, Unit_ID enemy_id) const;
+    int getCharacterIndex(Character* c) const;
+    int getEnemyIndex(Enemy* e) const;
+
+    // 選択した敵とその隣接敵を返す
+    std::vector<Enemy*>& getAdjacentTargets(Enemy* e, BattleContext& ctx, int selectEnemy);
+    std::vector<Character*>& getAdjacentCharacters(Character* c, BattleContext& ctx, int selectEnemy);
+    std::vector<Enemy*>& returnTarget(Character* c, int input, int selectEnemy, BattleContext& ctx);
+
+    std::vector<Character*>& getParty() { return party; }
+    std::vector<Enemy*>& getEnemies() { return enemies; } 
+    BattleSimulator& getBattleSimulator() { return battleSimulator; }
+    ActionPoints& getActionPoints() { return actionPoints; }
 
 private:
     std::vector<Character*>& party;
     std::vector<Enemy*>& enemies;
+    BattleSimulator& battleSimulator; // BattleSimulatorの参照を保持    
+    ActionPoints& actionPoints; // ActionPointsの参照を保持
+
+
+    //デバック関数
+    void debugReturnTarget(std::vector<Enemy*>& targetEnemies, int selectEnemy, BattleContext& ctx);
 };

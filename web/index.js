@@ -71,7 +71,7 @@ var ENVIRONMENT_IS_SHELL = !ENVIRONMENT_IS_WEB && !ENVIRONMENT_IS_NODE && !ENVIR
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-// include: C:\Users\河田\AppData\Local\Temp\tmpcw_iptz3.js
+// include: C:\Users\yukiy\AppData\Local\Temp\tmpsr1da4h0.js
 
   if (!Module['expectedDataFileDownloads']) Module['expectedDataFileDownloads'] = 0;
   Module['expectedDataFileDownloads']++;
@@ -196,25 +196,25 @@ Module['FS_createPath']("/loader", "data", true, true);
     }
 
     }
-    loadPackage({"files": [{"filename": "/loader/data/characters.json", "start": 0, "end": 732}, {"filename": "/loader/data/enemies.json", "start": 732, "end": 6665}, {"filename": "/loader/data/lightcones.json", "start": 6665, "end": 7719}, {"filename": "/loader/data/relicSet.json", "start": 7719, "end": 9266}, {"filename": "/loader/data/relics.json", "start": 9266, "end": 9762}], "remote_package_size": 9762});
+    loadPackage({"files": [{"filename": "/loader/data/characters.json", "start": 0, "end": 1098}, {"filename": "/loader/data/enemies.json", "start": 1098, "end": 7031}, {"filename": "/loader/data/lightcones.json", "start": 7031, "end": 8106}, {"filename": "/loader/data/relicSet.json", "start": 8106, "end": 9653}, {"filename": "/loader/data/relics.json", "start": 9653, "end": 10149}], "remote_package_size": 10149});
 
   })();
 
-// end include: C:\Users\河田\AppData\Local\Temp\tmpcw_iptz3.js
-// include: C:\Users\河田\AppData\Local\Temp\tmp_ufti8st.js
+// end include: C:\Users\yukiy\AppData\Local\Temp\tmpsr1da4h0.js
+// include: C:\Users\yukiy\AppData\Local\Temp\tmphv9v752b.js
 
     // All the pre-js content up to here must remain later on, we need to run
     // it.
     if ((typeof ENVIRONMENT_IS_WASM_WORKER != 'undefined' && ENVIRONMENT_IS_WASM_WORKER) || (typeof ENVIRONMENT_IS_PTHREAD != 'undefined' && ENVIRONMENT_IS_PTHREAD) || (typeof ENVIRONMENT_IS_AUDIO_WORKLET != 'undefined' && ENVIRONMENT_IS_AUDIO_WORKLET)) Module['preRun'] = [];
     var necessaryPreJSTasks = Module['preRun'].slice();
-  // end include: C:\Users\河田\AppData\Local\Temp\tmp_ufti8st.js
-// include: C:\Users\河田\AppData\Local\Temp\tmp2te1dnvi.js
+  // end include: C:\Users\yukiy\AppData\Local\Temp\tmphv9v752b.js
+// include: C:\Users\yukiy\AppData\Local\Temp\tmp9h1h540h.js
 
     if (!Module['preRun']) throw 'Module.preRun should exist because file support used it; did a pre-js delete it?';
     necessaryPreJSTasks.forEach((task) => {
       if (Module['preRun'].indexOf(task) < 0) throw 'All preRun tasks that exist before user pre-js code should remain after; did you replace Module or modify Module.preRun?';
     });
-  // end include: C:\Users\河田\AppData\Local\Temp\tmp2te1dnvi.js
+  // end include: C:\Users\yukiy\AppData\Local\Temp\tmp9h1h540h.js
 
 
 var programArgs = [];
@@ -4222,6 +4222,9 @@ relative:(from, to) => {
   }
   
 
+  
+  var _random_get = (buffer, size) => randomFill(HEAPU8.subarray(buffer, buffer + size));
+
 
 
 
@@ -4740,7 +4743,9 @@ var _getBattleState = Module['_getBattleState'] = makeInvalidEarlyAccess('_getBa
 var _startBattleLoop = Module['_startBattleLoop'] = makeInvalidEarlyAccess('_startBattleLoop');
 var _doBasicAttack = Module['_doBasicAttack'] = makeInvalidEarlyAccess('_doBasicAttack');
 var _doSkill = Module['_doSkill'] = makeInvalidEarlyAccess('_doSkill');
+var _doSkillToUs = Module['_doSkillToUs'] = makeInvalidEarlyAccess('_doSkillToUs');
 var _doUltimate = Module['_doUltimate'] = makeInvalidEarlyAccess('_doUltimate');
+var _doUltimateToUs = Module['_doUltimateToUs'] = makeInvalidEarlyAccess('_doUltimateToUs');
 var _checkBattleResult = Module['_checkBattleResult'] = makeInvalidEarlyAccess('_checkBattleResult');
 var _getAvailableCharacters = Module['_getAvailableCharacters'] = makeInvalidEarlyAccess('_getAvailableCharacters');
 var _getAvailableEnemies = Module['_getAvailableEnemies'] = makeInvalidEarlyAccess('_getAvailableEnemies');
@@ -4769,7 +4774,9 @@ function assignWasmExports(wasmExports) {
   assert(typeof wasmExports['startBattleLoop'] != 'undefined', 'missing Wasm export: startBattleLoop');
   assert(typeof wasmExports['doBasicAttack'] != 'undefined', 'missing Wasm export: doBasicAttack');
   assert(typeof wasmExports['doSkill'] != 'undefined', 'missing Wasm export: doSkill');
+  assert(typeof wasmExports['doSkillToUs'] != 'undefined', 'missing Wasm export: doSkillToUs');
   assert(typeof wasmExports['doUltimate'] != 'undefined', 'missing Wasm export: doUltimate');
+  assert(typeof wasmExports['doUltimateToUs'] != 'undefined', 'missing Wasm export: doUltimateToUs');
   assert(typeof wasmExports['checkBattleResult'] != 'undefined', 'missing Wasm export: checkBattleResult');
   assert(typeof wasmExports['getAvailableCharacters'] != 'undefined', 'missing Wasm export: getAvailableCharacters');
   assert(typeof wasmExports['getAvailableEnemies'] != 'undefined', 'missing Wasm export: getAvailableEnemies');
@@ -4795,7 +4802,9 @@ function assignWasmExports(wasmExports) {
   _startBattleLoop = Module['_startBattleLoop'] = createExportWrapper('startBattleLoop', wasmExports['startBattleLoop'], 0);
   _doBasicAttack = Module['_doBasicAttack'] = createExportWrapper('doBasicAttack', wasmExports['doBasicAttack'], 2);
   _doSkill = Module['_doSkill'] = createExportWrapper('doSkill', wasmExports['doSkill'], 2);
+  _doSkillToUs = Module['_doSkillToUs'] = createExportWrapper('doSkillToUs', wasmExports['doSkillToUs'], 2);
   _doUltimate = Module['_doUltimate'] = createExportWrapper('doUltimate', wasmExports['doUltimate'], 2);
+  _doUltimateToUs = Module['_doUltimateToUs'] = createExportWrapper('doUltimateToUs', wasmExports['doUltimateToUs'], 2);
   _checkBattleResult = Module['_checkBattleResult'] = createExportWrapper('checkBattleResult', wasmExports['checkBattleResult'], 0);
   _getAvailableCharacters = Module['_getAvailableCharacters'] = createExportWrapper('getAvailableCharacters', wasmExports['getAvailableCharacters'], 0);
   _getAvailableEnemies = Module['_getAvailableEnemies'] = createExportWrapper('getAvailableEnemies', wasmExports['getAvailableEnemies'], 0);
@@ -4846,7 +4855,9 @@ var wasmImports = {
   /** @export */
   fd_seek: _fd_seek,
   /** @export */
-  fd_write: _fd_write
+  fd_write: _fd_write,
+  /** @export */
+  random_get: _random_get
 };
 
 
