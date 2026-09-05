@@ -592,6 +592,7 @@ void Enemy::tickDebuffs(const BattleContext& ctx)
             if(buff.isSkill)
             {
             tickSkillDebuffs(ctx, buff);
+            buff.duration--;
             continue;
             }
             switch(buff.type)
@@ -610,6 +611,7 @@ void Enemy::tickDebuffs(const BattleContext& ctx)
                         "dot_burn"
                     );
                     takeDebuff(static_cast<int>(dmg), ELEMENT_FIRE);
+                    buff.duration--;
                     printf("[火傷] %s に %d ダメージ (残り%dターン)\n",//デバック用
                         EnemyLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
                     break;
@@ -628,6 +630,7 @@ void Enemy::tickDebuffs(const BattleContext& ctx)
                         "dot_shock"
                     );
                     takeDebuff(static_cast<int>(dmg), ELEMENT_LIGHTNING);
+                    buff.duration--;
                     printf("[感電] %s に %d ダメージ (残り%dターン)\n",//デバック用
                         EnemyLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
                     break;
@@ -645,7 +648,8 @@ void Enemy::tickDebuffs(const BattleContext& ctx)
                         status.MaxEP, status.CurrentEP, 
                         "dot_windshear"
                     );
-                    takeDebuff(static_cast<int>(dmg), ELEMENT_WIND);
+                    takeDebuff(static_cast<int>(dmg), ELEMENT_WIND);  
+                    buff.duration--;
                     printf("[風化] %s に %d ダメージ (残り%dターン)\n",//デバック用
                         EnemyLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
                     break;

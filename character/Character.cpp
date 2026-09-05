@@ -141,12 +141,12 @@ void Character::tickBuffs(BattleContext& ctx){
 
     // durationを減らして期限切れを削除
     for(auto& buff : buffs){
-        if(buff.durationType == DURATION_TYPE_TURN && buff.isSkill == true) buff.duration--;
+        if(buff.durationType == DURATION_TYPE_TURN && buff.isSustain == false ) buff.duration--;
     }
 
     buffs.erase(
         std::remove_if(buffs.begin(), buffs.end(),
-            [](const BuffEntry& b){ return b.durationType == DURATION_TYPE_TURN && b.duration <= 0 && b.isSkill == true; }),
+            [](const BuffEntry& b){ return b.durationType == DURATION_TYPE_TURN && b.duration <= 0 && b.isSustain == false; }),
         buffs.end()
     );
 
@@ -511,6 +511,7 @@ void Character::tickDebuffs(BattleContext& ctx) {
             if(buff.isSkill)
             {
                 tickSkillDebuffs(ctx, buff);
+                buff.duration--;
                 continue;
             }        
             switch(buff.type)
@@ -530,6 +531,7 @@ void Character::tickDebuffs(BattleContext& ctx) {
                         "dot_burn"
                     );
                     takeDebuff(static_cast<int>(dmg), ELEMENT_FIRE);
+                    buff.duration--;
                     printf("[火傷] %s に %d ダメージ (残り%dターン)\n",//デバック用
                         JsonLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
                     break;
@@ -549,6 +551,7 @@ void Character::tickDebuffs(BattleContext& ctx) {
                         "dot_shock"
                     );
                     takeDebuff(static_cast<int>(dmg), ELEMENT_LIGHTNING);
+                    buff.duration--;
                     printf("[感電] %s に %d ダメージ (残り%dターン)\n",//デバック用
                         JsonLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
                     break;
@@ -568,6 +571,7 @@ void Character::tickDebuffs(BattleContext& ctx) {
                         "dot_windshear"
                     );
                     takeDebuff(static_cast<int>(dmg), ELEMENT_WIND);
+                    buff.duration--;
                     printf("[風化] %s に %d ダメージ (残り%dターン)\n",//デバック用
                         JsonLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
                     break;
@@ -608,7 +612,7 @@ void Character::tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff){
                 status.MaxEP, status.CurrentEP, 
                 "dot_bleed"
             );
-            takeDebuff(static_cast<int>(dmg), ELEMENT_PHYSICAL);  
+            takeDebuff(static_cast<int>(dmg), ELEMENT_PHYSICAL); 
             printf("[物理持続] %s に %d ダメージ (残り%dターン)\n",//デバック用
                 JsonLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
             break;
