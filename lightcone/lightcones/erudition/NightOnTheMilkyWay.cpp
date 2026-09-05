@@ -63,7 +63,8 @@ void NightOnTheMilkyWay::onBreakEff(Character* character, BattleContext& ctx){
             buff.either   = BUFF;
             buff.buffId   = BUFFID_HIMEKOLIGHTCONE_DMG_ALL_UP;   
             buff.type     = BUFF_DMG_ALL_UP;
-            buff.IsSkill  =false;
+            buff.isSkill  =false;
+            buff.isSustain = false;
             buff.value    = getDmgBoost();
             buff.duration = 1;
             buff.stack = 0;

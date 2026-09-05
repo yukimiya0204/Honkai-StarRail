@@ -346,11 +346,10 @@ static int advanceUntilPlayerTurn(){
 
 
         if(next->isCharacter){
-            //printf("check4\n");
             Character* c = (Character*)next->unit;
             //バフ・デバフ
             if(!c->isAdditionalTurn){
-                c->tickBuffs(ctx);
+                c->tickDebuffs(ctx);
                 status_CalcAgain(true);//ステータス再計算
             }
             printf("[a] name : %s id : %d\n",c->name.c_str(), c->id);
@@ -361,7 +360,7 @@ static int advanceUntilPlayerTurn(){
             // 敵のターン → 自動で行動
             Enemy* e = (Enemy*)next->unit;
             //printf("check3\n");
-            e->tickBuffs(ctx);
+            e->tickDebuffs(ctx);
             if(e->isToughnessBreak())   e->resetToughness();
             if(e->isAlive()){
                 e->act(ctx);
@@ -446,6 +445,9 @@ int doBasicAttack(int charIndex, int enemyIndex)
             return 0;
         }
     }
+    if(!c->isAdditionalTurn){
+        c->tickBuffs(ctx);
+    }
 
     c->isAdditionalTurn = false;
 
@@ -504,6 +506,9 @@ int doSkill(int charIndex, int enemyIndex)
         }
     }
 
+    if(!c->isAdditionalTurn){
+        c->tickBuffs(ctx);
+    }
 
     c->isAdditionalTurn = false;
 
@@ -553,6 +558,10 @@ int doSkillToUs(int charIndex, int targetCharIndex)
         {
             printf("[%s %d - 3] onemore は立っている\n",party[i]->name.c_str(), i);
         }
+    }
+
+    if(!c->isAdditionalTurn){
+        c->tickBuffs(ctx);
     }
 
     c->isAdditionalTurn = false;

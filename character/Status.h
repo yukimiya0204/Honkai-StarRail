@@ -132,8 +132,9 @@ typedef struct{
     BuffOrDebuff either;
     BuffId     buffId;
     BuffType type;
-    bool IsChar;
-    bool IsSkill;
+    bool isChar;
+    bool isSkill;
+    bool isSustain;
     float value;
     int duration;
     int stack;

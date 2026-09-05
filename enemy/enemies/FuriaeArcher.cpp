@@ -28,7 +28,9 @@ FuriaeArcher::FuriaeArcher(){
         buff.duration = 3;
         buff.durationType = DURATION_TYPE_FOREVER;
         buff.stack = 3;
-        buff.IsChar = false;
+        buff.isChar = false;
+        buff.isSkill = false;
+        buff.isSustain = false;
         buff.value = 0.10f;
         buff.type = BUFF_DMG_MIGRATION_UP;
     buffs.push_back(buff);

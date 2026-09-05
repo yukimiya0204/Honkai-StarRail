@@ -229,8 +229,9 @@ void Enemy::Status_Spd_calc(bool isGame) {
         buff.uniqueId = enemy_id;   //敵の固有ID
         buff.type     = debuff;
         buff.either   = DEBUFF;
-        buff.IsSkill  = false;
-        buff.IsChar   = false;
+        buff.isSkill  = false;
+        buff.isChar   = false;
+        buff.isSustain = false;
         buff.value    = 0.0f;
         buff.duration = duration;
         buff.stack   = 0;
@@ -246,8 +247,6 @@ void Enemy::tickBuffs(const BattleContext& ctx){
     for(auto& buff : buffs){
         removeBuffEffect(buff);
     }
-
-    tickDebuffs(ctx);//持続ダメージ
 
     // durationを減らして期限切れを削除
     for(auto& buff : buffs){
@@ -557,79 +556,103 @@ void Enemy::removeBuffEffect(const BuffEntry& buff){
     }
 }
 //同じバフを上書きする
-void Enemy::removeBuffByBuffId(BuffId buffid){
+void Enemy::removeBuffByBuffId(BuffId buffid)
+{
     // 同じbuffIdのバフだけ効果を除去
-    for(auto& buff : buffs){
-        if(buff.buffId == buffid){
+    for(auto& buff : buffs)
+    {
+        if(buff.buffId == buffid)
+        {
             removeBuffEffect(buff);
         }
     }
     printf("[removeBuffByBuffId]\n");
 
     // 同じbuffIdのバフだけ削除
-    buffs.erase(
+    buffs.erase
+    (
         std::remove_if(buffs.begin(), buffs.end(),
-            [buffid](const BuffEntry& b){
+            [buffid](const BuffEntry& b)
+            {
                 return b.buffId == buffid;
-            }),
+            }
+        ),
         buffs.end()
     );
 }
 //--------------------------
 //DoT処理 敵がうける処理
 //-------------------------
-void Enemy::tickDebuffs(const BattleContext& ctx){
-
-    for(auto& buff : buffs){
-        if(buff.IsSkill){
+void Enemy::tickDebuffs(const BattleContext& ctx)
+{
+    for(auto& buff : buffs)
+    {
+        if(buff.isSustain)
+        {
+            if(buff.isSkill)
+            {
             tickSkillDebuffs(ctx, buff);
             continue;
-        }
-        switch(buff.type){
-            case DEBUFF_BURN:
-            {
-                // sourceId からアタッカーのステータスを取得
-                Status* attackerStatus = ctx.getCharStatusById(buff.sourceId);
-                float dmg = CalcBurnDmg(attackerStatus, &status);
-                takeDebuff((int)dmg, ELEMENT_FIRE);
-                BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
-                (int)dmg, false, 
-                status.MaxHp, math.sub(status.CurrentHp, dmg), status.MaxToughness,
-                status.Toughness, status.MaxEP, status.CurrentEP, "dot_burn");
-                printf("[火傷] %s に %d ダメージ (残り%dターン)\n",//デバック用
-                    EnemyLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
-                break;
             }
-               case DEBUFF_SHOCK:
-            {     
-                // sourceId からアタッカーのステータスを取得
-                Status* attackerStatus = ctx.getCharStatusById(buff.sourceId);                    float dmg = CalcShockDmg(attackerStatus, &status);
-                takeDebuff((int)dmg, ELEMENT_LIGHTNING);
-                BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
-                (int)dmg, false,
-                status.MaxHp, math.sub(status.CurrentHp, dmg), status.MaxToughness,
-                status.Toughness, status.MaxEP, status.CurrentEP, "dot_shock");
-                printf("[感電] %s に %d ダメージ (残り%dターン)\n",//デバック用
-                name.c_str(), (int)dmg, buff.duration);
-                break;
-            }
-               case DEBUFF_WINDSHEAR:
+            switch(buff.type)
             {
+                case DEBUFF_BURN:
+                {
                     // sourceId からアタッカーのステータスを取得
-                Status* attackerStatus = ctx.getCharStatusById(buff.sourceId);
-                float dmg = CalcWindshearDmg(attackerStatus, &status, buff.stack);
-                takeDebuff((int)dmg, ELEMENT_WIND);
-                BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
-                (int)dmg, false,
-                status.MaxHp, math.sub(status.CurrentHp, dmg), status.MaxToughness,
-                status.Toughness, status.MaxEP, status.CurrentEP, "dot_windshear");
-                printf("[風化] %s に %d ダメージ (残り%dターン)\n",
-                name.c_str(), (int)dmg, buff.duration);
-                break;
+                    Status* attackerStatus = ctx.getCharStatusById(buff.sourceId);
+                    float dmg = CalcBurnDmg(attackerStatus, &status);
+                    BattleLog::addDamage
+                    (
+                        JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), static_cast<int>(dmg), false, 
+                        status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)), 
+                        status.MaxToughness, status.Toughness, 
+                        status.MaxEP, status.CurrentEP, 
+                        "dot_burn"
+                    );
+                    takeDebuff(static_cast<int>(dmg), ELEMENT_FIRE);
+                    printf("[火傷] %s に %d ダメージ (残り%dターン)\n",//デバック用
+                        EnemyLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
+                    break;
+                }
+                case DEBUFF_SHOCK:
+                {     
+                    // sourceId からアタッカーのステータスを取得
+                    Status* attackerStatus = ctx.getCharStatusById(buff.sourceId);
+                    float dmg = CalcShockDmg(attackerStatus, &status);
+                    BattleLog::addDamage
+                    (
+                        JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), static_cast<int>(dmg), false, 
+                        status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)), 
+                        status.MaxToughness, status.Toughness, 
+                        status.MaxEP, status.CurrentEP, 
+                        "dot_shock"
+                    );
+                    takeDebuff(static_cast<int>(dmg), ELEMENT_LIGHTNING);
+                    printf("[感電] %s に %d ダメージ (残り%dターン)\n",//デバック用
+                        EnemyLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
+                    break;
+                }
+                case DEBUFF_WINDSHEAR:
+                {
+                    // sourceId からアタッカーのステータスを取得
+                    Status* attackerStatus = ctx.getCharStatusById(buff.sourceId);
+                    float dmg = CalcWindshearDmg(attackerStatus, &status, buff.stack);
+                    BattleLog::addDamage
+                    (
+                        JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), static_cast<int>(dmg), false, 
+                        status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)), 
+                        status.MaxToughness, status.Toughness, 
+                        status.MaxEP, status.CurrentEP, 
+                        "dot_windshear"
+                    );
+                    takeDebuff(static_cast<int>(dmg), ELEMENT_WIND);
+                    printf("[風化] %s に %d ダメージ (残り%dターン)\n",//デバック用
+                        EnemyLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
+                    break;
+                }
+                default: break;
             }
-            default: break;
         }
-    
     }
 }
 
@@ -655,13 +678,17 @@ void Enemy::tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff){
         {
             Status* attackerStatus = ctx.getCharStatusById(buff.sourceId);
             float dmg = HimekoSkillBurnDmg(attackerStatus, &status, buff.value);
-            takeDebuff((int)dmg, ELEMENT_FIRE);
-            BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
-                (int)dmg, false,
-                status.MaxHp, math.sub(status.CurrentHp, dmg), status.MaxToughness,
-                status.Toughness, status.MaxEP, status.CurrentEP, "dot_burn");
+            BattleLog::addDamage
+            (
+                JsonLoader::idToNameJp(buff.sourceId), EnemyLoader::idToNameJp(id), static_cast<int>(dmg), false,
+                status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)), 
+                status.MaxToughness, status.Toughness, 
+                status.MaxEP, status.CurrentEP, 
+                "dot_burn"
+            );
+            takeDebuff(static_cast<int>(dmg), ELEMENT_FIRE);
             printf("[スキル持続] %s に %d ダメージ (残り%dターン)\n",//デバック用
-               name.c_str(), (int)dmg, buff.duration);
+               name.c_str(), static_cast<int>(dmg), buff.duration);
             break;
             }
         default: break;

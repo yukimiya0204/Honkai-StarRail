@@ -76,8 +76,9 @@ void SilvermaneGunner::Piercing_Grenade(Character& c, BattleContext& ctx){
             buff.either     = DEBUFF;
             buff.buffId     = DEBUFFID_SILVERMANEGUNNER_BLEED;
             buff.type       = BUFF_DEBUFF_MAX;
-            buff.IsChar     = false;
-            buff.IsSkill    = true;
+            buff.isChar     = false;
+            buff.isSkill    = true;
+            buff.isSustain  = false;
             buff.value      = 0.15f;
             buff.duration   = 2;
             buff.stack      = 0;

@@ -113,8 +113,9 @@ void Seele::WhenKillEnemyBuff()
         buff.either     = BUFF;
         buff.buffId     = BUFFID_SEELE_ADDITIONAL1;
         buff.type       = BUFF_ELEMENT_DMG_ALL_UP;
-        buff.IsChar     = true;
-        buff.IsSkill    = true;
+        buff.isChar     = true;
+        buff.isSkill    = true;
+        buff.isSustain = false;
         buff.value      = 0.50f;
         buff.duration   = 3;
         buff.stack = 3;
@@ -165,8 +166,9 @@ void Seele::isZouhukuBuff()
         buff.either     = BUFF;
         buff.buffId     = BUFFID_SEELE_ADDITIONAL2;
         buff.type       = BUFF_QUANTUM_RES;
-        buff.IsChar     = true;
-        buff.IsSkill    = true;
+        buff.isChar     = true;
+        buff.isSkill    = true;
+        buff.isSustain = false;
         buff.value      = 0.25f;
         buff.duration   = 3;
         buff.stack      = 0;
@@ -183,13 +185,14 @@ void Seele::isZouhukuBuff()
 void Seele::addSpeedBoostBySkill()
 {
     BuffEntry buff;
-        buff.sourceId = this->id;   // Seele固有のID
+        buff.sourceId = this->id;   // Seele固有ID
         buff.uniqueId = -1; // 固有IDは-1に設定
         buff.either   = BUFF;
         buff.buffId   = BUFFID_SEELE_SKILL_SPD_BOOST;
         buff.type     = BUFF_SPD_UP;
-        buff.IsChar   = true;
-        buff.IsSkill   = true;
+        buff.isChar   = true;
+        buff.isSkill   = true;
+        buff.isSustain = false;
         buff.value    = 0.25f;
         buff.duration = 3;
         buff.stack    = 0;  
@@ -212,8 +215,9 @@ void Seele::isGiftTrajectory()
         buff.either   = BUFF;
         buff.buffId   = BUFFID_SEELE_GIFT_DMG_ALL_UP;
         buff.type     = BUFF_ELEMENT_DMG_ALL_UP;
-        buff.IsChar   = true;
-        buff.IsSkill   = true;
+        buff.isChar   = true;
+        buff.isSkill   = true;
+        buff.isSustain = false;
         buff.value    = GiftTrajectoryTable();
         buff.duration = 3;
         buff.stack    = 0;
