@@ -110,7 +110,7 @@ void Himeko::HimekoAdditional1(Enemy& target)
             buff.type     = BUFF_DEBUFF_MAX;
             buff.isChar     = true;
             buff.isSkill   = true;
-            buff.isSustain = false;
+            buff.isSustain = true;
             buff.value    = 0.30f;
             buff.duration = 2;
             buff.stack   = 0;
