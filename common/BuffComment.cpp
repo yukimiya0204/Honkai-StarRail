@@ -54,11 +54,17 @@ std::string commentedBuff(BuffEntry& buff){
     case BUFFID_BRONYA_ADDITIONAL1:
         oss << "追加能力1: 全属性ダメージup +" << buff.value * 100 << "%。";
         break;
-    case BUFFID_BRONYA_ADDITIONAL2:
-        oss << "追加能力2: 通常攻撃のときは強制的に会心率100%。";
-        break;
     case BUFFID_BRONYA_ADDITIONAL3:
-        oss << "追加能力3: ";
+        oss << "追加能力3: " << "残り" << buff.duration << "ターン";
+        break;
+    case BUFFID_BRONYA_SKILL_DMG_ALL_UP:
+        oss << "ダメージアップ: 与ダメージ +" << buff.value * 100 << "%。"<<"残り" << buff.duration << "ターン";
+        break;
+    case BUFFID_BRONYA_ULT_ATTACK_UP:
+        oss << "ベロブルグ行進曲: 攻撃力 +" << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
+        break;
+    case BUFFID_BRONYA_ULT_CRIT_DMG_UP:
+        oss << "ベロブルグ行進曲: 会心ダメージ +" << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
         break;
     //敵のバフ・デバフ
     case  DEBUFFID_SILVERMANESOLDIER_DEF_BOOST_DOWN:
