@@ -360,7 +360,8 @@ static int advanceUntilPlayerTurn(){
             // 敵のターン → 自動で行動
             Enemy* e = (Enemy*)next->unit;
             //printf("check3\n");
-            //e->tickDebuffs(ctx);
+            e->tickDebuffs(ctx);
+            for(auto& buff : e->buffs)  printf("[debug] debuff ticked for enemy: %d, buffId: %d, duration: %d\n", e->id, buff.buffId, buff.duration);
             if(e->isToughnessBreak())   e->resetToughness();
             if(e->isAlive()){
                 e->act(ctx);
