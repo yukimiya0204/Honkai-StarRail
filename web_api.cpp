@@ -350,8 +350,8 @@ static int advanceUntilPlayerTurn(){
             //バフ・デバフ
             if(!c->isAdditionalTurn){
                 c->tickDebuffs(ctx);
-                status_CalcAgain(true);//ステータス再計算
             }
+            status_CalcAgain(true);//ステータス再計算
             printf("[a] name : %s id : %d\n",c->name.c_str(), c->id);
             currentActiveIndex = getCharacterIndex(c);
             //if(c->isAdditionalTurn) printf("[oneMore] %s\n", c->name.c_str());
@@ -360,7 +360,7 @@ static int advanceUntilPlayerTurn(){
             // 敵のターン → 自動で行動
             Enemy* e = (Enemy*)next->unit;
             //printf("check3\n");
-            e->tickDebuffs(ctx);
+            //e->tickDebuffs(ctx);
             if(e->isToughnessBreak())   e->resetToughness();
             if(e->isAlive()){
                 e->act(ctx);
