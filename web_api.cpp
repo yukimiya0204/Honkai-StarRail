@@ -374,7 +374,7 @@ static int advanceUntilPlayerTurn(){
                 }
             }
 
-           
+            e->tickBuffs(ctx);
             sim.removeDeadEnemy(ctx);
             // ActionPoints をリセット
             ap.ActionPoint_reset(next);
