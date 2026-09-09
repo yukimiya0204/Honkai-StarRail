@@ -1002,6 +1002,20 @@ void Welt::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
 
 void Welt::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
 {
+    //遺物の処理
+    //光円錐の処理
+    //キャラの処理
+    if(dmg < 0) dmg = 0;
+
+    status.CurrentHp -= dmg;
+    Status_ClampHp(&status);
+
+    printf("[%s] %dダメージ -> %d/%d\n",
+    name.c_str(), dmg, 
+    status.CurrentHp, status.MaxHp);
+    //キャラの処理
+    //光円錐の処理
+    //遺物の処理
 }
 
 
