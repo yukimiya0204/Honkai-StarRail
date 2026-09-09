@@ -151,18 +151,6 @@ TurnUnit* ActionPoints::getNext(){
     return nullptr;
 }
 
-template<typename T>
-TurnUnit* ActionPoints::getSearchUnit(T* target){
-    for(auto& u : units)
-    {
-        if(u.unit == (void*)target)
-        {
-            return &u;
-        }
-    }
-    return nullptr;
-}
-
 std::vector<TurnUnit>& ActionPoints::getUnit(){
     return units;
 }

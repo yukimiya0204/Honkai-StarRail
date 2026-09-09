@@ -43,7 +43,16 @@ public:
     int ActionPoints_additionalTurn(Character* c, const std::vector<Character*>& party);
 
     template<typename T>
-    TurnUnit* getSearchUnit(T* target);
+    TurnUnit* getSearchUnit(T* target){
+        for(auto& unit : units)
+        {
+            if(unit.unit == static_cast<void*>(target))
+            {
+                return &unit;
+            }
+        }
+        return nullptr;
+    }
     TurnUnit* getNext();
     std::vector<TurnUnit>& getUnit();
 
