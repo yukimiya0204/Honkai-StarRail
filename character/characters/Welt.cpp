@@ -973,3 +973,33 @@ void Welt::onTurnStart(BattleContext& ctx)
 {
     applyAdditional3(ctx);
 }
+
+void Welt::useSkillToCharacter(Character& target, BattleContext& ctx, int select)
+{
+}
+
+void Welt::useUltimateToCharacter(Character& target, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onAlive(BattleContext& ctx)
+{
+}
+
+void Welt::onDead(BattleContext& ctx)
+{
+}
+
+void Welt::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Welt::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
+{
+}
+
+
