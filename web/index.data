@@ -55,6 +55,20 @@
         "AbleEP"   : 120.0,
         "Wind_DMG_Boost" : 0.224,
         "EffectRes"  : 0.10
+    },
+    "Welt": {
+        "Hp"    : 1125,
+        "level"    : 80,
+        "Atk"      : 620,
+        "Def"      : 509,
+        "Spd"      : 102,
+        "CritRate" : 0.05,
+        "CritDmg"  : 0.50,
+        "MaxEP"    : 120.0,
+        "AbleEP"   : 120.0,
+        "EffectHit": 0.28,
+        "Imaginaly_DMG_Boost" : 0.144,
+        "EffectRes": 0.10
     }
 
 }{
