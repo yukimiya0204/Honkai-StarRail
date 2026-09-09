@@ -92,6 +92,8 @@ void AutomatonBeetle::takeDamage(int dmg, Element attackElem, int id,
             HaveShield = false;
             return;
         }
+
+        onTakeDamage(ctx);
         status.CurrentHp -= dmg;
         Status_ClampHp(&status);
         printf("current hp : %d\n", status.CurrentHp);

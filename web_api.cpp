@@ -331,7 +331,8 @@ static int advanceUntilPlayerTurn(){
         if(!next) continue;
         
         
-    for(int i = 0; i < party.size(); i++){
+    for(int i = 0; i < party.size(); i++)
+    {
         Character* c = party[i]; 
         if(c == nullptr) continue;
         if(!c->isAlive()) continue;
@@ -341,7 +342,14 @@ static int advanceUntilPlayerTurn(){
         c->lightCone->onTurnStart(c, ctx);
         
         status_CalcAgain(true);//ステータス再計算
- 
+    }
+
+    for(int i = 0; i < enemies.size(); i++)
+    {
+        Enemy* e = enemies[i];
+        if(e == nullptr) continue;
+        if(!e->isAlive()) continue;
+        e->onTurnStartToCheckBuffs(ctx);
     }
 
 
@@ -361,6 +369,7 @@ static int advanceUntilPlayerTurn(){
             Enemy* e = (Enemy*)next->unit;
             //printf("check3\n");
             e->tickDebuffs(ctx);
+            e->onTurnStartToResetStack(ctx);
             for(auto& buff : e->buffs)  printf("[debug] debuff ticked for enemy: %d, buffId: %d, duration: %d\n", e->id, buff.buffId, buff.duration);
             if(e->isToughnessBreak())   e->resetToughness();
             if(e->isAlive()){

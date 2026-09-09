@@ -3,6 +3,7 @@
 
 
 #include "Character.h"
+#include "characters/Welt.h"
 #include "../battle/BattleLog.h"
 #include "../common/DoTCalc.h"
 #include "../loader/JsonLoader.h"
@@ -134,13 +135,12 @@ void Character::addBuff(BuffEntry buff){
 
 void Character::tickBuffs(BattleContext& ctx){
 
-    // まず全バフの効果を status から取り除く
-    for(auto& buff : buffs){
-        removeBuffEffect(buff);
-    }
 
-    // durationを減らして期限切れを削除
+  
     for(auto& buff : buffs){
+        // まず全バフの効果を status から取り除く
+        removeBuffEffect(buff);
+        // durationを減らして期限切れを削除
         if(buff.durationType == DURATION_TYPE_TURN && buff.isSustain == false ) buff.duration--;
     }
 
@@ -583,6 +583,7 @@ void Character::tickDebuffs(BattleContext& ctx) {
     }
 }
 
+
 bool Character::isFrozen() const {
     for(const auto& buff : buffs){
         if(buff.type == DEBUFF_FREEZE) return true;
@@ -706,6 +707,23 @@ void Character::equipLightCone(LightCone* lc){
 
     
 }
+
+
+void Character::applyBuffsByAttackForThis(std::vector<Enemy*>& target, Character& character, BattleContext& ctx)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    for(auto& member : party)
+    {
+        //ヴェルトがいる場合
+        if(member->id == JsonLoader::nameToId("Welt"))
+        {
+            Welt* welt = dynamic_cast<Welt*>(member);
+            if(welt) welt->applyAdditional1(target, character, ctx);
+        }
+        //~~がいる場合
+    }
+}
+
 
 
 

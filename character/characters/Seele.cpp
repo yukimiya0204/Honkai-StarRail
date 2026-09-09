@@ -1,4 +1,5 @@
 #include <cstdio>
+#include <ctime>
 
 
 #include "Seele.h"
@@ -255,6 +256,7 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     float basicTrajectry = 0.0f;
+    targetEnemies.push_back(&target);
 
     //遺物の処理
     
@@ -299,8 +301,7 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
                 default: break;
             }
             // 乱数生成の初期化
-            srand((unsigned int) time(NULL));
-            float roll = (float)rand()/(float)RAND_MAX;
+            float roll = RandomGen::getRandomFloat();
             bool isCrit = false;
 
             if(roll < status.CritRate)
@@ -365,6 +366,7 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     if(isSamePath) lightCone->onBasicAttackEnd(this, ctx);
 
     //キャラの処理
+    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //敵を倒したときにバフを追加する処理
    if(!target.isAlive())
    {  
@@ -398,6 +400,7 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     float skillTrajectry = 0.0f;
+    targetEnemies.push_back(&target);
     
     //遺物の処理
     //光円錐の処理
@@ -442,8 +445,7 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
                 default: break;
             }
             // 乱数生成の初期化
-            srand((unsigned int) time(NULL));
-            float roll = (float)rand()/(float)RAND_MAX;
+            float roll = RandomGen::getRandomFloat();
             bool isCrit = false;
 
             if(roll < status.CritRate)
@@ -509,6 +511,7 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
     if(isSamePath) lightCone->onSkillEnd(this, ctx);
 
     //キャラの処理
+    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     if(!target.isAlive())
     {  
         WhenKillEnemyBuff();
@@ -622,12 +625,12 @@ void Seele::useSkillByAttack(std::vector<Enemy*>& target, BattleContext& ctx, in
 
 void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
 {
-    
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     float skillTrajectry = 0.0f;
+    targetEnemies.push_back(&target);
 
     //遺物の処理
     //光円錐の処理
@@ -668,8 +671,7 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
                 default: break;
             }
             // 乱数生成の初期化
-            srand((unsigned int) time(NULL));
-            float roll = (float)rand()/(float)RAND_MAX;
+            float roll = RandomGen::getRandomFloat();
             bool isCrit = false;
 
             if(roll < status.CritRate)
@@ -740,6 +742,7 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
     if(isSamePath) lightCone->onSkillEnd(this, ctx);
 
     //キャラの処理
+    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     if(!target.isAlive())
     {
         zouhuku = true;
@@ -762,12 +765,12 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
 
 void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
 {
-
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     float skillTrajectry = 0.0f;
+    targetEnemies.push_back(&target);
 
     //遺物の処理
     //光円錐の処理
@@ -809,8 +812,7 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
                 default: break;
             }
             // 乱数生成の初期化
-            srand((unsigned int) time(NULL));
-            float roll = (float)rand()/(float)RAND_MAX;
+            float roll = RandomGen::getRandomFloat();
             bool isCrit = false;
 
             if(roll < status.CritRate)
@@ -881,6 +883,7 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
     if(isSamePath) lightCone->onSkillEnd(this, ctx);
 
     //キャラの処理
+    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     if(!target.isAlive())
     {
         zouhuku = true;
@@ -908,6 +911,7 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     float ultTrajectry = 0.0f;
+    targetEnemies.push_back(&target);
     //遺物の処理
     //光円錐の処理
     if(isSamePath) lightCone->onUltimate(this, ctx);
@@ -945,8 +949,7 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
     {
 
         //乱数生成の初期化
-        srand((unsigned int) time(NULL));
-        float roll = (float)rand()/(float)RAND_MAX;
+        float roll = RandomGen::getRandomFloat();
         bool isCrit = false;
 
         if(roll < status.CritRate)
@@ -1006,6 +1009,7 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
     if(isSamePath) lightCone->onUltimateEnd(this, ctx);
 
     //キャラの処理
+    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     if(!target.isAlive())
     {
         WhenKillEnemyBuff();

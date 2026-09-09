@@ -1,5 +1,6 @@
 #include <cstdio>
 #include <ctime>
+#include <random>
 
 #include "Clara.h"
 #include "../../battle/BattleLog.h"
@@ -228,6 +229,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
+    targetEnemies.push_back(&target);
 
     //遺物の処理
 
@@ -263,8 +265,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     else 
     {
         //乱数の初期化と会心判定
-        srand((unsigned int)time(NULL));
-        float roll = (float)rand() / (float)RAND_MAX;
+        float roll = RandomGen::getRandomFloat();
         bool isCrit = false;
 
         if(roll < status.CritRate)
@@ -321,6 +322,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     if(isSamePath) lightCone->onBasicAttack(this, ctx);
 
     //キャラの処理
+    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //弱点撃破していたらfirstToughnessをリセット
     if(target.isFirstToughnessBreak())
@@ -354,6 +356,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
 
     for(auto e : enemies)
     {
+        targetEnemies.push_back(e);
         float dmg_personal = 0.0f;
         //敵が攻撃可能でないとき
         if(!e->isTargetable())
@@ -379,8 +382,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
             for(int i = 0; i < SkillHitCount; i++)
             {
                 //乱数の初期化と会心判定
-                srand((unsigned int)time(NULL));
-                float roll = (float)rand() / (float)RAND_MAX;
+                float roll = RandomGen::getRandomFloat();
                 bool isCrit = false;
         
                 if(roll < status.CritRate)
@@ -424,8 +426,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
                 for(int i = 0; i < SkillHitCount; i++)
                 {
                     //乱数の初期化と会心判定
-                    srand((unsigned int)time(NULL));
-                    float roll = (float)rand() / (float)RAND_MAX;
+                    float roll = RandomGen::getRandomFloat();
                     bool isCrit = false;
             
                     if(roll < status.CritRate)
@@ -513,6 +514,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     if(isSamePath) lightCone->onSkillEnd(this, ctx);
     //キャラの処理
+    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
 }
 
@@ -590,6 +592,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     float counterTrajectory = 0.0f;
+    targetEnemies.push_back(e);
 
     // 遺物の処理
 
@@ -625,8 +628,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
         counterTrajectory = GiftTrajectoryTable();  
 
         // 乱数の初期化と会心判定
-        srand((unsigned int)time(NULL));
-        float roll = (float)rand() / (float)RAND_MAX;
+        float roll = RandomGen::getRandomFloat();
         bool isCrit = false;
 
         if(roll < status.CritRate)
@@ -682,7 +684,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
         }
     }
     //キャラの処理
-
+    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //弱点撃破していたらfirstToughnessをリセット
     if(e->isFirstToughnessBreak())
     {
@@ -700,6 +702,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     float counterTrajectory = 0.0f;
+    targetEnemies.push_back(e);
 
     // 遺物の処理
 
@@ -742,8 +745,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
         counterTrajectory = GiftTrajectoryTable() + UltSvargTrajectoryTable();  
 
         // 乱数の初期化と会心判定
-        srand((unsigned int)time(NULL));
-        float roll = (float)rand() / (float)RAND_MAX;
+        float roll = RandomGen::getRandomFloat();
         bool isCrit = false;
 
         if(roll < status.CritRate)
@@ -806,11 +808,12 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
 
         int targetIndex = ctx.getEnemyIndex(e);
         //隣接する敵を取得する
-        std::vector<Enemy*>& targetEnemies = ctx.getAdjacentTargets(e, ctx, targetIndex);
+        std::vector<Enemy*>& adjacentEnemies = ctx.getAdjacentTargets(e, ctx, targetIndex);
 
         //隣接する敵へのダメージ処理1
-        for(auto adjacentEnemy : targetEnemies)
+        for(auto adjacentEnemy : adjacentEnemies)
         {   
+            targetEnemies.push_back(adjacentEnemy);
             float dmg_personal = 0.0f;
             // 敵が攻撃可能でないとき
             if(!adjacentEnemy->isTargetable())
@@ -832,8 +835,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
                 counterTrajectory = GiftTrajectoryTable() + UltSvargTrajectoryTable();  
 
                 // 乱数の初期化と会心判定
-                srand((unsigned int)time(NULL));
-                float roll = (float)rand() / (float)RAND_MAX;
+                float roll = RandomGen::getRandomFloat();
                 bool isCrit = false;
 
                 if(roll < status.CritRate)
@@ -912,6 +914,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
     //遺物の処理
     //光円錐の処理
     //キャラの処理
+    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
 }
 

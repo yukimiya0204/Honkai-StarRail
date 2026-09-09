@@ -23,6 +23,7 @@ public:
 
     LightCone* lightCone;
     std::vector<BuffEntry> buffs;
+    std::vector<Enemy*> targetEnemies;
     //コンストラクタ・デストラクタ
     Character();
     virtual ~Character();
@@ -57,6 +58,8 @@ public:
     //デバフ管理
     void tickDebuffs(BattleContext& ctx) ;   // DoT処理
     void tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff) ;
+    void applyFrozenDebuff(BattleContext& ctx, Character& character, Enemy& enemy);
+    void applyImprisonedDebuff(BattleContext& ctx);
     bool isFrozen()      const;
     bool isImprisoned()  const;
     //バフ・デバフの有効判定
@@ -73,7 +76,9 @@ public:
     void printfBuffs();
     //光円錐装備 
     void equipLightCone(LightCone* lc);
-    //純粋仮想関数
+    //行動
+    void applyBuffsByAttackForThis(std::vector<Enemy*>& target, Character& character, BattleContext& ctx);
+    //純粋仮想関数1
     virtual void useBasicAttack(Enemy& target, BattleContext& ctx, int select) = 0;
     virtual void useSkill(Enemy& target, BattleContext& ctx, int select) = 0;
     virtual void useSkillToCharacter(Character& target, BattleContext& ctx, int select) = 0;

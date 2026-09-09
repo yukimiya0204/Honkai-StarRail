@@ -52,10 +52,10 @@ std::string commentedBuff(BuffEntry& buff){
         break;
     //ブローニャ
     case BUFFID_BRONYA_ADDITIONAL1:
-        oss << "追加能力1: 全属性ダメージup +" << buff.value * 100 << "%。";
+        oss << "追加能力1: 与ダメージup +" << buff.value * 100 << "%。";
         break;
     case BUFFID_BRONYA_ADDITIONAL3:
-        oss << "追加能力3: " << "残り" << buff.duration << "ターン";
+        oss << "陣地(追加能力3): 防御力" << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
         break;
     case BUFFID_BRONYA_SKILL_DMG_ALL_UP:
         oss << "ダメージアップ: 与ダメージ +" << buff.value * 100 << "%。"<<"残り" << buff.duration << "ターン";
@@ -65,6 +65,31 @@ std::string commentedBuff(BuffEntry& buff){
         break;
     case BUFFID_BRONYA_ULT_CRIT_DMG_UP:
         oss << "ベロブルグ行進曲: 会心ダメージ +" << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
+        break;
+    //ヴェルト
+    case BUFFID_WELT_ADDITIONAL1:
+        oss << "追加能力1: 与ダメージup +" << buff.value * 100 << "%。";
+        break;
+    case BUFFID_WELT_ADDITIONAL3:
+        oss << "追加能力3: " << buff.value * 100 << "%。";
+        break;
+    case DEBUFFID_WELT_SKILL_SPD_DOWN:
+        oss << "スキル速度低下: 速度 -" << buff.value * 100 << "%。";
+        break;
+    case DEBUFFID_WELT_ULT_SPD_DOWN:
+        oss << "必殺技速度低下: 速度 -" << buff.value * 100 << "%。";
+        break;
+    case DEBUFFID_WELT_IMPRISONED:
+        oss << "幽閉: 行動不能";
+        break;
+    case DEBUFFID_WELT_ULT_WEIGHTLESS:
+        oss << "必殺技無重力: 行動不能";
+        break;
+    case DEBUFFID_WELT_GIFT_WEIGHTLESS_SPD_DOWN:
+        oss << "天賦無重力: 速度 -" << buff.value * 100 << "%。";
+        break;
+    case DEBUFFID_WELT_GIFT_WEIGHTLESS_DEF_DOWN:
+        oss << "天賦無重力: 防御力 -" << buff.value * 100 << "%。";
         break;
     //敵のバフ・デバフ
     case  DEBUFFID_SILVERMANESOLDIER_DEF_BOOST_DOWN:

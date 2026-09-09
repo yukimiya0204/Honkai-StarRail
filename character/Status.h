@@ -138,6 +138,7 @@ typedef struct{
     float value;
     int duration;
     int stack;
+    int ableCount;
     DurationType   durationType; 
 }BuffEntry;
 

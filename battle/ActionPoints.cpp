@@ -48,6 +48,16 @@ void ActionPoints::ActionPoints_plus(){
     }
 }
 
+void ActionPoints::ActionPoints_plus_percent(TurnUnit* target, float percent)
+{
+    target->ActionPoints += BASE_AV * percent;
+}
+
+void ActionPoints::ActionPoints_minus_percent(TurnUnit* target, float percent)
+{
+    target->ActionPoints -= BASE_AV * percent;
+}
+
 //unitそれぞれの行動地ActionValueは求める。
 //このあとはunitの順番を整列する。行動値が小さい順に配列の前に持っていく。
 void ActionPoints::ActionValue_calc(){
@@ -67,7 +77,7 @@ void ActionPoints::ActionValue_calc(){
 void ActionPoints::ActionPoints_again(Character* c){
     for(auto& u : units){
         if(u.isCharacter && u.unit == (void*)c){
-            u.ActionPoints = 10000;
+            u.ActionPoints = BASE_AV;
             return;
         }
     }
@@ -137,6 +147,18 @@ TurnUnit* ActionPoints::getNext(){
     }
     if(units[0].ActionValue <= 0){
          return &units[0];
+    }
+    return nullptr;
+}
+
+template<typename T>
+TurnUnit* ActionPoints::getSearchUnit(T* target){
+    for(auto& u : units)
+    {
+        if(u.unit == (void*)target)
+        {
+            return &u;
+        }
     }
     return nullptr;
 }

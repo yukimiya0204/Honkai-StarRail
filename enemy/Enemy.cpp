@@ -1,9 +1,10 @@
 #include <cstdio>
+#include <stdexcept>
 #include <vector>
 
 
 #include "Enemy.h"
-
+#include "../character/characters/Welt.h"
 #include "../loader/JsonLoader.h"
 #include "../battle/BattleLog.h"
 #include "../battle/DamageCalc.h"
@@ -52,7 +53,7 @@ Enemy::Enemy()
 
         if(isWeak){
             Damage d;
-            float abilitymultiplier = d.GetAbilityMultiplier(1.0f);//この中にはアビリティの属性値が入る。(指定されているとき)
+            float abilitymultiplier = 1.0f;//この中にはアビリティの属性値が入る。(指定されているとき)
             float finaltoughness = d.CalcToughnessBreak(amount, 
                 0.0f, 0.0f, 0.0f, 0.0f, abilitymultiplier);
             /*靭性削減値 = (基礎靭性削減値 + 加算靭性削減値) * (1 + 靭性削減増加％) 
@@ -103,7 +104,8 @@ Enemy::Enemy()
         std::string type, BattleContext& ctx){
         printf("[finalDmg]受け取り : %d\n", dmg);
         if(dmg < 0) dmg = 0;
-
+        
+        onTakeDamage(ctx);
         status.CurrentHp -= dmg;
         Status_ClampHp(&status);
         printf("current hp : %d\n", status.CurrentHp);
@@ -133,6 +135,24 @@ Enemy::Enemy()
 
     } 
 
+    void Enemy::onTakeDamage(BattleContext& ctx)
+    {
+        std::vector<Character*>& party = ctx.getParty();
+
+        // 各キャラクターから与えられたデバフIdに応じた処理を行う
+        for(auto& buff : buffs){
+            if(buff.buffId == DEBUFFID_WELT_ULT_WEIGHTLESS && buff.ableCount > 0){
+                auto it = std::find_if(party.begin(), party.end(), [](Character* character){
+                    return character->name == "Welt";
+                });
+                if(it != party.end()){
+                    Welt* welt = dynamic_cast<Welt*>(*it);
+                    welt->onUltWeightlessDebuff(*this, ctx);
+                }
+                buff.ableCount--;
+            }
+        }
+    }
 
     //isGameのtrueはあまり使わない
 void Enemy::Status_Atk_calc(bool isGame){
@@ -144,7 +164,6 @@ void Enemy::Status_Atk_calc(bool isGame){
        status.AddedAtkGame,
        status.AddedAtk,
        status.Atk);
-    //status.AddedAtkGame = (status.Atk * status.AtkBoost);
     status.AddedAtk = (status.Atk * status.AtkBoost) + status.AtkValue;//ゲーム中の攻撃力増加分
     status.RealAtk  = status.Atk + status.AddedAtk;//ゲーム中の攻撃力合計
 
@@ -674,6 +693,66 @@ bool Enemy::isImprisoned() const {
     return false;
 }
 
+bool Enemy::isBuffActive(BuffId buffid) const {
+    for(const auto& buff : buffs){
+        if(buff.buffId == buffid){
+            return true;
+        }
+    }
+    return false;
+}
+
+bool Enemy::isDebuffActive(BuffType debuff) const {
+    for(const auto& buff : buffs){
+        if(buff.type == debuff){
+            return true;
+        }
+    }
+    return false;
+}
+
+bool Enemy::hasBuffStack(BuffId buffid) const {
+    for(const auto& buff : buffs){
+        if(buff.buffId == buffid && buff.stack > 0){
+            return true;
+        }
+    }
+    return false;
+}
+
+bool Enemy::searchBuffToCharacter(BuffId buffid, const Enemy& enemy) const
+{
+    bool isHave = false;
+    for(auto& buff : enemy.buffs)
+    {
+        if(buff.buffId == buffid)
+        {
+            isHave = true;
+            return isHave;
+        }
+    }
+    return isHave;
+}
+
+BuffEntry& Enemy::getBuff(BuffId buffid) {
+    for(auto& buff : buffs){
+        if(buff.buffId == buffid){
+            return buff;
+        }
+    }
+    throw std::runtime_error("Buff not found");
+}
+
+BuffEntry* Enemy::searchBuff(BuffId buffid, Enemy* target){
+    if(target == nullptr) return nullptr;
+    for(auto& buff : target->buffs){
+        if(buff.buffId == buffid){
+            return &buff;
+        }
+    }
+    return nullptr;
+}
+
 void Enemy::tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff){
     
     switch(buff.buffId){
@@ -716,6 +795,31 @@ void Enemy::onAttack(Character& target, BattleContext& ctx, int select) {
             }
             default : break;
 
+        }
+    }
+}
+
+void Enemy::onTurnStartToResetStack(BattleContext& ctx)
+{
+    for(auto & buff : buffs){
+        if(buff.buffId == DEBUFFID_WELT_ULT_WEIGHTLESS){
+            buff.ableCount = 8;
+        }
+    }
+}
+
+void Enemy::onTurnStartToCheckBuffs(BattleContext& ctx)
+{
+    std::vector<Character*>& party = ctx.getParty();
+
+    for(auto & buff : buffs)
+    {
+        // ここにバフのチェック処理を追加
+        if(buff.buffId != DEBUFFID_WELT_ULT_WEIGHTLESS && 
+            ctx.getCharacterById(JsonLoader::nameToId("Welt")) != nullptr)
+        {
+            removeBuffByBuffId(DEBUFFID_WELT_GIFT_WEIGHTLESS_SPD_DOWN);
+            removeBuffByBuffId(DEBUFFID_WELT_GIFT_WEIGHTLESS_DEF_DOWN);
         }
     }
 }

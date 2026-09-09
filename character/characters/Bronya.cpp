@@ -260,6 +260,7 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     std::vector<Character*>& party = ctx.getParty();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
+    targetEnemies.push_back(&target);
 
     //遺物の処理
     //光円錐の処理
@@ -287,8 +288,7 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     else
     {
         //乱数の初期化と会心判定
-        srand((unsigned int)time(NULL));
-        float roll = (float)rand() / (float)RAND_MAX;
+        float roll = RandomGen::getRandomFloat();
         bool isCrit = false;
 
         if(roll < applyBronyaAdditional2())
@@ -336,11 +336,10 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             
         }
     }
-    //このキャラの光円錐の処理
     if(isSamePath) lightCone->onBasicAttack(this, ctx);
 
     //キャラの処理
-
+    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //弱点撃破していたらfirstToughnessをリセット
     if(target.isFirstToughnessBreak())
     {
