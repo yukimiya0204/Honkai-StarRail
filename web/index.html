@@ -686,14 +686,15 @@ let isLightconeSelectionOpen = false;
 let isEnemySelectionOpen = false;
 
 //======画像の差し込み=====
-const CHARS  = ["Himeko", "Seele", "Clara", "Bronya", "a", "a", "a", "a", "a", "a", "a", "a", "a"];//ゲームで使えるキャラクター
+const CHARS  = ["Himeko", "Seele", "Clara", "Bronya", "Welt", "a", "a", "a", "a", "a", "a", "a", "a"];//ゲームで使えるキャラクター
 const ENEMIES = ["AutomatonBeetle", "AutomatonSpider", "AutomatonHound", "SilvermaneSoldier",
  "SilvermaneGunner", "SilvermaneCannoneer", "Test"];//ゲームで使える敵
 const CHARACTER_IMAGES = {
     Himeko: "images/characterimages/himeko.png",
     Seele: "images/characterimages/seele.png",
     Clara: "images/characterimages/clara.png",
-    Bronya: "images/characterimages/bronya.png"
+    Bronya: "images/characterimages/bronya.png",
+    Welt: "images/characterimages/welt.png"
 };
 const ENEMY_IMAGES = {
     AutomatonBeetle: "images/enemyimages/automaton_beetle.png",
@@ -709,7 +710,8 @@ const CHARACTER_ULTIMATE_OPTIONS = {
     Clara:  [{ label: "必殺技", requiresTarget: false }],
     Seele:  [{ label: "必殺技", requiresTarget: true }],
     Bronya: [{ label: "必殺技", requiresTarget: true }],
-    Himeko: [{ label: "必殺技", requiresTarget: true }]
+    Himeko: [{ label: "必殺技", requiresTarget: true }],
+    Welt:   [{ label: "必殺技", requiresTarget: true }]
 };
 const DEFAULT_ULTIMATE_OPTIONS = [{ label: "必殺技", requiresTarget: true }];
 
@@ -718,7 +720,8 @@ const CHARACTER_ACTION_OPTIONS = {
     Clara:  ["basic", "skill"],
     Seele:  ["basic", "skill"],
     Himeko: ["basic", "skill"],
-    Bronya: ["basic", "skill"]
+    Bronya: ["basic", "skill"],
+    Welt:   ["basic", "skill"]
 };
 const DEFAULT_ACTION_OPTIONS = ["basic", "skill"];
 const LIGHTCONE_IMAGES = {
