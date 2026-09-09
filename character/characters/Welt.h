@@ -5,7 +5,6 @@
 
 #include "../Character.h"
 #include "../../enemy/Enemy.h"
-#include "../../battle/ActionPoints.h"
 
 class Welt : public Character
 {
@@ -43,7 +42,7 @@ private:
     void applySkillSpdDownDebuff(Enemy& target, BattleContext& ctx); //スキルの行動遅延
     void applyImprisonedDebuff(Enemy& target, BattleContext& ctx); //封印の行動不能
     void applyUltSpdDownDebuff(Enemy& target, BattleContext& ctx); //ウルトの行動遅延
-    void applyUltActionPointDebuff(Enemy& target, ActionPoints& ap, BattleContext& ctx); //ウルトの行動ポイント減少
+    void applyUltActionPointDebuff(Enemy& target, BattleContext& ctx); //ウルトの行動ポイント減少
     void applyUltWeightlessDebuff(Enemy& target, BattleContext& ctx); //ウルトの無重力
     void applyGiftWeightlessSpdDownDebuff(Enemy& target, BattleContext& ctx); //ウルトの無重力行動遅延
     void applyGiftWeightlessDefDownDebuff(Enemy& target, BattleContext& ctx); //ウルトの無重力防御低下

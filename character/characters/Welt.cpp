@@ -173,13 +173,14 @@ void Welt::applyUltSpdDownDebuff(Enemy& target, BattleContext& ctx)
     target.addBuff(buff);
 }
 
-void Welt::applyUltActionPointDebuff(Enemy& target, ActionPoints& ap, BattleContext& ctx)
+void Welt::applyUltActionPointDebuff(Enemy& target, BattleContext& ctx)
 {
-   TurnUnit* unit = ap.getSearchUnit(&target);
-   if(unit)
-   {
-       ap.ActionPoints_minus_percent(unit, UltActionPointDownTrajectoryTable());
-   }
+    ActionPoints& ap = ctx.getActionPoints();
+    TurnUnit* unit = ap.getSearchUnit(&target);
+    if(unit)
+    {
+        ap.ActionPoints_minus_percent(unit, UltActionPointDownTrajectoryTable());
+    }
 }
 
 void Welt::applyUltWeightlessDebuff(Enemy& target, BattleContext& ctx)
@@ -819,8 +820,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
 void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
 {
     std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
-    ActionPoints& ap = ctx.getActionPoints();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();;
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     float ultTrajectry = 0.0f;
@@ -943,7 +943,7 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
                 // デバフが命中した場合の処理をここに記述
                 applyImprisonedDebuff(*enemy, ctx);
                 applyUltSpdDownDebuff(*enemy, ctx);
-                applyUltActionPointDebuff(*enemy, ap, ctx);
+                applyUltActionPointDebuff(*enemy, ctx);
             }
         }
     }
