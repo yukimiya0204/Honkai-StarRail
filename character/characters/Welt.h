@@ -5,8 +5,7 @@
 
 #include "../Character.h"
 #include "../../enemy/Enemy.h"
-
-class ActionPoints;
+#include "../../battle/ActionPoints.h"
 
 class Welt : public Character
 {

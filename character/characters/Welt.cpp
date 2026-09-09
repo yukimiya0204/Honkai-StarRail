@@ -10,7 +10,7 @@
 #include "../../loader/JsonLoader.h"
 #include "../../battle/BattleContext.h"
 
-class ActionPoints;
+
 
 Welt::Welt()
 {
