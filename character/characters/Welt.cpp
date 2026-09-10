@@ -370,7 +370,6 @@ float Welt::applyAdditional2AdditionalDmg(Enemy& target, BattleContext& ctx, std
     }
 
 
-
     if(!target.isTargetable())
     {
         //ロブに追加

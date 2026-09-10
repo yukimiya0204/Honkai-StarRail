@@ -12,6 +12,6 @@ public:
     void act(BattleContext& ctx) override;
     void takeDamage(int dmg, Element attackElem, int id,
                      std::string type, BattleContext& ctx) override;
-    void checkTargetable() override;
+    void checkTargetable(BattleContext& ctx) override;
     bool HaveShield;
 };
