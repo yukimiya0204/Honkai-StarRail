@@ -248,7 +248,7 @@ void Welt::applyGiftWeightlessDefDownDebuff(Enemy& target, BattleContext& ctx)
     target.addBuff(buff);
 }
 
-float Welt::applyGiftWeightlessAdditionalDmg_calc(Enemy& target, BattleContext& ctx)
+float Welt::applyGiftWeightlessAdditionalDmg_calc(Enemy& target, BattleContext& ctx, float currentDmg)
 {
     Damage d;
     float dmg_total = 0.0f;
@@ -257,7 +257,7 @@ float Welt::applyGiftWeightlessAdditionalDmg_calc(Enemy& target, BattleContext& 
     {
         //ロブに追加
         BattleLog::addDamage(
-            this->name, target.name, static_cast<int>(dmg_total), false,
+            this->name, target.name, static_cast<int>(dmg_total + currentDmg), false,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
             status.MaxEP, status.CurrentEP,
@@ -295,7 +295,7 @@ float Welt::applyGiftWeightlessAdditionalDmg_calc(Enemy& target, BattleContext& 
         // ログに追加
         BattleLog::addDamage(
             this->name, target.name, static_cast<int>(dmg_total), isCrit,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
+            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total + currentDmg)),
             target.status.MaxToughness, target.status.Toughness,
             status.MaxEP, status.CurrentEP,
             "additional_total"
@@ -354,7 +354,7 @@ void Welt::applyAdditional1GainEp(BattleContext& ctx)
     gainEP(30.0f);
 }
 
-float Welt::applyAdditional2AdditionalDmg(Enemy& target, BattleContext& ctx, std::string trajectoryType)
+float Welt::applyAdditional2AdditionalDmg(Enemy& target, BattleContext& ctx, std::string trajectoryType, float currentDmg)
 {
     Damage d;
     float dmg_total = 0.0f;
@@ -374,7 +374,7 @@ float Welt::applyAdditional2AdditionalDmg(Enemy& target, BattleContext& ctx, std
     {
         //ロブに追加
         BattleLog::addDamage(
-            this->name, target.name, static_cast<int>(dmg_total), false,
+            this->name, target.name, static_cast<int>(dmg_total + currentDmg), false,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
             status.MaxEP, status.CurrentEP,
@@ -412,7 +412,7 @@ float Welt::applyAdditional2AdditionalDmg(Enemy& target, BattleContext& ctx, std
         // ログに追加
         BattleLog::addDamage(
             this->name, target.name, static_cast<int>(dmg_total), isCrit,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
+            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total + currentDmg)),
             target.status.MaxToughness, target.status.Toughness,
             status.MaxEP, status.CurrentEP,
             "additional_total"
@@ -507,10 +507,10 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             "basic_total"
         );
         //付加ダメージの処理
-        dmg_total += applyAdditional2AdditionalDmg(target, ctx, "basic");
+        dmg_total += applyAdditional2AdditionalDmg(target, ctx, "basic", dmg_total);
         if(target.isDebuffActive(DEBUFF_SPD_DOWN))
         {
-            dmg_total += applyGiftWeightlessAdditionalDmg_calc(target, ctx);
+            dmg_total += applyGiftWeightlessAdditionalDmg_calc(target, ctx, dmg_total);
         }
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), ELEMENT_IMAGINARY, this->id,  "basic_total", ctx);
@@ -563,10 +563,10 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             "basic_total"
         );
         //付加ダメージの処理
-        dmg_total += applyAdditional2AdditionalDmg(target, ctx, "basic");
+        dmg_total += applyAdditional2AdditionalDmg(target, ctx, "basic", dmg_total);
         if(target.isDebuffActive(DEBUFF_SPD_DOWN))
         {
-            dmg_total += applyGiftWeightlessAdditionalDmg_calc(target, ctx);
+            dmg_total += applyGiftWeightlessAdditionalDmg_calc(target, ctx, dmg_total);
         }
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), ELEMENT_IMAGINARY, this->id,  "basic_total", ctx);
@@ -627,10 +627,10 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
             "skill_total"
         );
         //付加ダメージの処理
-        dmg_total += applyAdditional2AdditionalDmg(target, ctx, "skill");
+        dmg_total += applyAdditional2AdditionalDmg(target, ctx, "skill", dmg_total);
         if(target.isDebuffActive(DEBUFF_SPD_DOWN))
         {
-            dmg_total += applyGiftWeightlessAdditionalDmg_calc(target, ctx);
+            dmg_total += applyGiftWeightlessAdditionalDmg_calc(target, ctx, dmg_total);
         }
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), ELEMENT_IMAGINARY, this->id, "skill_total", ctx);
@@ -680,10 +680,10 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
             "skill_total"
         );
         //付加ダメージの処理
-        dmg_total += applyAdditional2AdditionalDmg(target, ctx, "skill");
+        dmg_total += applyAdditional2AdditionalDmg(target, ctx, "skill", dmg_total);
         if(target.isDebuffActive(DEBUFF_SPD_DOWN))
         {
-            dmg_total += applyGiftWeightlessAdditionalDmg_calc(target, ctx);
+            dmg_total += applyGiftWeightlessAdditionalDmg_calc(target, ctx, dmg_total);
         }
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), ELEMENT_IMAGINARY, this->id, "skill_total", ctx); 
@@ -729,10 +729,10 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
                 "skill_total"
             );
             //付加ダメージの処理
-            dmg_personal += applyAdditional2AdditionalDmg(*randomTarget, ctx, "skill");
+            dmg_personal += applyAdditional2AdditionalDmg(*randomTarget, ctx, "skill", dmg_personal);
             if(randomTarget->isDebuffActive(DEBUFF_SPD_DOWN))
             {
-                dmg_personal += applyGiftWeightlessAdditionalDmg_calc(*randomTarget, ctx);
+                dmg_personal += applyGiftWeightlessAdditionalDmg_calc(*randomTarget, ctx, dmg_personal);
             }
             //ダメージを与える
             randomTarget->takeDamage(static_cast<int>(dmg_personal), ELEMENT_IMAGINARY, this->id, "skill_total", ctx);
@@ -776,10 +776,10 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
                 "skill_total"
             );
             //付加ダメージの処理
-            dmg_personal += applyAdditional2AdditionalDmg(*randomTarget, ctx, "skill");
+            dmg_personal += applyAdditional2AdditionalDmg(*randomTarget, ctx, "skill", dmg_personal);
             if(randomTarget->isDebuffActive(DEBUFF_SPD_DOWN))
             {
-                dmg_personal += applyGiftWeightlessAdditionalDmg_calc(*randomTarget, ctx);
+                dmg_personal += applyGiftWeightlessAdditionalDmg_calc(*randomTarget, ctx, dmg_personal);
             }
             //ダメージを与える
             randomTarget->takeDamage(static_cast<int>(dmg_personal), ELEMENT_IMAGINARY, this->id, "skill_total", ctx);
@@ -864,7 +864,7 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
             //付加ダメージの処理
             if(enemy->isDebuffActive(DEBUFF_SPD_DOWN))
             {
-                dmg_personal += applyGiftWeightlessAdditionalDmg_calc(*enemy, ctx);
+                dmg_personal += applyGiftWeightlessAdditionalDmg_calc(*enemy, ctx, dmg_personal);
             }
             //ダメージを与える
             enemy->takeDamage(static_cast<int>(dmg_personal), ELEMENT_IMAGINARY, this->id, "ult_total", ctx);
@@ -923,7 +923,7 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
             //付加ダメージの処理
             if(enemy->isDebuffActive(DEBUFF_SPD_DOWN))
             {
-                dmg_personal += applyGiftWeightlessAdditionalDmg_calc(*enemy, ctx);
+                dmg_personal += applyGiftWeightlessAdditionalDmg_calc(*enemy, ctx, dmg_personal);
             }
             //ダメージを与える
             enemy->takeDamage(static_cast<int>(dmg_personal), ELEMENT_IMAGINARY, this->id, "ult_total", ctx);
