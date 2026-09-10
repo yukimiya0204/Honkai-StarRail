@@ -108,7 +108,7 @@ void AutomatonBeetle::takeDamage(int dmg, Element attackElem, int id,
         status.CurrentHp, status.MaxHp);
 }
 
-void AutomatonBeetle::checkTargetable() 
+void AutomatonBeetle::checkTargetable(BattleContext& ctx) 
 {
     if(HaveShield){
         canBeTakenDamage = false;
