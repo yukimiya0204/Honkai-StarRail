@@ -46,11 +46,11 @@ private:
     void applyUltWeightlessDebuff(Enemy& target, BattleContext& ctx); //ウルトの無重力
     void applyGiftWeightlessSpdDownDebuff(Enemy& target, BattleContext& ctx); //ウルトの無重力行動遅延
     void applyGiftWeightlessDefDownDebuff(Enemy& target, BattleContext& ctx); //ウルトの無重力防御低下
-    float applyGiftWeightlessAdditionalDmg_calc(Enemy& target, BattleContext& ctx); //ウルトの無重力付加ダメージ
+    float applyGiftWeightlessAdditionalDmg_calc(Enemy& target, BattleContext& ctx, float currentDmg); //ウルトの無重力付加ダメージ
 
     
     void applyAdditional1GainEp(BattleContext& ctx); //追加能力1のEP獲得
-    float applyAdditional2AdditionalDmg(Enemy& target, BattleContext& ctx, std::string trajectoryType);//付加ダメージ
+    float applyAdditional2AdditionalDmg(Enemy& target, BattleContext& ctx, std::string trajectoryType, float currentDmg);//付加ダメージ
     void applyAdditional3(BattleContext& ctx); //追加能力3
     void applyAdditional3Effect(float changeEffectHitToAtk, BattleContext& ctx); //追加能力3の効果
     void applyAdditional3GainEp(Enemy& target, BattleContext& ctx); //追加能力3のEP獲得
