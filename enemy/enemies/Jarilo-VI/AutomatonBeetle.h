@@ -12,6 +12,6 @@ public:
     void act(BattleContext& ctx) override;
     void takeDamage(int dmg, Element attackElem, int id,
                      std::string type, BattleContext& ctx) override;
-    bool isTargetable() const override ; // ターゲット可能かどうかを返す
+    void checkTargetable() override;
     bool HaveShield;
 };

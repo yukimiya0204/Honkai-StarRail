@@ -41,7 +41,7 @@ public:
     virtual void    takeDamage(int dmg, Element attackElem, int id,
                      std::string type, BattleContext& ctx);
     void onTakeDamage(BattleContext& ctx);//各キャラクターから与えられたデバフIdに応じた処理を行う
-                                          //
+    
     void        takeDebuff(int dmg, Element element);
     bool        isAlive()  const;
 
@@ -59,7 +59,8 @@ public:
     void onAttack(Character& target, BattleContext& ctx, int select);
     virtual void followUp(Character& target, BattleContext& ctx, int select) {};
     virtual void IfKilledEnemy(BattleContext& ctx) {};
-    virtual bool isTargetable() const {return isTakenDamage;} // ターゲット可能かどうかを返す
+    virtual void checkTargetable(BattleContext& ctx) {};
+    bool isTargetable() const {return canBeTakenDamage;} // ターゲット可能かどうかを返す
     //=============バフ・デバフ処理==========
     void addBuff(BuffEntry buff);
     void addSustainDebuff(BuffType debuff, int id, int duration);
@@ -86,6 +87,6 @@ protected:
         //靭性破壊フラグ
     bool        toughnessBreak;
     bool        firstToughnessBreak;
-    bool        isTakenDamage;
+    bool        canBeTakenDamage;
     int         countId;
 };

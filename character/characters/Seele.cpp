@@ -366,6 +366,7 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     if(isSamePath) lightCone->onBasicAttackEnd(this, ctx);
 
     //キャラの処理
+    checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //敵を倒したときにバフを追加する処理
    if(!target.isAlive())
@@ -510,7 +511,8 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
     }
     if(isSamePath) lightCone->onSkillEnd(this, ctx);
 
-    //キャラの処理
+    //キャラの処理  
+    checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     if(!target.isAlive())
     {  
@@ -742,6 +744,7 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
     if(isSamePath) lightCone->onSkillEnd(this, ctx);
 
     //キャラの処理
+    checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     if(!target.isAlive())
     {
@@ -883,6 +886,7 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
     if(isSamePath) lightCone->onSkillEnd(this, ctx);
 
     //キャラの処理
+    checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     if(!target.isAlive())
     {
@@ -1009,6 +1013,7 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
     if(isSamePath) lightCone->onUltimateEnd(this, ctx);
 
     //キャラの処理
+    checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     if(!target.isAlive())
     {

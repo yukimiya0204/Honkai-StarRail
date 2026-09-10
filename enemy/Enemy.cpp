@@ -18,7 +18,7 @@ Enemy::Enemy()
     ,weakCount(0)
     ,toughnessBreak(false)
     ,firstToughnessBreak(false)
-    ,isTakenDamage(true)
+    ,canBeTakenDamage(true)
     {
         status = Status_init();
 
@@ -114,7 +114,6 @@ Enemy::Enemy()
             IfKilledEnemy(ctx);
 
         }
-
 
         printf("[%s] %dダメージ -> HP %d / %d\n", 
             name.c_str(), dmg,

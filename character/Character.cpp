@@ -75,6 +75,14 @@ void Character::takeDebuff(int dmg, Element element){
 
 }
 
+void Character::checkTargetableForEnemies(std::vector<Enemy*>& enemies, BattleContext& ctx)
+{
+   for(auto& enemy : enemies)
+   {
+    enemy->checkTargetable(ctx);
+   }
+}
+
 
 //isGameのtrueはあまり使わない
 void Character::Status_Atk_calc(bool isGame){

@@ -29,11 +29,6 @@ public:
     virtual ~Character();
     //ダメージ・回復
     void heal(int amount);
-    /*
-    //行動値計算・EP管理
-    int   addActionPoint();
-    float getAV()       const;
-*/
     void gainEP(float amount);
     bool canUseUltimate()   const;
     void consumeEP();
@@ -42,6 +37,7 @@ public:
     int  remainingExtraTurn;  //追加ターンのストック数
 
     void takeDebuff(int dmg, Element element);
+    void checkTargetableForEnemies(std::vector<Enemy*>& enemies, BattleContext& ctx);
     //生死判定
     bool isAlive();
     //バフ後のステータス再計算
