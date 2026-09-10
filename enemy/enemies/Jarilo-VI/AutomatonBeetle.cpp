@@ -66,6 +66,7 @@ void AutomatonBeetle::act(BattleContext& ctx) {
     if(!HaveShield){
         printf("[%s] シールドなし -> バリア付与\n", name.c_str());
         HaveShield = true;
+        canBeTakenDamage = false;
     }
     target->takeDamage(static_cast<int>(dmg), id, enemy_id, ctx, ELEMENT_PHYSICAL);
     onAttack(*target, ctx, idx);
@@ -75,7 +76,6 @@ void AutomatonBeetle::act(BattleContext& ctx) {
             party[i]->lightCone->onHit(party[i], ctx);   // ← LightConeに追加
         }
     }
-    checkTargetable(ctx);
 }
 
 
