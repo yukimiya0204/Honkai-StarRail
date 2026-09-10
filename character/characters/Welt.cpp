@@ -138,6 +138,7 @@ void Welt::applySkillSpdDownDebuff(Enemy& target, BattleContext& ctx)
     buff.isSustain = false;
     buff.value = 0.10f;
     buff.duration = 2; // ウルトの行動遅延のターン数を設定
+    target.removeBuffByBuffId(DEBUFFID_WELT_SKILL_SPD_DOWN);
     target.addBuff(buff);
 }
 
@@ -154,6 +155,7 @@ void Welt::applyImprisonedDebuff(Enemy& target, BattleContext& ctx)
     buff.isSustain = false;
     buff.value = 0;
     buff.duration = 1; // 封印のターン数を設定
+    target.removeBuffByBuffId(DEBUFFID_WELT_IMPRISONED);
     target.addBuff(buff);
 }
 
@@ -170,6 +172,7 @@ void Welt::applyUltSpdDownDebuff(Enemy& target, BattleContext& ctx)
     buff.isSustain = false;
     buff.value = 0.10f;
     buff.duration = 1; // ウルトの行動遅延のターン数を設定
+    target.removeBuffByBuffId(DEBUFFID_WELT_ULT_SPD_DOWN);
     target.addBuff(buff);
 }
 
@@ -197,6 +200,7 @@ void Welt::applyUltWeightlessDebuff(Enemy& target, BattleContext& ctx)
     buff.value = 0;
     buff.duration = 2; // ウルトの無重力のターン数を設定
     buff.ableCount = 8;
+    target.removeBuffByBuffId(DEBUFFID_WELT_ULT_WEIGHTLESS);
     target.addBuff(buff);
 }
 
@@ -223,6 +227,7 @@ void Welt::applyGiftWeightlessSpdDownDebuff(Enemy& target, BattleContext& ctx)
     buff.isSustain = false;
     buff.value = 0.05f;
     buff.duration = 2; // ウルトの無重力行動遅延のターン数を設定
+    target.removeBuffByBuffId(DEBUFFID_WELT_GIFT_WEIGHTLESS_SPD_DOWN);
     target.addBuff(buff);
 }
 
@@ -239,6 +244,7 @@ void Welt::applyGiftWeightlessDefDownDebuff(Enemy& target, BattleContext& ctx)
     buff.isSustain = false;
     buff.value = 0.40f;
     buff.duration = 2; // ウルトの無重力防御低下のターン数を設定
+    target.removeBuffByBuffId(DEBUFFID_WELT_GIFT_WEIGHTLESS_DEF_DOWN);
     target.addBuff(buff);
 }
 
