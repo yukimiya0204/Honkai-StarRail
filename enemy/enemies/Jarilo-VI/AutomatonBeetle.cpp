@@ -75,6 +75,7 @@ void AutomatonBeetle::act(BattleContext& ctx) {
             party[i]->lightCone->onHit(party[i], ctx);   // ← LightConeに追加
         }
     }
+    checkTargetable(ctx);
 }
 
 
