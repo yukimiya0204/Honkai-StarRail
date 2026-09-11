@@ -430,7 +430,7 @@ void Bailu::useSkill(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int select)
+void Bailu::useUltimate(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
