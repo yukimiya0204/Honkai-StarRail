@@ -6,6 +6,9 @@
 #include "../character/characters/Himeko.h"
 #include "../character/characters/Seele.h"
 #include "../character/characters/Clara.h"
+#include "../character/characters/Bronya.h"
+#include "../character/characters/Welt.h"
+#include "../character/characters/Bailu.h"
 #include "../enemy/enemies/Jarilo-VI/AutomatonBeetle.h"
 #include "../enemy/enemies/Jarilo-VI/AutomatonHound.h"
 #include "../enemy/enemies/Jarilo-VI/AutomatonSpider.h"
@@ -34,6 +37,9 @@ Character* CharacterFactory::create(const std::string& name) {
     if (name == "Himeko") c = new Himeko();
     else if( name == "Seele") c = new Seele();
     else if( name == "Clara") c = new Clara();
+    else if( name == "Bronya") c = new Bronya();
+    else if( name == "Welt") c = new Welt();
+    else if( name == "Bailu") c = new Bailu();
     else {
         printf("[CharacterFactory] 未知のキャラ: %s\n",
             name.c_str());

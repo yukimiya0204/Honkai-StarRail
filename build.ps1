@@ -12,6 +12,9 @@ $sources = @(
     "character\characters\Himeko.cpp",
     "character\characters\Seele.cpp",
     "character\characters\Clara.cpp",
+    "character\characters\Bronya.cpp",
+    "character\characters\Welt.cpp",
+    "character\characters\Bailu.cpp",
     "character\Status.cpp",
     "enemy\Enemy.cpp",
     "enemy\enemies\Jarilo-VI\AutomatonBeetle.cpp",
@@ -42,6 +45,7 @@ if(!(Test-Path $objDir)){ New-Item -ItemType Directory $objDir | Out-Null }
 
 $objs   = @()
 $rebuilt = 0
+$newestHeaderTime = (Get-ChildItem -Path . -Recurse -Filter "*.h" | Measure-Object -Property LastWriteTime -Maximum).Maximum
 
 Write-Host "差分コンパイル中..." -ForegroundColor Cyan
 $start = Get-Date
@@ -57,7 +61,7 @@ foreach($src in $sources){
     if(Test-Path $objPath){
         $srcTime = (Get-Item $src).LastWriteTime
         $objTime = (Get-Item $objPath).LastWriteTime
-        if($objTime -gt $srcTime){ $needBuild = $false }
+        if($objTime -gt $srcTime -and $objTime -gt $newestHeaderTime){ $needBuild = $false }
     }
 
     if($needBuild){
@@ -78,7 +82,7 @@ Write-Host "リンク中..." -ForegroundColor Cyan
 $objStr = $objs -join " "
 Invoke-Expression ("emcc $objStr -o web\index.js " +
     "-s WASM=1 " +
-    "-s EXPORTED_FUNCTIONS=""['_initBattle','_getBattleState','_doBasicAttack','_doSkill','_doUltimate','_checkBattleResult','_malloc','_free']"" " +
+    "-s EXPORTED_FUNCTIONS=""['_initBattle','_getBattleState','_startBattleLoop','_doBasicAttack','_doSkill','_doSkillToUs','_doUltimate','_checkBattleResult','_malloc','_free']"" " +
     "-s EXPORTED_RUNTIME_METHODS=""['setValue','getValue','UTF8ToString','lengthBytesUTF8','stringToUTF8']"" " +
     "--preload-file loader\data " +
     "-s NO_EXIT_RUNTIME=1 " +

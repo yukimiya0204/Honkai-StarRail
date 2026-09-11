@@ -32,6 +32,9 @@ public:
 
     void ActionPoints_plus();
 
+    void ActionPoints_plus_percent(TurnUnit* target, float percent);
+    void ActionPoints_minus_percent(TurnUnit* target, float percent);
+
     void ActionPoints_sort();
 
     void ActionValue_calc();
@@ -39,6 +42,17 @@ public:
     void ActionPoints_again(Character* c);
     int ActionPoints_additionalTurn(Character* c, const std::vector<Character*>& party);
 
+    template<typename T>
+    TurnUnit* getSearchUnit(T* target){
+        for(auto& unit : units)
+        {
+            if(unit.unit == static_cast<void*>(target))
+            {
+                return &unit;
+            }
+        }
+        return nullptr;
+    }
     TurnUnit* getNext();
     std::vector<TurnUnit>& getUnit();
 

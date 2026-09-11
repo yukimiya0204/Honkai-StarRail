@@ -68,6 +68,9 @@ void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCou
 
     for(auto& c : party)   ap.Add_Character(c);
     for(auto& e : enemies) ap.Add_Enemy(e);
+
+    for(auto& c : party) c->onBattleStart(ctx);
+    
 }
 
 EMSCRIPTEN_KEEPALIVE
@@ -310,21 +313,13 @@ static int advanceUntilPlayerTurn(){
     const int MAX_AUTO_TURNS = 5000;
     printf("DEBUG: Entering loop. Party size: %zu, Enemies size: %zu\n", party.size(), enemies.size());
     for(int i = 0; i < MAX_AUTO_TURNS; i++){
-
-        if(i == 0)//戦闘開始だけ発動する
-        {
-            for(auto& c : party)
-            {
-                c->onBattleStart(ctx);
-            }
-        }
         
         // 勝敗チェック
         if(enemies.empty()) return 1;
         bool allDead = true;
         for(auto& c : party){
             if(c->isAlive()){ allDead = false; break; }
-            else            {c->onDead();}
+            else            {c->onDead(ctx);}
         }
         if(allDead) return 2;
         // ActionPoints を進める
@@ -336,27 +331,36 @@ static int advanceUntilPlayerTurn(){
         if(!next) continue;
         
         
-    for(int i = 0; i < party.size(); i++){
+    for(int i = 0; i < party.size(); i++)
+    {
         Character* c = party[i]; 
         if(c == nullptr) continue;
         if(!c->isAlive()) continue;
+        c->onTurnStartToCheckBuffs(ctx);
         c->onAlive(ctx);
+        c->onTurnStart(ctx);
         if(c->lightCone == nullptr) continue;          // ← ガード追加
         c->lightCone->onTurnStart(c, ctx);
         
         status_CalcAgain(true);//ステータス再計算
- 
+    }
+
+    for(int i = 0; i < enemies.size(); i++)
+    {
+        Enemy* e = enemies[i];
+        if(e == nullptr) continue;
+        if(!e->isAlive()) continue;
+        e->onTurnStartToCheckBuffs(ctx);
     }
 
 
         if(next->isCharacter){
-            //printf("check4\n");
             Character* c = (Character*)next->unit;
             //バフ・デバフ
             if(!c->isAdditionalTurn){
-                c->tickBuffs(ctx);
-                status_CalcAgain(true);//ステータス再計算
+                c->tickDebuffs(ctx);
             }
+            status_CalcAgain(true);//ステータス再計算
             printf("[a] name : %s id : %d\n",c->name.c_str(), c->id);
             currentActiveIndex = getCharacterIndex(c);
             //if(c->isAdditionalTurn) printf("[oneMore] %s\n", c->name.c_str());
@@ -365,7 +369,9 @@ static int advanceUntilPlayerTurn(){
             // 敵のターン → 自動で行動
             Enemy* e = (Enemy*)next->unit;
             //printf("check3\n");
-            e->tickBuffs(ctx);
+            e->tickDebuffs(ctx);
+            e->onTurnStartToResetStack(ctx);
+            for(auto& buff : e->buffs)  printf("[debug] debuff ticked for enemy: %d, buffId: %d, duration: %d\n", e->id, buff.buffId, buff.duration);
             if(e->isToughnessBreak())   e->resetToughness();
             if(e->isAlive()){
                 e->act(ctx);
@@ -379,7 +385,7 @@ static int advanceUntilPlayerTurn(){
                 }
             }
 
-           
+            e->tickBuffs(ctx);
             sim.removeDeadEnemy(ctx);
             // ActionPoints をリセット
             ap.ActionPoint_reset(next);
@@ -450,6 +456,9 @@ int doBasicAttack(int charIndex, int enemyIndex)
             return 0;
         }
     }
+    if(!c->isAdditionalTurn){
+        c->tickBuffs(ctx);
+    }
 
     c->isAdditionalTurn = false;
 
@@ -508,6 +517,9 @@ int doSkill(int charIndex, int enemyIndex)
         }
     }
 
+    if(!c->isAdditionalTurn){
+        c->tickBuffs(ctx);
+    }
 
     c->isAdditionalTurn = false;
 
@@ -557,6 +569,10 @@ int doSkillToUs(int charIndex, int targetCharIndex)
         {
             printf("[%s %d - 3] onemore は立っている\n",party[i]->name.c_str(), i);
         }
+    }
+
+    if(!c->isAdditionalTurn){
+        c->tickBuffs(ctx);
     }
 
     c->isAdditionalTurn = false;

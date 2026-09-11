@@ -66,6 +66,7 @@ void AutomatonBeetle::act(BattleContext& ctx) {
     if(!HaveShield){
         printf("[%s] シールドなし -> バリア付与\n", name.c_str());
         HaveShield = true;
+        canBeTakenDamage = false;
     }
     target->takeDamage(static_cast<int>(dmg), id, enemy_id, ctx, ELEMENT_PHYSICAL);
     onAttack(*target, ctx, idx);
@@ -80,7 +81,8 @@ void AutomatonBeetle::act(BattleContext& ctx) {
 
  //=======ダメージ・回復=======
 void AutomatonBeetle::takeDamage(int dmg, Element attackElem, int id,
-        std::string type, BattleContext& ctx){
+        std::string type, BattleContext& ctx)
+{
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
 
@@ -92,6 +94,8 @@ void AutomatonBeetle::takeDamage(int dmg, Element attackElem, int id,
             HaveShield = false;
             return;
         }
+
+        onTakeDamage(ctx);
         status.CurrentHp -= dmg;
         Status_ClampHp(&status);
         printf("current hp : %d\n", status.CurrentHp);
@@ -103,15 +107,15 @@ void AutomatonBeetle::takeDamage(int dmg, Element attackElem, int id,
         printf("[%s] %dダメージ -> HP %d / %d\n", 
             name.c_str(), dmg,
         status.CurrentHp, status.MaxHp);
-
 }
 
-bool AutomatonBeetle::isTargetable() const {
-
+void AutomatonBeetle::checkTargetable(BattleContext& ctx) 
+{
     if(HaveShield){
-        printf("[%s] シールドあり -> 攻撃不可\n", name.c_str());
-        return false;
+        canBeTakenDamage = false;
     }
-
-    return true;
+    else
+    {
+        canBeTakenDamage = true;
+    }
 }

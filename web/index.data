@@ -6,12 +6,11 @@
         "Def"       : 363,
         "Spd"       : 115,
         "CritRate"  : 0.05,
-        "CritDmg"   : 0.633,
+        "CritDmg"   : 0.74,
         "MaxEP"     : 120.0,
         "AbleEP"    : 120.0,
-        "AtkBoost"  : 0.20,
-        "DefBoost"  : 0.05,
-        "HpBoost"   : 0.0
+        "AtkBoost"  : 0.28,
+        "DefBoost"  : 0.125
 
     },
     "Himeko": {
@@ -24,9 +23,9 @@
         "CritDmg"  : 0.50,
         "MaxEP"    : 120.0,
         "AbleEP"   : 120.0,
-        "Fire_DMG_Boost": 0.032,
-        "AtkBoost" : 0.0,
-        "EffectRes": 0.0
+        "Fire_DMG_Boost": 0.224,
+        "AtkBoost" : 0.18,
+        "EffectRes": 0.10
 
     },
     "Clara": {
@@ -40,9 +39,50 @@
         "MaxEP"    : 110.0,
         "AbleEP"   : 110.0,
         "Physical_DMG_Boost": 0.144,
-        "AtkBoost" : 0.28,
+        "AtkBoost" : 0.28   ,
         "HpBoost"   : 0.10
-
+        
+    },
+    "Bronya": {
+        "Hp"    : 12410,
+        "level"    : 80,
+        "Atk"      : 582,
+        "Def"      : 533,
+        "Spd"      :  99,
+        "CritRate" : 0.05,
+        "CritDmg"  : 0.74,
+        "MaxEP"    : 120.0,
+        "AbleEP"   : 120.0,
+        "Wind_DMG_Boost" : 0.224,
+        "EffectRes"  : 0.10
+    },
+    "Welt": {
+        "Hp"    : 11250,
+        "level"    : 80,
+        "Atk"      : 620,
+        "Def"      : 509,
+        "Spd"      : 102,
+        "CritRate" : 0.05,
+        "CritDmg"  : 0.50,
+        "MaxEP"    : 120.0,
+        "AbleEP"   : 120.0,
+        "EffectHit": 0.28,
+        "Imaginaly_DMG_Boost" : 0.144,
+        "EffectRes": 0.10
+    },
+    "Bailu": {
+        "Hp"    : 13190,
+        "level"    : 80,
+        "Atk"      : 562,
+        "Def"      : 485,
+        "Spd"      : 98,
+        "CritRate" : 0.05,
+        "CritDmg"  : 0.50,
+        "MaxEP"    : 100.0,
+        "AbleEP"   : 100.0,
+        "HpBoost"  : 0.28,
+        "DefBoost" : 0.225,
+        "EffectRes" : 0.10
     }
 }{
     "AutomatonBeetle": {

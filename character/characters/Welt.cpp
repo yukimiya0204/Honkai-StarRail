@@ -4,10 +4,13 @@
 #include "Welt.h"
 #include "../../battle/BattleLog.h"
 #include "../../common/DoTCalc.h"
+#include "../../battle/ActionPoints.h"
 #include "../../battle/DamageCalc.h"
 #include "../../battle/BattleSimulator.h"
 #include "../../loader/JsonLoader.h"
 #include "../../battle/BattleContext.h"
+
+
 
 Welt::Welt()
 {
@@ -27,6 +30,20 @@ Welt::Welt()
 
     BasicAttackHitCount = 1;
     SkillHitCount = 4;
+    UltHitCount = 2;
+
+    Additional2MultiplierForBasic = 0.80f;
+    Additional2MultiplierForSkill = 1.20f;
+
+    Additional3EffectHitLimit = 40.0f;
+    Additional3AtkBoost = 0.20f;
+    Additional3MaxStack = 4;
+    Additional3OverFlowStep = 10.0f;
+
+    ultBaseHitRate = 50.0f;
+    ultWeightlessRateByAttack = 0.04f;
+    additional1DmgBoost = 0.10f;
+    additional1MaxStack = 10;
 
 }
 
@@ -72,6 +89,18 @@ float Welt::UltTrajectoryTable() const
     return table[UltTrajectory - 1];
 }
 
+float Welt::UltActionPointDownTrajectoryTable() const 
+{
+    // 6%, 6.6%, 7.2%, 7.8%, 8.4%, 9%, 9.8%, 10.5%, 11.3%, 12%, 12.6%, 13.2%
+    const float table[] = 
+    { 
+        0.06f, 0.066f, 0.072f, 0.078f, 0.084f, 0.09f, 
+        0.098f, 0.105f, 0.113f, 0.12f, 0.126f, 0.132f
+    };
+    return table[UltTrajectory - 1];
+}
+
+/*
 float Welt::UltSpdDownTrajectoryTable() const 
 {
     const float table[] = 
@@ -82,14 +111,15 @@ float Welt::UltSpdDownTrajectoryTable() const
     };
     return table[UltTrajectory - 1];
 }
+*/
 
 float Welt::GiftTrajectoryTable() const 
 {
-    // 40%, 44%, 48%, 52%, 56%, 60%, 65%, 70%, 75%, 80%, 84%, 88%
+    // 50%, 55%, 60%, 65%, 70%, 75%, 81.3%, 87.5%, 93.8%, 100%, 105%, 110%
     const float table[] = 
     { 
-        0.30f, 0.33f, 0.36f, 0.39f, 0.42f, 0.45f, 
-        0.4875f, 0.525f, 0.5625f, 0.60f, 0.63f, 0.66f
+        0.50f, 0.55f, 0.60f, 0.65f, 0.70f, 0.75f, 
+        0.813f, 0.875f, 0.938f, 1.00f, 1.05f, 1.10f
  
     };
     return table[GiftTrajectory - 1];
@@ -97,13 +127,362 @@ float Welt::GiftTrajectoryTable() const
 
 void Welt::applySkillSpdDownDebuff(Enemy& target, BattleContext& ctx)
 {
-   //内容は明日
+    BuffEntry buff;
+    buff.sourceId = id; // アタッカーのIDを設定
+    buff.uniqueId = -1;
+    buff.either = DEBUFF;
+    buff.buffId = DEBUFFID_WELT_SKILL_SPD_DOWN;
+    buff.type = DEBUFF_SPD_DOWN; // ウルトの行動遅延デバフのタイプを設定
+    buff.isChar = true;
+    buff.isSkill = true;
+    buff.isSustain = false;
+    buff.value = 0.10f;
+    buff.duration = 2; // ウルトの行動遅延のターン数を設定
+    target.removeBuffByBuffId(DEBUFFID_WELT_SKILL_SPD_DOWN);
+    target.addBuff(buff);
+}
+
+void Welt::applyImprisonedDebuff(Enemy& target, BattleContext& ctx)
+{
+    BuffEntry buff;
+    buff.sourceId = id; // アタッカーのIDを設定
+    buff.uniqueId = -1;
+    buff.either = DEBUFF;
+    buff.buffId = DEBUFFID_WELT_IMPRISONED;
+    buff.type = DEBUFF_IMPRISMONMENT;
+    buff.isChar = true;
+    buff.isSkill = false;
+    buff.isSustain = false;
+    buff.value = 0;
+    buff.duration = 1; // 封印のターン数を設定
+    target.removeBuffByBuffId(DEBUFFID_WELT_IMPRISONED);
+    target.addBuff(buff);
+}
+
+void Welt::applyUltSpdDownDebuff(Enemy& target, BattleContext& ctx)
+{
+    BuffEntry buff;
+    buff.sourceId = id; // アタッカーのIDを設定
+    buff.uniqueId = -1;
+    buff.either = DEBUFF;
+    buff.buffId = DEBUFFID_WELT_ULT_SPD_DOWN;
+    buff.type = DEBUFF_SPD_DOWN; // ウルトの行動遅延デバフのタイプを設定
+    buff.isChar = true;
+    buff.isSkill = true;
+    buff.isSustain = false;
+    buff.value = 0.10f;
+    buff.duration = 1; // ウルトの行動遅延のターン数を設定
+    target.removeBuffByBuffId(DEBUFFID_WELT_ULT_SPD_DOWN);
+    target.addBuff(buff);
+}
+
+void Welt::applyUltActionPointDebuff(Enemy& target, BattleContext& ctx)
+{
+    ActionPoints& ap = ctx.getActionPoints();
+    TurnUnit* unit = ap.getSearchUnit(&target);
+    if(unit)
+    {
+        ap.ActionPoints_minus_percent(unit, UltActionPointDownTrajectoryTable());
+    }
+}
+
+void Welt::applyUltWeightlessDebuff(Enemy& target, BattleContext& ctx)
+{
+    BuffEntry buff;
+    buff.sourceId = id; // アタッカーのIDを設定
+    buff.uniqueId = -1;
+    buff.either = DEBUFF;
+    buff.buffId = DEBUFFID_WELT_ULT_WEIGHTLESS;
+    buff.type = BUFF_DEBUFF_MAX; // ウルトの無重力デバフのタイプを設定
+    buff.isChar = true;
+    buff.isSkill = true;
+    buff.isSustain = false;
+    buff.value = 0;
+    buff.duration = 2; // ウルトの無重力のターン数を設定
+    buff.ableCount = 8;
+    target.removeBuffByBuffId(DEBUFFID_WELT_ULT_WEIGHTLESS);
+    target.addBuff(buff);
+}
+
+void Welt::onUltWeightlessDebuff(Enemy& target, BattleContext& ctx)
+{
+    ActionPoints& ap = ctx.getActionPoints();
+    TurnUnit* unit = ap.getSearchUnit(&target);
+    if(unit)
+    {
+        ap.ActionPoints_minus_percent(unit, ultWeightlessRateByAttack);
+    }
+
+}
+void Welt::applyGiftWeightlessSpdDownDebuff(Enemy& target, BattleContext& ctx)
+{
+    BuffEntry buff;
+    buff.sourceId = id; // アタッカーのIDを設定
+    buff.uniqueId = -1;
+    buff.either = DEBUFF;
+    buff.buffId = DEBUFFID_WELT_GIFT_WEIGHTLESS_SPD_DOWN;
+    buff.type = DEBUFF_SPD_DOWN; // ウルトの無重力行動遅延デバフのタイプを設定
+    buff.isChar = true;
+    buff.isSkill = true;
+    buff.isSustain = false;
+    buff.value = 0.05f;
+    buff.duration = 2; // ウルトの無重力行動遅延のターン数を設定
+    target.removeBuffByBuffId(DEBUFFID_WELT_GIFT_WEIGHTLESS_SPD_DOWN);
+    target.addBuff(buff);
+}
+
+void Welt::applyGiftWeightlessDefDownDebuff(Enemy& target, BattleContext& ctx)
+{
+    BuffEntry buff;
+    buff.sourceId = id; // アタッカーのIDを設定
+    buff.uniqueId = -1;
+    buff.either = DEBUFF;
+    buff.buffId = DEBUFFID_WELT_GIFT_WEIGHTLESS_DEF_DOWN;
+    buff.type = DEBUFF_DEF_DOWN; // ウルトの無重力防御低下デバフのタイプを設定
+    buff.isChar = true;
+    buff.isSkill = true;
+    buff.isSustain = false;
+    buff.value = 0.40f;
+    buff.duration = 2; // ウルトの無重力防御低下のターン数を設定
+    target.removeBuffByBuffId(DEBUFFID_WELT_GIFT_WEIGHTLESS_DEF_DOWN);
+    target.addBuff(buff);
+}
+
+float Welt::applyGiftWeightlessAdditionalDmg_calc(Enemy& target, BattleContext& ctx, float currentDmg)
+{
+    Damage d;
+    float dmg_total = 0.0f;
+
+    if(!target.isTargetable())
+    {
+        //ロブに追加
+        BattleLog::addDamage(
+            this->name, target.name, static_cast<int>(dmg_total + currentDmg), false,
+            target.status.MaxHp, target.status.CurrentHp,
+            target.status.MaxToughness, target.status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            "additional_total"
+        );
+        return dmg_total;
+    }
+    else
+    {
+
+        // 乱数生成 of 初期化
+        float roll = RandomGen::getRandomFloat();
+        bool isCrit = false;
+
+        if(roll < status.CritRate)
+        {
+            isCrit = true;    
+        }
+        // ダメージ計算
+        float dmg = d.Damage_calc
+        (
+            d.BaseDmg_calc(status.RealAtk, GiftTrajectoryTable(), 0),
+            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
+            d.DamageCoefficient_calc(status.Imaginary_DMG_Boost, 0.0f),
+            d.WeakMultiplier(status.Weaken),
+            d.DamageCalc_defMultiplier(target.status.Level,
+            status.Level,  target.status.Def, 0.0f, status.def_Ignore),
+            d.AttributeRes_calc(target.status.Imaginary_RES, status.Imaginary_RES_PEN),
+            d.DMGTaken_calc(status.Imaginary_DMG_Taken, 0.0f),
+            d.DMG_Mitigation_Multiplier(buffs),
+            d.BreakMulti_calc(target.status.Toughness),
+            &target.getStatus()
+        );
+        dmg_total += dmg;
+        // ログに追加
+        BattleLog::addDamage(
+            this->name, target.name, static_cast<int>(dmg_total), isCrit,
+            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total + currentDmg)),
+            target.status.MaxToughness, target.status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            "additional_total"
+        );
+        return dmg_total;
+    }
+}
+
+
+void Welt::applyAdditional1(std::vector<Enemy*>& target, Character& character, BattleContext& ctx)
+{
+
+    for(auto& enemy : target)
+    {
+        if(enemy->isBuffActive(DEBUFFID_WELT_ULT_WEIGHTLESS))
+        {    
+            // 追加能力1の処理をここに実装
+            if(!character.isBuffActive(BUFFID_WELT_ADDITIONAL1))
+            {
+                BuffEntry buff;
+                buff.sourceId = id; // アタッカーのIDを設定
+                buff.uniqueId = -1;
+                buff.either = BUFF;
+                buff.buffId = BUFFID_WELT_ADDITIONAL1;
+                buff.type = BUFF_DMG_ALL_UP; // 追加能力1のタイプを設定
+                buff.isChar = true;
+                buff.isSkill = true;
+                buff.isSustain = false;
+                buff.value = additional1DmgBoost * buff.stack;
+                buff.duration = 2; // 追加能力1のターン数を設定
+                buff.stack = 1;
+                character.addBuff(buff);
+            }
+            else 
+            {
+                for(auto& buff : character.buffs)
+                {
+                    if(buff.buffId == BUFFID_WELT_ADDITIONAL1)
+                    {
+                        removeBuffEffect(buff);
+                        buff.stack += 1;
+                        buff.duration = 2;
+                        if(buff.stack <= additional1MaxStack) buff.value = additional1DmgBoost * buff.stack;
+                        applyBuffEffect(buff);
+                    }
+                }
+            }
+            targetEnemies.clear();
+            return;
+        }
+    }
+}
+
+void Welt::applyAdditional1GainEp(BattleContext& ctx)
+{
+    gainEP(30.0f);
+}
+
+float Welt::applyAdditional2AdditionalDmg(Enemy& target, BattleContext& ctx, std::string trajectoryType, float currentDmg)
+{
+    Damage d;
+    float dmg_total = 0.0f;
+    float Additional2Trajectory = 0.0f;
+
+    if(trajectoryType == "basic")
+    {
+        Additional2Trajectory = BasicTrajectoryTable() * Additional2MultiplierForBasic;
+    }
+    else if(trajectoryType == "skill")
+    {
+        Additional2Trajectory = SkillTrajectoryTable() * Additional2MultiplierForSkill;
+    }
+
+
+    if(!target.isTargetable())
+    {
+        //ロブに追加
+        BattleLog::addDamage(
+            this->name, target.name, static_cast<int>(dmg_total + currentDmg), false,
+            target.status.MaxHp, target.status.CurrentHp,
+            target.status.MaxToughness, target.status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            "additional_total"
+        );
+        return dmg_total;
+    }
+    else
+    {
+        // 乱数生成 of 初期化
+        float roll = RandomGen::getRandomFloat();
+        bool isCrit = false;
+
+        if(roll < status.CritRate)
+        {
+            isCrit = true;    
+        }
+        // ダメージ計算
+        float dmg = d.Damage_calc
+        (
+            d.BaseDmg_calc(status.RealAtk, Additional2Trajectory, 0),
+            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
+            d.DamageCoefficient_calc(status.Imaginary_DMG_Boost, 0.0f),
+            d.WeakMultiplier(status.Weaken),
+            d.DamageCalc_defMultiplier(target.status.Level,
+            status.Level,  target.status.Def, 0.0f, status.def_Ignore),
+            d.AttributeRes_calc(target.status.Imaginary_RES, status.Imaginary_RES_PEN),
+            d.DMGTaken_calc(status.Imaginary_DMG_Taken, 0.0f),
+            d.DMG_Mitigation_Multiplier(buffs),
+            d.BreakMulti_calc(target.status.Toughness),
+            &target.getStatus()
+        );
+        dmg_total += dmg;
+
+        // ログに追加
+        BattleLog::addDamage(
+            this->name, target.name, static_cast<int>(dmg_total), isCrit,
+            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total + currentDmg)),
+            target.status.MaxToughness, target.status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            "additional_total"
+        );
+        return dmg_total;
+    }
+}
+
+void Welt::applyAdditional3(BattleContext& ctx)
+{
+    if(status.EffectHit >= Additional3EffectHitLimit)
+    {
+        float changeEffectHitToAtk = status.EffectHit - Additional3EffectHitLimit;
+        applyAdditional3Effect(changeEffectHitToAtk, ctx);
+    }
+}
+
+void Welt::applyAdditional3Effect(float changeEffectHitToAtk, BattleContext& ctx)
+{
+    //ADDITIONAL3が適用されていなければ
+    if(!isBuffActive(BUFFID_WELT_ADDITIONAL3) && changeEffectHitToAtk >= Additional3OverFlowStep)
+    {
+        int buffStack = changeEffectHitToAtk / Additional3OverFlowStep;
+        if(buffStack > Additional3MaxStack) buffStack = Additional3MaxStack;
+
+        BuffEntry buff;
+        buff.sourceId = id; 
+        buff.uniqueId = -1;
+        buff.either = BUFF;
+        buff.buffId = BUFFID_WELT_ADDITIONAL3;
+        buff.type = BUFF_ATK_UP;
+        buff.isChar = true;
+        buff.isSkill = true;
+        buff.isSustain = false;
+        buff.value = Additional3AtkBoost * buffStack;
+        buff.duration = -1; 
+        buff.stack = buffStack;
+        buff.durationType = DURATION_TYPE_FOREVER;
+        addBuff(buff);
+    }
+    else
+    {
+        BuffEntry& buff = getBuff(BUFFID_WELT_ADDITIONAL3);
+        removeBuffEffect(buff);
+        int buffStack = changeEffectHitToAtk / Additional3OverFlowStep;
+        if(buffStack <= 0)
+        {
+            removeBuffByBuffId(BUFFID_WELT_ADDITIONAL3);
+        }
+        else
+        {
+            if(buffStack > Additional3MaxStack) buffStack = Additional3MaxStack;
+            buff.value = Additional3AtkBoost * buffStack;
+            buff.stack = buffStack;
+            applyBuffEffect(buff);
+        }
+    }
+}
+
+void Welt::applyAdditional3GainEp(Enemy& target, BattleContext& ctx)
+{
+    gainEP(5.0f); // 追加能力3のEP獲得処理
 }
 
 void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
+    float dmg_total = 0.0f;
+    targetEnemies.push_back(&target);
 
     //遺物の処理
     //光円錐の処理
@@ -115,7 +494,6 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     Damage d;
     printf("[%s] 通常攻撃\n", name.c_str());
 
-    float dmg_total = 0.0f;
 
     if(!target.isTargetable())
     {
@@ -128,6 +506,12 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             status.MaxEP, status.CurrentEP,
             "basic_total"
         );
+        //付加ダメージの処理
+        dmg_total += applyAdditional2AdditionalDmg(target, ctx, "basic", dmg_total);
+        if(target.isDebuffActive(DEBUFF_SPD_DOWN))
+        {
+            dmg_total += applyGiftWeightlessAdditionalDmg_calc(target, ctx, dmg_total);
+        }
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), ELEMENT_IMAGINARY, this->id,  "basic_total", ctx);
     }
@@ -136,9 +520,8 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         float basicTrajectry = 0.0f;
         basicTrajectry = BasicTrajectoryTable();
 
-        // 乱数生成の初期化
-        srand((unsigned int) time(NULL));
-        float roll = (float)rand()/(float)RAND_MAX;
+        // 乱数生成 of 初期化
+        float roll = RandomGen::getRandomFloat();
         bool isCrit = false;
 
         if(roll < status.CritRate)
@@ -179,6 +562,12 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             status.MaxEP, status.CurrentEP,
             "basic_total"
         );
+        //付加ダメージの処理
+        dmg_total += applyAdditional2AdditionalDmg(target, ctx, "basic", dmg_total);
+        if(target.isDebuffActive(DEBUFF_SPD_DOWN))
+        {
+            dmg_total += applyGiftWeightlessAdditionalDmg_calc(target, ctx, dmg_total);
+        }
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), ELEMENT_IMAGINARY, this->id,  "basic_total", ctx);
     }
@@ -191,15 +580,15 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         {
             if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx);
             if(!target.isAlive())                       party[i]->lightCone->onKill(party[i], ctx);
-
-           
         }
     }
     if(isSamePath) lightCone->onBasicAttack(this, ctx);
 
     //キャラの処理
-
-     //弱点撃破していたらfirstToughnessをリセット
+    //この先固定の処理
+checkTargetableForEnemies(targetEnemies, ctx);
+    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
+    //弱点撃破していたらfirstToughnessをリセット
     if(target.isFirstToughnessBreak())
     {
         target.resetFirstToughness();
@@ -214,6 +603,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
     float dmg = 0.0f;
     float skillTrajectry = 0.0f;
     skillTrajectry = SkillTrajectoryTable();
+    targetEnemies.push_back(&target);
 
     //遺物の処理
     //光円錐の処理
@@ -224,7 +614,6 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
 
     Damage d;
     printf("[%s] スキル\n", name.c_str());
-
 
 
     if(!target.isTargetable())
@@ -238,14 +627,19 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
             status.MaxEP, status.CurrentEP,
             "skill_total"
         );
+        //付加ダメージの処理
+        dmg_total += applyAdditional2AdditionalDmg(target, ctx, "skill", dmg_total);
+        if(target.isDebuffActive(DEBUFF_SPD_DOWN))
+        {
+            dmg_total += applyGiftWeightlessAdditionalDmg_calc(target, ctx, dmg_total);
+        }
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), ELEMENT_IMAGINARY, this->id, "skill_total", ctx);
     }
     else
     {
         // 乱数生成の初期化
-        srand((unsigned int) time(NULL));
-        float roll = (float)rand()/(float)RAND_MAX;
+        float roll = RandomGen::getRandomFloat();
         bool isCrit = false;
 
         if(roll < status.CritRate)
@@ -286,6 +680,12 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
             status.MaxEP, status.CurrentEP,
             "skill_total"
         );
+        //付加ダメージの処理
+        dmg_total += applyAdditional2AdditionalDmg(target, ctx, "skill", dmg_total);
+        if(target.isDebuffActive(DEBUFF_SPD_DOWN))
+        {
+            dmg_total += applyGiftWeightlessAdditionalDmg_calc(target, ctx, dmg_total);
+        }
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), ELEMENT_IMAGINARY, this->id, "skill_total", ctx); 
     }
@@ -301,17 +701,22 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
         }
     }
     //キャラの処理
-    applySkillSpdDownDebuff(target, ctx);
-    
+    float roll = RandomGen::getRandomFloat();
+    bool isDebuffHit = (roll < d.DebuffHitRate_calc(SkillSpdDownTrajectoryTable(), status.EffectHit, target.status.EffectRes, 0.0f));
+    if(isDebuffHit)
+    {
+        applySkillSpdDownDebuff(target, ctx);
+    }
+
 
     for(int i = 0; i < SkillHitCount; i++)
     {
         float dmg_personal = 0.0f;
 
         // 乱数生成の初期化
-        srand((unsigned int) time(NULL));
-        int idx = rand() % enemies.size();
+        int idx = RandomGen::getRandomInt(0, enemies.size() - 1);
         Enemy* randomTarget = enemies[idx];
+        targetEnemies.push_back(randomTarget);
 
         if(!randomTarget->isTargetable())
         {
@@ -324,14 +729,26 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
                 status.MaxEP, status.CurrentEP,
                 "skill_total"
             );
+
+            //靭性削り
+            if(!randomTarget->isToughnessBreak())
+            {
+                randomTarget->reduceToughness(10.0f, ELEMENT_IMAGINARY, id);
+            }
+
+            //付加ダメージの処理
+            dmg_personal += applyAdditional2AdditionalDmg(*randomTarget, ctx, "skill", dmg_personal);
+            if(randomTarget->isDebuffActive(DEBUFF_SPD_DOWN))
+            {
+                dmg_personal += applyGiftWeightlessAdditionalDmg_calc(*randomTarget, ctx, dmg_personal);
+            }
             //ダメージを与える
             randomTarget->takeDamage(static_cast<int>(dmg_personal), ELEMENT_IMAGINARY, this->id, "skill_total", ctx);
         }
         else
         {
             // 乱数生成の初期化
-            srand((unsigned int) time(NULL));
-            float roll = (float)rand()/(float)RAND_MAX;
+            float roll = RandomGen::getRandomFloat();
             bool isCrit = false;
 
             if(roll < status.CritRate)
@@ -366,6 +783,12 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
                 status.MaxEP, status.CurrentEP,
                 "skill_total"
             );
+            //付加ダメージの処理
+            dmg_personal += applyAdditional2AdditionalDmg(*randomTarget, ctx, "skill", dmg_personal);
+            if(randomTarget->isDebuffActive(DEBUFF_SPD_DOWN))
+            {
+                dmg_personal += applyGiftWeightlessAdditionalDmg_calc(*randomTarget, ctx, dmg_personal);
+            }
             //ダメージを与える
             randomTarget->takeDamage(static_cast<int>(dmg_personal), ELEMENT_IMAGINARY, this->id, "skill_total", ctx);
         }
@@ -381,8 +804,13 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
                 if(!randomTarget->isAlive())                       party[i]->lightCone->onKill(party[i], ctx);
             }
         }
-        //キャラの処理  
-        applySkillSpdDownDebuff(target, ctx);
+        //キャラの処理 
+        float roll = RandomGen::getRandomFloat();
+        bool isDebuffHit = (roll < d.DebuffHitRate_calc(SkillSpdDownTrajectoryTable(), status.EffectHit, randomTarget->status.EffectRes, 0.0f));
+        if(isDebuffHit)
+        {
+            applySkillSpdDownDebuff(*randomTarget, ctx);
+        } 
     }
 
     //すべての敵の攻撃が終了した
@@ -390,6 +818,9 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     if(isSamePath) lightCone->onSkill(this, ctx);
     //キャラの処理
+    //この先固定の処理
+checkTargetableForEnemies(targetEnemies, ctx);
+    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //弱点撃破していたらfirstToughnessをリセット
     for(auto& e : enemies)
@@ -401,3 +832,213 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
     }
 
 }
+
+void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();;
+    float dmg_total = 0.0f;
+    float dmg = 0.0f;
+    float ultTrajectry = 0.0f;
+
+
+    //遺物の処理
+    //光円錐の処理
+    if(isSamePath) lightCone->onUltimate(this, ctx);
+    //キャラの処理
+    //EPの消費と追加
+    consumeEP();
+    gainEP(5.0f);
+    applyAdditional3GainEp(target, ctx);
+    
+
+    Damage d;
+    printf("[%s] 必殺技\n", name.c_str());
+
+    for(auto& enemy : enemies)
+    {
+        float dmg_personal = 0.0f;
+        targetEnemies.push_back(enemy);
+        if(!enemy->isTargetable())
+        {
+             //ログに記録
+            BattleLog::addDamage
+            (
+                this->name, enemy->name, static_cast<int>(dmg_personal), false,
+                enemy->status.MaxHp, enemy->status.CurrentHp,
+                enemy->status.MaxToughness, enemy->status.Toughness,
+                status.MaxEP, status.CurrentEP,
+                "ult_total"
+            );
+            //付加ダメージの処理
+            if(enemy->isDebuffActive(DEBUFF_SPD_DOWN))
+            {
+                dmg_personal += applyGiftWeightlessAdditionalDmg_calc(*enemy, ctx, dmg_personal);
+            }
+            //ダメージを与える
+            enemy->takeDamage(static_cast<int>(dmg_personal), ELEMENT_IMAGINARY, this->id, "ult_total", ctx);
+        }
+        else
+        {
+            for(int i = 0; i < UltHitCount; ++i)
+            {
+                switch(UltHitCount)
+                {
+                    case 0: {ultTrajectry = UltTrajectoryTable() * 0.10f;  printf("UltTrajectory0%.3f\n", ultTrajectry); break;}
+                    case 1: {ultTrajectry = UltTrajectoryTable() * 0.90f;  printf("UltTrajectory1%.3f\n", ultTrajectry); break;}
+                    default: break;
+                }
+                //乱数生成の初期化
+                float roll = RandomGen::getRandomFloat();
+                bool isCrit = (roll < status.CritRate);
+
+                // ダメージ計算
+                dmg = d.Damage_calc
+                (
+                    d.BaseDmg_calc(status.RealAtk, ultTrajectry, 0),
+                    d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
+                    d.DamageCoefficient_calc(status.Imaginary_DMG_Boost, status.Ult_DMG_Boost),
+                    d.WeakMultiplier(status.Weaken),
+                    d.DamageCalc_defMultiplier(enemy->status.Level,
+                    status.Level,  enemy->status.Def, 0.0f, status.def_Ignore),
+                    d.AttributeRes_calc(enemy->status.Imaginary_RES, status.Imaginary_RES_PEN),
+                    d.DMGTaken_calc(status.Imaginary_DMG_Taken, status.Ult_DMG_Taken),
+                    d.DMG_Mitigation_Multiplier(buffs),
+                    d.BreakMulti_calc(enemy->status.Toughness),
+                    &enemy->getStatus()
+                );
+                dmg_personal += dmg;
+
+                //ログに記録
+                BattleLog::addDamage
+                (
+                    this->name, enemy->name, static_cast<int>(dmg), false,
+                    enemy->status.MaxHp, math.sub(enemy->status.CurrentHp, static_cast<int>(dmg)),
+                    enemy->status.MaxToughness, enemy->status.Toughness,
+                    status.MaxEP, status.CurrentEP,
+                    "ult_hit"
+                );             
+            }
+
+            //ログに記録
+            BattleLog::addDamage
+            (
+                this->name, enemy->name, static_cast<int>(dmg_personal), false,
+                enemy->status.MaxHp, math.sub(enemy->status.CurrentHp, static_cast<int>(dmg_personal)),
+                enemy->status.MaxToughness, enemy->status.Toughness,
+                status.MaxEP, status.CurrentEP,
+                "ult_total"
+            );
+            //付加ダメージの処理
+            if(enemy->isDebuffActive(DEBUFF_SPD_DOWN))
+            {
+                dmg_personal += applyGiftWeightlessAdditionalDmg_calc(*enemy, ctx, dmg_personal);
+            }
+            //ダメージを与える
+            enemy->takeDamage(static_cast<int>(dmg_personal), ELEMENT_IMAGINARY, this->id, "ult_total", ctx);
+            
+            dmg_total += dmg_personal;
+            //敵1体に対しての処理
+            //遺物の処理
+            //光遺物の処理
+            for(int i = 0; i < party.size(); i++)
+            {
+                if(party[i]->isSamePath)
+                {
+                    if(enemy->isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx);
+                    if(!enemy->isAlive())                       party[i]->lightCone->onKill(party[i], ctx);
+                }
+            }
+            //キャラの処理
+            
+            float roll = RandomGen::getRandomFloat();
+            bool isDebuffHit = (roll < d.DebuffHitRate_calc(ultBaseHitRate, status.EffectHit, enemy->status.EffectRes, 0.0f));
+
+            if(isDebuffHit)
+            {
+                // デバフが命中した場合の処理をここに記述
+                applyImprisonedDebuff(*enemy, ctx);
+                applyUltSpdDownDebuff(*enemy, ctx);
+                applyUltActionPointDebuff(*enemy, ctx);
+            }
+        }
+    }
+
+    //すべての敵の処理が終了した
+    //遺物の処理
+    //光遺物の処理
+    if(isSamePath) lightCone->onUltimate(this, ctx);
+    //キャラの処理
+    //この先固定の処理
+checkTargetableForEnemies(targetEnemies, ctx);
+    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
+
+    //弱点撃破していたらfirstToughnessをリセット
+    for(auto& e : enemies)
+    {
+        if(e->isFirstToughnessBreak())
+        {
+            e->resetFirstToughness();
+        }
+    }
+    
+}
+
+void Welt::onBattleStart(BattleContext& ctx)
+{
+    applyAdditional1GainEp(ctx);
+}
+
+void Welt::onTurnStart(BattleContext& ctx)
+{
+    applyAdditional3(ctx);
+}
+
+void Welt::useSkillToCharacter(Character& target, BattleContext& ctx, int select)
+{
+}
+
+void Welt::useUltimateToCharacter(Character& target, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onAlive(BattleContext& ctx)
+{
+}
+
+void Welt::onDead(BattleContext& ctx)
+{
+}
+
+void Welt::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Welt::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
+{
+    //遺物の処理
+    //光円錐の処理
+    //キャラの処理
+    if(dmg < 0) dmg = 0;
+
+    status.CurrentHp -= dmg;
+    Status_ClampHp(&status);
+    if(!isAlive())
+    {
+        onDead(ctx);
+        applyBuffsByDeath(*this, ctx);
+    }
+
+    printf("[%s] %dダメージ -> %d/%d\n",
+    name.c_str(), dmg, 
+    status.CurrentHp, status.MaxHp);
+    //キャラの処理
+    //光円錐の処理
+    //遺物の処理
+}
+
+

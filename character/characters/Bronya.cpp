@@ -135,8 +135,9 @@ void Bronya::applySkillBuff(Character& target, BattleContext& ctx)
     buff.either = BUFF;
     buff.buffId = BUFFID_BRONYA_SKILL_DMG_ALL_UP; 
     buff.type = BUFF_ELEMENT_DMG_ALL_UP;
-    buff.IsChar = true;
-    buff.IsSkill = true;
+    buff.isChar = true;
+    buff.isSkill = true;
+    buff.isSustain = false;
     buff.value = SkillTrajectoryTable(); 
     buff.duration = 1; 
     buff.stack = -1; 
@@ -157,8 +158,9 @@ void Bronya::applyUltAttackBoostBuff(Character& target, BattleContext& ctx)
     buff.either = BUFF;
     buff.buffId = BUFFID_BRONYA_ULT_ATTACK_UP;
     buff.type = BUFF_ATK_UP;
-    buff.IsChar = true;
-    buff.IsSkill = true;
+    buff.isChar = true;
+    buff.isSkill = true;
+    buff.isSustain = false;
     buff.value = UltAtttackBoostTrajectoryTable();
     buff.duration = 2; 
     buff.stack = -1; 
@@ -179,8 +181,9 @@ void Bronya::applyUltCritDamageBuff(Character& target, BattleContext& ctx)
     buff.either = BUFF;
     buff.buffId = BUFFID_BRONYA_ULT_CRIT_DMG_UP;
     buff.type = BUFF_CRIT_DMG_UP;
-    buff.IsChar = true;
-    buff.IsSkill = true;
+    buff.isChar = true;
+    buff.isSkill = true;
+    buff.isSustain = false;
     buff.value = UltCritDmgTrajectoryTable() * status.CritDmg + UltConstantCritDmgTrajectoryTable();
     buff.duration = 2; 
     buff.stack = -1; 
@@ -205,8 +208,9 @@ void Bronya::applyBronyaAdditional1(Character& target, BattleContext& ctx)
     buff.either = BUFF;
     buff.buffId = BUFFID_BRONYA_ADDITIONAL1;
     buff.type = BUFF_ELEMENT_DMG_ALL_UP;
-    buff.IsChar = true;
-    buff.IsSkill = true;
+    buff.isChar = true;
+    buff.isSkill = true;
+    buff.isSustain = false;
     buff.value = 0.10f;
     buff.duration = -1; 
     buff.stack = -1; 
@@ -236,8 +240,9 @@ void Bronya::applyBronyaAdditional3(Character& target, BattleContext& ctx)
     buff.either = BUFF;
     buff.buffId = BUFFID_BRONYA_ADDITIONAL3;
     buff.type = BUFF_DEF_UP;
-    buff.IsChar = true;
-    buff.IsSkill = true;
+    buff.isChar = true;
+    buff.isSkill = true;
+    buff.isSustain = false;
     buff.value = 0.20f;
     buff.duration = 2; 
     buff.stack = -1; 
@@ -255,14 +260,17 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     std::vector<Character*>& party = ctx.getParty();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
+    targetEnemies.push_back(&target);
 
     //遺物の処理
     //光円錐の処理
     if(isSamePath) lightCone->onBasicAttack(this, ctx);
     //キャラの処理
-    Damage d;
     //EPの追加
     gainEP(20.0f);
+
+    printf("[%s]通常攻撃\n", name.c_str());
+    Damage d;
 
     if(!target.isTargetable())
     {
@@ -282,11 +290,10 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     else
     {
         //乱数の初期化と会心判定
-        srand((unsigned int)time(NULL));
-        float roll = (float)rand() / (float)RAND_MAX;
+        float roll = RandomGen::getRandomFloat();
         bool isCrit = false;
 
-        if(roll < applyBronyaAdditional2())
+        if(roll < status.CritRate)
         {
             isCrit = true;    
         }
@@ -308,10 +315,15 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         );
         dmg_total += dmg;
 
+        if(!target.isToughnessBreak())
+        {
+            target.reduceToughness(10.0f, ELEMENT_WIND, id);
+        }
+
         //ログに記録
         BattleLog::addDamage
         (
-            this->name, target.name, static_cast<int>(dmg), isCrit,
+            this->name, target.name, static_cast<int>(dmg_total), isCrit,
             target.status.MaxHp,  math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
             target.status.MaxToughness, target.status.Toughness, 
             status.MaxEP, status.CurrentEP, 
@@ -331,11 +343,13 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             
         }
     }
-    //このキャラの光円錐の処理
     if(isSamePath) lightCone->onBasicAttack(this, ctx);
 
     //キャラの処理
 
+    //この先固定の処理
+    checkTargetableForEnemies(targetEnemies, ctx);
+    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //弱点撃破していたらfirstToughnessをリセット
     if(target.isFirstToughnessBreak())
     {
@@ -437,4 +451,45 @@ void Bronya::onDead(BattleContext& ctx)
     {
         c->removeBuffByBuffId(BUFFID_BRONYA_ADDITIONAL1);
     }
+}
+
+void Bronya::useSkill(Enemy& target, BattleContext& ctx, int select)
+{
+
+}
+
+void Bronya::useUltimate(Enemy& target, BattleContext& ctx, int select)
+{
+
+}
+
+void Bronya::onTurnStart(BattleContext& ctx)
+{
+
+}
+void Bronya::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
+{
+
+}
+
+void Bronya::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
+{
+    if(dmg < 0) dmg = 0;
+
+    status.CurrentHp -= dmg;
+    Status_ClampHp(&status);
+
+    if(!isAlive())
+    {
+        onDead(ctx);
+        applyBuffsByDeath(*this, ctx);
+    }
+
+    printf("[%s] %dダメージ -> %d/%d\n",
+    name.c_str(), dmg,
+    status.CurrentHp, status.MaxHp);
 }

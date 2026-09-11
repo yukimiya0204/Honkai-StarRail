@@ -40,6 +40,8 @@ public:
     //=======ダメージ・回復=======
     virtual void    takeDamage(int dmg, Element attackElem, int id,
                      std::string type, BattleContext& ctx);
+    void onTakeDamage(BattleContext& ctx);//各キャラクターから与えられたデバフIdに応じた処理を行う
+    
     void        takeDebuff(int dmg, Element element);
     bool        isAlive()  const;
 
@@ -52,10 +54,13 @@ public:
 
     //==============行動==============
     virtual void act(BattleContext& ctx) {};
+    void onTurnStartToResetStack(BattleContext& ctx);// ターン開始時にスタックをリセットする処理
+    void onTurnStartToCheckBuffs(BattleContext& ctx); // ターン開始時にバフをチェックする処理
     void onAttack(Character& target, BattleContext& ctx, int select);
     virtual void followUp(Character& target, BattleContext& ctx, int select) {};
     virtual void IfKilledEnemy(BattleContext& ctx) {};
-    virtual bool isTargetable() const {return isTakenDamage;} // ターゲット可能かどうかを返す
+    virtual void checkTargetable(BattleContext& ctx) {};
+    bool isTargetable() const {return canBeTakenDamage;} // ターゲット可能かどうかを返す
     //=============バフ・デバフ処理==========
     void addBuff(BuffEntry buff);
     void addSustainDebuff(BuffType debuff, int id, int duration);
@@ -68,6 +73,13 @@ public:
     bool isFrozen() const;
     bool isImprisoned() const;
     void tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff);
+    //====バフ・デバフの有効判定====
+    bool isBuffActive(BuffId buffid) const;
+    bool isDebuffActive(BuffType debuff) const;
+    bool hasBuffStack(BuffId buffid) const;
+    bool searchBuffToCharacter(BuffId buffid, const Enemy& enemy) const;
+    BuffEntry& getBuff(BuffId buffid);
+    BuffEntry* searchBuff(BuffId buffid, Enemy* target);
     //=============デバック==================
     void        printStatus() const;
 
@@ -75,6 +87,6 @@ protected:
         //靭性破壊フラグ
     bool        toughnessBreak;
     bool        firstToughnessBreak;
-    bool        isTakenDamage;
+    bool        canBeTakenDamage;
     int         countId;
 };

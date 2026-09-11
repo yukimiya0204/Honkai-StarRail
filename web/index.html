@@ -686,13 +686,16 @@ let isLightconeSelectionOpen = false;
 let isEnemySelectionOpen = false;
 
 //======画像の差し込み=====
-const CHARS  = ["Himeko", "Seele", "Clara", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a"];//ゲームで使えるキャラクター
+const CHARS  = ["Himeko", "Seele", "Clara", "Bronya", "Welt", "Bailu", "a", "a", "a", "a", "a", "a", "a"];//ゲームで使えるキャラクター
 const ENEMIES = ["AutomatonBeetle", "AutomatonSpider", "AutomatonHound", "SilvermaneSoldier",
  "SilvermaneGunner", "SilvermaneCannoneer", "Test"];//ゲームで使える敵
 const CHARACTER_IMAGES = {
     Himeko: "images/characterimages/himeko.png",
     Seele: "images/characterimages/seele.png",
-    Clara: "images/characterimages/clara.png"
+    Clara: "images/characterimages/clara.png",
+    Bronya: "images/characterimages/bronya.png",
+    Welt:   "images/characterimages/welt.png",
+    Bailu:  "images/characterimages/bailu.png"
 };
 const ENEMY_IMAGES = {
     AutomatonBeetle: "images/enemyimages/automaton_beetle.png",
@@ -707,9 +710,23 @@ const ENEMY_IMAGES = {
 const CHARACTER_ULTIMATE_OPTIONS = {
     Clara:  [{ label: "必殺技", requiresTarget: false }],
     Seele:  [{ label: "必殺技", requiresTarget: true }],
-    Himeko: [{ label: "必殺技", requiresTarget: true }]
+    Bronya: [{ label: "必殺技", requiresTarget: true }],
+    Himeko: [{ label: "必殺技", requiresTarget: true }],
+    Welt:   [{ label: "必殺技", requiresTarget: true }],
+    Bailu:  [{ label: "必殺技", requiresTarget: false }]
 };
 const DEFAULT_ULTIMATE_OPTIONS = [{ label: "必殺技", requiresTarget: true }];
+
+// キャラクター名ごとに、通常時に表示する行動ボタンを定義する
+const CHARACTER_ACTION_OPTIONS = {
+    Clara:  ["basic", "skill"],
+    Seele:  ["basic", "skill"],
+    Himeko: ["basic", "skill"],
+    Bronya: ["basic", "skill"],
+    Welt:   ["basic", "skill"],
+    Bailu:  ["basic", "skill"]
+};
+const DEFAULT_ACTION_OPTIONS = ["basic", "skill"];
 const LIGHTCONE_IMAGES = {
     InTheNight: "images/lightconeimages/in_the_night.png",
     NightOnTheMilkyWay: "images/lightconeimages/night_on_the_milky_way.png",
@@ -753,20 +770,30 @@ async function loadLightcones() {
 // 既存のModuleがあれば維持し、なければ空のオブジェクトを作成
 window.Module = window.Module || {};//javascriptからC言語を操作するための橋
 
+let selectionUIInitialized = false;
+
+function initializeSelectionUI() {
+    if (selectionUIInitialized) return;
+    selectionUIInitialized = true;
+    renderPartySlots();
+    renderLightconeSlots();
+    renderAvailableChars();
+    renderAvailableLightcones();
+    renderEnemySlots();
+    loadLightcones();
+}
+
 //onRuntimeInitialilzedはc++の立ち上げが完了したときに次のfunctionが実行される
 window.Module.onRuntimeInitialized =     function() {
     addLog("シミュレーター起動", "info");
     const btn = document.getElementById("btn-next");
     if(btn) btn.disabled = false;
-    
-    // ★buildCharList(); をこれに変更
-    renderPartySlots();//キャラクターを編成する4つの枠を作る
-    renderLightconeSlots();//光円錐スロットを作る
-    renderAvailableChars();
-    renderAvailableLightcones();
-    renderEnemySlots();//戦う敵のリストを作る
-    loadLightcones();
+
+    initializeSelectionUI();
 };
+
+// index.jsの初期化が先に完了しても編成画面を表示できるようにする
+initializeSelectionUI();
 
 window.Module.print = function(text) {
     addLog(text, "info");
@@ -1459,11 +1486,11 @@ async function startBattle(){
     ultimateTargetIndex = -1;
     setUltimateMode(false);
     document.getElementById("result-msg").textContent = "";
-    enableButtons();
     showScreen("screen-battle");
     addLog("⚔️ 戦闘開始！", "win");
 
     updateBattleUI();
+    enableButtons();
     Module._startBattleLoop();   // ← 追加
     await displayBattleLog();
     updateBattleUI();
@@ -1591,6 +1618,7 @@ function updateBattleUI(){
         card.className = "card battle-unit-card" + (i === currentChar ? " selected" : "") + (isUltimateMode && i === selectedUltimateCasterIndex ? " ult-ready" : "");
         card.dataset.unitName = c.name;
         card.onclick = () => {
+            selectedCharIndex = i;
             selectedUltimateCasterIndex = i;
             showUnitStatusPanel(c, false);
             updateBattleUI();
@@ -1826,15 +1854,27 @@ async function doSkill(){
     if (activeIndex < 0) return;
 
     const attacker = state.party[activeIndex];
-    const target = state.enemies[selectedEnemyIndex];
-
-    if (!attacker || !target) {
-        console.error("キャラクターまたは敵の選択が不正です");
+    if (!attacker) {
+        console.error("操作中のキャラクターが見つかりません");
         return;
     }
 
-    // 3. C++側の通常攻撃を実行
-    const res = Module._doSkill(activeIndex, selectedEnemyIndex);
+    const isBronyaSkill = attacker.name === "Bronya";
+    const target = isBronyaSkill
+        ? state.party[selectedCharIndex]
+        : state.enemies[selectedEnemyIndex];
+
+    if (!target) {
+        console.error(isBronyaSkill
+            ? "スキル対象の味方が見つかりません"
+            : "スキル対象の敵が見つかりません");
+        return;
+    }
+
+    // ブローニャのスキルは味方を対象にするため、Character版を呼び出す
+    const res = isBronyaSkill
+        ? Module._doSkillToUs(activeIndex, selectedCharIndex)
+        : Module._doSkill(activeIndex, selectedEnemyIndex);
 
     // 4. C++側が収集した詳細なログ（通常攻撃 → 反撃 → 状態異常など）を表示
     await displayBattleLog();
@@ -1858,26 +1898,47 @@ function setUltimateMode(enabled){
     isUltimateMode = enabled;
 }
 
-// 通常/スキル、または必殺技モード中はキャラ固有の必殺技ボタンを描画する
+function getActionOptions(characterName){
+    return CHARACTER_ACTION_OPTIONS[characterName] || DEFAULT_ACTION_OPTIONS;
+}
+
+// アクティブキャラクター名に応じた行動ボタンを描画する
 function renderActionButtons(){
     const container = document.getElementById("action-btn-row");
     if (!container) return;
     container.innerHTML = "";
 
     if (!isUltimateMode) {
-        const atk = document.createElement("button");
-        atk.id = "btn-attack";
-        atk.className = "round-btn round-attack";
-        atk.textContent = "通常";
-        atk.onclick = doAttack;
-        container.appendChild(atk);
+        const ptr = Module._getBattleState();
+        const state = JSON.parse(Module.UTF8ToString(ptr));
+        const activeIndex = state.activeCharIndex;
+        const activeChar = state.party[activeIndex];
+        const options = getActionOptions(activeChar && activeChar.name);
 
-        const skl = document.createElement("button");
-        skl.id = "btn-skill";
-        skl.className = "round-btn round-skill";
-        skl.textContent = "スキル";
-        skl.onclick = doSkill;
-        container.appendChild(skl);
+        options.forEach(action => {
+            const btn = document.createElement("button");
+            btn.className = "round-btn";
+
+            if (action === "basic") {
+                btn.id = "btn-attack";
+                btn.classList.add("round-attack");
+                btn.textContent = "通常";
+                btn.onclick = doAttack;
+            } else if (action === "skill") {
+                btn.id = "btn-skill";
+                btn.classList.add("round-skill");
+                btn.textContent = "スキル";
+                btn.onclick = doSkill;
+            } else if (action === "ultimate") {
+                btn.id = "btn-ultimate";
+                btn.classList.add("round-ult");
+                btn.textContent = "必殺技";
+                btn.disabled = !activeChar || activeChar.ep < activeChar.maxEp;
+                btn.onclick = () => enterUltimateMode(activeIndex);
+            }
+
+            container.appendChild(btn);
+        });
         return;
     }
 
@@ -1889,6 +1950,7 @@ function renderActionButtons(){
     options.forEach(opt => {
         const btn = document.createElement("button");
         btn.className = "round-btn round-ult active";
+        btn.id = "btn-ultimate";
         btn.textContent = opt.label;
         btn.onclick = () => confirmUltimate(opt);
         container.appendChild(btn);

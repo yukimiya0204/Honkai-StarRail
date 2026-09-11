@@ -8,12 +8,12 @@
 #include "../character/Character.h"
 
 
-Damage::Damage(){
-    isCrit       = false;
+Damage::Damage()
+{
 }
 
-Damage::~Damage(){
-
+Damage::~Damage()
+{
 }
 
 //------------------
@@ -159,9 +159,7 @@ float Damage::CalcToughnessBreak(const float baseToughness,
     return finalToughness;
 }
 
-float Damage::GetAbilityMultiplier(const float amount){
-    return amount;
-}
+
 
 //------------------------
 //アグロ値の計算
@@ -202,4 +200,14 @@ float Damage::AggroTargetSelect(std::vector<Character*>& party)
         
     }while(party[idx]->isAlive() == false);
     return idx;
+}
+
+//------------------------
+//基礎確率計算(命中率計算)
+//-----------------------
+float Damage::DebuffHitRate_calc(const float baseHitRate,
+     const float effectHit, const float effectResTarget, const float debuffResTarget)
+{
+    float finalHitRate = baseHitRate * (1 + effectHit) * (1 - effectResTarget) * (1 - debuffResTarget);
+    return finalHitRate;
 }

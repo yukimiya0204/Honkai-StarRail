@@ -23,16 +23,12 @@ public:
 
     LightCone* lightCone;
     std::vector<BuffEntry> buffs;
+    std::vector<Enemy*> targetEnemies;
     //コンストラクタ・デストラクタ
     Character();
     virtual ~Character();
     //ダメージ・回復
     void heal(int amount);
-    /*
-    //行動値計算・EP管理
-    int   addActionPoint();
-    float getAV()       const;
-*/
     void gainEP(float amount);
     bool canUseUltimate()   const;
     void consumeEP();
@@ -41,6 +37,7 @@ public:
     int  remainingExtraTurn;  //追加ターンのストック数
 
     void takeDebuff(int dmg, Element element);
+    void checkTargetableForEnemies(std::vector<Enemy*>& enemies, BattleContext& ctx);
     //生死判定
     bool isAlive();
     //バフ後のステータス再計算
@@ -52,11 +49,14 @@ public:
     void addBuff(BuffEntry buff);
     void tickBuffs(BattleContext& ctx);          //ターン開始バフ
     void tickBuffsOwnTurn();   //ターン終了バフ
+    void onTurnStartToCheckBuffs(BattleContext& ctx);
     void applyBuffEffect(const BuffEntry& buff);
     void removeBuffEffect(const BuffEntry& buff);
     //デバフ管理
     void tickDebuffs(BattleContext& ctx) ;   // DoT処理
     void tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff) ;
+    void applyFrozenDebuff(BattleContext& ctx, Character& character, Enemy& enemy);
+    void applyImprisonedDebuff(BattleContext& ctx);
     bool isFrozen()      const;
     bool isImprisoned()  const;
     //バフ・デバフの有効判定
@@ -66,6 +66,8 @@ public:
     BuffEntry& getBuff(BuffId buffid);
     BuffEntry* searchBuff(BuffId buffid, Enemy* target);
     void removeBuffByBuffId(BuffId buffid);
+    //バフ・デバフの中身書き換え
+    void extendBuffDuration(BuffId buffid, int duration);
     //アグロ値の取得
     float getBaseAggro(Path path) const;
     //デバック
@@ -73,7 +75,10 @@ public:
     void printfBuffs();
     //光円錐装備 
     void equipLightCone(LightCone* lc);
-    //純粋仮想関数
+    //各キャラの動きをまとめた
+    void applyBuffsByAttackForThis(std::vector<Enemy*>& target, Character& character, BattleContext& ctx);
+    void applyBuffsByDeath(Character& target, BattleContext& ctx);
+    //純粋仮想関数1
     virtual void useBasicAttack(Enemy& target, BattleContext& ctx, int select) = 0;
     virtual void useSkill(Enemy& target, BattleContext& ctx, int select) = 0;
     virtual void useSkillToCharacter(Character& target, BattleContext& ctx, int select) = 0;
@@ -82,7 +87,7 @@ public:
     virtual void onBattleStart(BattleContext& ctx) = 0;
     virtual void onAlive(BattleContext& ctx) = 0;
     virtual void onDead(BattleContext& ctx) = 0;    
-    virtual void onTurnStart(Enemy& target, BattleContext& ctx, int select) = 0;
+    virtual void onTurnStart(BattleContext& ctx) = 0;
     virtual void onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
     virtual void onTakeDamaged(Enemy& target, BattleContext& ctx, int select) = 0;
 

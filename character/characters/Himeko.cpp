@@ -1,5 +1,6 @@
 #include <cstdio>
 #include <ctime>
+#include <random>
 
 #include "Himeko.h"
 #include "../../battle/BattleLog.h"
@@ -97,8 +98,7 @@ void Himeko::HimekoAdditional1(Enemy& target)
 {
     float realchance = CalcRealChance(0.50f, status.EffectHit, target.status.EffectRes, target.status.BurnRes);
     // 乱数生成の初期化
-    srand((unsigned int) time(NULL));
-    float roll = (float)rand()/(float)RAND_MAX;
+    float roll = RandomGen::getRandomFloat();
     if(roll <= realchance)
     {
         printf("[%s] skillDbuff\n", name.c_str());
@@ -108,8 +108,9 @@ void Himeko::HimekoAdditional1(Enemy& target)
             buff.either   = DEBUFF;
             buff.buffId   = DEBUFFID_HIMEKO_ADDITIONAL1;
             buff.type     = BUFF_DEBUFF_MAX;
-            buff.IsChar     = true;
-            buff.IsSkill   = true;
+            buff.isChar     = true;
+            buff.isSkill   = true;
+            buff.isSustain = true;
             buff.value    = 0.30f;
             buff.duration = 2;
             buff.stack   = 0;
@@ -159,8 +160,9 @@ void Himeko::applyAdditional3Boost()
         buff.either     = BUFF;
         buff.buffId     = BUFFID_HIMEKO_ADDITIONAL3;
         buff.type       = BUFF_CRIT_RATE_UP;
-        buff.IsChar      = true;
-        buff.IsSkill    = true;
+        buff.isChar      = true;
+        buff.isSkill    = true;
+        buff.isSustain = false;
         buff.value      = 0.15f;
         buff.duration   = -1;
         buff.stack      = 0;
@@ -192,6 +194,7 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     float basicTrajectry = 0.0f;
+    targetEnemies.push_back(&target);
 
     //遺物の処理
     //光円錐の処理
@@ -232,8 +235,7 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
                 default: break;
             }
             // 乱数生成の初期化
-            srand((unsigned int) time(NULL));
-            float roll = (float)rand()/(float)RAND_MAX;
+            float roll = RandomGen::getRandomFloat();
             bool isCrit = false;
 
             if(roll < status.CritRate)
@@ -309,7 +311,7 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         }
     }
 
-
+    //遺物の処理
     //光円錐の処理
     for(int i = 0; i < party.size(); i++)
     {
@@ -323,9 +325,10 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //このキャラの光円錐の処理    
     if(isSamePath) lightCone->onBasicAttackEnd(this, ctx);
 
-    //遺物の処理
-
-
+    //キャラの処理
+    //この先固定の処理
+checkTargetableForEnemies(targetEnemies, ctx);
+    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //[特別処理](攻撃の処理がすべて終了したとき)追撃が発動できるなら発動
     if(canFollowUp)
     {
@@ -343,6 +346,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     float skillTrajectry = 0.0f;
+    targetEnemies.push_back(&target);
 
     //遺物の処理
     //光円錐の処理
@@ -392,8 +396,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
                 default: break;
             }
             // 乱数生成の初期化
-            srand((unsigned int) time(NULL));
-            float roll = (float)rand()/(float)RAND_MAX;
+            float roll = RandomGen::getRandomFloat();
             bool isCrit = false;
         
             if(roll < status.CritRate)
@@ -494,6 +497,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     for(auto t : targets)
     {
         float dmg_personal = 0.0f;
+        targetEnemies.push_back(t);
         if(hasBurnOrHimekoDebuff(*t))
         {
             status.Skill_DMG_Boost += dmgBoostAdd;
@@ -526,8 +530,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
                     default: break;
                 }
                 // 乱数生成の初期化
-                srand((unsigned int) time(NULL));
-                float roll = (float)rand()/(float)RAND_MAX;
+                float roll = RandomGen::getRandomFloat();
                 bool isCrit = false;
 
                 if(roll < status.CritRate)
@@ -609,6 +612,9 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     //キャラの処理
     applyAdditional3Boost();
+    //この先固定の処理
+checkTargetableForEnemies(targetEnemies, ctx);
+    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //[特別処理](攻撃の処理がすべて終了したとき)追撃が発動できるなら発動
     if(canFollowUp)
@@ -624,6 +630,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
+
 
    
     //遺物の処理
@@ -642,6 +649,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
     
     for(auto& e : enemies)
     {
+        targetEnemies.push_back(e);
         float dmg_personal = 0.0f;
         //敵が攻撃可能でないとき
         if(!e->isTargetable())
@@ -661,8 +669,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
         else
         {
             // 乱数生成の初期化
-            srand((unsigned int) time(NULL));
-            float roll = (float)rand()/(float)RAND_MAX;
+            float roll = RandomGen::getRandomFloat();
             bool isCrit = false;
 
             if(roll < status.CritRate)
@@ -728,6 +735,9 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     if(isSamePath)  lightCone->onUltimateEnd(this, ctx);
     //キャラの処理
+    //この先固定の処理
+checkTargetableForEnemies(targetEnemies, ctx);
+    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //奥義でも炎核スタックを積む
     trailblazingCharges++;
     if(trailblazingCharges >= 3)
@@ -760,6 +770,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     float TriggerFollowTrajectry = 0.0f;
+    targetEnemies.push_back(&target);
 
     //遺物の処理
     //光円錐の処理
@@ -798,8 +809,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
                 default: break;
             }
             // 乱数生成の初期化
-            srand((unsigned int) time(NULL));
-            float roll = (float)rand()/(float)RAND_MAX;
+            float roll = RandomGen::getRandomFloat();
             bool isCrit = false;
 
             if(roll < status.CritRate)
@@ -867,6 +877,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
     //キャラの処理
     applyAdditional3Boost();
     HimekoAdditional1(target);
+    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //フラグをリセット
     canFollowUp = false;
 
@@ -878,7 +889,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
 
 }
 
-void Himeko::onTurnStart(Enemy& target, BattleContext& ctx, int select) {
+void Himeko::onTurnStart(BattleContext& ctx) {
     // ターン開始時の処理（なければ空でOK）
 }
 void Himeko::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) {
@@ -896,6 +907,12 @@ void Himeko::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ct
     applyAdditional3Boost();
     Status_ClampHp(&status);
 
+    if(!isAlive())
+    {
+        onDead(ctx);
+        applyBuffsByDeath(*this, ctx);
+    }
+
     printf("[%s] %dダメージ -> %d/%d\n",
     name.c_str(), dmg, 
     status.CurrentHp, status.MaxHp);
@@ -909,4 +926,17 @@ void Himeko::useSkillToCharacter(Character& target, BattleContext& ctx, int sele
 void Himeko::useUltimateToCharacter(Character& target, BattleContext& ctx, int select)
 {
     // 他のキャラクターに必殺技を使用する場合の処理（ないので空でOK）  
+}
+
+void Himeko::onBattleStart(BattleContext& ctx)
+{
+    
+}
+void Himeko::onAlive(BattleContext& ctx)
+{
+
+}
+void Himeko::onDead(BattleContext& ctx)
+{
+    
 }

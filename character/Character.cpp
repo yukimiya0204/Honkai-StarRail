@@ -3,6 +3,8 @@
 
 
 #include "Character.h"
+#include "characters/Welt.h"
+#include "characters/Bailu.h"
 #include "../battle/BattleLog.h"
 #include "../common/DoTCalc.h"
 #include "../loader/JsonLoader.h"
@@ -74,6 +76,14 @@ void Character::takeDebuff(int dmg, Element element){
 
 }
 
+void Character::checkTargetableForEnemies(std::vector<Enemy*>& enemies, BattleContext& ctx)
+{
+   for(auto& enemy : enemies)
+   {
+    enemy->checkTargetable(ctx);
+   }
+}
+
 
 //isGameのtrueはあまり使わない
 void Character::Status_Atk_calc(bool isGame){
@@ -134,20 +144,18 @@ void Character::addBuff(BuffEntry buff){
 
 void Character::tickBuffs(BattleContext& ctx){
 
-    // まず全バフの効果を status から取り除く
-    for(auto& buff : buffs){
-        removeBuffEffect(buff);
-    }
-    tickDebuffs(ctx);
 
-    // durationを減らして期限切れを削除
+  
     for(auto& buff : buffs){
-        if(buff.durationType == DURATION_TYPE_TURN ) buff.duration--;
+        // まず全バフの効果を status から取り除く
+        removeBuffEffect(buff);
+        // durationを減らして期限切れを削除
+        if(buff.durationType == DURATION_TYPE_TURN && buff.isSustain == false ) buff.duration--;
     }
 
     buffs.erase(
         std::remove_if(buffs.begin(), buffs.end(),
-            [](const BuffEntry& b){ return b.durationType == DURATION_TYPE_TURN && b.duration <= 0; }),
+            [](const BuffEntry& b){ return b.durationType == DURATION_TYPE_TURN && b.duration <= 0 && b.isSustain == false; }),
         buffs.end()
     );
 
@@ -156,8 +164,9 @@ void Character::tickBuffs(BattleContext& ctx){
         applyBuffEffect(buff);
     }
 
-
 }
+
+
 
 void Character::tickBuffsOwnTurn(){
      for(auto& buff : buffs){
@@ -177,6 +186,33 @@ void Character::tickBuffsOwnTurn(){
         applyBuffEffect(buff);
     }
 }
+
+void Character::onTurnStartToCheckBuffs(BattleContext& ctx)
+{
+    std::vector<Character*>& party = ctx.getParty();
+
+    for(auto & buff : buffs)
+    {
+        // ここにバフのチェック処理を追加
+        if(buff.buffId != BUFFID_BAILU_ULT_BUFF && 
+            ctx.getCharacterById(JsonLoader::nameToId("Bailu")))
+        {
+            removeBuffByBuffId(BUFFID_BAILU_MIGRATION_UP);
+        }
+        if(buff.buffId == BUFFID_BAILU_ULT_BUFF)
+        {
+            auto it = std::find_if(party.begin(), party.end(), [](Character* character){
+                    return character->name == "Bailu";
+                });
+            if(it != party.end())
+            {
+                Bailu* bailu = dynamic_cast<Bailu*>(*it);
+                buff.value = bailu->healAmountByUltBuff(bailu->status.MaxHp);
+            }
+        }
+    }
+}
+
 
 // バフ効果をstatusに適用
 void Character::applyBuffEffect(const BuffEntry& buff){
@@ -506,61 +542,83 @@ BuffEntry* Character::searchBuff(BuffId buffid, Enemy* enemy){
 //-------------------------
 void Character::tickDebuffs(BattleContext& ctx) {
     for(auto & buff : buffs){
-        if(buff.IsSkill){
-            tickSkillDebuffs(ctx, buff);
-            continue;
-        }
-    }
-
-    for(auto& buff : buffs){
-        switch(buff.type){
-
-            case DEBUFF_BURN:
+        if(buff.isSustain)
+        {
+            if(buff.isSkill)
             {
-                // sourceId からアタッカーのステータスを取得
-                Status* attackerStatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
-                float dmg = CalcBurnDmg(attackerStatus, &status);
-                takeDebuff((int)dmg, ELEMENT_FIRE);
-                BattleLog::addDamage(EnemyLoader::idToNameJp(buff.sourceId) ,JsonLoader::idToNameJp(id), 
-                (int)dmg, false, status.MaxHp, status.CurrentHp, status.MaxToughness, status.Toughness, 
-                status.MaxEP, status.CurrentEP, "dot_burn");
-                printf("[火傷] %s に %d ダメージ (残り%dターン)\n",//デバック用
-                    name.c_str(), (int)dmg, buff.duration);
-                break;
-            }
-
-            case DEBUFF_SHOCK:
+                tickSkillDebuffs(ctx, buff);
+                buff.duration--;
+                continue;
+            }        
+            switch(buff.type)
             {
-                // sourceId からアタッカーのステータスを取得
-                Status* attackerStatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
-                float dmg = CalcShockDmg(attackerStatus, &status);
-                takeDebuff((int)dmg, ELEMENT_LIGHTNING);
-                BattleLog::addDamage(EnemyLoader::idToNameJp(buff.sourceId) ,JsonLoader::idToNameJp(id), 
-                (int)dmg, false, status.MaxHp, status.CurrentHp, status.MaxToughness, status.Toughness, 
-                status.MaxEP, status.CurrentEP, "dot_shock");
-                printf("[感電] %s に %d ダメージ (残り%dターン)\n",//デバック用
-                    name.c_str(), (int)dmg, buff.duration);
-                break;
-            }
 
-            case DEBUFF_WINDSHEAR:
-            {
-                // sourceId からアタッカーのステータスを取得
-                Status* attackerStatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
-                float dmg = CalcWindshearDmg(attackerStatus, &status, buff.stack);
-                takeDebuff((int)dmg, ELEMENT_WIND);
-                BattleLog::addDamage(EnemyLoader::idToNameJp(buff.sourceId) ,JsonLoader::idToNameJp(id), 
-                (int)dmg, false, status.MaxHp, status.CurrentHp, status.MaxToughness, status.Toughness, 
-                status.MaxEP, status.CurrentEP, "dot_windshear");
-                printf("[風化] %s に %d ダメージ (残り%dターン)\n",
-                    name.c_str(), (int)dmg, buff.duration);
-                break;
-            }
+                case DEBUFF_BURN:
+                {
+                    // sourceId からアタッカーのステータスを取得
+                    Status* attackerStatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
+                    float dmg = CalcBurnDmg(attackerStatus, &status);
+                    BattleLog::addDamage
+                    (
+                        EnemyLoader::idToNameJp(buff.sourceId), JsonLoader::idToNameJp(id), static_cast<int>(dmg), false, 
+                        status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)), 
+                        status.MaxToughness, status.Toughness, 
+                        status.MaxEP, status.CurrentEP, 
+                        "dot_burn"
+                    );
+                    takeDebuff(static_cast<int>(dmg), ELEMENT_FIRE);
+                    buff.duration--;
+                    printf("[火傷] %s に %d ダメージ (残り%dターン)\n",//デバック用
+                        JsonLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
+                    break;
+                }
 
-            default: break;
+                case DEBUFF_SHOCK:
+                {
+                    // sourceId からアタッカーのステータスを取得
+                    Status* attackerStatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
+                    float dmg = CalcShockDmg(attackerStatus, &status);
+                    BattleLog::addDamage
+                    (
+                        EnemyLoader::idToNameJp(buff.sourceId), JsonLoader::idToNameJp(id), static_cast<int>(dmg), false, 
+                        status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)), 
+                        status.MaxToughness, status.Toughness, 
+                        status.MaxEP, status.CurrentEP, 
+                        "dot_shock"
+                    );
+                    takeDebuff(static_cast<int>(dmg), ELEMENT_LIGHTNING);
+                    buff.duration--;
+                    printf("[感電] %s に %d ダメージ (残り%dターン)\n",//デバック用
+                        JsonLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
+                    break;
+                }
+
+                case DEBUFF_WINDSHEAR:
+                {
+                    // sourceId からアタッカーのステータスを取得
+                    Status* attackerStatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
+                    float dmg = CalcWindshearDmg(attackerStatus, &status, buff.stack);
+                    BattleLog::addDamage
+                    (
+                        EnemyLoader::idToNameJp(buff.sourceId), JsonLoader::idToNameJp(id), static_cast<int>(dmg), false, 
+                        status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)), 
+                        status.MaxToughness, status.Toughness, 
+                        status.MaxEP, status.CurrentEP, 
+                        "dot_windshear"
+                    );
+                    takeDebuff(static_cast<int>(dmg), ELEMENT_WIND);
+                    buff.duration--;
+                    printf("[風化] %s に %d ダメージ (残り%dターン)\n",//デバック用
+                        JsonLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
+                    break;
+                }
+
+                default: break;
+            }
         }
     }
 }
+
 
 bool Character::isFrozen() const {
     for(const auto& buff : buffs){
@@ -583,12 +641,17 @@ void Character::tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff){
         {
             Status* attackerstatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
             float dmg = SilvermaneGunnerSkillBleedDmg(attackerstatus, &status, buff.value);
-            takeDebuff((int)dmg, ELEMENT_PHYSICAL);  
-            BattleLog::addDamage(JsonLoader::idToNameJp(buff.sourceId),EnemyLoader::idToNameJp(id), 
-            (int)dmg, false, status.MaxHp, status.CurrentHp, status.MaxToughness, status.Toughness, 
-            status.MaxEP, status.CurrentEP, "dot_bleed");
-            printf("[スキル持続] %s に %d ダメージ (残り%dターン)\n",//デバック用
-            name.c_str(), (int)dmg, buff.duration);
+            BattleLog::addDamage
+            (
+                EnemyLoader::idToNameJp(buff.sourceId), JsonLoader::idToNameJp(id), static_cast<int>(dmg), false, 
+                status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)), 
+                status.MaxToughness, status.Toughness, 
+                status.MaxEP, status.CurrentEP, 
+                "dot_bleed"
+            );
+            takeDebuff(static_cast<int>(dmg), ELEMENT_PHYSICAL); 
+            printf("[物理持続] %s に %d ダメージ (残り%dターン)\n",//デバック用
+                JsonLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
             break;
         }
         default : break;
@@ -638,6 +701,15 @@ BuffEntry& Character::getBuff(BuffId buffid) {
     throw std::runtime_error("Buff not found");
 }
 
+void Character::extendBuffDuration(BuffId buffid, int duration) {
+    for(auto& buff : buffs){
+        if(buff.buffId == buffid){
+            buff.duration += duration;
+            return;
+        }
+    }
+}
+
 float Character::getBaseAggro(Path path) const {
     switch(path){
         case PATH_ABUNDANCE: return 4.0f;
@@ -680,6 +752,38 @@ void Character::equipLightCone(LightCone* lc){
 
     
 }
+
+
+void Character::applyBuffsByAttackForThis(std::vector<Enemy*>& target, Character& character, BattleContext& ctx)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    for(auto& member : party)
+    {
+        //ヴェルトがいる場合
+        if(member->id == JsonLoader::nameToId("Welt"))
+        {
+            Welt* welt = dynamic_cast<Welt*>(member);
+            if(welt) welt->applyAdditional1(target, character, ctx);
+        }
+        //~~がいる場合
+    }
+}
+
+void Character::applyBuffsByDeath(Character& target, BattleContext& ctx)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    for(auto& member : party)
+    {
+        //バイルーがいる場合
+        if(member->id == JsonLoader::nameToId("Bailu") && target.name == member->name)
+        {
+            Bailu* bailu = dynamic_cast<Bailu*>(member);
+            if(bailu && bailu->getGiftFlag()) bailu->applyGiftForDeath(target, ctx);
+        }
+        //~~がいる場合
+    }
+}
+
 
 
 

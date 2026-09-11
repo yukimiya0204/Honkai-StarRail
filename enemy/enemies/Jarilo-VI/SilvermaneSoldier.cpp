@@ -78,8 +78,9 @@ void SilvermaneSoldier::TirelessCharge(Character& c, BattleContext& ctx) {
             buff.either     = DEBUFF;
             buff.buffId     = DEBUFFID_SILVERMANESOLDIER_DEF_BOOST_DOWN;
             buff.type       = DEBUFF_DEF_DOWN;
-            buff.IsSkill    = true;
-            buff.IsChar     = false;
+            buff.isSkill    = true;
+            buff.isChar     = false;
+            buff.isSustain  = false;
             buff.value      = 0.15f;
             buff.duration   = 2;
             buff.stack      = 0;
