@@ -326,7 +326,8 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     if(isSamePath) lightCone->onBasicAttackEnd(this, ctx);
 
     //キャラの処理
-    checkTargetableForEnemies(targetEnemies, ctx);
+    //この先固定の処理
+checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //[特別処理](攻撃の処理がすべて終了したとき)追撃が発動できるなら発動
     if(canFollowUp)
@@ -611,7 +612,8 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     //キャラの処理
     applyAdditional3Boost();
-    checkTargetableForEnemies(targetEnemies, ctx);
+    //この先固定の処理
+checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //[特別処理](攻撃の処理がすべて終了したとき)追撃が発動できるなら発動
@@ -733,7 +735,8 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     if(isSamePath)  lightCone->onUltimateEnd(this, ctx);
     //キャラの処理
-    checkTargetableForEnemies(targetEnemies, ctx);
+    //この先固定の処理
+checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //奥義でも炎核スタックを積む
     trailblazingCharges++;
@@ -903,6 +906,12 @@ void Himeko::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ct
     status.CurrentHp -= dmg;
     applyAdditional3Boost();
     Status_ClampHp(&status);
+
+    if(!isAlive())
+    {
+        onDead(ctx);
+        applyBuffsByDeath(*this, ctx);
+    }
 
     printf("[%s] %dダメージ -> %d/%d\n",
     name.c_str(), dmg, 

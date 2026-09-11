@@ -322,7 +322,8 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     if(isSamePath) lightCone->onBasicAttack(this, ctx);
 
     //キャラの処理
-    checkTargetableForEnemies(targetEnemies, ctx);
+    //この先固定の処理
+checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //弱点撃破していたらfirstToughnessをリセット
@@ -515,7 +516,8 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     if(isSamePath) lightCone->onSkillEnd(this, ctx);
     //キャラの処理
-    checkTargetableForEnemies(targetEnemies, ctx);
+    //この先固定の処理
+checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
 }
@@ -575,6 +577,11 @@ void Clara::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx
     //ダメージを受ける
     status.CurrentHp -= dmg;
     Status_ClampHp(&status);
+    if(!isAlive())
+    {
+        onDead(ctx);
+        applyBuffsByDeath(*this, ctx);
+    }
 
     printf("[%s] %dダメージ -> %d/%d\n",
     name.c_str(), dmg, 

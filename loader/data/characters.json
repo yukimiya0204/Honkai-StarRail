@@ -69,6 +69,19 @@
         "EffectHit": 0.28,
         "Imaginaly_DMG_Boost" : 0.144,
         "EffectRes": 0.10
+    },
+    "Bailu": {
+        "Hp"    : 13190,
+        "level"    : 80,
+        "Atk"      : 562,
+        "Def"      : 485,
+        "Spd"      : 98,
+        "CritRate" : 0.05,
+        "CritDmg"  : 0.50,
+        "MaxEP"    : 100.0,
+        "AbleEP"   : 100.0,
+        "HpBoost"  : 0.28,
+        "DefBoost" : 0.225,
+        "EffectRes" : 0.10
     }
-
 }

@@ -91,6 +91,15 @@ std::string commentedBuff(BuffEntry& buff){
     case DEBUFFID_WELT_GIFT_WEIGHTLESS_DEF_DOWN:
         oss << "天賦無重力: 防御力 -" << buff.value * 100 << "%。";
         break;
+    case BUFFID_BAILU_ULT_BUFF:
+        oss << "移行: 与ダメージ +" << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
+        break;
+    case BUFFID_BAILU_GIFT_HP_UP:
+        oss << "天賦: 最大HP +" << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
+        break;
+    case BUFFID_BAILU_MIGRATION_UP:
+        oss << "移行: 効果アップ。" << buff.value * 100 << "%。" ;
+        break;
     //敵のバフ・デバフ
     case  DEBUFFID_SILVERMANESOLDIER_DEF_BOOST_DOWN:
         oss << "DEBUFFID_SILVERMANESOLDIER_DEF_BOOST_DOWN value" << buff.value << "duration " << buff.duration;

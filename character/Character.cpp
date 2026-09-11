@@ -4,6 +4,7 @@
 
 #include "Character.h"
 #include "characters/Welt.h"
+#include "characters/Bailu.h"
 #include "../battle/BattleLog.h"
 #include "../common/DoTCalc.h"
 #include "../loader/JsonLoader.h"
@@ -185,6 +186,22 @@ void Character::tickBuffsOwnTurn(){
         applyBuffEffect(buff);
     }
 }
+
+void Character::onTurnStartToCheckBuffs(BattleContext& ctx)
+{
+    std::vector<Character*>& party = ctx.getParty();
+
+    for(auto & buff : buffs)
+    {
+        // ここにバフのチェック処理を追加
+        if(buff.buffId != BUFFID_BAILU_ULT_BUFF && 
+            ctx.getCharacterById(JsonLoader::nameToId("Bailu")) != nullptr)
+        {
+            removeBuffByBuffId(BUFFID_BAILU_MIGRATION_UP);
+        }
+    }
+}
+
 
 // バフ効果をstatusに適用
 void Character::applyBuffEffect(const BuffEntry& buff){
@@ -673,6 +690,15 @@ BuffEntry& Character::getBuff(BuffId buffid) {
     throw std::runtime_error("Buff not found");
 }
 
+void Character::extendBuffDuration(BuffId buffid, int duration) {
+    for(auto& buff : buffs){
+        if(buff.buffId == buffid){
+            buff.duration += duration;
+            return;
+        }
+    }
+}
+
 float Character::getBaseAggro(Path path) const {
     switch(path){
         case PATH_ABUNDANCE: return 4.0f;
@@ -727,6 +753,21 @@ void Character::applyBuffsByAttackForThis(std::vector<Enemy*>& target, Character
         {
             Welt* welt = dynamic_cast<Welt*>(member);
             if(welt) welt->applyAdditional1(target, character, ctx);
+        }
+        //~~がいる場合
+    }
+}
+
+void Character::applyBuffsByDeath(Character& target, BattleContext& ctx)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    for(auto& member : party)
+    {
+        //バイルーがいる場合
+        if(member->id == JsonLoader::nameToId("Bailu") && target.name == member->name)
+        {
+            Bailu* bailu = dynamic_cast<Bailu*>(member);
+            if(bailu && bailu->getGiftFlag()) bailu->applyGiftForDeath(target, ctx);
         }
         //~~がいる場合
     }

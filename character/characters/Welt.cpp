@@ -585,7 +585,8 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     if(isSamePath) lightCone->onBasicAttack(this, ctx);
 
     //キャラの処理
-    checkTargetableForEnemies(targetEnemies, ctx);
+    //この先固定の処理
+checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //弱点撃破していたらfirstToughnessをリセット
     if(target.isFirstToughnessBreak())
@@ -728,6 +729,13 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
                 status.MaxEP, status.CurrentEP,
                 "skill_total"
             );
+
+            //靭性削り
+            if(!randomTarget->isToughnessBreak())
+            {
+                randomTarget->reduceToughness(10.0f, ELEMENT_IMAGINARY, id);
+            }
+
             //付加ダメージの処理
             dmg_personal += applyAdditional2AdditionalDmg(*randomTarget, ctx, "skill", dmg_personal);
             if(randomTarget->isDebuffActive(DEBUFF_SPD_DOWN))
@@ -810,7 +818,8 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     if(isSamePath) lightCone->onSkill(this, ctx);
     //キャラの処理
-    checkTargetableForEnemies(targetEnemies, ctx);
+    //この先固定の処理
+checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //弱点撃破していたらfirstToughnessをリセット
@@ -960,7 +969,8 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
     //光遺物の処理
     if(isSamePath) lightCone->onUltimate(this, ctx);
     //キャラの処理
-    checkTargetableForEnemies(targetEnemies, ctx);
+    //この先固定の処理
+checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //弱点撃破していたらfirstToughnessをリセット
@@ -1017,6 +1027,11 @@ void Welt::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx,
 
     status.CurrentHp -= dmg;
     Status_ClampHp(&status);
+    if(!isAlive())
+    {
+        onDead(ctx);
+        applyBuffsByDeath(*this, ctx);
+    }
 
     printf("[%s] %dダメージ -> %d/%d\n",
     name.c_str(), dmg, 

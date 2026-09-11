@@ -266,9 +266,11 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     if(isSamePath) lightCone->onBasicAttack(this, ctx);
     //キャラの処理
-    Damage d;
     //EPの追加
     gainEP(20.0f);
+
+    printf("[%s]通常攻撃\n", name.c_str());
+    Damage d;
 
     if(!target.isTargetable())
     {
@@ -291,7 +293,7 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         float roll = RandomGen::getRandomFloat();
         bool isCrit = false;
 
-        if(roll < applyBronyaAdditional2())
+        if(roll < status.CritRate)
         {
             isCrit = true;    
         }
@@ -312,6 +314,11 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             &target.status
         );
         dmg_total += dmg;
+
+        if(!target.isToughnessBreak())
+        {
+            target.reduceToughness(10.0f, ELEMENT_WIND, id);
+        }
 
         //ログに記録
         BattleLog::addDamage
@@ -339,6 +346,8 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     if(isSamePath) lightCone->onBasicAttack(this, ctx);
 
     //キャラの処理
+
+    //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //弱点撃破していたらfirstToughnessをリセット
@@ -474,6 +483,12 @@ void Bronya::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ct
 
     status.CurrentHp -= dmg;
     Status_ClampHp(&status);
+
+    if(!isAlive())
+    {
+        onDead(ctx);
+        applyBuffsByDeath(*this, ctx);
+    }
 
     printf("[%s] %dダメージ -> %d/%d\n",
     name.c_str(), dmg,

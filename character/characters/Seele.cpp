@@ -366,7 +366,8 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     if(isSamePath) lightCone->onBasicAttackEnd(this, ctx);
 
     //キャラの処理
-    checkTargetableForEnemies(targetEnemies, ctx);
+    //この先固定の処理
+checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //敵を倒したときにバフを追加する処理
    if(!target.isAlive())
@@ -512,7 +513,8 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
     if(isSamePath) lightCone->onSkillEnd(this, ctx);
 
     //キャラの処理  
-    checkTargetableForEnemies(targetEnemies, ctx);
+    //この先固定の処理
+checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     if(!target.isAlive())
     {  
@@ -886,7 +888,8 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
     if(isSamePath) lightCone->onSkillEnd(this, ctx);
 
     //キャラの処理
-    checkTargetableForEnemies(targetEnemies, ctx);
+    //この先固定の処理
+checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     if(!target.isAlive())
     {
@@ -1013,7 +1016,8 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
     if(isSamePath) lightCone->onUltimateEnd(this, ctx);
 
     //キャラの処理
-    checkTargetableForEnemies(targetEnemies, ctx);
+    //この先固定の処理
+checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     if(!target.isAlive())
     {
@@ -1074,6 +1078,11 @@ void Seele::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx
 
     status.CurrentHp -= dmg;
     Status_ClampHp(&status);
+    if(!isAlive())
+    {
+        onDead(ctx);
+        applyBuffsByDeath(*this, ctx);
+    }
 
     printf("[%s] %dダメージ -> %d/%d\n",
     name.c_str(), dmg, 

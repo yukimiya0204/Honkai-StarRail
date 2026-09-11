@@ -336,6 +336,7 @@ static int advanceUntilPlayerTurn(){
         Character* c = party[i]; 
         if(c == nullptr) continue;
         if(!c->isAlive()) continue;
+        c->onTurnStartToCheckBuffs(ctx);
         c->onAlive(ctx);
         c->onTurnStart(ctx);
         if(c->lightCone == nullptr) continue;          // ← ガード追加

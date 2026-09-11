@@ -285,10 +285,7 @@ void Status_ClampEP(Status *s){
 }
 
 void Status_ClampCrit(Status *s){
-    if(s->CritRate < 0.0f) s->CritRate = 0;
-    if(s->CritRate > 1.0f) s->CritRate = 1.0f;
-
-    if(s->CritDmg < 1.0f) s->CritDmg = 1.0f;
+    if(s->CritRate < 0.0f) s->CritRate = 0.0f;
 }
 
 int Status_isAlive(const Status *s){

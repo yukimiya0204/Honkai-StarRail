@@ -49,6 +49,7 @@ public:
     void addBuff(BuffEntry buff);
     void tickBuffs(BattleContext& ctx);          //ターン開始バフ
     void tickBuffsOwnTurn();   //ターン終了バフ
+    void onTurnStartToCheckBuffs(BattleContext& ctx);
     void applyBuffEffect(const BuffEntry& buff);
     void removeBuffEffect(const BuffEntry& buff);
     //デバフ管理
@@ -65,6 +66,8 @@ public:
     BuffEntry& getBuff(BuffId buffid);
     BuffEntry* searchBuff(BuffId buffid, Enemy* target);
     void removeBuffByBuffId(BuffId buffid);
+    //バフ・デバフの中身書き換え
+    void extendBuffDuration(BuffId buffid, int duration);
     //アグロ値の取得
     float getBaseAggro(Path path) const;
     //デバック
@@ -72,8 +75,9 @@ public:
     void printfBuffs();
     //光円錐装備 
     void equipLightCone(LightCone* lc);
-    //行動
+    //各キャラの動きをまとめた
     void applyBuffsByAttackForThis(std::vector<Enemy*>& target, Character& character, BattleContext& ctx);
+    void applyBuffsByDeath(Character& target, BattleContext& ctx);
     //純粋仮想関数1
     virtual void useBasicAttack(Enemy& target, BattleContext& ctx, int select) = 0;
     virtual void useSkill(Enemy& target, BattleContext& ctx, int select) = 0;

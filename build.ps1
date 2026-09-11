@@ -14,6 +14,7 @@ $sources = @(
     "character\characters\Clara.cpp",
     "character\characters\Bronya.cpp",
     "character\characters\Welt.cpp",
+    "character\characters\Bailu.cpp",
     "character\Status.cpp",
     "enemy\Enemy.cpp",
     "enemy\enemies\Jarilo-VI\AutomatonBeetle.cpp",
