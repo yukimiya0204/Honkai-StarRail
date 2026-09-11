@@ -27,6 +27,7 @@ public:
     void onTakeDamaged(Enemy& target, BattleContext& ctx, int select)                           override;
     void takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element) override;
     void applyGiftForDeath(Character& target, BattleContext& ctx);
+    float healAmountByUltBuff(float maxHp) const;
     inline bool getGiftFlag() const { return canApplyGiftForDeath; }
 
 private:
@@ -40,7 +41,6 @@ private:
     float GiftForDeathTrajectoryTable() const;
     float GiftForDeathValueTrajectoryTable() const;
     
-    float& healAmountByUltBuff(float maxHp) const;
     void applyUltBuff(Character& target, BattleContext& ctx);
 
     void applyAdditional1(Character& target, BattleContext& ctx);

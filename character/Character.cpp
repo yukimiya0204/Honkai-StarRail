@@ -195,9 +195,20 @@ void Character::onTurnStartToCheckBuffs(BattleContext& ctx)
     {
         // ここにバフのチェック処理を追加
         if(buff.buffId != BUFFID_BAILU_ULT_BUFF && 
-            ctx.getCharacterById(JsonLoader::nameToId("Bailu")) != nullptr)
+            ctx.getCharacterById(JsonLoader::nameToId("Bailu")))
         {
             removeBuffByBuffId(BUFFID_BAILU_MIGRATION_UP);
+        }
+        if(buff.buffId == BUFFID_BAILU_ULT_BUFF)
+        {
+            auto it = std::find_if(party.begin(), party.end(), [](Character* character){
+                    return character->name == "Bailu";
+                });
+            if(it != party.end())
+            {
+                Bailu* bailu = dynamic_cast<Bailu*>(*it);
+                buff.value = bailu->healAmountByUltBuff(bailu->status.MaxHp);
+            }
         }
     }
 }

@@ -98,7 +98,7 @@ float Bailu::GiftForDeathValueTrajectoryTable() const
     return table[GiftTrajectory - 1];
 }
 
-float& Bailu::healAmountByUltBuff(float maxHp) const
+float Bailu::healAmountByUltBuff(float maxHp) const
 {
     float result = maxHp * GiftTrajectoryTable() + GiftValueTrajectoryTable();
     return result;
