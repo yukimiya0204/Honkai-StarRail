@@ -426,5 +426,39 @@ void Bailu::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx
     status.CurrentHp, status.MaxHp);
 }
 
+void Bailu::useSkill(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int select)
+{
+}
+
+void Bailu::onBattleStart(BattleContext& ctx)
+{
+}
+
+void Bailu::onAlive(BattleContext& ctx)
+{
+}
+
+void Bailu::onDead(BattleContext& ctx)
+{   
+}
+
+void Bailu::onTurnStart(BattleContext& ctx)
+{   
+}
+
+void Bailu::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{   
+}
+
+void Bailu::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+
+
 
 

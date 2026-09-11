@@ -469,7 +469,6 @@ void Bronya::onTurnStart(BattleContext& ctx)
 }
 void Bronya::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
-
 }
 
 void Bronya::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
