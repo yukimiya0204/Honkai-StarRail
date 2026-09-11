@@ -36,6 +36,10 @@ Bailu::Bailu()
 
 }
 
+Bailu::~Bailu()
+{
+}
+
 float Bailu::BasicTrajectoryTable() const 
 {
     const float table[] = {0.50f, 0.60f, 0.70f, 0.80f, 0.90f, 1.00f, 1.10f};

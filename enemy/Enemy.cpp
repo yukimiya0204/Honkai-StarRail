@@ -815,7 +815,7 @@ void Enemy::onTurnStartToCheckBuffs(BattleContext& ctx)
     {
         // ここにバフのチェック処理を追加
         if(buff.buffId != DEBUFFID_WELT_ULT_WEIGHTLESS && 
-            ctx.getCharacterById(JsonLoader::nameToId("Welt")) != nullptr)
+            ctx.getCharacterById(JsonLoader::nameToId("Welt")))
         {
             removeBuffByBuffId(DEBUFFID_WELT_GIFT_WEIGHTLESS_SPD_DOWN);
             removeBuffByBuffId(DEBUFFID_WELT_GIFT_WEIGHTLESS_DEF_DOWN);

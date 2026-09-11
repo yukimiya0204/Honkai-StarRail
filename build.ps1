@@ -45,6 +45,7 @@ if(!(Test-Path $objDir)){ New-Item -ItemType Directory $objDir | Out-Null }
 
 $objs   = @()
 $rebuilt = 0
+$newestHeaderTime = (Get-ChildItem -Path . -Recurse -Filter "*.h" | Measure-Object -Property LastWriteTime -Maximum).Maximum
 
 Write-Host "差分コンパイル中..." -ForegroundColor Cyan
 $start = Get-Date
@@ -60,7 +61,7 @@ foreach($src in $sources){
     if(Test-Path $objPath){
         $srcTime = (Get-Item $src).LastWriteTime
         $objTime = (Get-Item $objPath).LastWriteTime
-        if($objTime -gt $srcTime){ $needBuild = $false }
+        if($objTime -gt $srcTime -and $objTime -gt $newestHeaderTime){ $needBuild = $false }
     }
 
     if($needBuild){
