@@ -250,7 +250,7 @@ const char* getBattleState(){
             << "\"additional_DMG_Taken\":" << (c->status.Additional_DMG_Taken * 100.0f)<< ","
             << "\"buffs\": [";
             for (size_t i = 0; i < c->buffs.size(); ++i) {
-                ss << "\"" << commentedBuff(c->buffs[i]) << "\"";
+                ss << "\"" << commentedBuff(c->buffs[i], ctx) << "\"";
                 if (i < c->buffs.size() - 1) ss << ",";
             }
             ss << "]"; // buffs配列を閉じる
@@ -274,7 +274,7 @@ const char* getBattleState(){
             << "\"maxToughness\":" << e->status.MaxToughness << ","
             << "\"buffs\": [";
             for (size_t i = 0; i < e->buffs.size(); ++i) {
-                ss << "\"" << commentedBuff(e->buffs[i]) << "\"";
+                ss << "\"" << commentedBuff(e->buffs[i], ctx) << "\"";
                 if (i < e->buffs.size() - 1) ss << ",";
             }
             ss << "]"; // buffs配列を閉じる

@@ -4,7 +4,7 @@
 #include "BuffId.h"
 
 
-std::string commentedBuff(BuffEntry& buff){
+std::string commentedBuff(BuffEntry& buff, BattleContext& ctx){
     std::ostringstream oss;
     switch (buff.buffId)
     {//キャラクターのバフ・デバフ
@@ -99,6 +99,23 @@ std::string commentedBuff(BuffEntry& buff){
         break;
     case BUFFID_BAILU_MIGRATION_UP:
         oss << "移行: 効果アップ。" << buff.value * 100 << "%。" ;
+        break;
+    //停雲
+    case BUFFID_TINGYUN_ADDITIONAL1:
+        oss << "留晴(追加能力1): 速度 +" << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
+        break;
+    case BUFFID_TINGYUN_ADDITIONAL2:
+        oss << "除災(追加能力2): 通常攻撃与ダメージ +" << buff.value * 100 << "%。" ;
+        break;
+    case BUFFID_TINGYUN_SKILL:
+    {
+        Status* s = ctx.getCharStatusById(buff.sourceId);
+        int atkValue = s->Atk * buff.value;
+        oss << "賜福: 攻撃力 +" << atkValue << "。" << "残り" << buff.duration << "ターン";
+        break;
+    }    
+    case BUFFID_TINGYUN_ULT_DMG_BOOST:
+        oss << "慶雲光覆儀祷: 与ダメージ +" << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
         break;
     //敵のバフ・デバフ
     case  DEBUFFID_SILVERMANESOLDIER_DEF_BOOST_DOWN:
