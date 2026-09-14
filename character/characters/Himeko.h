@@ -21,6 +21,8 @@ public:
     void onAlive(BattleContext& ctx)                                                            override;
     void onDead(BattleContext& ctx)                                                             override;
     void onTurnStart(BattleContext& ctx)                                                        override;
+    void onMyTurnStart(BattleContext& ctx)                                                      override;
+    void onMyTurnEnd(BattleContext& ctx)                                                        override;
     void onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)                override;
     void onTakeDamaged(Enemy& target, BattleContext& ctx, int select)                           override;
     void takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element) override;

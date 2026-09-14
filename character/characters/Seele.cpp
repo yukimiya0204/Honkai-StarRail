@@ -288,7 +288,7 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             "basic_total"
         );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id,  "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), *this, "basic_total", ctx);
     }
     else
     {
@@ -350,7 +350,7 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             "basic_total"
         );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), ELEMENT_QUANTUM, this->id, "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), *this, "basic_total", ctx);
     }
     //遺物の処理
 
@@ -432,7 +432,7 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
             "skill_total"
         );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), ELEMENT_QUANTUM, this->id, "skill_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), *this, "skill_total", ctx);
     }
     else
     {
@@ -496,7 +496,7 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
             "skill_total"
         );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), ELEMENT_QUANTUM, this->id, "skill_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), *this, "skill_total", ctx);
     }
 
     //遺物の処理
@@ -661,7 +661,7 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
             "skill_total"
         );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), ELEMENT_QUANTUM, this->id, "skill_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), *this, "skill_total", ctx);
     }
     else
     {
@@ -728,7 +728,7 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
             "skill_total"
         );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), ELEMENT_QUANTUM, this->id, "skill_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), *this, "skill_total", ctx);
     }
     //遺物の処理
 
@@ -802,7 +802,7 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
             "skill_total"
         );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), ELEMENT_QUANTUM, this->id, "skill_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), *this, "skill_total", ctx);
     }
     else
     {
@@ -871,7 +871,7 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
         );
 
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), ELEMENT_QUANTUM, this->id, "skill_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), *this, "skill_total", ctx);
     }
 
     //遺物の処理    
@@ -950,7 +950,7 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
             "ult_total"
         );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), ELEMENT_QUANTUM, this->id, "ult_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), *this, "ult_total", ctx);
     }
     else
     {
@@ -999,7 +999,7 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
         );
 
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), ELEMENT_QUANTUM, this->id, "ult_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), *this, "ult_total", ctx);
     }
     //遺物の処理    
 
@@ -1035,6 +1035,14 @@ checkTargetableForEnemies(targetEnemies, ctx);
 
 
 
+void Seele::onMyTurnStart(BattleContext& ctx)
+{
+}
+
+void Seele::onMyTurnEnd(BattleContext& ctx)
+{
+}
+
 //ターン終了時にHPが50%未満の敵がいる場合、追加攻撃の準備をする
 void Seele::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
@@ -1046,7 +1054,7 @@ void Seele::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int sele
 
     if(!canFollowUp)
     {
-        for(auto& target : targets)
+        for(auto& target: targets)
         {
             printf("[onTurnEnd] %d, %d\n", target->status.CurrentHp, target->status.MaxHp);
             if(target->status.CurrentHp < (target->status.MaxHp * 0.50f))

@@ -37,6 +37,9 @@ Tingyun::Tingyun()
     AdditionalAbility1_isOn = true;//昇格2 true or false
     AdditionalAbility2_isOn = true;//昇格4 true or false
     AdditionalAbility3_isOn = true;//昇格6 true or false
+
+    wasBasicAttack = false;
+    isSkillActive = false;
 }
 
 Tingyun::~Tingyun()
@@ -50,17 +53,273 @@ float Tingyun::BasicTrajectoryTable() const
     return table[BasicTrajectory - 1];
 }
 
-float Tingyun::SkillTrajectoryTable() const
+float Tingyun::SkillAttackTrajectoryTable() const
 {
-    const float table[] = {};
+    // 25%, 27.5%, 30%, 32.5%, 35%, 37.5%, 40.63%, 43.75%, 46.88%, 50%, 52.5%, 55%
+    const float table[] = {0.25f, 0.275f, 0.30f, 0.325f, 0.35f, 0.375f, 0.4063f, 0.4375f, 0.4688f, 0.50f, 0.525f, 0.55f};
     return table[SkillTrajectory - 1];
 }
 
-float Tingyun::SkillAttackTrajectoryTable() const   
+float Tingyun::SkillAttackLimitTrajectoryTable() const
 {
-    const float table[] = {};
+    // 15%, 16%, 17%, 18%, 19%, 20%, 21.25%, 22.5%, 23.75%, 25%, 26%, 27%
+    const float table[] = {0.15f, 0.16f, 0.17f, 0.18f, 0.19f, 0.20f, 0.2125f, 0.225f, 0.2375f, 0.25f, 0.26f, 0.27f};
     return table[SkillTrajectory - 1]; 
 }
+
+float Tingyun::SkillAdditionalTrajectoryTable() const
+{
+    // 20%, 22%, 24%, 26%, 28%, 30%, 32.5%, 35%, 37.5%, 40%, 42%, 44%
+    const float table[] = {0.20f, 0.22f, 0.24f, 0.26f, 0.28f, 0.30f, 0.325f, 0.35f, 0.375f, 0.40f, 0.42f, 0.44f};
+    return table[SkillTrajectory - 1];
+}
+
+float Tingyun::UltTrajectoryTable() const
+{
+    // 20%, 23%, 26%, 29%, 32%, 35%, 38.75%, 42.5%, 46.25%, 50%, 53%, 56%
+    const float table[] = {0.20f, 0.23f, 0.26f, 0.29f, 0.32f, 0.35f, 0.3875f, 0.425f, 0.4625f, 0.50f, 0.53f, 0.56f};
+    return table[UltTrajectory - 1];
+}
+
+float Tingyun::GiftTrajectoryTable() const
+{
+    // 30%, 33%, 36%, 39%, 42%, 45%, 48.75%, 52.5%, 56.25%, 60%, 63%, 66%
+    const float table[] = {0.30f, 0.33f, 0.36f, 0.39f, 0.42f, 0.45f, 0.4875f, 0.525f, 0.5625f, 0.60f, 0.63f, 0.66f};
+    return table[GiftTrajectory - 1];
+}
+
+float Tingyun::clampSkillAttack(Character& target, BuffEntry* buff, BattleContext& ctx)
+{
+    float value = SkillAttackTrajectoryTable();
+    float limit = SkillAttackLimitTrajectoryTable();
+    if(buff != nullptr)
+    {
+        removeBuffEffect(*buff);
+    }
+
+    float targetValue = target.status.Atk * value;
+    float realValue = status.RealAtk * limit;
+
+    if(targetValue < realValue)
+    {
+        value = realValue / target.status.Atk; 
+    }
+    return value;
+}
+
+
+void Tingyun::applySkillAttack(Character& target, BattleContext& ctx)
+{
+    std::vector<Character*>& party = ctx.getParty();
+
+    BuffEntry buff;
+    buff.sourceId = id;   // Tingyun固有ID
+    buff.uniqueId = -1; // 固有IDは-1に設定
+    buff.either   = BUFF;
+    buff.buffId   = BUFFID_TINGYUN_SKILL;
+    buff.type     = BUFF_ATK_UP;
+    buff.isChar   = true;
+    buff.isSkill   = true;
+    buff.isSustain = false;
+    buff.value    = clampSkillAttack(target, nullptr, ctx);
+    buff.duration = 3;
+    buff.stack    = -1;  
+    buff.durationType = DURATION_TYPE_TURN;
+
+
+    // 同じ光円錐からの同じバフだけ上書き]
+    for(auto& member : party)
+    {
+        if(member->isBuffActive(buff.buffId)){ member->removeBuffByBuffId(buff.buffId); break;}
+    }
+    addBuff(buff);
+}
+
+void Tingyun::removeSkillAttack(Character& target, BattleContext& ctx)
+{
+    removeBuffByBuffId(BUFFID_TINGYUN_SKILL);
+}
+
+float Tingyun::onSkillAdditional(Enemy& target, BattleContext& ctx, float currentDmg)
+{
+     Damage d;
+    float dmg_total = 0.0f;
+
+    if(!target.isTargetable())
+    {
+        //ロブに追加
+        BattleLog::addDamage(
+            this->name, target.name, static_cast<int>(dmg_total + currentDmg), false,
+            target.status.MaxHp, target.status.CurrentHp,
+            target.status.MaxToughness, target.status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            "additional_total"
+        );
+        return dmg_total + currentDmg;
+    }
+    else
+    {
+
+        // 乱数生成 of 初期化
+        float roll = RandomGen::getRandomFloat();
+        bool isCrit = false;
+
+        if(roll < status.CritRate)
+        {
+            isCrit = true;    
+        }
+        // ダメージ計算
+        float dmg = d.Damage_calc
+        (
+            d.BaseDmg_calc(status.RealAtk, SkillAttackTrajectoryTable(), 0),
+            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
+            d.DamageCoefficient_calc(status.Lightning_DMG_Boost, 0.0f),
+            d.WeakMultiplier(status.Weaken),
+            d.DamageCalc_defMultiplier(target.status.Level,
+            status.Level,  target.status.Def, 0.0f, status.def_Ignore),
+            d.AttributeRes_calc(target.status.Lightning_RES, status.Lightning_RES_PEN),
+            d.DMGTaken_calc(status.Lightning_DMG_Taken, 0.0f),
+            d.DMG_Mitigation_Multiplier(buffs),
+            d.BreakMulti_calc(target.status.Toughness),
+            &target.getStatus()
+        );
+        dmg_total += dmg;
+        // ログに追加
+        BattleLog::addDamage(
+            this->name, target.name, static_cast<int>(dmg_total), isCrit,
+            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total + currentDmg)),
+            target.status.MaxToughness, target.status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            "additional_total"
+        );
+        return dmg_total + currentDmg;
+    }
+}
+
+void Tingyun::applyUltDmgBoostBuff(Character& target, BattleContext& ctx)
+{
+    BuffEntry buff;
+    buff.sourceId = id;   // Tingyun固有ID
+    buff.uniqueId = -1; // 固有IDは-1に設定
+    buff.either   = BUFF;
+    buff.buffId   = BUFFID_TINGYUN_ULT_DMG_BOOST;
+    buff.type     = BUFF_DMG_ALL_UP;
+    buff.isChar   = true;
+    buff.isSkill   = true;
+    buff.isSustain = false;
+    buff.value    = UltTrajectoryTable();
+    buff.duration = 2;
+    buff.stack    = -1;  
+    buff.durationType = DURATION_TYPE_TURN;
+
+    target.removeBuffByBuffId(BUFFID_TINGYUN_ULT_DMG_BOOST);
+    target.addBuff(buff);
+}
+
+float Tingyun::onGiftAdditionalDmg(Enemy& target, BattleContext& ctx, float currentDmg)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    for(auto& c : party)
+    {
+        if(searchBuffToCharacter(BUFFID_TINGYUN_SKILL, *c))
+        {
+            float dmg_total = 0.0f;
+            Damage d;
+
+            // 乱数生成 of 初期化
+            float roll = RandomGen::getRandomFloat();
+            bool isCrit = false;
+
+            if(roll < status.CritRate)
+            {
+                isCrit = true;    
+            }
+            // ダメージ計算
+            float dmg = d.Damage_calc
+            (
+                d.BaseDmg_calc(c->status.RealAtk, GiftTrajectoryTable(), 0),
+                d.DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
+                d.DamageCoefficient_calc(c->status.Lightning_DMG_Boost, 0.0f),
+                d.WeakMultiplier(c->status.Weaken),
+                d.DamageCalc_defMultiplier(target.status.Level,
+                c->status.Level,  target.status.Def, 0.0f, status.def_Ignore),
+                d.AttributeRes_calc(target.status.Lightning_RES, c->status.Lightning_RES_PEN),
+                d.DMGTaken_calc(c->status.Lightning_DMG_Taken, 0.0f),
+                d.DMG_Mitigation_Multiplier(buffs),
+                d.BreakMulti_calc(target.status.Toughness),
+                &target.getStatus()
+            );
+            dmg_total += dmg;
+            // ログに追加
+            BattleLog::addDamage(
+                this->name, target.name, static_cast<int>(dmg_total), isCrit,
+                target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total + currentDmg)),
+                target.status.MaxToughness, target.status.Toughness,
+                status.MaxEP, status.CurrentEP,
+                "additional_total"
+            );
+            return dmg_total;
+        }
+    }
+    return 0.0f;
+}
+
+//留晴 戦闘スキルを発動した時、停雲の速度+20%、1ターン継続。
+void Tingyun::applyAdditional1(BattleContext& ctx)
+{
+    BuffEntry buff;
+    buff.sourceId = id;   // Tingyun固有ID
+    buff.uniqueId = -1; // 固有IDは-1に設定
+    buff.either   = BUFF;
+    buff.buffId   = BUFFID_TINGYUN_ADDITIONAL1;
+    buff.type     = BUFF_SPD_UP;
+    buff.isChar   = true;
+    buff.isSkill   = true;
+    buff.isSustain = false;
+    buff.value    = 0.20f;
+    buff.duration = 1;
+    buff.stack    = -1;  
+    buff.durationType = DURATION_TYPE_TURN;
+
+    removeBuffByBuffId(BUFFID_TINGYUN_ADDITIONAL1);
+    addBuff(buff);
+}
+
+//除災 通常攻撃の与ダメージ+40%。
+void Tingyun::applyAdditional2(BattleContext& ctx)
+{
+    BuffEntry buff;
+    buff.sourceId = id;   // Tingyun固有ID
+    buff.uniqueId = -1; // 固有IDは-1に設定
+    buff.either   = BUFF;
+    buff.buffId   = BUFFID_TINGYUN_ADDITIONAL2;
+    buff.type     = BUFF_BASIC_DMG_UP;
+    buff.isChar   = true;
+    buff.isSkill   = true;
+    buff.isSustain = false;
+    buff.value    = 0.40f;
+    buff.duration = -1;
+    buff.stack    = -1;  
+    buff.durationType = DURATION_TYPE_FOREVER;
+
+    addBuff(buff);
+}
+
+//亨通 停雲はターンが回ってきた時、EPを5回復する。
+void Tingyun::applyAdditional3()
+{
+    gainEP(0.05f);
+    Damage d;
+    BattleLog::addDamage(
+        this->name, this->name, 0, false,
+        status.MaxHp, status.CurrentHp,
+        status.MaxToughness, status.Toughness,
+        status.MaxEP, status.CurrentEP,
+        "additional3"
+    );
+}
+
+
 
 
 void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
@@ -69,6 +328,7 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
+    float basicTrajectry = 0.0f;
     targetEnemies.push_back(&target);
 
     //遺物の処理
@@ -77,7 +337,7 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //キャラの処理
 
     //EPの追加
-    gainEP(0.02f);
+    gainEP(0.20f);
 
     Damage d;
     printf("[%s] 通常攻撃\n", name.c_str());
@@ -94,8 +354,9 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             status.MaxEP, status.CurrentEP,
             "basic_total"
         );
+
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), ELEMENT_LIGHTNING, this->id,  "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), *this, "basic_total", ctx);
     }
     else
     {
@@ -156,8 +417,9 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             status.MaxEP, status.CurrentEP, 
             "basic_total"
         );
+        dmg_total += onGiftAdditionalDmg(target, ctx, dmg_total);
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), ELEMENT_LIGHTNING, this->id, "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), *this, "basic_total", ctx);
     }
     //遺物の処理
 
@@ -173,6 +435,7 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     if(isSamePath) lightCone->onBasicAttackEnd(this, ctx);
 
     //キャラの処理
+    wasBasicAttack = true;
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
@@ -189,7 +452,7 @@ void Tingyun::useSkillToCharacter(Character& target, BattleContext& ctx, int sel
 {
     //遺物の処理
     //光円錐の処理
-    if(isSamePath) lightCone->onSkill();
+    if(isSamePath) lightCone->onSkill(&target, ctx);
     //キャラの処理
 
     //EPの追加
@@ -197,9 +460,14 @@ void Tingyun::useSkillToCharacter(Character& target, BattleContext& ctx, int sel
 
     Damage d;
     printf("[%s]スキル\n", name.c_str());
+    if(!isSkillActive) { isSkillActive = true; }
 
-        
-
+    applySkillAttack(target, ctx);
+    
+    //遺物の処理
+    //光円錐の処理
+    if(isSamePath) lightCone->onSkillEnd(&target, ctx);
+    //キャラの処理
     
 }
 
@@ -207,7 +475,7 @@ void Tingyun::useUltimateToCharacter(Character& target, BattleContext& ctx, int 
 {
     //遺物の処理
     //光円錐の処理
-    if(isSamePath) lightCone->onUltimate();
+    if(isSamePath) lightCone->onUltimate(&target, ctx);
     //キャラの処理
 
     //EPの追加と消費
@@ -219,11 +487,97 @@ void Tingyun::useUltimateToCharacter(Character& target, BattleContext& ctx, int 
 
     //対象にEPを付与
     target.gainEP(50.0f);
+    applyUltDmgBoostBuff(target, ctx);
 
-
-
-    
+    //遺物の処理
+    //光円錐の処理
+    if(isSamePath) lightCone->onUltimateEnd(&target, ctx);
+    //キャラの処理
 }
+
+
+void Tingyun::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
+{
+    //遺物の処理
+    //光円錐の処理
+    //キャラの処理
+    if(dmg < 0) dmg = 0;
+
+    status.CurrentHp -= dmg;
+    Status_ClampHp(&status);
+    if(!isAlive())
+    {
+    }
+
+    printf("[%s] %dダメージ -> %d/%d\n",
+    name.c_str(), dmg, 
+    status.CurrentHp, status.MaxHp);
+    //キャラの処理
+    //光円錐の処理
+    //遺物の処理
+}
+
+
+
+void Tingyun::onBattleStart(BattleContext& ctx)
+{
+    applyAdditional2(ctx);
+}
+
+void Tingyun::onAlive(BattleContext& ctx)
+{
+}
+
+void Tingyun::onDead(BattleContext& ctx)
+{
+}
+
+void Tingyun::onTurnStart(BattleContext& ctx)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    if(!isSkillActive) return;
+
+    for(auto& member : party)
+    {
+        //ターン開始時の処理を各キャラに適用
+        if(member->isBuffActive(BUFFID_TINGYUN_SKILL))
+        {
+            BuffEntry& buff = member->getBuff(BUFFID_TINGYUN_SKILL);
+            buff.value = clampSkillAttack(*member, &buff, ctx);
+            member->applyBuffEffect(buff);
+            return;
+        }
+    }
+    isSkillActive = false;
+}
+
+void Tingyun::onMyTurnStart(BattleContext& ctx)
+{
+    applyAdditional3();
+}
+
+void Tingyun::onMyTurnEnd(BattleContext& ctx)
+{
+}
+
+void Tingyun::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::useSkill(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::useUltimate(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+
+
 
 
 

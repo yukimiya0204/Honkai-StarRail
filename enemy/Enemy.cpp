@@ -5,6 +5,7 @@
 
 #include "Enemy.h"
 #include "../character/characters/Welt.h"
+#include "../character/characters/Tingyun.h"
 #include "../loader/JsonLoader.h"
 #include "../battle/BattleLog.h"
 #include "../battle/DamageCalc.h"
@@ -100,12 +101,12 @@ Enemy::Enemy()
 
 
     //=======ダメージ・回復=======
-    void Enemy::takeDamage(int dmg, Element attackElem, int id,
+    void Enemy::takeDamage(int dmg, Character& source,
         std::string type, BattleContext& ctx){
         printf("[finalDmg]受け取り : %d\n", dmg);
         if(dmg < 0) dmg = 0;
         
-        onTakeDamage(ctx);
+        onTakeDamage(source, ctx);
         status.CurrentHp -= dmg;
         Status_ClampHp(&status);
         printf("current hp : %d\n", status.CurrentHp);
@@ -134,13 +135,25 @@ Enemy::Enemy()
 
     } 
 
-    void Enemy::onTakeDamage(BattleContext& ctx)
+    void Enemy::onTakeDamage(Character& source, BattleContext& ctx)
+    {
+        onTakeDamageAsToCharactersBuff(source, ctx);
+        onTakeDamageAsToDebuff(source, ctx);
+    }
+
+    void Enemy::onTakeDamageAsToCharactersBuff(Character& source, BattleContext& ctx)
+    {
+        return;
+    }
+
+    void Enemy::onTakeDamageAsToDebuff(Character& source, BattleContext& ctx)
     {
         std::vector<Character*>& party = ctx.getParty();
 
         // 各キャラクターから与えられたデバフIdに応じた処理を行う
         for(auto& buff : buffs){
-            if(buff.buffId == DEBUFFID_WELT_ULT_WEIGHTLESS && buff.ableCount > 0){
+            if(buff.buffId == DEBUFFID_WELT_ULT_WEIGHTLESS && buff.ableCount > 0)
+            {
                 auto it = std::find_if(party.begin(), party.end(), [](Character* character){
                     return character->name == "Welt";
                 });

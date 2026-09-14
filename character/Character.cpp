@@ -4,6 +4,7 @@
 
 #include "Character.h"
 #include "characters/Welt.h"
+#include "characters/Tingyun.h"
 #include "characters/Bailu.h"
 #include "../battle/BattleLog.h"
 #include "../common/DoTCalc.h"
@@ -753,6 +754,23 @@ void Character::equipLightCone(LightCone* lc){
     
 }
 
+float Character::applyAdditionalByAttack(Enemy& target, BattleContext& ctx, float currentDmg)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    float additionalDmg = currentDmg;
+    for(auto& b : buffs)
+    {
+        //停雲がいる場合 付加ダメージを適用
+        if(b.buffId == BUFFID_TINGYUN_SKILL)
+        {
+            Character* character = ctx.getCharacterById(JsonLoader::nameToId("Tingyun"));
+            Tingyun* tingyun = dynamic_cast<Tingyun*>(character);
+            if(tingyun) additionalDmg += tingyun->onSkillAdditional(target, ctx, additionalDmg);    
+        }
+        //~~がいる場合
+    }
+    return additionalDmg;
+}
 
 void Character::applyBuffsByAttackForThis(std::vector<Enemy*>& target, Character& character, BattleContext& ctx)
 {

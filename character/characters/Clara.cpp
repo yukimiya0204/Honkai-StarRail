@@ -259,7 +259,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         );
 
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id,  "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), *this, "basic_total", ctx);
     }
     //敵が攻撃可能なとき
     else 
@@ -303,7 +303,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             "basic_total"
         );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id, "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), *this, "basic_total", ctx);
 
     }
     //遺物の処理
@@ -373,7 +373,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
                 "skill_total"
             );
             //ダメージを与える
-            e->takeDamage(static_cast<int>(dmg_personal), ELEMENT_PHYSICAL, this->id,  "skill_total", ctx);
+            e->takeDamage(static_cast<int>(dmg_personal), *this, "skill_total", ctx);
         }
         //敵が攻撃可能なとき
         else
@@ -487,7 +487,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
                 "skill_total"
             );
             //ダメージを与える
-            e->takeDamage(static_cast<int>(dmg_personal), ELEMENT_PHYSICAL, this->id, "skill_total", ctx);
+            e->takeDamage(static_cast<int>(dmg_personal), *this, "skill_total", ctx);
         }
 
         //すべての敵に与えたダメージを合計する
@@ -629,7 +629,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
             "counter"
         );
         //ダメージを与える
-        e->takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id,  "counter", ctx);
+        e->takeDamage(static_cast<int>(dmg_total), *this, "counter", ctx);
     }
     // 敵が攻撃可能なとき
     else
@@ -679,7 +679,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
         );
 
         //ダメージを与える
-        e->takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id,  "counter", ctx);
+        e->takeDamage(static_cast<int>(dmg_total), *this, "counter", ctx);
     }
     //遺物の処理
 
@@ -746,7 +746,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
             "counter"
         );
         //ダメージを与える
-        e->takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id,  "counter", ctx);
+        e->takeDamage(static_cast<int>(dmg_total), *this, "counter", ctx);
     }
     // 敵が攻撃可能なとき
     else
@@ -796,7 +796,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
             "counter"
         );
         //ダメージを与える
-        e->takeDamage(static_cast<int>(dmg_total), ELEMENT_PHYSICAL, this->id,  "counter", ctx);
+        e->takeDamage(static_cast<int>(dmg_total), *this, "counter", ctx);
         //敵１体に対する処理
         //遺物の処理
         //光円錐の処理
@@ -837,7 +837,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
                     "counter"
                 );
                 //ダメージを与える
-                adjacentEnemy->takeDamage(static_cast<int>(dmg_personal), ELEMENT_PHYSICAL, this->id,  "counter", ctx);
+                adjacentEnemy->takeDamage(static_cast<int>(dmg_personal), *this, "counter", ctx);
             }
             else
             {
@@ -892,7 +892,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
             );
             
             //ダメージを与える
-            adjacentEnemy->takeDamage(static_cast<int>(dmg_personal), ELEMENT_PHYSICAL, this->id,  "counter", ctx);
+                adjacentEnemy->takeDamage(static_cast<int>(dmg_personal), *this, "counter", ctx);
 
             //すべての敵に与えたダメージを合計する
             dmg_total += dmg_personal;
@@ -949,6 +949,14 @@ void Clara::onDead(BattleContext& ctx)
 {
 }
 void Clara::onTurnStart(BattleContext& ctx)
+{
+}
+
+void Clara::onMyTurnStart(BattleContext& ctx)
+{
+}
+
+void Clara::onMyTurnEnd(BattleContext& ctx)
 {
 }
 

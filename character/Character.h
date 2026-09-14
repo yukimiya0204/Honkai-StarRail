@@ -76,7 +76,8 @@ public:
     //光円錐装備 
     void equipLightCone(LightCone* lc);
     //各キャラの動きをまとめた
-    void applyBuffsByAttackForThis(std::vector<Enemy*>& target, Character& character, BattleContext& ctx);
+    float applyAdditionalByAttack(Enemy& target, BattleContext& ctx, float currentDmg);//攻撃中の付加ダメージ適応
+    void applyBuffsByAttackForThis(std::vector<Enemy*>& target, Character& character, BattleContext& ctx);//すべての攻撃が終了した後のバフ適用
     void applyBuffsByDeath(Character& target, BattleContext& ctx);
     //純粋仮想関数1
     virtual void useBasicAttack(Enemy& target, BattleContext& ctx, int select) = 0;
@@ -88,6 +89,8 @@ public:
     virtual void onAlive(BattleContext& ctx) = 0;
     virtual void onDead(BattleContext& ctx) = 0;    
     virtual void onTurnStart(BattleContext& ctx) = 0;
+    virtual void onMyTurnStart(BattleContext& ctx) = 0;
+    virtual void onMyTurnEnd(BattleContext& ctx) = 0;
     virtual void onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
     virtual void onTakeDamaged(Enemy& target, BattleContext& ctx, int select) = 0;
 

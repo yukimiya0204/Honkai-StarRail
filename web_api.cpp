@@ -356,6 +356,8 @@ static int advanceUntilPlayerTurn(){
 
         if(next->isCharacter){
             Character* c = (Character*)next->unit;
+            //仮想関数
+            c->onMyTurnStart(ctx);
             //バフ・デバフ
             if(!c->isAdditionalTurn){
                 c->tickDebuffs(ctx);
@@ -429,6 +431,7 @@ int doBasicAttack(int charIndex, int enemyIndex)
     {
         member->onTurnEnd(targetEnemies, ctx, enemyIndex);
     }
+    c->onMyTurnStart(ctx);
     sim.removeDeadEnemy(ctx);
 
     // 再行動処理
@@ -493,6 +496,7 @@ int doSkill(int charIndex, int enemyIndex)
     {
         member->onTurnEnd(targetEnemies, ctx, enemyIndex);
     }
+    c->onMyTurnStart(ctx);
     sim.removeDeadEnemy(ctx);
 
     //printf("[Skill後]check3\n");
