@@ -31,9 +31,11 @@ private:
 
     float BasicTrajectoryTable() const;
     float SkillTrajectoryTable()const;
+    float SkillAttackTrajectoryTable() const;
     float UltTrajectoryTable() const;
     float GiftTrajectoryTable() const;
 
+    
 
     int BasicTrajectory;
     int SkillTrajectory;

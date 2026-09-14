@@ -19,15 +19,14 @@ Tingyun::Tingyun()
     
     name = "Tingyun";
     id   = JsonLoader::nameToId(name);
-    printf("[Seele コンストラクタ]id : %d\n", id);
+    printf("[Tingyun コンストラクタ]id : %d\n", id);
     element = ELEMENT_LIGHTNING;
     path = PATH_HARMONY;
     status.BaseAggro = getBaseAggro(path); //アグロ値の初期化
 
-    //固有ステート初期化
+
     
     //軌跡レベル　上から通常　スキル　ウルト　天賦　秘技
-    //実験用の軌跡レベル（鍋のゼーレ）
     BasicTrajectory = 4; //1~ 7
     SkillTrajectory = 6;//1~ 12
     UltTrajectory = 6;//1~ 12
@@ -40,20 +39,29 @@ Tingyun::Tingyun()
     AdditionalAbility3_isOn = true;//昇格6 true or false
 }
 
-Tingyun::~Tingyun
+Tingyun::~Tingyun()
 {
     //何もしない
 }
 
-float Tingyun::BasicTrajectoryTable()
+float Tingyun::BasicTrajectoryTable() const 
 {
     const float table[] = { 0.50f, 0.60f, 0.70f, 0.80f, 0.90f, 1.00f, 1.10f };
     return table[BasicTrajectory - 1];
 }
 
+float Tingyun::SkillTrajectoryTable() const
+{
+    const float table[] = {};
+    return table[SkillTrajectory - 1];
+}
 
+float Tingyun::SkillAttackTrajectoryTable() const   
+{
+    const float table[] = {};
+    return table[SkillTrajectory - 1]; 
+}
 
-//float Tingyun::
 
 void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
@@ -65,7 +73,7 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    if(isSamePath) lightcone->onBasicAttack(this, ctx);
+    if(isSamePath) lightCone->onBasicAttack(this, ctx);
     //キャラの処理
 
     //EPの追加
@@ -181,6 +189,7 @@ void Tingyun::useSkillToCharacter(Character& target, BattleContext& ctx, int sel
 {
     //遺物の処理
     //光円錐の処理
+    if(isSamePath) lightCone->onSkill();
     //キャラの処理
 
     //EPの追加
@@ -189,8 +198,33 @@ void Tingyun::useSkillToCharacter(Character& target, BattleContext& ctx, int sel
     Damage d;
     printf("[%s]スキル\n", name.c_str());
 
+        
+
     
 }
+
+void Tingyun::useUltimateToCharacter(Character& target, BattleContext& ctx, int select)
+{
+    //遺物の処理
+    //光円錐の処理
+    if(isSamePath) lightCone->onUltimate();
+    //キャラの処理
+
+    //EPの追加と消費
+    consumeEP();
+    gainEP(5.0f);
+
+    Damage d;
+    printf("[%s]必殺技\n", name.c_str());
+
+    //対象にEPを付与
+    target.gainEP(50.0f);
+
+
+
+    
+}
+
 
 
 
