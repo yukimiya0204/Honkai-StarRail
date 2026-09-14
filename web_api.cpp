@@ -34,6 +34,8 @@ int getCharacterIndex(Character* c){
 
 EMSCRIPTEN_KEEPALIVE
 void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCount, char** lightconeNames, int lightconeCount){
+    ap.units.clear();
+    currentActiveIndex = -1;
     CharacterFactory::destroyParty(party);
     party.clear();
     for(auto& e : enemies) delete e;
@@ -53,8 +55,10 @@ void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCou
     for(int i = 0; i < (int)party.size(); i++){
         if(i < (int)lcKeys.size() && !lcKeys[i].empty()){
             LightCone* lc = CharacterFactory::createLightConeByKey(lcKeys[i]);
-            if(lc != nullptr) party[i]->equipLightCone(lc);
-            if(party[i]->path == lc->path) party[i]->isSamePath = true;
+            if(lc != nullptr) {
+                party[i]->equipLightCone(lc);
+                if(party[i]->path == lc->path) party[i]->isSamePath = true;
+            }
         }
     }
     for(auto& c : party) {
