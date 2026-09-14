@@ -101,12 +101,12 @@ Enemy::Enemy()
 
 
     //=======ダメージ・回復=======
-    void Enemy::takeDamage(int dmg, Character& source,
+    void Enemy::takeDamage(int dmg, Character* source,
         std::string type, BattleContext& ctx){
         printf("[finalDmg]受け取り : %d\n", dmg);
         if(dmg < 0) dmg = 0;
         
-        onTakeDamage(source, ctx);
+        onTakeDamage(*source, ctx);
         status.CurrentHp -= dmg;
         Status_ClampHp(&status);
         printf("current hp : %d\n", status.CurrentHp);

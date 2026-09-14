@@ -38,7 +38,7 @@ public:
     void        resetFirstToughness();
 
     //=======ダメージ・回復=======
-    virtual void    takeDamage(int dmg, Character& source,
+    virtual void    takeDamage(int dmg, Character* source,
                      std::string type, BattleContext& ctx);
     void onTakeDamage(Character& source, BattleContext& ctx);//各キャラクターから与えられたデバフIdに応じた処理を行う
     void onTakeDamageAsToCharactersBuff(Character& source, BattleContext& ctx);

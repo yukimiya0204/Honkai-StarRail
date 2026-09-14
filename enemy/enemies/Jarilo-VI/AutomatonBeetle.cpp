@@ -80,8 +80,8 @@ void AutomatonBeetle::act(BattleContext& ctx) {
 
 
  //=======ダメージ・回復=======
-void AutomatonBeetle::takeDamage(int dmg, Element attackElem, int id,
-        std::string type, BattleContext& ctx)
+void AutomatonBeetle::takeDamage(int dmg, Character* source,
+    std::string type, BattleContext& ctx)
 {
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
@@ -95,7 +95,7 @@ void AutomatonBeetle::takeDamage(int dmg, Element attackElem, int id,
             return;
         }
 
-        onTakeDamage(ctx);
+        onTakeDamage(*source, ctx);
         status.CurrentHp -= dmg;
         Status_ClampHp(&status);
         printf("current hp : %d\n", status.CurrentHp);
