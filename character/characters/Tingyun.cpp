@@ -308,8 +308,7 @@ void Tingyun::applyAdditional2(BattleContext& ctx)
 //亨通 停雲はターンが回ってきた時、EPを5回復する。
 void Tingyun::applyAdditional3()
 {
-    gainEP(0.05f);
-    Damage d;
+    gainEP(5.0f);
     BattleLog::addDamage(
         this->name, this->name, 0, false,
         status.MaxHp, status.CurrentHp,
@@ -337,7 +336,7 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //キャラの処理
 
     //EPの追加
-    gainEP(0.20f);
+    gainEP(20.0f);
 
     Damage d;
     printf("[%s] 通常攻撃\n", name.c_str());
