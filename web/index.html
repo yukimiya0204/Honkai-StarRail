@@ -714,7 +714,8 @@ const CHARACTER_ULTIMATE_OPTIONS = {
     Bronya: [{ label: "必殺技", requiresTarget: true }],
     Himeko: [{ label: "必殺技", requiresTarget: true }],
     Welt:   [{ label: "必殺技", requiresTarget: true }],
-    Bailu:  [{ label: "必殺技", requiresTarget: false }]
+    Bailu:  [{ label: "必殺技", requiresTarget: false }],
+    Tingyun: [{ label: "必殺技", requiresTarget: true }]
 };
 const DEFAULT_ULTIMATE_OPTIONS = [{ label: "必殺技", requiresTarget: true }];
 
@@ -1484,6 +1485,7 @@ function displayStatus(){
 async function startBattle(){
     battleActive = true;
     selectedEnemyIndex = 0;
+    currentChar = 0;
     selectedUltimateCasterIndex = -1;
     ultimateTargetIndex = -1;
     setUltimateMode(false);
@@ -1491,9 +1493,9 @@ async function startBattle(){
     showScreen("screen-battle");
     addLog("⚔️ 戦闘開始！", "win");
 
+    Module._startBattleLoop();   // ← 追加
     updateBattleUI();
     enableButtons();
-    Module._startBattleLoop();   // ← 追加
     await displayBattleLog();
     updateBattleUI();
 }
@@ -1567,7 +1569,7 @@ function updateBattleUI(){
     }
     console.log("現在操作できるのはキャラクター番号:", activeIndex); 
 
-    const activeChar = state.party[state.activeCharIndex];
+    const activeChar = activeIndex >= 0 ? state.party[activeIndex] : null;
     console.log("アクティブキャラ:", activeChar);
     const nameDisplay = document.getElementById("active-char-name");
 
@@ -1647,7 +1649,8 @@ function updateBattleUI(){
 
     // SP（表示は現在操作中キャラのSPを使う。renderStatusBars内で#sp-displayが更新される）
     if(state.party.length > 0){
-        renderStatusBars(null, 0, 0, state.party[currentChar].sp, 0, 0);
+        const selectedPartyMember = state.party[currentChar] || state.party[0];
+        renderStatusBars(null, 0, 0, selectedPartyMember.sp, 0, 0);
     }
 
     // 勝敗
