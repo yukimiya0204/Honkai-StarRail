@@ -257,7 +257,7 @@ float Welt::applyGiftWeightlessAdditionalDmg_calc(Enemy& target, BattleContext& 
     {
         //ロブに追加
         BattleLog::addDamage(
-            this->name, target.name, static_cast<int>(dmg_total + currentDmg), false,
+            this->name, target.name, static_cast<int>(dmg_total), false,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
             status.MaxEP, status.CurrentEP,
@@ -374,7 +374,7 @@ float Welt::applyAdditional2AdditionalDmg(Enemy& target, BattleContext& ctx, std
     {
         //ロブに追加
         BattleLog::addDamage(
-            this->name, target.name, static_cast<int>(dmg_total + currentDmg), false,
+            this->name, target.name, static_cast<int>(dmg_total), false,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
             status.MaxEP, status.CurrentEP,

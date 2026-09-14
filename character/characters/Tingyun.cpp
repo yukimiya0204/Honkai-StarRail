@@ -149,8 +149,8 @@ float Tingyun::onSkillAdditional(Enemy& target, BattleContext& ctx, float curren
     {
         //ロブに追加
         BattleLog::addDamage(
-            this->name, target.name, static_cast<int>(dmg_total + currentDmg), false,
-            target.status.MaxHp, target.status.CurrentHp,
+            this->name, target.name, static_cast<int>(dmg_total), false,
+            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total + currentDmg)),
             target.status.MaxToughness, target.status.Toughness,
             status.MaxEP, status.CurrentEP,
             "additional_total"
