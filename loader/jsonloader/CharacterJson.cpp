@@ -36,6 +36,8 @@ Status CharacterJson::loadCharacterStatus(const std::string& name) {
     // ステータスを読み込む
     const json& data = j[name];
     s.Hp     = data.value("Hp",    0);
+    s.MaxHp = s.Hp;
+    s.CurrentHp = s.Hp;
     s.Level     = data.value("level",    1);
     s.Atk       = data.value("Atk",      0);
     s.Def       = data.value("Def",      0);
