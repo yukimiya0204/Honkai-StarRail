@@ -284,7 +284,7 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             "basic_total"
         );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), *this, "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
     }
     //敵が攻撃可能なとき
     else
@@ -330,7 +330,7 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             "basic_total"
         );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), *this, "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
     }
     //遺物の処理
     //光円錐の処理

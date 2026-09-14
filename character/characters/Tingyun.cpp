@@ -356,7 +356,7 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         );
 
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), *this, "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
     }
     else
     {
@@ -419,7 +419,7 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         );
         dmg_total += onGiftAdditionalDmg(target, ctx, dmg_total);
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), *this, "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
     }
     //遺物の処理
 

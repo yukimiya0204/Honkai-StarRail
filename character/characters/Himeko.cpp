@@ -222,7 +222,7 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             "basic_total"
         );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), *this, "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
     }
     else
     {
@@ -287,7 +287,7 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             "basic_total"
         );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), *this, "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
     }
 
     //キャラの処理
@@ -377,7 +377,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
             status.MaxEP, status.CurrentEP, 
             "skill_total"
         );
-        target.takeDamage(static_cast<int>(dmg_total), *this, "skill_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
     }
     else
     {
@@ -439,7 +439,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
                 "skill"
             );
             //ダメージを与える
-            target.takeDamage(static_cast<int>(dmg), *this, "skill", ctx);
+            target.takeDamage(static_cast<int>(dmg), this, "skill", ctx);
         }
         //ログに記録
         BattleLog::addDamage
@@ -451,7 +451,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
             "skill_total"
         );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), *this, "skill_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
         //キャラの処理
         if(hasBurnOrHimekoDebuff(target))
         {
@@ -516,7 +516,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
                 "skill_total"
             );
             //ダメージを与える
-            t->takeDamage(static_cast<int>(dmg_personal), *this, "skill_total", ctx);
+            t->takeDamage(static_cast<int>(dmg_personal), this, "skill_total", ctx);
         }
         else
         {
@@ -583,7 +583,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
                 "skill_total"
             );
             //ダメージを与える
-            t->takeDamage(static_cast<int>(dmg_personal), *this, "skill_total", ctx);
+            t->takeDamage(static_cast<int>(dmg_personal), this, "skill_total", ctx);
         }
 
         dmg_total += dmg_personal;
@@ -664,7 +664,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
                 "ult_total"
             );
             //ダメージを与える
-            e->takeDamage(static_cast<int>(dmg_personal), *this, "ult_total", ctx);
+            e->takeDamage(static_cast<int>(dmg_personal), this, "ult_total", ctx);
         }
         else
         {
@@ -710,7 +710,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
                 "ult_total"
             );
             //ダメージを与える
-            e->takeDamage(static_cast<int>(dmg_personal), *this, "ult_total", ctx);
+            e->takeDamage(static_cast<int>(dmg_personal), this, "ult_total", ctx);
         }
         dmg_total += dmg_personal;
         //敵１体に対する処理
@@ -794,7 +794,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
             "additional_total"
         );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), *this, "additional_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "additional_total", ctx);
     }
     else
     {
@@ -862,7 +862,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
             "additional_total"
         );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), *this, "additional_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "additional_total", ctx);
     }
     //遺物の処理
     //光円錐の処理

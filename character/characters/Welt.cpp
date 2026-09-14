@@ -513,7 +513,7 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             dmg_total += applyGiftWeightlessAdditionalDmg_calc(target, ctx, dmg_total);
         }
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), *this, "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
     }
     else
     {
@@ -569,7 +569,7 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             dmg_total += applyGiftWeightlessAdditionalDmg_calc(target, ctx, dmg_total);
         }
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), *this, "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
     }
 
     //遺物の処理
@@ -634,7 +634,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
             dmg_total += applyGiftWeightlessAdditionalDmg_calc(target, ctx, dmg_total);
         }
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), *this, "skill_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
     }
     else
     {
@@ -687,7 +687,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
             dmg_total += applyGiftWeightlessAdditionalDmg_calc(target, ctx, dmg_total);
         }
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), *this, "skill_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
     }
     //最初に狙った敵だけに対しての処理
     //遺物の処理
@@ -743,7 +743,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
                 dmg_personal += applyGiftWeightlessAdditionalDmg_calc(*randomTarget, ctx, dmg_personal);
             }
             //ダメージを与える
-            randomTarget->takeDamage(static_cast<int>(dmg_personal), *this, "skill_total", ctx);
+            randomTarget->takeDamage(static_cast<int>(dmg_personal), this, "skill_total", ctx);
         }
         else
         {
@@ -790,7 +790,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
                 dmg_personal += applyGiftWeightlessAdditionalDmg_calc(*randomTarget, ctx, dmg_personal);
             }
             //ダメージを与える
-            randomTarget->takeDamage(static_cast<int>(dmg_personal), *this, "skill_total", ctx);
+            randomTarget->takeDamage(static_cast<int>(dmg_personal), this, "skill_total", ctx);
         }
         dmg_total += dmg_personal;
         //敵１体に対しての処理
@@ -876,7 +876,7 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
                 dmg_personal += applyGiftWeightlessAdditionalDmg_calc(*enemy, ctx, dmg_personal);
             }
             //ダメージを与える
-            enemy->takeDamage(static_cast<int>(dmg_personal), *this, "ult_total", ctx);
+            enemy->takeDamage(static_cast<int>(dmg_personal), this, "ult_total", ctx);
         }
         else
         {
@@ -935,7 +935,7 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
                 dmg_personal += applyGiftWeightlessAdditionalDmg_calc(*enemy, ctx, dmg_personal);
             }
             //ダメージを与える
-            enemy->takeDamage(static_cast<int>(dmg_personal), *this, "ult_total", ctx);
+            enemy->takeDamage(static_cast<int>(dmg_personal), this, "ult_total", ctx);
             
             dmg_total += dmg_personal;
             //敵1体に対しての処理
