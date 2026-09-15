@@ -74,7 +74,7 @@ void SilvermaneCannoneer::Barrage(BattleContext& ctx) {
 
     for(int i = 0; i < party.size(); i++){
         party[i]->onTakeDamaged(*this, ctx, i);
-        if(party[i]->path == party[i]->lightCone->path){
+        if(party[i]->isSamePath){
             party[i]->lightCone->onHit(party[i], ctx);   // ← LightConeに追加
         }
     }
@@ -105,7 +105,7 @@ void SilvermaneCannoneer::Barrage(BattleContext& ctx) {
 
         for(int i = 0; i < party.size(); i++){
             party[i]->onTakeDamaged(*this, ctx, i);
-            if(party[i]->path == party[i]->lightCone->path){
+            if(party[i]->isSamePath){
                 party[i]->lightCone->onHit(party[i], ctx);   // ← LightConeに追加
             }
         }
@@ -136,7 +136,7 @@ void SilvermaneCannoneer::Barrage(BattleContext& ctx) {
 
         for(int i = 0; i < party.size(); i++){
             party[i]->onTakeDamaged(*this, ctx, i);
-            if(party[i]->path == party[i]->lightCone->path){
+            if(party[i]->isSamePath){
                 party[i]->lightCone->onHit(party[i], ctx);   // ← LightConeに追加
             }
         }
@@ -199,7 +199,7 @@ void SilvermaneCannoneer::followUp(Character& target, BattleContext& ctx, int se
 
     for(int i = 0; i < party.size(); i++){
         party[i]->onTakeDamaged(*this, ctx, i);
-        if(party[i]->path == party[i]->lightCone->path){
+        if(party[i]->isSamePath){
             party[i]->lightCone->onHit(party[i], ctx);   // ← LightConeに追加
         }
     }
@@ -230,7 +230,7 @@ void SilvermaneCannoneer::followUp(Character& target, BattleContext& ctx, int se
 
         for(int i = 0; i < party.size(); i++){
             party[i]->onTakeDamaged(*this, ctx, i);
-            if(party[i]->path == party[i]->lightCone->path){
+            if(party[i]->isSamePath){
                 party[i]->lightCone->onHit(party[i], ctx);   // ← LightConeに追加
             }
         }
@@ -261,7 +261,7 @@ void SilvermaneCannoneer::followUp(Character& target, BattleContext& ctx, int se
 
         for(int i = 0; i < party.size(); i++){
             party[i]->onTakeDamaged(*this, ctx, i);
-            if(party[i]->path == party[i]->lightCone->path){
+            if(party[i]->isSamePath){
                 party[i]->lightCone->onHit(party[i], ctx);   // ← LightConeに追加
             }
         }

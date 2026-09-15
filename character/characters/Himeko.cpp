@@ -478,7 +478,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     for(int i = 0; i < party.size(); i++)
     {
-        if(party[i]->path == party[i]->lightCone->path)
+        if(party[i]->isSamePath)
         {
             if(target.isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx);
             if(!target.isAlive())                   party[i]->lightCone->onKill(party[i], ctx);
@@ -592,7 +592,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
         //光円錐の処理
         for(int i = 0; i < party.size(); i++)
         {
-            if(party[i]->path == party[i]->lightCone->path)
+            if(party[i]->isSamePath)
             {
                 if(t->isFirstToughnessBreak()){     party[i]->lightCone->onBreakEff(party[i], ctx); // 靭性破壊時の処理
                                                     t->resetFirstToughness(); }

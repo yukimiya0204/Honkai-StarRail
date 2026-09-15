@@ -57,7 +57,7 @@ void SilvermaneGunner::act(BattleContext& ctx) {
 
     for(int i = 0; i < party.size(); i++){
         party[i]->onTakeDamaged(*this, ctx, i);
-        if(party[i]->path == party[i]->lightCone->path){
+        if(party[i]->isSamePath){
             party[i]->lightCone->onHit(party[i], ctx);   // ← LightConeに追加
         }
     }

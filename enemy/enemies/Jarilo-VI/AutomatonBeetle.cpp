@@ -72,7 +72,7 @@ void AutomatonBeetle::act(BattleContext& ctx) {
     onAttack(*target, ctx, idx);
 
     for(int i = 0; i < party.size(); i++){
-        if(party[i]->path == party[i]->lightCone->path){
+        if(party[i]->isSamePath){
             party[i]->lightCone->onHit(party[i], ctx);   // ← LightConeに追加
         }
     }
