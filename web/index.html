@@ -718,6 +718,7 @@ const CHARACTER_ULTIMATE_OPTIONS = {
     Tingyun: [{ label: "必殺技", requiresTarget: true }]
 };
 const DEFAULT_ULTIMATE_OPTIONS = [{ label: "必殺技", requiresTarget: true }];
+const CHARACTER_SKILL_OPTIONS_FOR_CHARACTER= ["Tingyun", "Bailu", "Bronya"];
 
 // キャラクター名ごとに、通常時に表示する行動ボタンを定義する
 const CHARACTER_ACTION_OPTIONS = {
@@ -729,6 +730,7 @@ const CHARACTER_ACTION_OPTIONS = {
     Bailu:  ["basic", "skill"],
     Tingyun: ["basic", "skill"]
 };
+
 const DEFAULT_ACTION_OPTIONS = ["basic", "skill"];
 const LIGHTCONE_IMAGES = {
     InTheNight: "images/lightconeimages/in_the_night.png",
@@ -1864,20 +1866,20 @@ async function doSkill(){
         return;
     }
 
-    const isBronyaSkill = attacker.name === "Bronya";
-    const target = isBronyaSkill
+    const isSkillUser = CHARACTER_SKILL_OPTIONS_FOR_CHARACTER.includes(attacker.name);
+    const target = isSkillUser
         ? state.party[selectedCharIndex]
         : state.enemies[selectedEnemyIndex];
 
     if (!target) {
-        console.error(isBronyaSkill
+        console.error(isSkillUser
             ? "スキル対象の味方が見つかりません"
             : "スキル対象の敵が見つかりません");
         return;
     }
 
-    // ブローニャのスキルは味方を対象にするため、Character版を呼び出す
-    const res = isBronyaSkill
+    // スキルは味方を対象にするため、Character版を呼び出す
+    const res = isSkillUser
         ? Module._doSkillToUs(activeIndex, selectedCharIndex)
         : Module._doSkill(activeIndex, selectedEnemyIndex);
 
