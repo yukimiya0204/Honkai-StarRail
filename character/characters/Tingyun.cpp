@@ -281,7 +281,7 @@ void Tingyun::applyAdditional1(BattleContext& ctx)
     buff.stack    = -1;  
     buff.durationType = DURATION_TYPE_TURN;
 
-    removeBuffByBuffId(BUFFID_TINGYUN_ADDITIONAL1);
+    //removeBuffByBuffId(BUFFID_TINGYUN_ADDITIONAL1);
     addBuff(buff);
 }
 
