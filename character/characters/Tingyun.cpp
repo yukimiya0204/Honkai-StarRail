@@ -127,17 +127,17 @@ void Tingyun::applySkillAttack(Character& target, BattleContext& ctx)
     buff.durationType = DURATION_TYPE_TURN;
 
 
-    // 同じ光円錐からの同じバフだけ上書き]
+    // ほかのキャラが同じバフを持っているときに、それを削除して対象キャラにバフを追加する
     for(auto& member : party)
     {
         if(member->isBuffActive(buff.buffId)){ member->removeBuffByBuffId(buff.buffId); break;}
     }
-    addBuff(buff);
+    target.addBuff(buff);
 }
 
 void Tingyun::removeSkillAttack(Character& target, BattleContext& ctx)
 {
-    removeBuffByBuffId(BUFFID_TINGYUN_SKILL);
+    target.removeBuffByBuffId(BUFFID_TINGYUN_SKILL);
 }
 
 float Tingyun::onSkillAdditional(Enemy& target, BattleContext& ctx, float currentDmg)
