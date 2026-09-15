@@ -329,8 +329,8 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
     (
         this->name, target.name, static_cast<int>(healAmount), false,
         target.status.MaxHp,  target.status.CurrentHp,
-        target.status.MaxToughness, target.status.Toughness, 
-        status.MaxEP, status.CurrentEP,
+        0.0f, 0.0f, 
+        target.status.MaxEP, target.status.CurrentEP,
         "heal"
     );
     //遺物の処理
@@ -356,8 +356,8 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
         (
             this->name, party[idx]->name, static_cast<int>(healAmount), false,
             party[idx]->status.MaxHp,  party[idx]->status.CurrentHp,
-            party[idx]->status.MaxToughness, party[idx]->status.Toughness, 
-            status.MaxEP, status.CurrentEP,
+            0.0f, 0.0f, 
+            party[idx]->status.MaxEP, party[idx]->status.CurrentEP,
             "heal"
         );
         //遺物の処理
@@ -396,8 +396,8 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
         (
             this->name, member->name, static_cast<int>(healAmount), false,
             member->status.MaxHp,  member->status.CurrentHp,
-            member->status.MaxToughness, member->status.Toughness, 
-            status.MaxEP, status.CurrentEP,
+            0.0f, 0.0f, 
+            member->status.MaxEP, member->status.CurrentEP,
             "heal"
         );
         //遺物の処理

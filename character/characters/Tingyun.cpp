@@ -277,7 +277,7 @@ void Tingyun::applyAdditional1(BattleContext& ctx)
     buff.isSkill   = true;
     buff.isSustain = false;
     buff.value    = 0.20f;
-    buff.duration = 2;
+    buff.duration = 1;
     buff.stack    = -1;  
     buff.durationType = DURATION_TYPE_TURN;
 
@@ -474,8 +474,8 @@ void Tingyun::useSkillToCharacter(Character& target, BattleContext& ctx, int sel
     (
         this->name, target.name, static_cast<int>(0.0f), false,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(0.0f)), 
-            target.status.MaxToughness, target.status.Toughness, 
-            status.MaxEP, status.CurrentEP, 
+            0.0f, 0.0f, 
+            target.status.MaxEP, target.status.CurrentEP, 
             "skill"
     );
     
