@@ -285,6 +285,10 @@ void Tingyun::applyAdditional1(BattleContext& ctx)
     addBuff(buff);
 
     printf("[%s] 戦闘スキル発動による追加効果1を適用\n", name.c_str());
+    for(auto& buff: buffs)
+    {
+        printf("  適用されたバフ: %s\n", JsonLoader::BuffDebuffTypeToString(buff.type));
+    }
 }
 
 //除災 通常攻撃の与ダメージ+40%。
