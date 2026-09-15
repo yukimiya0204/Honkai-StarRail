@@ -457,11 +457,20 @@ void Tingyun::useSkillToCharacter(Character& target, BattleContext& ctx, int sel
     //EPの追加
     gainEP(30.0f);
 
-    Damage d;
     printf("[%s]スキル\n", name.c_str());
     if(!isSkillActive) { isSkillActive = true; }
 
     applySkillAttack(target, ctx);
+
+    //ログに追加
+    BattleLog::addDamage
+    (
+        this->name, target.name, static_cast<int>(0.0f), false,
+            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(0.0f)), 
+            target.status.MaxToughness, target.status.Toughness, 
+            status.MaxEP, status.CurrentEP, 
+            "skill"
+    );
     
     //遺物の処理
     //光円錐の処理
