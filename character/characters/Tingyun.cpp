@@ -461,6 +461,7 @@ void Tingyun::useSkillToCharacter(Character& target, BattleContext& ctx, int sel
     if(!isSkillActive) { isSkillActive = true; }
 
     applySkillAttack(target, ctx);
+    applyAdditional1(ctx);
 
     //ログに追加
     BattleLog::addDamage
