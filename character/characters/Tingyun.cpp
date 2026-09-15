@@ -281,8 +281,10 @@ void Tingyun::applyAdditional1(BattleContext& ctx)
     buff.stack    = -1;  
     buff.durationType = DURATION_TYPE_TURN;
 
-    //removeBuffByBuffId(BUFFID_TINGYUN_ADDITIONAL1);
+    removeBuffByBuffId(BUFFID_TINGYUN_ADDITIONAL1);
     addBuff(buff);
+
+    printf("[%s] 戦闘スキル発動による追加効果1を適用\n", name.c_str());
 }
 
 //除災 通常攻撃の与ダメージ+40%。
