@@ -152,6 +152,7 @@ void Character::tickBuffs(BattleContext& ctx){
         removeBuffEffect(buff);
         // durationを減らして期限切れを削除
         if(buff.durationType == DURATION_TYPE_TURN && buff.isSustain == false ) buff.duration--;
+        
     }
 
     buffs.erase(
@@ -188,14 +189,15 @@ void Character::tickBuffsOwnTurn(){
     }
 }
 
+//ｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄ
 void Character::onTurnStartToCheckBuffs(BattleContext& ctx)
 {
     std::vector<Character*>& party = ctx.getParty();
 
     for(auto & buff : buffs)
     {
-        // ここにバフのチェック処理を追加
-        if(buff.buffId != BUFFID_BAILU_ULT_BUFF && 
+        // ここが問題
+        if(buff.buffId == BUFFID_BAILU_MIGRATION_UP && 
             ctx.getCharacterById(JsonLoader::nameToId("Bailu")))
         {
             removeBuffByBuffId(BUFFID_BAILU_MIGRATION_UP);
