@@ -475,7 +475,7 @@ void Tingyun::useSkillToCharacter(Character& target, BattleContext& ctx, int sel
         this->name, target.name, static_cast<int>(0.0f), false,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(0.0f)), 
             0.0f, 0.0f, 
-            target.status.MaxEP, target.status.CurrentEP, 
+            status.MaxEP, status.CurrentEP, 
             "skill"
     );
     
