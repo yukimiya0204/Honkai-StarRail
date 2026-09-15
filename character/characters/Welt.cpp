@@ -257,10 +257,14 @@ float Welt::applyGiftWeightlessAdditionalDmg_calc(Enemy& target, BattleContext& 
     {
         //ロブに追加
         BattleLog::addDamage(
-            this->name, target.name, static_cast<int>(dmg_total), false,
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
-            status.MaxEP, status.CurrentEP,
+            target.status.MaxEP, target.status.CurrentEP,
+            this->name, target.name, static_cast<int>(dmg_total), false,
+            "CtoE",
             "additional_total"
         );
         return dmg_total;
@@ -294,10 +298,14 @@ float Welt::applyGiftWeightlessAdditionalDmg_calc(Enemy& target, BattleContext& 
         dmg_total += dmg;
         // ログに追加
         BattleLog::addDamage(
-            this->name, target.name, static_cast<int>(dmg_total), isCrit,
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total + currentDmg)),
             target.status.MaxToughness, target.status.Toughness,
-            status.MaxEP, status.CurrentEP,
+            target.status.MaxEP, target.status.CurrentEP,
+            this->name, target.name, static_cast<int>(dmg_total), isCrit,
+            "CtoE",
             "additional_total"
         );
         return dmg_total;
@@ -374,10 +382,14 @@ float Welt::applyAdditional2AdditionalDmg(Enemy& target, BattleContext& ctx, std
     {
         //ロブに追加
         BattleLog::addDamage(
-            this->name, target.name, static_cast<int>(dmg_total), false,
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
-            status.MaxEP, status.CurrentEP,
+            target.status.MaxEP, target.status.CurrentEP,
+            this->name, target.name, static_cast<int>(dmg_total), false,
+            "CtoE",
             "additional_total"
         );
         return dmg_total;
@@ -411,10 +423,14 @@ float Welt::applyAdditional2AdditionalDmg(Enemy& target, BattleContext& ctx, std
 
         // ログに追加
         BattleLog::addDamage(
-            this->name, target.name, static_cast<int>(dmg_total), isCrit,
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total + currentDmg)),
             target.status.MaxToughness, target.status.Toughness,
-            status.MaxEP, status.CurrentEP,
+            target.status.MaxEP, target.status.CurrentEP,
+            this->name, target.name, static_cast<int>(dmg_total), isCrit,
+            "CtoE",
             "additional_total"
         );
         return dmg_total;
@@ -500,10 +516,14 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage
         (
-            this->name, target.name, static_cast<int>(dmg_total), false,
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
-            status.MaxEP, status.CurrentEP,
+            target.status.MaxEP, target.status.CurrentEP,
+            this->name, target.name, static_cast<int>(dmg_total), false,
+            "CtoE",
             "basic_total"
         );
         //付加ダメージの処理
@@ -556,10 +576,14 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage
         (
-            this->name, target.name, static_cast<int>(dmg_total), isCrit,
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
             target.status.MaxToughness, target.status.Toughness,
-            status.MaxEP, status.CurrentEP,
+            target.status.MaxEP, target.status.CurrentEP,
+            this->name, target.name, static_cast<int>(dmg_total), isCrit,
+            "CtoE",
             "basic_total"
         );
         //付加ダメージの処理
@@ -621,10 +645,14 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage
         (
-            this->name, target.name, static_cast<int>(dmg_total), false,
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
-            status.MaxEP, status.CurrentEP,
+            target.status.MaxEP, target.status.CurrentEP,
+            this->name, target.name, static_cast<int>(dmg_total), false,
+            "CtoE",
             "skill_total"
         );
         //付加ダメージの処理
@@ -674,10 +702,14 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage
         (
-            this->name, target.name, static_cast<int>(dmg_total), isCrit,
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
             target.status.MaxToughness, target.status.Toughness,
-            status.MaxEP, status.CurrentEP,
+            target.status.MaxEP, target.status.CurrentEP,
+            this->name, target.name, static_cast<int>(dmg_total), isCrit,
+            "CtoE",
             "skill_total"
         );
         //付加ダメージの処理
@@ -723,10 +755,14 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
             //ログに記録
             BattleLog::addDamage
             (
-                this->name, randomTarget->name, static_cast<int>(dmg_personal), false,
+                status.MaxHp, status.CurrentHp,
+                status.MaxToughness, status.Toughness,
+                status.MaxEP, status.CurrentEP,
                 randomTarget->status.MaxHp, randomTarget->status.CurrentHp,
                 randomTarget->status.MaxToughness, randomTarget->status.Toughness,
-                status.MaxEP, status.CurrentEP,
+                randomTarget->status.MaxEP, randomTarget->status.CurrentEP,
+                this->name, randomTarget->name, static_cast<int>(dmg_personal), false,
+                "CtoE",
                 "skill_total"
             );
 
@@ -777,10 +813,14 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
             //ログに記録
             BattleLog::addDamage
             (
-                this->name, randomTarget->name, static_cast<int>(dmg_personal), false,
+                status.MaxHp, status.CurrentHp,
+                status.MaxToughness, status.Toughness,
+                status.MaxEP, status.CurrentEP,
                 randomTarget->status.MaxHp, math.sub(randomTarget->status.CurrentHp, static_cast<int>(dmg_personal)),
                 randomTarget->status.MaxToughness, randomTarget->status.Toughness,
-                status.MaxEP, status.CurrentEP,
+                randomTarget->status.MaxEP, randomTarget->status.CurrentEP,
+                this->name, randomTarget->name, static_cast<int>(dmg_personal), false,
+                "CtoE",
                 "skill_total"
             );
             //付加ダメージの処理
@@ -864,10 +904,14 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
              //ログに記録
             BattleLog::addDamage
             (
-                this->name, enemy->name, static_cast<int>(dmg_personal), false,
+                status.MaxHp, status.CurrentHp,
+                status.MaxToughness, status.Toughness,
+                status.MaxEP, status.CurrentEP,
                 enemy->status.MaxHp, enemy->status.CurrentHp,
                 enemy->status.MaxToughness, enemy->status.Toughness,
-                status.MaxEP, status.CurrentEP,
+                enemy->status.MaxEP, enemy->status.CurrentEP,
+                this->name, enemy->name, static_cast<int>(dmg_personal), false,
+                "CtoE",
                 "ult_total"
             );
             //付加ダメージの処理
@@ -912,10 +956,14 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
                 //ログに記録
                 BattleLog::addDamage
                 (
-                    this->name, enemy->name, static_cast<int>(dmg), false,
+                    status.MaxHp, status.CurrentHp,
+                    status.MaxToughness, status.Toughness,
+                    status.MaxEP, status.CurrentEP,
                     enemy->status.MaxHp, math.sub(enemy->status.CurrentHp, static_cast<int>(dmg)),
                     enemy->status.MaxToughness, enemy->status.Toughness,
-                    status.MaxEP, status.CurrentEP,
+                    enemy->status.MaxEP, enemy->status.CurrentEP,
+                    this->name, enemy->name, static_cast<int>(dmg), false,
+                    "CtoE",
                     "ult_hit"
                 );             
             }
@@ -923,10 +971,14 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
             //ログに記録
             BattleLog::addDamage
             (
-                this->name, enemy->name, static_cast<int>(dmg_personal), false,
+                status.MaxHp, status.CurrentHp,
+                status.MaxToughness, status.Toughness,
+                status.MaxEP, status.CurrentEP,
                 enemy->status.MaxHp, math.sub(enemy->status.CurrentHp, static_cast<int>(dmg_personal)),
                 enemy->status.MaxToughness, enemy->status.Toughness,
-                status.MaxEP, status.CurrentEP,
+                enemy->status.MaxEP, enemy->status.CurrentEP,
+                this->name, enemy->name, static_cast<int>(dmg_personal), false,
+                "CtoE",
                 "ult_total"
             );
             //付加ダメージの処理

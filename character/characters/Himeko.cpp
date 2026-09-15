@@ -215,10 +215,14 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage
         (
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            target.status.MaxHp, target.status.CurrentHp,
+            target.status.MaxToughness, target.status.Toughness,
+            target.status.MaxEP, target.status.CurrentEP,
             this->name, target.name, static_cast<int>(dmg_total), false,
-            target.status.MaxHp, target.status.CurrentHp, 
-            target.status.MaxToughness, target.status.Toughness, 
-            status.MaxEP, status.CurrentEP, 
+            "CtoE",
             "basic_total"
         );
         //ダメージを与える
@@ -264,10 +268,14 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
             BattleLog::addDamage
             (
+                status.MaxHp, status.CurrentHp,
+                status.MaxToughness, status.Toughness,
+                status.MaxEP, status.CurrentEP,
+                target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
+                target.status.MaxToughness, target.status.Toughness,
+                target.status.MaxEP, target.status.CurrentEP,
                 this->name, target.name, static_cast<int>(dmg), isCrit,
-                target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)), 
-                target.status.MaxToughness, target.status.Toughness, 
-                status.MaxEP, status.CurrentEP, 
+                "CtoE",
                 "basic"
             );
         }
@@ -280,10 +288,14 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage
         (
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
+            target.status.MaxToughness, target.status.Toughness,
+            target.status.MaxEP, target.status.CurrentEP,
             this->name, target.name, static_cast<int>(dmg_total), false,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)), 
-            target.status.MaxToughness, target.status.Toughness, 
-            status.MaxEP, status.CurrentEP, 
+            "CtoE",
             "basic_total"
         );
         //ダメージを与える
@@ -371,10 +383,14 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     {
         BattleLog::addDamage
         (
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
+            target.status.MaxToughness, target.status.Toughness,
+            target.status.MaxEP, target.status.CurrentEP,
             this->name, target.name, static_cast<int>(dmg_total), false,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)), 
-            target.status.MaxToughness, target.status.Toughness, 
-            status.MaxEP, status.CurrentEP, 
+            "CtoE",
             "skill_total"
         );
         target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
@@ -432,10 +448,14 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
             //ログに記録
             BattleLog::addDamage
             (
+                status.MaxHp, status.CurrentHp,
+                status.MaxToughness, status.Toughness,
+                status.MaxEP, status.CurrentEP,
+                target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
+                target.status.MaxToughness, target.status.Toughness,
+                target.status.MaxEP, target.status.CurrentEP,
                 this->name, target.name, static_cast<int>(dmg), isCrit,
-                target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)), 
-                target.status.MaxToughness, target.status.Toughness, 
-                status.MaxEP, status.CurrentEP, 
+                "CtoE",
                 "skill"
             );
             //ダメージを与える
@@ -444,10 +464,14 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage
         (
-            this->name, target.name, static_cast<int>(dmg_total), false,
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
-            target.status.MaxToughness, target.status.Toughness, 
-            status.MaxEP, status.CurrentEP, 
+            target.status.MaxToughness, target.status.Toughness,
+            target.status.MaxEP, target.status.CurrentEP,
+            this->name, target.name, static_cast<int>(dmg_total), false,
+            "CtoE",
             "skill_total"
         );
         //ダメージを与える
@@ -509,10 +533,14 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
             //ログに記録
             BattleLog::addDamage
             (
+                status.MaxHp, status.CurrentHp,
+                status.MaxToughness, status.Toughness,
+                status.MaxEP, status.CurrentEP,
+                t->status.MaxHp, math.sub(t->status.CurrentHp, static_cast<int>(dmg_personal)),
+                t->status.MaxToughness, t->status.Toughness,
+                t->status.MaxEP, t->status.CurrentEP,
                 this->name, t->name, static_cast<int>(dmg_personal), false,
-                t->status.MaxHp, math.sub(t->status.CurrentHp, static_cast<int>(dmg_personal)), 
-                t->status.MaxToughness, t->status.Toughness, 
-                status.MaxEP, status.CurrentEP, 
+                "CtoE",
                 "skill_total"
             );
             //ダメージを与える
@@ -559,10 +587,14 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
                 //ログに記録
                 BattleLog::addDamage
                 (
+                    status.MaxHp, status.CurrentHp,
+                    status.MaxToughness, status.Toughness,
+                    status.MaxEP, status.CurrentEP,
+                    t->status.MaxHp, math.sub(t->status.CurrentHp, static_cast<int>(dmg)),
+                    t->status.MaxToughness, t->status.Toughness,
+                    t->status.MaxEP, t->status.CurrentEP,
                     this->name, t->name, static_cast<int>(dmg), isCrit,
-                    t->status.MaxHp, math.sub(t->status.CurrentHp, static_cast<int>(dmg)), 
-                    t->status.MaxToughness, t->status.Toughness, 
-                    status.MaxEP, status.CurrentEP, 
+                    "CtoE",
                     "skill"
                 );
                 
@@ -576,10 +608,14 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
             //ログに記録
             BattleLog::addDamage
             (
+                status.MaxHp, status.CurrentHp,
+                status.MaxToughness, status.Toughness,
+                status.MaxEP, status.CurrentEP,
+                t->status.MaxHp, math.sub(t->status.CurrentHp, static_cast<int>(dmg_personal)),
+                t->status.MaxToughness, t->status.Toughness,
+                t->status.MaxEP, t->status.CurrentEP,
                 this->name, t->name, static_cast<int>(dmg_personal), false,
-                t->status.MaxHp, math.sub(t->status.CurrentHp, static_cast<int>(dmg_personal)), 
-                t->status.MaxToughness, t->status.Toughness, 
-                status.MaxEP, status.CurrentEP, 
+                "CtoE",
                 "skill_total"
             );
             //ダメージを与える
@@ -657,10 +693,14 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
             //ログに記録
             BattleLog::addDamage
             (
+                status.MaxHp, status.CurrentHp,
+                status.MaxToughness, status.Toughness,
+                status.MaxEP, status.CurrentEP,
+                e->status.MaxHp, e->status.CurrentHp,
+                e->status.MaxToughness, e->status.Toughness,
+                e->status.MaxEP, e->status.CurrentEP,
                 this->name, e->name, static_cast<int>(dmg_personal), false,
-                e->status.MaxHp, math.sub(e->status.CurrentHp, 0), 
-                e->status.MaxToughness, e->status.Toughness, 
-                status.MaxEP, status.CurrentEP, 
+                "CtoE",
                 "ult_total"
             );
             //ダメージを与える
@@ -680,7 +720,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
             //ダメージ計算
             dmg = d.Damage_calc
             (
-                d.BaseDmg_calc(status.RealAtk, UltTrajectoryTable(), 0),
+                d.BaseDmg_calc(status.RealAtk, UltTrajectoryTable(), 0.0f),
                 d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
                 d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Ult_DMG_Boost),
                 d.WeakMultiplier(status.Weaken),
@@ -703,10 +743,14 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
             //ログに記録
             BattleLog::addDamage
             (
-                this->name, e->name, static_cast<int>(dmg_personal), isCrit,
+                status.MaxHp, status.CurrentHp,
+                status.MaxToughness, status.Toughness,
+                status.MaxEP, status.CurrentEP,
                 e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_personal)),
-                e->status.MaxToughness, e->status.Toughness, 
-                status.MaxEP, status.CurrentEP, 
+                e->status.MaxToughness, e->status.Toughness,
+                e->status.MaxEP, e->status.CurrentEP,
+                this->name, e->name, static_cast<int>(dmg_personal), isCrit,
+                "CtoE",
                 "ult_total"
             );
             //ダメージを与える
@@ -787,10 +831,14 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage
         (
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            target.status.MaxHp, target.status.CurrentHp,
+            target.status.MaxToughness, target.status.Toughness,
+            target.status.MaxEP, target.status.CurrentEP,
             this->name, target.name, static_cast<int>(dmg_total), false,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)), 
-            target.status.Toughness, target.status.Toughness, 
-            status.MaxEP, status.CurrentEP, 
+            "CtoE",
             "additional_total"
         );
         //ダメージを与える
@@ -838,10 +886,14 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
             //ログに記録
             BattleLog::addDamage
             (
+                status.MaxHp, status.CurrentHp,
+                status.MaxToughness, status.Toughness,
+                status.MaxEP, status.CurrentEP,
+                target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
+                target.status.MaxToughness, target.status.Toughness,
+                target.status.MaxEP, target.status.CurrentEP,
                 this->name, target.name, static_cast<int>(dmg), isCrit,
-                target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)), 
-                target.status.MaxToughness, target.status.Toughness, 
-                status.MaxEP, status.CurrentEP, 
+                "CtoE",
                 "additional"
             );
         }
@@ -855,10 +907,14 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage
         (
-            this->name, target.name, static_cast<int>(dmg_total), false,
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
-            target.status.MaxToughness, target.status.Toughness, 
-            status.MaxEP, status.CurrentEP, 
+            target.status.MaxToughness, target.status.Toughness,
+            target.status.MaxEP, target.status.CurrentEP,
+            this->name, target.name, static_cast<int>(dmg_total), false,
+            "CtoE",
             "additional_total"
         );
         //ダメージを与える

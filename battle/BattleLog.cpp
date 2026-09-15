@@ -8,18 +8,30 @@ void BattleLog::clear(){
 }
 
 void BattleLog::addDamage(
+    int attackerMaxHp,
+    int attackerCurrentHp,
+    int attackerMaxToughness,
+    int attackerCurrentToughness,
+    float attackerMaxEP,
+    float attackerCurrentEP,
+    int targetMaxHp,
+    int targetCurrentHp,
+    int targetMaxToughness,
+    int targetCurrentToughness,
+    float targetMaxEP,
+    float targetCurrentEP,
     const std::string& attackerName,
     const std::string& targetName,
-    int damage,
+    int value,
     bool isCrit,
-    int MaxHp,
-    int currentHp,
-    int MaxToughness,
-    int currentToughness, 
-    float MaxEP,
-    float currentEP,
+    const std::string& vector,
     const std::string& type){
-        events.push_back({attackerName, targetName, damage, isCrit, MaxHp, currentHp, MaxToughness, currentToughness, MaxEP, currentEP, type});
+        events.push_back({
+            attackerName, targetName, value, isCrit,
+            attackerMaxHp, attackerCurrentHp, attackerMaxToughness, attackerCurrentToughness, attackerMaxEP, attackerCurrentEP,
+            targetMaxHp, targetCurrentHp, targetMaxToughness, targetCurrentToughness, targetMaxEP, targetCurrentEP,
+            vector, type
+        });
     }
 
 void BattleLog::addFinalDamage(
@@ -38,14 +50,21 @@ std::string BattleLog::toJson(){
         ss  << "{"
             << "\"attacker\":\"" << e.attackerName << "\","
             << "\"target\":\""   << e.targetName   << "\","
-            << "\"damage\":"     << e.damage        << ","
+            << "\"damage\":"     << e.value        << ","
             << "\"isCrit\":"     << (e.isCrit ? "true" : "false") << ","
-            << "\"MaxHp\":"      << e.MaxHp         << ","
-            << "\"currentHp\":"  << e.currentHp     << ","
-            << "\"MaxToughness\":" << e.MaxToughness << ","
-            << "\"currentToughness\":" << e.currentToughness << ","
-            << "\"MaxEP\":"      << e.MaxEP         << ","
-            << "\"currentEP\":"  << e.currentEP     << ","
+            << "\"attackerMaxHp\":"      << e.attackerMaxHp         << ","
+            << "\"attackerCurrentHp\":"  << e.attackerCurrentHp     << ","
+            << "\"attackerMaxToughness\":" << e.attackerMaxToughness << ","
+            << "\"attackerCurrentToughness\":" << e.attackerCurrentToughness << ","
+            << "\"attackerMaxEP\":"      << e.attackerMaxEP         << ","
+            << "\"attackerCurrentEP\":"  << e.attackerCurrentEP     << ","
+            << "\"targetMaxHp\":"      << e.targetMaxHp         << ","
+            << "\"targetCurrentHp\":"  << e.targetCurrentHp     << ","
+            << "\"targetMaxToughness\":" << e.targetMaxToughness << ","
+            << "\"targetCurrentToughness\":" << e.targetCurrentToughness << ","
+            << "\"targetMaxEP\":"      << e.targetMaxEP         << ","
+            << "\"targetCurrentEP\":"  << e.targetCurrentEP     << ","
+            << "\"vector\":\""   << e.vector        << "\","
             << "\"type\":\""     << e.type          << "\""
             << "}";
     }

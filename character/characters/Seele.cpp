@@ -281,10 +281,14 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage
         (
-            this->name, target.name, static_cast<int>(dmg_total), false,
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
-            status.MaxEP, status.CurrentEP,
+            target.status.MaxEP, target.status.CurrentEP,
+            this->name, target.name, static_cast<int>(dmg_total), false,
+            "CtoE",
             "basic_total"
         );
         //ダメージを与える
@@ -328,10 +332,14 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
             BattleLog::addDamage
             (
-                this->name, target.name, static_cast<int>(dmg), isCrit,
+                status.MaxHp, status.CurrentHp,
+                status.MaxToughness, status.Toughness,
+                status.MaxEP, status.CurrentEP,
                 target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
                 target.status.MaxToughness, target.status.Toughness,
-                status.MaxEP, status.CurrentEP, 
+                target.status.MaxEP, target.status.CurrentEP,
+                this->name, target.name, static_cast<int>(dmg), isCrit,
+                "CtoE",
                 "basic"
             );
         }
@@ -343,10 +351,14 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage
         (
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
+            target.status.MaxToughness, target.status.Toughness,
+            target.status.MaxEP, target.status.CurrentEP,
             this->name, target.name, static_cast<int>(dmg_total), false,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)), 
-            target.status.MaxToughness, target.status.Toughness, 
-            status.MaxEP, status.CurrentEP, 
+            "CtoE",
             "basic_total"
         );
         //ダメージを与える
@@ -425,10 +437,14 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage
         (
-            this->name, target.name, static_cast<int>(dmg_total), false,
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
-            status.MaxEP, status.CurrentEP,
+            target.status.MaxEP, target.status.CurrentEP,
+            this->name, target.name, static_cast<int>(dmg_total), false,
+            "CtoE",
             "skill_total"
         );
         //ダメージを与える
@@ -473,10 +489,14 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
             //ログに記録
             BattleLog::addDamage
             (
-                this->name, target.name, static_cast<int>(dmg), isCrit,
+                status.MaxHp, status.CurrentHp,
+                status.MaxToughness, status.Toughness,
+                status.MaxEP, status.CurrentEP,
                 target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
                 target.status.MaxToughness, target.status.Toughness,
-                status.MaxEP, status.CurrentEP,
+                target.status.MaxEP, target.status.CurrentEP,
+                this->name, target.name, static_cast<int>(dmg), isCrit,
+                "CtoE",
                 "skill"
             );
         }
@@ -489,10 +509,14 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage
         (
-            this->name, target.name, static_cast<int>(dmg_total), false,
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
-            target.status.MaxToughness, target.status.Toughness, 
-            status.MaxEP, status.CurrentEP, 
+            target.status.MaxToughness, target.status.Toughness,
+            target.status.MaxEP, target.status.CurrentEP,
+            this->name, target.name, static_cast<int>(dmg_total), false,
+            "CtoE",
             "skill_total"
         );
         //ダメージを与える
@@ -654,10 +678,14 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage
         (
-            this->name, target.name, static_cast<int>(dmg_total), false,
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
-            status.MaxEP, status.CurrentEP,
+            target.status.MaxEP, target.status.CurrentEP,
+            this->name, target.name, static_cast<int>(dmg_total), false,
+            "CtoE",
             "skill_total"
         );
         //ダメージを与える
@@ -704,10 +732,14 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
             //ログに記録
             BattleLog::addDamage
             (
-                this->name, target.name, static_cast<int>(dmg), isCrit,
+                status.MaxHp, status.CurrentHp,
+                status.MaxToughness, status.Toughness,
+                status.MaxEP, status.CurrentEP,
                 target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
-                target.status.MaxToughness, target.status.Toughness, 
-                status.MaxEP, status.CurrentEP, 
+                target.status.MaxToughness, target.status.Toughness,
+                target.status.MaxEP, target.status.CurrentEP,
+                this->name, target.name, static_cast<int>(dmg), isCrit,
+                "CtoE",
                 "skill"
             );
 
@@ -721,10 +753,14 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage
         (
-            this->name, target.name, static_cast<int>(dmg_total), false,
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)), 
             target.status.MaxToughness, target.status.Toughness, 
-            status.MaxEP, status.CurrentEP, 
+            target.status.MaxEP, target.status.CurrentEP,
+            this->name, target.name, static_cast<int>(dmg_total), false,
+            "CtoE",
             "skill_total"
         );
         //ダメージを与える
@@ -795,10 +831,14 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage
         (
-            this->name, target.name, static_cast<int>(dmg_total), false,
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
-            status.MaxEP, status.CurrentEP, 
+            target.status.MaxEP, target.status.CurrentEP,
+            this->name, target.name, static_cast<int>(dmg_total), false,
+            "CtoE",
             "skill_total"
         );
         //ダメージを与える
@@ -845,10 +885,14 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
             //ログに記録
             BattleLog::addDamage
             (
-                this->name, target.name, static_cast<int>(dmg), isCrit,
+                status.MaxHp, status.CurrentHp,
+                status.MaxToughness, status.Toughness,
+                status.MaxEP, status.CurrentEP,
                 target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)), 
                 target.status.MaxToughness, target.status.Toughness, 
-                status.MaxEP, status.CurrentEP, 
+                target.status.MaxEP, target.status.CurrentEP,
+                this->name, target.name, static_cast<int>(dmg), isCrit,
+                "CtoE",
                 "skill"
             );
             
@@ -863,10 +907,14 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage
         (
-            this->name, target.name, static_cast<int>(dmg_total), false,
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
             target.status.MaxToughness, target.status.Toughness, 
-            status.MaxEP, status.CurrentEP, 
+            target.status.MaxEP, target.status.CurrentEP,
+            this->name, target.name, static_cast<int>(dmg_total), false,
+            "CtoE",
             "skill_total"
         );
 
@@ -943,10 +991,14 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage
         (
-            this->name, target.name, static_cast<int>(dmg_total), false,
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
-            status.MaxEP, status.CurrentEP, 
+            target.status.MaxEP, target.status.CurrentEP,
+            this->name, target.name, static_cast<int>(dmg_total), false,
+            "CtoE",
             "ult_total"
         );
         //ダメージを与える
@@ -991,10 +1043,14 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage
         (
-            this->name, target.name, static_cast<int>(dmg_total), isCrit,
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)), 
             target.status.MaxToughness, target.status.Toughness, 
-            status.MaxEP, status.CurrentEP, 
+            target.status.MaxEP, target.status.CurrentEP,
+            this->name, target.name, static_cast<int>(dmg_total), isCrit,
+            "CtoE",
             "ult_total"
         );
 

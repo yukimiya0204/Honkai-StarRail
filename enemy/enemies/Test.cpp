@@ -36,9 +36,18 @@ void Test::act(BattleContext& ctx) {
     int dmg = 10;
 
 
-    BattleLog::addDamage(this->name, target->name, dmg, false,
-        target->status.MaxHp, math.sub(target->status.CurrentHp, dmg), status.MaxToughness,
-        status.Toughness, target->status.MaxEP, target->status.CurrentEP, "basic");
+    BattleLog::addDamage
+    (
+        status.MaxHp, status.CurrentHp,
+        status.MaxToughness, status.Toughness,
+        status.MaxEP, status.CurrentEP,
+        target->status.MaxHp, math.sub(target->status.CurrentHp, static_cast<int>(dmg)),
+        target->status.MaxToughness, target->status.Toughness,
+        target->status.MaxEP, target->status.CurrentEP,
+        this->name, target->name, static_cast<int>(dmg), false,
+        "EtoC",
+        "basic"
+    );
     printf("靭性 : %f / %f\n", status.Toughness, status.MaxToughness);
     target->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
     

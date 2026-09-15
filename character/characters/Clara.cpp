@@ -251,10 +251,14 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage
         (
+        status.MaxHp, status.CurrentHp,
+        status.MaxToughness, status.Toughness,
+        status.MaxEP, status.CurrentEP,
+        target.status.MaxHp, target.status.CurrentHp,
+        target.status.MaxToughness, target.status.Toughness,
+        target.status.MaxEP, target.status.CurrentEP,
         this->name, target.name, static_cast<int>(dmg_total), false,
-        target.status.MaxHp,  target.status.CurrentHp, 
-        target.status.MaxToughness, target.status.Toughness, 
-        status.MaxEP, status.CurrentEP, 
+        "CtoE",
         "basic_total"
         );
 
@@ -296,10 +300,14 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage
         (
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
+            target.status.MaxToughness, target.status.Toughness,
+            target.status.MaxEP, target.status.CurrentEP,
             this->name, target.name, static_cast<int>(dmg_total), isCrit,
-            target.status.MaxHp,  math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)), 
-            target.status.MaxToughness, target.status.Toughness, 
-            status.MaxEP, status.CurrentEP, 
+            "CtoE",
             "basic_total"
         );
         //ダメージを与える
@@ -366,10 +374,14 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
             //ログに記録
             BattleLog::addDamage
             (
+                status.MaxHp, status.CurrentHp,
+                status.MaxToughness, status.Toughness,
+                status.MaxEP, status.CurrentEP,
+                e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_personal)),
+                e->status.MaxToughness, e->status.Toughness,
+                e->status.MaxEP, e->status.CurrentEP,
                 this->name, e->name, static_cast<int>(dmg_personal), false,
-                e->status.MaxHp,  math.sub(e->status.CurrentHp, static_cast<int>(dmg_personal)),
-                e->status.MaxToughness, e->status.Toughness, 
-                status.MaxEP, status.CurrentEP, 
+                "CtoE",
                 "skill_total"
             );
             //ダメージを与える
@@ -411,10 +423,14 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
                 //ログに記録
                 BattleLog::addDamage
                 (
+                    status.MaxHp, status.CurrentHp,
+                    status.MaxToughness, status.Toughness,
+                    status.MaxEP, status.CurrentEP,
+                    e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg)),
+                    e->status.MaxToughness, e->status.Toughness,
+                    e->status.MaxEP, e->status.CurrentEP,
                     this->name, e->name, static_cast<int>(dmg), isCrit,
-                    e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg)), 
-                    e->status.MaxToughness, e->status.Toughness, 
-                    status.MaxEP, status.CurrentEP, 
+                    "CtoE",
                     "skill"
                 );
                 
@@ -455,10 +471,14 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
                     //ログに記録
                     BattleLog::addDamage
                     (
-                        this->name, e->name, static_cast<int>(dmg), isCrit,
+                        status.MaxHp, status.CurrentHp,
+                        status.MaxToughness, status.Toughness,
+                        status.MaxEP, status.CurrentEP,
                         e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg)),
-                        e->status.MaxToughness, e->status.Toughness, 
-                        status.MaxEP, status.CurrentEP, 
+                        e->status.MaxToughness, e->status.Toughness,
+                        e->status.MaxEP, e->status.CurrentEP,
+                        this->name, e->name, static_cast<int>(dmg), isCrit,
+                        "CtoE",
                         "skill"
                     );
 
@@ -480,10 +500,14 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
             //ログに記録
             BattleLog::addDamage
             (
+                status.MaxHp, status.CurrentHp,
+                status.MaxToughness, status.Toughness,
+                status.MaxEP, status.CurrentEP,
+                e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_personal)),
+                e->status.MaxToughness, e->status.Toughness,
+                e->status.MaxEP, e->status.CurrentEP,
                 this->name, e->name, static_cast<int>(dmg_personal), false,
-                e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_personal)), 
-                e->status.MaxToughness, e->status.Toughness, 
-                status.MaxEP, status.CurrentEP, 
+                "CtoE",
                 "skill_total"
             );
             //ダメージを与える
@@ -622,10 +646,14 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
         // ログに記録
         BattleLog::addDamage
         (
-            this->name, e->name, static_cast<int>(dmg_total), false,
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
             e->status.MaxHp, e->status.CurrentHp,
-            e->status.MaxToughness, e->status.Toughness, 
-            status.MaxEP, status.CurrentEP, 
+            e->status.MaxToughness, e->status.Toughness,
+            e->status.MaxEP, e->status.CurrentEP,
+            this->name, e->name, static_cast<int>(dmg_total), false,
+            "CtoE",
             "counter"
         );
         //ダメージを与える
@@ -671,10 +699,14 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
         // ログに記録
         BattleLog::addDamage
         (
-            this->name, e->name, static_cast<int>(dmg_total), isCrit,
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
             e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_total)),
-            e->status.MaxToughness, e->status.Toughness, 
-            status.MaxEP, status.CurrentEP, 
+            e->status.MaxToughness, e->status.Toughness,
+            e->status.MaxEP, e->status.CurrentEP,
+            this->name, e->name, static_cast<int>(dmg_total), isCrit,
+            "CtoE",
             "counter"
         );
 
@@ -739,10 +771,14 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
         // ログに記録
         BattleLog::addDamage
         (
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            e->status.MaxHp, e->status.CurrentHp,
+            e->status.MaxToughness, e->status.Toughness,
+            e->status.MaxEP, e->status.CurrentEP,
             this->name, e->name, static_cast<int>(dmg_total), false,
-            e->status.MaxHp, e->status.CurrentHp, 
-            e->status.MaxToughness, e->status.Toughness, 
-            status.MaxEP, status.CurrentEP, 
+            "CtoE",
             "counter"
         );
         //ダメージを与える
@@ -789,10 +825,14 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
         // ログに記録
         BattleLog::addDamage
         (
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_total)),
+            e->status.MaxToughness, e->status.Toughness,
+            e->status.MaxEP, e->status.CurrentEP,
             this->name, e->name, static_cast<int>(dmg_total), isCrit,
-            e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_total)), 
-            e->status.MaxToughness, e->status.Toughness, 
-            status.MaxEP, status.CurrentEP, 
+            "CtoE",
             "counter"
         );
         //ダメージを与える
@@ -830,10 +870,14 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
                 // ログに記録
                 BattleLog::addDamage
                 (
+                    status.MaxHp, status.CurrentHp,
+                    status.MaxToughness, status.Toughness,
+                    status.MaxEP, status.CurrentEP,
+                    adjacentEnemy->status.MaxHp, adjacentEnemy->status.CurrentHp,
+                    adjacentEnemy->status.MaxToughness, adjacentEnemy->status.Toughness,
+                    adjacentEnemy->status.MaxEP, adjacentEnemy->status.CurrentEP,
                     this->name, adjacentEnemy->name, static_cast<int>(dmg_personal), false,
-                    adjacentEnemy->status.MaxHp, adjacentEnemy->status.CurrentHp, 
-                    adjacentEnemy->status.MaxToughness, adjacentEnemy->status.Toughness, 
-                    status.MaxEP, status.CurrentEP, 
+                    "CtoE",
                     "counter"
                 );
                 //ダメージを与える
@@ -872,10 +916,14 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
                 // ログに記録
                 BattleLog::addDamage
                 (
+                    status.MaxHp, status.CurrentHp,
+                    status.MaxToughness, status.Toughness,
+                    status.MaxEP, status.CurrentEP,
+                    adjacentEnemy->status.MaxHp, math.sub(adjacentEnemy->status.CurrentHp, static_cast<int>(dmg)),
+                    adjacentEnemy->status.MaxToughness, adjacentEnemy->status.Toughness,
+                    adjacentEnemy->status.MaxEP, adjacentEnemy->status.CurrentEP,
                     this->name, adjacentEnemy->name, static_cast<int>(dmg), isCrit,
-                    adjacentEnemy->status.MaxHp, math.sub(adjacentEnemy->status.CurrentHp, static_cast<int>(dmg)), 
-                    adjacentEnemy->status.MaxToughness, adjacentEnemy->status.Toughness, 
-                    status.MaxEP, status.CurrentEP, 
+                    "CtoE",
                     "counter"
                 );
 
@@ -884,10 +932,14 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
             //ログに記録
             BattleLog::addDamage
             (
+                status.MaxHp, status.CurrentHp,
+                status.MaxToughness, status.Toughness,
+                status.MaxEP, status.CurrentEP,
+                adjacentEnemy->status.MaxHp, math.sub(adjacentEnemy->status.CurrentHp, static_cast<int>(dmg_personal)),
+                adjacentEnemy->status.MaxToughness, adjacentEnemy->status.Toughness,
+                adjacentEnemy->status.MaxEP, adjacentEnemy->status.CurrentEP,
                 this->name, adjacentEnemy->name, static_cast<int>(dmg_personal), false,
-                adjacentEnemy->status.MaxHp, math.sub(adjacentEnemy->status.CurrentHp, static_cast<int>(dmg_personal)), 
-                adjacentEnemy->status.MaxToughness, adjacentEnemy->status.Toughness, 
-                status.MaxEP, status.CurrentEP, 
+                "CtoE",
                 "counter"
             );
             

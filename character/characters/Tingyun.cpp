@@ -149,10 +149,14 @@ float Tingyun::onSkillAdditional(Enemy& target, BattleContext& ctx, float curren
     {
         //ロブに追加
         BattleLog::addDamage(
-            this->name, target.name, static_cast<int>(dmg_total), false,
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total + currentDmg)),
             target.status.MaxToughness, target.status.Toughness,
-            status.MaxEP, status.CurrentEP,
+            target.status.MaxEP, target.status.CurrentEP,
+            this->name, target.name, static_cast<int>(dmg_total), false,
+            "CtoE",
             "additional_total"
         );
         return dmg_total + currentDmg;
@@ -186,10 +190,14 @@ float Tingyun::onSkillAdditional(Enemy& target, BattleContext& ctx, float curren
         dmg_total += dmg;
         // ログに追加
         BattleLog::addDamage(
-            this->name, target.name, static_cast<int>(dmg_total), isCrit,
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total + currentDmg)),
             target.status.MaxToughness, target.status.Toughness,
-            status.MaxEP, status.CurrentEP,
+            target.status.MaxEP, target.status.CurrentEP,
+            this->name, target.name, static_cast<int>(dmg_total), isCrit,
+            "CtoE",
             "additional_total"
         );
         return dmg_total + currentDmg;
@@ -252,10 +260,14 @@ float Tingyun::onGiftAdditionalDmg(Enemy& target, BattleContext& ctx, float curr
             dmg_total += dmg;
             // ログに追加
             BattleLog::addDamage(
-                this->name, target.name, static_cast<int>(dmg_total), isCrit,
+                status.MaxHp, status.CurrentHp,
+                status.MaxToughness, status.Toughness,
+                status.MaxEP, status.CurrentEP,
                 target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total + currentDmg)),
                 target.status.MaxToughness, target.status.Toughness,
-                status.MaxEP, status.CurrentEP,
+                target.status.MaxEP, target.status.CurrentEP,
+                this->name, target.name, static_cast<int>(dmg_total), isCrit,
+                "CtoE",
                 "additional_total"
             );
             return dmg_total;
@@ -316,10 +328,14 @@ void Tingyun::applyAdditional3()
 {
     gainEP(5.0f);
     BattleLog::addDamage(
-        this->name, this->name, 0, false,
         status.MaxHp, status.CurrentHp,
         status.MaxToughness, status.Toughness,
         status.MaxEP, status.CurrentEP,
+        status.MaxHp, status.CurrentHp,
+        status.MaxToughness, status.Toughness,
+        status.MaxEP, status.CurrentEP,
+        this->name, this->name, 5, false,
+        "CtoC",
         "additional3"
     );
 }
@@ -353,10 +369,14 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage
         (
-            this->name, target.name, static_cast<int>(dmg_total), false,
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
-            status.MaxEP, status.CurrentEP,
+            target.status.MaxEP, target.status.CurrentEP,
+            this->name, target.name, static_cast<int>(dmg_total), false,
+            "CtoE",
             "basic_total"
         );
 
@@ -401,10 +421,14 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
             BattleLog::addDamage
             (
-                this->name, target.name, static_cast<int>(dmg), isCrit,
+                status.MaxHp, status.CurrentHp,
+                status.MaxToughness, status.Toughness,
+                status.MaxEP, status.CurrentEP,
                 target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
                 target.status.MaxToughness, target.status.Toughness,
-                status.MaxEP, status.CurrentEP, 
+                target.status.MaxEP, target.status.CurrentEP,
+                this->name, target.name, static_cast<int>(dmg), isCrit,
+                "CtoE",
                 "basic"
             );
         }
@@ -416,10 +440,14 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage
         (
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
+            target.status.MaxToughness, target.status.Toughness,
+            target.status.MaxEP, target.status.CurrentEP,
             this->name, target.name, static_cast<int>(dmg_total), false,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)), 
-            target.status.MaxToughness, target.status.Toughness, 
-            status.MaxEP, status.CurrentEP, 
+            "CtoE",
             "basic_total"
         );
         dmg_total += onGiftAdditionalDmg(target, ctx, dmg_total);
@@ -472,11 +500,15 @@ void Tingyun::useSkillToCharacter(Character& target, BattleContext& ctx, int sel
     //ログに追加
     BattleLog::addDamage
     (
-        this->name, target.name, static_cast<int>(0.0f), false,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(0.0f)), 
-            0.0f, 0.0f, 
-            status.MaxEP, status.CurrentEP, 
-            "skill"
+        status.MaxHp, status.CurrentHp,
+        status.MaxToughness, status.Toughness,
+        status.MaxEP, status.CurrentEP,
+        target.status.MaxHp, target.status.CurrentHp,
+        target.status.MaxToughness, target.status.Toughness,
+        target.status.MaxEP, target.status.CurrentEP,
+        this->name, target.name, 0, false,
+        "CtoC",
+        "skill"
     );
     
     //遺物の処理

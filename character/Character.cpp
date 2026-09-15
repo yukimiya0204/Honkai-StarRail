@@ -564,10 +564,14 @@ void Character::tickDebuffs(BattleContext& ctx) {
                     float dmg = CalcBurnDmg(attackerStatus, &status);
                     BattleLog::addDamage
                     (
-                        EnemyLoader::idToNameJp(buff.sourceId), JsonLoader::idToNameJp(id), static_cast<int>(dmg), false, 
-                        status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)), 
-                        status.MaxToughness, status.Toughness, 
-                        status.MaxEP, status.CurrentEP, 
+                        attackerStatus->MaxHp, attackerStatus->CurrentHp,
+                        attackerStatus->MaxToughness, attackerStatus->Toughness,
+                        attackerStatus->MaxEP, attackerStatus->CurrentEP,
+                        status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
+                        status.MaxToughness, status.Toughness,
+                        status.MaxEP, status.CurrentEP,
+                        EnemyLoader::idToNameJp(buff.sourceId), JsonLoader::idToNameJp(id), static_cast<int>(dmg), false,
+                        "EtoC",
                         "dot_burn"
                     );
                     takeDebuff(static_cast<int>(dmg), ELEMENT_FIRE);
@@ -584,10 +588,14 @@ void Character::tickDebuffs(BattleContext& ctx) {
                     float dmg = CalcShockDmg(attackerStatus, &status);
                     BattleLog::addDamage
                     (
-                        EnemyLoader::idToNameJp(buff.sourceId), JsonLoader::idToNameJp(id), static_cast<int>(dmg), false, 
-                        status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)), 
-                        status.MaxToughness, status.Toughness, 
-                        status.MaxEP, status.CurrentEP, 
+                        attackerStatus->MaxHp, attackerStatus->CurrentHp,
+                        attackerStatus->MaxToughness, attackerStatus->Toughness,
+                        attackerStatus->MaxEP, attackerStatus->CurrentEP,
+                        status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
+                        status.MaxToughness, status.Toughness,
+                        status.MaxEP, status.CurrentEP,
+                        EnemyLoader::idToNameJp(buff.sourceId), JsonLoader::idToNameJp(id), static_cast<int>(dmg), false,
+                        "EtoC",
                         "dot_shock"
                     );
                     takeDebuff(static_cast<int>(dmg), ELEMENT_LIGHTNING);
@@ -604,10 +612,14 @@ void Character::tickDebuffs(BattleContext& ctx) {
                     float dmg = CalcWindshearDmg(attackerStatus, &status, buff.stack);
                     BattleLog::addDamage
                     (
-                        EnemyLoader::idToNameJp(buff.sourceId), JsonLoader::idToNameJp(id), static_cast<int>(dmg), false, 
-                        status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)), 
-                        status.MaxToughness, status.Toughness, 
-                        status.MaxEP, status.CurrentEP, 
+                        attackerStatus->MaxHp, attackerStatus->CurrentHp,
+                        attackerStatus->MaxToughness, attackerStatus->Toughness,
+                        attackerStatus->MaxEP, attackerStatus->CurrentEP,
+                        status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
+                        status.MaxToughness, status.Toughness,
+                        status.MaxEP, status.CurrentEP,
+                        EnemyLoader::idToNameJp(buff.sourceId), JsonLoader::idToNameJp(id), static_cast<int>(dmg), false,
+                        "EtoC",
                         "dot_windshear"
                     );
                     takeDebuff(static_cast<int>(dmg), ELEMENT_WIND);
@@ -647,10 +659,14 @@ void Character::tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff){
             float dmg = SilvermaneGunnerSkillBleedDmg(attackerstatus, &status, buff.value);
             BattleLog::addDamage
             (
-                EnemyLoader::idToNameJp(buff.sourceId), JsonLoader::idToNameJp(id), static_cast<int>(dmg), false, 
-                status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)), 
-                status.MaxToughness, status.Toughness, 
-                status.MaxEP, status.CurrentEP, 
+                attackerstatus->MaxHp, attackerstatus->CurrentHp,
+                attackerstatus->MaxToughness, attackerstatus->Toughness,
+                attackerstatus->MaxEP, attackerstatus->CurrentEP,
+                status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
+                status.MaxToughness, status.Toughness,
+                status.MaxEP, status.CurrentEP,
+                EnemyLoader::idToNameJp(buff.sourceId), JsonLoader::idToNameJp(id), static_cast<int>(dmg), false,
+                "EtoC",
                 "dot_bleed"
             );
             takeDebuff(static_cast<int>(dmg), ELEMENT_PHYSICAL); 

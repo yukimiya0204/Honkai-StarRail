@@ -66,11 +66,18 @@ void SilvermaneCannoneer::Barrage(BattleContext& ctx) {
         &target->status
     );
 
-    BattleLog::addDamage(this->name, target->name, dmg, false,
-        target->status.MaxHp, math.sub(target->status.CurrentHp, dmg), target->status.MaxToughness,
-        target->status.Toughness, status.MaxEP, status.CurrentEP, "enemy_basic");
-    target->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
-    onAttack(*target, ctx, idx);
+    BattleLog::addDamage
+    (
+        status.MaxHp, status.CurrentHp,
+        status.MaxToughness, status.Toughness,
+        status.MaxEP, status.CurrentEP,
+        target->status.MaxHp, math.sub(target->status.CurrentHp, static_cast<int>(dmg)),
+        target->status.MaxToughness, target->status.Toughness,
+        target->status.MaxEP, target->status.CurrentEP,
+        this->name, target->name, static_cast<int>(dmg), false,
+        "EtoC",
+        "enemy_basic"
+    );
 
     for(int i = 0; i < party.size(); i++){
         party[i]->onTakeDamaged(*this, ctx, i);
@@ -98,9 +105,18 @@ void SilvermaneCannoneer::Barrage(BattleContext& ctx) {
             &leftTarget->status
         );
 
-        BattleLog::addDamage(this->name, leftTarget->name, dmg, false,
-            leftTarget->status.MaxHp, math.sub(leftTarget->status.CurrentHp, dmg), leftTarget->status.MaxToughness,
-            leftTarget->status.Toughness, status.MaxEP, status.CurrentEP, "enemy_basic");
+        BattleLog::addDamage
+        (
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            leftTarget->status.MaxHp, math.sub(leftTarget->status.CurrentHp, static_cast<int>(dmg)),
+            leftTarget->status.MaxToughness, leftTarget->status.Toughness,
+            leftTarget->status.MaxEP, leftTarget->status.CurrentEP,
+            this->name, leftTarget->name, static_cast<int>(dmg), false,
+            "EtoC",
+            "enemy_basic"
+        );
         leftTarget->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
 
         for(int i = 0; i < party.size(); i++){
@@ -129,9 +145,18 @@ void SilvermaneCannoneer::Barrage(BattleContext& ctx) {
             &rightTarget->status
         );
 
-        BattleLog::addDamage(this->name, rightTarget->name, dmg, false,
-            rightTarget->status.MaxHp, math.sub(rightTarget->status.CurrentHp, dmg), rightTarget->status.MaxToughness,
-            rightTarget->status.Toughness, status.MaxEP, status.CurrentEP, "enemy_basic");
+        BattleLog::addDamage
+        (
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            rightTarget->status.MaxHp, math.sub(rightTarget->status.CurrentHp, static_cast<int>(dmg)),
+            rightTarget->status.MaxToughness, rightTarget->status.Toughness,
+            rightTarget->status.MaxEP, rightTarget->status.CurrentEP,
+            this->name, rightTarget->name, static_cast<int>(dmg), false,
+            "EtoC",
+            "enemy_basic"
+        );
         rightTarget->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
 
         for(int i = 0; i < party.size(); i++){
@@ -192,9 +217,18 @@ void SilvermaneCannoneer::followUp(Character& target, BattleContext& ctx, int se
         &target.status
     );
 
-    BattleLog::addDamage(this->name, target.name, dmg, false,
-         target.status.MaxHp, math.sub(target.status.CurrentHp, dmg), target.status.MaxToughness,
-         target.status.Toughness, status.MaxEP, status.CurrentEP, "enemy_basic");
+    BattleLog::addDamage
+    (
+        status.MaxHp, status.CurrentHp,
+        status.MaxToughness, status.Toughness,
+        status.MaxEP, status.CurrentEP,
+        target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
+        target.status.MaxToughness, target.status.Toughness,
+        target.status.MaxEP, target.status.CurrentEP,
+        this->name, target.name, static_cast<int>(dmg), false,
+        "EtoC",
+        "enemy_basic"
+    );
     target.takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
 
     for(int i = 0; i < party.size(); i++){
@@ -223,9 +257,18 @@ void SilvermaneCannoneer::followUp(Character& target, BattleContext& ctx, int se
             &leftTarget->status
         );
 
-        BattleLog::addDamage(this->name, leftTarget->name, dmg, false,
-             leftTarget->status.MaxHp, math.sub(leftTarget->status.CurrentHp, dmg), leftTarget->status.MaxToughness,
-             leftTarget->status.Toughness, status.MaxEP, status.CurrentEP, "enemy_basic");
+        BattleLog::addDamage
+        (
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            leftTarget->status.MaxHp, math.sub(leftTarget->status.CurrentHp, static_cast<int>(dmg)),
+            leftTarget->status.MaxToughness, leftTarget->status.Toughness,
+            leftTarget->status.MaxEP, leftTarget->status.CurrentEP,
+            this->name, leftTarget->name, static_cast<int>(dmg), false,
+            "EtoC",
+            "enemy_basic"
+        );
         leftTarget->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
 
         for(int i = 0; i < party.size(); i++){
@@ -254,9 +297,18 @@ void SilvermaneCannoneer::followUp(Character& target, BattleContext& ctx, int se
             &rightTarget->status
         );
 
-        BattleLog::addDamage(this->name, rightTarget->name, dmg, false,
-            rightTarget->status.MaxHp, math.sub(rightTarget->status.CurrentHp, dmg), rightTarget->status.MaxToughness,
-            rightTarget->status.Toughness, status.MaxEP, status.CurrentEP, "enemy_basic");
+        BattleLog::addDamage
+        (
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            rightTarget->status.MaxHp, math.sub(rightTarget->status.CurrentHp, static_cast<int>(dmg)),
+            rightTarget->status.MaxToughness, rightTarget->status.Toughness,
+            rightTarget->status.MaxEP, rightTarget->status.CurrentEP,
+            this->name, rightTarget->name, static_cast<int>(dmg), false,
+            "EtoC",
+            "enemy_basic"
+        );
         rightTarget->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
 
         for(int i = 0; i < party.size(); i++){

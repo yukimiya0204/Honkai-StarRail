@@ -107,10 +107,14 @@ void Bronya::applySkillDefuseDebuff(Character& target, BattleContext& ctx)
         //ログに記録
         BattleLog::addDamage
         (
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            target.status.MaxHp, target.status.CurrentHp,
+            target.status.MaxToughness, target.status.Toughness,
+            target.status.MaxEP, target.status.CurrentEP,
             this->name, target.name, 0, false,
-            target.status.MaxHp, target.status.CurrentHp, 
-            target.status.MaxToughness, target.status.Toughness, 
-            status.MaxEP, status.CurrentEP, 
+            "CtoC",
             "defuse_debuff"
         );
     }
@@ -277,10 +281,14 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage
         (
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            target.status.MaxHp, target.status.CurrentHp,
+            target.status.MaxToughness, target.status.Toughness,
+            target.status.MaxEP, target.status.CurrentEP,
             this->name, target.name, static_cast<int>(dmg_total), false,
-            target.status.MaxHp, target.status.CurrentHp, 
-            target.status.MaxToughness, target.status.Toughness, 
-            status.MaxEP, status.CurrentEP, 
+            "CtoE",
             "basic_total"
         );
         //ダメージを与える
@@ -323,10 +331,14 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage
         (
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
+            target.status.MaxToughness, target.status.Toughness,
+            target.status.MaxEP, target.status.CurrentEP,
             this->name, target.name, static_cast<int>(dmg_total), isCrit,
-            target.status.MaxHp,  math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
-            target.status.MaxToughness, target.status.Toughness, 
-            status.MaxEP, status.CurrentEP, 
+            "CtoE",
             "basic_total"
         );
         //ダメージを与える
@@ -374,10 +386,14 @@ void Bronya::useSkillToCharacter(Character& target, BattleContext& ctx, int sele
 
     BattleLog::addDamage
     (
+        status.MaxHp, status.CurrentHp,
+        status.MaxToughness, status.Toughness,
+        status.MaxEP, status.CurrentEP,
+        target.status.MaxHp, target.status.CurrentHp,
+        0.0f, 0.0f,
+        target.status.MaxEP, target.status.CurrentEP,
         this->name, target.name, 0, false,
-        target.status.MaxHp, target.status.CurrentHp, 
-        0.0f, 0.0f, 
-        target.status.MaxEP, target.status.CurrentEP, 
+        "CtoC",
         "skill_buff"
     );
 
@@ -409,10 +425,14 @@ void Bronya::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
     {
         BattleLog::addDamage
         (
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            party[i]->status.MaxHp, party[i]->status.CurrentHp,
+            0.0f, 0.0f,
+            party[i]->status.MaxEP, party[i]->status.CurrentEP,
             this->name, party[i]->name, 0, false,
-            party[i]->status.MaxHp, party[i]->status.CurrentHp, 
-            0.0f, 0.0f, 
-            party[i]->status.MaxEP, party[i]->status.CurrentEP, 
+            "CtoC",
             "ult_buff"
         );
     }

@@ -1774,18 +1774,53 @@ async function displayBattleLog(){
         }
         addLog(text, type);
 
-            // イベントの名前で対象カードを特定し、そのイベント自体が持つHP/靭性/EPでバーを更新する
-            const targetCard = findUnitCardByName(ev.target);
-            renderStatusBars(targetCard, ev.MaxHp, ev.currentHp, null, null, null, ev.currentToughness, ev.MaxToughness);
-            renderStatusBars(targetCard, null, null, null, ev.currentEP, ev.MaxEP);
-            renderStatusBars(targetCard, null, null, null, null, null, ev.currentToughness, ev.MaxToughness);
-            
-            const attackerCard = findUnitCardByName(ev.attacker);
-            renderStatusBars(attackerCard, null, null, null, ev.currentEP, ev.MaxEP);
-            renderStatusBars(attackerCard, null, null, ev.currentSP, null, null);
-            renderStatusBars(attackerCard, null, null, null, null, null, ev.currentToughness, ev.MaxToughness);
-            await sleep(300);
-        
+        // 攻撃側/対象側が味方(C)か敵(E)かの組み合わせ（ev.vector: "CtoC" | "CtoE" | "EtoC" | "EtoE"）でカード更新処理を分ける
+        switch(ev.vector){
+            case "CtoC": {
+                // イベントの名前で対象カードを特定し、そのイベント自体が持つHP/靭性/EPでバーを更新する
+                const attackerCard = findUnitCardByName(ev.attacker);
+                renderStatusBars(attackerCard, ev.attackerMaxHp, ev.attackerCurrentHp, null, null, null, null, null);
+                renderStatusBars(attackerCard, null, null, null, ev.attackerCurrentEP, ev.attackerMaxEP, null, null);
+
+                const targetCard = findUnitCardByName(ev.target);
+                renderStatusBars(targetCard, ev.targetMaxHp, ev.targetCurrentHp, null, null, null, null, null);
+                renderStatusBars(targetCard, null, null, null, ev.targetCurrentEP, ev.targetMaxEP, null, null);
+                break;
+            }
+            case "CtoE": {
+                const attackerCard = findUnitCardByName(ev.attacker);
+                renderStatusBars(attackerCard, ev.attackerMaxHp, ev.attackerCurrentHp, null, null, null, null, null);
+                renderStatusBars(attackerCard, null, null, null, ev.attackerCurrentEP, ev.attackerMaxEP, null, null);
+
+                const targetCard = findUnitCardByName(ev.target);
+                renderStatusBars(targetCard, ev.targetMaxHp, ev.targetCurrentHp, null, null, null, null, null);
+                renderStatusBars(targetCard, null, null, null, null, null, ev.targetCurrentToughness, ev.targetMaxToughness);                
+                break;
+            }
+            case "EtoC": {
+                const attackerCard = findUnitCardByName(ev.attacker);
+                renderStatusBars(attackerCard, ev.attackerMaxHp, ev.attackerCurrentHp, null, null, null, null, null);
+                renderStatusBars(attackerCard, null, null, null, null, null, ev.attackerCurrentToughness, ev.attackerMaxToughness); 
+
+                const targetCard = findUnitCardByName(ev.target);
+                renderStatusBars(targetCard, ev.targetMaxHp, ev.targetCurrentHp, null, null, null, null, null);
+                renderStatusBars(targetCard, null, null, null, ev.targetCurrentEP, ev.targetMaxEP, null, null);
+                break;
+            }
+            case "EtoE": {
+                const attackerCard = findUnitCardByName(ev.attacker);
+                renderStatusBars(attackerCard, ev.attackerMaxHp, ev.attackerCurrentHp, null, null, null, null, null);
+                renderStatusBars(attackerCard, null, null, null, null, null, ev.attackerCurrentToughness, ev.attackerMaxToughness); 
+
+                const targetCard = findUnitCardByName(ev.target);
+                renderStatusBars(targetCard, ev.targetMaxHp, ev.targetCurrentHp, null, null, null, null, null);
+                renderStatusBars(targetCard, null, null, null, null, null, ev.targetCurrentToughness, ev.targetMaxToughness); 
+                break;
+            }
+            default:
+                break;
+        }
+        await sleep(300);
     }
     updateBattleUI();
 }

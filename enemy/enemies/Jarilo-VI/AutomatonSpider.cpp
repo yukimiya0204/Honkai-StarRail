@@ -77,9 +77,17 @@ void AutomatonSpider::Ram_Act(BattleContext& ctx){
         &target->status
     );
 
-    BattleLog::addDamage(this->name, target->name, dmg, false,
-        target->status.MaxHp, math.sub(target->status.CurrentHp, dmg), target->status.MaxToughness,
-        target->status.Toughness, status.MaxEP, status.CurrentEP, "enemy_basic");
+    BattleLog::addDamage
+    (
+        status.MaxHp, status.CurrentHp, status.MaxToughness, 
+        status.Toughness, status.MaxEP, status.CurrentEP,
+        target->status.MaxHp, math.sub(target->status.CurrentHp, static_cast<int>(dmg)), 
+        target->status.MaxToughness, target->status.Toughness, 
+        target->status.MaxEP, target->status.CurrentEP,
+        this->name, target->name, static_cast<int>(dmg), false,
+        "EtoC",
+        "enemy_basic"
+    );
     target->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
     onAttack(*target, ctx, idx);
 
@@ -121,9 +129,17 @@ void AutomatonSpider::SelfExplotionModule_Act(BattleContext& ctx){
         &target->status
         );
 
-        BattleLog::addDamage(this->name, target->name, dmg, false,
-            target->status.MaxHp, math.sub(target->status.CurrentHp, dmg), target->status.MaxToughness,
-            target->status.Toughness, status.MaxEP, status.CurrentEP, "splash");
+        BattleLog::addDamage
+        (
+            status.MaxHp, status.CurrentHp, status.MaxToughness, 
+            status.Toughness, status.MaxEP, status.CurrentEP,
+            target->status.MaxHp, math.sub(target->status.CurrentHp, static_cast<int>(dmg)), 
+            target->status.MaxToughness, target->status.Toughness, 
+            target->status.MaxEP, target->status.CurrentEP,
+            this->name, target->name, static_cast<int>(dmg), false,
+            "EtoC",
+            "splash"
+        );
         target->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_FIRE);
         printf("爆発モジュール起動\n");
 
@@ -152,9 +168,18 @@ void AutomatonSpider::SelfExplotionModule_Act(BattleContext& ctx){
         &t->status
         );
 
-        BattleLog::addDamage(this->name, t->name, dmg, false,
-            t->status.MaxHp, math.sub(t->status.CurrentHp, dmg), t->status.MaxToughness,
-            t->status.Toughness, status.MaxEP, status.CurrentEP, "splash");
+        BattleLog::addDamage
+        (
+            status.MaxHp, status.CurrentHp, 
+            status.MaxToughness, status.Toughness, 
+            status.MaxEP, status.CurrentEP,
+            t->status.MaxHp, math.sub(t->status.CurrentHp, static_cast<int>(dmg)), 
+            t->status.MaxToughness, t->status.Toughness, 
+            t->status.MaxEP, t->status.CurrentEP,
+            this->name, t->name, static_cast<int>(dmg), false,
+            "EtoC",
+            "splash"
+        );
         t->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_FIRE);
         printf("爆発モジュール起動\n");
 
@@ -232,9 +257,18 @@ void AutomatonSpider::IfKilledEnemy(BattleContext& ctx) {
                 1.0f,
                 &leftEnemy->status
                 );
-                BattleLog::addDamage(this->name, leftEnemy->name, dmg, false,
-                    leftEnemy->status.MaxHp, math.sub(leftEnemy->status.CurrentHp, dmg), leftEnemy->status.MaxToughness,
-                    leftEnemy->status.Toughness, status.MaxEP, status.CurrentEP, "splash");
+                BattleLog::addDamage
+                (
+                    status.MaxHp, status.CurrentHp, 
+                    status.MaxToughness, status.Toughness, 
+                    status.MaxEP, status.CurrentEP,
+                    leftEnemy->status.MaxHp, math.sub(leftEnemy->status.CurrentHp, static_cast<int>(dmg)), 
+                    leftEnemy->status.MaxToughness, leftEnemy->status.Toughness, 
+                    leftEnemy->status.MaxEP, leftEnemy->status.CurrentEP,
+                    this->name, leftEnemy->name, static_cast<int>(dmg), false,
+                    "EtoE",
+                    "splash"
+                );
                 leftEnemy->takeDamage((int)dmg, nullptr, "splash", ctx);
                 break;
             }
@@ -260,9 +294,18 @@ void AutomatonSpider::IfKilledEnemy(BattleContext& ctx) {
                 1.0f,
                 &rightEnemy->status
                 );
-                BattleLog::addDamage(this->name, rightEnemy->name, dmg, false,
-                    rightEnemy->status.MaxHp, math.sub(rightEnemy->status.CurrentHp, dmg), rightEnemy->status.MaxToughness,
-                    rightEnemy->status.Toughness, status.MaxEP, status.CurrentEP, "splash");
+                BattleLog::addDamage
+                (
+                    status.MaxHp, status.CurrentHp, 
+                    status.MaxToughness, status.Toughness, 
+                    status.MaxEP, status.CurrentEP,
+                    rightEnemy->status.MaxHp, math.sub(rightEnemy->status.CurrentHp, static_cast<int>(dmg)), 
+                    rightEnemy->status.MaxToughness, rightEnemy->status.Toughness, 
+                    rightEnemy->status.MaxEP, rightEnemy->status.CurrentEP,
+                    this->name, rightEnemy->name, static_cast<int>(dmg), false,
+                    "EtoE",
+                    "splash"
+                );
                 rightEnemy->takeDamage((int)dmg, nullptr, "splash", ctx);
                 break;
             }

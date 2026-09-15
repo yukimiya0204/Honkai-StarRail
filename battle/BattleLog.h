@@ -7,14 +7,21 @@
 struct DamageEvent{
     std::string attackerName;
     std::string targetName;
-    int damage;
+    int value;
     bool isCrit;
-    int MaxHp;
-    int currentHp;
-    int MaxToughness;
-    int currentToughness;
-    float MaxEP;
-    float currentEP;
+    int attackerMaxHp;
+    int attackerCurrentHp;
+    int attackerMaxToughness;
+    int attackerCurrentToughness;
+    float attackerMaxEP;
+    float attackerCurrentEP;
+    int targetMaxHp;
+    int targetCurrentHp;
+    int targetMaxToughness;
+    int targetCurrentToughness;
+    float targetMaxEP;
+    float targetCurrentEP;
+    std::string vector; // "CtoC", "CtoE", "EtoC", "EtoE" のいずれか（味方/敵の組み合わせ）
     std::string type;
 };
 
@@ -25,16 +32,23 @@ public:
     static void clear();
 
     static void addDamage(
-        const std::string& attacker,
-        const std::string& target,
-        int damage,
+        int attackerMaxHp,
+        int attackerCurrentHp,
+        int attackerMaxToughness,
+        int attackerCurrentToughness,
+        float attackerMaxEP,
+        float attackerCurrentEP,
+        int targetMaxHp,
+        int targetCurrentHp,
+        int targetMaxToughness,
+        int targetCurrentToughness,
+        float targetMaxEP,
+        float targetCurrentEP,
+        const std::string& attackerName,
+        const std::string& targetName,
+        int value,
         bool isCrit,
-        int MaxHp,
-        int currentHp,
-        int MaxToughness,
-        int currentToughness,
-        float MaxEP,
-        float currentEP,
+        const std::string& vector,
         const std::string& type
     );
     

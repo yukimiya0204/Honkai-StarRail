@@ -223,10 +223,14 @@ void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         //ログに追加
         BattleLog::addDamage
         (
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            target.status.MaxHp, target.status.CurrentHp,
+            target.status.MaxToughness, target.status.Toughness,
+            target.status.MaxEP, target.status.CurrentEP,
             this->name, target.name, static_cast<int>(dmg_total), false,
-            target.status.MaxHp, target.status.CurrentHp, 
-            target.status.MaxToughness, target.status.Toughness, 
-            status.MaxEP, status.CurrentEP, 
+            "CtoE",
             "basic_total"
         );
         //ダメージを与える
@@ -269,10 +273,14 @@ void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         //ログに追加
         BattleLog::addDamage
         (
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
+            target.status.MaxToughness, target.status.Toughness,
+            target.status.MaxEP, target.status.CurrentEP,
             this->name, target.name, static_cast<int>(dmg_total), isCrit,
-            target.status.MaxHp,  math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
-            target.status.MaxToughness, target.status.Toughness, 
-            status.MaxEP, status.CurrentEP, 
+            "CtoE",
             "basic_total"
         );
         //ダメージを与える
@@ -327,10 +335,14 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
     //ログに追加
     BattleLog::addDamage
     (
-        this->name, target.name, static_cast<int>(healAmount), false,
-        target.status.MaxHp,  target.status.CurrentHp,
-        0.0f, 0.0f, 
+        status.MaxHp, status.CurrentHp,
+        status.MaxToughness, status.Toughness,
+        status.MaxEP, status.CurrentEP,
+        target.status.MaxHp, target.status.CurrentHp,
+        0.0f, 0.0f,
         target.status.MaxEP, target.status.CurrentEP,
+        this->name, target.name, static_cast<int>(healAmount), false,
+        "CtoC",
         "heal"
     );
     //遺物の処理
@@ -354,10 +366,14 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
         //ログに追加
         BattleLog::addDamage
         (
-            this->name, party[idx]->name, static_cast<int>(healAmount), false,
-            party[idx]->status.MaxHp,  party[idx]->status.CurrentHp,
-            0.0f, 0.0f, 
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            party[idx]->status.MaxHp, party[idx]->status.CurrentHp,
+            0.0f, 0.0f,
             party[idx]->status.MaxEP, party[idx]->status.CurrentEP,
+            this->name, party[idx]->name, healAmount, false,
+            "CtoC",
             "heal"
         );
         //遺物の処理
@@ -394,10 +410,14 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
         //ログに追加
         BattleLog::addDamage
         (
-            this->name, member->name, static_cast<int>(healAmount), false,
-            member->status.MaxHp,  member->status.CurrentHp,
-            0.0f, 0.0f, 
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            member->status.MaxHp, member->status.CurrentHp,
+            0.0f, 0.0f,
             member->status.MaxEP, member->status.CurrentEP,
+            this->name, member->name, healAmount, false,
+            "CtoC",
             "heal"
         );
         //遺物の処理
