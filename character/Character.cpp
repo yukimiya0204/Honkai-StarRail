@@ -193,7 +193,7 @@ void Character::tickBuffsOwnTurn(){
 void Character::onTurnStartToCheckBuffs(BattleContext& ctx)
 {
     std::vector<Character*>& party = ctx.getParty();
-
+/*
     for(auto & buff : buffs)
     {
         // ここが問題
@@ -214,6 +214,7 @@ void Character::onTurnStartToCheckBuffs(BattleContext& ctx)
             }
         }
     }
+    */
 }
 
 
