@@ -707,17 +707,23 @@ const ENEMY_IMAGES = {
     SilvermaneCannoneer: "images/enemyimages/silvermane_cannoneer.png"
 };
 
-// キャラごとの必殺技ボタン設定（敵ターゲットが必要かどうかで挙動が変わる）
+// キャラごとの必殺技ボタン設定（対象が必要かどうか、対象が敵か味方かで挙動が変わる）
 const CHARACTER_ULTIMATE_OPTIONS = {
-    Clara:  [{ label: "必殺技", requiresTarget: false }],
-    Seele:  [{ label: "必殺技", requiresTarget: true }],
-    Bronya: [{ label: "必殺技", requiresTarget: true }],
-    Himeko: [{ label: "必殺技", requiresTarget: true }],
-    Welt:   [{ label: "必殺技", requiresTarget: true }],
-    Bailu:  [{ label: "必殺技", requiresTarget: false }],
-    Tingyun: [{ label: "必殺技", requiresTarget: true }]
+    Clara:  [{ label: "必殺技", requiresTarget: false, targetType: "enemy" }],
+    Seele:  [{ label: "必殺技", requiresTarget: true, targetType: "enemy" }],
+    Bronya: [{ label: "必殺技", requiresTarget: true, targetType: "ally" }],
+    Himeko: [{ label: "必殺技", requiresTarget: true, targetType: "enemy" }],
+    Welt:   [{ label: "必殺技", requiresTarget: true, targetType: "enemy" }],
+    Bailu:  [{ label: "必殺技", requiresTarget: false, targetType: "ally" }],
+    Tingyun: [{ label: "必殺技", requiresTarget: true, targetType: "ally" }]
 };
-const DEFAULT_ULTIMATE_OPTIONS = [{ label: "必殺技", requiresTarget: true }];
+const DEFAULT_ULTIMATE_OPTIONS = [{ label: "必殺技", requiresTarget: true, targetType: "enemy" }];
+
+// 現在の必殺技発動者が、味方単体を対象にするタイプかどうか
+function isAllyTargetUltimate(casterName){
+    const opts = CHARACTER_ULTIMATE_OPTIONS[casterName] || DEFAULT_ULTIMATE_OPTIONS;
+    return opts.some(o => o.targetType === "ally");
+}
 const CHARACTER_SKILL_OPTIONS_FOR_CHARACTER= ["Tingyun", "Bailu", "Bronya"];
 
 // キャラクター名ごとに、通常時に表示する行動ボタンを定義する
@@ -1595,7 +1601,10 @@ function updateBattleUI(){
         card.dataset.unitName = e.name;
         card.onclick = () => {
             selectedEnemyIndex = i;
-            if (isUltimateMode) ultimateTargetIndex = i; // 必殺技モード中は対象選択として記録する
+            // 必殺技モード中は対象選択として記録する（味方単体を対象にするキャラは除く）
+            if (isUltimateMode && !isAllyTargetUltimate(state.party[selectedUltimateCasterIndex]?.name)) {
+                ultimateTargetIndex = i;
+            }
             showUnitStatusPanel(e, true);
             updateBattleUI();
         };
@@ -1619,11 +1628,21 @@ function updateBattleUI(){
     // パーティ
     const partyDiv = document.getElementById("party");
     partyDiv.innerHTML = "";
+    const allyUltTargetMode = isUltimateMode && isAllyTargetUltimate(state.party[selectedUltimateCasterIndex]?.name);
     state.party.forEach((c, i) => {
         const card  = document.createElement("div");
-        card.className = "card battle-unit-card" + (i === currentChar ? " selected" : "") + (isUltimateMode && i === selectedUltimateCasterIndex ? " ult-ready" : "");
+        card.className = "card battle-unit-card"
+            + (i === currentChar ? " selected" : "")
+            + (isUltimateMode && i === selectedUltimateCasterIndex ? " ult-ready" : "")
+            + (allyUltTargetMode && i === ultimateTargetIndex ? " selected" : "");
         card.dataset.unitName = c.name;
         card.onclick = () => {
+            if (allyUltTargetMode) {
+                ultimateTargetIndex = i; // 必殺技モード（味方対象）中は対象選択として記録する
+                showUnitStatusPanel(c, false);
+                updateBattleUI();
+                return;
+            }
             selectedCharIndex = i;
             selectedUltimateCasterIndex = i;
             showUnitStatusPanel(c, false);
@@ -2033,10 +2052,12 @@ async function confirmUltimate(opt){
     const caster = state.party[casterIndex];
     if (!caster) return;
 
+    const targetsAlly = opt.targetType === "ally";
+
     let targetIndex;
     if (opt.requiresTarget) {
         if (ultimateTargetIndex < 0) {
-            addLog("敵を選択してください", "info");
+            addLog(targetsAlly ? "味方を選択してください" : "敵を選択してください", "info");
             return; // 対象未選択のときは発動しない
         }
         targetIndex = ultimateTargetIndex;
@@ -2044,12 +2065,19 @@ async function confirmUltimate(opt){
         targetIndex = state.enemies.length > 0 ? 0 : -1;
     }
 
-    if (targetIndex < 0 || targetIndex >= state.enemies.length) {
+    if (targetsAlly) {
+        if (targetIndex < 0 || targetIndex >= state.party.length) {
+            addLog("対象の味方がいません", "info");
+            return;
+        }
+    } else if (targetIndex < 0 || targetIndex >= state.enemies.length) {
         addLog("対象の敵がいません", "info");
         return;
     }
 
-    const result = Module._doUltimate(casterIndex, targetIndex);
+    const result = targetsAlly
+        ? Module._doUltimateToUs(casterIndex, targetIndex)
+        : Module._doUltimate(casterIndex, targetIndex);
     addLog(`[${caster.name}] 必殺技`, "ult");
     await displayBattleLog();
     handleResult(result);
