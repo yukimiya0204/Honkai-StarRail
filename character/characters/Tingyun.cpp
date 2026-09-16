@@ -27,10 +27,10 @@ Tingyun::Tingyun()
 
     
     //軌跡レベル　上から通常　スキル　ウルト　天賦　秘技
-    BasicTrajectory = 4; //1~ 7
-    SkillTrajectory = 6;//1~ 12
-    UltTrajectory = 6;//1~ 12
-    GiftTrajectory = 6;//1~ 12
+    BasicTrajectory = 2; //1~ 7
+    SkillTrajectory = 4;//1~ 12
+    UltTrajectory = 4;//1~ 12
+    GiftTrajectory = 5;//1~ 12
 
     BasicAttackHitCount = 2;
 
