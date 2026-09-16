@@ -37,7 +37,7 @@ private:
     float UltTrajectoryTable() const;
     float GiftTrajectoryTable() const;
 
-    float clampSkillAttack(Character& target, BuffEntry* buff, BattleContext& ctx);
+    float clampSkillAttack(Character& target, BattleContext& ctx);
     void applySkillAttack(Character& target, BattleContext& ctx);
     void removeSkillAttack(Character& target, BattleContext& ctx);
     void applyUltDmgBoostBuff(Character& target, BattleContext& ctx);

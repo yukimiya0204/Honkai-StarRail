@@ -88,26 +88,18 @@ float Tingyun::GiftTrajectoryTable() const
     return table[GiftTrajectory - 1];
 }
 
-float Tingyun::clampSkillAttack(Character& target, BuffEntry* buff, BattleContext& ctx)
+float Tingyun::clampSkillAttack(Character& target, BattleContext& ctx)
 {
     float value = SkillAttackTrajectoryTable();
     float limit = SkillAttackLimitTrajectoryTable();
-    if(buff != nullptr)
-    {
-        target.removeBuffEffect(*buff);
-    }
-    printf("Clamping skill attack: value = %f, limit = %f\n", value, limit);
 
     float targetValue = target.status.Atk * value;
     float realValue = status.RealAtk * limit;
 
-    printf("Target value = %f, Real value = %f\n", targetValue, realValue);
     if(targetValue > realValue)
     {
         value = realValue / target.status.Atk; 
     }
-
-    printf("Final clamped value = %f\n", value);
     return value;
 }
 
@@ -126,7 +118,7 @@ void Tingyun::applySkillAttack(Character& target, BattleContext& ctx)
     buff.isChar   = true;
     buff.isSkill   = true;
     buff.isSustain = false;
-    buff.value    = clampSkillAttack(target, nullptr, ctx);
+    buff.value    = clampSkillAttack(target, ctx);
     buff.duration = 3;
     buff.stack    = -1;  
     buff.durationType = DURATION_TYPE_TURN;
@@ -589,21 +581,6 @@ void Tingyun::onDead(BattleContext& ctx)
 
 void Tingyun::onTurnStart(BattleContext& ctx)
 {
-    std::vector<Character*>& party = ctx.getParty();
-    if(!isSkillActive) return;
-
-    for(auto& member : party)
-    {
-        //ターン開始時の処理を各キャラに適用
-        if(member->isBuffActive(BUFFID_TINGYUN_SKILL))
-        {
-            BuffEntry& buff = member->getBuff(BUFFID_TINGYUN_SKILL);
-            buff.value = clampSkillAttack(*member, &buff, ctx);
-            member->applyBuffEffect(buff);
-            return;
-        }
-    }
-    isSkillActive = false;
 }
 
 void Tingyun::onMyTurnStart(BattleContext& ctx)
