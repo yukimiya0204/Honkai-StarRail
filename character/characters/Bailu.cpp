@@ -113,6 +113,23 @@ void Bailu::onUltHeal(Character& target, BuffEntry& buff, BattleContext& ctx)
 {
     float healAmount = buff.value;
     target.heal(healAmount);
+    BattleLog::addDamage
+    (
+        target.status.MaxHp, target.status.CurrentHp,
+        target.status.MaxToughness, target.status.Toughness,
+        target.status.MaxEP, target.status.CurrentEP,
+        target.status.MaxHp, target.status.CurrentHp,
+        target.status.MaxToughness, target.status.Toughness,
+        target.status.MaxEP, target.status.CurrentEP,
+        this->name, target.name, static_cast<int>(healAmount), false,
+        "CtoC",
+        "ult_heal"
+    );
+
+    if(target.status.CurrentHp >= target.status.MaxHp)
+    {
+        applyAdditional1(target, ctx);
+    }
 }
 
 //生生バフを適用する。すでに持っていた時は継続ターン+1
@@ -322,7 +339,6 @@ void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int select)
 {
     std::vector<Character*>& party = ctx.getParty();
-    float previousHp = target.status.CurrentHp;
     //遺物の処理
     //光円錐の処理
     if(isSamePath) lightCone->onSkill(this, ctx);
@@ -339,7 +355,7 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
     printf("[%s]回復量: %f\n", name.c_str(), healAmount);
     target.heal(healAmount);
     //キャラの処理
-    if(previousHp + healAmount >= target.status.MaxHp)
+    if(target.status.CurrentHp >= target.status.MaxHp)
     {
         applyAdditional1(target, ctx);
     }
@@ -366,11 +382,10 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
         healAmount *= 1.0f - SkillHealMultiplier;
         printf("[%s]回復量: %f\n", name.c_str(), healAmount);
         int idx = RandomGen::getRandomInt(0, party.size() - 1);
-        previousHp = party[idx]->status.CurrentHp;
         party[idx]->heal(healAmount);
 
         //キャラの処理
-        if(previousHp + healAmount >= party[idx]->status.MaxHp)
+        if(party[idx]->status.CurrentHp >= party[idx]->status.MaxHp)
         {
             applyAdditional1(*party[idx], ctx);
         }
@@ -382,9 +397,9 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
             party[idx]->status.MaxHp, party[idx]->status.CurrentHp,
-            0.0f, 0.0f,
+            party[idx]->status.MaxToughness, party[idx]->status.Toughness,
             party[idx]->status.MaxEP, party[idx]->status.CurrentEP,
-            this->name, party[idx]->name, healAmount, false,
+            this->name, party[idx]->name, static_cast<int>(healAmount), false,
             "CtoC",
             "heal"
         );
@@ -419,7 +434,6 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
 
     for(auto& member : party)
     {
-        float previousHp = member->status.CurrentHp;
         member->heal(healAmount);
 
         //ログに追加
@@ -431,7 +445,7 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
             member->status.MaxHp, member->status.CurrentHp,
             member->status.MaxToughness, member->status.Toughness,
             member->status.MaxEP, member->status.CurrentEP,
-            this->name, member->name, healAmount, false,
+            this->name, member->name, static_cast<int>(healAmount), false,
             "CtoC",
             "heal"
         );
@@ -439,7 +453,7 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
         //光円錐の処理
         //キャラの処理
         applyUltBuff(*member, ctx);
-        if(previousHp + healAmount >= member->status.MaxHp)
+        if(member->status.CurrentHp >= member->status.MaxHp)
         {
             applyAdditional1(*member, ctx);
         }
