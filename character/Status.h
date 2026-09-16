@@ -132,6 +132,7 @@ typedef struct{
     BuffOrDebuff either;
     BuffId     buffId;
     BuffType type;
+    bool isOwnBuff;
     bool isChar;
     bool isSkill;
     bool isSustain;

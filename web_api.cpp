@@ -466,7 +466,7 @@ int doBasicAttack(int charIndex, int enemyIndex)
             return 0;
         }
     }
-    if(!c->isAdditionalTurn){
+    if(!c->isAdditionalTurn ){
         c->tickBuffs(ctx);
     }
 

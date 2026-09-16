@@ -277,10 +277,8 @@ void Enemy::tickBuffs(const BattleContext& ctx){
     // まず全バフの効果を status から取り除く
     for(auto& buff : buffs){
         removeBuffEffect(buff);
-    }
-
-    // durationを減らして期限切れを削除
-    for(auto& buff : buffs){
+        // durationを減らして期限切れを削除
+        if(buff.isOwnBuff)  { buff.isOwnBuff = false; continue; }
         if(buff.durationType == DURATION_TYPE_TURN && buff.isSustain == false) buff.duration--;
     }
 

@@ -144,13 +144,11 @@ void Character::addBuff(BuffEntry buff){
 
 
 void Character::tickBuffs(BattleContext& ctx){
-
-
-  
     for(auto& buff : buffs){
         // まず全バフの効果を status から取り除く
         removeBuffEffect(buff);
         // durationを減らして期限切れを削除
+        if(buff.isOwnBuff)  { buff.isOwnBuff = false; continue; }
         if(buff.durationType == DURATION_TYPE_TURN && buff.isSustain == false ) buff.duration--;
         
     }
@@ -167,8 +165,6 @@ void Character::tickBuffs(BattleContext& ctx){
     }
 
 }
-
-
 
 void Character::tickBuffsOwnTurn(){
      for(auto& buff : buffs){

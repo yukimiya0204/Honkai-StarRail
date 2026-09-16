@@ -124,6 +124,7 @@ void Bailu::applyUltBuff(Character& target, BattleContext& ctx)
     buff.either = BUFF;
     buff.buffId = BUFFID_BAILU_ULT_BUFF; 
     buff.type = BUFF_DEBUFF_MAX;
+    buff.isOwnBuff = (target.name == this->name ? true : false);
     buff.isChar = true;
     buff.isSkill = true;
     buff.isSustain = false;
@@ -157,6 +158,7 @@ void Bailu::applyAdditional1(Character& target, BattleContext& ctx)
     buff.either = BUFF;
     buff.buffId = BUFFID_BAILU_GIFT_HP_UP;
     buff.type = BUFF_HP_UP;
+    buff.isOwnBuff = (target.name == this->name ? true : false);
     buff.isChar = true;
     buff.isSkill = true;
     buff.isSustain = false;
@@ -185,6 +187,7 @@ void Bailu::applyAdditional3(Character& target, BattleContext& ctx)
     buff.either = BUFF;
     buff.buffId = BUFFID_BAILU_MIGRATION_UP;
     buff.type = BUFF_DMG_MIGRATION_UP;
+    buff.isOwnBuff = (target.name == this->name ? true : false);
     buff.isChar = true;
     buff.isSkill = true;
     buff.isSustain = false;

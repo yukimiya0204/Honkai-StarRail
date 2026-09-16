@@ -139,6 +139,7 @@ void Bronya::applySkillBuff(Character& target, BattleContext& ctx)
     buff.either = BUFF;
     buff.buffId = BUFFID_BRONYA_SKILL_DMG_ALL_UP; 
     buff.type = BUFF_ELEMENT_DMG_ALL_UP;
+    buff.isOwnBuff = (target.name == this->name ? true : false);
     buff.isChar = true;
     buff.isSkill = true;
     buff.isSustain = false;
@@ -162,6 +163,7 @@ void Bronya::applyUltAttackBoostBuff(Character& target, BattleContext& ctx)
     buff.either = BUFF;
     buff.buffId = BUFFID_BRONYA_ULT_ATTACK_UP;
     buff.type = BUFF_ATK_UP;
+    buff.isOwnBuff = (target.name == this->name ? true : false);
     buff.isChar = true;
     buff.isSkill = true;
     buff.isSustain = false;
@@ -185,6 +187,7 @@ void Bronya::applyUltCritDamageBuff(Character& target, BattleContext& ctx)
     buff.either = BUFF;
     buff.buffId = BUFFID_BRONYA_ULT_CRIT_DMG_UP;
     buff.type = BUFF_CRIT_DMG_UP;
+    buff.isOwnBuff = (target.name == this->name ? true : false);
     buff.isChar = true;
     buff.isSkill = true;
     buff.isSustain = false;
@@ -212,6 +215,7 @@ void Bronya::applyBronyaAdditional1(Character& target, BattleContext& ctx)
     buff.either = BUFF;
     buff.buffId = BUFFID_BRONYA_ADDITIONAL1;
     buff.type = BUFF_ELEMENT_DMG_ALL_UP;
+    buff.isOwnBuff = (target.name == this->name ? true : false);
     buff.isChar = true;
     buff.isSkill = true;
     buff.isSustain = false;
@@ -244,6 +248,7 @@ void Bronya::applyBronyaAdditional3(Character& target, BattleContext& ctx)
     buff.either = BUFF;
     buff.buffId = BUFFID_BRONYA_ADDITIONAL3;
     buff.type = BUFF_DEF_UP;
+    buff.isOwnBuff = (target.name == this->name ? true : false);
     buff.isChar = true;
     buff.isSkill = true;
     buff.isSustain = false;
@@ -252,7 +257,7 @@ void Bronya::applyBronyaAdditional3(Character& target, BattleContext& ctx)
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_TURN;
 
-    printf("[%s] ダメージバフが適用されました。\n", name.c_str());
+    printf("[%s] 防御バフが適用されました。\n", name.c_str());
 
     target.addBuff(buff);   
    

@@ -108,6 +108,7 @@ void Himeko::HimekoAdditional1(Enemy& target)
             buff.either   = DEBUFF;
             buff.buffId   = DEBUFFID_HIMEKO_ADDITIONAL1;
             buff.type     = BUFF_DEBUFF_MAX;
+            buff.isOwnBuff  = false;
             buff.isChar     = true;
             buff.isSkill   = true;
             buff.isSustain = true;
@@ -160,6 +161,7 @@ void Himeko::applyAdditional3Boost()
         buff.either     = BUFF;
         buff.buffId     = BUFFID_HIMEKO_ADDITIONAL3;
         buff.type       = BUFF_CRIT_RATE_UP;
+        buff.isOwnBuff  = true;
         buff.isChar      = true;
         buff.isSkill    = true;
         buff.isSustain = false;

@@ -133,6 +133,7 @@ void Welt::applySkillSpdDownDebuff(Enemy& target, BattleContext& ctx)
     buff.either = DEBUFF;
     buff.buffId = DEBUFFID_WELT_SKILL_SPD_DOWN;
     buff.type = DEBUFF_SPD_DOWN; // ウルトの行動遅延デバフのタイプを設定
+    buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
     buff.isSustain = false;
@@ -150,6 +151,7 @@ void Welt::applyImprisonedDebuff(Enemy& target, BattleContext& ctx)
     buff.either = DEBUFF;
     buff.buffId = DEBUFFID_WELT_IMPRISONED;
     buff.type = DEBUFF_IMPRISMONMENT;
+    buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = false;
     buff.isSustain = false;
@@ -167,6 +169,7 @@ void Welt::applyUltSpdDownDebuff(Enemy& target, BattleContext& ctx)
     buff.either = DEBUFF;
     buff.buffId = DEBUFFID_WELT_ULT_SPD_DOWN;
     buff.type = DEBUFF_SPD_DOWN; // ウルトの行動遅延デバフのタイプを設定
+    buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
     buff.isSustain = false;
@@ -194,6 +197,7 @@ void Welt::applyUltWeightlessDebuff(Enemy& target, BattleContext& ctx)
     buff.either = DEBUFF;
     buff.buffId = DEBUFFID_WELT_ULT_WEIGHTLESS;
     buff.type = BUFF_DEBUFF_MAX; // ウルトの無重力デバフのタイプを設定
+    buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
     buff.isSustain = false;
@@ -222,6 +226,7 @@ void Welt::applyGiftWeightlessSpdDownDebuff(Enemy& target, BattleContext& ctx)
     buff.either = DEBUFF;
     buff.buffId = DEBUFFID_WELT_GIFT_WEIGHTLESS_SPD_DOWN;
     buff.type = DEBUFF_SPD_DOWN; // ウルトの無重力行動遅延デバフのタイプを設定
+    buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
     buff.isSustain = false;
@@ -239,6 +244,7 @@ void Welt::applyGiftWeightlessDefDownDebuff(Enemy& target, BattleContext& ctx)
     buff.either = DEBUFF;
     buff.buffId = DEBUFFID_WELT_GIFT_WEIGHTLESS_DEF_DOWN;
     buff.type = DEBUFF_DEF_DOWN; // ウルトの無重力防御低下デバフのタイプを設定
+    buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
     buff.isSustain = false;
@@ -329,6 +335,7 @@ void Welt::applyAdditional1(std::vector<Enemy*>& target, Character& character, B
                 buff.either = BUFF;
                 buff.buffId = BUFFID_WELT_ADDITIONAL1;
                 buff.type = BUFF_DMG_ALL_UP; // 追加能力1のタイプを設定
+                buff.isOwnBuff = (character.name == this->name ? true : false);
                 buff.isChar = true;
                 buff.isSkill = true;
                 buff.isSustain = false;
@@ -460,6 +467,7 @@ void Welt::applyAdditional3Effect(float changeEffectHitToAtk, BattleContext& ctx
         buff.either = BUFF;
         buff.buffId = BUFFID_WELT_ADDITIONAL3;
         buff.type = BUFF_ATK_UP;
+        buff.isOwnBuff = true;
         buff.isChar = true;
         buff.isSkill = true;
         buff.isSustain = false;

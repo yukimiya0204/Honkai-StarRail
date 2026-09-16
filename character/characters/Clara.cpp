@@ -101,6 +101,7 @@ void Clara::applyUltDmgMigrationBuff()
     buff.either = BUFF;
     buff.buffId = BUFFID_CLARA_DMG_MIGRATION_ULT;
     buff.type = BUFF_DMG_MIGRATION_UP;
+    buff.isOwnBuff = true;
     buff.isChar = true;
     buff.isSkill = true;
     buff.isSustain = false;
@@ -122,6 +123,7 @@ void Clara::applyUltAggroUpBuff()
     buff.either = BUFF;
     buff.buffId = BUFFID_CLARA_AGGRO_UP_ULT;
     buff.type = BUFF_AGGRO_UP;
+    buff.isOwnBuff = true;
     buff.isChar = true;
     buff.isSkill = true;
     buff.isSustain = false;
@@ -143,6 +145,7 @@ void Clara::applyTalentDmgMigrationBuff()
     buff.either = BUFF;
     buff.buffId = BUFFID_CLARA_DMG_MIGRATION_TALENT;
     buff.type = BUFF_DMG_MIGRATION_UP;
+    buff.isOwnBuff = true;
     buff.isChar = true;
     buff.isSkill = true;
     buff.isSustain = false;
@@ -164,6 +167,7 @@ void Clara::applyCounterAttackStackBuff()
     buff.either = BUFF;
     buff.buffId = BUFFID_CLARA_COUNTER_STACK;
     buff.type = BUFF_DEBUFF_MAX;
+    buff.isOwnBuff = true;
     buff.isChar = true;
     buff.isSkill = true;
     buff.isSustain = false;
@@ -185,6 +189,7 @@ void Clara::applyCounterAttackBuff(Enemy& target)
     buff.either = DEBUFF;
     buff.buffId = DEBUFFID_CLARA_COUNTER_MARK;
     buff.type = BUFF_DEBUFF_MAX;
+    buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
     buff.isSustain = false;
@@ -207,6 +212,7 @@ void Clara::applyAdditional3Buff()
     buff.either = BUFF;
     buff.buffId = BUFFID_CLARA_ADDITIONAL3;
     buff.type = BUFF_DEBUFF_MAX;
+    buff.isOwnBuff = true;
     buff.isChar = true;
     buff.isSkill = true;
     buff.isSustain = false;

@@ -118,6 +118,7 @@ void Tingyun::applySkillAttack(Character& target, BattleContext& ctx)
     buff.either   = BUFF;
     buff.buffId   = BUFFID_TINGYUN_SKILL;
     buff.type     = BUFF_ATK_UP;
+    buff.isOwnBuff = (target.name == this->name ? true : false);
     buff.isChar   = true;
     buff.isSkill   = true;
     buff.isSustain = false;
@@ -212,6 +213,7 @@ void Tingyun::applyUltDmgBoostBuff(Character& target, BattleContext& ctx)
     buff.either   = BUFF;
     buff.buffId   = BUFFID_TINGYUN_ULT_DMG_BOOST;
     buff.type     = BUFF_DMG_ALL_UP;
+    buff.isOwnBuff = (target.name == this->name ? true : false);
     buff.isChar   = true;
     buff.isSkill   = true;
     buff.isSustain = false;
@@ -285,6 +287,7 @@ void Tingyun::applyAdditional1(BattleContext& ctx)
     buff.either   = BUFF;
     buff.buffId   = BUFFID_TINGYUN_ADDITIONAL1;
     buff.type     = BUFF_SPD_UP;
+    buff.isOwnBuff = true;
     buff.isChar   = true;
     buff.isSkill   = true;
     buff.isSustain = false;
@@ -312,6 +315,7 @@ void Tingyun::applyAdditional2(BattleContext& ctx)
     buff.either   = BUFF;
     buff.buffId   = BUFFID_TINGYUN_ADDITIONAL2;
     buff.type     = BUFF_BASIC_DMG_UP;
+    buff.isOwnBuff = true;
     buff.isChar   = true;
     buff.isSkill   = true;
     buff.isSustain = false;
