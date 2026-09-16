@@ -400,7 +400,8 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
     if(isSamePath) lightCone->onUltimate(this, ctx);
     //キャラの処理
 
-    //EPの追加
+    //EPの追加と消費
+    consumeEP();
     gainEP(5.0f); 
 
     Damage d;
@@ -419,7 +420,7 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
             member->status.MaxHp, member->status.CurrentHp,
-            0.0f, 0.0f,
+            member->status.MaxToughness, member->status.Toughness,
             member->status.MaxEP, member->status.CurrentEP,
             this->name, member->name, healAmount, false,
             "CtoC",
@@ -428,6 +429,7 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
         //遺物の処理
         //光円錐の処理
         //キャラの処理
+        applyAdditional1(*member, ctx);
         
     }
     //遺物の処理

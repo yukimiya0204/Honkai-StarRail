@@ -91,14 +91,15 @@ std::string commentedBuff(BuffEntry& buff, BattleContext& ctx){
     case DEBUFFID_WELT_GIFT_WEIGHTLESS_DEF_DOWN:
         oss << "天賦無重力: 防御力 -" << buff.value * 100 << "%。";
         break;
+    //白露
     case BUFFID_BAILU_ULT_BUFF:
-        oss << "移行: 与ダメージ +" << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
+        oss << "生生: 攻撃を受けるとHPが回復する。" << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
         break;
     case BUFFID_BAILU_GIFT_HP_UP:
-        oss << "天賦: 最大HP +" << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
+        oss << "岐黄精義: 最大HP +" << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
         break;
     case BUFFID_BAILU_MIGRATION_UP:
-        oss << "移行: 効果アップ。" << buff.value * 100 << "%。" ;
+        oss << "鱗淵の恩沢: 受けるダメージ -" << buff.value * 100 << "%。" ;
         break;
     //停雲
     case BUFFID_TINGYUN_ADDITIONAL1:
