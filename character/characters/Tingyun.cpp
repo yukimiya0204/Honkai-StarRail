@@ -102,11 +102,11 @@ float Tingyun::clampSkillAttack(Character& target, BuffEntry* buff, BattleContex
     float realValue = status.RealAtk * limit;
 
     printf("Target value = %f, Real value = %f\n", targetValue, realValue);
-    if(targetValue < realValue)
+    if(targetValue > realValue)
     {
         value = realValue / target.status.Atk; 
     }
-    
+
     printf("Final clamped value = %f\n", value);
     return value;
 }
