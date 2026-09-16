@@ -111,6 +111,8 @@ float Bailu::healAmountByUltBuff(float maxHp) const
 
 void Bailu::onUltHeal(Character& target, BuffEntry& buff, BattleContext& ctx)
 {
+    if(buff.ableCount <= 0) return;
+    buff.ableCount--;
     float healAmount = buff.value;
     target.heal(healAmount);
     BattleLog::addDamage
