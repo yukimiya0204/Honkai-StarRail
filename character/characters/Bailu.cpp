@@ -412,7 +412,9 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
 
     for(auto& member : party)
     {
+        float previousHp = member->status.CurrentHp;
         member->heal(healAmount);
+
         //ログに追加
         BattleLog::addDamage
         (
@@ -429,8 +431,11 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
         //遺物の処理
         //光円錐の処理
         //キャラの処理
-        applyAdditional1(*member, ctx);
-        
+        applyUltBuff(*member, ctx);
+        if(previousHp + healAmount >= member->status.MaxHp)
+        {
+            applyAdditional1(*member, ctx);
+        }
     }
     //遺物の処理
     //光円錐の処理
