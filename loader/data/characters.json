@@ -94,6 +94,8 @@
         "CritDmg"  : 0.50,
         "MaxEP"    : 130.0,
         "AbleEP"   : 130.0,
-        "AtkBoost" : 0.04
+        "AtkBoost" : 0.28,
+        "Lightning_DMG_Boost" : 0.08,
+        "DefBoost": 0.225
     }
 }

@@ -20,10 +20,10 @@ Bailu::Bailu()
 
     //個別で設定する
     //軌跡レベル　上から通常　スキル　ウルト　天賦　秘技
-    BasicTrajectory = 6; //1~ 7
-    SkillTrajectory = 10;//1~ 12
-    UltTrajectory = 10;//1~ 12
-    GiftTrajectory = 10;//1~ 12
+    BasicTrajectory = 1; //1~ 7
+    SkillTrajectory = 1;//1~ 12
+    UltTrajectory = 1;//1~ 12
+    GiftTrajectory = 1;//1~ 12
 
     SkillHitCount = 2;
     SkillHealMultiplier = 0.15f;
