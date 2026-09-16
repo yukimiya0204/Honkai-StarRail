@@ -342,7 +342,7 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
         status.MaxToughness, status.Toughness,
         status.MaxEP, status.CurrentEP,
         target.status.MaxHp, target.status.CurrentHp,
-        0.0f, 0.0f,
+        target.status.MaxToughness, target.status.Toughness,
         target.status.MaxEP, target.status.CurrentEP,
         this->name, target.name, static_cast<int>(healAmount), false,
         "CtoC",
@@ -355,7 +355,7 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
     for(int i = 0; i < SkillHitCount; ++i)
     {
         //回復量を計算
-        healAmount *= SkillHealMultiplier;
+        healAmount *= 1.0f - SkillHealMultiplier;
         int idx = RandomGen::getRandomInt(0, party.size() - 1);
         previousHp = party[idx]->status.CurrentHp;
         party[idx]->heal(healAmount);
