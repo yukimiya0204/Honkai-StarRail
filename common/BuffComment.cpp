@@ -93,7 +93,7 @@ std::string commentedBuff(BuffEntry& buff, BattleContext& ctx){
         break;
     //白露
     case BUFFID_BAILU_ULT_BUFF:
-        oss << "生生: 攻撃を受けるとHPが回復する。" << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
+        oss << "生生: 攻撃を受けるとHPが回復する。" << buff.value  << "。" << "残り" << buff.duration << "ターン";
         break;
     case BUFFID_BAILU_GIFT_HP_UP:
         oss << "岐黄精義: 最大HP +" << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
