@@ -111,7 +111,7 @@ std::string commentedBuff(BuffEntry& buff, BattleContext& ctx){
     {
         Status* s = ctx.getCharStatusById(buff.sourceId);
         int atkValue = s->Atk * buff.value;
-        oss << "賜福: 攻撃力 +" << atkValue << "。" << "残り" << buff.duration << "ターン";
+        oss << "賜福: 攻撃力 +" << atkValue << "。(攻撃％)" << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
         break;
     }    
     case BUFFID_TINGYUN_ULT_DMG_BOOST:
