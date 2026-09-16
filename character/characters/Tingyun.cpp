@@ -94,7 +94,7 @@ float Tingyun::clampSkillAttack(Character& target, BuffEntry* buff, BattleContex
     float limit = SkillAttackLimitTrajectoryTable();
     if(buff != nullptr)
     {
-        removeBuffEffect(*buff);
+        target.removeBuffEffect(*buff);
     }
 
     float targetValue = target.status.Atk * value;
