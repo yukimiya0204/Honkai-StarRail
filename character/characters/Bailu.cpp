@@ -357,6 +357,7 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
     {
         //回復量を計算
         healAmount *= 1.0f - SkillHealMultiplier;
+        printf("[%s]回復量: %f\n", name.c_str(), healAmount);
         int idx = RandomGen::getRandomInt(0, party.size() - 1);
         previousHp = party[idx]->status.CurrentHp;
         party[idx]->heal(healAmount);
