@@ -56,7 +56,7 @@
     },
     "AutomatonHound" : {
         "Hp"       : 1240,
-        "level"    : 40,
+        "level"    : 56,
         "Atk"      : 155,
         "Spd"      : 100,
         "toughness": 20.0,
