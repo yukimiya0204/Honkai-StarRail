@@ -289,7 +289,7 @@ void Tingyun::applyAdditional1(BattleContext& ctx)
     buff.isSkill   = true;
     buff.isSustain = false;
     buff.value    = 0.20f;
-    buff.duration = 1;
+    buff.duration = 2;
     buff.stack    = -1;  
     buff.durationType = DURATION_TYPE_TURN;
 
