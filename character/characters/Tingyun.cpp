@@ -88,6 +88,7 @@ float Tingyun::GiftTrajectoryTable() const
     return table[GiftTrajectory - 1];
 }
 
+
 float Tingyun::clampSkillAttack(Character& target, BattleContext& ctx)
 {
     float value = SkillAttackTrajectoryTable();

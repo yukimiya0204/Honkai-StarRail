@@ -185,32 +185,24 @@ void Character::tickBuffsOwnTurn(){
     }
 }
 
-//ｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄｄ
+// ターン開始時に特定のバフの状態をチェックし、条件に応じて削除する処理
 void Character::onTurnStartToCheckBuffs(BattleContext& ctx)
 {
     std::vector<Character*>& party = ctx.getParty();
-/*
+
     for(auto & buff : buffs)
     {
         // ここが問題
-        if(buff.buffId == BUFFID_BAILU_MIGRATION_UP && 
-            ctx.getCharacterById(JsonLoader::nameToId("Bailu")))
+        if(buff.buffId == BUFFID_BAILU_MIGRATION_UP)
         {
-            removeBuffByBuffId(BUFFID_BAILU_MIGRATION_UP);
-        }
-        if(buff.buffId == BUFFID_BAILU_ULT_BUFF)
-        {
-            auto it = std::find_if(party.begin(), party.end(), [](Character* character){
-                    return character->name == "Bailu";
-                });
-            if(it != party.end())
-            {
-                Bailu* bailu = dynamic_cast<Bailu*>(*it);
-                buff.value = bailu->healAmountByUltBuff(bailu->status.MaxHp);
+            bool hasUltBuff = std::none_of(buffs.begin(), buffs.end(),
+                [](const BuffEntry& b){ return b.buffId == BUFFID_BAILU_ULT_BUFF; });
+            if(hasUltBuff){
+                removeBuffByBuffId(BUFFID_BAILU_MIGRATION_UP);
             }
         }
     }
-    */
+
 }
 
 
@@ -768,7 +760,7 @@ void Character::equipLightCone(LightCone* lc){
 
     
 }
-
+// 付加ダメージの適用
 float Character::applyAdditionalByAttack(Enemy& target, BattleContext& ctx, float currentDmg)
 {
     std::vector<Character*>& party = ctx.getParty();
@@ -786,7 +778,7 @@ float Character::applyAdditionalByAttack(Enemy& target, BattleContext& ctx, floa
     }
     return additionalDmg;
 }
-
+// 攻撃時のバフ適用
 void Character::applyBuffsByAttackForThis(std::vector<Enemy*>& target, Character& character, BattleContext& ctx)
 {
     std::vector<Character*>& party = ctx.getParty();
@@ -802,6 +794,22 @@ void Character::applyBuffsByAttackForThis(std::vector<Enemy*>& target, Character
     }
 }
 
+// ダメージを受けた時のバフ適用
+void Character::applyBuffsByDamageTaken(Character& target, BattleContext& ctx)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    for(auto& buff : buffs)
+    {
+        if(buff.buffId == BUFFID_BAILU_ULT_BUFF )
+        {
+            Character* character = ctx.getCharacterById(JsonLoader::nameToId("Bailu"));
+            Bailu* bailu = dynamic_cast<Bailu*>(character);
+            if(bailu) bailu->onUltHeal(target, buff, ctx);
+        }
+    }
+}
+
+// 死亡時のバフ適用
 void Character::applyBuffsByDeath(Character& target, BattleContext& ctx)
 {
     std::vector<Character*>& party = ctx.getParty();
@@ -816,9 +824,6 @@ void Character::applyBuffsByDeath(Character& target, BattleContext& ctx)
         //~~がいる場合
     }
 }
-
-
-
 
 
 void Character::printStatus(){

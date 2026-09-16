@@ -28,6 +28,8 @@ public:
     void onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)                override;
     void onTakeDamaged(Enemy& target, BattleContext& ctx, int select)                           override;
     void takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element) override;
+    
+    void onUltHeal(Character& target, BuffEntry& buff, BattleContext& ctx);
     void applyGiftForDeath(Character& target, BattleContext& ctx);
     float healAmountByUltBuff(float maxHp) const;
     inline bool getGiftFlag() const { return canApplyGiftForDeath; }

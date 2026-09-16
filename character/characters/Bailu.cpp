@@ -109,6 +109,12 @@ float Bailu::healAmountByUltBuff(float maxHp) const
     return result;
 }
 
+void Bailu::onUltHeal(Character& target, BuffEntry& buff, BattleContext& ctx)
+{
+    float healAmount = buff.value;
+    target.heal(healAmount);
+}
+
 //生生バフを適用する。すでに持っていた時は継続ターン+1
 void Bailu::applyUltBuff(Character& target, BattleContext& ctx)
 {
