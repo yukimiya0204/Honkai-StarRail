@@ -1094,6 +1094,7 @@ void Welt::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx,
     if(dmg < 0) dmg = 0;
 
     status.CurrentHp -= dmg;
+    applyBuffsByDamageTaken(*this, ctx);
     Status_ClampHp(&status);
     if(!isAlive())
     {

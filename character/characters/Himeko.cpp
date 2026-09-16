@@ -966,7 +966,8 @@ void Himeko::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ct
     if(dmg < 0) dmg = 0;
 
     status.CurrentHp -= dmg;
-    applyAdditional3Boost();
+    applyBuffsByDamageTaken(*this, ctx);
+    applyAdditional3Boost();//姫子の追加3
     Status_ClampHp(&status);
 
     if(!isAlive())
