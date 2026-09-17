@@ -382,12 +382,10 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     if(isSamePath) lightCone->onBasicAttackEnd(this, ctx);
 
     //キャラの処理
-    //この先固定の処理
-checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
+    
     //敵を倒したときにバフを追加する処理
-   if(!target.isAlive())
-   {  
+    if(!target.isAlive())
+    {  
         WhenKillEnemyBuff();
         //追加ターン
         if(!isAdditionalTurn) 
@@ -401,6 +399,9 @@ checkTargetableForEnemies(targetEnemies, ctx);
             return;
         }
     }
+    //この先固定の処理
+    checkTargetableForEnemies(targetEnemies, ctx);
+    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //弱点撃破していたらfirstToughnessをリセット
     if(target.isFirstToughnessBreak())
     {

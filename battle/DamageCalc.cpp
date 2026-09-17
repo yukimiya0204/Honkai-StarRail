@@ -211,3 +211,10 @@ float Damage::DebuffHitRate_calc(const float baseHitRate,
     float finalHitRate = baseHitRate * (1 + effectHit) * (1 - effectResTarget) * (1 - debuffResTarget);
     return finalHitRate;
 }
+
+float Damage::ShieldValue_calc(const float baseShield, const float shieldBonus, 
+        const float additiveShield, const float shieldBonusMultiplier)
+{
+    float finalShield = (baseShield * shieldBonus + additiveShield) * (1 + shieldBonusMultiplier);
+    return finalShield;
+}

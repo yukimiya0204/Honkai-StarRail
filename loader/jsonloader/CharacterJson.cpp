@@ -55,6 +55,9 @@ Status CharacterJson::loadCharacterStatus(const std::string& name) {
     s.EffectRes     = data.value("EffectRes", 0.0f);
     s.Elation       = data.value("Elation", 0.0f);
 
+    s.Shield        = data.value("Shield", 0.0f);
+    s.MaxShield     = s.MaxHp;
+
     s.AtkBoost      = data.value("AtkBoost", 0.0f);
     s.DefBoost      = data.value("DefBoost", 0.0f);
     s.HpBoost       = data.value("HpBoost", 0.0f);

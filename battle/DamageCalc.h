@@ -57,5 +57,8 @@ public:
      float DebuffHitRate_calc(const float baseHitRate,
          const float effectHit, const float effectResTarget, const float debuffResTarget);
 
+    //シールド値計算
+    float ShieldValue_calc(const float baseShield, const float shieldBonus, 
+        const float additiveShield, const float shieldBonusMultiplier);
 
 };

@@ -65,8 +65,11 @@ Status Status_init(){
     s.SpdBoost = 0.0f;
     s.SpdValue = 0; // 速度の固定値加算分を初期化
 
-    s.Toughness = 0;
-    s.MaxToughness = 0;
+    s.Toughness = 0.0f;
+    s.MaxToughness = 0.0f;
+
+    s.Shield = 0.0f;
+    s.MaxShield = 0.0f;
 
     s.Level = 0;
 
@@ -177,9 +180,13 @@ Status Status_add(Status a, Status b){
     result.EntanglementRes = a.EntanglementRes + b.EntanglementRes;
     result.ImprisonmentRes = a.ImprisonmentRes + b.ImprisonmentRes;
     result.ControlEffectsRes = a.ControlEffectsRes + b.ControlEffectsRes;
+    
+    
     result.Elation = a.Elation + b.Elation;  //愉悦度
 
    
+    result.Shield = a.Shield + b.Shield;
+    result.MaxShield = a.MaxShield + b.MaxShield;
 
     result.MaxEP = a.MaxEP + b.MaxEP;
     result.CurrentEP = a.CurrentEP + b.CurrentEP;

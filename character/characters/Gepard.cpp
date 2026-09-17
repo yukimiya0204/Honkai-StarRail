@@ -1,0 +1,347 @@
+#include <cstdio>
+#include <ctime>
+
+#include "Gepard.h"
+#include "../../battle/BattleLog.h"
+#include "../../common/DoTCalc.h"
+#include "../../battle/DamageCalc.h"
+#include "../../battle/BattleSimulator.h"
+#include "../../loader/JsonLoader.h"
+#include "../../battle/BattleContext.h"
+
+Gepard::Gepard()
+{
+    //Character基底クラスのメンバを設定
+    name = "Gepard";
+    id   = JsonLoader::nameToId(name);
+    element = ELEMENT_ICE;
+    path = PATH_PRESERVATION;
+    status.BaseAggro = getBaseAggro(path); //アグロ値の初期化
+
+    //個別で設定する
+    //軌跡レベル　上から通常　スキル　ウルト　天賦　秘技
+    BasicTrajectory = 1; //1~ 7
+    SkillTrajectory = 1;//1~ 12
+    UltTrajectory = 1;//1~ 12
+    GiftTrajectory = 1;//1~ 12
+
+    BasicAttackHitCount = 2; 
+    SkillHitCount = 3;
+
+
+    AdditionalAbility1_isOn = true;
+    AdditionalAbility2_isOn = true;
+    AdditionalAbility3_isOn = true;
+
+}
+
+Gepard::~Gepard()
+{
+}
+
+float Gepard::BasicTrajectoryTable() const 
+{
+    const float table[] = {0.50f, 0.60f, 0.70f, 0.80f, 0.90f, 1.00f, 1.10f};
+    return table[BasicTrajectory - 1];
+}
+
+
+float Gepard::SkillTrajectoryTable() const
+{
+    const float table[] = {1.00f, 1.10f, 1.20f, 1.30f, 1.40f, 1.50f, 1.625f, 1.75f, 1.875f, 2.00f, 2.10f, 2.20f};
+    return table[SkillTrajectory - 1];
+}
+
+float Gepard::SkillAdditionalDamageTrajectoryTable() const
+{
+    const float table[] = {0.30f, 0.33f, 0.36f, 0.39f, 0.42f, 0.45f, 0.4875f, 0.525f, 0.5625f, 0.60f, 0.63f, 0.66f};
+    return table[SkillTrajectory - 1];
+}
+
+float Gepard::UltDefenseTrajectoryTable() const
+{
+    const float table[] = {0.30f, 0.31875f, 0.3375f, 0.35625f, 0.375f, 0.39f, 0.405f, 0.42f, 0.435f, 0.45f, 0.465f, 0.48f};
+    return table[UltTrajectory - 1];
+}
+
+float Gepard::UltDefenseValueTrajectoryTable() const
+{
+    const float table[] = {150.0f, 240.0f, 307.5f, 375.0f, 420.0f, 465.0f, 498.75f, 532.5f, 566.25f, 600.0f, 633.75f, 667.5f};
+    return table[UltTrajectory - 1];
+}
+
+float Gepard::GiftTrajectoryTable() const
+{
+    const float table[] = {0.25f, 0.275f, 0.30f, 0.325f, 0.35f, 0.375f, 0.40625f, 0.4375f, 0.46875f, 0.50f, 0.525f, 0.55f};
+    return table[GiftTrajectory - 1];
+}
+
+
+
+//通常攻撃  
+void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    float dmg_total = 0.0f;
+    float dmg = 0.0f;
+    float basicTrajectory = 0.0f;
+
+    // 遺物の処理
+    // 光円錐の処理
+    if(isSamePath) lightCone->onBasicAttack(this, ctx);
+    // キャラの処理
+
+    //EPの追加
+    gainEP(20.0f);
+
+    printf("[%s]通常攻撃\n", name.c_str());
+    Damage d;
+
+    if(!target.isTargetable())
+    {
+        // ログに記録
+        BattleLog::addDamage
+        (
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            target.status.MaxHp, target.status.CurrentHp,
+            target.status.MaxToughness, target.status.Toughness,
+            target.status.MaxEP, target.status.CurrentEP,
+            this->name, target.name, static_cast<int>(dmg_total), false,
+            "CtoE",
+            "basic_total"
+        );
+        // ダメージを与える
+        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
+    }
+    else
+    {
+        for(int i = 0; i < BasicAttackHitCount; ++i)
+        {
+            switch(i)
+            {
+                case 0: {basicTrajectory = BasicTrajectoryTable() * 0.50f; printf("Basic Trajectory: %f\n", basicTrajectory); break;}
+                case 1: {basicTrajectory = BasicTrajectoryTable() * 0.50f; printf("Basic Trajectory: %f\n", basicTrajectory); break;}
+                default: break;
+            }
+
+            // 乱数生成の初期化
+            float roll = RandomGen::getRandomFloat();
+            bool isCrit = false;
+
+            if(roll < status.CritRate)
+            {
+                isCrit = true;    
+            }
+            //ダメージ計算
+            dmg = d.Damage_calc
+            (
+                d.BaseDmg_calc(status.RealAtk, basicTrajectory, 0),
+                d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
+                d.DamageCoefficient_calc(status.Ice_DMG_Boost, status.Basic_DMG_Boost),
+                d.WeakMultiplier(status.Weaken),
+                d.DamageCalc_defMultiplier(target.status.Level,
+                status.Level, target.status.Def, 0.0f, status.def_Ignore),
+                d.AttributeRes_calc(target.status.Ice_RES, status.Ice_RES_PEN),
+                d.DMGTaken_calc(status.Ice_DMG_Taken, status.Basic_DMG_Taken),
+                d.DMG_Mitigation_Multiplier(target.buffs),
+                d.BreakMulti_calc(target.status.Toughness),
+                &target.getStatus()
+            );
+
+            dmg_total += dmg;
+
+            //ログの記録
+            BattleLog::addDamage
+            (
+                status.MaxHp, status.CurrentHp,
+                status.MaxToughness, status.Toughness,
+                status.MaxEP, status.CurrentEP,
+                target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
+                target.status.MaxToughness, target.status.Toughness,
+                target.status.MaxEP, target.status.CurrentEP,
+                this->name, target.name, static_cast<int>(dmg), isCrit,
+                "CtoE",
+                "basic"
+            );
+        }
+        //靭性削り
+        if(!target.isToughnessBreak())
+        {
+            target.reduceToughness(20.0f, ELEMENT_QUANTUM, id);
+        }
+        //ログに記録
+        BattleLog::addDamage
+        (
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
+            target.status.MaxToughness, target.status.Toughness,
+            target.status.MaxEP, target.status.CurrentEP,
+            this->name, target.name, static_cast<int>(dmg_total), false,
+            "CtoE",
+            "basic_total"
+        );
+        //ダメージを与える
+        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
+    }
+
+    //遺物の処理
+    //光円錐の処理
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i]->isSamePath)
+        {
+            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx);
+            if(!target.isAlive())                       party[i]->lightCone->onKill(party[i], ctx);
+        }
+    }
+    if(isSamePath) lightCone->onBasicAttackEnd(this, ctx);
+    //キャラの処理
+    //この先固定の処理
+    checkTargetableForEnemies(targetEnemies, ctx);
+    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
+    //弱点撃破していたらfirstToughnessをリセット
+    if(target.isFirstToughnessBreak())
+    {
+        target.resetFirstToughness();
+    }
+}
+
+
+
+void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    float dmg_total = 0.0f;
+    float dmg = 0.0f;
+    float skillTrajectory = 0.0f;
+    //遺物の処理
+    //光円錐の処理
+    if(isSamePath) lightCone->onSkill(this, ctx);
+    //キャラの処理
+
+    //EPの追加
+    gainEP(30.0f);
+
+    printf("[%s] スキル:\n", name.c_str());
+    Damage d;
+
+    if(!target.isTargetable())
+    {
+        //ログの記録
+        BattleLog::addDamage
+        (
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            target.status.MaxHp, target.status.CurrentHp,
+            target.status.MaxToughness, target.status.Toughness,
+            target.status.MaxEP, target.status.CurrentEP,
+            this->name, target.name, static_cast<int>(dmg_total), false,
+            "CtoE",
+            "skill_total"
+        );
+        //ダメージを与える
+        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
+    }
+    else
+    {
+        for(int i = 0; i < SkillHitCount; ++i)
+        {
+            switch(i)
+            {
+                case 0: {skillTrajectory = SkillTrajectoryTable() * 0.15f; printf("Skill Trajectory: %f\n", skillTrajectory); break;}
+                case 1: {skillTrajectory = SkillTrajectoryTable() * 0.35f; printf("Skill Trajectory: %f\n", skillTrajectory); break;}
+                case 2: {skillTrajectory = SkillTrajectoryTable() * 0.50f; printf("Skill Trajectory: %f\n", skillTrajectory); break;}
+            }
+
+            // 乱数生成の初期化
+            float roll = RandomGen::getRandomFloat();
+            bool isCrit = false;
+
+            if(roll < status.CritRate)
+            {
+                isCrit = true;    
+            }
+            //ダメージ計算
+            dmg = d.Damage_calc
+            (
+                d.BaseDmg_calc(status.RealAtk, skillTrajectory, 0),
+                d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
+                d.DamageCoefficient_calc(status.Ice_DMG_Boost, status.Basic_DMG_Boost),
+                d.WeakMultiplier(status.Weaken),
+                d.DamageCalc_defMultiplier(target.status.Level,
+                status.Level, target.status.Def, 0.0f, status.def_Ignore),
+                d.AttributeRes_calc(target.status.Ice_RES, status.Ice_RES_PEN),
+                d.DMGTaken_calc(status.Ice_DMG_Taken, status.Basic_DMG_Taken),
+                d.DMG_Mitigation_Multiplier(target.buffs),
+                d.BreakMulti_calc(target.status.Toughness),
+                &target.getStatus()
+            );
+
+            dmg_total += dmg;
+
+            //ログの記録
+            BattleLog::addDamage
+            (
+                status.MaxHp, status.CurrentHp,
+                status.MaxToughness, status.Toughness,
+                status.MaxEP, status.CurrentEP,
+                target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
+                target.status.MaxToughness, target.status.Toughness,
+                target.status.MaxEP, target.status.CurrentEP,
+                this->name, target.name, static_cast<int>(dmg), isCrit,
+                "CtoE",
+                "skill"
+            );
+        }
+        //靭性削り
+        if(!target.isToughnessBreak())
+        {
+            target.reduceToughness(30.0f, ELEMENT_QUANTUM, id);
+        }
+        //ログに記録
+        BattleLog::addDamage
+        (
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
+            target.status.MaxToughness, target.status.Toughness,
+            target.status.MaxEP, target.status.CurrentEP,
+            this->name, target.name, static_cast<int>(dmg_total), false,
+            "CtoE",
+            "skill_total"
+        );
+        //ダメージを与える
+        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
+    }
+
+    //遺物の処理
+    //光円錐の処理
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i]->isSamePath)
+        {
+            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx);
+            if(!target.isAlive())                       party[i]->lightCone->onKill(party[i], ctx);
+        }
+    }
+    if(isSamePath) lightCone->onBasicAttackEnd(this, ctx);
+    //キャラの処理
+    //基礎確率で凍結する
+
+    //この先固定の処理
+    checkTargetableForEnemies(targetEnemies, ctx);
+    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
+    //弱点撃破していたらfirstToughnessをリセット
+    if(target.isFirstToughnessBreak())
+    {
+        target.resetFirstToughness();
+    }
+}
