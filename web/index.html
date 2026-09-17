@@ -482,7 +482,7 @@
         .battle-center #log {
             flex: 1;
             min-height: 0;
-            max-height: 80vh;
+            max-height: 90vh;
             margin-top: 10px;
         }
         .battle-right {
@@ -632,6 +632,7 @@
         <div class="battle-center">
             <div id="current-action-unit" class="action-display">
                 現在行動中: <span id="active-char-name">なし</span>
+                <span class="sp-display" id="sp-display" style="margin-left: 16px;">SP: 0 / 5</span>
             </div>
             <div id="result-msg"></div>
 
@@ -640,10 +641,6 @@
 
             <h3>パーティ</h3>
             <div class="card-row" id="party"></div>
-
-            <div class="status-bar">
-                <span class="sp-display" id="sp-display">SP: 0 / 5</span>
-            </div>
 
             <div id="log"></div>
         </div>
