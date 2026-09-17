@@ -20,6 +20,9 @@ public:
     Unit_ID id;
     Unit_ID enemy_id;
     std::string name;
+    bool        isTurnSkip;
+    bool        isNormalEnemy;
+    bool        isEliteEnemy;
     Status      status;
 
     Math      math;
@@ -33,7 +36,7 @@ public:
     //======靭性======
     bool        isToughnessBreak() const;
     bool        isFirstToughnessBreak() const;
-    void        reduceToughness(float amount, Element attackElem, int id);
+    void        reduceToughness(BattleContext& ctx, float amount, Element attackElem, int id);
     void        resetToughness();
     void        resetFirstToughness();
 
@@ -65,15 +68,24 @@ public:
     //=============バフ・デバフ処理==========
     void addBuff(BuffEntry buff);
     void addSustainDebuff(BuffType debuff, int id, int duration);
-    void tickBuffs(const BattleContext& ctx);
+    void tickBuffs(BattleContext& ctx);
     void tickBuffsOwnTurn();
     void applyBuffEffect(const BuffEntry& buff);
     void removeBuffEffect(const BuffEntry& buff);
     void removeBuffByBuffId(BuffId buffid);
-    void tickDebuffs(const BattleContext& ctx);
+    void tickDebuffs(BattleContext& ctx);
+    void tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff);
+    void applyBleedDebuff(BattleContext& ctx, Character& source);
+    void applyBurnDebuff(BattleContext& ctx, Character& source);
+    void applyFrozenDebuff(BattleContext& ctx, Character& source);
+    void applyShockDebuff(BattleContext& ctx, Character& source);
+    void applyWindShearDebuff(BattleContext& ctx, Character& source);
+    void applyEntanglementDebuff(BattleContext& ctx, Character& source);
+    void applyEntanglementActionPointDebuff(BattleContext& ctx, Character& source);
+    void applyImprisonmentDebuff(BattleContext& ctx, Character& source);
+    void applyImprisonmentActionPointDebuff(BattleContext& ctx, Character& source);
     bool isFrozen() const;
     bool isImprisoned() const;
-    void tickSkillDebuffs(const BattleContext& ctx, const BuffEntry& buff);
     //====バフ・デバフの有効判定====
     bool isBuffActive(BuffId buffid) const;
     bool isDebuffActive(BuffType debuff) const;

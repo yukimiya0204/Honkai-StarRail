@@ -15,12 +15,16 @@ struct DamageEvent{
     int attackerCurrentToughness;
     float attackerMaxEP;
     float attackerCurrentEP;
+    float attackerMaxShield;
+    float attackerShield;
     int targetMaxHp;
     int targetCurrentHp;
     int targetMaxToughness;
     int targetCurrentToughness;
     float targetMaxEP;
     float targetCurrentEP;
+    float targetMaxShield;
+    float targetShield;
     std::string vector; // "CtoC", "CtoE", "EtoC", "EtoE" のいずれか（味方/敵の組み合わせ）
     std::string type;
 };
@@ -38,12 +42,16 @@ public:
         int attackerCurrentToughness,
         float attackerMaxEP,
         float attackerCurrentEP,
+        float attackerMaxShield,
+        float attackerShield,
         int targetMaxHp,
         int targetCurrentHp,
         int targetMaxToughness,
         int targetCurrentToughness,
         float targetMaxEP,
         float targetCurrentEP,
+        float targetMaxShield,
+        float targetShield,
         const std::string& attackerName,
         const std::string& targetName,
         int value,

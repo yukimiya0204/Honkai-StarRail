@@ -81,9 +81,11 @@ void AutomatonSpider::Ram_Act(BattleContext& ctx){
     (
         status.MaxHp, status.CurrentHp, status.MaxToughness, 
         status.Toughness, status.MaxEP, status.CurrentEP,
+        status.MaxShield, status.Shield,
         target->status.MaxHp, math.sub(target->status.CurrentHp, static_cast<int>(dmg)), 
         target->status.MaxToughness, target->status.Toughness, 
         target->status.MaxEP, target->status.CurrentEP,
+        target->status.MaxShield, target->status.Shield,
         this->name, target->name, static_cast<int>(dmg), false,
         "EtoC",
         "enemy_basic"
@@ -133,9 +135,11 @@ void AutomatonSpider::SelfExplotionModule_Act(BattleContext& ctx){
         (
             status.MaxHp, status.CurrentHp, status.MaxToughness, 
             status.Toughness, status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target->status.MaxHp, math.sub(target->status.CurrentHp, static_cast<int>(dmg)), 
             target->status.MaxToughness, target->status.Toughness, 
             target->status.MaxEP, target->status.CurrentEP,
+            target->status.MaxShield, target->status.Shield,
             this->name, target->name, static_cast<int>(dmg), false,
             "EtoC",
             "splash"
@@ -173,9 +177,11 @@ void AutomatonSpider::SelfExplotionModule_Act(BattleContext& ctx){
             status.MaxHp, status.CurrentHp, 
             status.MaxToughness, status.Toughness, 
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             t->status.MaxHp, math.sub(t->status.CurrentHp, static_cast<int>(dmg)), 
             t->status.MaxToughness, t->status.Toughness, 
             t->status.MaxEP, t->status.CurrentEP,
+            t->status.MaxShield, t->status.Shield,
             this->name, t->name, static_cast<int>(dmg), false,
             "EtoC",
             "splash"
@@ -262,9 +268,11 @@ void AutomatonSpider::IfKilledEnemy(BattleContext& ctx) {
                     status.MaxHp, status.CurrentHp, 
                     status.MaxToughness, status.Toughness, 
                     status.MaxEP, status.CurrentEP,
+                    status.MaxShield, status.Shield,
                     leftEnemy->status.MaxHp, math.sub(leftEnemy->status.CurrentHp, static_cast<int>(dmg)), 
                     leftEnemy->status.MaxToughness, leftEnemy->status.Toughness, 
                     leftEnemy->status.MaxEP, leftEnemy->status.CurrentEP,
+                    leftEnemy->status.MaxShield, leftEnemy->status.Shield,
                     this->name, leftEnemy->name, static_cast<int>(dmg), false,
                     "EtoE",
                     "splash"
@@ -299,9 +307,11 @@ void AutomatonSpider::IfKilledEnemy(BattleContext& ctx) {
                     status.MaxHp, status.CurrentHp, 
                     status.MaxToughness, status.Toughness, 
                     status.MaxEP, status.CurrentEP,
+                    status.MaxShield, status.Shield,
                     rightEnemy->status.MaxHp, math.sub(rightEnemy->status.CurrentHp, static_cast<int>(dmg)), 
                     rightEnemy->status.MaxToughness, rightEnemy->status.Toughness, 
                     rightEnemy->status.MaxEP, rightEnemy->status.CurrentEP,
+                    rightEnemy->status.MaxShield, rightEnemy->status.Shield,
                     this->name, rightEnemy->name, static_cast<int>(dmg), false,
                     "EtoE",
                     "splash"

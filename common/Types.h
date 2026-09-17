@@ -23,6 +23,19 @@ typedef float       AVValue;            //行動値
 #define ENEMY_ID_BASE   100
 #define LIGHTCONE_ID_BASE    200
 
+#define DEBUFF_BLEED_NOMAL_DAMAGE 0.16f 
+#define DEBUFF_BLEED_ELITE_DAMAGE 0.07f
+#define DEBUFF_BURN_BASE 1.0f
+#define DEBUFF_FROZEN_BASE 1.0f
+#define DEBUFF_SHOCK_BASE 2.0f
+#define DEBUFF_WINDSHEAR_BASE 1.0f
+#define DEBUFF_ENTANGLEMENT_MAX_STACK 5
+#define DEBUFF_ENTANGLEMENT_BASE 0.6f
+#define DEBUFF_ENTANGLEMENT_MAX_STACK 5
+
+#define TOUGHNESS_MULTIPLIER_BASE 0.50f
+#define TOUGHNESS_DENOMINATOR 40.0f
+
 class RandomGen
 {
 public:
@@ -212,11 +225,12 @@ typedef enum{
     DEBUFF_AGGRO_DOWN,
 
 //==== 状態異常 ====
+    DEBUFF_BLEED,
     DEBUFF_BURN,
-    DEBUFF_FREEZE,
+    DEBUFF_FROZEN,
     DEBUFF_SHOCK,
     DEBUFF_WINDSHEAR,
-    DEBUFF_ENTANGLE,
+    DEBUFF_ENTANGLEMENT,
     DEBUFF_IMPRISMONMENT,
     
     BUFF_DEBUFF_MAX    
@@ -231,6 +245,7 @@ typedef enum {
     DURATION_TYPE_TURN,       // 通常のターン数カウント
     DURATION_TYPE_FOREVER,
     DURATION_TYPE_OWN_TURN,   // 自身のターン終了時に消える
+    DURATION_TYPE_SUSTAIN
 } DurationType;
 
 

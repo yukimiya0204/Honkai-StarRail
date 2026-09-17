@@ -10,6 +10,7 @@
 #include "../common/DoTCalc.h"
 #include "../loader/JsonLoader.h"
 #include "../battle/BattleContext.h"
+#include "../battle/ActionPoints.h"
 
 
 
@@ -20,6 +21,7 @@ Character::Character()
     ,element(ELEMENT_PHYSICAL)
     ,path(PATH_THEHUNT)
     ,isSamePath(false)
+    ,isTurnSkip(false)
     ,lightCone(nullptr) 
     ,oneMore(false)
     ,isAdditionalTurn(false)
@@ -64,6 +66,31 @@ bool Character::isAlive(){
     return Status_isAlive(&status);
 }
 
+
+void Character::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
+{
+    //遺物の処理
+    //光円錐の処理
+    //キャラの処理
+    if(dmg <= 0) {dmg = 0; return; }
+
+    status.CurrentHp -= dmg;
+    applyBuffsByDamageTaken(*this, ctx);
+    Status_ClampHp(&status);
+    if(!isAlive())
+    {
+        onDead(ctx);
+        applyBuffsByDeath(*this, ctx);
+    }
+
+    printf("[%s] %dダメージ -> %d/%d\n",
+    name.c_str(), dmg, 
+    status.CurrentHp, status.MaxHp);
+    //キャラの処理
+    //光円錐の処理
+    //遺物の処理
+}
+
 void Character::takeDebuff(int dmg, Element element){
     printf("[finalDmg]受け取り : %d\n", dmg);
     if(dmg < 0) dmg = 0;
@@ -99,7 +126,7 @@ void Character::Status_Atk_calc(bool isGame){
 }
 
 
-//756 + 26
+//
 void Character::Status_Hp_calc(bool isGame) {
     if(isGame){
     status.AddedHp = (status.Hp * status.HpBoost) + status.HpValue; // HP増加分
@@ -546,7 +573,33 @@ void Character::tickDebuffs(BattleContext& ctx) {
             }        
             switch(buff.type)
             {
-
+                //出血デバフ
+                case DEBUFF_BLEED:
+                {
+                    // sourceId からアタッカーのステータスを取得
+                    Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
+                    float dmg = CalcBleedDmg(&attacker->status, &status, attacker->isEliteEnemy);
+                    BattleLog::addDamage
+                    (
+                        attacker->status.MaxHp, attacker->status.CurrentHp,
+                        attacker->status.MaxToughness, attacker->status.Toughness,
+                        attacker->status.MaxEP, attacker->status.CurrentEP,
+                        attacker->status.MaxShield, attacker->status.Shield,
+                        status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
+                        status.MaxToughness, status.Toughness,
+                        status.MaxEP, status.CurrentEP,
+                        status.MaxShield, status.Shield,
+                        EnemyLoader::idToNameJp(buff.sourceId), JsonLoader::idToNameJp(id), static_cast<int>(dmg), false,
+                        "EtoC",
+                        "dot_bleed"
+                    );
+                    takeDebuff(static_cast<int>(dmg), ELEMENT_PHYSICAL);
+                    buff.duration--;
+                    printf("[出血] %s に %d ダメージ (残り%dターン)\n",//デバック用
+                        JsonLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
+                    break;
+                }
+                //燃焼デバフ
                 case DEBUFF_BURN:
                 {
                     // sourceId からアタッカーのステータスを取得
@@ -557,9 +610,11 @@ void Character::tickDebuffs(BattleContext& ctx) {
                         attackerStatus->MaxHp, attackerStatus->CurrentHp,
                         attackerStatus->MaxToughness, attackerStatus->Toughness,
                         attackerStatus->MaxEP, attackerStatus->CurrentEP,
+                        attackerStatus->MaxShield, attackerStatus->Shield,
                         status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
                         status.MaxToughness, status.Toughness,
                         status.MaxEP, status.CurrentEP,
+                        status.MaxShield, status.Shield,
                         EnemyLoader::idToNameJp(buff.sourceId), JsonLoader::idToNameJp(id), static_cast<int>(dmg), false,
                         "EtoC",
                         "dot_burn"
@@ -571,6 +626,38 @@ void Character::tickDebuffs(BattleContext& ctx) {
                     break;
                 }
 
+                //凍結デバフ
+                case DEBUFF_FROZEN:
+                {
+                    Status* attackerStatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
+                    float dmg = CalcFrozenDmg(attackerStatus, &status);
+                    BattleLog::addDamage
+                    (
+                        attackerStatus->MaxHp, attackerStatus->CurrentHp,
+                        attackerStatus->MaxToughness, attackerStatus->Toughness,
+                        attackerStatus->MaxEP, attackerStatus->CurrentEP,
+                        attackerStatus->MaxShield, attackerStatus->Shield,
+                        status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
+                        status.MaxToughness, status.Toughness,
+                        status.MaxEP, status.CurrentEP,
+                        status.MaxShield, status.Shield,
+                        EnemyLoader::idToNameJp(buff.sourceId), JsonLoader::idToNameJp(id), static_cast<int>(dmg), false,
+                        "EtoC",
+                        "dot_frozen"
+                    );
+                    takeDebuff(static_cast<int>(dmg), ELEMENT_ICE);
+                    buff.duration--;
+                    isTurnSkip = true;
+                    ActionPoints& ap = ctx.getActionPoints();
+                    TurnUnit* tu = ap.getSearchUnit(this);
+                    ap.ActionPoint_reset(tu);
+                    ap.ActionPoints_plus_percent(tu, 0.50f);
+                    printf("[凍結] %s に %d ダメージ (残り%dターン)\n",//デバック用
+                        JsonLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
+                    break;
+                }
+
+                //感電デバフ
                 case DEBUFF_SHOCK:
                 {
                     // sourceId からアタッカーのステータスを取得
@@ -581,9 +668,11 @@ void Character::tickDebuffs(BattleContext& ctx) {
                         attackerStatus->MaxHp, attackerStatus->CurrentHp,
                         attackerStatus->MaxToughness, attackerStatus->Toughness,
                         attackerStatus->MaxEP, attackerStatus->CurrentEP,
+                        attackerStatus->MaxShield, attackerStatus->Shield,
                         status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
                         status.MaxToughness, status.Toughness,
                         status.MaxEP, status.CurrentEP,
+                        status.MaxShield, status.Shield,
                         EnemyLoader::idToNameJp(buff.sourceId), JsonLoader::idToNameJp(id), static_cast<int>(dmg), false,
                         "EtoC",
                         "dot_shock"
@@ -594,20 +683,22 @@ void Character::tickDebuffs(BattleContext& ctx) {
                         JsonLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
                     break;
                 }
-
+                //風化デバフ
                 case DEBUFF_WINDSHEAR:
                 {
                     // sourceId からアタッカーのステータスを取得
                     Status* attackerStatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
-                    float dmg = CalcWindshearDmg(attackerStatus, &status, buff.stack);
+                    float dmg = CalcWindshearDmg(attackerStatus, &status, buff.stack, buff.stack);
                     BattleLog::addDamage
                     (
                         attackerStatus->MaxHp, attackerStatus->CurrentHp,
                         attackerStatus->MaxToughness, attackerStatus->Toughness,
                         attackerStatus->MaxEP, attackerStatus->CurrentEP,
+                        attackerStatus->MaxShield, attackerStatus->Shield,
                         status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
                         status.MaxToughness, status.Toughness,
                         status.MaxEP, status.CurrentEP,
+                        status.MaxShield, status.Shield,
                         EnemyLoader::idToNameJp(buff.sourceId), JsonLoader::idToNameJp(id), static_cast<int>(dmg), false,
                         "EtoC",
                         "dot_windshear"
@@ -618,6 +709,22 @@ void Character::tickDebuffs(BattleContext& ctx) {
                         JsonLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
                     break;
                 }
+                //もつれデバフ
+                case DEBUFF_ENTANGLEMENT:
+                {
+                    buff.duration--;
+                    printf("[もつれ] %s に残り%dターン\n",//デバック用
+                        JsonLoader::idToNameJp(id).c_str(), buff.duration);
+                    break;
+                }
+               
+                case DEBUFF_IMPRISMONMENT:
+                {
+                    buff.duration--;
+                    printf("[監禁] %s に残り%dターン\n",//デバック用
+                        JsonLoader::idToNameJp(id).c_str(), buff.duration);
+                    break;
+                }
 
                 default: break;
             }
@@ -625,20 +732,158 @@ void Character::tickDebuffs(BattleContext& ctx) {
     }
 }
 
+//出血のデバフ適用
+/*void Character::applyBleedDebuff(BattleContext& ctx, Enemy& enemy) 
+{
+    BuffEntry bleedDebuff;
+    bleedDebuff.sourceId = id; // アタッカーのIDを設定
+    bleedDebuff.uniqueId = enemy.enemy_id;
+    bleedDebuff.either = DEBUFF;
+    bleedDebuff.buffId = BUFFID_MAX;
+    bleedDebuff.type = DEBUFF_BLEED; // 出血デバフのタイプを設定
+    bleedDebuff.isOwnBuff = false;
+    bleedDebuff.isChar = true;
+    bleedDebuff.isSkill = true;
+    bleedDebuff.isSustain = true;
+    bleedDebuff.value = 0.0f;
+    bleedDebuff.duration = 2; // 出血のターン数を設定
+    bleedDebuff.durationType = DURATION_TYPE_SUSTAIN;
+    addBuff(bleedDebuff);
+}
+    */
 
-bool Character::isFrozen() const {
-    for(const auto& buff : buffs){
-        if(buff.type == DEBUFF_FREEZE) return true;
-    }
-    return false;
+//燃焼のデバフ適用
+void Character::applyBurnDebuff(BattleContext& ctx, Enemy& enemy)
+{
+    BuffEntry burnDebuff;
+    burnDebuff.sourceId = id; // アタッカーのIDを設定
+    burnDebuff.uniqueId = enemy.enemy_id;
+    burnDebuff.either = DEBUFF;
+    burnDebuff.buffId = BUFFID_MAX;
+    burnDebuff.type = DEBUFF_BURN; // 燃焼デバフのタイプを設定
+    burnDebuff.isOwnBuff = false;
+    burnDebuff.isChar = true;
+    burnDebuff.isSkill = true;
+    burnDebuff.isSustain = true;
+    burnDebuff.value = 0.0f;
+    burnDebuff.duration = 2; // 燃焼のターン数を設定
+    burnDebuff.durationType = DURATION_TYPE_SUSTAIN;
+    addBuff(burnDebuff);
 }
 
-bool Character::isImprisoned() const {
-    for(const auto& buff : buffs){
-        if(buff.type == DEBUFF_IMPRISMONMENT) return true;
-    }
-    return false;
+//凍結のデバフ適用
+void Character::applyFrozenDebuff(BattleContext& ctx, Enemy& enemy)
+{
+    // 凍結デバフの適用処理をここに実装
+    BuffEntry freezeDebuff;
+    freezeDebuff.sourceId = id; // アタッカーのIDを設定
+    freezeDebuff.uniqueId = enemy.enemy_id;
+    freezeDebuff.either = DEBUFF;
+    freezeDebuff.buffId = BUFFID_MAX;
+    freezeDebuff.type = DEBUFF_FROZEN; // 凍結デバフのタイプを設定
+    freezeDebuff.isOwnBuff = false;
+    freezeDebuff.isChar = true;
+    freezeDebuff.isSkill = true;
+    freezeDebuff.isSustain = true;
+    freezeDebuff.value = 0.0f;
+    freezeDebuff.duration = 1; // 凍結のターン数を設定
+    freezeDebuff.durationType = DURATION_TYPE_SUSTAIN;
+    addBuff(freezeDebuff);
 }
+
+//感電のデバフ適用
+void Character::applyShockDebuff(BattleContext& ctx, Enemy& enemy)
+{
+    BuffEntry shockDebuff;
+    shockDebuff.sourceId = id; // アタッカーのIDを設定
+    shockDebuff.uniqueId = enemy.enemy_id;
+    shockDebuff.either = DEBUFF;
+    shockDebuff.buffId = BUFFID_MAX;
+    shockDebuff.type = DEBUFF_SHOCK; // 感電デバフのタイプを設定
+    shockDebuff.isOwnBuff = false;
+    shockDebuff.isChar = true;
+    shockDebuff.isSkill = true;
+    shockDebuff.isSustain = true;
+    shockDebuff.value = 0.0f;
+    shockDebuff.duration = 2; // 感電のターン数を設定
+    shockDebuff.durationType = DURATION_TYPE_SUSTAIN;
+    addBuff(shockDebuff);
+}
+
+//風化のデバフ適用
+/*void Character::applyWindShearDebuff(BattleContext& ctx, Enemy& enemy)
+{
+    BuffEntry windshearDebuff;
+    windshearDebuff.sourceId = id; // アタッカーのIDを設定
+    windshearDebuff.uniqueId = enemy.enemy_id;
+    windshearDebuff.either = DEBUFF;
+    windshearDebuff.buffId = BUFFID_MAX;
+    windshearDebuff.type = DEBUFF_WINDSHEAR; 
+    windshearDebuff.isOwnBuff = false;
+    windshearDebuff.isChar = true;
+    windshearDebuff.isSkill = true;
+    windshearDebuff.isSustain = true;
+    windshearDebuff.value = 0.0f;
+    windshearDebuff.duration = 2; 
+    windshearDebuff.stack = (enemy ? 3 : 1);
+    windshearDebuff.durationType = DURATION_TYPE_SUSTAIN;
+    addBuff(windshearDebuff);
+}*/
+
+//もつれのデバフ適用
+/*void Character::applyEntanglementDebuff(BattleContext& ctx, Enemy& enemy)
+{
+    BuffEntry entangleDebuff;
+    entangleDebuff.sourceId = id; // アタッカーのIDを設定   
+    entangleDebuff.uniqueId = enemy.enemy_id;
+    entangleDebuff.either = DEBUFF;
+    entangleDebuff.buffId = BUFFID_MAX;
+    entangleDebuff.type = DEBUFF_ENTANGLEMENT; 
+    entangleDebuff.isOwnBuff = false;
+    entangleDebuff.isChar = true;
+    entangleDebuff.isSkill = true;
+    entangleDebuff.isSustain = true;
+    entangleDebuff.value = 0.0f;
+    entangleDebuff.duration = 1; 
+    entangleDebuff.stack = 1;
+    entangleDebuff.durationType = DURATION_TYPE_SUSTAIN;
+    addBuff(entangleDebuff);
+    
+}*/
+
+//もつれの行動ポイントデバフ適用
+void Character::applyEntanglementActionPointDebuff(BattleContext& ctx, Enemy& enemy)
+{
+    ActionPoints& ap = ctx.getActionPoints();
+    ap.ActionPoints_minus_percent(ap.getSearchUnit(this), 0.20f * (1.0f + enemy.status.BreakEff));
+}
+
+void Character::applyImprisonmentDebuff(BattleContext& ctx, Enemy& enemy){
+    BuffEntry imprisonDebuff;
+    imprisonDebuff.sourceId = id; // アタッカーのIDを設定
+    imprisonDebuff.uniqueId = enemy.enemy_id;
+    imprisonDebuff.either = DEBUFF;
+    imprisonDebuff.buffId = DEBUFFID_IMPRISMONMENT;
+    imprisonDebuff.type = DEBUFF_SPD_DOWN; 
+    imprisonDebuff.isOwnBuff = false;
+    imprisonDebuff.isChar = true;
+    imprisonDebuff.isSkill = true;
+    imprisonDebuff.isSustain = true;
+    imprisonDebuff.value = 0.10f;
+    imprisonDebuff.duration = 1; 
+    imprisonDebuff.durationType = DURATION_TYPE_SUSTAIN;
+    addBuff(imprisonDebuff);
+    applyImprisonmentActionPointDebuff(ctx, enemy);
+}
+
+
+void Character::applyImprisonmentActionPointDebuff(BattleContext& ctx, Enemy& enemy)
+{
+    ActionPoints& ap = ctx.getActionPoints();
+    ap.ActionPoints_minus_percent(ap.getSearchUnit(this), 0.30f * (1.0f + enemy.status.BreakEff));
+}
+
+
 
 void Character::tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff){
 
@@ -652,9 +897,11 @@ void Character::tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff){
                 attackerstatus->MaxHp, attackerstatus->CurrentHp,
                 attackerstatus->MaxToughness, attackerstatus->Toughness,
                 attackerstatus->MaxEP, attackerstatus->CurrentEP,
+                attackerstatus->MaxShield, attackerstatus->Shield,
                 status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
                 status.MaxToughness, status.Toughness,
                 status.MaxEP, status.CurrentEP,
+                status.MaxShield, status.Shield,
                 EnemyLoader::idToNameJp(buff.sourceId), JsonLoader::idToNameJp(id), static_cast<int>(dmg), false,
                 "EtoC",
                 "dot_bleed"
@@ -668,6 +915,23 @@ void Character::tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff){
     }
     
 }
+
+
+bool Character::isFrozen() const {
+    for(const auto& buff : buffs){
+        if(buff.type == DEBUFF_FROZEN) return true;
+    }
+    return false;
+}
+
+bool Character::isImprisoned() const {
+    for(const auto& buff : buffs){
+        if(buff.type == DEBUFF_IMPRISMONMENT) return true;
+    }
+    return false;
+}
+
+
 
 
 bool Character::isBuffActive(BuffId buffid) const {
@@ -802,6 +1066,14 @@ void Character::applyBuffsByDamageTaken(Character& target, BattleContext& ctx)
     std::vector<Character*>& party = ctx.getParty();
     for(auto& buff : buffs)
     {
+        //もつれのデバフスタック
+        if(buff.type == DEBUFF_ENTANGLEMENT)
+        {
+            buff.stack++;
+            if(buff.stack > DEBUFF_ENTANGLEMENT_MAX_STACK)
+                buff.stack = DEBUFF_ENTANGLEMENT_MAX_STACK;
+        }
+        //百露の必殺技バフ
         if(buff.buffId == BUFFID_BAILU_ULT_BUFF )
         {
             Character* character = ctx.getCharacterById(JsonLoader::nameToId("Bailu"));

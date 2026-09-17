@@ -375,6 +375,7 @@ static int advanceUntilPlayerTurn(){
             if(!c->isAdditionalTurn){
                 c->tickDebuffs(ctx);
             }
+            if(c->isTurnSkip) { c->isTurnSkip = false; continue; }
             status_CalcAgain(true);//ステータス再計算
             printf("[a] name : %s id : %d\n",c->name.c_str(), c->id);
             currentActiveIndex = getCharacterIndex(c);
@@ -385,6 +386,7 @@ static int advanceUntilPlayerTurn(){
             Enemy* e = (Enemy*)next->unit;
             //printf("check3\n");
             e->tickDebuffs(ctx);
+            if(e->isTurnSkip) { e->isTurnSkip = false; continue;}
             e->onTurnStartToResetStack(ctx);
             for(auto& buff : e->buffs)  printf("[debug] debuff ticked for enemy: %d, buffId: %d, duration: %d\n", e->id, buff.buffId, buff.duration);
             if(e->isToughnessBreak())   e->resetToughness();

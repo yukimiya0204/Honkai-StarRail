@@ -120,9 +120,11 @@ void Bailu::onUltHeal(Character& target, BuffEntry& buff, BattleContext& ctx)
         target.status.MaxHp, target.status.CurrentHp,
         target.status.MaxToughness, target.status.Toughness,
         target.status.MaxEP, target.status.CurrentEP,
+        target.status.MaxShield, target.status.Shield,
         target.status.MaxHp, target.status.CurrentHp,
         target.status.MaxToughness, target.status.Toughness,
         target.status.MaxEP, target.status.CurrentEP,
+        target.status.MaxShield, target.status.Shield,
         this->name, target.name, static_cast<int>(healAmount), false,
         "CtoC",
         "ult_heal"
@@ -255,9 +257,11 @@ void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), false,
             "CtoE",
             "basic_total"
@@ -296,7 +300,7 @@ void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
         if(!target.isToughnessBreak())
         {
-            target.reduceToughness(10.0f, ELEMENT_LIGHTNING, id);
+            target.reduceToughness(ctx, 10.0f, ELEMENT_LIGHTNING, id);
         }
 
         //ログに追加
@@ -305,9 +309,11 @@ void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), isCrit,
             "CtoE",
             "basic_total"
@@ -367,9 +373,11 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
         status.MaxHp, status.CurrentHp,
         status.MaxToughness, status.Toughness,
         status.MaxEP, status.CurrentEP,
+        status.MaxShield, status.Shield,
         target.status.MaxHp, target.status.CurrentHp,
         target.status.MaxToughness, target.status.Toughness,
         target.status.MaxEP, target.status.CurrentEP,
+        target.status.MaxShield, target.status.Shield,
         this->name, target.name, static_cast<int>(healAmount), false,
         "CtoC",
         "heal"
@@ -398,9 +406,11 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             party[idx]->status.MaxHp, party[idx]->status.CurrentHp,
             party[idx]->status.MaxToughness, party[idx]->status.Toughness,
             party[idx]->status.MaxEP, party[idx]->status.CurrentEP,
+            party[idx]->status.MaxShield, party[idx]->status.Shield,
             this->name, party[idx]->name, static_cast<int>(healAmount), false,
             "CtoC",
             "heal"
@@ -444,9 +454,11 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             member->status.MaxHp, member->status.CurrentHp,
             member->status.MaxToughness, member->status.Toughness,
             member->status.MaxEP, member->status.CurrentEP,
+            member->status.MaxShield, member->status.Shield,
             this->name, member->name, static_cast<int>(healAmount), false,
             "CtoC",
             "heal"

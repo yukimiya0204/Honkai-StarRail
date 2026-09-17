@@ -15,11 +15,28 @@ float CalcRealChance(const float basechance, const float effectHit, const float 
 //------------------------------------------------
 //弱点撃破による持続ダメージまたは付加ダメージ
 //------------------------------------------------
+//出血　は持続ダメージのみ
+int CalcBleedDmg(const Status* attacker, const Status* defender, bool isElite)
+{
+    Damage d;
+    float value = isElite ? DEBUFF_BLEED_ELITE_DAMAGE : DEBUFF_BLEED_NOMAL_DAMAGE;
+    float finalDmg =d.Sustain_calc(value * defender->MaxHp, 
+        (1.0f + attacker->BreakEff),
+        d.DamageCalc_defMultiplier(defender->Level,
+        attacker->Level, defender->Def, 0.0f, attacker->def_Ignore),
+        //次は属性耐性係数から
+        d.AttributeRes_calc(defender->Physical_RES, attacker->Physical_RES_PEN),
+        d.DMGTaken_calc(attacker->Physical_DMG_Taken, 0.0f),
+        d.BreakMulti_calc(defender->Toughness)
+    );
+    return finalDmg;
+}
+
 //燃焼　は持続ダメージのみ
 int CalcBurnDmg(const Status* attacker, Status* defender){
     Damage d;
-    float finalDmg =d.Sustain_calc(1 * levelStatusTable(attacker->Level - 1), 
-        (1 + attacker->BreakEff),
+    float finalDmg =d.Sustain_calc(DEBUFF_BURN_BASE * levelStatusTable(attacker->Level - 1), 
+        (1.0f + attacker->BreakEff),
         d.DamageCalc_defMultiplier(defender->Level,
         attacker->Level, defender->Def,0.0f, attacker->def_Ignore),
         //次は属性耐性係数から
@@ -30,11 +47,29 @@ int CalcBurnDmg(const Status* attacker, Status* defender){
 
     return finalDmg;
 }
-//関電　は持続ダメージのみ
+
+//凍結の持続ダメージ計算
+int CalcFrozenDmg(const Status* attacker, const Status* defender)
+{
+    Damage d;
+    float finalDmg =d.Sustain_calc(DEBUFF_FROZEN_BASE * levelStatusTable(attacker->Level - 1), 
+        (1.0f + attacker->BreakEff),
+        d.DamageCalc_defMultiplier(defender->Level,
+        attacker->Level, defender->Def, 0.0f, attacker->def_Ignore),
+        d.AttributeRes_calc(defender->Ice_RES, attacker->Ice_RES_PEN),
+        d.DMGTaken_calc(attacker->Ice_DMG_Taken, 0.0f),
+        d.BreakMulti_calc(defender->Toughness)
+    );
+    
+    return finalDmg;
+}
+
+
+//感電　は持続ダメージのみ
 int CalcShockDmg(const Status* attacker, Status* defender){
     Damage d;
-    float finalDmg =d.Sustain_calc(2 * levelStatusTable(attacker->Level - 1), 
-        (1 + attacker->BreakEff),
+    float finalDmg =d.Sustain_calc(DEBUFF_SHOCK_BASE * levelStatusTable(attacker->Level - 1), 
+        (1.0f + attacker->BreakEff),
         d.DamageCalc_defMultiplier(defender->Level,
         attacker->Level, defender->Def, 0.0f, attacker->def_Ignore),
         //次は属性耐性係数から
@@ -45,10 +80,10 @@ int CalcShockDmg(const Status* attacker, Status* defender){
     return finalDmg;
 }
 //風化 は通常的に１スタック、精鋭/ボスに3スタック付与(最大5スタック)
-int CalcWindshearDmg(const Status* attacker, const Status* defender, int &stack){
+int CalcWindshearDmg(const Status* attacker, const Status* defender, int &stack, bool isElite){
     Damage d;
-    float finalDmg =d.Sustain_calc(1 * stack * levelStatusTable(attacker->Level - 1), 
-        (1 + attacker->BreakEff),
+    float finalDmg =d.Sustain_calc(DEBUFF_WINDSHEAR_BASE * stack * levelStatusTable(attacker->Level - 1), 
+        (1.0f + attacker->BreakEff),
         d.DamageCalc_defMultiplier(defender->Level,
         attacker->Level, defender->Def, 0.0f, attacker->def_Ignore),
         //次は属性耐性係数から
@@ -56,10 +91,31 @@ int CalcWindshearDmg(const Status* attacker, const Status* defender, int &stack)
         d.DMGTaken_calc(attacker->Fire_DMG_Taken, 0.0f),
         d.BreakMulti_calc(defender->Toughness)
     );
-    //ここで敵の判別をしてスタックの付与数を判別するが後で
-    stack++;
+    //ここで敵の判別をしてスタックの付与数を判別する
+    if(isElite){
+        stack += 3;
+    }else{
+        stack++;
+    }
+    if(stack > DEBUFF_ENTANGLEMENT_MAX_STACK) stack = DEBUFF_ENTANGLEMENT_MAX_STACK;
     return finalDmg;
 
+}
+
+
+int CalcEntanglementDmg(const Status* attacker, Status* defender, int &stack)
+{
+    Damage d;
+    float finalDmg =d.Sustain_calc(DEBUFF_ENTANGLEMENT_BASE * stack * levelStatusTable(attacker->Level - 1) * d.ToughnessMultiplier_calc(defender->MaxToughness), 
+        (1.0f + attacker->BreakEff),
+        d.DamageCalc_defMultiplier(defender->Level,
+        attacker->Level, defender->Def, 0.0f, attacker->def_Ignore),
+        //次は属性耐性係数から
+        d.AttributeRes_calc(defender->Wind_RES, attacker->Wind_RES_PEN),
+        d.DMGTaken_calc(attacker->Wind_DMG_Taken, 0.0f),
+        d.BreakMulti_calc(defender->Toughness)
+    );
+    return finalDmg;
 }
 
 

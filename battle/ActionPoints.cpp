@@ -56,6 +56,9 @@ void ActionPoints::ActionPoints_plus_percent(TurnUnit* target, float percent)
 void ActionPoints::ActionPoints_minus_percent(TurnUnit* target, float percent)
 {
     target->ActionPoints -= BASE_AV * percent;
+    if(target->ActionPoints < 0){
+        target->ActionPoints = 0;
+    }
 }
 
 //unitそれぞれの行動地ActionValueは求める。

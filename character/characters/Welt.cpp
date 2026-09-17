@@ -266,9 +266,11 @@ float Welt::applyGiftWeightlessAdditionalDmg_calc(Enemy& target, BattleContext& 
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), false,
             "CtoE",
             "additional_total"
@@ -307,9 +309,11 @@ float Welt::applyGiftWeightlessAdditionalDmg_calc(Enemy& target, BattleContext& 
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total + currentDmg)),
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), isCrit,
             "CtoE",
             "additional_total"
@@ -392,9 +396,11 @@ float Welt::applyAdditional2AdditionalDmg(Enemy& target, BattleContext& ctx, std
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), false,
             "CtoE",
             "additional_total"
@@ -433,9 +439,11 @@ float Welt::applyAdditional2AdditionalDmg(Enemy& target, BattleContext& ctx, std
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total + currentDmg)),
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), isCrit,
             "CtoE",
             "additional_total"
@@ -527,9 +535,11 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), false,
             "CtoE",
             "basic_total"
@@ -578,7 +588,7 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         //靭性削り
         if(!target.isToughnessBreak())
         {
-            target.reduceToughness(20.0f, ELEMENT_IMAGINARY, id);
+            target.reduceToughness(ctx, 20.0f, ELEMENT_IMAGINARY, id);
         }
 
         //ログに記録
@@ -587,9 +597,11 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), isCrit,
             "CtoE",
             "basic_total"
@@ -656,9 +668,11 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), false,
             "CtoE",
             "skill_total"
@@ -704,7 +718,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
         //靭性削り
         if(!target.isToughnessBreak())
         {
-            target.reduceToughness(20.0f, ELEMENT_IMAGINARY, id);
+            target.reduceToughness(ctx, 20.0f, ELEMENT_IMAGINARY, id);
         }
 
         //ログに記録
@@ -713,9 +727,11 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), isCrit,
             "CtoE",
             "skill_total"
@@ -766,9 +782,11 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
                 status.MaxHp, status.CurrentHp,
                 status.MaxToughness, status.Toughness,
                 status.MaxEP, status.CurrentEP,
+                status.MaxShield, status.Shield,
                 randomTarget->status.MaxHp, randomTarget->status.CurrentHp,
                 randomTarget->status.MaxToughness, randomTarget->status.Toughness,
                 randomTarget->status.MaxEP, randomTarget->status.CurrentEP,
+                randomTarget->status.MaxShield, randomTarget->status.Shield,
                 this->name, randomTarget->name, static_cast<int>(dmg_personal), false,
                 "CtoE",
                 "skill_total"
@@ -777,7 +795,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
             //靭性削り
             if(!randomTarget->isToughnessBreak())
             {
-                randomTarget->reduceToughness(10.0f, ELEMENT_IMAGINARY, id);
+                randomTarget->reduceToughness(ctx, 10.0f, ELEMENT_IMAGINARY, id);
             }
 
             //付加ダメージの処理
@@ -824,9 +842,11 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
                 status.MaxHp, status.CurrentHp,
                 status.MaxToughness, status.Toughness,
                 status.MaxEP, status.CurrentEP,
+                status.MaxShield, status.Shield,
                 randomTarget->status.MaxHp, math.sub(randomTarget->status.CurrentHp, static_cast<int>(dmg_personal)),
                 randomTarget->status.MaxToughness, randomTarget->status.Toughness,
                 randomTarget->status.MaxEP, randomTarget->status.CurrentEP,
+                randomTarget->status.MaxShield, randomTarget->status.Shield,
                 this->name, randomTarget->name, static_cast<int>(dmg_personal), false,
                 "CtoE",
                 "skill_total"
@@ -915,9 +935,11 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
                 status.MaxHp, status.CurrentHp,
                 status.MaxToughness, status.Toughness,
                 status.MaxEP, status.CurrentEP,
+                status.MaxShield, status.Shield,
                 enemy->status.MaxHp, enemy->status.CurrentHp,
                 enemy->status.MaxToughness, enemy->status.Toughness,
                 enemy->status.MaxEP, enemy->status.CurrentEP,
+                enemy->status.MaxShield, enemy->status.Shield,
                 this->name, enemy->name, static_cast<int>(dmg_personal), false,
                 "CtoE",
                 "ult_total"
@@ -967,9 +989,11 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
                     status.MaxHp, status.CurrentHp,
                     status.MaxToughness, status.Toughness,
                     status.MaxEP, status.CurrentEP,
+                    status.MaxShield, status.Shield,
                     enemy->status.MaxHp, math.sub(enemy->status.CurrentHp, static_cast<int>(dmg)),
                     enemy->status.MaxToughness, enemy->status.Toughness,
                     enemy->status.MaxEP, enemy->status.CurrentEP,
+                    enemy->status.MaxShield, enemy->status.Shield,
                     this->name, enemy->name, static_cast<int>(dmg), false,
                     "CtoE",
                     "ult_hit"
@@ -982,9 +1006,11 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
                 status.MaxHp, status.CurrentHp,
                 status.MaxToughness, status.Toughness,
                 status.MaxEP, status.CurrentEP,
+                status.MaxShield, status.Shield,
                 enemy->status.MaxHp, math.sub(enemy->status.CurrentHp, static_cast<int>(dmg_personal)),
                 enemy->status.MaxToughness, enemy->status.Toughness,
                 enemy->status.MaxEP, enemy->status.CurrentEP,
+                enemy->status.MaxShield, enemy->status.Shield,
                 this->name, enemy->name, static_cast<int>(dmg_personal), false,
                 "CtoE",
                 "ult_total"

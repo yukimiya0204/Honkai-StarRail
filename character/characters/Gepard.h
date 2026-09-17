@@ -37,6 +37,9 @@ private:
     float UltDefenseValueTrajectoryTable() const;
     float GiftTrajectoryTable() const;
 
+    void applySkillDebuffs(BattleContext& ctx, Enemy& target);
+    void applyUltimateShieldBuff(BattleContext& ctx, Character& target);
+    float skillBaseHitRate; 
    
 
     int BasicTrajectory;

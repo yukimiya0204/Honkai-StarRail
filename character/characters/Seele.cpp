@@ -288,9 +288,11 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), false,
             "CtoE",
             "basic_total"
@@ -339,9 +341,11 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
                 status.MaxHp, status.CurrentHp,
                 status.MaxToughness, status.Toughness,
                 status.MaxEP, status.CurrentEP,
+                status.MaxShield, status.Shield,
                 target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
                 target.status.MaxToughness, target.status.Toughness,
                 target.status.MaxEP, target.status.CurrentEP,
+                target.status.MaxShield, target.status.Shield,
                 this->name, target.name, static_cast<int>(dmg), isCrit,
                 "CtoE",
                 "basic"
@@ -350,7 +354,7 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         //靭性削り
         if(!target.isToughnessBreak())
         {
-            target.reduceToughness(10.0f, ELEMENT_QUANTUM, id);
+            target.reduceToughness(ctx, 10.0f, ELEMENT_QUANTUM, id);
         }
         //ログに記録
         BattleLog::addDamage
@@ -358,9 +362,11 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), false,
             "CtoE",
             "basic_total"
@@ -445,9 +451,11 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), false,
             "CtoE",
             "skill_total"
@@ -497,9 +505,11 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
                 status.MaxHp, status.CurrentHp,
                 status.MaxToughness, status.Toughness,
                 status.MaxEP, status.CurrentEP,
+                status.MaxShield, status.Shield,
                 target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
                 target.status.MaxToughness, target.status.Toughness,
                 target.status.MaxEP, target.status.CurrentEP,
+                target.status.MaxShield, target.status.Shield,
                 this->name, target.name, static_cast<int>(dmg), isCrit,
                 "CtoE",
                 "skill"
@@ -509,7 +519,7 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
         //靭性削り
         if(!target.isToughnessBreak())
         {
-            target.reduceToughness(20.0f, ELEMENT_QUANTUM, id);
+            target.reduceToughness(ctx, 20.0f, ELEMENT_QUANTUM, id);
         }
         //ログに記録
         BattleLog::addDamage
@@ -517,9 +527,11 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), false,
             "CtoE",
             "skill_total"
@@ -686,9 +698,11 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), false,
             "CtoE",
             "skill_total"
@@ -740,9 +754,11 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
                 status.MaxHp, status.CurrentHp,
                 status.MaxToughness, status.Toughness,
                 status.MaxEP, status.CurrentEP,
+                status.MaxShield, status.Shield,
                 target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
                 target.status.MaxToughness, target.status.Toughness,
                 target.status.MaxEP, target.status.CurrentEP,
+                target.status.MaxShield, target.status.Shield,
                 this->name, target.name, static_cast<int>(dmg), isCrit,
                 "CtoE",
                 "skill"
@@ -752,7 +768,7 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
         //靭性削り
         if(!target.isToughnessBreak())
         {
-            target.reduceToughness(20.0f, ELEMENT_QUANTUM, id);
+            target.reduceToughness(ctx, 20.0f, ELEMENT_QUANTUM, id);
         }
 
         //ログに記録
@@ -761,9 +777,11 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)), 
             target.status.MaxToughness, target.status.Toughness, 
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), false,
             "CtoE",
             "skill_total"
@@ -839,9 +857,11 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), false,
             "CtoE",
             "skill_total"
@@ -893,9 +913,11 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
                 status.MaxHp, status.CurrentHp,
                 status.MaxToughness, status.Toughness,
                 status.MaxEP, status.CurrentEP,
+                status.MaxShield, status.Shield,
                 target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)), 
                 target.status.MaxToughness, target.status.Toughness, 
                 target.status.MaxEP, target.status.CurrentEP,
+                target.status.MaxShield, target.status.Shield,
                 this->name, target.name, static_cast<int>(dmg), isCrit,
                 "CtoE",
                 "skill"
@@ -906,7 +928,7 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
         //靭性削り
         if(!target.isToughnessBreak())
         {
-            target.reduceToughness(10.0f, ELEMENT_QUANTUM, id);
+            target.reduceToughness(ctx, 10.0f, ELEMENT_QUANTUM, id);
         }
 
         //ログに記録
@@ -915,9 +937,11 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
             target.status.MaxToughness, target.status.Toughness, 
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), false,
             "CtoE",
             "skill_total"
@@ -999,9 +1023,11 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), false,
             "CtoE",
             "ult_total"
@@ -1042,7 +1068,7 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
         //靭性削り
         if(!target.isToughnessBreak())
         {
-            target.reduceToughness(30.0f, ELEMENT_QUANTUM, id);
+            target.reduceToughness(ctx, 30.0f, ELEMENT_QUANTUM, id);
         }
 
         //ログに記録
@@ -1051,9 +1077,11 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)), 
             target.status.MaxToughness, target.status.Toughness, 
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), isCrit,
             "CtoE",
             "ult_total"

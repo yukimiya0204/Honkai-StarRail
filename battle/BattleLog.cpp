@@ -14,12 +14,16 @@ void BattleLog::addDamage(
     int attackerCurrentToughness,
     float attackerMaxEP,
     float attackerCurrentEP,
+    float attackerMaxShield,
+    float attackerShield,
     int targetMaxHp,
     int targetCurrentHp,
     int targetMaxToughness,
     int targetCurrentToughness,
     float targetMaxEP,
     float targetCurrentEP,
+    float targetMaxShield,
+    float targetShield,
     const std::string& attackerName,
     const std::string& targetName,
     int value,
@@ -28,8 +32,8 @@ void BattleLog::addDamage(
     const std::string& type){
         events.push_back({
             attackerName, targetName, value, isCrit,
-            attackerMaxHp, attackerCurrentHp, attackerMaxToughness, attackerCurrentToughness, attackerMaxEP, attackerCurrentEP,
-            targetMaxHp, targetCurrentHp, targetMaxToughness, targetCurrentToughness, targetMaxEP, targetCurrentEP,
+            attackerMaxHp, attackerCurrentHp, attackerMaxToughness, attackerCurrentToughness, attackerMaxEP, attackerCurrentEP, attackerMaxShield, attackerShield,
+            targetMaxHp, targetCurrentHp, targetMaxToughness, targetCurrentToughness, targetMaxEP, targetCurrentEP, targetMaxShield, targetShield,
             vector, type
         });
     }
@@ -58,12 +62,16 @@ std::string BattleLog::toJson(){
             << "\"attackerCurrentToughness\":" << e.attackerCurrentToughness << ","
             << "\"attackerMaxEP\":"      << e.attackerMaxEP         << ","
             << "\"attackerCurrentEP\":"  << e.attackerCurrentEP     << ","
+            << "\"attackerMaxShield\":"  << e.attackerMaxShield     << ","
+            << "\"attackerShield\":"     << e.attackerShield        << ","
             << "\"targetMaxHp\":"      << e.targetMaxHp         << ","
             << "\"targetCurrentHp\":"  << e.targetCurrentHp     << ","
             << "\"targetMaxToughness\":" << e.targetMaxToughness << ","
             << "\"targetCurrentToughness\":" << e.targetCurrentToughness << ","
             << "\"targetMaxEP\":"      << e.targetMaxEP         << ","
             << "\"targetCurrentEP\":"  << e.targetCurrentEP     << ","
+            << "\"targetMaxShield\":"  << e.targetMaxShield     << ","
+            << "\"targetShield\":"     << e.targetShield        << ","
             << "\"vector\":\""   << e.vector        << "\","
             << "\"type\":\""     << e.type          << "\""
             << "}";

@@ -136,7 +136,8 @@ float Damage::Damage_calc(const float baseDmg, const float critMulti,
 //-------------------------
 float Damage::Sustain_calc(const float baseDmg, 
          const float BreakEff, const float defMulti,
-         const float AttributeRes, const float DMGTaken, const float breakMulti){
+         const float AttributeRes, const float DMGTaken, const float breakMulti)
+{
             //最終ダメージ
     
     printf("%.3f * %.3f * %.3f * %.3f * %.3f * %.3f\n",baseDmg , BreakEff, defMulti, AttributeRes, DMGTaken, breakMulti);
@@ -145,7 +146,15 @@ float Damage::Sustain_calc(const float baseDmg,
     printf("[finalDmg]%f\n", finalDmg);
     
     return finalDmg;
-         }
+}
+
+//------------------------
+//靭性係数
+//------------------------
+float Damage::ToughnessMultiplier_calc(const float maxToughness){
+    float toughnessMultiplier = TOUGHNESS_MULTIPLIER_BASE + (maxToughness / TOUGHNESS_DENOMINATOR);
+    return toughnessMultiplier;
+}
 
 //------------------------
 //靭性削減公式

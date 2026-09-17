@@ -164,10 +164,10 @@ std::string JsonLoader::BuffDebuffTypeToString(const BuffType type){
 
     //==== 状態異常 ====
     case DEBUFF_BURN: return "BURN";
-    case DEBUFF_FREEZE: return "FREEZE";
+    case DEBUFF_FROZEN: return "FROZEN";
     case DEBUFF_SHOCK: return "SHOCK";
     case DEBUFF_WINDSHEAR: return "WINDSHEAR";
-    case DEBUFF_ENTANGLE: return "ENTANGLE";
+    case DEBUFF_ENTANGLEMENT: return "ENTANGLEMENT";
     case DEBUFF_IMPRISMONMENT: return "IMPRISMONMENT";
     default:  return "不明";
     }

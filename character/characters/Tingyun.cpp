@@ -150,9 +150,11 @@ float Tingyun::onSkillAdditional(Enemy& target, BattleContext& ctx, float curren
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total + currentDmg)),
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), false,
             "CtoE",
             "additional_total"
@@ -191,9 +193,11 @@ float Tingyun::onSkillAdditional(Enemy& target, BattleContext& ctx, float curren
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total + currentDmg)),
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), isCrit,
             "CtoE",
             "additional_total"
@@ -262,9 +266,11 @@ float Tingyun::onGiftAdditionalDmg(Enemy& target, BattleContext& ctx, float curr
                 status.MaxHp, status.CurrentHp,
                 status.MaxToughness, status.Toughness,
                 status.MaxEP, status.CurrentEP,
+                status.MaxShield, status.Shield,
                 target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total + currentDmg)),
                 target.status.MaxToughness, target.status.Toughness,
                 target.status.MaxEP, target.status.CurrentEP,
+                target.status.MaxShield, target.status.Shield,
                 this->name, target.name, static_cast<int>(dmg_total), isCrit,
                 "CtoE",
                 "additional_total"
@@ -332,9 +338,11 @@ void Tingyun::applyAdditional3()
         status.MaxHp, status.CurrentHp,
         status.MaxToughness, status.Toughness,
         status.MaxEP, status.CurrentEP,
+        status.MaxShield, status.Shield,
         status.MaxHp, status.CurrentHp,
         status.MaxToughness, status.Toughness,
         status.MaxEP, status.CurrentEP,
+        status.MaxShield, status.Shield,
         this->name, this->name, 5, false,
         "CtoC",
         "additional3"
@@ -373,9 +381,11 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), false,
             "CtoE",
             "basic_total"
@@ -425,9 +435,11 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
                 status.MaxHp, status.CurrentHp,
                 status.MaxToughness, status.Toughness,
                 status.MaxEP, status.CurrentEP,
+                status.MaxShield, status.Shield,
                 target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
                 target.status.MaxToughness, target.status.Toughness,
                 target.status.MaxEP, target.status.CurrentEP,
+                target.status.MaxShield, target.status.Shield,
                 this->name, target.name, static_cast<int>(dmg), isCrit,
                 "CtoE",
                 "basic"
@@ -436,7 +448,7 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         //靭性削り
         if(!target.isToughnessBreak())
         {
-            target.reduceToughness(10.0f, ELEMENT_LIGHTNING, id);
+            target.reduceToughness(ctx, 10.0f, ELEMENT_LIGHTNING, id);
         }
         //ログに記録
         BattleLog::addDamage
@@ -444,9 +456,11 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), false,
             "CtoE",
             "basic_total"
@@ -504,9 +518,11 @@ void Tingyun::useSkillToCharacter(Character& target, BattleContext& ctx, int sel
         status.MaxHp, status.CurrentHp,
         status.MaxToughness, status.Toughness,
         status.MaxEP, status.CurrentEP,
+        status.MaxShield, status.Shield,
         target.status.MaxHp, target.status.CurrentHp,
         target.status.MaxToughness, target.status.Toughness,
         target.status.MaxEP, target.status.CurrentEP,
+        target.status.MaxShield, target.status.Shield,
         this->name, target.name, 0, false,
         "CtoC",
         "skill"

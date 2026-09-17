@@ -220,9 +220,11 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), false,
             "CtoE",
             "basic_total"
@@ -273,9 +275,11 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
                 status.MaxHp, status.CurrentHp,
                 status.MaxToughness, status.Toughness,
                 status.MaxEP, status.CurrentEP,
+                status.MaxShield, status.Shield,
                 target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
                 target.status.MaxToughness, target.status.Toughness,
                 target.status.MaxEP, target.status.CurrentEP,
+                target.status.MaxShield, target.status.Shield,
                 this->name, target.name, static_cast<int>(dmg), isCrit,
                 "CtoE",
                 "basic"
@@ -285,7 +289,7 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         //靭性削り
         if(!target.isToughnessBreak())
         {
-            target.reduceToughness(10.0f, ELEMENT_FIRE, id);
+            target.reduceToughness(ctx, 10.0f, ELEMENT_FIRE, id);
         }
         //ログに記録
         BattleLog::addDamage
@@ -293,9 +297,11 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), false,
             "CtoE",
             "basic_total"
@@ -388,9 +394,11 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), false,
             "CtoE",
             "skill_total"
@@ -444,7 +452,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
             //靭性削り
             if(!target.isToughnessBreak())
             {
-            target.reduceToughness(20.0f, ELEMENT_FIRE, id);
+            target.reduceToughness(ctx, 20.0f, ELEMENT_FIRE, id);
             }
 
             //ログに記録
@@ -453,9 +461,11 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
                 status.MaxHp, status.CurrentHp,
                 status.MaxToughness, status.Toughness,
                 status.MaxEP, status.CurrentEP,
+                status.MaxShield, status.Shield,
                 target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
                 target.status.MaxToughness, target.status.Toughness,
                 target.status.MaxEP, target.status.CurrentEP,
+                target.status.MaxShield, target.status.Shield,
                 this->name, target.name, static_cast<int>(dmg), isCrit,
                 "CtoE",
                 "skill"
@@ -469,9 +479,11 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), false,
             "CtoE",
             "skill_total"
@@ -538,9 +550,11 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
                 status.MaxHp, status.CurrentHp,
                 status.MaxToughness, status.Toughness,
                 status.MaxEP, status.CurrentEP,
+                status.MaxShield, status.Shield,
                 t->status.MaxHp, math.sub(t->status.CurrentHp, static_cast<int>(dmg_personal)),
                 t->status.MaxToughness, t->status.Toughness,
                 t->status.MaxEP, t->status.CurrentEP,
+                t->status.MaxShield, t->status.Shield,
                 this->name, t->name, static_cast<int>(dmg_personal), false,
                 "CtoE",
                 "skill_total"
@@ -592,9 +606,11 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
                     status.MaxHp, status.CurrentHp,
                     status.MaxToughness, status.Toughness,
                     status.MaxEP, status.CurrentEP,
+                    status.MaxShield, status.Shield,
                     t->status.MaxHp, math.sub(t->status.CurrentHp, static_cast<int>(dmg)),
                     t->status.MaxToughness, t->status.Toughness,
                     t->status.MaxEP, t->status.CurrentEP,
+                    t->status.MaxShield, t->status.Shield,
                     this->name, t->name, static_cast<int>(dmg), isCrit,
                     "CtoE",
                     "skill"
@@ -605,7 +621,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
             //靭性削り
             if(t->isToughnessBreak())
             {
-                t->reduceToughness(10.0f, ELEMENT_FIRE, id);
+                t->reduceToughness(ctx, 10.0f, ELEMENT_FIRE, id);
             }
             //ログに記録
             BattleLog::addDamage
@@ -613,9 +629,11 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
                 status.MaxHp, status.CurrentHp,
                 status.MaxToughness, status.Toughness,
                 status.MaxEP, status.CurrentEP,
+                status.MaxShield, status.Shield,
                 t->status.MaxHp, math.sub(t->status.CurrentHp, static_cast<int>(dmg_personal)),
                 t->status.MaxToughness, t->status.Toughness,
                 t->status.MaxEP, t->status.CurrentEP,
+                t->status.MaxShield, t->status.Shield,
                 this->name, t->name, static_cast<int>(dmg_personal), false,
                 "CtoE",
                 "skill_total"
@@ -698,9 +716,11 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
                 status.MaxHp, status.CurrentHp,
                 status.MaxToughness, status.Toughness,
                 status.MaxEP, status.CurrentEP,
+                status.MaxShield, status.Shield,
                 e->status.MaxHp, e->status.CurrentHp,
                 e->status.MaxToughness, e->status.Toughness,
                 e->status.MaxEP, e->status.CurrentEP,
+                e->status.MaxShield, e->status.Shield,
                 this->name, e->name, static_cast<int>(dmg_personal), false,
                 "CtoE",
                 "ult_total"
@@ -740,7 +760,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
             //靭性削り
             if(!e->isToughnessBreak())
             {
-                e->reduceToughness(20.0f, ELEMENT_FIRE, id);
+                e->reduceToughness(ctx, 20.0f, ELEMENT_FIRE, id);
             }
             //ログに記録
             BattleLog::addDamage
@@ -748,9 +768,11 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
                 status.MaxHp, status.CurrentHp,
                 status.MaxToughness, status.Toughness,
                 status.MaxEP, status.CurrentEP,
+                status.MaxShield, status.Shield,
                 e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_personal)),
                 e->status.MaxToughness, e->status.Toughness,
                 e->status.MaxEP, e->status.CurrentEP,
+                e->status.MaxShield, e->status.Shield,
                 this->name, e->name, static_cast<int>(dmg_personal), isCrit,
                 "CtoE",
                 "ult_total"
@@ -836,9 +858,11 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), false,
             "CtoE",
             "additional_total"
@@ -891,9 +915,11 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
                 status.MaxHp, status.CurrentHp,
                 status.MaxToughness, status.Toughness,
                 status.MaxEP, status.CurrentEP,
+                status.MaxShield, status.Shield,
                 target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
                 target.status.MaxToughness, target.status.Toughness,
                 target.status.MaxEP, target.status.CurrentEP,
+                target.status.MaxShield, target.status.Shield,
                 this->name, target.name, static_cast<int>(dmg), isCrit,
                 "CtoE",
                 "additional"
@@ -903,7 +929,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
         //靭性削り
         if(!target.isToughnessBreak())
         {
-            target.reduceToughness(10.0f, ELEMENT_FIRE, id);
+            target.reduceToughness(ctx, 10.0f, ELEMENT_FIRE, id);
         }
 
         //ログに記録
@@ -912,9 +938,11 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), false,
             "CtoE",
             "additional_total"

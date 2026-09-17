@@ -72,9 +72,11 @@ void FuriaeArcher::act(BattleContext& ctx) {
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             party[i]->status.MaxHp, math.sub(party[i]->status.CurrentHp, static_cast<int>(dmg)),
             party[i]->status.MaxToughness, party[i]->status.Toughness,
             party[i]->status.MaxEP, party[i]->status.CurrentEP,
+            party[i]->status.MaxShield, party[i]->status.Shield,
             this->name, party[i]->name, static_cast<int>(dmg), false,
             "EtoC",
             "enemy_basic"
@@ -122,9 +124,11 @@ void FuriaeArcher::act(BattleContext& ctx) {
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target->status.MaxHp, math.sub(target->status.CurrentHp, static_cast<int>(dmg)),
             target->status.MaxToughness, target->status.Toughness,
             target->status.MaxEP, target->status.CurrentEP,
+            target->status.MaxShield, target->status.Shield,
             this->name, target->name, static_cast<int>(dmg), false,
             "EtoC",
             "enemy_basic"

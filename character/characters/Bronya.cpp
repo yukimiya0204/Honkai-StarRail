@@ -110,9 +110,11 @@ void Bronya::applySkillDefuseDebuff(Character& target, BattleContext& ctx)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, 0, false,
             "CtoC",
             "defuse_debuff"
@@ -289,9 +291,11 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, target.status.CurrentHp,
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), false,
             "CtoE",
             "basic_total"
@@ -330,7 +334,7 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
         if(!target.isToughnessBreak())
         {
-            target.reduceToughness(10.0f, ELEMENT_WIND, id);
+            target.reduceToughness(ctx, 10.0f, ELEMENT_WIND, id);
         }
 
         //ログに記録
@@ -339,9 +343,11 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), isCrit,
             "CtoE",
             "basic_total"
@@ -394,9 +400,11 @@ void Bronya::useSkillToCharacter(Character& target, BattleContext& ctx, int sele
         status.MaxHp, status.CurrentHp,
         status.MaxToughness, status.Toughness,
         status.MaxEP, status.CurrentEP,
+        status.MaxShield, status.Shield,
         target.status.MaxHp, target.status.CurrentHp,
         0.0f, 0.0f,
         target.status.MaxEP, target.status.CurrentEP,
+        target.status.MaxShield, target.status.Shield,
         this->name, target.name, 0, false,
         "CtoC",
         "skill_buff"
@@ -433,9 +441,11 @@ void Bronya::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             party[i]->status.MaxHp, party[i]->status.CurrentHp,
             0.0f, 0.0f,
             party[i]->status.MaxEP, party[i]->status.CurrentEP,
+            party[i]->status.MaxShield, party[i]->status.Shield,
             this->name, party[i]->name, 0, false,
             "CtoC",
             "ult_buff"

@@ -66,9 +66,11 @@ void AutomatonHound::VerticalStrike(BattleContext& ctx){
         status.MaxHp, status.CurrentHp, 
         status.MaxToughness, status.Toughness, 
         status.MaxEP, status.CurrentEP,
+        status.MaxShield, status.Shield,
         target->status.MaxHp, math.sub(target->status.CurrentHp, static_cast<int>(dmg)), 
         target->status.MaxToughness, target->status.Toughness, 
         target->status.MaxEP, target->status.CurrentEP,
+        target->status.MaxShield, target->status.Shield,
         this->name, target->name, static_cast<int>(dmg), false,
         "EtoC",
         "enemy_basic"
@@ -98,9 +100,11 @@ void AutomatonHound::SelfHealingModule(BattleContext& ctx){
             status.MaxHp, status.CurrentHp, 
             status.MaxToughness, status.Toughness, 
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             enemy->status.MaxHp, math.sub(enemy->status.CurrentHp, -heal), 
             enemy->status.MaxToughness, enemy->status.Toughness, 
             enemy->status.MaxEP, enemy->status.CurrentEP,
+            enemy->status.MaxShield, enemy->status.Shield,
             this->name, enemy->name, static_cast<int>(heal), false,
             "EtoE",
             "heal"

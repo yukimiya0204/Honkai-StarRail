@@ -260,9 +260,11 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         status.MaxHp, status.CurrentHp,
         status.MaxToughness, status.Toughness,
         status.MaxEP, status.CurrentEP,
+        status.MaxShield, status.Shield,
         target.status.MaxHp, target.status.CurrentHp,
         target.status.MaxToughness, target.status.Toughness,
         target.status.MaxEP, target.status.CurrentEP,
+        target.status.MaxShield, target.status.Shield,
         this->name, target.name, static_cast<int>(dmg_total), false,
         "CtoE",
         "basic_total"
@@ -301,7 +303,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         //靭性削り
         if(!target.isToughnessBreak())
         {
-            target.reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
+            target.reduceToughness(ctx, 10.0f, ELEMENT_PHYSICAL, id);
         }
         //ログに記録
         BattleLog::addDamage
@@ -309,9 +311,11 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
             this->name, target.name, static_cast<int>(dmg_total), isCrit,
             "CtoE",
             "basic_total"
@@ -383,9 +387,11 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
                 status.MaxHp, status.CurrentHp,
                 status.MaxToughness, status.Toughness,
                 status.MaxEP, status.CurrentEP,
+                status.MaxShield, status.Shield,
                 e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_personal)),
                 e->status.MaxToughness, e->status.Toughness,
                 e->status.MaxEP, e->status.CurrentEP,
+                e->status.MaxShield, e->status.Shield,
                 this->name, e->name, static_cast<int>(dmg_personal), false,
                 "CtoE",
                 "skill_total"
@@ -432,9 +438,11 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
                     status.MaxHp, status.CurrentHp,
                     status.MaxToughness, status.Toughness,
                     status.MaxEP, status.CurrentEP,
+                    status.MaxShield, status.Shield,
                     e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg)),
                     e->status.MaxToughness, e->status.Toughness,
                     e->status.MaxEP, e->status.CurrentEP,
+                    e->status.MaxShield, e->status.Shield,
                     this->name, e->name, static_cast<int>(dmg), isCrit,
                     "CtoE",
                     "skill"
@@ -480,9 +488,11 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
                         status.MaxHp, status.CurrentHp,
                         status.MaxToughness, status.Toughness,
                         status.MaxEP, status.CurrentEP,
+                        status.MaxShield, status.Shield,
                         e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg)),
                         e->status.MaxToughness, e->status.Toughness,
                         e->status.MaxEP, e->status.CurrentEP,
+                        e->status.MaxShield, e->status.Shield,
                         this->name, e->name, static_cast<int>(dmg), isCrit,
                         "CtoE",
                         "skill"
@@ -501,7 +511,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
             //靭性削り
             if(!e->isToughnessBreak())
             {
-                e->reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
+                e->reduceToughness(ctx, 10.0f, ELEMENT_PHYSICAL, id);
             }
             //ログに記録
             BattleLog::addDamage
@@ -509,9 +519,11 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
                 status.MaxHp, status.CurrentHp,
                 status.MaxToughness, status.Toughness,
                 status.MaxEP, status.CurrentEP,
+                status.MaxShield, status.Shield,
                 e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_personal)),
                 e->status.MaxToughness, e->status.Toughness,
                 e->status.MaxEP, e->status.CurrentEP,
+                e->status.MaxShield, e->status.Shield,
                 this->name, e->name, static_cast<int>(dmg_personal), false,
                 "CtoE",
                 "skill_total"
@@ -656,9 +668,11 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             e->status.MaxHp, e->status.CurrentHp,
             e->status.MaxToughness, e->status.Toughness,
             e->status.MaxEP, e->status.CurrentEP,
+            e->status.MaxShield, e->status.Shield,
             this->name, e->name, static_cast<int>(dmg_total), false,
             "CtoE",
             "counter"
@@ -700,7 +714,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
         //靭性削り
         if(!e->isToughnessBreak())
         {
-            e->reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
+            e->reduceToughness(ctx, 10.0f, ELEMENT_PHYSICAL, id);
         }
 
         // ログに記録
@@ -709,9 +723,11 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_total)),
             e->status.MaxToughness, e->status.Toughness,
             e->status.MaxEP, e->status.CurrentEP,
+            e->status.MaxShield, e->status.Shield,
             this->name, e->name, static_cast<int>(dmg_total), isCrit,
             "CtoE",
             "counter"
@@ -781,9 +797,11 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             e->status.MaxHp, e->status.CurrentHp,
             e->status.MaxToughness, e->status.Toughness,
             e->status.MaxEP, e->status.CurrentEP,
+            e->status.MaxShield, e->status.Shield,
             this->name, e->name, static_cast<int>(dmg_total), false,
             "CtoE",
             "counter"
@@ -826,7 +844,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
         //靭性削り
         if(!e->isToughnessBreak())
         {
-            e->reduceToughness(10.0f, ELEMENT_PHYSICAL, id);
+            e->reduceToughness(ctx, 10.0f, ELEMENT_PHYSICAL, id);
         }
 
         // ログに記録
@@ -835,9 +853,11 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
             e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_total)),
             e->status.MaxToughness, e->status.Toughness,
             e->status.MaxEP, e->status.CurrentEP,
+            e->status.MaxShield, e->status.Shield,
             this->name, e->name, static_cast<int>(dmg_total), isCrit,
             "CtoE",
             "counter"
@@ -880,9 +900,11 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
                     status.MaxHp, status.CurrentHp,
                     status.MaxToughness, status.Toughness,
                     status.MaxEP, status.CurrentEP,
+                    status.MaxShield, status.Shield,
                     adjacentEnemy->status.MaxHp, adjacentEnemy->status.CurrentHp,
                     adjacentEnemy->status.MaxToughness, adjacentEnemy->status.Toughness,
                     adjacentEnemy->status.MaxEP, adjacentEnemy->status.CurrentEP,
+                    adjacentEnemy->status.MaxShield, adjacentEnemy->status.Shield,
                     this->name, adjacentEnemy->name, static_cast<int>(dmg_personal), false,
                     "CtoE",
                     "counter"
@@ -926,9 +948,11 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
                     status.MaxHp, status.CurrentHp,
                     status.MaxToughness, status.Toughness,
                     status.MaxEP, status.CurrentEP,
+                    status.MaxShield, status.Shield,
                     adjacentEnemy->status.MaxHp, math.sub(adjacentEnemy->status.CurrentHp, static_cast<int>(dmg)),
                     adjacentEnemy->status.MaxToughness, adjacentEnemy->status.Toughness,
                     adjacentEnemy->status.MaxEP, adjacentEnemy->status.CurrentEP,
+                    adjacentEnemy->status.MaxShield, adjacentEnemy->status.Shield,
                     this->name, adjacentEnemy->name, static_cast<int>(dmg), isCrit,
                     "CtoE",
                     "counter"
@@ -942,9 +966,11 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
                 status.MaxHp, status.CurrentHp,
                 status.MaxToughness, status.Toughness,
                 status.MaxEP, status.CurrentEP,
+                status.MaxShield, status.Shield,
                 adjacentEnemy->status.MaxHp, math.sub(adjacentEnemy->status.CurrentHp, static_cast<int>(dmg_personal)),
                 adjacentEnemy->status.MaxToughness, adjacentEnemy->status.Toughness,
                 adjacentEnemy->status.MaxEP, adjacentEnemy->status.CurrentEP,
+                adjacentEnemy->status.MaxShield, adjacentEnemy->status.Shield,
                 this->name, adjacentEnemy->name, static_cast<int>(dmg_personal), false,
                 "CtoE",
                 "counter"

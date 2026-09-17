@@ -18,6 +18,7 @@ public:
     Path        path;
     bool        isSamePath;
     bool        isCharacter;
+    bool        isTurnSkip;
     Status      status;
     Math        math;
 
@@ -38,8 +39,10 @@ public:
 
     void takeDebuff(int dmg, Element element);
     void checkTargetableForEnemies(std::vector<Enemy*>& enemies, BattleContext& ctx);
+    
     //生死判定
     bool isAlive();
+
     //バフ後のステータス再計算
     void Status_Atk_calc(bool isGame); // ステータス管理：攻撃力（バフ）計算
     void Status_Def_calc(bool isGame); // ステータス管理：防御力（バフ）計算
@@ -55,8 +58,16 @@ public:
     //デバフ管理
     void tickDebuffs(BattleContext& ctx) ;   // DoT処理
     void tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff) ;
-    void applyFrozenDebuff(BattleContext& ctx, Character& character, Enemy& enemy);
-    void applyImprisonedDebuff(BattleContext& ctx);
+    void applyBleedDebuff(BattleContext& ctx, Enemy& enemy);
+    void applyBurnDebuff(BattleContext& ctx, Enemy& enemy);
+    void applyFrozenDebuff(BattleContext& ctx, Enemy& enemy);
+    void applyShockDebuff(BattleContext& ctx, Enemy& enemy);
+    void applyWindShearDebuff(BattleContext& ctx, Enemy& enemy);
+    void applyEntanglementDebuff(BattleContext& ctx, Enemy& enemy);
+    void applyEntanglementActionPointDebuff(BattleContext& ctx, Enemy& enemy);
+    void applyImprisonmentDebuff(BattleContext& ctx, Enemy& enemy);
+    void applyImprisonmentActionPointDebuff(BattleContext& ctx, Enemy& enemy);
+
     bool isFrozen()      const;
     bool isImprisoned()  const;
     //バフ・デバフの有効判定
@@ -96,6 +107,6 @@ public:
     virtual void onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
     virtual void onTakeDamaged(Enemy& target, BattleContext& ctx, int select) = 0;
 
-    virtual void takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element) = 0;
+    virtual void takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element) ;
 
 };
