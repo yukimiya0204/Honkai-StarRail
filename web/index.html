@@ -238,6 +238,7 @@
         .hp-bar  { background: #4caf50; }
         .ep-bar  { background: #2196f3; }
         .to-bar  { background: #ff9800; }
+        .shield-bar { background: #ffffff; }
 
         /* ボタン */
         .btn-row { display: flex; gap: 10px; margin: 15px 0; }
@@ -1524,10 +1525,10 @@ function applyBattleCardBackground(card, imagePath, type) {
 
 // ===== HP/EP/SP表示更新 =====
 // target内のhp-bar/ep-barと#sp-displayを、渡された値で更新する共通関数
-// ===== HP/EP/SP/靭性表示更新 =====
-// target内のhp-bar/ep-bar/to-barと#sp-displayを、渡された値で更新する共通関数
+// ===== HP/EP/SP/靭性/シールド表示更新 =====
+// target内のhp-bar/ep-bar/to-bar/shield-barと#sp-displayを、渡された値で更新する共通関数
 // 各値はnull/undefinedなら更新をスキップする（一部の情報しかないイベントで他の値を壊さないため）
-function renderStatusBars(target, maxHp, hp, sp, ep, maxEp, toughness, maxToughness){
+function renderStatusBars(target, maxHp, hp, sp, ep, maxEp, toughness, maxToughness, shield, maxShield){
     if(target){
         if(maxHp != null && hp != null){
             const hpPct = maxHp > 0 ? (hp / maxHp * 100) : 0;
@@ -1552,7 +1553,17 @@ function renderStatusBars(target, maxHp, hp, sp, ep, maxEp, toughness, maxToughn
             if(toText) toText.textContent = `靭性: ${toughness} / ${maxToughness}`;
             if(toBar)  toBar.style.width = toPct + "%";
         }
+
+        if(shield != null && maxShield != null){
+            // shieldがmaxShieldを超える場合は満タン表示のままにする（減少させない）
+            const shieldPct = maxShield > 0 ? Math.min(100, shield / maxShield * 100) : 0;
+            const shieldText = target.querySelector(".shield-text");
+            const shieldBar  = target.querySelector(".shield-bar");
+            if(shieldText) shieldText.textContent = `シールド: ${shield}`;
+            if(shieldBar)  shieldBar.style.width = shieldPct + "%";
+        }
     }
+
 
     // spがnull/undefinedの場合はSP表示を更新しない（敌カードなどSPを持たないユニット用）
     if(sp != null){
@@ -1617,12 +1628,14 @@ function updateBattleUI(){
                 <b>${e.name}</b>
                 <div class="hp-text"></div>
                 <div class="bar-wrap"><div class="bar hp-bar"></div></div>
+                <div class="shield-text"></div>
+                <div class="bar-wrap"><div class="bar shield-bar"></div></div>
                 <div class="toughness-text"></div>
                 <div class="bar-wrap"><div class="bar to-bar"></div></div>
             </div>
         `;
         enemyDiv.appendChild(card);
-        renderStatusBars(card, e.maxHp, e.currentHp, null, null, null, e.toughness, e.maxToughness);
+        renderStatusBars(card, e.maxHp, e.currentHp, null, null, null, e.toughness, e.maxToughness, e.shield, e.maxShield);
     });
 
     // パーティ
@@ -1660,12 +1673,14 @@ function updateBattleUI(){
                 <b>${c.name}</b>
                 <div class="hp-text"></div>
                 <div class="bar-wrap"><div class="bar hp-bar"></div></div>
+                <div class="shield-text"></div>
+                <div class="bar-wrap"><div class="bar shield-bar"></div></div>
                 <div class="ep-text"></div>
                 <div class="bar-wrap"><div class="bar ep-bar"></div></div>
             </div>
         `;
         partyDiv.appendChild(card);
-        renderStatusBars(card, c.maxHp, c.currentHp, c.sp, c.ep, c.maxEp);
+        renderStatusBars(card, c.maxHp, c.currentHp, c.sp, c.ep, c.maxEp, null, null, c.shield, c.maxShield);
     });
 
     // SP（表示は現在操作中キャラのSPを使う。renderStatusBars内で#sp-displayが更新される）

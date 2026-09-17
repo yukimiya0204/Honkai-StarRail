@@ -154,6 +154,9 @@ const char* getBattleState(){
             << "\"hp\":"    << c->status.Hp << ","
             << "\"maxHp\":" << c->status.MaxHp << ","
             << "\"currentHp\":" << c->status.CurrentHp << ","
+            //シールド
+            << "\"shield\":" << c->status.Shield << ","
+            << "\"maxShield\":" << c->status.MaxShield << ","
             << "\"addedHpGame\":" << c->status.AddedHpGame << ","
             << "\"addedHpNotGame\":" << c->status.AddedHpNotGame << ","
             << "\"addedHp\":"    << c->status.AddedHp << ","
@@ -274,6 +277,9 @@ const char* getBattleState(){
             << "\"hp\":"         << e->status.Hp << ","
             << "\"currentHp\":"         << e->status.CurrentHp << ","
             << "\"maxHp\":"         << e->status.MaxHp << ","
+            //シールド
+            << "\"shield\":" << e->status.Shield << ","
+            << "\"maxShield\":" << e->status.MaxShield << ","
             //レベル
             << "\"level\":"         << e->status.Level << ","
             //靭性
