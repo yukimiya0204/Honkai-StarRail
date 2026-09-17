@@ -99,21 +99,8 @@ void Gepard::applySkillDebuffs(BattleContext& ctx, Enemy& target)
 
 void Gepard::applyUltimateShieldBuff(BattleContext& ctx, Character& target)
 {
-    BuffEntry buff;
-    buff.sourceId = id;
-    buff.uniqueId = -1;
-    buff.either = BUFF;
-    buff.buffId = BUFFID_GEPARD_ULTIMATE_SHIELD;
-    buff.type = BUFF_SHIELD;
-    buff.isOwnBuff = false;
-    buff.isChar = true;
-    buff.isSkill = true;
-    buff.isSustain = true;
-    buff.value = UltDefenseValueTrajectoryTable();
-    buff.duration = 1;
-    buff.durationType = DURATION_TYPE_SUSTAIN;
-    target.removeBuffByBuffId(BUFFID_GEPARD_ULTIMATE_SHIELD);
-    target.addBuff(buff);
+    //3ターン継続なので、シールドのバフを用意するかどうか検討中です。　buffidにはそれ関連のものは追加していない。
+    target.status.Shield += status.RealDef * UltDefenseTrajectoryTable() + UltDefenseValueTrajectoryTable();
 }
 
 
