@@ -1,6 +1,5 @@
 #include <cstdio>
 
-// src/character/CharacterFactory.cpp
 #include "../character/CharacterFactory.h"
 
 #include "../character/characters/Himeko.h"
@@ -10,6 +9,7 @@
 #include "../character/characters/Welt.h"
 #include "../character/characters/Bailu.h"
 #include "../character/characters/Tingyun.h"
+#include "../character/characters/Gepard.h"
 #include "../enemy/enemies/Jarilo-VI/AutomatonBeetle.h"
 #include "../enemy/enemies/Jarilo-VI/AutomatonHound.h"
 #include "../enemy/enemies/Jarilo-VI/AutomatonSpider.h"
@@ -27,6 +27,7 @@
 #include "../lightcone/lightcones/destruction/SomethingIrreplaceable.h"
 
 
+
 //////////////////////
 //create関数はmain関数
 ///////////////////////
@@ -42,6 +43,7 @@ Character* CharacterFactory::create(const std::string& name) {
     else if( name == "Welt") c = new Welt();
     else if( name == "Bailu") c = new Bailu();
     else if( name == "Tingyun") c = new Tingyun();
+    else if( name == "Gepard") c = new Gepard();
     else {
         printf("[CharacterFactory] 未知のキャラ: %s\n",
             name.c_str());

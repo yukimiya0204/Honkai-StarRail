@@ -74,6 +74,7 @@ typedef enum{
 //      デバフ
 //================================
 //======基礎ステータス======
+//割合
     //--- BUFF ---
     BUFF_HP_UP,
     BUFF_ATK_UP,
@@ -85,6 +86,19 @@ typedef enum{
     DEBUFF_ATK_DOWN,
     DEBUFF_DEF_DOWN,
     DEBUFF_SPD_DOWN,
+//実数値
+    //--- BUFF ---
+    BUFF_HP_VALUE_UP,
+    BUFF_ATK_VALUE_UP,
+    BUFF_DEF_VALUE_UP,
+    BUFF_SPD_VALUE_UP,
+
+    //--- DEBUFF ---
+    DEBUFF_HP_VALUE_DOWN,
+    DEBUFF_ATK_VALUE_DOWN,
+    DEBUFF_DEF_VALUE_DOWN,
+    DEBUFF_SPD_VALUE_DOWN,
+    
 //==================
 
 //=======会心============

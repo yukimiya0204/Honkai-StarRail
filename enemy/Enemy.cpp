@@ -326,6 +326,7 @@ void Enemy::tickBuffsOwnTurn(){
 void Enemy::applyBuffEffect(const BuffEntry& buff){
     switch(buff.type){
      //======基礎ステータス======
+     //割合
         case BUFF_HP_UP: status.HpBoost += buff.value; break;
         case BUFF_ATK_UP: status.AtkBoost += buff.value; break;
         case BUFF_DEF_UP: status.DefBoost += buff.value; break;
@@ -334,6 +335,15 @@ void Enemy::applyBuffEffect(const BuffEntry& buff){
         case DEBUFF_ATK_DOWN: status.AtkBoost -= buff.value; break;
         case DEBUFF_DEF_DOWN: status.DefBoost -= buff.value; break;
         case DEBUFF_SPD_DOWN: status.SpdBoost -= buff.value; break;
+    //実数値(valueがfloatのためstatic_castでintに変換)
+        case BUFF_HP_VALUE_UP: status.HpValue += static_cast<int>(buff.value); break;
+        case BUFF_ATK_VALUE_UP: status.AtkValue+= static_cast<int>(buff.value); break;
+        case BUFF_DEF_VALUE_UP: status.DefValue += static_cast<int>(buff.value); break;
+        case BUFF_SPD_VALUE_UP: status.SpdValue += static_cast<int>(buff.value); break;
+        case DEBUFF_HP_VALUE_DOWN: status.HpValue -= static_cast<int>(buff.value); break;
+        case DEBUFF_ATK_VALUE_DOWN: status.AtkValue -= static_cast<int>(buff.value); break;
+        case DEBUFF_DEF_VALUE_DOWN: status.DefValue -= static_cast<int>(buff.value); break;
+        case DEBUFF_SPD_VALUE_DOWN: status.SpdValue -= static_cast<int>(buff.value); break;
 
         //=======会心============
         case BUFF_CRIT_RATE_UP: status.CritRate += buff.value; break;
@@ -462,6 +472,7 @@ void Enemy::applyBuffEffect(const BuffEntry& buff){
 void Enemy::removeBuffEffect(const BuffEntry& buff){
    switch(buff.type){
        //======基礎ステータス======
+       //割合
         case BUFF_HP_UP: status.HpBoost -= buff.value; break;
         case BUFF_ATK_UP: status.AtkBoost -= buff.value; break;
         case BUFF_DEF_UP: status.DefBoost -= buff.value; break;
@@ -470,6 +481,15 @@ void Enemy::removeBuffEffect(const BuffEntry& buff){
         case DEBUFF_ATK_DOWN: status.AtkBoost += buff.value; break;
         case DEBUFF_DEF_DOWN: status.DefBoost += buff.value; break;
         case DEBUFF_SPD_DOWN: status.SpdBoost += buff.value; break;
+        //実数値(valueがfloatのためstatic_castでintに変換)
+        case BUFF_HP_VALUE_UP: status.HpValue -= static_cast<int>(buff.value); break;
+        case BUFF_ATK_VALUE_UP: status.AtkValue -= static_cast<int>(buff.value); break;
+        case BUFF_DEF_VALUE_UP: status.DefValue -= static_cast<int>(buff.value); break;
+        case BUFF_SPD_VALUE_UP: status.SpdValue -= static_cast<int>(buff.value); break;
+        case DEBUFF_HP_VALUE_DOWN: status.HpValue += static_cast<int>(buff.value); break;
+        case DEBUFF_ATK_VALUE_DOWN: status.AtkValue += static_cast<int>(buff.value); break;
+        case DEBUFF_DEF_VALUE_DOWN: status.DefValue += static_cast<int>(buff.value); break;
+        case DEBUFF_SPD_VALUE_DOWN: status.SpdValue += static_cast<int>(buff.value); break;
 
         //=======会心============
         case BUFF_CRIT_RATE_UP: status.CritRate -= buff.value; break;
