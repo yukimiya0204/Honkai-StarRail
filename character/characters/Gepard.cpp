@@ -18,6 +18,7 @@ Gepard::Gepard()
     path = PATH_PRESERVATION;
     status.BaseAggro = getBaseAggro(path); //アグロ値の初期化
 
+    additional3AtkBoost = 0.35f;
     //個別で設定する
     //軌跡レベル　上から通常　スキル　ウルト　天賦　秘技
     BasicTrajectory = 1; //1~ 7
@@ -26,6 +27,8 @@ Gepard::Gepard()
     GiftTrajectory = 1;//1~ 12
 
     skillBaseHitRate = 0.65f;
+
+    canApplyGiftForDeath = true;
 
     BasicAttackHitCount = 2; 
     SkillHitCount = 3;
@@ -101,6 +104,52 @@ void Gepard::applyUltimateShieldBuff(BattleContext& ctx, Character& target)
 {
     //3ターン継続なので、シールドのバフを用意するかどうか検討中です。　buffidにはそれ関連のものは追加していない。
     target.status.Shield += status.RealDef * UltDefenseTrajectoryTable() + UltDefenseValueTrajectoryTable();
+}
+
+void Gepard::applyGiftForDeath(BattleContext& ctx)
+{
+    printf("[%s]体力 %d/ 最大体力 %d\n", name.c_str(), status.CurrentHp, status.MaxHp);
+    status.CurrentHp += status.MaxHp * GiftTrajectoryTable();
+    Status_ClampHp(&status); //一応
+    printf("[%s]体力 %d/ 最大体力 %d\n", name.c_str(), status.CurrentHp, status.MaxHp);
+}
+
+void Gepard::applyAdditional1(BattleContext& ctx)
+{
+    if(!AdditionalAbility1_isOn) return;
+
+}
+
+//追加能力2
+void Gepard::applyAdditional2(BattleContext& ctx)
+{
+    if(!AdditionalAbility2_isOn) return;
+    gainEP(status.MaxEP);
+}
+
+void Gepard::applyAdditional3(BattleContext& ctx)
+{
+    if(!AdditionalAbility3_isOn) return;
+
+    BuffEntry buff;
+    buff.sourceId = this->id;
+    buff.uniqueId = -1; 
+    buff.either = BUFF;
+    buff.buffId = BUFFID_GEPARD_ADDITIONAL3;
+    buff.type = BUFF_ATK_VALUE_UP;
+    buff.isOwnBuff = true;
+    buff.isChar = true;
+    buff.isSkill = true;
+    buff.isSustain = false;
+    buff.value = status.RealDef * additional3AtkBoost;
+    buff.duration = -1; 
+    buff.stack = -1; 
+    buff.durationType = DURATION_TYPE_FOREVER;
+
+    printf("[%s] 攻撃力バフが適用されました。\n", name.c_str());
+
+    removeBuffByBuffId(BUFFID_GEPARD_ADDITIONAL3); //既存のバフを削除
+    addBuff(buff);
 }
 
 
@@ -392,7 +441,7 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
     }
 }
 
-void Gepard::useUltimateToCharacter(Enemy& target, BattleContext& ctx, int select) 
+void Gepard::useUltimateToCharacter(Character& target, BattleContext& ctx, int select) 
 {
     std::vector<Character*> party = ctx.getParty();
 
@@ -414,20 +463,21 @@ void Gepard::useUltimateToCharacter(Enemy& target, BattleContext& ctx, int selec
 
     //遺物の処理
     //光円錐の処理
-    for(int i = 0; i < party.size(); i++)
-    {
-        if(party[i]->isSamePath)
-        {
-            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx);
-            if(!target.isAlive())                       party[i]->lightCone->onKill(party[i], ctx);
-        }
-    }
     if(isSamePath) lightCone->onUltimateEnd(this, ctx);
     //キャラの処理
+}
 
-    //弱点撃破していたらfirstToughnessをリセット
-    if(target.isFirstToughnessBreak())
+//ターンの初めにジェパードの攻撃力を修正する
+void Gepard::onMyTurnStart(BattleContext& ctx)
+{
+    if(isBuffActive(BUFFID_GEPARD_ADDITIONAL3))
     {
-        target.resetFirstToughness();
+        removeBuffEffect(getBuff(BUFFID_GEPARD_ADDITIONAL3));
     }
+    applyAdditional3(ctx);
+}
+
+void Gepard::onDead(BattleContext& ctx)
+{
+    applyGiftForDeath(ctx);
 }

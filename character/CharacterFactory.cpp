@@ -25,6 +25,11 @@
 #include "../lightcone/lightcones/hunt/InTheNight.h"
 #include "../lightcone/lightcones/erudition/NightOnTheMilkyWay.h"
 #include "../lightcone/lightcones/destruction/SomethingIrreplaceable.h"
+#include "../lightcone/lightcones/hunt/Arrows.h"
+#include "../lightcone/lightcones/hunt/DartingArrow.h"
+#include "../lightcone/lightcones/harmony/Chorus.h"
+#include "../lightcone/lightcones/destruction/CollapsingSky.h"
+#include "../lightcone/lightcones/abundance/Cornucopia.h"
 
 
 //////////////////////
@@ -135,6 +140,11 @@ LightCone* CharacterFactory::createLightCone(
     if (data.classkey == "InTheNight") lc = new InTheNight(data.rank);
     else if(data.classkey == "NightOnTheMilkyWay") lc = new NightOnTheMilkyWay(data.rank);
     else if(data.classkey == "SomethingIrreplaceable") lc = new SomethingIrreplaceable(data.rank);
+    else if(data.classkey == "Arrows") lc = new Arrows(data.rank);
+    else if(data.classkey == "DartingArrow") lc = new DartingArrow(data.rank);
+    else if(data.classkey == "Chorus") lc = new Chorus(data.rank);
+    else if(data.classkey == "CollapsingSky") lc = new CollapsingSky(data.rank);
+    else if(data.classkey == "Cornucopia") lc = new Cornucopia(data.rank);
     //else if (data.name == "MomentOfVictory") lc = new MomentOfVictory(data.rank);
     else {
         printf("[CharacterFactory] 未知の光円錐: %s\n", data.name.c_str());
