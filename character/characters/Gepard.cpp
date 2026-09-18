@@ -481,3 +481,40 @@ void Gepard::onDead(BattleContext& ctx)
 {
     applyGiftForDeath(ctx);
 }
+
+void Gepard::useSkillToCharacter(Character& target, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::useUltimate(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onBattleStart(BattleContext& ctx)
+{
+}
+
+void Gepard::onAlive(BattleContext& ctx)
+{
+}
+
+void Gepard::onTurnStart(BattleContext& ctx)
+{
+}
+
+void Gepard::onMyTurnEnd(BattleContext& ctx)
+{
+}
+
+void Gepard::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
+{
+}
+
