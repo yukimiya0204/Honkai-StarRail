@@ -1,6 +1,5 @@
 #include <cstdio>
 
-// src/character/CharacterFactory.cpp
 #include "../character/CharacterFactory.h"
 
 #include "../character/characters/Himeko.h"
