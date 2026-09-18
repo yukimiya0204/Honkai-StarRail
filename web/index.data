@@ -97,7 +97,22 @@
         "AtkBoost" : 0.28,
         "Lightning_DMG_Boost" : 0.08,
         "DefBoost": 0.225
+    },
+    "Gepard": {
+        "Hp"    : 1397,
+        "level"    : 80,
+        "Atk"      : 543,
+        "Def"      : 654,
+        "Spd"      : 92,
+        "CritRate" : 0.05,
+        "CritDmg"  : 0.50,
+        "MaxEP"    : 130.0,
+        "AbleEP"   : 130.0,
+        "EffectRes" : 0.18,
+        "Ice_DMG_Boost" : 0.224,
+        "DefBoost": 0.125
     }
+
 }{
     "AutomatonBeetle": {
         "Hp"       : 10000,
@@ -327,6 +342,7 @@
             "owner"   : "",
             "classkey": "InTheNight",
             "name"    : "夜の帳の中で",
+            "Path"    : "Hunt",
             "rank"    : 1,
             "level"   : 80,
             "Hp"    : 1058,
@@ -338,6 +354,7 @@
             "owner"   : "",
             "classkey": "NightOnTheMilkyWay",
             "name"    : "銀河鉄道の夜",
+            "Path"    : "Erudition",
             "rank"    : 1,
             "level"   : 80,
             "Hp"   : 1164,
@@ -349,6 +366,7 @@
             "owner"    : "Clara",
             "classkey" : "SomethingIrreplaceable",
             "name"     : "かけがえのないもの",
+            "Path"    : "Destruction",
             "rank"     : 1,
             "level"   : 80,
             "Hp"   : 1164,
