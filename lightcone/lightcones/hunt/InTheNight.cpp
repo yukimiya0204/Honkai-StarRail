@@ -1,4 +1,3 @@
-// src/lightcone/lightcones/InTheNight.cpp
 #include <cstdio>
 
 #include "InTheNight.h"
