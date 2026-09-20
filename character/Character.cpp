@@ -74,7 +74,21 @@ void Character::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext&
     //キャラの処理
     if(dmg <= 0) {dmg = 0; return; }
 
-    status.CurrentHp -= dmg;
+    if(status.Shield > 0)
+    {
+        status.Shield -= dmg;
+        if(status.Shield < 0)
+        {
+            int dmgToHp = std::abs(status.Shield);
+            status.Shield = 0;
+            status.CurrentHp -= dmgToHp;
+        }
+    }
+    else
+    {
+        status.CurrentHp -= dmg;
+    }
+
     applyBuffsByDamageTaken(*this, ctx);
     Status_ClampHp(&status);
     if(!isAlive())
