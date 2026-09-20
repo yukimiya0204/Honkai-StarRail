@@ -76,7 +76,10 @@ void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCou
     for(auto& c : party)   ap.Add_Character(c);
     for(auto& e : enemies) ap.Add_Enemy(e);
 
-    for(auto& c : party) c->onBattleStart(ctx);
+    for(auto& c : party) {
+        c->onBattleStart(ctx);
+        if(c->lightCone != nullptr) c->lightCone->onBattleStart(c, ctx);
+    }
     
 }
 

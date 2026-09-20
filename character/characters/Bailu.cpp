@@ -323,6 +323,12 @@ void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     }
     //遺物の処理
     //光円錐の処理
+    if(isSamePath) 
+    {
+        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx);
+        if(!target.isAlive()) lightCone->onWarmerKill(this, ctx);
+    }
+
     for(int i = 0; i < party.size(); i++)
     {
         if(party[i]->isSamePath)
@@ -359,7 +365,8 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
     printf("[%s]スキル使用\n", name.c_str());
     
     //回復量の計算
-    float healAmount = status.MaxHp * SkillTrajectoryTable() + SkillValueTrajectoryTable();
+    float healAmount = (status.MaxHp * SkillTrajectoryTable() + SkillValueTrajectoryTable())
+        * (1.0f + status.HealingBoost);
     printf("[%s]回復量: %f\n", name.c_str(), healAmount);
     target.heal(healAmount);
     //キャラの処理
@@ -442,7 +449,8 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
     printf("[%s]必殺技使用\n", name.c_str());
 
     //回復量の計算
-    float healAmount = status.MaxHp * UltTrajectoryTable() + UltValueTrajectoryTable();
+    float healAmount = (status.MaxHp * UltTrajectoryTable() + UltValueTrajectoryTable())
+        * (1.0f + status.HealingBoost);
 
     for(auto& member : party)
     {

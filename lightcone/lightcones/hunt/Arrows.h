@@ -10,7 +10,7 @@ public:
     void onEquip(Character* character)    override;
 
 private:
-    float CritRateTable() const; //重層数に応じたCRIT率ブースト値
+    float getCritRateTable() const; //重層数に応じたCRIT率ブースト値
 
     float CritRateBoost;
 };

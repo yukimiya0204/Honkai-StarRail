@@ -17,7 +17,7 @@ Arrows::Arrows(int rank) {
 }
 
 // 重畳数に応じたブースト値（1〜5段階）
-float Arrows::CritRateTable() const 
+float Arrows::getCritRateTable() const 
 {
     // 重畳1: 6%, 2: 7%, 3: 8%, 4: 9%, 5: 10%
     const float table[] = { 0.06f, 0.07f, 0.08f, 0.09f, 0.10f };
@@ -25,7 +25,23 @@ float Arrows::CritRateTable() const
 }
 
 
-void Arrows::onEquiped() 
+void Arrows::onEquip(Character* character)
 {
+    BuffEntry buff;
+    buff.sourceId = this->id;
+    buff.uniqueId = -1; 
+    buff.either = BUFF;
+    buff.buffId = BUFFID_ARROWS_CRIPRATE_UP;
+    buff.type = BUFF_DEBUFF_MAX;
+    buff.isOwnBuff = false;
+    buff.isChar = true;
+    buff.isSkill = true;
+    buff.isSustain = false;
+    buff.value = getCritRateTable(); 
+    buff.duration = 3; 
+    buff.stack = -1; 
+    buff.durationType = DURATION_TYPE_TURN; 
+    printf("[%s] クリティカル率アップバフが適用されました。\n", name.c_str());
 
+    character->addBuff(buff);
 }

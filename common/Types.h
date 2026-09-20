@@ -447,8 +447,7 @@ typedef enum {
     LIGHTCONE_ID_Time_Woven_Into_Gold = 246,//アグライアの餅
     LIGHTCONE_ID_Make_Farewells_More_Beautiful = 247,//キャストリスの餅
     LIGHTCONE_ID_To_Evernight_s_Stars = 248,//闇なのかの餅
-    LIGHTCONE_ID_This_Love_Forever = 249,//
-         
+    LIGHTCONE_ID_This_Love_Forever = 249,//     
     // 光円錐固有ID（キャラIDと被らない大きい値にする）
 }LightConeID;
 

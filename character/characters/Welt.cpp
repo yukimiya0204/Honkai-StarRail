@@ -618,6 +618,11 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
+    if(isSamePath)
+    {
+        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx);
+        if(!target.isAlive()) lightCone->onWarmerKill(this, ctx);
+    }
     for(int i = 0; i < party.size(); i++)
     {
         if(party[i]->isSamePath)
@@ -748,6 +753,11 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
     //最初に狙った敵だけに対しての処理
     //遺物の処理
     //光円錐の処理
+    if(isSamePath)
+    {
+        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx);
+        if(!target.isAlive()) lightCone->onWarmerKill(this, ctx);
+    }
     for(int i = 0; i < party.size(); i++)
     {
         if(party[i]->isSamePath)
@@ -864,6 +874,11 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
         //敵１体に対しての処理
         //遺物の処理
         //光円錐の処理
+        if(isSamePath)
+        {
+            if(randomTarget->isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx);
+            if(!randomTarget->isAlive()) lightCone->onWarmerKill(this, ctx);
+        }
         for(int i = 0; i < party.size(); i++)
         {
             if(party[i]->isSamePath)
@@ -1027,6 +1042,11 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
             //敵1体に対しての処理
             //遺物の処理
             //光遺物の処理
+            if(isSamePath)
+            {
+                if(enemy->isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx);
+                if(!enemy->isAlive()) lightCone->onWarmerKill(this, ctx);
+            }
             for(int i = 0; i < party.size(); i++)
             {
                 if(party[i]->isSamePath)

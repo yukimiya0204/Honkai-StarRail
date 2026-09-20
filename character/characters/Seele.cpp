@@ -377,6 +377,11 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
 
     //光円錐の処理
+    if(isSamePath)
+    {
+        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx);
+        if(!target.isAlive()) lightCone->onWarmerKill(this, ctx);
+    }
     for(int i = 0; i < party.size(); i++)
     {
         if(party[i]->isSamePath)
@@ -543,6 +548,11 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
     
     //光円錐の処理
+    if(isSamePath)
+    {
+        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx);
+        if(!target.isAlive()) lightCone->onWarmerKill(this, ctx);
+    }
     for(int i = 0; i < party.size(); i++)
     {
         if(party[i]->isSamePath)
@@ -792,6 +802,11 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
 
     //光円錐の処理
+    if(isSamePath)
+    {
+        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx);
+        if(!target.isAlive()) lightCone->onWarmerKill(this, ctx);
+    }
     for(int i = 0; i < party.size(); i++)
     {
         if(party[i]->isSamePath)
@@ -954,6 +969,11 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理    
 
     //光円錐の処理
+    if(isSamePath)
+    {
+        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx);
+        if(!target.isAlive()) lightCone->onWarmerKill(this, ctx);
+    }
     for(int i = 0; i < party.size(); i++)
     {
         if(party[i]->isSamePath)
@@ -1093,6 +1113,11 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理    
 
     //光円錐の処理
+    if(isSamePath)
+    {
+        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx);
+        if(!target.isAlive()) lightCone->onWarmerKill(this, ctx);
+    }
     for(int i = 0; i < party.size(); i++)
     {
         if(party[i]->isSamePath)

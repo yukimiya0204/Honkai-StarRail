@@ -26,6 +26,7 @@ public:
     Status          baseStatus;
     //戦闘開始時
     virtual void onEquip(Character* character) {};
+    virtual void onBattleStart(Character* character, BattleContext& ctx) {};
 
     //攻撃手段に関する関数
     //通常攻撃時、後
@@ -44,10 +45,13 @@ public:
     //敵に関する関数
     //敵を倒したとき
     virtual void onKill(Character* character, BattleContext& ctx) {};
+    virtual void onWarmerKill(Character* character, BattleContext& ctx) {};
     //敵から攻撃を受けたとき
     virtual void onHit(Character* character, BattleContext& ctx) {};
+    virtual void onWarmerHit(Character* character, BattleContext& ctx) {};
     //敵が弱点撃破されたとき
     virtual void onBreakEff(Character* character, BattleContext& ctx) {};
+    virtual void onWarmerBreakEff(Character* character, BattleContext& ctx) {};
     //デバック表示
 
     virtual void DebugPrintBefore(Character* character) {};

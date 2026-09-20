@@ -6,11 +6,8 @@ class Chorus : public LightCone {
 public:
     Chorus(int rank);
 
-    // 戦闘開始時にATKをブースト
-    void onEquip(Character* character)    override;
+    void onBattleStart(Character* character, BattleContext& ctx) override;
 
 private:
-    float getAttackBoost() const; //重層数に応じた攻撃力ブースト値
-
-    float AttackBoost;
+    float getAttackBoost() const;
 };

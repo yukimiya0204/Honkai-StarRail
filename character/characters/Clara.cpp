@@ -538,6 +538,12 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
         //敵１体に対する処理
         //遺物の処理
         //光円錐の処理
+        if(isSamePath)
+        {
+            if(e->isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx);
+            if(!e->isAlive()) lightCone->onWarmerKill(this, ctx);
+        }
+
         for(int i = 0; i < party.size(); i++)
         {
             if(party[i]->isSamePath)
@@ -739,6 +745,12 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
     //遺物の処理
 
     // 光円錐の処理
+    if(isSamePath)
+    {
+        if(e->isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx);
+        if(!e->isAlive()) lightCone->onWarmerKill(this, ctx);
+    }
+
     for(int i = 0; i < party.size(); i++)
     {
         if(party[i]->isSamePath)
@@ -867,6 +879,12 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
         //敵１体に対する処理
         //遺物の処理
         //光円錐の処理
+        if(isSamePath)
+        {
+            if(e->isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx);
+            if(!e->isAlive()) lightCone->onWarmerKill(this, ctx);
+        }
+
         for(int i = 0; i < party.size(); i++)
         {
             if(party[i]->isSamePath)
@@ -985,6 +1003,12 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
             //敵１体に対する処理
             //遺物の処理
             //光円錐の処理
+            if(isSamePath)
+            {
+                if(adjacentEnemy->isToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx);
+                if(!adjacentEnemy->isAlive()) lightCone->onWarmerKill(this, ctx);
+            }
+
             for(int i = 0; i < party.size(); i++)
             {
                 if(party[i]->isSamePath)
