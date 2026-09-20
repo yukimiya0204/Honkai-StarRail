@@ -684,7 +684,7 @@ let isLightconeSelectionOpen = false;
 let isEnemySelectionOpen = false;
 
 //======画像の差し込み=====
-const CHARS  = ["Himeko", "Seele", "Clara", "Bronya", "Welt", "Bailu", "Tingyun", "a", "a", "a", "a", "a", "a"];//ゲームで使えるキャラクター
+const CHARS  = ["Himeko", "Seele", "Clara", "Bronya", "Welt", "Bailu", "Tingyun", "Gepard", "a", "a", "a", "a", "a"];//ゲームで使えるキャラクター
 const ENEMIES = ["AutomatonBeetle", "AutomatonSpider", "AutomatonHound", "SilvermaneSoldier",
  "SilvermaneGunner", "SilvermaneCannoneer", "Test"];//ゲームで使える敵
 const CHARACTER_IMAGES = {
@@ -694,7 +694,8 @@ const CHARACTER_IMAGES = {
     Bronya: "images/characterimages/bronya.png",
     Welt:   "images/characterimages/welt.png",
     Bailu:  "images/characterimages/bailu.png",
-    Tingyun: "images/characterimages/tingyun.png"
+    Tingyun: "images/characterimages/tingyun.png",
+    Gepard: "images/characterimages/gepard.png"
 };
 const ENEMY_IMAGES = {
     AutomatonBeetle: "images/enemyimages/automaton_beetle.png",
@@ -713,7 +714,8 @@ const CHARACTER_ULTIMATE_OPTIONS = {
     Himeko: [{ label: "必殺技", requiresTarget: true, targetType: "enemy" }],
     Welt:   [{ label: "必殺技", requiresTarget: true, targetType: "enemy" }],
     Bailu:  [{ label: "必殺技", requiresTarget: false, targetType: "ally" }],
-    Tingyun: [{ label: "必殺技", requiresTarget: true, targetType: "ally" }]
+    Tingyun: [{ label: "必殺技", requiresTarget: true, targetType: "ally" }],
+    Gepard: [{ label: "必殺技", requiresTarget: true, targetType: "ally" }]
 };
 const DEFAULT_ULTIMATE_OPTIONS = [{ label: "必殺技", requiresTarget: true, targetType: "enemy" }];
 
@@ -732,7 +734,8 @@ const CHARACTER_ACTION_OPTIONS = {
     Bronya: ["basic", "skill"],
     Welt:   ["basic", "skill"],
     Bailu:  ["basic", "skill"],
-    Tingyun: ["basic", "skill"]
+    Tingyun: ["basic", "skill"],
+    Gepard: ["basic", "skill"]
 };
 
 const DEFAULT_ACTION_OPTIONS = ["basic", "skill"];
@@ -740,6 +743,9 @@ const LIGHTCONE_IMAGES = {
     InTheNight: "images/lightconeimages/in_the_night.png",
     NightOnTheMilkyWay: "images/lightconeimages/night_on_the_milky_way.png",
     SomethingIrreplaceable: "images/lightconeimages/something_irreplaceable.png"
+    
+    
+
 };
 
 const CHARACTER_CARD_BG_OPACITY = 0.9;

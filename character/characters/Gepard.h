@@ -29,17 +29,27 @@ public:
 
     
 private:
-
+    //スキルのシールド所持ターンは後
     float BasicTrajectoryTable() const;
     float SkillTrajectoryTable()const;
     float SkillAdditionalDamageTrajectoryTable() const;
     float UltDefenseTrajectoryTable() const;
     float UltDefenseValueTrajectoryTable() const;
     float GiftTrajectoryTable() const;
-
     void applySkillDebuffs(BattleContext& ctx, Enemy& target);
     void applyUltimateShieldBuff(BattleContext& ctx, Character& target);
-    float skillBaseHitRate; 
+    float skillBaseHitRate;
+    void applyGiftForDeath(BattleContext& ctx);
+    bool canApplyGiftForDeath;
+    
+    //追加能力1 敵に狙われやすくなる 後
+    void applyAdditional1(BattleContext& ctx);
+    //追加能力2 天賦の能力を発動したときにEPを全回復する
+    void applyAdditional2(BattleContext& ctx);
+    //追加能力3 攻撃力を自身の防御力を参照してup
+    void applyAdditional3(BattleContext& ctx);
+
+    float additional3AtkBoost;
    
 
     int BasicTrajectory;

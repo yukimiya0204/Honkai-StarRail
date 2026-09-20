@@ -54,6 +54,7 @@ std::string JsonLoader::elementToString(const Element e){
 std::string JsonLoader::BuffDebuffTypeToString(const BuffType type){
     switch(type){
    //======基礎ステータス======
+   //割合
     case BUFF_HP_UP: return "HP_UP";
     case BUFF_ATK_UP: return "ATK_UP";
     case BUFF_DEF_UP: return "DEF_UP";
@@ -62,6 +63,16 @@ std::string JsonLoader::BuffDebuffTypeToString(const BuffType type){
     case DEBUFF_ATK_DOWN: return "ATK_DOWN";
     case DEBUFF_DEF_DOWN: return "DEF_DOWN";
     case DEBUFF_SPD_DOWN: return "SPD_DOWN";
+   //実数値 //valueつける
+    case BUFF_HP_VALUE_UP: return "HP_VALUE_UP";
+    case BUFF_ATK_VALUE_UP: return "ATK_VALUE_UP";
+    case BUFF_DEF_VALUE_UP: return "DEF_VALUE_UP";
+    case BUFF_SPD_VALUE_UP: return "SPD_VALUE_UP";
+    case DEBUFF_HP_VALUE_DOWN: return "HP_VALUE_DOWN";
+    case DEBUFF_ATK_VALUE_DOWN: return "ATK_VALUE_DOWN";
+    case DEBUFF_DEF_VALUE_DOWN: return "DEF_VALUE_DOWN";
+    case DEBUFF_SPD_VALUE_DOWN: return "SPD_VALUE_DOWN";
+    
 
     //=======会心============
     case BUFF_CRIT_RATE_UP: return "CRIT_RATE_UP";
