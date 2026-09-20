@@ -11,6 +11,4 @@ public:
 
 private:
     float getDmgBoost() const; //重層数に応じた与ダメブースト値
-
-    float DmgBoost;
 };

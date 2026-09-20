@@ -365,8 +365,7 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
     printf("[%s]スキル使用\n", name.c_str());
     
     //回復量の計算
-    float healAmount = (status.MaxHp * SkillTrajectoryTable() + SkillValueTrajectoryTable())
-        * (1.0f + status.HealingBoost);
+    float healAmount = status.MaxHp * SkillTrajectoryTable() + SkillValueTrajectoryTable();
     printf("[%s]回復量: %f\n", name.c_str(), healAmount);
     target.heal(healAmount);
     //キャラの処理

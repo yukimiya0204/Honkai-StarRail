@@ -9,7 +9,6 @@ DartingArrow::DartingArrow(int rank)
     classkey = "DartingArrow";
     this->rank = rank;
     path = PATH_THEHUNT;
-    AttackBoost = getAttackBoost();
 }
 
 float DartingArrow::getAttackBoost() const
@@ -20,8 +19,6 @@ float DartingArrow::getAttackBoost() const
 
 void DartingArrow::onWarmerKill(Character* character, BattleContext& ctx)
 {
-    character->removeBuffByBuffId(BUFFID_DARTING_ARROW_ATK_UP);
-
     BuffEntry buff;
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -32,11 +29,12 @@ void DartingArrow::onWarmerKill(Character* character, BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = false;
     buff.isSustain = false;
-    buff.value = AttackBoost;
+    buff.value = getAttackBoost();
     buff.duration = 3;
     buff.stack = -1;
     buff.ableCount = -1;
     buff.durationType = DURATION_TYPE_TURN;
 
+    character->removeBuffByBuffId(BUFFID_DARTING_ARROW_ATK_UP);
     character->addBuff(buff);
 }

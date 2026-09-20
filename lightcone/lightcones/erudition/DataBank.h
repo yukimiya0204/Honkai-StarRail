@@ -9,7 +9,6 @@ public:
     void onEquip(Character* character) override;
 
 private:
-    float getDmgBoost() const;
+    float getUltDmgBoost() const;
 
-    float DmgBoost;
 };

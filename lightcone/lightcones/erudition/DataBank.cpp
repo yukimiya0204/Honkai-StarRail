@@ -8,10 +8,9 @@ DataBank::DataBank(int rank)
     classkey = "DataBank";
     this->rank = rank;
     path = PATH_ERUDITION;
-    DmgBoost = getDmgBoost();
 }
 
-float DataBank::getDmgBoost() const
+float DataBank::getUltDmgBoost() const
 {
     const float table[] = {0.28f, 0.35f, 0.42f, 0.49f, 0.56f};
     return table[rank - 1];
@@ -19,5 +18,21 @@ float DataBank::getDmgBoost() const
 
 void DataBank::onEquip(Character* character)
 {
-    character->status.Ult_DMG_Boost += DmgBoost;
+    BuffEntry buff;
+    buff.sourceId = this->id;
+    buff.uniqueId = -1; 
+    buff.either = BUFF;
+    buff.buffId = BUFFID_DATA_BANK_ULT_DMG_BOOST;
+    buff.type = BUFF_ULT_DMG_UP;
+    buff.isOwnBuff = false;
+    buff.isChar = true;
+    buff.isSkill = true;
+    buff.isSustain = false;
+    buff.value = getUltDmgBoost(); 
+    buff.duration = -1; 
+    buff.stack = -1; 
+    buff.durationType = DURATION_TYPE_FOREVER; 
+    printf("[%s] 必殺技ダメージブーストバフが適用されました。\n", name.c_str());
+
+    character->addBuff(buff);
 }

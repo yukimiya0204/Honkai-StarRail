@@ -7,16 +7,7 @@ public:
     NightOnTheMilkyWay(int rank);
    
 
-    // スキル・奥義使用時にATKブーストを付与
-    //void onEquip(Character* character)    override;
-    //void onBasicAttack(Character* character, BattleContext& ctx) override;
-    //void onBasicAttackEnd(Character* character, BattleContext& ctx) override;
-    //void onSkill(Character* character, BattleContext& ctx)    override;
-    //void onSkillEnd(Character* character, BattleContext& ctx)    override;
-    //void onUltimate(Character* character, BattleContext& ctx)    override;
-    //void onUltimateEnd(Character* character, BattleContext& ctx)    override;
     void onTurnStart(Character* character, BattleContext& ctx)    override;
-    //void onTurnEnd(Character* character, BattleContext& ctx)    override;
     void onBreakEff(Character* character, BattleContext& ctx)      override;
     void DebugPrintBefore(Character* character) override;
     void DebugPrintAfter(Character* character) override;

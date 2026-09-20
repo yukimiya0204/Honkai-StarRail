@@ -8,7 +8,6 @@ Cornucopia::Cornucopia(int rank)
     classkey = "Cornucopia";
     this->rank = rank;
     path = PATH_ABUNDANCE;
-    HealingBoost = getHealingBoost();
 }
 
 float Cornucopia::getHealingBoost() const

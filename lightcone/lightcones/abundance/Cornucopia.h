@@ -11,7 +11,4 @@ public:
 private:
     float getHealingBoost() const; //重層数に応じた治療量ブースト値
 
-    void applyHealingBoostBuff(Character* character, BattleContext& ctx);
-
-    float HealingBoost;
 };

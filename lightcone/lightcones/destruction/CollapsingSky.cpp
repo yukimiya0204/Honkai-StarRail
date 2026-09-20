@@ -8,7 +8,6 @@ CollapsingSky::CollapsingSky(int rank)
     classkey = "CollapsingSky";
     this->rank = rank;
     path = PATH_DESTRUCTION;
-    DmgBoost = getDmgBoost();
 }
 
 float CollapsingSky::getDmgBoost() const
