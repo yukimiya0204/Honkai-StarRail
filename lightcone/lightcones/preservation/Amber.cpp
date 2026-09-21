@@ -41,7 +41,7 @@ void Amber::onEquip(Character* character)
 
 void Amber::updateLowHpBoost(Character* character)
 {
-    auto& it = std::find_if(character->buffs.begin(), character->buffs.end(), [this](const BuffEntry& buff) {
+    auto it = std::find_if(character->buffs.begin(), character->buffs.end(), [this](const BuffEntry& buff) {
         return buff.sourceId == this->id && buff.buffId == BUFFID_AMBER_LOW_HP_DEF_UP;
     });
 
@@ -82,7 +82,7 @@ void Amber::updateLowHpBoost(Character* character)
     lowHpBoostActive = lowHp;
 }
 
-void Amber::onTurnStart(Character* character, BattleContext& ctx)
+void Amber::onTurnStart(Character* character, BattleContext& ctx, std::vector<Enemy*>&)
 {
     updateLowHpBoost(character);
 }

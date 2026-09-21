@@ -80,6 +80,12 @@ std::string JsonLoader::BuffDebuffTypeToString(const BuffType type){
     case DEBUFF_CRIT_RATE_DOWN: return "CRIT_RATE_DOWN";
     case DEBUFF_CRIT_DMG_DOWN: return "CRIT_DMG_DOWN";
 
+    //======効果命中・抵抗======
+    case BUFF_EFFECT_HIT_UP: return "EFFECT_HIT_UP";
+    case BUFF_EFFECT_RES_UP: return "EFFECT_RES_UP";
+    case DEBUFF_EFFECT_HIT_DOWN: return "EFFECT_HIT_DOWN";
+    case DEBUFF_EFFECT_RES_DOWN: return "EFFECT_RES_DOWN";
+
     //=====属性与ダメージ=====
     case BUFF_PHYSICAL_DMG_UP: return "PHYSICAL_DMG_UP";
     case BUFF_FIRE_DMG_UP: return "FIRE_DMG_UP";

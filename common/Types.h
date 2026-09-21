@@ -111,6 +111,16 @@ typedef enum{
     DEBUFF_CRIT_DMG_DOWN,
 //======================
 
+//======効果命中・抵抗======
+    //--- BUFF ---
+    BUFF_EFFECT_HIT_UP,
+    BUFF_EFFECT_RES_UP,
+
+    //--- DEBUFF ---
+    DEBUFF_EFFECT_HIT_DOWN,
+    DEBUFF_EFFECT_RES_DOWN,
+//==========================
+
 //=====属性与ダメージ=====
     //--- BUFF ---
     BUFF_PHYSICAL_DMG_UP,

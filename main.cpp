@@ -100,7 +100,7 @@ int main(){
             c->tickBuffs();
             if(Status_isAlive(&c->status)){
                 if(c->path == c->lightCone->path){
-                    c->lightCone->onTurnStart(c, enemies);//ターン開始時
+                    c->lightCone->onTurnStart(c, ctx, c->targetEnemies);//ターン開始時
                 }
                 
                

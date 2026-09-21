@@ -200,7 +200,12 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    if(isSamePath) lightCone->onBasicAttack(this, ctx);
+    if(isSamePath)
+    {
+        lightCone->onAttack(this, ctx, targetEnemies);
+        lightCone->onBasicAttack(this, ctx, targetEnemies);
+        lightCone->onInspectEnemy(this, ctx, &target);
+    }
     //キャラの処理
     // ===== 昇格6：HP80%以上なら会心率+15% =====
     applyAdditional3Boost();
@@ -335,7 +340,10 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     if(isSamePath)
     {
-        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx);
+        lightCone->onInspectEnemyEnd(this, ctx, &target);
+        lightCone->onAttackEnd(this, ctx, targetEnemies);
+        lightCone->onBasicAttackEnd(this, ctx, targetEnemies);
+        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx, &target);
         if(!target.isAlive()) lightCone->onWarmerKill(this, ctx);
     }
 
@@ -343,17 +351,16 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     {
         if(party[i]->isSamePath)
         {
-            if(target.isFirstToughnessBreak()) {    party[i]->lightCone->onBreakEff(party[i], ctx);  // 靭性破壊時の処理
+            if(target.isFirstToughnessBreak()) {    party[i]->lightCone->onBreakEff(party[i], ctx, &target);  // 靭性破壊時の処理
                                                     target.resetFirstToughness(); }
             if(!target.isAlive())               party[i]->lightCone->onKill(party[i], ctx);      // 敵撃破時の処理
         }
     }
-    //このキャラの光円錐の処理    
-    if(isSamePath) lightCone->onBasicAttackEnd(this, ctx);
+
 
     //キャラの処理
     //この先固定の処理
-checkTargetableForEnemies(targetEnemies, ctx);
+    checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //[特別処理](攻撃の処理がすべて終了したとき)追撃が発動できるなら発動
     if(canFollowUp)
@@ -373,10 +380,19 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     float dmg = 0.0f;
     float skillTrajectry = 0.0f;
     targetEnemies.push_back(&target);
+    for(Enemy* e : targets)
+    {
+        targetEnemies.push_back(e);
+    }
 
     //遺物の処理
     //光円錐の処理
-    if(path == lightCone->path) lightCone->onSkill(this, ctx);
+    if(isSamePath) 
+    {
+        lightCone->onAttack(this, ctx, targetEnemies);
+        lightCone->onSkill(this, ctx, targetEnemies);
+        lightCone->onInspectEnemy(this, ctx, &target);
+    }
     //キャラの処理
     applyAdditional3Boost();
     float dmgBoostAdd = 0.20f;
@@ -520,11 +536,17 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
         }
     }
     //光円錐の処理
+    if(isSamePath) 
+    {
+        lightCone->onInspectEnemyEnd(this, ctx, &target);
+        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx, &target);
+        if(!target.isAlive()) lightCone->onWarmerKill(this, ctx);
+    }
     for(int i = 0; i < party.size(); i++)
     {
         if(party[i]->isSamePath)
         {
-            if(target.isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx);
+            if(target.isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, &target);
             if(!target.isAlive())                   party[i]->lightCone->onKill(party[i], ctx);
             
         }
@@ -540,8 +562,9 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     //隣接する敵
     for(auto t : targets)
     {
+        if(isSamePath) lightCone->onInspectEnemy(this, ctx, t);
+
         float dmg_personal = 0.0f;
-        targetEnemies.push_back(t);
         if(hasBurnOrHimekoDebuff(*t))
         {
             status.Skill_DMG_Boost += dmgBoostAdd;
@@ -654,7 +677,8 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
         //光円錐の処理
         if(isSamePath)
         {
-            if(t->isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx);
+            lightCone->onInspectEnemyEnd(this, ctx, t);
+            if(t->isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx, t);
             if(!t->isAlive()) lightCone->onWarmerKill(this, ctx);
         }
 
@@ -662,7 +686,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
         {
             if(party[i]->isSamePath)
             {
-                if(t->isFirstToughnessBreak()){     party[i]->lightCone->onBreakEff(party[i], ctx); // 靭性破壊時の処理
+                if(t->isFirstToughnessBreak()){     party[i]->lightCone->onBreakEff(party[i], ctx, t); // 靭性破壊時の処理
                                                     t->resetFirstToughness(); }
                 if(!t->isAlive())                   party[i]->lightCone->onKill(party[i], ctx);      // 敵撃破時の処理
             }
@@ -678,10 +702,15 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
+    if(isSamePath) 
+    {
+        lightCone->onSkillEnd(this, ctx, targetEnemies);
+        lightCone->onAttackEnd(this, ctx, targetEnemies);
+    }
     //キャラの処理
     applyAdditional3Boost();
     //この先固定の処理
-checkTargetableForEnemies(targetEnemies, ctx);
+    checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //[特別処理](攻撃の処理がすべて終了したとき)追撃が発動できるなら発動
@@ -699,11 +728,20 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
     float dmg_total = 0.0f;
     float dmg = 0.0f;
 
+    for(auto& e : enemies)
+    {
+        targetEnemies.push_back(e);
+    }
+
 
    
     //遺物の処理
     //光円錐の処理
-    if(isSamePath) lightCone->onUltimate(this, ctx);
+    if(isSamePath) 
+    {
+        lightCone->onUltimate(this, ctx, targetEnemies);
+        lightCone->onAttackEnd(this, ctx, targetEnemies);
+    }
     //キャラの処理
     applyAdditional3Boost();
 
@@ -717,7 +755,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
     
     for(auto& e : enemies)
     {
-        targetEnemies.push_back(e);
+        if(isSamePath) lightCone->onInspectEnemy(this, ctx, e);
         float dmg_personal = 0.0f;
         //敵が攻撃可能でないとき
         if(!e->isTargetable())
@@ -798,7 +836,8 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
         //光円錐の処理
         if(isSamePath)
         {
-            if(e->isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx);
+            lightCone->onInspectEnemyEnd(this, ctx, e);
+            if(e->isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx, e);
             if(!e->isAlive()) lightCone->onWarmerKill(this, ctx);
         }
 
@@ -806,7 +845,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
         {
             if(party[i]->isSamePath)
             {
-                if(e->isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx);
+                if(e->isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, e);
                 if(!e->isAlive())                   party[i]->lightCone->onKill(party[i], ctx);
             }
         }
@@ -819,10 +858,14 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
     //すべての敵の攻撃が終了した
     //遺物の処理
     //光円錐の処理
-    if(isSamePath)  lightCone->onUltimateEnd(this, ctx);
+    if(isSamePath)  
+    {
+        lightCone->onAttackEnd(this, ctx, targetEnemies);
+        lightCone->onUltimateEnd(this, ctx, targetEnemies);
+    }
     //キャラの処理
     //この先固定の処理
-checkTargetableForEnemies(targetEnemies, ctx);
+    checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //奥義でも炎核スタックを積む
     trailblazingCharges++;
@@ -860,6 +903,11 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
+    if(isSamePath)  
+    {
+        lightCone->onAttackEnd(this, ctx, targetEnemies);
+        lightCone->onInspectEnemy(this, ctx, &target);
+    }
     //キャラの処理
     applyAdditional3Boost();
     //EPの追加
@@ -970,11 +1018,19 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
     }
     //遺物の処理
     //光円錐の処理
+    if(isSamePath)  
+    {
+        lightCone->onInspectEnemyEnd(this, ctx, &target);
+        lightCone->onAttackEnd(this, ctx, targetEnemies);
+        lightCone->onUltimateEnd(this, ctx, targetEnemies);
+        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx, &target);
+        if(!target.isAlive()) lightCone->onWarmerKill(this, ctx);
+    }
     for(int i = 0; i < party.size(); i++)
     {
         if(party[i]->isSamePath)
         {
-            if(target.isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx);
+            if(target.isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, &target);
             if(!target.isAlive())                   party[i]->lightCone->onKill(party[i], ctx);
         }
     }

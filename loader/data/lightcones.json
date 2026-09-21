@@ -119,6 +119,160 @@
             "Atk"     : 582,
             "Def"     : 396,
             "_comment" : "クラーラの餅　壊滅"
+        },
+        {
+            "owner": "",
+            "classkey": "FineFruit",
+            "name": "Fine Fruit",
+            "Path": "Abundance",
+            "rank": 1,
+            "level": 80,
+            "Hp": 952,
+            "Atk": 317,
+            "Def": 198
+        },
+        {
+            "owner": "",
+            "classkey": "Multiplication",
+            "name": "Multiplication",
+            "Path": "Abundance",
+            "rank": 1,
+            "level": 80,
+            "Hp": 952,
+            "Atk": 317,
+            "Def": 198
+        },
+        {
+            "owner": "",
+            "classkey": "MutualDemise",
+            "name": "Mutual Demise",
+            "Path": "Destruction",
+            "rank": 1,
+            "level": 80,
+            "Hp": 846,
+            "Atk": 370,
+            "Def": 198
+        },
+        {
+            "owner": "",
+            "classkey": "ShatteredHome",
+            "name": "Shattered Home",
+            "Path": "Destruction",
+            "rank": 1,
+            "level": 80,
+            "Hp": 846,
+            "Atk": 370,
+            "Def": 198
+        },
+        {
+            "owner": "",
+            "classkey": "Passkey",
+            "name": "Passkey",
+            "Path": "Erudition",
+            "rank": 1,
+            "level": 80,
+            "Hp": 740,
+            "Atk": 370,
+            "Def": 264
+        },
+        {
+            "owner": "",
+            "classkey": "Sagacity",
+            "name": "Sagacity",
+            "Path": "Erudition",
+            "rank": 1,
+            "level": 80,
+            "Hp": 740,
+            "Atk": 370,
+            "Def": 264
+        },
+        {
+            "owner": "",
+            "classkey": "Mediation",
+            "name": "Mediation",
+            "Path": "Harmony",
+            "rank": 1,
+            "level": 80,
+            "Hp": 952,
+            "Atk": 317,
+            "Def": 264
+        },
+        {
+            "owner": "",
+            "classkey": "MeshingCogs",
+            "name": "Meshing Cogs",
+            "Path": "Harmony",
+            "rank": 1,
+            "level": 80,
+            "Hp": 952,
+            "Atk": 317,
+            "Def": 264
+        },
+        {
+            "owner": "",
+            "classkey": "Arrows",
+            "name": "Arrows",
+            "Path": "Hunt",
+            "rank": 1,
+            "level": 80,
+            "Hp": 740,
+            "Atk": 317,
+            "Def": 264
+        },
+        {
+            "owner": "",
+            "classkey": "Void",
+            "name": "Void",
+            "Path": "Nihility",
+            "rank": 1,
+            "level": 80,
+            "Hp": 846,
+            "Atk": 317,
+            "Def": 264
+        },
+        {
+            "owner": "",
+            "classkey": "Loop",
+            "name": "Loop",
+            "Path": "Nihility",
+            "rank": 1,
+            "level": 80,
+            "Hp": 846,
+            "Atk": 317,
+            "Def": 264
+        },
+        {
+            "owner": "",
+            "classkey": "HiddenShadow",
+            "name": "Hidden Shadow",
+            "Path": "Nihility",
+            "rank": 1,
+            "level": 80,
+            "Hp": 846,
+            "Atk": 317,
+            "Def": 264
+        },
+        {
+            "owner": "",
+            "classkey": "Defense",
+            "name": "Defense",
+            "Path": "Preservation",
+            "rank": 1,
+            "level": 80,
+            "Hp": 952,
+            "Atk": 264,
+            "Def": 330
+        },
+        {
+            "owner": "",
+            "classkey": "Pioneering",
+            "name": "Pioneering",
+            "Path": "Preservation",
+            "rank": 1,
+            "level": 80,
+            "Hp": 952,
+            "Atk": 264,
+            "Def": 330
         }
     ]
 }

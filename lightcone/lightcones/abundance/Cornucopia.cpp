@@ -16,7 +16,7 @@ float Cornucopia::getHealingBoost() const
     return table[rank - 1];
 }
 
-void Cornucopia::onUltimate(Character* character, BattleContext& ctx)
+void Cornucopia::onUltimate(Character* character, BattleContext& ctx, std::vector<Enemy*>&)
 {
     BuffEntry buff;
     buff.sourceId = this->id;

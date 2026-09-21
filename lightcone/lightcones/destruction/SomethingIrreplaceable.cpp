@@ -64,7 +64,7 @@ void SomethingIrreplaceable::onEquip(Character* character){
     character->status.AtkBoost += AttackBoost;
 }
 
-void SomethingIrreplaceable::onTurnStart(Character* character, BattleContext& ctx){
+void SomethingIrreplaceable::onTurnStart(Character* character, BattleContext& ctx, std::vector<Enemy*>&){
     if(buffOn){
         buffOn = false;
     }
@@ -76,7 +76,7 @@ void SomethingIrreplaceable::onKill(Character* character, BattleContext& ctx){
     Status_ClampHp(&(character->status));
     
 };
-void SomethingIrreplaceable::onHit(Character* character, BattleContext& ctx){
+void SomethingIrreplaceable::onHit(Character* character, BattleContext& ctx, Enemy*){
     applyAttackBoostBuff(character, ctx);
     character->status.CurrentHp += character->status.Atk * HpHeal;
     Status_ClampHp(&(character->status));

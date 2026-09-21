@@ -240,7 +240,12 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
 
     //光円錐の処理
-    if(isSamePath) lightCone->onBasicAttack(this, ctx);
+    if(isSamePath)
+    {
+        lightCone->onAttack(this, ctx, targetEnemies);
+        lightCone->onBasicAttack(this, ctx, targetEnemies);
+        lightCone->onInspectEnemy(this, ctx, &target);
+    }
     //キャラの処理
 
     //EPの追加
@@ -327,21 +332,28 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
        
     //光円錐の処理
+    if(isSamePath)
+    {
+            lightCone->onInspectEnemyEnd(this, ctx, &target);
+            lightCone->onAttackEnd(this, ctx, targetEnemies);
+            lightCone->onBasicAttackEnd(this, ctx, targetEnemies);
+            if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx, &target);
+            if(!target.isAlive()) lightCone->onWarmerKill(this, ctx);
+    }
+
     for(int i = 0; i < party.size(); i++)
     {
         if(party[i]->isSamePath)
         {
-            if(target.isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx);
+            if(target.isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, &target);
             if(!target.isAlive())                   party[i]->lightCone->onKill(party[i], ctx);
             
         }
     }
-    //このキャラの光円錐の処理
-    if(isSamePath) lightCone->onBasicAttack(this, ctx);
 
     //キャラの処理
     //この先固定の処理
-checkTargetableForEnemies(targetEnemies, ctx);
+    checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //弱点撃破していたらfirstToughnessをリセット
@@ -360,12 +372,20 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
-    float skillTrajectry = 0.0f;  
+    float skillTrajectry = 0.0f;
+    for(auto e : enemies)  
+    {
+        targetEnemies.push_back(e);
+    }
 
     //遺物の処理
 
     //光円錐の処理
-    if(isSamePath) lightCone->onSkill(this, ctx);
+    if(isSamePath) 
+    {
+        lightCone->onSkill(this, ctx, targetEnemies);
+        lightCone->onAttack(this, ctx, targetEnemies);
+    }
     //キャラの処理
 
     //EPの追加
@@ -376,7 +396,8 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
 
     for(auto e : enemies)
     {
-        targetEnemies.push_back(e);
+        if(isSamePath) lightCone->onInspectEnemy(this, ctx, e);
+
         float dmg_personal = 0.0f;
         //敵が攻撃可能でないとき
         if(!e->isTargetable())
@@ -398,11 +419,11 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
             );
             //ダメージを与える
             e->takeDamage(static_cast<int>(dmg_personal), this, "skill_total", ctx);
+            if(isSamePath) lightCone->onInspectEnemyEnd(this, ctx, e);
         }
         //敵が攻撃可能なとき
         else
         {
-             
             skillTrajectry = SkillTrajectoryTable() * 0.25f;
             //SkillHitCount回攻撃する  
             for(int i = 0; i < SkillHitCount; i++)
@@ -497,8 +518,6 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
                         "CtoE",
                         "skill"
                     );
-
-                    
                 }
                 
                 //MARKを削除する
@@ -540,7 +559,8 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
         //光円錐の処理
         if(isSamePath)
         {
-            if(e->isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx);
+            lightCone->onInspectEnemyEnd(this, ctx, e);
+            if(e->isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx, e);
             if(!e->isAlive()) lightCone->onWarmerKill(this, ctx);
         }
 
@@ -548,7 +568,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
         {
             if(party[i]->isSamePath)
             {
-                if(e->isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx); // 靭性破壊時の処理
+                if(e->isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, e); // 靭性破壊時の処理
                 if(!e->isAlive())                   party[i]->lightCone->onKill(party[i], ctx);      // 敵撃破時の処理
             }
         }
@@ -562,10 +582,14 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
     //すべての敵の攻撃が終了した
     //遺物の処理
     //光円錐の処理
-    if(isSamePath) lightCone->onSkillEnd(this, ctx);
+    if(isSamePath) 
+    {
+        lightCone->onSkillEnd(this, ctx, targetEnemies);
+        lightCone->onAttackEnd(this, ctx, targetEnemies);
+    }
     //キャラの処理
     //この先固定の処理
-checkTargetableForEnemies(targetEnemies, ctx);
+    checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
 }
@@ -577,7 +601,7 @@ void Clara::useUltimate(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
     
     //光円錐の処理
-    if(isSamePath) lightCone->onUltimate(this, ctx);
+    if(isSamePath) lightCone->onUltimate(this, ctx, targetEnemies);
     //キャラの処理
 
     //EPの消費と追加
@@ -655,7 +679,11 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
     // 遺物の処理
 
     // 光円錐の処理
-
+    if(isSamePath) 
+    {
+        lightCone->onAttack(this, ctx, targetEnemies);
+        lightCone->onInspectEnemy(this, ctx, e);
+    }
     // キャラの処理
     
     // EPの追加
@@ -666,8 +694,8 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
 
 
     // 敵が攻撃可能でないとき
-    if(e->isTargetable() == false)
-    {
+    if(!e->isTargetable())
+    {   
         // ログに記録
         BattleLog::addDamage
         (
@@ -747,7 +775,9 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
     // 光円錐の処理
     if(isSamePath)
     {
-        if(e->isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx);
+        lightCone->onInspectEnemyEnd(this, ctx, e);
+        lightCone->onAttackEnd(this, ctx, targetEnemies);
+        if(e->isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx, e);
         if(!e->isAlive()) lightCone->onWarmerKill(this, ctx);
     }
 
@@ -755,7 +785,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
     {
         if(party[i]->isSamePath)
         {
-            if(e->isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx);  // 靭性破壊時の処理
+            if(e->isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, e);  // 靭性破壊時の処理
             if(!e->isAlive())                   party[i]->lightCone->onKill(party[i], ctx);      // 敵撃破時の処理
         }
     }
@@ -780,10 +810,22 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
     float counterTrajectory = 0.0f;
     targetEnemies.push_back(e);
 
+    //隣接する敵を取得する
+    int targetIndex = ctx.getEnemyIndex(e);
+    std::vector<Enemy*>& adjacentEnemies = ctx.getAdjacentTargets(e, ctx, targetIndex);
+    for(auto adjEnemy : adjacentEnemies)
+    {
+        targetEnemies.push_back(adjEnemy);
+    }
+
     // 遺物の処理
 
     // 光円錐の処理
-
+    if(isSamePath) 
+    {
+        lightCone->onAttack(this, ctx, targetEnemies);
+        lightCone->onInspectEnemy(this, ctx, e);
+    }
     //キャラの処理
     if(buff.stack <= 0) // 反撃スタックが0の場合
     {
@@ -881,15 +923,16 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
         //光円錐の処理
         if(isSamePath)
         {
-            if(e->isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx);
-            if(!e->isAlive()) lightCone->onWarmerKill(this, ctx);
+            lightCone->onInspectEnemyEnd(this, ctx, e);
+            if(e->isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx, e);
+            if(!e->isAlive()) lightCone->onWarmerKill(this, ctx); 
         }
 
         for(int i = 0; i < party.size(); i++)
         {
             if(party[i]->isSamePath)
             {
-                if(e->isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx);  // 靭性破壊時の処理
+                if(e->isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, e);  // 靭性破壊時の処理
                 if(!e->isAlive())                   party[i]->lightCone->onKill(party[i], ctx);      // 敵撃破時の処理
             }
         }
@@ -900,14 +943,13 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
             e->resetFirstToughness();
         }
 
-        int targetIndex = ctx.getEnemyIndex(e);
-        //隣接する敵を取得する
-        std::vector<Enemy*>& adjacentEnemies = ctx.getAdjacentTargets(e, ctx, targetIndex);
+  
 
         //隣接する敵へのダメージ処理1
         for(auto adjacentEnemy : adjacentEnemies)
         {   
-            targetEnemies.push_back(adjacentEnemy);
+            if(isSamePath) lightCone->onInspectEnemy(this, ctx, adjacentEnemy);
+
             float dmg_personal = 0.0f;
             // 敵が攻撃可能でないとき
             if(!adjacentEnemy->isTargetable())
@@ -1005,7 +1047,8 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
             //光円錐の処理
             if(isSamePath)
             {
-                if(adjacentEnemy->isToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx);
+                lightCone->onInspectEnemyEnd(this, ctx, adjacentEnemy);
+                if(adjacentEnemy->isToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx, adjacentEnemy);
                 if(!adjacentEnemy->isAlive()) lightCone->onWarmerKill(this, ctx);
             }
 
@@ -1013,7 +1056,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
             {
                 if(party[i]->isSamePath)
                 {
-                    if(adjacentEnemy->isToughnessBreak())   party[i]->lightCone->onBreakEff(party[i], ctx);  // 靭性破壊時の処理
+                    if(adjacentEnemy->isToughnessBreak())   party[i]->lightCone->onBreakEff(party[i], ctx, adjacentEnemy);  // 靭性破壊時の処理
                     if(!adjacentEnemy->isAlive())           party[i]->lightCone->onKill(party[i], ctx);      // 敵撃破時の処理
                 }
             }
@@ -1031,9 +1074,12 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
     //すべての隣接する敵の攻撃が終了した
     //遺物の処理
     //光円錐の処理
+    if(isSamePath) 
+    {
+        lightCone->onAttackEnd(this, ctx, targetEnemies);
+    }
     //キャラの処理
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
-
 }
 
 void Clara::useSkillToCharacter(Character& target, BattleContext& ctx, int select)

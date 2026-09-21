@@ -355,8 +355,8 @@ static int advanceUntilPlayerTurn(){
         c->onTurnStartToCheckBuffs(ctx);
         c->onAlive(ctx);
         c->onTurnStart(ctx);
-        if(c->lightCone == nullptr) continue;          // ← ガード追加
-        c->lightCone->onTurnStart(c, ctx);
+        if(!c->isSamePath) continue;          // ← ガード追加
+        c->lightCone->onTurnStart(c, ctx, c->targetEnemies);
         
         status_CalcAgain(true);//ステータス再計算
     }
@@ -372,8 +372,9 @@ static int advanceUntilPlayerTurn(){
 
         if(next->isCharacter){
             Character* c = (Character*)next->unit;
-            //仮想関数
+
             c->onMyTurnStart(ctx);
+            if(c->isSamePath) c->lightCone->onMyTurnStart(c, ctx, c->targetEnemies);
             //バフ・デバフ
             if(!c->isAdditionalTurn){
                 c->tickDebuffs(ctx);
@@ -450,6 +451,7 @@ int doBasicAttack(int charIndex, int enemyIndex)
         member->onTurnEnd(targetEnemies, ctx, enemyIndex);
     }
     c->onMyTurnEnd(ctx);
+    if(c->isSamePath) c->lightCone->onMyTurnStart(c, ctx, c->targetEnemies);
     sim.removeDeadEnemy(ctx);
 
     // 再行動処理
@@ -515,6 +517,8 @@ int doSkill(int charIndex, int enemyIndex)
         member->onTurnEnd(targetEnemies, ctx, enemyIndex);
     }
     c->onMyTurnEnd(ctx);
+    if(c->isSamePath) c->lightCone->onMyTurnEnd(c, ctx, c->targetEnemies);
+
     sim.removeDeadEnemy(ctx);
 
     //printf("[Skill後]check3\n");
@@ -567,6 +571,9 @@ int doSkillToUs(int charIndex, int targetCharIndex)
     std::vector<Character*> targetCharacters;
 
     sim.ProcessCharacter(c, 'c', targetCharIndex, ctx);
+
+    c->onMyTurnEnd(ctx);
+    if(c->isSamePath) c->lightCone->onMyTurnEnd(c, ctx, c->targetEnemies);
     
     // 再行動処理
     for(int i = 0; i < (int)party.size(); i++){

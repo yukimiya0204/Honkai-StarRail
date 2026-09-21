@@ -43,7 +43,7 @@ void InTheNight::onEquip(Character* character){
     character->status.CritRate += getCritRateBoost();
 }
 
-void InTheNight::onBasicAttack(Character* character, BattleContext& ctx){
+void InTheNight::onBasicAttack(Character* character, BattleContext& ctx, std::vector<Enemy*>&){
     printf("[%s]バフ前通常与ダメージ %.2f\n", character->name.c_str(),character->status.Basic_DMG_Boost);
 
     if(CurrentStacks > 0){
@@ -69,7 +69,7 @@ void InTheNight::onBasicAttack(Character* character, BattleContext& ctx){
     
 }
 
-void InTheNight::onSkill(Character* character, BattleContext& ctx) {
+void InTheNight::onSkill(Character* character, BattleContext& ctx, std::vector<Enemy*>&) {
      printf("[%s]バフ前スキル与ダメージ %.2f", character->name.c_str(),character->status.Skill_DMG_Boost);
     if(CurrentStacks > 0){
         character->status.Basic_DMG_Boost -= basicAttackBoost * CurrentStacks;
@@ -94,7 +94,7 @@ void InTheNight::onSkill(Character* character, BattleContext& ctx) {
 }
 
 
-void InTheNight::onUltimate(Character* character, BattleContext& ctx) {
+void InTheNight::onUltimate(Character* character, BattleContext& ctx, std::vector<Enemy*>&) {
     printf("[%s]バフ前会心ダメージ %.2f", character->name.c_str(),character->status.CritDmg);
     if(character->status.Spd >= 100){
        int NewStacks = (character->status.Spd - 100) / 10;
@@ -112,7 +112,7 @@ void InTheNight::onUltimate(Character* character, BattleContext& ctx) {
     
 }
 
-void InTheNight::onUltimateEnd(Character* character, BattleContext& ctx){
+void InTheNight::onUltimateEnd(Character* character, BattleContext& ctx, std::vector<Enemy*>&){
     if(CurrentStacks > 0){
         character->status.CritDmg -= ultCritDmgBoost * CurrentStacks;
         CurrentStacks = 0;  

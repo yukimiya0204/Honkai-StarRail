@@ -351,6 +351,12 @@ void Enemy::applyBuffEffect(const BuffEntry& buff){
         case DEBUFF_CRIT_RATE_DOWN: status.CritRate -= buff.value; break;
         case DEBUFF_CRIT_DMG_DOWN: status.CritDmg -= buff.value; break;
 
+        //======効果命中・抵抗======
+        case BUFF_EFFECT_HIT_UP: status.EffectHit += buff.value; break;
+        case BUFF_EFFECT_RES_UP: status.EffectRes += buff.value; break;
+        case DEBUFF_EFFECT_HIT_DOWN: status.EffectHit -= buff.value; break;
+        case DEBUFF_EFFECT_RES_DOWN: status.EffectRes -= buff.value; break;
+
         //=====属性与ダメージ=====
         case BUFF_PHYSICAL_DMG_UP: status.Physical_DMG_Boost += buff.value; break;
         case BUFF_FIRE_DMG_UP: status.Fire_DMG_Boost += buff.value; break;
@@ -496,6 +502,13 @@ void Enemy::removeBuffEffect(const BuffEntry& buff){
         case BUFF_CRIT_DMG_UP: status.CritDmg -= buff.value; break;
         case DEBUFF_CRIT_RATE_DOWN: status.CritRate += buff.value; break;
         case DEBUFF_CRIT_DMG_DOWN: status.CritDmg += buff.value; break;
+
+        
+        //======効果命中・抵抗======
+        case BUFF_EFFECT_HIT_UP: status.EffectHit -= buff.value; break;
+        case BUFF_EFFECT_RES_UP: status.EffectRes -= buff.value; break;
+        case DEBUFF_EFFECT_HIT_DOWN: status.EffectHit += buff.value; break;
+        case DEBUFF_EFFECT_RES_DOWN: status.EffectRes += buff.value; break;
 
         //=====属性与ダメージ=====
         case BUFF_PHYSICAL_DMG_UP: status.Physical_DMG_Boost -= buff.value; break;

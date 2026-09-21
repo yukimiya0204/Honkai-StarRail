@@ -275,7 +275,12 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    if(isSamePath) lightCone->onBasicAttack(this, ctx);
+    if(isSamePath)
+    {
+        lightCone->onAttack(this, ctx, targetEnemies);
+        lightCone->onBasicAttack(this, ctx, targetEnemies);
+        lightCone->onInspectEnemy(this, ctx, &target);
+    }
     //キャラの処理
     //EPの追加
     gainEP(20.0f);
@@ -359,7 +364,10 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     if(isSamePath)
     {
-        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx);
+        lightCone->onInspectEnemyEnd(this, ctx, &target);
+        lightCone->onAttackEnd(this, ctx, targetEnemies);
+        lightCone->onBasicAttackEnd(this, ctx, targetEnemies);
+        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx, &target);
         if(!target.isAlive()) lightCone->onWarmerKill(this, ctx);
     }
 
@@ -367,12 +375,11 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     {
         if(party[i]->isSamePath)
         {
-            if(target.isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx);
+            if(target.isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, &target);
             if(!target.isAlive())                   party[i]->lightCone->onKill(party[i], ctx);
             
         }
     }
-    if(isSamePath) lightCone->onBasicAttack(this, ctx);
 
     //キャラの処理
 
@@ -392,7 +399,7 @@ void Bronya::useSkillToCharacter(Character& target, BattleContext& ctx, int sele
 
     //遺物の処理
     //光円錐の処理
-    if(isSamePath) lightCone->onSkill(this, ctx);
+    if(isSamePath) lightCone->onSkill(this, ctx, targetEnemies);
     //キャラの処理
     applySkillDefuseDebuff(target, ctx);
     applySkillActImmediatelyBuff(target, ctx);
@@ -418,7 +425,7 @@ void Bronya::useSkillToCharacter(Character& target, BattleContext& ctx, int sele
 
     //遺物の処理
     //光円錐の処理
-    if(isSamePath) lightCone->onSkillEnd(this, ctx);
+    if(isSamePath) lightCone->onSkillEnd(this, ctx, targetEnemies);
     //キャラの処理
 
 }
@@ -429,7 +436,7 @@ void Bronya::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
 
     //遺物の処理
     //光円錐の処理
-    if(isSamePath) lightCone->onUltimate(this, ctx);
+    if(isSamePath) lightCone->onUltimate(this, ctx, targetEnemies);
     //キャラの処理
     for(int i = 0; i < party.size(); i++)
     {
@@ -460,7 +467,7 @@ void Bronya::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
 
     //遺物の処理
     //光円錐の処理
-    if(isSamePath) lightCone->onUltimateEnd(this, ctx);
+    if(isSamePath) lightCone->onUltimateEnd(this, ctx, targetEnemies);
     //キャラの処理
 
 }

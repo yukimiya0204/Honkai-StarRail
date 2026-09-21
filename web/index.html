@@ -740,13 +740,52 @@ const CHARACTER_ACTION_OPTIONS = {
 
 const DEFAULT_ACTION_OPTIONS = ["basic", "skill"];
 const LIGHTCONE_IMAGES = {
-    InTheNight: "images/lightconeimages/in_the_night.png",
-    NightOnTheMilkyWay: "images/lightconeimages/night_on_the_milky_way.png",
-    SomethingIrreplaceable: "images/lightconeimages/something_irreplaceable.png"
-    
-    
-
+    // Folder structure: web/images/lightconeimages/<path>/<file>.png
+    abundance: {
+        Amber: "images/lightconeimages/abundance/amber.png",
+        FineFruit: "images/lightconeimages/abundance/fine_fruit.png",
+        Multiplication: "images/lightconeimages/abundance/multiplication.png"
+    },
+    destruction: {
+        CollapsingSky: "images/lightconeimages/destruction/collapsing_sky.png",
+        MutualDemise: "images/lightconeimages/destruction/mutual_demise.png",
+        ShatteredHome: "images/lightconeimages/destruction/shattered_home.png",
+        SomethingIrreplaceable: "images/lightconeimages/destruction/something_irreplaceable.png"
+    },
+    erudition: {
+        DataBank: "images/lightconeimages/erudition/data_bank.png",
+        Passkey: "images/lightconeimages/erudition/passkey.png",
+        Sagacity: "images/lightconeimages/erudition/sagacity.png",
+        NightOnTheMilkyWay: "images/lightconeimages/erudition/night_on_the_milky_way.png"
+    },
+    harmony: {
+        Chorus: "images/lightconeimages/harmony/chorus.png",
+        Mediation: "images/lightconeimages/harmony/mediation.png",
+        MeshingCogs: "images/lightconeimages/harmony/meshing_cogs.png"
+    },
+    hunt: {
+        Adversarial: "images/lightconeimages/hunt/adversarial.png",
+        Arrows: "images/lightconeimages/hunt/arrows.png",
+        DartingArrow: "images/lightconeimages/hunt/darting_arrow.png",
+        InTheNight: "images/lightconeimages/hunt/in_the_night.png"
+    },
+    nihility: {
+        Void: "images/lightconeimages/nihility/void.png",
+        Loop: "images/lightconeimages/nihility/loop.png",
+        HiddenShadow: "images/lightconeimages/nihility/hidden_shadow.png"
+    },
+    preservation: {
+        Defense: "images/lightconeimages/preservation/defense.png",
+        Pioneering: "images/lightconeimages/preservation/pioneering.png"
+    }
 };
+
+function getLightconeImagePath(classkey) {
+    for (const pathImages of Object.values(LIGHTCONE_IMAGES)) {
+        if (pathImages[classkey]) return pathImages[classkey];
+    }
+    return "";
+}
 
 const CHARACTER_CARD_BG_OPACITY = 0.9;
 const ENEMY_CARD_BG_OPACITY = 0.9;
@@ -871,7 +910,7 @@ function renderLightconeSlots() {
         const title = charName ? charName : "空き";
 
         if (lightcone) {
-            const imagePath = (lightcone.classkey && LIGHTCONE_IMAGES[lightcone.classkey]) || (lightcone.owner && CHARACTER_IMAGES[lightcone.owner]);
+            const imagePath = (lightcone.classkey && getLightconeImagePath(lightcone.classkey)) || (lightcone.owner && CHARACTER_IMAGES[lightcone.owner]);
             if (imagePath) {
                 card.classList.add("character-card");
                 card.style.setProperty("--card-bg", `url('${imagePath}')`);
@@ -1021,7 +1060,7 @@ function renderAvailableLightcones() {
     LIGHTCONES.forEach(lc => {
         const card = document.createElement("div");
         card.className = "card";
-        const imagePath = (lc.classkey && LIGHTCONE_IMAGES[lc.classkey]) || (lc.owner && CHARACTER_IMAGES[lc.owner]);
+        const imagePath = (lc.classkey && getLightconeImagePath(lc.classkey)) || (lc.owner && CHARACTER_IMAGES[lc.owner]);
         if (imagePath) {
             card.classList.add("character-card");
             card.style.setProperty("--card-bg", `url('${imagePath}')`);

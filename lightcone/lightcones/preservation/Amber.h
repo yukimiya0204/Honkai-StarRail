@@ -7,7 +7,7 @@ public:
     Amber(int rank);
 
     void onEquip(Character* character) override;
-    void onTurnStart(Character* character, BattleContext& ctx) override;
+    void onTurnStart(Character* character, BattleContext& ctx, std::vector<Enemy*>& targetEnemies) override;
 
 private:
     float getDefBoost() const;

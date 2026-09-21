@@ -265,7 +265,12 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
     
     //光円錐の処理
-    if(isSamePath) lightCone->onBasicAttack(this, ctx);
+    if(isSamePath)
+    {
+        lightCone->onAttack(this, ctx, targetEnemies);
+        lightCone->onBasicAttack(this, ctx, targetEnemies);
+        lightCone->onInspectEnemy(this, ctx, &target);
+    }
     //キャラの処理
     if(canFollowUp && !isAdditionalTurn) 
     {
@@ -379,18 +384,20 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     if(isSamePath)
     {
-        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx);
+        lightCone->onInspectEnemyEnd(this, ctx, &target);
+        lightCone->onAttackEnd(this, ctx, targetEnemies);
+        lightCone->onBasicAttackEnd(this, ctx, targetEnemies);
+        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx, &target);
         if(!target.isAlive()) lightCone->onWarmerKill(this, ctx);
     }
     for(int i = 0; i < party.size(); i++)
     {
         if(party[i]->isSamePath)
         {
-            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx);
+            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx, &target);
             if(!target.isAlive())                       party[i]->lightCone->onKill(party[i], ctx);
         }
     }
-    if(isSamePath) lightCone->onBasicAttackEnd(this, ctx);
 
     //キャラの処理
     
@@ -434,7 +441,12 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
     
     //遺物の処理
     //光円錐の処理
-    if(isSamePath) lightCone->onSkill(this, ctx);
+    if(isSamePath) 
+    {
+        lightCone->onInspectEnemy(this, ctx, &target);
+        lightCone->onSkill(this, ctx, targetEnemies);
+        lightCone->onAttack(this, ctx, targetEnemies);
+    }
     //キャラの処理
     if(canFollowUp && !isAdditionalTurn) 
     {
@@ -550,27 +562,29 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     if(isSamePath)
     {
-        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx);
+        lightCone->onInspectEnemyEnd(this, ctx, &target);
+        lightCone->onAttackEnd(this, ctx, targetEnemies);
+        lightCone->onSkillEnd(this, ctx, targetEnemies);
+        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx, &target);
         if(!target.isAlive()) lightCone->onWarmerKill(this, ctx);
     }
     for(int i = 0; i < party.size(); i++)
     {
         if(party[i]->isSamePath)
         {
-            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx);
+            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx, &target);
             if(!target.isAlive())                       party[i]->lightCone->onKill(party[i], ctx);
         }
     }
-    if(isSamePath) lightCone->onSkillEnd(this, ctx);
 
     //キャラの処理  
     //この先固定の処理
-checkTargetableForEnemies(targetEnemies, ctx);
+    checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     if(!target.isAlive())
     {  
         WhenKillEnemyBuff();
-        if(path == lightCone->path)
+        if(isSamePath)
         {
             lightCone->onKill(this, ctx);  
         }
@@ -689,7 +703,12 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    if(path == lightCone->path) lightCone->onSkill(this, ctx);
+    if(isSamePath) 
+    {
+        lightCone->onInspectEnemy(this, ctx, &target);
+        lightCone->onAttack(this, ctx, targetEnemies);
+        lightCone->onSkill(this, ctx, targetEnemies);
+    }
     //キャラの処理
     if(!canFollowUp) {printf("[useSkillByAttackMin] return"); return;}
     addSpeedBoostBySkill();
@@ -804,20 +823,22 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     if(isSamePath)
     {
-        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx);
+        lightCone->onInspectEnemyEnd(this, ctx, &target);
+        lightCone->onAttackEnd(this, ctx, targetEnemies);
+        lightCone->onSkillEnd(this, ctx, targetEnemies);
+        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx, &target);
         if(!target.isAlive()) lightCone->onWarmerKill(this, ctx);
     }
     for(int i = 0; i < party.size(); i++)
     {
         if(party[i]->isSamePath)
         {
-            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx);
+            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx, &target);
             if(!target.isAlive())                       party[i]->lightCone->onKill(party[i], ctx);
 
            
         }
     }
-    if(isSamePath) lightCone->onSkillEnd(this, ctx);
 
     //キャラの処理
     checkTargetableForEnemies(targetEnemies, ctx);
@@ -853,7 +874,12 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    if(path == lightCone->path) lightCone->onSkill(this, ctx);
+    if(isSamePath) 
+    {
+        lightCone->onInspectEnemy(this, ctx, &target);
+        lightCone->onAttack(this, ctx, targetEnemies);
+        lightCone->onSkill(this, ctx, targetEnemies);
+    }
     //キャラの処理
     if(!canFollowUp) {printf("[useSkillByAttackZero] return"); return;}
     addSpeedBoostBySkill();
@@ -971,22 +997,24 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     if(isSamePath)
     {
-        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx);
+        lightCone->onInspectEnemyEnd(this, ctx, &target);
+        lightCone->onAttackEnd(this, ctx, targetEnemies);
+        lightCone->onSkillEnd(this, ctx, targetEnemies);
+        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx, &target);
         if(!target.isAlive()) lightCone->onWarmerKill(this, ctx);
     }
     for(int i = 0; i < party.size(); i++)
     {
         if(party[i]->isSamePath)
         {
-            if(target.isFirstToughnessBreak())               party[i]->lightCone->onBreakEff(party[i], ctx);
+            if(target.isFirstToughnessBreak())               party[i]->lightCone->onBreakEff(party[i], ctx, &target);
             if(!target.isAlive())                       party[i]->lightCone->onKill(party[i], ctx);
         }
     }
-    if(isSamePath) lightCone->onSkillEnd(this, ctx);
 
     //キャラの処理
     //この先固定の処理
-checkTargetableForEnemies(targetEnemies, ctx);
+    checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     if(!target.isAlive())
     {
@@ -1018,7 +1046,12 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
     targetEnemies.push_back(&target);
     //遺物の処理
     //光円錐の処理
-    if(isSamePath) lightCone->onUltimate(this, ctx);
+    if(isSamePath) 
+    {
+        lightCone->onInspectEnemy(this, ctx, &target);
+        lightCone->onAttack(this, ctx, targetEnemies);
+        lightCone->onUltimate(this, ctx, targetEnemies);
+    }
     //キャラの処理
     //-----確定で増幅状態になる------
     zouhuku = true;
@@ -1115,19 +1148,20 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     if(isSamePath)
     {
-        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx);
+        lightCone->onInspectEnemyEnd(this, ctx, &target);
+        lightCone->onAttackEnd(this, ctx, targetEnemies);
+        lightCone->onUltimateEnd(this, ctx, targetEnemies);
+        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx, &target);
         if(!target.isAlive()) lightCone->onWarmerKill(this, ctx);
     }
     for(int i = 0; i < party.size(); i++)
     {
         if(party[i]->isSamePath)
         {
-            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx);
+            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx, &target);
             if(!target.isAlive())                       party[i]->lightCone->onKill(party[i], ctx);
-           
         }
     }
-    if(isSamePath) lightCone->onUltimateEnd(this, ctx);
 
     //キャラの処理
     //この先固定の処理
