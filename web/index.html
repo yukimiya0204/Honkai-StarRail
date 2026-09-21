@@ -743,6 +743,7 @@ const LIGHTCONE_IMAGES = {
     // Folder structure: web/images/lightconeimages/<path>/<file>.png
     abundance: {
         Amber: "images/lightconeimages/abundance/amber.png",
+        Cornucopia: "images/lightconeimages/abundance/cornucopia.png",
         FineFruit: "images/lightconeimages/abundance/fine_fruit.png",
         Multiplication: "images/lightconeimages/abundance/multiplication.png"
     },
@@ -780,7 +781,11 @@ const LIGHTCONE_IMAGES = {
     }
 };
 
-function getLightconeImagePath(classkey) {
+function getLightconeImagePath(classkey, path) {
+    const normalizedPath = (path || "").toLowerCase();
+    if (normalizedPath && LIGHTCONE_IMAGES[normalizedPath]?.[classkey]) {
+        return LIGHTCONE_IMAGES[normalizedPath][classkey];
+    }
     for (const pathImages of Object.values(LIGHTCONE_IMAGES)) {
         if (pathImages[classkey]) return pathImages[classkey];
     }
@@ -809,6 +814,7 @@ async function loadLightcones() {
                 owner: item.owner || "",
                 name: item.name || "",
                 classkey: item.classkey || "",
+                path: item.Path || "",
                 rank: item.rank || 1,
                 level: item.level || 80
             });
@@ -910,7 +916,7 @@ function renderLightconeSlots() {
         const title = charName ? charName : "空き";
 
         if (lightcone) {
-            const imagePath = (lightcone.classkey && getLightconeImagePath(lightcone.classkey)) || (lightcone.owner && CHARACTER_IMAGES[lightcone.owner]);
+            const imagePath = (lightcone.classkey && getLightconeImagePath(lightcone.classkey, lightcone.path)) || (lightcone.owner && CHARACTER_IMAGES[lightcone.owner]);
             if (imagePath) {
                 card.classList.add("character-card");
                 card.style.setProperty("--card-bg", `url('${imagePath}')`);
@@ -1060,7 +1066,7 @@ function renderAvailableLightcones() {
     LIGHTCONES.forEach(lc => {
         const card = document.createElement("div");
         card.className = "card";
-        const imagePath = (lc.classkey && getLightconeImagePath(lc.classkey)) || (lc.owner && CHARACTER_IMAGES[lc.owner]);
+        const imagePath = (lc.classkey && getLightconeImagePath(lc.classkey, lc.path)) || (lc.owner && CHARACTER_IMAGES[lc.owner]);
         if (imagePath) {
             card.classList.add("character-card");
             card.style.setProperty("--card-bg", `url('${imagePath}')`);
