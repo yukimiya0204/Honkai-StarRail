@@ -9,7 +9,6 @@ public:
     void onEquip(Character* character) override;
     void onMyTurnStart(Character* character, BattleContext& ctx) override;
 private:
-    float getHealRate() const;
     float getDmgBoost() const;
     bool available;
     float healRate;

@@ -5,7 +5,6 @@
 class CarveTheMoonWeaveTheClouds : public LightCone {
 public:
     CarveTheMoonWeaveTheClouds(int rank);
-    void onBattleStart(Character* character, BattleContext& ctx) override;
     void onMyTurnStart(Character* character, BattleContext& ctx) override;
     void onWarmerDeath(Character* character, BattleContext& ctx, Enemy* enemy) override;
 private:

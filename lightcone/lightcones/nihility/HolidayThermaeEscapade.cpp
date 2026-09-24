@@ -70,7 +70,7 @@ void HolidayThermaeEscapade::onInspectEnemy(Character* character, BattleContext&
         enemy->status.EffectRes,
         0.0f
     );
-    if( RandomGen::getRandomFloat() <= rate)
+    if(RandomGen::getRandomFloat() <= rate)
     {
         applyDebuff(character, ctx, enemy);
     }
