@@ -8,7 +8,7 @@ public:
    
 
     void onTurnStart(Character* character, BattleContext& ctx) override;
-    void onBreakEff(Character* character, BattleContext& ctx, Enemy* enemy) override;
+    void onWarmerBreakEff(Character* character, BattleContext& ctx, Enemy* enemy) override;
     void DebugPrintBefore(Character* character) override;
     void DebugPrintAfter(Character* character) override;
 private:

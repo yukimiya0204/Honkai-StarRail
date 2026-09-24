@@ -30,7 +30,7 @@ float NightOnTheMilkyWay::getDmgBoost() const {
     return table[rank - 1];
 }
 
-void NightOnTheMilkyWay::onTurnStart(Character* character, BattleContext& ctx, std::vector<Enemy*>&){
+void NightOnTheMilkyWay::onTurnStart(Character* character, BattleContext& ctx){
     std::vector<Enemy*>& enemies = ctx.getEnemies();
 
     DebugPrintBefore(character);  
@@ -54,7 +54,7 @@ void NightOnTheMilkyWay::onTurnStart(Character* character, BattleContext& ctx, s
 
 }
 
-void NightOnTheMilkyWay::onBreakEff(Character* character, BattleContext& ctx, Enemy*){
+void NightOnTheMilkyWay::onWarmerBreakEff(Character* character, BattleContext& ctx, Enemy*){
 
             printf("[onBreakEff] buff前\n");
 
