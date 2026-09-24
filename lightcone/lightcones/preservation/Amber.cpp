@@ -82,7 +82,7 @@ void Amber::updateLowHpBoost(Character* character)
     lowHpBoostActive = lowHp;
 }
 
-void Amber::onTurnStart(Character* character, BattleContext& ctx, std::vector<Enemy*>&)
+void Amber::onTurnStart(Character* character, BattleContext& ctx)
 {
     updateLowHpBoost(character);
 }

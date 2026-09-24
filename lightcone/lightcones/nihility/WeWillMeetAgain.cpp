@@ -154,6 +154,8 @@ std::vector<float*> WeWillMeetAgain::elementStatus(Character* character, Enemy* 
             statusList.push_back(&character->status.Quantum_RES_PEN);
             statusList.push_back(&character->status.Quantum_DMG_Taken);
             break;
+        default:
+            break;
     }
     return statusList;
 }
