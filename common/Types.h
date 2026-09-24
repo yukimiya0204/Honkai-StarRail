@@ -29,6 +29,7 @@ typedef float       AVValue;            //行動値
 #define DEBUFF_FROZEN_BASE 1.0f
 #define DEBUFF_SHOCK_BASE 2.0f
 #define DEBUFF_WINDSHEAR_BASE 1.0f
+#define DEBUFF_WINDSHEAR_MAX_STACK 5
 #define DEBUFF_ENTANGLEMENT_MAX_STACK 5
 #define DEBUFF_ENTANGLEMENT_BASE 0.6f
 #define DEBUFF_ENTANGLEMENT_MAX_STACK 5
@@ -121,6 +122,38 @@ typedef enum{
     DEBUFF_EFFECT_RES_DOWN,
 //==========================
 
+//=====治癒量=====
+    //--- BUFF ---
+    BUFF_HEALING_RATE_UP,
+
+    //--- DEBUFF ---
+    DEBUFF_HEALING_RATE_DOWN,
+//==================
+
+//=====シールド強化=====
+    //--- BUFF ---
+    BUFF_SHIELD_BOOST_UP,
+
+    //--- DEBUFF ---
+    DEBUFF_SHIELD_BOOST_DOWN,
+//==================
+
+//=====EP回復効率=====
+    //--- BUFF ---
+    BUFF_ENERGY_REGENE_UP,
+
+    //--- DEBUFF ---
+    DEBUFF_ENERGY_REGENE_DOWN,
+//==================
+
+//=====撃破特効=====
+    //--- BUFF ---
+    BUFF_BREAK_EFFECT_UP,
+
+    //--- DEBUFF ---
+    DEBUFF_BREAK_EFFECT_DOWN,
+//==================
+
 //=====属性与ダメージ=====
     //--- BUFF ---
     BUFF_PHYSICAL_DMG_UP,
@@ -148,12 +181,18 @@ typedef enum{
     BUFF_BASIC_DMG_UP,    
     BUFF_SKILL_DMG_UP,    
     BUFF_ULT_DMG_UP,
+    BUFF_FOLLOW_DMG_UP,
+    BUFF_DOT_DMG_UP,
+    BUFF_ADDITIONAL_DMG_UP,
     BUFF_DMG_ALL_UP,
 
     //--- DEBUFF ---
     DEBUFF_BASIC_DMG_DOWN,    
     DEBUFF_SKILL_DMG_DOWN,    
     DEBUFF_ULT_DMG_DOWN,
+    DEBUFF_FOLLOW_DMG_DOWN,
+    DEBUFF_DOT_DMG_DOWN,
+    DEBUFF_ADDITIONAL_DMG_DOWN,
     DEBUFF_DMG_ALL_DOWN,
 //=========================
 
@@ -191,6 +230,7 @@ typedef enum{
     BUFF_WIND_RES_PEN_UP,
     BUFF_QUANTUM_RES_PEN_UP,
     BUFF_IMAGINARY_RES_PEN_UP,
+    BUFF_ELEMENT_RES_ALL_UP,
 
     //--- DEBUFF ---
     DEBUFF_PHYSICAL_RES_PEN_DOWN,
@@ -200,6 +240,7 @@ typedef enum{
     DEBUFF_WIND_RES_PEN_DOWN,
     DEBUFF_QUANTUM_RES_PEN_DOWN,
     DEBUFF_IMAGINARY_RES_PEN_DOWN,
+    DEBUFF_ELEMENT_RES_ALL_DOWN,
 //================================
 
 //=====属性被ダメージ=====
@@ -229,6 +270,7 @@ typedef enum{
     BUFF_FOLLOW_DMG_TAKEN_UP,
     BUFF_DOT_DMG_TAKEN_UP,
     BUFF_ADDITIONAL_DMG_TAKEN_UP,
+    BUFF_DMG_TAKEN_ALL_UP,
 
     //--- DEBUFF ---
     DEBUFF_BASIC_DMG_TAKEN_DOWN,
@@ -237,6 +279,8 @@ typedef enum{
     DEBUFF_FOLLOW_DMG_TAKEN_DOWN,
     DEBUFF_DOT_DMG_TAKEN_DOWN,
     DEBUFF_ADDITIONAL_DMG_TAKEN_DOWN,
+    DEBUFF_DMG_TAKEN_ALL_DOWN,
+    DEBUFF_DMG_TAKEN_ALL_DOWN,
 
 //====ダメージ減少====
     //--- BUFF ---

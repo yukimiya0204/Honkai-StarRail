@@ -359,6 +359,8 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     float basicTrajectry = 0.0f;
+    bool isCrit = false;
+    isCritOnAttack = false;
     targetEnemies.push_back(&target);
 
     //遺物の処理
@@ -411,11 +413,12 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             }
             // 乱数生成の初期化
             float roll = RandomGen::getRandomFloat();
-            bool isCrit = false;
+            isCrit = false;
 
             if(roll < status.CritRate)
             {
                 isCrit = true;    
+                if(isCritOnAttack == false) isCritOnAttack = true;
             }
             //ダメージ計算
             dmg = d.Damage_calc
@@ -449,6 +452,10 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
                 "CtoE",
                 "basic"
             );
+            if(isSamePath && isCrit)
+            {
+                lightCone->onWarmerCriticalHit(this, ctx, &target);
+            }
         }
         //靭性削り
         if(!target.isToughnessBreak())
@@ -489,8 +496,9 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     {
         if(party[i]->isSamePath)
         {
-            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx, &target);
+            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies);
             if(!target.isAlive())                       party[i]->lightCone->onKill(party[i], ctx);
+            if(isCritOnAttack)                          party[i]->lightCone->onCriticalHit(party[i], ctx);
         }
     }
 

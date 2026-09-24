@@ -19,6 +19,7 @@ public:
     bool        isSamePath;
     bool        isCharacter;
     bool        isTurnSkip;
+    bool        isCritOnAttack;
     Status      status;
     Math        math;
 
@@ -67,6 +68,7 @@ public:
     void applyEntanglementActionPointDebuff(BattleContext& ctx, Enemy& enemy);
     void applyImprisonmentDebuff(BattleContext& ctx, Enemy& enemy);
     void applyImprisonmentActionPointDebuff(BattleContext& ctx, Enemy& enemy);
+    int countDebuffs(BattleContext& ctx) const;
 
     bool isFrozen()      const;
     bool isImprisoned()  const;
@@ -77,6 +79,7 @@ public:
     BuffEntry& getBuff(BuffId buffid);
     BuffEntry* searchBuff(BuffId buffid, Enemy* target);
     void removeBuffByBuffId(BuffId buffid);
+    void removeBuffByEnemySourceId(Unit_ID id, Unit_ID enemy_id);
     //バフ・デバフの中身書き換え
     void extendBuffDuration(BuffId buffid, int duration);
     //アグロ値の取得

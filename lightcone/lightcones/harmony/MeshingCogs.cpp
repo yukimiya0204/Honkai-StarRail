@@ -31,7 +31,7 @@ void MeshingCogs::onHit(Character* character, BattleContext& ctx, Enemy*)
     restoredThisTurn = true;
 }
 
-void MeshingCogs::onMyTurnStart(Character* character, BattleContext& ctx, std::vector<Enemy*>&)
+void MeshingCogs::onMyTurnStart(Character* character, BattleContext& ctx)
 {
     restoredThisTurn = false;
 }

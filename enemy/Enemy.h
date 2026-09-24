@@ -84,6 +84,7 @@ public:
     void applyEntanglementActionPointDebuff(BattleContext& ctx, Character& source);
     void applyImprisonmentDebuff(BattleContext& ctx, Character& source);
     void applyImprisonmentActionPointDebuff(BattleContext& ctx, Character& source);
+    int countDebuffs(BattleContext& ctx) const;
     bool isFrozen() const;
     bool isImprisoned() const;
     //====バフ・デバフの有効判定====

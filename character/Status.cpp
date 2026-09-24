@@ -70,6 +70,7 @@ Status Status_init(){
 
     s.Shield = 0.0f;
     s.MaxShield = 0.0f;
+    s.shieldBoost = 0.0f;
 
     s.Level = 0;
 
@@ -187,6 +188,7 @@ Status Status_add(Status a, Status b){
    
     result.Shield = a.Shield + b.Shield;
     result.MaxShield = a.MaxShield + b.MaxShield;
+    result.shieldBoost = a.shieldBoost + b.shieldBoost;
 
     result.MaxEP = a.MaxEP + b.MaxEP;
     result.CurrentEP = a.CurrentEP + b.CurrentEP;

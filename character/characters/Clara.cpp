@@ -235,6 +235,8 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
+    bool isCrit = false;
+    isCritOnAttack = false;
     targetEnemies.push_back(&target);
 
     //遺物の処理
@@ -283,11 +285,12 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     {
         //乱数の初期化と会心判定
         float roll = RandomGen::getRandomFloat();
-        bool isCrit = false;
-
+        isCrit = false;
+        
         if(roll < status.CritRate)
         {
             isCrit = true;    
+            if(isCritOnAttack == false) isCritOnAttack = true;
         }
         //ダメージ計算
         dmg = d.Damage_calc
@@ -325,6 +328,12 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             "CtoE",
             "basic_total"
         );
+
+        if(isSamePath && isCrit)
+        {
+            lightCone->onWarmerCriticalHit(this, ctx, &target);
+        }
+
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
 
@@ -345,8 +354,9 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     {
         if(party[i]->isSamePath)
         {
-            if(target.isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, &target);
+            if(target.isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies);
             if(!target.isAlive())                   party[i]->lightCone->onKill(party[i], ctx);
+            if(isCritOnAttack)                    party[i]->lightCone->onCriticalHit(party[i], ctx);
             
         }
     }
@@ -373,6 +383,8 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     float skillTrajectry = 0.0f;
+    bool isCrit = false;
+    isCritOnAttack = false;
     for(auto e : enemies)  
     {
         targetEnemies.push_back(e);
@@ -430,11 +442,12 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
             {
                 //乱数の初期化と会心判定
                 float roll = RandomGen::getRandomFloat();
-                bool isCrit = false;
+                isCrit = false;
         
                 if(roll < status.CritRate)
                 {
                     isCrit = true;    
+                    if(isCritOnAttack == false) isCritOnAttack = true;
                 }        
 
                 //ダメージ計算
@@ -468,7 +481,11 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
                     "CtoE",
                     "skill"
                 );
-                
+
+                if(isSamePath && isCrit)
+                {
+                    lightCone->onWarmerCriticalHit(this, ctx, e);
+                }
             }
             
             //MARKが付与されている場合、追加でダメージを与える
@@ -485,6 +502,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
                     if(roll < status.CritRate)
                     {
                         isCrit = true;    
+                        if(isCritOnAttack == false) isCritOnAttack = true;
                     }        
 
                     //ダメージ計算
@@ -518,6 +536,10 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
                         "CtoE",
                         "skill"
                     );
+                    if(isSamePath && isCrit)
+                    {
+                        lightCone->onWarmerCriticalHit(this, ctx, e);
+                    }
                 }
                 
                 //MARKを削除する
@@ -568,7 +590,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
         {
             if(party[i]->isSamePath)
             {
-                if(e->isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, e); // 靭性破壊時の処理
+                if(e->isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies); // 靭性破壊時の処理
                 if(!e->isAlive())                   party[i]->lightCone->onKill(party[i], ctx);      // 敵撃破時の処理
             }
         }
@@ -586,6 +608,14 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
     {
         lightCone->onSkillEnd(this, ctx, targetEnemies);
         lightCone->onAttackEnd(this, ctx, targetEnemies);
+    }
+
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i]->isSamePath)
+        {
+            if(isCritOnAttack) party[i]->lightCone->onCriticalHit(party[i], ctx);
+        }
     }
     //キャラの処理
     //この先固定の処理
@@ -674,6 +704,8 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     float counterTrajectory = 0.0f;
+    bool isCrit = false;
+    isCritOnAttack = false;
     targetEnemies.push_back(e);
 
     // 遺物の処理
@@ -721,11 +753,12 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
 
         // 乱数の初期化と会心判定
         float roll = RandomGen::getRandomFloat();
-        bool isCrit = false;
+        isCrit = false;
 
         if(roll < status.CritRate)
         {
             isCrit = true;    
+            if(isCritOnAttack == false) isCritOnAttack = true;
         }        
 
         //ダメージ計算
@@ -767,8 +800,14 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
             "counter"
         );
 
+        if(isSamePath && isCrit)
+        {
+            lightCone->onWarmerCriticalHit(this, ctx, e);
+        }
+
         //ダメージを与える
         e->takeDamage(static_cast<int>(dmg_total), this, "counter", ctx);
+       
     }
     //遺物の処理
 
@@ -785,8 +824,9 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
     {
         if(party[i]->isSamePath)
         {
-            if(e->isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, e);  // 靭性破壊時の処理
+            if(e->isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies);  // 靭性破壊時の処理
             if(!e->isAlive())                   party[i]->lightCone->onKill(party[i], ctx);      // 敵撃破時の処理
+            if(isCritOnAttack)                party[i]->lightCone->onCriticalHit(party[i], ctx);
         }
     }
     //キャラの処理
@@ -808,6 +848,8 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     float counterTrajectory = 0.0f;
+    bool isCrit = false;
+    isCritOnAttack = false;
     targetEnemies.push_back(e);
 
     //隣接する敵を取得する
@@ -870,11 +912,12 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
 
         // 乱数の初期化と会心判定
         float roll = RandomGen::getRandomFloat();
-        bool isCrit = false;
+        isCrit = false;
 
         if(roll < status.CritRate)
         {
             isCrit = true;    
+            if(isCritOnAttack == false) isCritOnAttack = true;
         }        
 
         //ダメージ計算
@@ -916,8 +959,17 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
             "CtoE",
             "counter"
         );
+
+        if(isSamePath && isCrit)
+        {
+            lightCone->onWarmerCriticalHit(this, ctx, e);
+        }
+
         //ダメージを与える
         e->takeDamage(static_cast<int>(dmg_total), this, "counter", ctx);
+        
+        
+
         //敵１体に対する処理
         //遺物の処理
         //光円錐の処理
@@ -932,7 +984,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
         {
             if(party[i]->isSamePath)
             {
-                if(e->isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, e);  // 靭性破壊時の処理
+                if(e->isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies);  // 靭性破壊時の処理
                 if(!e->isAlive())                   party[i]->lightCone->onKill(party[i], ctx);      // 敵撃破時の処理
             }
         }
@@ -949,8 +1001,9 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
         for(auto adjacentEnemy : adjacentEnemies)
         {   
             if(isSamePath) lightCone->onInspectEnemy(this, ctx, adjacentEnemy);
-
+            
             float dmg_personal = 0.0f;
+            isCritOnAttack = false;
             // 敵が攻撃可能でないとき
             if(!adjacentEnemy->isTargetable())
             {
@@ -978,11 +1031,12 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
 
                 // 乱数の初期化と会心判定
                 float roll = RandomGen::getRandomFloat();
-                bool isCrit = false;
+                isCrit = false;
 
                 if(roll < status.CritRate)
                 {
                     isCrit = true;    
+                    if(isCritOnAttack == false) isCritOnAttack = true;
                 }        
 
                 //ダメージ計算
@@ -1017,6 +1071,10 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
                     "CtoE",
                     "counter"
                 );
+                if(isSamePath && isCrit)
+                {
+                    lightCone->onWarmerCriticalHit(this, ctx, adjacentEnemy);
+                }
 
             }
 
@@ -1056,7 +1114,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
             {
                 if(party[i]->isSamePath)
                 {
-                    if(adjacentEnemy->isToughnessBreak())   party[i]->lightCone->onBreakEff(party[i], ctx, adjacentEnemy);  // 靭性破壊時の処理
+                    if(adjacentEnemy->isToughnessBreak())   party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies);  // 靭性破壊時の処理
                     if(!adjacentEnemy->isAlive())           party[i]->lightCone->onKill(party[i], ctx);      // 敵撃破時の処理
                 }
             }
@@ -1077,6 +1135,14 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
     if(isSamePath) 
     {
         lightCone->onAttackEnd(this, ctx, targetEnemies);
+    }
+
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i]->isSamePath)
+        {
+            if(isCritOnAttack) party[i]->lightCone->onCriticalHit(party[i], ctx);
+        }
     }
     //キャラの処理
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);

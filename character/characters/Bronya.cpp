@@ -271,6 +271,8 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     std::vector<Character*>& party = ctx.getParty();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
+    bool isCrit = false;
+    isCritOnAttack = false;
     targetEnemies.push_back(&target);
 
     //遺物の処理
@@ -313,11 +315,12 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     {
         //乱数の初期化と会心判定
         float roll = RandomGen::getRandomFloat();
-        bool isCrit = false;
+        isCrit = false;
 
         if(roll < status.CritRate)
         {
             isCrit = true;    
+            if(isCritOnAttack == false) isCritOnAttack = true;
         }
 
         //ダメージ計算
@@ -357,8 +360,15 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             "CtoE",
             "basic_total"
         );
+
+        if(isSamePath && isCrit)
+        {
+            lightCone->onWarmerCriticalHit(this, ctx, &target);
+        }
+
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
+        
     }
     //遺物の処理
     //光円錐の処理
@@ -375,8 +385,9 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     {
         if(party[i]->isSamePath)
         {
-            if(target.isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, &target);
+            if(target.isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies);
             if(!target.isAlive())                   party[i]->lightCone->onKill(party[i], ctx);
+            if(isCritOnAttack)                    party[i]->lightCone->onCriticalHit(party[i], ctx);
             
         }
     }

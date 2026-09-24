@@ -260,6 +260,8 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     float basicTrajectry = 0.0f;
+    bool isCrit = false;
+    isCritOnAttack = false;
     targetEnemies.push_back(&target);
 
     //遺物の処理
@@ -298,7 +300,7 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
             target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), false,
+            this->name, target.name, static_cast<int>(dmg_total), isCrit,
             "CtoE",
             "basic_total"
         );
@@ -317,11 +319,12 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             }
             // 乱数生成の初期化
             float roll = RandomGen::getRandomFloat();
-            bool isCrit = false;
+            isCrit = false;
 
             if(roll < status.CritRate)
             {
                 isCrit = true;    
+                if(isCritOnAttack == false) isCritOnAttack = true;
             }
             //ダメージ計算
             dmg = d.Damage_calc
@@ -355,6 +358,10 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
                 "CtoE",
                 "basic"
             );
+            if(isSamePath && isCrit)
+            {
+                lightCone->onWarmerCriticalHit(this, ctx, &target);
+            }
         }
         //靭性削り
         if(!target.isToughnessBreak())
@@ -378,6 +385,7 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
+        
     }
     //遺物の処理
 
@@ -394,8 +402,9 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     {
         if(party[i]->isSamePath)
         {
-            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx, &target);
+            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies);
             if(!target.isAlive())                       party[i]->lightCone->onKill(party[i], ctx);
+            if(isCritOnAttack)                          party[i]->lightCone->onCriticalHit(party[i], ctx);
         }
     }
 
@@ -437,6 +446,8 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     float skillTrajectry = 0.0f;
+    bool isCrit = false;
+    isCritOnAttack = false;
     targetEnemies.push_back(&target);
     
     //遺物の処理
@@ -494,11 +505,12 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
             }
             // 乱数生成の初期化
             float roll = RandomGen::getRandomFloat();
-            bool isCrit = false;
+            isCrit = false;
 
             if(roll < status.CritRate)
             {
                 isCrit = true;    
+                if(isCritOnAttack == false) isCritOnAttack = true;
             }
             //ダメージ計算
             dmg = d.Damage_calc
@@ -531,6 +543,10 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
                 "CtoE",
                 "skill"
             );
+            if(isSamePath && isCrit)
+            {
+                lightCone->onWarmerCriticalHit(this, ctx, &target);
+            }
         }
 
         //靭性削り
@@ -572,8 +588,9 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
     {
         if(party[i]->isSamePath)
         {
-            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx, &target);
+            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies);
             if(!target.isAlive())                       party[i]->lightCone->onKill(party[i], ctx);
+            if(isCritOnAttack)                          party[i]->lightCone->onCriticalHit(party[i], ctx);
         }
     }
 
@@ -699,6 +716,8 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     float skillTrajectry = 0.0f;
+    bool isCrit = false;
+    isCritOnAttack = false;
     targetEnemies.push_back(&target);
 
     //遺物の処理
@@ -752,11 +771,12 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
             }
             // 乱数生成の初期化
             float roll = RandomGen::getRandomFloat();
-            bool isCrit = false;
+            isCrit = false;
 
             if(roll < status.CritRate)
             {
                 isCrit = true;    
+                if(isCritOnAttack == false) isCritOnAttack = true;
             }
 
             //ダメージ計算
@@ -792,6 +812,10 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
                 "CtoE",
                 "skill"
             );
+            if(isSamePath && isCrit)
+            {
+                lightCone->onWarmerCriticalHit(this, ctx, &target);
+            }
 
         }
         //靭性削り
@@ -833,8 +857,9 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
     {
         if(party[i]->isSamePath)
         {
-            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx, &target);
+            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies);
             if(!target.isAlive())                       party[i]->lightCone->onKill(party[i], ctx);
+            if(isCritOnAttack)                          party[i]->lightCone->onCriticalHit(party[i], ctx);
 
            
         }
@@ -870,6 +895,8 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     float skillTrajectry = 0.0f;
+    bool isCrit = false;
+    isCritOnAttack = false;
     targetEnemies.push_back(&target);
 
     //遺物の処理
@@ -924,11 +951,12 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
             }
             // 乱数生成の初期化
             float roll = RandomGen::getRandomFloat();
-            bool isCrit = false;
+            isCrit = false;
 
             if(roll < status.CritRate)
             {
                 isCrit = true;    
+                if(isCritOnAttack == false) isCritOnAttack = true;
             }
             //ダメージ計算
             dmg = d.Damage_calc
@@ -963,6 +991,10 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
                 "CtoE",
                 "skill"
             );
+            if(isSamePath && isCrit)
+            {
+                lightCone->onWarmerCriticalHit(this, ctx, &target);
+            }
             
         }
 
@@ -1007,8 +1039,9 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
     {
         if(party[i]->isSamePath)
         {
-            if(target.isFirstToughnessBreak())               party[i]->lightCone->onBreakEff(party[i], ctx, &target);
+            if(target.isFirstToughnessBreak())               party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies);
             if(!target.isAlive())                       party[i]->lightCone->onKill(party[i], ctx);
+            if(isCritOnAttack)                          party[i]->lightCone->onCriticalHit(party[i], ctx);
         }
     }
 
@@ -1043,6 +1076,8 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     float ultTrajectry = 0.0f;
+    bool isCrit = false;
+    isCritOnAttack = false;
     targetEnemies.push_back(&target);
     //遺物の処理
     //光円錐の処理
@@ -1093,11 +1128,12 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
 
         //乱数生成の初期化
         float roll = RandomGen::getRandomFloat();
-        bool isCrit = false;
+        isCrit = false;
 
         if(roll < status.CritRate)
         {
             isCrit = true;    
+            if(isCritOnAttack == false) isCritOnAttack = true;
         }
 
         //ダメージ計算
@@ -1139,6 +1175,10 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
             "CtoE",
             "ult_total"
         );
+        if(isSamePath && isCrit)
+        {
+            lightCone->onWarmerCriticalHit(this, ctx, &target);
+        }
 
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "ult_total", ctx);
@@ -1158,8 +1198,9 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
     {
         if(party[i]->isSamePath)
         {
-            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx, &target);
+            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies);
             if(!target.isAlive())                       party[i]->lightCone->onKill(party[i], ctx);
+            if(isCritOnAttack)                          party[i]->lightCone->onCriticalHit(party[i], ctx);
         }
     }
 

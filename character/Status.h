@@ -65,6 +65,7 @@ typedef struct{
     
     float Shield;
     float MaxShield;
+    Rate shieldBoost;
 
     int Level;
 

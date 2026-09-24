@@ -4,6 +4,7 @@
 
 #include "../character/Status.h"
 class Character;
+class Enemy;
 
 class Damage{
 public:
@@ -18,6 +19,9 @@ public:
     float BaseDmg_calc(const int referStatus,
         const float trajectoryMagnification, const float AddedDamage);
 
+    //ダメージ基礎値　ダメージ加算
+    float BaseDmg_Additive_calc(Character* character, BattleContext& ctx, Enemy* enemy, std::string type);
+    
     //弱体化
     float WeakMultiplier(const float Weaken);                                 //完成 statusにweakenを追加
     //与ダメージ係数                                                            //完成

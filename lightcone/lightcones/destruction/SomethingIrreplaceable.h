@@ -15,7 +15,7 @@ public:
     //void onSkillEnd(Character* character, BattleContext& ctx)    override;
     //void onUltimate(Character* character, BattleContext& ctx)    override;
     //void onUltimateEnd(Character* character, BattleContext& ctx)    override;
-    void onTurnStart(Character* character, BattleContext& ctx, std::vector<Enemy*>& targetEnemies) override;
+    void onTurnStart(Character* character, BattleContext& ctx) override;
     //void onTurnEnd(Character* character, BattleContext& ctx)    override;
     void onKill(Character* character, BattleContext& ctx) override;
     void onHit(Character* character, BattleContext& ctx, Enemy* enemy) override;

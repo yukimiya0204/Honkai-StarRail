@@ -102,8 +102,16 @@ void Gepard::applySkillDebuffs(BattleContext& ctx, Enemy& target)
 
 void Gepard::applyUltimateShieldBuff(BattleContext& ctx, Character& target)
 {
+    Damage d;
     //3ターン継続なので、シールドのバフを用意するかどうか検討中です。　buffidにはそれ関連のものは追加していない。
-    target.status.Shield += status.RealDef * UltDefenseTrajectoryTable() + UltDefenseValueTrajectoryTable();
+    float shieldValue = d.ShieldValue_calc
+    (
+        status.RealDef, 
+        UltDefenseTrajectoryTable(),
+        UltDefenseValueTrajectoryTable(),
+        status.shieldBoost
+    );
+    target.status.Shield += shieldValue;
 }
 
 void Gepard::applyGiftForDeath(BattleContext& ctx)
@@ -162,6 +170,8 @@ void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     float basicTrajectory = 0.0f;
+    bool isCrit = false;
+    isCritOnAttack = false;
 
     // 遺物の処理
     // 光円錐の処理
@@ -192,7 +202,7 @@ void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
             target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), false,
+            this->name, target.name, static_cast<int>(dmg_total), isCrit,
             "CtoE",
             "basic_total"
         );
@@ -212,11 +222,12 @@ void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
             // 乱数生成の初期化
             float roll = RandomGen::getRandomFloat();
-            bool isCrit = false;
+            isCrit = false;
 
             if(roll < status.CritRate)
             {
                 isCrit = true;    
+                if(isCritOnAttack == false) isCritOnAttack = true;
             }
             //ダメージ計算
             dmg = d.Damage_calc
@@ -251,6 +262,10 @@ void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
                 "CtoE",
                 "basic"
             );
+            if(isSamePath && isCrit)
+            {
+                lightCone->onWarmerCriticalHit(this, ctx, &target);
+            }
         }
         //靭性削り
         if(!target.isToughnessBreak())
@@ -291,8 +306,9 @@ void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     {
         if(party[i]->isSamePath)
         {
-            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx, &target);
+            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies);
             if(!target.isAlive())                       party[i]->lightCone->onKill(party[i], ctx);
+            if(isCritOnAttack)                        party[i]->lightCone->onCriticalHit(party[i], ctx);
         }
     }
     //キャラの処理
@@ -315,6 +331,8 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     float skillTrajectory = 0.0f;
+    bool isCrit = false;
+    isCritOnAttack = false;
     //遺物の処理
     //光円錐の処理
     if(isSamePath) 
@@ -344,7 +362,7 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
             target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), false,
+            this->name, target.name, static_cast<int>(dmg_total), isCrit,
             "CtoE",
             "skill_total"
         );
@@ -364,11 +382,12 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
 
             // 乱数生成の初期化
             float roll = RandomGen::getRandomFloat();
-            bool isCrit = false;
+            isCrit = false;
 
             if(roll < status.CritRate)
             {
                 isCrit = true;    
+                if(isCritOnAttack == false) isCritOnAttack = true;
             }
             //ダメージ計算
             dmg = d.Damage_calc
@@ -403,6 +422,10 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
                 "CtoE",
                 "skill"
             );
+            if(isSamePath && isCrit)
+            {
+                lightCone->onWarmerCriticalHit(this, ctx, &target);
+            }
         }
         //靭性削り
         if(!target.isToughnessBreak())
@@ -443,8 +466,9 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
     {
         if(party[i]->isSamePath)
         {
-            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx, &target);
+            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies);
             if(!target.isAlive())                       party[i]->lightCone->onKill(party[i], ctx);
+            if(isCritOnAttack)                        party[i]->lightCone->onCriticalHit(party[i], ctx);
         }
     }
 

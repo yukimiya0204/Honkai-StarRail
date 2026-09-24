@@ -258,6 +258,8 @@ float Welt::applyGiftWeightlessAdditionalDmg_calc(Enemy& target, BattleContext& 
 {
     Damage d;
     float dmg_total = 0.0f;
+    bool isCrit = false;
+    isCritOnAttack = false;
 
     if(!target.isTargetable())
     {
@@ -282,23 +284,24 @@ float Welt::applyGiftWeightlessAdditionalDmg_calc(Enemy& target, BattleContext& 
 
         // 乱数生成 of 初期化
         float roll = RandomGen::getRandomFloat();
-        bool isCrit = false;
+        isCrit = false;
 
         if(roll < status.CritRate)
         {
-            isCrit = true;    
+            isCrit = true;
+            if(isCritOnAttack == false) isCritOnAttack = true;   
         }
         // ダメージ計算
         float dmg = d.Damage_calc
         (
             d.BaseDmg_calc(status.RealAtk, GiftTrajectoryTable(), 0),
             d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-            d.DamageCoefficient_calc(status.Imaginary_DMG_Boost, 0.0f),
+            d.DamageCoefficient_calc(status.Imaginary_DMG_Boost, status.Additional_DMG_Boost),
             d.WeakMultiplier(status.Weaken),
             d.DamageCalc_defMultiplier(target.status.Level,
             status.Level,  target.status.Def, 0.0f, status.def_Ignore),
             d.AttributeRes_calc(target.status.Imaginary_RES, status.Imaginary_RES_PEN),
-            d.DMGTaken_calc(status.Imaginary_DMG_Taken, 0.0f),
+            d.DMGTaken_calc(status.Imaginary_DMG_Taken, status.Additional_DMG_Taken),
             d.DMG_Mitigation_Multiplier(buffs),
             d.BreakMulti_calc(target.status.Toughness),
             &target.getStatus()
@@ -318,6 +321,10 @@ float Welt::applyGiftWeightlessAdditionalDmg_calc(Enemy& target, BattleContext& 
             "CtoE",
             "additional_total"
         );
+        if(isSamePath && isCrit)
+        {
+            lightCone->onWarmerCriticalHit(this, ctx, &target);
+        }
         return dmg_total;
     }
 }
@@ -422,12 +429,12 @@ float Welt::applyAdditional2AdditionalDmg(Enemy& target, BattleContext& ctx, std
         (
             d.BaseDmg_calc(status.RealAtk, Additional2Trajectory, 0),
             d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-            d.DamageCoefficient_calc(status.Imaginary_DMG_Boost, 0.0f),
+            d.DamageCoefficient_calc(status.Imaginary_DMG_Boost, status.Additional_DMG_Boost),
             d.WeakMultiplier(status.Weaken),
             d.DamageCalc_defMultiplier(target.status.Level,
             status.Level,  target.status.Def, 0.0f, status.def_Ignore),
             d.AttributeRes_calc(target.status.Imaginary_RES, status.Imaginary_RES_PEN),
-            d.DMGTaken_calc(status.Imaginary_DMG_Taken, 0.0f),
+            d.DMGTaken_calc(status.Imaginary_DMG_Taken, status.Additional_DMG_Taken),
             d.DMG_Mitigation_Multiplier(buffs),
             d.BreakMulti_calc(target.status.Toughness),
             &target.getStatus()
@@ -514,6 +521,8 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
+    bool isCrit = false;
+    isCritOnAttack = false;
     targetEnemies.push_back(&target);
 
     //遺物の処理
@@ -565,11 +574,12 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
         // 乱数生成 of 初期化
         float roll = RandomGen::getRandomFloat();
-        bool isCrit = false;
+        isCrit = false;
 
         if(roll < status.CritRate)
         {
             isCrit = true;    
+            if(isCritOnAttack == false) isCritOnAttack = true;
         }
 
         //ダメージ計算
@@ -577,12 +587,12 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         (
             d.BaseDmg_calc(status.RealAtk, basicTrajectry, 0),
             d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-            d.DamageCoefficient_calc(status.Imaginary_DMG_Boost, status.Skill_DMG_Boost),
+            d.DamageCoefficient_calc(status.Imaginary_DMG_Boost, status.Basic_DMG_Boost),
             d.WeakMultiplier(status.Weaken),
             d.DamageCalc_defMultiplier(target.status.Level,
             status.Level,  target.status.Def, 0.0f, status.def_Ignore),
             d.AttributeRes_calc(target.status.Imaginary_RES, status.Imaginary_RES_PEN),
-            d.DMGTaken_calc(status.Imaginary_DMG_Taken, status.Skill_DMG_Taken),
+            d.DMGTaken_calc(status.Imaginary_DMG_Taken, status.Basic_DMG_Taken),
             d.DMG_Mitigation_Multiplier(buffs),
             d.BreakMulti_calc(target.status.Toughness),
             &target.getStatus()
@@ -611,6 +621,11 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             "CtoE",
             "basic_total"
         );
+        if(isSamePath && isCrit)
+        {
+            lightCone->onWarmerCriticalHit(this, ctx, &target);
+        }
+
         //付加ダメージの処理
         dmg_total += applyAdditional2AdditionalDmg(target, ctx, "basic", dmg_total);
         if(target.isDebuffActive(DEBUFF_SPD_DOWN))
@@ -635,8 +650,9 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     {
         if(party[i]->isSamePath)
         {
-            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx, &target);
+            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies);
             if(!target.isAlive())                       party[i]->lightCone->onKill(party[i], ctx);
+            if(isCritOnAttack)                          party[i]->lightCone->onCriticalHit(party[i], ctx);
         }
     }
 
@@ -659,6 +675,8 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
     float dmg = 0.0f;
     float skillTrajectry = 0.0f;
     skillTrajectry = SkillTrajectoryTable();
+    bool isCrit = false;
+    isCritOnAttack = false;
     targetEnemies.push_back(&target);
 
     //遺物の処理
@@ -707,7 +725,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
     {
         // 乱数生成の初期化
         float roll = RandomGen::getRandomFloat();
-        bool isCrit = false;
+        isCrit = false;
 
         if(roll < status.CritRate)
         {
@@ -753,6 +771,11 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
             "CtoE",
             "skill_total"
         );
+
+        if(isSamePath && isCrit)
+        {
+            lightCone->onWarmerCriticalHit(this, ctx, &target);
+        }
         //付加ダメージの処理
         dmg_total += applyAdditional2AdditionalDmg(target, ctx, "skill", dmg_total);
         if(target.isDebuffActive(DEBUFF_SPD_DOWN))
@@ -775,7 +798,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
     {
         if(party[i]->isSamePath)
         {
-            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx, &target);
+            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies);
             if(!target.isAlive())                       party[i]->lightCone->onKill(party[i], ctx);
         }
     }
@@ -817,12 +840,6 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
                 "skill_total"
             );
 
-            //靭性削り
-            if(!randomTarget->isToughnessBreak())
-            {
-                randomTarget->reduceToughness(ctx, 10.0f, ELEMENT_IMAGINARY, id);
-            }
-
             //付加ダメージの処理
             dmg_personal += applyAdditional2AdditionalDmg(*randomTarget, ctx, "skill", dmg_personal);
             if(randomTarget->isDebuffActive(DEBUFF_SPD_DOWN))
@@ -836,7 +853,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
         {
             // 乱数生成の初期化
             float roll = RandomGen::getRandomFloat();
-            bool isCrit = false;
+            isCrit = false;
 
             if(roll < status.CritRate)
             {
@@ -876,6 +893,12 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
                 "CtoE",
                 "skill_total"
             );
+
+            if(isSamePath && isCrit)
+            {
+                lightCone->onWarmerCriticalHit(this, ctx, randomTarget);
+            }
+
             //付加ダメージの処理
             dmg_personal += applyAdditional2AdditionalDmg(*randomTarget, ctx, "skill", dmg_personal);
             if(randomTarget->isDebuffActive(DEBUFF_SPD_DOWN))
@@ -899,7 +922,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
         {
             if(party[i]->isSamePath)
             {
-                if(randomTarget->isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, randomTarget);
+                if(randomTarget->isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies);
                 if(!randomTarget->isAlive())                   party[i]->lightCone->onKill(party[i], ctx);
             }
         }
@@ -943,6 +966,7 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     float ultTrajectry = 0.0f;
+    bool isCrit = false;
     for(auto& enemy : enemies)
     {
         targetEnemies.push_back(enemy);
@@ -1000,7 +1024,7 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
         {
             for(int i = 0; i < UltHitCount; ++i)
             {
-                switch(UltHitCount)
+                switch(i)
                 {
                     case 0: {ultTrajectry = UltTrajectoryTable() * 0.10f;  printf("UltTrajectory0%.3f\n", ultTrajectry); break;}
                     case 1: {ultTrajectry = UltTrajectoryTable() * 0.90f;  printf("UltTrajectory1%.3f\n", ultTrajectry); break;}
@@ -1008,7 +1032,13 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
                 }
                 //乱数生成の初期化
                 float roll = RandomGen::getRandomFloat();
-                bool isCrit = (roll < status.CritRate);
+                isCrit = false;
+
+                if(roll < status.CritRate)
+                {
+                    isCrit = true;    
+                    if(isCritOnAttack == false) isCritOnAttack = true;
+                }
 
                 // ダメージ計算
                 dmg = d.Damage_calc
@@ -1041,7 +1071,12 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
                     this->name, enemy->name, static_cast<int>(dmg), false,
                     "CtoE",
                     "ult_hit"
-                );             
+                );
+
+                if(isSamePath && isCrit)
+                {
+                    lightCone->onWarmerCriticalHit(this, ctx, enemy);
+                }
             }
 
             //ログに記録
@@ -1081,7 +1116,7 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
             {
                 if(party[i]->isSamePath)
                 {
-                    if(enemy->isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx, enemy);
+                    if(enemy->isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies);
                     if(!enemy->isAlive())                       party[i]->lightCone->onKill(party[i], ctx);
                 }
             }

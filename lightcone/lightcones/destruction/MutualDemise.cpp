@@ -20,7 +20,7 @@ float MutualDemise::getCritRate() const
     return table[rank - 1];
 }
 
-void MutualDemise::onTurnStart(Character* character, BattleContext& ctx, std::vector<Enemy*>&)
+void MutualDemise::onTurnStart(Character* character, BattleContext& ctx)
 {
     const bool shouldBeActive = character->status.CurrentHp < character->status.MaxHp * standardHp;
     if(shouldBeActive && critRateActive) return;

@@ -356,7 +356,7 @@ static int advanceUntilPlayerTurn(){
         c->onAlive(ctx);
         c->onTurnStart(ctx);
         if(!c->isSamePath) continue;          // ← ガード追加
-        c->lightCone->onTurnStart(c, ctx, c->targetEnemies);
+        c->lightCone->onTurnStart(c, ctx);
         
         status_CalcAgain(true);//ステータス再計算
     }

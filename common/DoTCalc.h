@@ -13,7 +13,9 @@ int CalcFrozenDmg(const Status* attacker, const Status* defender);
 int CalcShockDmg(const Status* attacker, Status* defender);
 int CalcWindshearDmg(const Status* attacker, const Status* defender, int &stack, bool isElite);
 int CalcEntanglementDmg(const Status* attacker, Status* defender, int &stack);
-//一旦炎だけ
+// キャラスキルによる持続ダメージ
 int HimekoSkillBurnDmg(const Status* himeko, const Status* enemy, float value);
 int SilvermaneGunnerSkillBleedDmg(const Status* silvermanegunner, const Status* character, float value);
+//光円錐による持続ダメージ
+int TrendOfTheUniversalMarketBurnDmg(const Status* character, const Status* enemy, float value);
 

@@ -238,6 +238,8 @@ void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
+    bool isCrit = false;
+    isCritOnAttack = false;
     targetEnemies.push_back(&target);
     //遺物の処理
     //光円錐の処理
@@ -279,11 +281,12 @@ void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     {
         //乱数の初期化と会心判定
         float roll = RandomGen::getRandomFloat();
-        bool isCrit = false;
+        isCrit = false;
 
         if(roll < status.CritRate)
         {
             isCrit = true;    
+            if(isCritOnAttack == false) isCritOnAttack = true;
         }
 
         //ダメージ計算
@@ -323,8 +326,14 @@ void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             "CtoE",
             "basic_total"
         );
+
+        if(isSamePath && isCrit)
+        {
+            lightCone->onWarmerCriticalHit(this, ctx, &target);
+        }
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
+        
     }
     //遺物の処理
     //光円錐の処理
@@ -335,14 +344,16 @@ void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         lightCone->onBasicAttackEnd(this, ctx, targetEnemies);
         if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx, &target);
         if(!target.isAlive()) lightCone->onWarmerKill(this, ctx);
+
     }
 
     for(int i = 0; i < party.size(); i++)
     {
         if(party[i]->isSamePath)
         {
-            if(target.isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, &target);
+            if(target.isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies);
             if(!target.isAlive())                   party[i]->lightCone->onKill(party[i], ctx);
+            if(isCritOnAttack)                    party[i]->lightCone->onCriticalHit(party[i], ctx);
         }
     }
     
@@ -363,7 +374,11 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
     std::vector<Character*>& party = ctx.getParty();
     //遺物の処理
     //光円錐の処理
-    if(isSamePath) lightCone->onSkill(this, ctx, targetEnemies);
+    if(isSamePath) 
+    {
+        lightCone->onSkill(this, ctx, targetEnemies);
+        lightCone->onHeal(this, ctx);
+    }
     //キャラの処理
 
     //EPの追加
@@ -398,6 +413,10 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
     );
     //遺物の処理
     //光円錐の処理
+    if(isSamePath) 
+    {
+        lightCone->onHealEnd(this, &target, ctx);
+    }
     //キャラの処理
 
     for(int i = 0; i < SkillHitCount; ++i)
@@ -431,12 +450,19 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
         );
         //遺物の処理
         //光円錐の処理
+        if(isSamePath) 
+        {
+            lightCone->onHealEnd(this, party[idx], ctx);
+        }
         //キャラの処理
     }
 
     //遺物の処理
     //光円錐の処理
-    if(isSamePath) lightCone->onSkillEnd(this, ctx, targetEnemies);
+    if(isSamePath) 
+    {
+        lightCone->onSkillEnd(this, ctx, targetEnemies);
+    }
     //キャラの処理
 }
 
@@ -445,7 +471,11 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
     std::vector<Character*>& party = ctx.getParty();
     //遺物の処理
     //光円錐の処理
-    if(isSamePath) lightCone->onUltimate(this, ctx, targetEnemies);
+    if(isSamePath) 
+    {
+        lightCone->onUltimate(this, ctx, targetEnemies);
+        lightCone->onHeal(this, ctx);
+    }
     //キャラの処理
 
     //EPの追加と消費
@@ -480,6 +510,10 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
         );
         //遺物の処理
         //光円錐の処理
+        if(isSamePath) 
+        {
+            lightCone->onHealEnd(this, member, ctx);
+        }
         //キャラの処理
         applyUltBuff(*member, ctx);
         if(member->status.CurrentHp >= member->status.MaxHp)

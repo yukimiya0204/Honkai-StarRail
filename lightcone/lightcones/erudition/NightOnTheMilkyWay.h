@@ -7,7 +7,7 @@ public:
     NightOnTheMilkyWay(int rank);
    
 
-    void onTurnStart(Character* character, BattleContext& ctx, std::vector<Enemy*>& targetEnemies) override;
+    void onTurnStart(Character* character, BattleContext& ctx) override;
     void onBreakEff(Character* character, BattleContext& ctx, Enemy* enemy) override;
     void DebugPrintBefore(Character* character) override;
     void DebugPrintAfter(Character* character) override;

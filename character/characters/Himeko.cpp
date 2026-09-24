@@ -196,6 +196,8 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     float basicTrajectry = 0.0f;
+    bool isCrit = false;
+    isCritOnAttack = false;
     targetEnemies.push_back(&target);
 
     //遺物の処理
@@ -249,11 +251,12 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             }
             // 乱数生成の初期化
             float roll = RandomGen::getRandomFloat();
-            bool isCrit = false;
+            isCrit = false;
 
             if(roll < status.CritRate)
             {
                 isCrit = true;    
+                if(isCritOnAttack == false) isCritOnAttack = true;
             }
 
             //ダメージ計算
@@ -289,6 +292,10 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
                 "CtoE",
                 "basic"
             );
+            if(isSamePath && isCrit)
+            {
+                lightCone->onWarmerCriticalHit(this, ctx, &target);
+            }
         }
 
         //靭性削り
@@ -351,9 +358,10 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     {
         if(party[i]->isSamePath)
         {
-            if(target.isFirstToughnessBreak()) {    party[i]->lightCone->onBreakEff(party[i], ctx, &target);  // 靭性破壊時の処理
+            if(target.isFirstToughnessBreak()) {    party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies);  // 靭性破壊時の処理
                                                     target.resetFirstToughness(); }
             if(!target.isAlive())               party[i]->lightCone->onKill(party[i], ctx);      // 敵撃破時の処理
+            if(isCritOnAttack)                party[i]->lightCone->onCriticalHit(party[i], ctx);
         }
     }
 
@@ -378,7 +386,9 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     BattleSimulator& sim = ctx.getBattleSimulator();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
-    float skillTrajectry = 0.0f;
+    float skillTrajectory = 0.0f;
+    bool isCrit = false;
+    isCritOnAttack = false;
     targetEnemies.push_back(&target);
     for(Enemy* e : targets)
     {
@@ -421,7 +431,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
             target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), false,
+            this->name, target.name, static_cast<int>(dmg_total), isCrit,
             "CtoE",
             "skill_total"
         );
@@ -434,27 +444,28 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
         {
             switch(i)
             {
-                case 0: {skillTrajectry = SkillTrajectoryTable("single") * 0.20f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
-                case 1: {skillTrajectry= SkillTrajectoryTable("single") * 0.20f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
-                case 2: {skillTrajectry = SkillTrajectoryTable("single") * 0.05f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
-                case 3: {skillTrajectry= SkillTrajectoryTable("single") * 0.05f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
-                case 4: {skillTrajectry = SkillTrajectoryTable("single") * 0.05f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
-                case 5: {skillTrajectry= SkillTrajectoryTable("single") * 0.05f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
-                case 6: {skillTrajectry = SkillTrajectoryTable("single") * 0.40f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
+                case 0: {skillTrajectory = SkillTrajectoryTable("single") * 0.20f;  printf("SkillTrajectory%.3f\n", skillTrajectory); break;}
+                case 1: {skillTrajectory= SkillTrajectoryTable("single") * 0.20f;  printf("SkillTrajectory%.3f\n", skillTrajectory); break;}
+                case 2: {skillTrajectory = SkillTrajectoryTable("single") * 0.05f;  printf("SkillTrajectory%.3f\n", skillTrajectory); break;}
+                case 3: {skillTrajectory= SkillTrajectoryTable("single") * 0.05f;  printf("SkillTrajectory%.3f\n", skillTrajectory); break;}
+                case 4: {skillTrajectory = SkillTrajectoryTable("single") * 0.05f;  printf("SkillTrajectory%.3f\n", skillTrajectory); break;}
+                case 5: {skillTrajectory= SkillTrajectoryTable("single") * 0.05f;  printf("SkillTrajectory%.3f\n", skillTrajectory); break;}
+                case 6: {skillTrajectory = SkillTrajectoryTable("single") * 0.40f;  printf("SkillTrajectory%.3f\n", skillTrajectory); break;}
                 default: break;
             }
             // 乱数生成の初期化
             float roll = RandomGen::getRandomFloat();
-            bool isCrit = false;
+            isCrit = false;
         
             if(roll < status.CritRate)
             {
                 isCrit = true;    
+                if(isCritOnAttack == false) isCritOnAttack = true;
             }
             //ダメージ計算
             dmg = d.Damage_calc
             (
-                d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
+                d.BaseDmg_calc(status.RealAtk, skillTrajectory, 0),
                 d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
                 d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
                 d.WeakMultiplier(status.Weaken),
@@ -471,12 +482,6 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
             //ダメージを合計
             dmg_total += dmg;   
 
-            //靭性削り
-            if(!target.isToughnessBreak())
-            {
-            target.reduceToughness(ctx, 20.0f, ELEMENT_FIRE, id);
-            }
-
             //ログに記録
             BattleLog::addDamage
             (
@@ -492,8 +497,16 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
                 "CtoE",
                 "skill"
             );
-            //ダメージを与える
-            target.takeDamage(static_cast<int>(dmg), this, "skill", ctx);
+            if(isSamePath && isCrit)
+            {
+                lightCone->onWarmerCriticalHit(this, ctx, &target);
+            }
+        }
+
+        //靭性削り
+        if(!target.isToughnessBreak())
+        {
+            target.reduceToughness(ctx, 20.0f, ELEMENT_FIRE, id);
         }
         //ログに記録
         BattleLog::addDamage
@@ -512,6 +525,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
         );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
+
         //キャラの処理
         if(hasBurnOrHimekoDebuff(target))
         {
@@ -546,9 +560,8 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     {
         if(party[i]->isSamePath)
         {
-            if(target.isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, &target);
-            if(!target.isAlive())                   party[i]->lightCone->onKill(party[i], ctx);
-            
+            if(target.isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies);
+            if(!target.isAlive())                   party[i]->lightCone->onKill(party[i], ctx);        
         }
     }
     //遺物の処理
@@ -565,6 +578,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
         if(isSamePath) lightCone->onInspectEnemy(this, ctx, t);
 
         float dmg_personal = 0.0f;
+
         if(hasBurnOrHimekoDebuff(*t))
         {
             status.Skill_DMG_Boost += dmgBoostAdd;
@@ -573,6 +587,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
 
         if(!t->isTargetable())
         {
+            isCrit = false;
             //ログに記録
             BattleLog::addDamage
             (
@@ -584,7 +599,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
                 t->status.MaxToughness, t->status.Toughness,
                 t->status.MaxEP, t->status.CurrentEP,
                 t->status.MaxShield, t->status.Shield,
-                this->name, t->name, static_cast<int>(dmg_personal), false,
+                this->name, t->name, static_cast<int>(dmg_personal), isCrit,
                 "CtoE",
                 "skill_total"
             );
@@ -597,9 +612,9 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
             {
                 switch(i)
                 {
-                    case 0: {skillTrajectry = SkillTrajectoryTable("multi") * 0.20f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
-                    case 1: {skillTrajectry= SkillTrajectoryTable("multi") * 0.20f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
-                    case 2: {skillTrajectry = SkillTrajectoryTable("multi") * 0.60f;  printf("SkillTrajectry%.3f\n", skillTrajectry); break;}
+                    case 0: {skillTrajectory = SkillTrajectoryTable("multi") * 0.20f;  printf("SkillTrajectory%.3f\n", skillTrajectory); break;}
+                    case 1: {skillTrajectory= SkillTrajectoryTable("multi") * 0.20f;  printf("SkillTrajectory%.3f\n", skillTrajectory); break;}
+                    case 2: {skillTrajectory = SkillTrajectoryTable("multi") * 0.60f;  printf("SkillTrajectory%.3f\n", skillTrajectory); break;}
                     default: break;
                 }
                 // 乱数生成の初期化
@@ -609,12 +624,13 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
                 if(roll < status.CritRate)
                 {
                     isCrit = true;    
+                    if(isCritOnAttack == false) isCritOnAttack = true;
                 }
 
                 //ダメージ計算
                 dmg = d.Damage_calc
                 (
-                    d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
+                    d.BaseDmg_calc(status.RealAtk, skillTrajectory, 0),
                     d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
                     d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
                     d.WeakMultiplier(status.Weaken),
@@ -644,6 +660,11 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
                     "CtoE",
                     "skill"
                 );
+
+                if(isSamePath && isCrit)
+                {
+                    lightCone->onWarmerCriticalHit(this, ctx, t);
+                }
                 
             }
 
@@ -686,7 +707,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
         {
             if(party[i]->isSamePath)
             {
-                if(t->isFirstToughnessBreak()){     party[i]->lightCone->onBreakEff(party[i], ctx, t); // 靭性破壊時の処理
+                if(t->isFirstToughnessBreak()){     party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies); // 靭性破壊時の処理
                                                     t->resetFirstToughness(); }
                 if(!t->isAlive())                   party[i]->lightCone->onKill(party[i], ctx);      // 敵撃破時の処理
             }
@@ -706,6 +727,13 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     {
         lightCone->onSkillEnd(this, ctx, targetEnemies);
         lightCone->onAttackEnd(this, ctx, targetEnemies);
+    }
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i]->isSamePath)
+        {
+            if(isCritOnAttack) party[i]->lightCone->onCriticalHit(party[i], ctx);
+        }
     }
     //キャラの処理
     applyAdditional3Boost();
@@ -727,6 +755,8 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
+    bool isCrit = false;
+    isCritOnAttack = false;
 
     for(auto& e : enemies)
     {
@@ -782,11 +812,12 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
         {
             // 乱数生成の初期化
             float roll = RandomGen::getRandomFloat();
-            bool isCrit = false;
+            isCrit = false;
 
             if(roll < status.CritRate)
             {
-                isCrit = true;    
+                isCrit = true; 
+                if(isCritOnAttack == false) isCritOnAttack = true;
             }
 
             //ダメージ計算
@@ -827,8 +858,13 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
                 "CtoE",
                 "ult_total"
             );
+            if(isSamePath && isCrit)
+            {
+                lightCone->onWarmerCriticalHit(this, ctx, e);
+            }
             //ダメージを与える
             e->takeDamage(static_cast<int>(dmg_personal), this, "ult_total", ctx);
+            
         }
         dmg_total += dmg_personal;
         //敵１体に対する処理
@@ -845,7 +881,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
         {
             if(party[i]->isSamePath)
             {
-                if(e->isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, e);
+                if(e->isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies);
                 if(!e->isAlive())                   party[i]->lightCone->onKill(party[i], ctx);
             }
         }
@@ -861,7 +897,14 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
     if(isSamePath)  
     {
         lightCone->onAttackEnd(this, ctx, targetEnemies);
-        lightCone->onUltimateEnd(this, ctx, targetEnemies);
+        lightCone->onUltimateEnd(this, ctx, targetEnemies); 
+    }
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i]->isSamePath)
+        {
+            if(isCritOnAttack) party[i]->lightCone->onCriticalHit(party[i], ctx);
+        }
     }
     //キャラの処理
     //この先固定の処理
@@ -899,13 +942,16 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     float TriggerFollowTrajectry = 0.0f;
+    bool isCrit = false;
+    isCritOnAttack = false;
     targetEnemies.push_back(&target);
 
     //遺物の処理
     //光円錐の処理
     if(isSamePath)  
     {
-        lightCone->onAttackEnd(this, ctx, targetEnemies);
+        lightCone->onAttack(this, ctx, targetEnemies);
+        lightCone->onFollowUpAttack(this, ctx, targetEnemies);
         lightCone->onInspectEnemy(this, ctx, &target);
     }
     //キャラの処理
@@ -950,11 +996,12 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
             }
             // 乱数生成の初期化
             float roll = RandomGen::getRandomFloat();
-            bool isCrit = false;
+            isCrit = false;
 
             if(roll < status.CritRate)
             {
-                isCrit = true;    
+                isCrit = true;  
+                if(isCritOnAttack == false) isCritOnAttack = true;
             }
 
             //ダメージ計算
@@ -990,6 +1037,10 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
                 "CtoE",
                 "additional"
             );
+            if(isSamePath && isCrit)
+            {
+                lightCone->onWarmerCriticalHit(this, ctx, &target);
+            }
         }
 
         //靭性削り
@@ -1022,16 +1073,18 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
     {
         lightCone->onInspectEnemyEnd(this, ctx, &target);
         lightCone->onAttackEnd(this, ctx, targetEnemies);
-        lightCone->onUltimateEnd(this, ctx, targetEnemies);
+        lightCone->onFollowUpAttackEnd(this, ctx, targetEnemies);
         if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx, &target);
         if(!target.isAlive()) lightCone->onWarmerKill(this, ctx);
     }
+
     for(int i = 0; i < party.size(); i++)
     {
         if(party[i]->isSamePath)
         {
-            if(target.isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, &target);
+            if(target.isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies);
             if(!target.isAlive())                   party[i]->lightCone->onKill(party[i], ctx);
+            if(isCritOnAttack)                        party[i]->lightCone->onCriticalHit(party[i], ctx);
         }
     }
     //キャラの処理

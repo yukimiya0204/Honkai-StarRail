@@ -21,10 +21,9 @@ int CalcBleedDmg(const Status* attacker, const Status* defender, bool isElite)
     Damage d;
     float value = isElite ? DEBUFF_BLEED_ELITE_DAMAGE : DEBUFF_BLEED_NOMAL_DAMAGE;
     float finalDmg =d.Sustain_calc(value * defender->MaxHp, 
-        (1.0f + attacker->BreakEff),
+        (1.0f + attacker->Physical_DMG_Boost + attacker->Dot_DMG_Boost),
         d.DamageCalc_defMultiplier(defender->Level,
         attacker->Level, defender->Def, 0.0f, attacker->def_Ignore),
-        //次は属性耐性係数から
         d.AttributeRes_calc(defender->Physical_RES, attacker->Physical_RES_PEN),
         d.DMGTaken_calc(attacker->Physical_DMG_Taken, 0.0f),
         d.BreakMulti_calc(defender->Toughness)
@@ -36,10 +35,9 @@ int CalcBleedDmg(const Status* attacker, const Status* defender, bool isElite)
 int CalcBurnDmg(const Status* attacker, Status* defender){
     Damage d;
     float finalDmg =d.Sustain_calc(DEBUFF_BURN_BASE * levelStatusTable(attacker->Level - 1), 
-        (1.0f + attacker->BreakEff),
+        (1.0f + attacker->Fire_DMG_Boost + attacker->Dot_DMG_Boost),
         d.DamageCalc_defMultiplier(defender->Level,
         attacker->Level, defender->Def,0.0f, attacker->def_Ignore),
-        //次は属性耐性係数から
         d.AttributeRes_calc(defender->Fire_RES, attacker->Fire_RES_PEN),
         d.DMGTaken_calc(attacker->Fire_DMG_Taken, 0.0f),
         d.BreakMulti_calc(defender->Toughness)
@@ -53,7 +51,7 @@ int CalcFrozenDmg(const Status* attacker, const Status* defender)
 {
     Damage d;
     float finalDmg =d.Sustain_calc(DEBUFF_FROZEN_BASE * levelStatusTable(attacker->Level - 1), 
-        (1.0f + attacker->BreakEff),
+        (1.0f + attacker->Ice_DMG_Boost + attacker->Dot_DMG_Boost),
         d.DamageCalc_defMultiplier(defender->Level,
         attacker->Level, defender->Def, 0.0f, attacker->def_Ignore),
         d.AttributeRes_calc(defender->Ice_RES, attacker->Ice_RES_PEN),
@@ -69,7 +67,7 @@ int CalcFrozenDmg(const Status* attacker, const Status* defender)
 int CalcShockDmg(const Status* attacker, Status* defender){
     Damage d;
     float finalDmg =d.Sustain_calc(DEBUFF_SHOCK_BASE * levelStatusTable(attacker->Level - 1), 
-        (1.0f + attacker->BreakEff),
+        (1.0f + attacker->Lightning_DMG_Boost + attacker->Dot_DMG_Boost),
         d.DamageCalc_defMultiplier(defender->Level,
         attacker->Level, defender->Def, 0.0f, attacker->def_Ignore),
         //次は属性耐性係数から
@@ -83,12 +81,12 @@ int CalcShockDmg(const Status* attacker, Status* defender){
 int CalcWindshearDmg(const Status* attacker, const Status* defender, int &stack, bool isElite){
     Damage d;
     float finalDmg =d.Sustain_calc(DEBUFF_WINDSHEAR_BASE * stack * levelStatusTable(attacker->Level - 1), 
-        (1.0f + attacker->BreakEff),
+        (1.0f + attacker->Wind_DMG_Boost + attacker->Dot_DMG_Boost),
         d.DamageCalc_defMultiplier(defender->Level,
         attacker->Level, defender->Def, 0.0f, attacker->def_Ignore),
         //次は属性耐性係数から
-        d.AttributeRes_calc(defender->Fire_RES, attacker->Fire_RES_PEN),
-        d.DMGTaken_calc(attacker->Fire_DMG_Taken, 0.0f),
+        d.AttributeRes_calc(defender->Wind_RES, attacker->Wind_RES_PEN),
+        d.DMGTaken_calc(attacker->Wind_DMG_Taken, 0.0f),
         d.BreakMulti_calc(defender->Toughness)
     );
     //ここで敵の判別をしてスタックの付与数を判別する
@@ -97,7 +95,7 @@ int CalcWindshearDmg(const Status* attacker, const Status* defender, int &stack,
     }else{
         stack++;
     }
-    if(stack > DEBUFF_ENTANGLEMENT_MAX_STACK) stack = DEBUFF_ENTANGLEMENT_MAX_STACK;
+    if(stack > DEBUFF_WINDSHEAR_MAX_STACK) stack = DEBUFF_WINDSHEAR_MAX_STACK;
     return finalDmg;
 
 }
@@ -107,12 +105,12 @@ int CalcEntanglementDmg(const Status* attacker, Status* defender, int &stack)
 {
     Damage d;
     float finalDmg =d.Sustain_calc(DEBUFF_ENTANGLEMENT_BASE * stack * levelStatusTable(attacker->Level - 1) * d.ToughnessMultiplier_calc(defender->MaxToughness), 
-        (1.0f + attacker->BreakEff),
+        (1.0f + attacker->Quantum_DMG_Boost + attacker->Dot_DMG_Boost),
         d.DamageCalc_defMultiplier(defender->Level,
         attacker->Level, defender->Def, 0.0f, attacker->def_Ignore),
         //次は属性耐性係数から
-        d.AttributeRes_calc(defender->Wind_RES, attacker->Wind_RES_PEN),
-        d.DMGTaken_calc(attacker->Wind_DMG_Taken, 0.0f),
+        d.AttributeRes_calc(defender->Quantum_RES, attacker->Quantum_RES_PEN),
+        d.DMGTaken_calc(attacker->Quantum_DMG_Taken, 0.0f),
         d.BreakMulti_calc(defender->Toughness)
     );
     return finalDmg;
@@ -126,7 +124,7 @@ int CalcEntanglementDmg(const Status* attacker, Status* defender, int &stack)
 int HimekoSkillBurnDmg(const Status* himeko, const Status* enemy, float value){
     Damage d;
     float finalDmg =d.Sustain_calc(himeko->RealAtk * value,//倍率30%　攻撃力 
-        (1.0f + himeko->BreakEff),
+        (1.0f + himeko->Fire_DMG_Boost + himeko->Dot_DMG_Boost),
         d.DamageCalc_defMultiplier(enemy->Level,
         himeko->Level, enemy->Def, 0.0f, himeko->def_Ignore),
         //次は属性耐性係数から
@@ -150,5 +148,24 @@ int SilvermaneGunnerSkillBleedDmg(const Status* silvermanegunner, const Status* 
         d.BreakMulti_calc(character->Toughness)
     );
 
+    return finalDmg;
+}
+
+
+//-------------------------------------
+//光円錐による持続ダメージ
+//-------------------------------------
+int TrendOfTheUniversalMarketBurnDmg(const Status* character, const Status* enemy, float value){
+    Damage d;
+    float finalDmg =d.Sustain_calc(character->RealDef * value,//倍率??%　防御力 
+        (1.0f + character->Fire_DMG_Boost + character->Dot_DMG_Boost),
+        d.DamageCalc_defMultiplier(enemy->Level,
+        character->Level, enemy->Def, 0.0f, character->def_Ignore),
+        //次は属性耐性係数から
+        d.AttributeRes_calc(enemy->Fire_RES, character->Fire_RES_PEN),
+        d.DMGTaken_calc(character->Fire_DMG_Taken, 0.0f),
+        d.BreakMulti_calc(enemy->Toughness)
+    );
+    
     return finalDmg;
 }

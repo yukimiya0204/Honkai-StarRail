@@ -86,6 +86,22 @@ std::string JsonLoader::BuffDebuffTypeToString(const BuffType type){
     case DEBUFF_EFFECT_HIT_DOWN: return "EFFECT_HIT_DOWN";
     case DEBUFF_EFFECT_RES_DOWN: return "EFFECT_RES_DOWN";
 
+    //=====治癒量=====
+    case BUFF_HEALING_RATE_UP: return "HEALING_RATE_UP";
+    case DEBUFF_HEALING_RATE_DOWN: return "HEALING_RATE_DOWN";
+
+    //=====EP回復効率=====
+    case BUFF_ENERGY_REGENE_UP: return "ENERGY_REGENE_UP";
+    case DEBUFF_ENERGY_REGENE_DOWN: return "ENERGY_REGENE_DOWN";
+
+    //=====シールド強化=====
+    case BUFF_SHIELD_BOOST_UP: return "SHIELD_BOOST_UP";
+    case DEBUFF_SHIELD_BOOST_DOWN: return "SHIELD_BOOST_DOWN";
+
+    //=====撃破特効=====
+    case BUFF_BREAK_EFFECT_UP: return "BREAK_EFFECT_UP";
+    case DEBUFF_BREAK_EFFECT_DOWN: return "BREAK_EFFECT_DOWN";
+
     //=====属性与ダメージ=====
     case BUFF_PHYSICAL_DMG_UP: return "PHYSICAL_DMG_UP";
     case BUFF_FIRE_DMG_UP: return "FIRE_DMG_UP";
@@ -106,11 +122,17 @@ std::string JsonLoader::BuffDebuffTypeToString(const BuffType type){
     case BUFF_BASIC_DMG_UP: return "BASIC_DMG_UP";
     case BUFF_SKILL_DMG_UP: return "SKILL_DMG_UP";
     case BUFF_ULT_DMG_UP: return "ULT_DMG_UP";
+    case BUFF_FOLLOW_DMG_UP: return "FOLLOW_DMG_UP";
+    case BUFF_DOT_DMG_UP: return "DOT_DMG_UP";
+    case BUFF_ADDITIONAL_DMG_UP: return "ADDITIONAL_DMG_UP";
     case BUFF_DMG_ALL_UP: return "DMG_ALL_UP";
     case BUFF_ELEMENT_DMG_ALL_UP: return "ELEMENT_DMG_ALL_UP";
     case DEBUFF_BASIC_DMG_DOWN: return "BASIC_DMG_DOWN";
     case DEBUFF_SKILL_DMG_DOWN: return "SKILL_DMG_DOWN";
     case DEBUFF_ULT_DMG_DOWN: return "ULT_DMG_DOWN";
+    case DEBUFF_FOLLOW_DMG_DOWN: return "FOLLOW_DMG_DOWN";
+    case DEBUFF_DOT_DMG_DOWN: return "DOT_DMG_DOWN";
+    case DEBUFF_ADDITIONAL_DMG_DOWN: return "ADDITIONAL_DMG_DOWN";
     case DEBUFF_DMG_ALL_DOWN: return "DMG_ALL_DOWN";
     case DEBUFF_ELEMENT_DMG_ALL_DOWN: return "ELEMENT_DMG_ALL_DOWN";
 
@@ -172,12 +194,14 @@ std::string JsonLoader::BuffDebuffTypeToString(const BuffType type){
     case BUFF_FOLLOW_DMG_TAKEN_UP: return "FOLLOW_DMG_TAKEN_UP";
     case BUFF_DOT_DMG_TAKEN_UP: return "DOT_DMG_TAKEN_UP";
     case BUFF_ADDITIONAL_DMG_TAKEN_UP: return "ADDITIONAL_DMG_TAKEN_UP";
+    case BUFF_DMG_TAKEN_ALL_UP: return "DMG_TAKEN_ALL_UP";
     case DEBUFF_BASIC_DMG_TAKEN_DOWN: return "BASIC_DMG_TAKEN_DOWN";
     case DEBUFF_SKILL_DMG_TAKEN_DOWN: return "SKILL_DMG_TAKEN_DOWN";
     case DEBUFF_ULT_DMG_TAKEN_DOWN: return "ULT_DMG_TAKEN_DOWN";
     case DEBUFF_FOLLOW_DMG_TAKEN_DOWN: return "FOLLOW_DMG_TAKEN_DOWN";
     case DEBUFF_DOT_DMG_TAKEN_DOWN: return "DOT_DMG_TAKEN_DOWN";
     case DEBUFF_ADDITIONAL_DMG_TAKEN_DOWN: return "ADDITIONAL_DMG_TAKEN_DOWN";
+    case DEBUFF_DMG_TAKEN_ALL_DOWN: return "DMG_TAKEN_ALL_DOWN";
 
     //==== 状態異常 ====
     case DEBUFF_BURN: return "BURN";

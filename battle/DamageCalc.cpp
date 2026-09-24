@@ -6,6 +6,8 @@
 #include "DamageCalc.h"
 #include "../common/Types.h"
 #include "../character/Character.h"
+#include "BattleContext.h"
+#include "../lightcone/lightcones/preservation/ThisIsMe.h"
 
 
 Damage::Damage()
@@ -60,6 +62,35 @@ float Damage::BaseDmg_calc(const int referStatus, const float trajectoryMagnific
     float BaseDmg = referStatus * trajectoryMagnification + AddedDamage;
     return BaseDmg;
 }
+
+float Damage::BaseDmg_Additive_calc(Character* character, BattleContext& ctx, Enemy* enemy, std::string type){
+    std::vector<Character*>& party = ctx.getParty();
+    float additive = 0.0f;
+    
+    //名称	内容	バフ対象	計算式
+    //トパーズ＆カブ	必殺技「赤字を黒字に！」	自己	攻撃力75~150%
+    //桂乃芬	星魂2「歯を磨きながら口笛を吹く」	自己	攻撃力40%
+    //三月なのか	星魂4「もう失いたくない」	自己	防御力30%
+    //景元	星魂1「流星雷霆 山をも砕く」	自己	メインターゲットに対するダメージ倍率25%分
+    //カフカ	星魂6「回る、静かに」	自己	攻撃力156%
+    //刃	星魂1「形寿記せし剣身 地獄変の如く」	自己	失ったHPの累計150%
+    //刃	星魂6「涸れし魂魄留まりて 此の身に戻る」	自己	最大HP50%
+    //丹恒	必殺技「洞天幻化、長夢一覚」	自己	攻撃力72~120%
+    //サンポ	星魂6「消費のアップグレード」	自己	攻撃力15%
+    //御空	天賦「徹札矢」	自己	攻撃力40~80%
+    //符玄	星魂6「種陵」	自己	味方全体が失った累計HP200%
+    //クラーラ	必殺技「命令じゃなくて約束」	自己	攻撃力96~150%
+    //ナターシャ	星魂6「医者仁心」	自己	最大HP40%
+    //開拓者-存護	星魂1「大地芯髄の鳴動」	自己	防御力×倍率
+    //これがウチだよ！	光円錐効果「新たな章」	自己	防御力60~120%
+    if(character->lightCone->id == LIGHTCONE_ID_This_Is_Me && character->isSamePath && type == "Ult")
+    {
+        ThisIsMe* thisIsMe = dynamic_cast<ThisIsMe*>(character->lightCone);
+        additive += thisIsMe->getAdditiveValue(character, enemy->enemy_id);
+    }
+    return additive;
+}
+
 //弱体化
 float Damage::WeakMultiplier(const float Weaken){
     return 1.0f - Weaken;
@@ -135,14 +166,13 @@ float Damage::Damage_calc(const float baseDmg, const float critMulti,
 //持続ダメージ
 //-------------------------
 float Damage::Sustain_calc(const float baseDmg, 
-         const float BreakEff, const float defMulti,
+         const float dmgCoefficient, const float defMulti,
          const float AttributeRes, const float DMGTaken, const float breakMulti)
 {
             //最終ダメージ
     
-    printf("%.3f * %.3f * %.3f * %.3f * %.3f * %.3f\n",baseDmg , BreakEff, defMulti, AttributeRes, DMGTaken, breakMulti);
-    float finalDmg =(
-        baseDmg * BreakEff * defMulti * AttributeRes * DMGTaken * breakMulti);
+    printf("%.3f * %.3f * %.3f * %.3f * %.3f * %.3f\n",baseDmg , dmgCoefficient, defMulti, AttributeRes, DMGTaken, breakMulti);
+    float finalDmg = baseDmg * dmgCoefficient * defMulti * AttributeRes * DMGTaken * breakMulti;
     printf("[finalDmg]%f\n", finalDmg);
     
     return finalDmg;
