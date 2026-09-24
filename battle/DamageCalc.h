@@ -3,6 +3,8 @@
 #include <string>
 
 #include "../character/Status.h"
+#include "BattleContext.h"
+
 class Character;
 class Enemy;
 
