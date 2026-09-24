@@ -52,7 +52,7 @@ void FlamesAfar::onWarmerHit(Character* character, BattleContext&, Enemy*)
     }
     available = false;
     currentHp = character->status.CurrentHp;
-    character->heal(static_cast<int>(character->status.MaxHp * getHealRate()));
+    character->heal(static_cast<int>(character->status.MaxHp * healRate));
 
     BuffEntry buff = {};
     buff.sourceId = id;
