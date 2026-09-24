@@ -280,7 +280,6 @@ typedef enum{
     DEBUFF_DOT_DMG_TAKEN_DOWN,
     DEBUFF_ADDITIONAL_DMG_TAKEN_DOWN,
     DEBUFF_DMG_TAKEN_ALL_DOWN,
-    DEBUFF_DMG_TAKEN_ALL_DOWN,
 
 //====ダメージ減少====
     //--- BUFF ---

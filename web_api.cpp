@@ -374,7 +374,7 @@ static int advanceUntilPlayerTurn(){
             Character* c = (Character*)next->unit;
 
             c->onMyTurnStart(ctx);
-            if(c->isSamePath) c->lightCone->onMyTurnStart(c, ctx, c->targetEnemies);
+            if(c->isSamePath) c->lightCone->onMyTurnStart(c, ctx);
             //バフ・デバフ
             if(!c->isAdditionalTurn){
                 c->tickDebuffs(ctx);
@@ -451,7 +451,7 @@ int doBasicAttack(int charIndex, int enemyIndex)
         member->onTurnEnd(targetEnemies, ctx, enemyIndex);
     }
     c->onMyTurnEnd(ctx);
-    if(c->isSamePath) c->lightCone->onMyTurnStart(c, ctx, c->targetEnemies);
+    if(c->isSamePath) c->lightCone->onMyTurnStart(c, ctx);
     sim.removeDeadEnemy(ctx);
 
     // 再行動処理
@@ -467,7 +467,6 @@ int doBasicAttack(int charIndex, int enemyIndex)
 
         if(party[i]->oneMore && party[i]->remainingExtraTurn > 0)
         {
-            //printf("[debug] 9-2: 再行動 i=%d\n", i);
             party[i]->oneMore = false;
             party[i]->isAdditionalTurn = true;
             party[i]->remainingExtraTurn--;
