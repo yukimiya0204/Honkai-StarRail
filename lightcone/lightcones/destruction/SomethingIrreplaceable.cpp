@@ -64,7 +64,7 @@ void SomethingIrreplaceable::onEquip(Character* character){
     character->status.AtkBoost += AttackBoost;
 }
 
-void SomethingIrreplaceable::onTurnStart(Character* character, BattleContext& ctx, std::vector<Enemy*>&){
+void SomethingIrreplaceable::onTurnStart(Character* character, BattleContext& ctx){
     if(buffOn){
         buffOn = false;
     }
