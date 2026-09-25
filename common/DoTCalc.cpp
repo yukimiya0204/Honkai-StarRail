@@ -1,6 +1,7 @@
 #include "DoTCalc.h"
 #include "Table.h"
 #include "../battle/DamageCalc.h"
+
 //------------------------------------
 // デバフ付与確率
 //-------------------------------
@@ -133,6 +134,37 @@ int HimekoSkillBurnDmg(const Status* himeko, const Status* enemy, float value){
         d.BreakMulti_calc(enemy->Toughness)
     );
     
+    return finalDmg;
+}
+
+//彦卿の天賦による凍結付加ダメージ
+int YanqingGiftFrozenDmg(const Status* yanqing, const Enemy* enemy, float value){
+
+    // 乱数生成 of 初期化
+    float roll = RandomGen::getRandomFloat();
+    bool isCrit = false;
+
+    if(roll < yanqing->CritRate)
+    {
+        isCrit = true;    
+    }
+
+    Damage d;
+    float finalDmg =d.Damage_calc
+    (
+        d.BaseDmg_calc(yanqing->RealAtk, value, 0),
+        d.DamageCalc_critMultiplier(isCrit, yanqing->CritDmg),
+        d.DamageCoefficient_calc(yanqing->Ice_DMG_Boost, yanqing->Additional_DMG_Boost),
+        d.WeakMultiplier(yanqing->Weaken),
+        d.DamageCalc_defMultiplier(enemy->status.Level,
+        yanqing->Level,  enemy->status.Def, 0.0f, yanqing->def_Ignore),
+        d.AttributeRes_calc(enemy->status.Ice_RES, yanqing->Ice_RES_PEN),
+        d.DMGTaken_calc(yanqing->Ice_DMG_Taken, yanqing->Additional_DMG_Taken),
+        d.DMG_Mitigation_Multiplier(enemy->buffs),
+        d.BreakMulti_calc(enemy->status.Toughness),
+        &enemy->status
+    );
+
     return finalDmg;
 }
 

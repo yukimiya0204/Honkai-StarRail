@@ -111,6 +111,20 @@
         "EffectRes" : 0.18,
         "Ice_DMG_Boost" : 0.224,
         "DefBoost": 0.125
+    },
+    "Yanqing": {
+        "Hp"    : 8920,
+        "level"    : 80,
+        "Atk"      : 679,
+        "Def"      : 412,
+        "Spd"      : 109,
+        "CritRate" : 0.05,
+        "CritDmg"  : 0.50,
+        "MaxEP"    : 130.0,
+        "AbleEP"   : 130.0,
+        "AtkBoost" : 0.28,
+        "Ice_DMG_Boost" : 0.144,
+        "HpBoost": 0.10
     }
 
 }

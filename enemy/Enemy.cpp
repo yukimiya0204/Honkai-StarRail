@@ -1274,6 +1274,30 @@ void Enemy::tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff){
                name.c_str(), static_cast<int>(dmg), buff.duration);
             break;
         }
+        case DEBUFFID_YANQING_GIFT_FROZEN:
+        {
+            // 彦卿の天賦による凍結付加ダメージ処理
+            Status* attackerStatus = ctx.getCharStatusById(buff.sourceId);
+            float dmg = YanqingGiftFrozenDmg(attackerStatus, this, buff.value);
+            BattleLog::addDamage
+            (
+                attackerStatus->MaxHp, attackerStatus->CurrentHp,
+                attackerStatus->MaxToughness, attackerStatus->Toughness,
+                attackerStatus->MaxEP, attackerStatus->CurrentEP,
+                attackerStatus->MaxShield, attackerStatus->Shield,
+                status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
+                status.MaxToughness, status.Toughness,
+                status.MaxEP, status.CurrentEP,
+                status.MaxShield, status.Shield,
+                JsonLoader::idToNameJp(buff.sourceId), EnemyLoader::idToNameJp(id), static_cast<int>(dmg), false,
+                "CtoE",
+                "dot_frozen"
+            );
+            takeDebuff(static_cast<int>(dmg), ELEMENT_ICE);
+            printf("[スキル持続] %s に %d ダメージ (残り%dターン)\n",//デバック用
+               name.c_str(), static_cast<int>(dmg), buff.duration);
+            break;
+        }
         case BUFFID_TREND_OF_THE_UNIVERSAL_MARKET_BURN:
         {
             // 光円錐の持続ダメージ処理
