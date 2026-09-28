@@ -33,7 +33,7 @@ void HiddenShadow::onSkill(Character* character, BattleContext& ctx, std::vector
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = false;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = getBasicAttackBoost();
     buff.duration = -1;
     buff.stack = -1;

@@ -34,7 +34,7 @@ void UntoTomorrowsMorrow::onEquip(Character* character)
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = getHealingBoost();
     buff.duration = -1;
     buff.durationType = DURATION_TYPE_FOREVER;
@@ -49,11 +49,11 @@ void UntoTomorrowsMorrow::applyDmgBoost(Character* character)
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_UNTO_TOMORROWS_MORROW_DMG_ALL_UP;
-    buff.type = BUFF_DMG_ALL_UP;
+    buff.type = BUFF_ALL_DMG_UP;
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = getDmgBoost();
     buff.duration = -1;
     buff.durationType = DURATION_TYPE_FOREVER;

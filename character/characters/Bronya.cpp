@@ -35,11 +35,6 @@ Bronya::Bronya()
 
 }
 
-Bronya::~Bronya()
-{
-    //何もしない
-}
-
 float Bronya::BasicTrajectoryTable() const
 {
     const float table[] = {0.50f, 0.60f, 0.70f, 0.80f, 0.90f, 1.00f, 1.10f};
@@ -76,6 +71,67 @@ float Bronya::GiftTrajectoryTable() const
 {
     const float table[] = { 0.15f, 0.165f, 0.18f, 0.195f, 0.21f, 0.225f, 0.24375f, 0.2625f, 0.28125f, 0.30f, 0.315f, 0.33f };
     return table[GiftTrajectory - 1];
+}
+
+
+
+void Bronya::applyBronyaAdditional1(Character& target, BattleContext& ctx)
+{
+    if(!AdditionalAbility1_isOn) return;
+    if(searchBuffToCharacter(BUFFID_BRONYA_ADDITIONAL1, target)) return;
+
+    BuffEntry buff;
+    buff.sourceId = this->id;
+    buff.uniqueId = -1; 
+    buff.either = BUFF;
+    buff.buffId = BUFFID_BRONYA_ADDITIONAL1;
+    buff.type = BUFF_ALL_ELEMENT_DMG_UP;
+    buff.isOwnBuff = (target.name == this->name ? true : false);
+    buff.isChar = true;
+    buff.isSkill = true;
+    buff.isDoT = false;
+    buff.value = 0.10f;
+    buff.duration = -1; 
+    buff.stack = -1; 
+    buff.durationType = DURATION_TYPE_FOREVER;
+
+    printf("[%s] ダメージバフが適用されました。\n", name.c_str());
+    
+    target.addBuff(buff);   
+    
+}
+
+//追加能力2 通常攻撃のときは強制的に会心率100%
+float Bronya::applyBronyaAdditional2() const
+{
+    if(AdditionalAbility2_isOn)    return 1.0f;                //必ず1.0f(会心率100%)
+    else                    return status.CritRate;     //現在の会心率を返す
+}
+
+
+void Bronya::applyBronyaAdditional3(Character& target, BattleContext& ctx) 
+{
+    if(!AdditionalAbility3_isOn) return;
+
+    BuffEntry buff;
+    buff.sourceId = this->id;
+    buff.uniqueId = -1; 
+    buff.either = BUFF;
+    buff.buffId = BUFFID_BRONYA_ADDITIONAL3;
+    buff.type = BUFF_DEF_UP;
+    buff.isOwnBuff = (target.name == this->name ? true : false);
+    buff.isChar = true;
+    buff.isSkill = true;
+    buff.isDoT = false;
+    buff.value = 0.20f;
+    buff.duration = 2; 
+    buff.stack = -1; 
+    buff.durationType = DURATION_TYPE_TURN;
+
+    printf("[%s] 防御バフが適用されました。\n", name.c_str());
+
+    target.addBuff(buff);   
+   
 }
 
 // 選択したキャラのランダムなデバフを解除する
@@ -140,11 +196,11 @@ void Bronya::applySkillBuff(Character& target, BattleContext& ctx)
     buff.uniqueId = -1; 
     buff.either = BUFF;
     buff.buffId = BUFFID_BRONYA_SKILL_DMG_ALL_UP; 
-    buff.type = BUFF_ELEMENT_DMG_ALL_UP;
+    buff.type = BUFF_ALL_ELEMENT_DMG_UP;
     buff.isOwnBuff = (target.name == this->name ? true : false);
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = SkillTrajectoryTable(); 
     buff.duration = 1; 
     buff.stack = -1; 
@@ -168,7 +224,7 @@ void Bronya::applyUltAttackBoostBuff(Character& target, BattleContext& ctx)
     buff.isOwnBuff = (target.name == this->name ? true : false);
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = UltAtttackBoostTrajectoryTable();
     buff.duration = 2; 
     buff.stack = -1; 
@@ -192,7 +248,7 @@ void Bronya::applyUltCritDamageBuff(Character& target, BattleContext& ctx)
     buff.isOwnBuff = (target.name == this->name ? true : false);
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = UltCritDmgTrajectoryTable() * status.CritDmg + UltConstantCritDmgTrajectoryTable();
     buff.duration = 2; 
     buff.stack = -1; 
@@ -204,65 +260,9 @@ void Bronya::applyUltCritDamageBuff(Character& target, BattleContext& ctx)
     target.addBuff(buff);
 }
 
-
-
-void Bronya::applyBronyaAdditional1(Character& target, BattleContext& ctx)
+Bronya::~Bronya()
 {
-    if(!AdditionalAbility1_isOn) return;
-    if(searchBuffToCharacter(BUFFID_BRONYA_ADDITIONAL1, target)) return;
-
-    BuffEntry buff;
-    buff.sourceId = this->id;
-    buff.uniqueId = -1; 
-    buff.either = BUFF;
-    buff.buffId = BUFFID_BRONYA_ADDITIONAL1;
-    buff.type = BUFF_ELEMENT_DMG_ALL_UP;
-    buff.isOwnBuff = (target.name == this->name ? true : false);
-    buff.isChar = true;
-    buff.isSkill = true;
-    buff.isSustain = false;
-    buff.value = 0.10f;
-    buff.duration = -1; 
-    buff.stack = -1; 
-    buff.durationType = DURATION_TYPE_FOREVER;
-
-    printf("[%s] ダメージバフが適用されました。\n", name.c_str());
-    
-    target.addBuff(buff);   
-    
-}
-
-//追加能力2 通常攻撃のときは強制的に会心率100%
-float Bronya::applyBronyaAdditional2() const
-{
-    if(AdditionalAbility2_isOn)    return 1.0f;                //必ず1.0f(会心率100%)
-    else                    return status.CritRate;     //現在の会心率を返す
-}
-
-
-void Bronya::applyBronyaAdditional3(Character& target, BattleContext& ctx) 
-{
-    if(!AdditionalAbility3_isOn) return;
-
-    BuffEntry buff;
-    buff.sourceId = this->id;
-    buff.uniqueId = -1; 
-    buff.either = BUFF;
-    buff.buffId = BUFFID_BRONYA_ADDITIONAL3;
-    buff.type = BUFF_DEF_UP;
-    buff.isOwnBuff = (target.name == this->name ? true : false);
-    buff.isChar = true;
-    buff.isSkill = true;
-    buff.isSustain = false;
-    buff.value = 0.20f;
-    buff.duration = 2; 
-    buff.stack = -1; 
-    buff.durationType = DURATION_TYPE_TURN;
-
-    printf("[%s] 防御バフが適用されました。\n", name.c_str());
-
-    target.addBuff(buff);   
-   
+    //何もしない
 }
 
 
@@ -284,6 +284,14 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         lightCone->onInspectEnemy(this, ctx, &target);
     }
     //キャラの処理
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttack(targetEnemies, ctx, select);
+            party[i]->onBasicAttackStart(targetEnemies, ctx, select);
+        }
+    }
     //EPの追加
     gainEP(20.0f);
 
@@ -393,7 +401,14 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     }
 
     //キャラの処理
-
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttackEnd(targetEnemies, ctx, select);
+            party[i]->onBasicAttackEnd(targetEnemies, ctx, select);
+        }
+    }
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
@@ -404,14 +419,28 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     }
 }
 
+void Bronya::useSkill(Enemy& target, BattleContext& ctx, int select)
+{
+
+}
+
 void Bronya::useSkillToCharacter(Character& target, BattleContext& ctx, int select)
 {
     std::vector<Character*>& party = ctx.getParty();
-
+    std::vector<Character*> targetCharacters;
+    targetCharacters.push_back(&target);
     //遺物の処理
     //光円錐の処理
     if(isSamePath) lightCone->onSkill(this, ctx, targetEnemies);
     //キャラの処理
+
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onSkillToCharacterStart(targetCharacters, ctx, select);
+        }
+    }
     applySkillDefuseDebuff(target, ctx);
     applySkillActImmediatelyBuff(target, ctx);
     applySkillBuff(target, ctx);
@@ -439,27 +468,48 @@ void Bronya::useSkillToCharacter(Character& target, BattleContext& ctx, int sele
     if(isSamePath) lightCone->onSkillEnd(this, ctx, targetEnemies);
     //キャラの処理
 
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onSkillToCharacterEnd(targetCharacters, ctx, select);
+        }
+    }
+
+}
+
+void Bronya::useUltimate(Enemy& target, BattleContext& ctx, int select)
+{
+
 }
 
 void Bronya::useUltimateToCharacter(Character& target, BattleContext& ctx, int select)
 {
     std::vector<Character*>& party = ctx.getParty();
+    std::vector<Character*> targetCharacters;
+    targetCharacters.insert(targetCharacters.end(), party.begin(), party.end());
 
     //遺物の処理
     //光円錐の処理
     if(isSamePath) lightCone->onUltimate(this, ctx, targetEnemies);
     //キャラの処理
-    for(int i = 0; i < party.size(); i++)
+
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onUltimateToCharacterStart(targetCharacters, ctx, select);
+        }
+    }
+
+    //EPの追加
+    gainEP(5.0f);
+
+    for(int i = 0; i < party.size(); ++i)
     {
         applyUltAttackBoostBuff(*party[i], ctx);
         applyUltCritDamageBuff(*party[i], ctx);
         
-    }
-    //EPの追加
-    gainEP(5.0f);
-
-    for(int i = 0; i < party.size(); i++)
-    {
         BattleLog::addDamage
         (
             status.MaxHp, status.CurrentHp,
@@ -475,11 +525,21 @@ void Bronya::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
             "ult_buff"
         );
     }
+    
+
 
     //遺物の処理
     //光円錐の処理
     if(isSamePath) lightCone->onUltimateEnd(this, ctx, targetEnemies);
     //キャラの処理
+
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onUltimateToCharacterEnd(targetCharacters, ctx, select);
+        }
+    }
 
 }
 
@@ -512,16 +572,6 @@ void Bronya::onDead(BattleContext& ctx)
     }
 }
 
-void Bronya::useSkill(Enemy& target, BattleContext& ctx, int select)
-{
-
-}
-
-void Bronya::useUltimate(Enemy& target, BattleContext& ctx, int select)
-{
-
-}
-
 void Bronya::onTurnStart(BattleContext& ctx)
 {
 
@@ -536,6 +586,30 @@ void Bronya::onMyTurnEnd(BattleContext& ctx)
 }
 
 void Bronya::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onHealStart(Character& target, BattleContext& ctx)
+{
+}
+
+void Bronya::onHealEnd(Character& target, BattleContext& ctx)
+{
+}
+
+void Bronya::onHealedStart(Character& target, BattleContext& ctx)
+{
+}
+
+void Bronya::onHealedEnd(Character& target, BattleContext& ctx)
+{
+}
+
+void Bronya::onOutSiderHealStart(Character& target, BattleContext& ctx)
+{
+}
+
+void Bronya::onOutSiderHealEnd(Character& target, BattleContext& ctx)
 {
 }
 

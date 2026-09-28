@@ -207,13 +207,13 @@ void Character::tickBuffs(BattleContext& ctx){
         removeBuffEffect(buff);
         // durationを減らして期限切れを削除
         if(buff.isOwnBuff)  { buff.isOwnBuff = false; continue; }
-        if(buff.durationType == DURATION_TYPE_TURN && buff.isSustain == false ) buff.duration--;
+        if(buff.durationType == DURATION_TYPE_TURN && buff.isDoT == false ) buff.duration--;
         
     }
 
     buffs.erase(
         std::remove_if(buffs.begin(), buffs.end(),
-            [](const BuffEntry& b){ return b.durationType == DURATION_TYPE_TURN && b.duration <= 0 && b.isSustain == false; }),
+            [](const BuffEntry& b){ return b.durationType == DURATION_TYPE_TURN && b.duration <= 0 && b.isDoT == false; }),
         buffs.end()
     );
 
@@ -323,7 +323,7 @@ void Character::applyBuffEffect(const BuffEntry& buff){
         case BUFF_WIND_DMG_UP: status.Wind_DMG_Boost += buff.value; break;
         case BUFF_QUANTUM_DMG_UP: status.Quantum_DMG_Boost += buff.value; break;
         case BUFF_IMAGINARY_DMG_UP: status.Imaginary_DMG_Boost += buff.value; break;
-        case BUFF_ELEMENT_DMG_ALL_UP:
+        case BUFF_ALL_ELEMENT_DMG_UP:
             status.Physical_DMG_Boost += buff.value;
             status.Fire_DMG_Boost += buff.value;
             status.Ice_DMG_Boost += buff.value;
@@ -339,7 +339,7 @@ void Character::applyBuffEffect(const BuffEntry& buff){
         case DEBUFF_WIND_DMG_DOWN: status.Wind_DMG_Boost -= buff.value; break;
         case DEBUFF_QUANTUM_DMG_DOWN: status.Quantum_DMG_Boost -= buff.value; break;
         case DEBUFF_IMAGINARY_DMG_DOWN: status.Imaginary_DMG_Boost -= buff.value; break;
-        case DEBUFF_ELEMENT_DMG_ALL_DOWN:
+        case DEBUFF_ALL_ELEMENT_DMG_DOWN:
             status.Physical_DMG_Boost -= buff.value;
             status.Fire_DMG_Boost -= buff.value;
             status.Ice_DMG_Boost -= buff.value;
@@ -355,7 +355,7 @@ void Character::applyBuffEffect(const BuffEntry& buff){
         case BUFF_FOLLOW_DMG_UP: status.Follow_DMG_Boost += buff.value; break;
         case BUFF_DOT_DMG_UP: status.Dot_DMG_Boost += buff.value; break;
         case BUFF_ADDITIONAL_DMG_UP: status.Additional_DMG_Boost += buff.value; break;
-        case BUFF_DMG_ALL_UP:
+        case BUFF_ALL_DMG_UP:
             status.Basic_DMG_Boost += buff.value;
             status.Skill_DMG_Boost += buff.value;
             status.Ult_DMG_Boost += buff.value; 
@@ -369,7 +369,7 @@ void Character::applyBuffEffect(const BuffEntry& buff){
         case DEBUFF_FOLLOW_DMG_DOWN: status.Follow_DMG_Boost -= buff.value; break;
         case DEBUFF_DOT_DMG_DOWN: status.Dot_DMG_Boost -= buff.value; break;
         case DEBUFF_ADDITIONAL_DMG_DOWN: status.Additional_DMG_Boost -= buff.value; break;
-        case DEBUFF_DMG_ALL_DOWN:
+        case DEBUFF_ALL_DMG_DOWN:
             status.Basic_DMG_Boost -= buff.value;
             status.Skill_DMG_Boost -= buff.value;
             status.Ult_DMG_Boost -= buff.value; 
@@ -436,7 +436,7 @@ void Character::applyBuffEffect(const BuffEntry& buff){
         case BUFF_FOLLOW_DMG_TAKEN_UP: status.Follow_DMG_Taken += buff.value; break;
         case BUFF_DOT_DMG_TAKEN_UP: status.Dot_DMG_Taken += buff.value; break;
         case BUFF_ADDITIONAL_DMG_TAKEN_UP: status.Additional_DMG_Taken += buff.value; break;
-        case BUFF_DMG_TAKEN_ALL_UP: 
+        case BUFF_ALL_DMG_TAKEN_UP: 
             status.Basic_DMG_Taken += buff.value;
             status.Skill_DMG_Taken += buff.value;
             status.Ult_DMG_Taken += buff.value;
@@ -450,7 +450,7 @@ void Character::applyBuffEffect(const BuffEntry& buff){
         case DEBUFF_FOLLOW_DMG_TAKEN_DOWN: status.Follow_DMG_Taken -= buff.value; break;
         case DEBUFF_DOT_DMG_TAKEN_DOWN: status.Dot_DMG_Taken -= buff.value; break;
         case DEBUFF_ADDITIONAL_DMG_TAKEN_DOWN: status.Additional_DMG_Taken -= buff.value; break;
-        case DEBUFF_DMG_TAKEN_ALL_DOWN:
+        case DEBUFF_ALL_DMG_TAKEN_DOWN:
             status.Basic_DMG_Taken -= buff.value;
             status.Skill_DMG_Taken -= buff.value;
             status.Ult_DMG_Taken -= buff.value;
@@ -529,7 +529,7 @@ void Character::removeBuffEffect(const BuffEntry& buff){
         case BUFF_WIND_DMG_UP: status.Wind_DMG_Boost -= buff.value; break;
         case BUFF_QUANTUM_DMG_UP: status.Quantum_DMG_Boost -= buff.value; break;
         case BUFF_IMAGINARY_DMG_UP: status.Imaginary_DMG_Boost -= buff.value; break;
-        case BUFF_ELEMENT_DMG_ALL_UP:
+        case BUFF_ALL_ELEMENT_DMG_UP:
             status.Physical_DMG_Boost -= buff.value;
             status.Fire_DMG_Boost -= buff.value;
             status.Ice_DMG_Boost -= buff.value;
@@ -545,7 +545,7 @@ void Character::removeBuffEffect(const BuffEntry& buff){
         case DEBUFF_WIND_DMG_DOWN: status.Wind_DMG_Boost += buff.value; break;
         case DEBUFF_QUANTUM_DMG_DOWN: status.Quantum_DMG_Boost += buff.value; break;
         case DEBUFF_IMAGINARY_DMG_DOWN: status.Imaginary_DMG_Boost += buff.value; break;
-        case DEBUFF_ELEMENT_DMG_ALL_DOWN:
+        case DEBUFF_ALL_ELEMENT_DMG_DOWN:
             status.Physical_DMG_Boost += buff.value;
             status.Fire_DMG_Boost += buff.value;
             status.Ice_DMG_Boost += buff.value;
@@ -561,7 +561,7 @@ void Character::removeBuffEffect(const BuffEntry& buff){
         case BUFF_FOLLOW_DMG_UP: status.Follow_DMG_Boost -= buff.value; break;
         case BUFF_DOT_DMG_UP: status.Dot_DMG_Boost -= buff.value; break;
         case BUFF_ADDITIONAL_DMG_UP: status.Additional_DMG_Boost -= buff.value; break;
-        case BUFF_DMG_ALL_UP:
+        case BUFF_ALL_DMG_UP:
             status.Basic_DMG_Boost -= buff.value;
             status.Skill_DMG_Boost -= buff.value;
             status.Ult_DMG_Boost -= buff.value; 
@@ -575,7 +575,7 @@ void Character::removeBuffEffect(const BuffEntry& buff){
         case DEBUFF_FOLLOW_DMG_DOWN: status.Follow_DMG_Boost += buff.value; break;
         case DEBUFF_DOT_DMG_DOWN: status.Dot_DMG_Boost += buff.value; break;
         case DEBUFF_ADDITIONAL_DMG_DOWN: status.Additional_DMG_Boost += buff.value; break;
-        case DEBUFF_DMG_ALL_DOWN:
+        case DEBUFF_ALL_DMG_DOWN:
             status.Basic_DMG_Boost += buff.value;
             status.Skill_DMG_Boost += buff.value;
             status.Ult_DMG_Boost += buff.value; 
@@ -642,7 +642,7 @@ void Character::removeBuffEffect(const BuffEntry& buff){
         case BUFF_FOLLOW_DMG_TAKEN_UP: status.Follow_DMG_Taken -= buff.value; break;
         case BUFF_DOT_DMG_TAKEN_UP: status.Dot_DMG_Taken -= buff.value; break;
         case BUFF_ADDITIONAL_DMG_TAKEN_UP: status.Additional_DMG_Taken -= buff.value; break;
-        case BUFF_DMG_TAKEN_ALL_UP:
+        case BUFF_ALL_DMG_TAKEN_UP:
             status.Basic_DMG_Taken -= buff.value;
             status.Skill_DMG_Taken -= buff.value;
             status.Ult_DMG_Taken -= buff.value;
@@ -656,7 +656,7 @@ void Character::removeBuffEffect(const BuffEntry& buff){
         case DEBUFF_FOLLOW_DMG_TAKEN_DOWN: status.Follow_DMG_Taken += buff.value; break;
         case DEBUFF_DOT_DMG_TAKEN_DOWN: status.Dot_DMG_Taken += buff.value; break;
         case DEBUFF_ADDITIONAL_DMG_TAKEN_DOWN: status.Additional_DMG_Taken += buff.value; break;
-        case DEBUFF_DMG_TAKEN_ALL_DOWN:
+        case DEBUFF_ALL_DMG_TAKEN_DOWN:
             status.Basic_DMG_Taken += buff.value;
             status.Skill_DMG_Taken += buff.value;
             status.Ult_DMG_Taken += buff.value;
@@ -735,7 +735,7 @@ BuffEntry* Character::searchBuff(BuffId buffid, Enemy* enemy){
 //-------------------------
 void Character::tickDebuffs(BattleContext& ctx) {
     for(auto & buff : buffs){
-        if(buff.isSustain)
+        if(buff.isDoT)
         {
             if(buff.isSkill)
             {
@@ -916,7 +916,7 @@ void Character::applyBleedDebuff(BattleContext& ctx, Enemy& enemy)
     bleedDebuff.isOwnBuff = false;
     bleedDebuff.isChar = true;
     bleedDebuff.isSkill = true;
-    bleedDebuff.isSustain = true;
+    bleedDebuff.isDoT = true;
     bleedDebuff.value = 0.0f;
     bleedDebuff.duration = 2; // 出血のターン数を設定
     bleedDebuff.durationType = DURATION_TYPE_SUSTAIN;
@@ -936,7 +936,7 @@ void Character::applyBurnDebuff(BattleContext& ctx, Enemy& enemy)
     burnDebuff.isOwnBuff = false;
     burnDebuff.isChar = true;
     burnDebuff.isSkill = true;
-    burnDebuff.isSustain = true;
+    burnDebuff.isDoT = true;
     burnDebuff.value = 0.0f;
     burnDebuff.duration = 2; // 燃焼のターン数を設定
     burnDebuff.durationType = DURATION_TYPE_SUSTAIN;
@@ -956,7 +956,7 @@ void Character::applyFrozenDebuff(BattleContext& ctx, Enemy& enemy)
     freezeDebuff.isOwnBuff = false;
     freezeDebuff.isChar = true;
     freezeDebuff.isSkill = true;
-    freezeDebuff.isSustain = true;
+    freezeDebuff.isDoT = true;
     freezeDebuff.value = 0.0f;
     freezeDebuff.duration = 1; // 凍結のターン数を設定
     freezeDebuff.durationType = DURATION_TYPE_SUSTAIN;
@@ -975,7 +975,7 @@ void Character::applyShockDebuff(BattleContext& ctx, Enemy& enemy)
     shockDebuff.isOwnBuff = false;
     shockDebuff.isChar = true;
     shockDebuff.isSkill = true;
-    shockDebuff.isSustain = true;
+    shockDebuff.isDoT = true;
     shockDebuff.value = 0.0f;
     shockDebuff.duration = 2; // 感電のターン数を設定
     shockDebuff.durationType = DURATION_TYPE_SUSTAIN;
@@ -994,7 +994,7 @@ void Character::applyWindShearDebuff(BattleContext& ctx, Enemy& enemy)
     windshearDebuff.isOwnBuff = false;
     windshearDebuff.isChar = true;
     windshearDebuff.isSkill = true;
-    windshearDebuff.isSustain = true;
+    windshearDebuff.isDoT = true;
     windshearDebuff.value = 0.0f;
     windshearDebuff.duration = 2; 
     windshearDebuff.stack = 1;
@@ -1014,7 +1014,7 @@ void Character::applyEntanglementDebuff(BattleContext& ctx, Enemy& enemy)
     entangleDebuff.isOwnBuff = false;
     entangleDebuff.isChar = true;
     entangleDebuff.isSkill = true;
-    entangleDebuff.isSustain = true;
+    entangleDebuff.isDoT = true;
     entangleDebuff.value = 0.0f;
     entangleDebuff.duration = 1; 
     entangleDebuff.stack = 1;
@@ -1040,7 +1040,7 @@ void Character::applyImprisonmentDebuff(BattleContext& ctx, Enemy& enemy){
     imprisonDebuff.isOwnBuff = false;
     imprisonDebuff.isChar = true;
     imprisonDebuff.isSkill = true;
-    imprisonDebuff.isSustain = true;
+    imprisonDebuff.isDoT = true;
     imprisonDebuff.value = 0.10f;
     imprisonDebuff.duration = 1; 
     imprisonDebuff.durationType = DURATION_TYPE_SUSTAIN;

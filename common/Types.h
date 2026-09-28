@@ -163,7 +163,7 @@ typedef enum{
     BUFF_WIND_DMG_UP,
     BUFF_QUANTUM_DMG_UP,
     BUFF_IMAGINARY_DMG_UP,
-    BUFF_ELEMENT_DMG_ALL_UP,
+    BUFF_ALL_ELEMENT_DMG_UP,
 
     //--- DEBUFF ---
     DEBUFF_PHYSICAL_DMG_DOWN,
@@ -173,7 +173,7 @@ typedef enum{
     DEBUFF_WIND_DMG_DOWN,
     DEBUFF_QUANTUM_DMG_DOWN,
     DEBUFF_IMAGINARY_DMG_DOWN,
-    DEBUFF_ELEMENT_DMG_ALL_DOWN,
+    DEBUFF_ALL_ELEMENT_DMG_DOWN,
 //=========================
 
 //=====その他の与ダメージ=====
@@ -184,7 +184,7 @@ typedef enum{
     BUFF_FOLLOW_DMG_UP,
     BUFF_DOT_DMG_UP,
     BUFF_ADDITIONAL_DMG_UP,
-    BUFF_DMG_ALL_UP,
+    BUFF_ALL_DMG_UP,
 
     //--- DEBUFF ---
     DEBUFF_BASIC_DMG_DOWN,    
@@ -193,7 +193,7 @@ typedef enum{
     DEBUFF_FOLLOW_DMG_DOWN,
     DEBUFF_DOT_DMG_DOWN,
     DEBUFF_ADDITIONAL_DMG_DOWN,
-    DEBUFF_DMG_ALL_DOWN,
+    DEBUFF_ALL_DMG_DOWN,
 //=========================
 
 //=====防御関連=====
@@ -230,7 +230,7 @@ typedef enum{
     BUFF_WIND_RES_PEN_UP,
     BUFF_QUANTUM_RES_PEN_UP,
     BUFF_IMAGINARY_RES_PEN_UP,
-    BUFF_ELEMENT_RES_ALL_UP,
+    BUFF_ALL_ELEMENT_RES_UP,
 
     //--- DEBUFF ---
     DEBUFF_PHYSICAL_RES_PEN_DOWN,
@@ -240,7 +240,7 @@ typedef enum{
     DEBUFF_WIND_RES_PEN_DOWN,
     DEBUFF_QUANTUM_RES_PEN_DOWN,
     DEBUFF_IMAGINARY_RES_PEN_DOWN,
-    DEBUFF_ELEMENT_RES_ALL_DOWN,
+    DEBUFF_ALL_ELEMENT_RES_DOWN,
 //================================
 
 //=====属性被ダメージ=====
@@ -270,7 +270,7 @@ typedef enum{
     BUFF_FOLLOW_DMG_TAKEN_UP,
     BUFF_DOT_DMG_TAKEN_UP,
     BUFF_ADDITIONAL_DMG_TAKEN_UP,
-    BUFF_DMG_TAKEN_ALL_UP,
+    BUFF_ALL_DMG_TAKEN_UP,
 
     //--- DEBUFF ---
     DEBUFF_BASIC_DMG_TAKEN_DOWN,
@@ -279,7 +279,7 @@ typedef enum{
     DEBUFF_FOLLOW_DMG_TAKEN_DOWN,
     DEBUFF_DOT_DMG_TAKEN_DOWN,
     DEBUFF_ADDITIONAL_DMG_TAKEN_DOWN,
-    DEBUFF_DMG_TAKEN_ALL_DOWN,
+    DEBUFF_ALL_DMG_TAKEN_DOWN,
 
 //====ダメージ減少====
     //--- BUFF ---
@@ -302,9 +302,6 @@ typedef enum{
     
     BUFF_DEBUFF_MAX    
 }BuffType;
-
-
-
 
 
 

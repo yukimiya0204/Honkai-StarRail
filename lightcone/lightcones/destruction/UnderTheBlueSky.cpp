@@ -33,7 +33,7 @@ void UnderTheBlueSky::onEquip(Character* character)
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = getAtkBoost();
     buff.duration = -1;
     buff.stack = -1;
@@ -53,7 +53,7 @@ void UnderTheBlueSky::onWarmerKill(Character* character, BattleContext&)
     buff.isOwnBuff = true;
     buff.isChar = true;
     buff.isSkill = false;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = getCritRateBoost();
     buff.duration = 3;
     buff.stack = -1;

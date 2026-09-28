@@ -29,7 +29,7 @@ void Mediation::onBattleStart(Character* character, BattleContext& ctx)
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = false;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = getSpdBoost();
     buff.duration = 1;
     buff.stack = -1;

@@ -204,9 +204,10 @@ Status CharacterJson::loadEnemyStatus(const std::string& name) {
 // ===================================
 void CharacterJson::loadEnemyWeakness(
     const std::string& name,
-    Element* weakList,
+    std::vector<Element>& weakList,
     int&     weakCount
 ) {
+    weakList.clear();
     weakCount = 0;
 
     std::ifstream file(dataPath("enemies.json"));
@@ -218,8 +219,8 @@ void CharacterJson::loadEnemyWeakness(
 
     const json& elems = j[name]["weakElements"];
     for (const auto& e : elems) {
-        if (weakCount >= ELEMENT_MAX) break;
-        weakList[weakCount++] = stringToElement(e.get<std::string>());
+        weakList.push_back(stringToElement(e.get<std::string>()));
+        ++weakCount;
     }
 
     printf("[JsonLoader] 敵 %s の弱点を %d 個読み込みました\n",

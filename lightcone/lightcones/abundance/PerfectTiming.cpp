@@ -42,7 +42,7 @@ void PerfectTiming::onEquip(Character* character)
     effectResBuff.isOwnBuff = false;
     effectResBuff.isChar = true;
     effectResBuff.isSkill = true;
-    effectResBuff.isSustain = false;
+    effectResBuff.isDoT = false;
     effectResBuff.value = getEffectRes(); 
     effectResBuff.duration = -1; 
     effectResBuff.stack = -1; 
@@ -61,7 +61,7 @@ void PerfectTiming::onEquip(Character* character)
     healingBoostBuff.isOwnBuff = false;
     healingBoostBuff.isChar = true;
     healingBoostBuff.isSkill = true;
-    healingBoostBuff.isSustain = false;
+    healingBoostBuff.isDoT = false;
     healingBoostBuff.value = calcHealingBoost(character); 
     healingBoostBuff.duration = -1; 
     healingBoostBuff.stack = -1; 

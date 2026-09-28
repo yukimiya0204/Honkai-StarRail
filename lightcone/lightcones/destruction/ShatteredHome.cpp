@@ -9,7 +9,7 @@ ShatteredHome::ShatteredHome(int rank)
     this->rank = rank;
     path = PATH_DESTRUCTION;
 
-    buff.type = BUFF_DMG_ALL_UP;
+    buff.type = BUFF_ALL_DMG_UP;
     buff.value = getDmgBoost();
 }
 
@@ -30,7 +30,7 @@ void ShatteredHome::onEquip(Character* character)
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = -1;
     buff.duration = -1; 
     buff.stack = -1; 

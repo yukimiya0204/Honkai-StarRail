@@ -27,7 +27,7 @@ void Cornucopia::onUltimate(Character* character, BattleContext& ctx, std::vecto
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = getHealingBoost(); 
     buff.duration = 3; 
     buff.stack = -1; 

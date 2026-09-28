@@ -46,7 +46,7 @@ void ForTomorrowsJourney::onUltimate(Character* character, BattleContext&, std::
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_FOR_TOMORROWS_JOURNEY_DMG_UP;
-    buff.type = BUFF_DMG_ALL_UP;
+    buff.type = BUFF_ALL_DMG_UP;
     buff.isOwnBuff = true;
     buff.isChar = true;
     buff.value = getDmgBoost();

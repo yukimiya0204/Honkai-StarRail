@@ -16,7 +16,7 @@ public:
     static Status      loadEnemyStatus(const std::string& name);
     static void       loadEnemyWeakness(
                           const std::string& name,
-                          Element* weakList,
+                          std::vector<Element>& weakList,
                           int&     weakCount
                       );
 

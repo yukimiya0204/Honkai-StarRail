@@ -30,7 +30,7 @@ FuriaeArcher::FuriaeArcher(){
         buff.stack = 3;
         buff.isChar = false;
         buff.isSkill = false;
-        buff.isSustain = false;
+        buff.isDoT = false;
         buff.value = 0.10f;
         buff.type = BUFF_DMG_MIGRATION_UP;
     buffs.push_back(buff);

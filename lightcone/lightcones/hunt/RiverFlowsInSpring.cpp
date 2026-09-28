@@ -41,7 +41,7 @@ void RiverFlowsInSpring::applyBuffs(Character* character, bool isTurnEnd)
 
     BuffEntry dmgBuff = spdBuff;
     dmgBuff.buffId = BUFFID_RIVER_FLOWS_IN_SPRING_DMG_UP;
-    dmgBuff.type = BUFF_DMG_ALL_UP;
+    dmgBuff.type = BUFF_ALL_DMG_UP;
     dmgBuff.value = getDmgBoost();
     character->addBuff(dmgBuff);
 }

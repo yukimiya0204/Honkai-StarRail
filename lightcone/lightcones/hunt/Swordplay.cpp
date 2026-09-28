@@ -47,7 +47,7 @@ void Swordplay::onAttackEnd(Character* character, BattleContext& ctx, std::vecto
         buff.uniqueId = -1;
         buff.either = BUFF;
         buff.buffId = BUFFID_SWORDPLAY_DMG_UP;
-        buff.type = BUFF_DMG_ALL_UP;
+        buff.type = BUFF_ALL_DMG_UP;
         buff.isChar = true;
         buff.value = getDmgBoost();
         buff.duration = -1;

@@ -11,7 +11,7 @@ WoofWalkTime::WoofWalkTime(int rank)
     path = PATH_DESTRUCTION;
 
     dmgAllBuff.value = getDmgBoost();
-    dmgAllBuff.type = BUFF_DMG_ALL_UP;
+    dmgAllBuff.type = BUFF_ALL_DMG_UP;
     isDmgBuffActive = false;
 }
 

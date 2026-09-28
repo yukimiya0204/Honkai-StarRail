@@ -31,7 +31,7 @@ void Adversarial::onWarmerKill(Character* character, BattleContext& ctx)
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = false;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = getSpeedBoost();
     buff.duration = 2;
     buff.stack = -1;

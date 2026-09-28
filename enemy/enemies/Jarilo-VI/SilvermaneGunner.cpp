@@ -89,7 +89,7 @@ void SilvermaneGunner::Piercing_Grenade(Character& c, BattleContext& ctx){
             buff.type       = BUFF_DEBUFF_MAX;
             buff.isChar     = false;
             buff.isSkill    = true;
-            buff.isSustain  = false;
+            buff.isDoT  = false;
             buff.value      = 0.15f;
             buff.duration   = 2;
             buff.stack      = 0;

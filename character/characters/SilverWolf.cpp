@@ -2,7 +2,7 @@
 #include <ctime>
 
 
-#include "Yanqing.h"
+#include "SilverWolf.h"
 #include "../../battle/BattleLog.h"
 #include "../../common/DoTCalc.h"
 #include "../../battle/DamageCalc.h"
@@ -11,49 +11,15 @@
 #include "../../battle/BattleContext.h"
 
 
-/*
-ファイル内のYanqingをSilverWolfに変更
-useBasicAttack関数
-    敵単体にBasicAttackTrajctoryTable()のダメージを与える。
-useSkill関数
-    敵単体に攻撃する。弱点埋め込みを発動する。埋め込む弱点は味方が持つ弱点をランダムで一つ選ぶ。
-    その弱点を敵が有するときは何も発動しない
-    弱点を有しないときは弱点を埋め込み、デバフを発動させる。
 
-    1体の敵に対して、銀郎が埋め込める弱点は１つまでである。100％の基礎確率で全属性耐性ダウンデバフ。
-必要な関数:
-    useSkill関数
-    味方の属性を読み、その中から一つ選択する関数。
-    選択した弱点を敵に対して適応させる関数（このとき敵がその弱点を持つか持たないかで分岐）
-    ・もし銀郎が弱点埋め込みをしていた時
-        その弱点を取り除き、新しい弱点を埋め込む。
-            その弱点を有しないとき
-                弱点属性の属性耐性デバフを付与する関数
-    弱点埋め込みをしていないとき
-        その弱点を埋め込む。
-            その弱点を有しないとき
-                弱点属性のデバフ
-useUltimate関数
-    基礎確率で指定した敵単体にデバフを適用する関数
-天賦関数一覧
-・（攻撃した後に）基礎確率で対象にランダムなデバフを埋め込む関数。３通り。３ターン継続
-    ・攻撃力デバフ関数
-    ・防御力デバフ関数
-    ・速度デバフ関数
-追加能力１　天賦の継続ターンが４ターンになる    
-        　　敵が弱点撃破されたときも天賦発動
-追加能力２　戦闘スキルの敵に埋め込む弱点の継続時間が+1ターン
-追加能力３　（戦闘スキル時）デバフの個数を数えて、デバフの％を挙げる
-            
-*/
 
-Yanqing::Yanqing()
+SilverWolf::SilverWolf()
 {
     //Character基底クラスのメンバを設定
     
     name = "SilverWolf";
     id   = JsonLoader::nameToId(name);
-    printf("[Tingyun コンストラクタ]id : %d\n", id);
+    printf("[SilverWolf コンストラクタ]id : %d\n", id);
     element = ELEMENT_QUANTUM;
     path = PATH_NIHILITY;
     status.BaseAggro = getBaseAggro(path); //アグロ値の初期化
@@ -67,8 +33,6 @@ Yanqing::Yanqing()
     GiftTrajectory = 5;//1~ 12
 
     BasicAttackHitCount = 3;
-    SkillHitCount = 4;
-    FollowUpHitCount = 2; 
 
     AdditionalAbility1_isOn = true;//昇格2 true or false
     AdditionalAbility2_isOn = true;//昇格4 true or false
@@ -76,470 +40,403 @@ Yanqing::Yanqing()
 
 }
 
-Yanqing::~Yanqing()
-{
-    //何もしない
-}
-
-float Yanqing::BasicTrajectoryTable() const 
+float SilverWolf::BasicTrajectoryTable() const 
 {
     const float table[] = { 0.50f, 0.60f, 0.70f, 0.80f, 0.90f, 1.00f, 1.10f };
     return table[BasicTrajectory - 1];
 }
 
-float Yanqing::SkillTrajectoryTable() const
+float SilverWolf::SkillTrajectoryTable()const
 {
     const float table[] = { 1.10f, 1.21f, 1.32f, 1.43f, 1.54f, 1.65f, 1.7875f, 1.925f, 2.0625f, 2.20f, 2.31f, 2.42f };
     return table[SkillTrajectory - 1];
 }
 
-float Yanqing::UltTrajectoryTable() const
+float SilverWolf::SkillBaseRateTrajectoryTable() const
+{
+    const float table[] = { 1.00f, 1.10f, 1.20f, 1.30f, 1.40f, 1.50f, 1.625f, 1.75f, 1.875f, 2.00f, 2.10f, 2.20f };
+    return table[SkillTrajectory - 1];
+}
+
+float SilverWolf::SkillAllElementResDownTrajectoryTable() const
+{
+    const float table[] = { 0.10f, 0.11f, 0.12f, 0.13f, 0.14f, 0.15f, 0.1625f, 0.175f, 0.1875f, 0.20f, 0.21f, 0.22f };
+    return table[SkillTrajectory - 1];
+}
+
+float SilverWolf::UltTrajectoryTable() const
 {
     const float table[] = { 0.30f, 0.32f, 0.34f, 0.36f, 0.38f, 0.40f, 0.425f, 0.45f, 0.475f, 0.50f, 0.52f, 0.54f };
     return table[UltTrajectory - 1];
 }
 
-float Yanqing::UltCritDmgTrajctoryTable() const
+float SilverWolf::UltBaseRateTrajectoryTable() const
 {
     const float table[] = { 2.10f, 2.24f, 2.38f, 2.52f, 2.66f, 2.80f, 2.975f, 3.15f, 3.325f, 3.50f, 3.64f, 3.78f };
     return table[UltTrajectory - 1];
 }
+
+float SilverWolf::UltDefDownTrajectoryTable() const
+{
+    const float table[] = { 0.10f, 0.11f, 0.12f, 0.13f, 0.14f, 0.15f, 0.1625f, 0.175f, 0.1875f, 0.20f, 0.21f, 0.22f };
+    return table[UltTrajectory - 1];
+}
     
-float Yanqing::GiftCritRateTrajectoryTable() const
+float SilverWolf::GiftAtkDownTrajectoryTable() const
 {
     const float table[] = { 0.15f, 0.155f, 0.16f, 0.165f, 0.17f, 0.175f, 0.18125f, 0.1875f, 0.19375f, 0.20f, 0.205f, 0.21f };
     return table[GiftTrajectory - 1];
 }   
 
-float Yanqing::GiftCritDmgTrajectoryTable() const
+float SilverWolf::GiftDefDownTrajectoryTable() const
 {
     const float table[] = { 0.15f, 0.165f, 0.18f, 0.195f, 0.21f, 0.225f, 0.24375f, 0.2625f, 0.28125f, 0.30f, 0.315f, 0.33f };
     return table[GiftTrajectory - 1];
 }
 
-float Yanqing::GiftFixedRateTrajectoryTable() const
+float SilverWolf::GiftSpdDownTrajectoryTable() const
 {
     const float table[] = { 0.50f, 0.51f, 0.52f, 0.53f, 0.54f, 0.55f, 0.5625f, 0.575f, 0.5875f, 0.60f, 0.61f, 0.62f };
     return table[GiftTrajectory - 1];
 }
 
-float Yanqing::GiftFollowUpTrajectoryTable() const
-{
-    const float table[] = { 0.25f, 0.275f, 0.30f, 0.325f, 0.35f, 0.375f, 0.40625f, 0.4375f, 0.46875f, 0.50f, 0.525f, 0.55f };
-    return table[GiftTrajectory - 1];
-}
-
-float Yanqing::GiftAdditionalTrajectoryTable() const
+float SilverWolf::GiftBaseRateTrajectoryTable() const
 {
     const float table[] = { 0.25f, 0.275f, 0.30f, 0.325f, 0.35f, 0.375f, 0.40625f, 0.4375f, 0.46875f, 0.50f, 0.525f, 0.55f };
     return table[GiftTrajectory - 1];
 }
 
 
-void Yanqing::applyGiftBuffBySkill()
+
+void SilverWolf::applySkill(Enemy& target, BattleContext& ctx)
 {
-    BuffEntry buff = {};
-    buff.sourceId = id; 
-    buff.uniqueId = -1;
-    buff.either = DEBUFF;
-    buff.buffId = BUFFID_YANQING_SOULSTEEL_SYNC;
-    buff.type = BUFF_DEBUFF_MAX; 
-    buff.isOwnBuff = true;
-    buff.isChar = true;
-    buff.isSkill = true;
-    buff.isSustain = false;
-    buff.value = 0;
-    buff.duration = 1; 
-    buff.ableCount = -1;
-
-    removeBuffByBuffId(BUFFID_YANQING_SOULSTEEL_SYNC);
-    addBuff(buff);
-
-}
-
-void Yanqing::applyUltCritRateBuff()
-{
-    BuffEntry buff = {};
-    buff.sourceId = id; 
-    buff.uniqueId = -1;
-    buff.either = BUFF;
-    buff.buffId = BUFFID_YANQING_ULT_CRIT_RATE_UP;
-    buff.type = BUFF_CRIT_RATE_UP; 
-    buff.isOwnBuff = true;
-    buff.isChar = true;
-    buff.isSkill = true;
-    buff.isSustain = false;
-    buff.value = ultCritRate;
-    buff.duration = 1; 
-    buff.ableCount = -1;
-
-    removeBuffByBuffId(BUFFID_YANQING_ULT_CRIT_RATE_UP);
-    addBuff(buff);
-}
-
-void Yanqing::applyUltCritDmgBuff()
-{
-    if(this->isBuffActive(BUFFID_YANQING_ULT_CRIT_DMG_UP))
+    if(RandomGen::getRandomFloat() < SkillBaseRateTrajectoryTable())
     {
-        BuffEntry buff = {};
-    buff.sourceId = id; 
-    buff.uniqueId = -1;
-    buff.either = BUFF;
-    buff.buffId = BUFFID_YANQING_ULT_CRIT_DMG_UP;
-    buff.type = BUFF_CRIT_DMG_UP; 
-    buff.isOwnBuff = true;
-    buff.isChar = true;
-    buff.isSkill = true;
-    buff.isSustain = false;
-    buff.value = UltCritDmgTrajctoryTable();
-    buff.duration = 1; 
-    buff.ableCount = -1;
+        Element element = selectCharactersElement(ctx.getParty());
+        applyElementDebuff(target, ctx, element);
+    }
+} 
 
-    removeBuffByBuffId(BUFFID_YANQING_ULT_CRIT_DMG_UP);
-    addBuff(buff);
+Element SilverWolf::selectCharactersElement(std::vector<Character*>& party)
+{
+    std::vector<Element> elements;
+    for(Character* character : party)
+    {
+        elements.push_back(character->element);
+    }
+
+    int index = RandomGen::getRandomInt(0, elements.size() - 1);
+    return elements[index];
+}
+
+BuffId SilverWolf::getElementToBuffId(Element element)
+{
+    switch(element)
+    {
+        case ELEMENT_PHYSICAL:
+            return DEBUFFID_SILVERWOLF_SKILL_ELEMENT_PHYSICAL_EMBEDDING;
+        case ELEMENT_FIRE:
+            return DEBUFFID_SILVERWOLF_SKILL_ELEMENT_FIRE_EMBEDDING;
+        case ELEMENT_ICE:
+            return DEBUFFID_SILVERWOLF_SKILL_ELEMENT_ICE_EMBEDDING;
+        case ELEMENT_LIGHTNING:
+            return DEBUFFID_SILVERWOLF_SKILL_ELEMENT_LIGHTNING_EMBEDDING;
+        case ELEMENT_WIND:
+            return DEBUFFID_SILVERWOLF_SKILL_ELEMENT_WIND_EMBEDDING;
+        case ELEMENT_IMAGINARY:
+            return DEBUFFID_SILVERWOLF_SKILL_ELEMENT_IMAGINARY_EMBEDDING;
+        case ELEMENT_QUANTUM:
+            return DEBUFFID_SILVERWOLF_SKILL_ELEMENT_QUANTUM_EMBEDDING;
+        default: return DEBUFFID_SILVERWOLF_SKILL_ELEMENT_NONE;
     }
 }
 
-void Yanqing::applyGiftCritRateBuff()
+bool SilverWolf::isElementDebuffApplied(Enemy& target)
 {
-    BuffEntry buff = {};
-    buff.sourceId = id; 
-    buff.uniqueId = -1;
-    buff.either = BUFF;
-    buff.buffId = BUFFID_YANQING_GIFT_CRIT_RATE_UP;
-    buff.type = BUFF_CRIT_RATE_UP; 
-    buff.isOwnBuff = true;
-    buff.isChar = true;
-    buff.isSkill = true;
-    buff.isSustain = false;
-    buff.value = GiftCritRateTrajectoryTable();
-    buff.duration = 1; 
-    buff.ableCount = -1;
-
-    removeBuffByBuffId(BUFFID_YANQING_GIFT_CRIT_RATE_UP);
-    addBuff(buff);
+    if(target.isBuffActive(DEBUFFID_SILVERWOLF_SKILL_ELEMENT_PHYSICAL_EMBEDDING)) { AppliedElement = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_PHYSICAL_EMBEDDING; return true; }
+    if(target.isBuffActive(DEBUFFID_SILVERWOLF_SKILL_ELEMENT_FIRE_EMBEDDING)) { AppliedElement = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_FIRE_EMBEDDING; return true; }
+    if(target.isBuffActive(DEBUFFID_SILVERWOLF_SKILL_ELEMENT_ICE_EMBEDDING)) { AppliedElement = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_ICE_EMBEDDING; return true; }
+    if(target.isBuffActive(DEBUFFID_SILVERWOLF_SKILL_ELEMENT_LIGHTNING_EMBEDDING)) { AppliedElement = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_LIGHTNING_EMBEDDING; return true; }
+    if(target.isBuffActive(DEBUFFID_SILVERWOLF_SKILL_ELEMENT_WIND_EMBEDDING)) { AppliedElement = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_WIND_EMBEDDING; return true; }
+    if(target.isBuffActive(DEBUFFID_SILVERWOLF_SKILL_ELEMENT_IMAGINARY_EMBEDDING)) { AppliedElement = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_IMAGINARY_EMBEDDING; return true; }
+    if(target.isBuffActive(DEBUFFID_SILVERWOLF_SKILL_ELEMENT_QUANTUM_EMBEDDING)) { AppliedElement = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_QUANTUM_EMBEDDING; return true; }
+    return false;
 }
 
-void Yanqing::applyGiftCritDmgBuff()
+void SilverWolf::removeAppliedElementDebuff(Enemy& target, BuffId element)
 {
-    BuffEntry buff = {};
-    buff.sourceId = id; 
-    buff.uniqueId = -1;
-    buff.either = BUFF;
-    buff.buffId = BUFFID_YANQING_GIFT_CRIT_DMG_UP;
-    buff.type = BUFF_CRIT_DMG_UP; 
-    buff.isOwnBuff = true;
-    buff.isChar = true;
-    buff.isSkill = true;
-    buff.isSustain = false;
-    buff.value = GiftCritDmgTrajectoryTable();
-    buff.duration = 1; 
-    buff.ableCount = -1;
-
-    removeBuffByBuffId(BUFFID_YANQING_GIFT_CRIT_DMG_UP);
-    addBuff(buff);
+    target.removeBuffByBuffId(element);
 }
 
-float Yanqing::applyGift(float currentDmg, Enemy& target, BattleContext& ctx)
-{
-    // 乱数生成の初期化
-    float roll = RandomGen::getRandomFloat();
-    
-    if((roll < GiftFixedRateTrajectoryTable()))
-    {
-        currentDmg = applyGiftFollowUpAttack(currentDmg, target, ctx);
-        if(RandomGen::getRandomFloat() < giftBaseRate)
-        {
-
-        }
-            return currentDmg;
-    }
-    else
-    {
-        currentDmg = 0.0f;
-        return currentDmg;
-    }
-}
-
-void Yanqing::resetBuffOnHit()
-{
-    removeBuffByBuffId(BUFFID_YANQING_SOULSTEEL_SYNC);
-    removeBuffByBuffId(BUFFID_YANQING_GIFT_CRIT_RATE_UP);
-    removeBuffByBuffId(BUFFID_YANQING_GIFT_CRIT_DMG_UP);
-}
-
-void Yanqing::applyGiftFrozenDebuff(Enemy& target, BattleContext& ctx)
-{
-    BuffEntry buff = {};
-    buff.sourceId = id; 
-    buff.uniqueId = -1;
-    buff.either = DEBUFF;
-    buff.buffId = DEBUFFID_YANQING_GIFT_FROZEN;
-    buff.type = DEBUFF_FROZEN; 
-    buff.isOwnBuff = false;
-    buff.isChar = true;
-    buff.isSkill = true;
-    buff.isSustain = true;
-    buff.value = GiftAdditionalTrajectoryTable();
-    buff.duration = 1; 
-    buff.ableCount = -1;
-
-    target.removeBuffByBuffId(DEBUFFID_YANQING_GIFT_FROZEN);
-    target.addBuff(buff);
-}
-
-
-float Yanqing::applyGiftFollowUpAttack(float currentDmg, Enemy& target, BattleContext& ctx)
-{
-    // 乱数生成の初期化
-    float roll = RandomGen::getRandomFloat();
-    
-    if(!(roll < GiftFixedRateTrajectoryTable())) return currentDmg;
-
-    float dmg_total = 0.0f;
-    float dmg = 0.0f;
-    float followTrajectory = 0.0f;
-    bool isCrit = false;
-    targetEnemies.push_back(&target);
-
-    //遺物の処理
-    //光円錐の処理
-    if(isSamePath)
-    {
-        lightCone->onInspectEnemy(this, ctx, &target);
-        lightCone->onFollowUpAttack(this, ctx, targetEnemies);
-    }
-    //キャラの処理
-
-    Damage d;
-    if(!target.isTargetable())
-    {
-        //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total + currentDmg)),
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg), false,
-            "CtoE",
-            "followup_total"
-        );
-
-        //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "followup_total", ctx);
-    }
-    else
-    {
-        for(int i = 0; i < FollowUpHitCount; ++i)
-        {      
-            switch(i)
-            {
-                case 0: {followTrajectory = GiftFollowUpTrajectoryTable() * 0.70f;  printf("followTrajectory0%.3f\n", followTrajectory); break;}
-                case 1: {followTrajectory = GiftFollowUpTrajectoryTable() * 0.30f;  printf("followTrajectory1%.3f\n", followTrajectory); break;}
-                default: break;
-            }
-
-            // 乱数生成の初期化
-            float roll = RandomGen::getRandomFloat();
-            isCrit = false;
-
-            if(roll < status.CritRate)
-            {
-                isCrit = true;    
-                if(isCritOnAttack == false) isCritOnAttack = true;
-            }
-            //ダメージ計算　変更
-            dmg = d.Damage_calc
-            (
-                d.BaseDmg_calc(status.RealAtk, followTrajectory, 0),
-                d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-                d.DamageCoefficient_calc(status.Ice_DMG_Boost, status.Follow_DMG_Boost),
-                d.WeakMultiplier(status.Weaken),
-                d.DamageCalc_defMultiplier(target.status.Level,
-                status.Level, target.status.Def, 0.0f, status.def_Ignore),
-                d.AttributeRes_calc(target.status.Ice_RES, status.Ice_RES_PEN),
-                d.DMGTaken_calc(status.Ice_DMG_Taken, status.Follow_DMG_Taken),
-                d.DMG_Mitigation_Multiplier(target.buffs),
-                d.BreakMulti_calc(target.status.Toughness),
-                &target.getStatus()
-            );
-
-            dmg_total += dmg;
-
-
-            BattleLog::addDamage
-            (
-                status.MaxHp, status.CurrentHp,
-                status.MaxToughness, status.Toughness,
-                status.MaxEP, status.CurrentEP,
-                status.MaxShield, status.Shield,
-                target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total + currentDmg)),
-                target.status.MaxToughness, target.status.Toughness,
-                target.status.MaxEP, target.status.CurrentEP,
-                target.status.MaxShield, target.status.Shield,
-                this->name, target.name, static_cast<int>(dmg), isCrit,
-                "CtoE",
-                "followup_total"
-            );
-        }
-
-        //靭性削り
-        if(!target.isToughnessBreak())
-        {
-            target.reduceToughness(ctx, 10.0f, ELEMENT_ICE, id);
-        }
-
-    }
-
-    //遺物の処理
-
-    //光円錐の処理
-    if(isSamePath)
-    {
-        lightCone->onInspectEnemyEnd(this, ctx, &target);
-        lightCone->onFollowUpAttackEnd(this, ctx, targetEnemies);
-    }
-    //キャラの処理
-
-    return dmg_total;
-}
-
-//いったん　デバック待ち
-void Yanqing::applyAdditional1(Enemy& target, BattleContext& ctx)
+void SilverWolf::applyElementDebuff(Enemy& target, BattleContext& ctx, Element element)
 {
     for(int i = 0; i < target.weakCount; ++i)
     {
-        if(target.weakList[i] == ELEMENT_ICE)
-        {
-            break;
-        }else if(i == target.weakCount--)
+        if(target.weakList[i] == element && AppliedElement != getElementToBuffId(element))
         {
             return;
         }
     }
-    bool isCrit = false;
-    float dmg = 0.0f;
 
-    Damage d;
-    if(!target.isTargetable())
+    if(isElementDebuffApplied(target))
     {
-        //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg), false,
-            "CtoE",
-            "followup_total"
-        );
-
-        //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg), this, "additiona;_total", ctx);
+        removeAppliedElementDebuff(target, AppliedElement); //弱点を取り除く
+        target.weakList.push_back(element);
+        applySkillElementResDebuff(target, ctx, element);
     }
     else
     {
-        // 乱数生成の初期化
-        float roll = RandomGen::getRandomFloat();
-        isCrit = false;
-
-        if(roll < status.CritRate)
-        {
-            isCrit = true;    
-            if(isCritOnAttack == false) isCritOnAttack = true;
-        }
-        //ダメージ計算
-        dmg = d.Damage_calc
-        (
-            d.BaseDmg_calc(status.RealAtk, additional1Rate, 0),
-            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-            d.DamageCoefficient_calc(status.Ice_DMG_Boost, status.Additional_DMG_Boost),
-            d.WeakMultiplier(status.Weaken),
-            d.DamageCalc_defMultiplier(target.status.Level,
-            status.Level, target.status.Def, 0.0f, status.def_Ignore),
-            d.AttributeRes_calc(target.status.Ice_RES, status.Ice_RES_PEN),
-            d.DMGTaken_calc(status.Ice_DMG_Taken, status.Additional_DMG_Taken),
-            d.DMG_Mitigation_Multiplier(target.buffs),
-            d.BreakMulti_calc(target.status.Toughness),
-            &target.getStatus()
-        );
-        
-
-
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg), isCrit,
-            "CtoE",
-            "followup_total"
-        );
-        //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg), this, "additional_total", ctx);
-    
+        target.weakList.push_back(element);
+        applySkillElementResDebuff(target, ctx, element);
     }
-
 }
+    
 
-void Yanqing::applyAdditional2()
-{
-    BuffEntry buff = {};
-     buff.sourceId = id; 
-    buff.uniqueId = -1;
-    buff.either = BUFF;
-    buff.buffId = BUFFID_YANQING_ADDITIONAL2;
-    buff.type = BUFF_EFFECT_RES_UP; 
-    buff.isOwnBuff = false;
-    buff.isChar = true;
-    buff.isSkill = true;
-    buff.isSustain = true;
-    buff.value = GiftAdditionalTrajectoryTable();
-    buff.duration = 1; 
-    buff.ableCount = -1;
-
-    //バフを適用
-    addBuff(buff);
-}
-
-void Yanqing::applyAdditional3()
+void SilverWolf::applySkillElementResDebuff(Enemy& target, BattleContext& ctx, Element element)
 {
 
     BuffEntry buff = {};
     buff.sourceId = id; 
     buff.uniqueId = -1;
     buff.either = DEBUFF;
-    buff.buffId = DEBUFFID_YANQING_ADDITIONAL3;
-    buff.type = BUFF_SPD_UP; 
-    buff.isOwnBuff = true;
+    buff.buffId = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_RES_DOWN;
+    switch(element)
+    {
+        case ELEMENT_PHYSICAL:
+            buff.type = DEBUFF_PHYSICAL_RES_DOWN;
+            break;
+        case ELEMENT_FIRE:
+            buff.type = DEBUFF_FIRE_RES_DOWN;
+            break;
+        case ELEMENT_ICE:
+            buff.type = DEBUFF_ICE_RES_DOWN;
+            break;
+        case ELEMENT_LIGHTNING:
+            buff.type = DEBUFF_LIGHTNING_RES_DOWN;
+            break;
+        case ELEMENT_WIND:
+            buff.type = DEBUFF_WIND_RES_DOWN;
+            break;
+        case ELEMENT_IMAGINARY:
+            buff.type = DEBUFF_IMAGINARY_RES_DOWN;
+            break;
+        case ELEMENT_QUANTUM:
+            buff.type = DEBUFF_QUANTUM_RES_DOWN;
+            break;
+        default: break;
+    }
+    buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
-    buff.value = GiftAdditionalTrajectoryTable();
-    buff.duration = 1; 
+    buff.isDoT = false;
+    buff.value = SkillTrajectoryTable();
+    buff.duration = AdditionalAbility2_isOn ? 3 : 2; 
     buff.ableCount = -1;
 
-    //バフを適用
-    addBuff(buff);
+    target.removeBuffByBuffId(DEBUFFID_SILVERWOLF_SKILL_ELEMENT_RES_DOWN);
+    target.addBuff(buff);
+
+    BuffEntry elementDebuff = buff;
+    switch(element)
+    {
+        case ELEMENT_PHYSICAL:
+            elementDebuff.buffId = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_PHYSICAL_EMBEDDING;
+            break;
+        case ELEMENT_FIRE:
+            elementDebuff.buffId = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_FIRE_EMBEDDING;
+            break;
+        case ELEMENT_ICE:
+            elementDebuff.buffId = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_ICE_EMBEDDING;
+            break;
+        case ELEMENT_LIGHTNING:
+            elementDebuff.buffId = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_LIGHTNING_EMBEDDING;
+            break;
+        case ELEMENT_WIND:
+            elementDebuff.buffId = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_WIND_EMBEDDING;
+            break;
+        case ELEMENT_IMAGINARY:
+            elementDebuff.buffId = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_IMAGINARY_EMBEDDING;
+            break;
+        case ELEMENT_QUANTUM:
+            elementDebuff.buffId = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_QUANTUM_EMBEDDING;
+            break;
+        default: break;
+    }
+    elementDebuff.value = -1;
+    elementDebuff.type = BUFF_DEBUFF_MAX;
+    target.removeBuffByBuffId(elementDebuff.buffId);
+    target.addBuff(elementDebuff);
+
+}
+
+void SilverWolf::applySkillAllElementResDebuff(Enemy& target, BattleContext& ctx)
+{
+    Damage d;
+    if(RandomGen::getRandomFloat() < d.DebuffHitRate_calc(
+        SkillBaseRate, status.EffectHit, target.status.EffectRes, 0.0f)
+    )
+    {
+        BuffEntry buff = {};
+        buff.sourceId = id; 
+        buff.uniqueId = -1;
+        buff.either = DEBUFF;
+        buff.buffId = DEBUFFID_SILVERWOLF_SKILL_ALL_ELEMENT_RES_DOWN;
+        buff.type = DEBUFF_ALL_ELEMENT_RES_DOWN; 
+        buff.isOwnBuff = false;
+        buff.isChar = true;
+        buff.isSkill = true;
+        buff.isDoT = false;
+        buff.value = SkillAllElementResDownTrajectoryTable();
+        buff.duration = 2; 
+        buff.ableCount = -1;
+
+        target.removeBuffByBuffId(DEBUFFID_SILVERWOLF_SKILL_ALL_ELEMENT_RES_DOWN);
+        target.addBuff(buff);
+    }
+
+   
 }
 
 
-void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
+void SilverWolf::applyUltDefDownDebuff(Enemy& target, BattleContext& ctx)
+{
+    Damage d;
+    if(RandomGen::getRandomFloat() < d.DebuffHitRate_calc(
+        UltBaseRateTrajectoryTable(), status.EffectHit, target.status.EffectRes, 0.0f)
+    )
+    {
+        BuffEntry buff = {};
+        buff.sourceId = id; 
+        buff.uniqueId = -1;
+        buff.either = DEBUFF;
+        buff.buffId = DEBUFFID_SILVERWOLF_ULT_DEF_DOWN;
+        buff.type = DEBUFF_DEF_DOWN; 
+        buff.isOwnBuff = false;
+        buff.isChar = true;
+        buff.isSkill = true;
+        buff.isDoT = false;
+        buff.value = UltDefDownTrajectoryTable();
+        buff.duration = 3; 
+        buff.ableCount = -1;
+
+        target.removeBuffByBuffId(DEBUFFID_SILVERWOLF_ULT_DEF_DOWN);
+        target.addBuff(buff);
+    }
+}
+
+//天賦
+void SilverWolf::applyGift(Enemy& target, BattleContext& ctx)
+{
+    Damage d;
+    if(RandomGen::getRandomFloat() < d.DebuffHitRate_calc(
+        GiftBaseRateTrajectoryTable(), status.EffectHit, target.status.EffectRes, 0.0f)
+    )
+    {
+        int rand = RandomGen::getRandomInt(0, 3);
+        switch(rand)
+        {
+            case 0:
+                applyGiftAtkDownDebuff(target, ctx);
+                break;
+            case 1:
+                applyGiftDefDownDebuff(target, ctx);
+                break;
+            case 2:
+                applyGiftSpdDownDebuff(target, ctx);
+                break;
+            default: break;
+        }
+    }
+}
+
+
+void SilverWolf::applyGiftAtkDownDebuff(Enemy& target, BattleContext& ctx)
+{
+
+    BuffEntry buff = {};
+    buff.sourceId = id; 
+    buff.uniqueId = -1;
+    buff.either = DEBUFF;
+    buff.buffId = DEBUFFID_SILVERWOLF_GIFT_ATK_DOWN;
+    buff.type = DEBUFF_ATK_DOWN; 
+    buff.isOwnBuff = false;
+    buff.isChar = true;
+    buff.isSkill = true;
+    buff.isDoT = false;
+    buff.value = GiftAtkDownTrajectoryTable();
+    buff.duration = AdditionalAbility1_isOn ? 4 : 3; 
+    buff.ableCount = -1;
+
+    target.removeBuffByBuffId(DEBUFFID_SILVERWOLF_GIFT_ATK_DOWN);
+    target.addBuff(buff);
+
+}
+
+void SilverWolf::applyGiftDefDownDebuff(Enemy& target, BattleContext& ctx)
+{
+
+    BuffEntry buff = {};
+    buff.sourceId = id; 
+    buff.uniqueId = -1;
+    buff.either = DEBUFF;
+    buff.buffId = DEBUFFID_SILVERWOLF_GIFT_DEF_DOWN;
+    buff.type = DEBUFF_DEF_DOWN; 
+    buff.isOwnBuff = false;
+    buff.isChar = true;
+    buff.isSkill = true;
+    buff.isDoT = false;
+    buff.value = GiftDefDownTrajectoryTable();
+    buff.duration = AdditionalAbility1_isOn ? 4 : 3; 
+    buff.ableCount = -1;
+
+    target.removeBuffByBuffId(DEBUFFID_SILVERWOLF_GIFT_DEF_DOWN);
+    target.addBuff(buff);
+
+}
+
+void SilverWolf::applyGiftSpdDownDebuff(Enemy& target, BattleContext& ctx)
+{
+    BuffEntry buff = {};
+    buff.sourceId = id; 
+    buff.uniqueId = -1;
+    buff.either = DEBUFF;
+    buff.buffId = DEBUFFID_SILVERWOLF_GIFT_SPD_DOWN;
+    buff.type = DEBUFF_SPD_DOWN; 
+    buff.isOwnBuff = false;
+    buff.isChar = true;
+    buff.isSkill = true;
+    buff.isDoT = false;
+    buff.value = GiftSpdDownTrajectoryTable();
+    buff.duration = AdditionalAbility1_isOn ? 4 : 3; 
+    buff.ableCount = -1;
+
+    target.removeBuffByBuffId(DEBUFFID_SILVERWOLF_GIFT_SPD_DOWN);
+    target.addBuff(buff);
+}
+
+void SilverWolf::applyAdditional3(Enemy& target, BattleContext& ctx)
+{
+    auto condition = [](BuffEntry x) {return x.either == DEBUFF; };
+
+    int count = std::count_if(target.buffs.begin(), target.buffs.end(), condition);
+    printf("Number of debuffs on target: %d\n", count);
+
+    if(count >= 3 && target.isBuffActive(DEBUFFID_SILVERWOLF_SKILL_ALL_ELEMENT_RES_DOWN))
+    {
+        BuffEntry& buff = target.getBuff(DEBUFFID_SILVERWOLF_SKILL_ALL_ELEMENT_RES_DOWN);
+        buff.value += AdditionalAbility3_DebuffRate;
+    }
+}
+
+SilverWolf::~SilverWolf()
+{
+    //何もしない
+}
+
+
+
+
+void SilverWolf::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
@@ -559,6 +456,15 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         lightCone->onInspectEnemy(this, ctx, &target);
     }
     //キャラの処理
+
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttack(targetEnemies, ctx, select);
+            party[i]->onBasicAttackStart(targetEnemies, ctx, select);
+        }
+    }
 
     //EPの追加
     gainEP(20.0f);
@@ -594,9 +500,9 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         {
             switch(i)
             {
-                case 0: {basicTrajectry = BasicTrajectoryTable() * 0.50f;  printf("basicTrajectry0%.3f\n", basicTrajectry); break;}
+                case 0: {basicTrajectry = BasicTrajectoryTable() * 0.25f;  printf("basicTrajectry0%.3f\n", basicTrajectry); break;}
                 case 1: {basicTrajectry = BasicTrajectoryTable() * 0.25f;  printf("basicTrajectry1%.3f\n", basicTrajectry); break;}
-                case 2: {basicTrajectry = BasicTrajectoryTable() * 0.25f;  printf("basicTrajectry2%.3f\n", basicTrajectry); break;}
+                case 2: {basicTrajectry = BasicTrajectoryTable() * 0.50f;  printf("basicTrajectry2%.3f\n", basicTrajectry); break;}
                 default: break;
             }
             // 乱数生成の初期化
@@ -613,12 +519,12 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             (
                 d.BaseDmg_calc(status.RealAtk, basicTrajectry, 0),
                 d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-                d.DamageCoefficient_calc(status.Ice_DMG_Boost, status.Basic_DMG_Boost),
+                d.DamageCoefficient_calc(status.Quantum_DMG_Boost, status.Basic_DMG_Boost),
                 d.WeakMultiplier(status.Weaken),
                 d.DamageCalc_defMultiplier(target.status.Level,
                 status.Level, target.status.Def, 0.0f, status.def_Ignore),
-                d.AttributeRes_calc(target.status.Ice_RES, status.Ice_RES_PEN),
-                d.DMGTaken_calc(status.Ice_DMG_Taken, status.Basic_DMG_Taken),
+                d.AttributeRes_calc(target.status.Quantum_RES, status.Quantum_RES_PEN),
+                d.DMGTaken_calc(status.Quantum_DMG_Taken, status.Basic_DMG_Taken),
                 d.DMG_Mitigation_Multiplier(target.buffs),
                 d.BreakMulti_calc(target.status.Toughness),
                 &target.getStatus()
@@ -648,7 +554,7 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         //靭性削り 
         if(!target.isToughnessBreak())
         {
-            target.reduceToughness(ctx, 10.0f, ELEMENT_ICE, id);
+            target.reduceToughness(ctx, 10.0f, ELEMENT_QUANTUM, id);
         }
         //ログに記録
         BattleLog::addDamage
@@ -665,9 +571,6 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             "CtoE",
             "basic_total"
         );
-
-        //追撃攻撃の処理
-        dmg_total += applyGiftFollowUpAttack(dmg_total, target, ctx);
 
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
@@ -694,7 +597,15 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     }
 
     //キャラの処理
-    if(isCritOnAttack) 
+
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttackEnd(targetEnemies, ctx, select);
+            party[i]->onBasicAttackEnd(targetEnemies, ctx, select);
+        }
+    }
 
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
@@ -709,7 +620,7 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 }
 
 
-void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
+void SilverWolf::useSkill(Enemy& target, BattleContext& ctx, int select)
 {
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
@@ -730,6 +641,15 @@ void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
     }
     //キャラの処理
 
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttack(targetEnemies, ctx, select);
+            party[i]->onSkillStart(targetEnemies, ctx, select);
+        }
+    }
+    applyAdditional3(target, ctx);
     //EPの追加　変更
     gainEP(30.0f);
 
@@ -760,89 +680,77 @@ void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
     }
     else
     {
-        for(int i = 0; i < BasicAttackHitCount; i++) 
+        
+        // 乱数生成の初期化
+        float roll = RandomGen::getRandomFloat();
+        isCrit = false;
+
+        if(roll < status.CritRate)
         {
-            switch(i)
-            {
-                case 0: {skillTrajectry = BasicTrajectoryTable() * 0.25f;  printf("skillTrajectry0%.3f\n", skillTrajectry); break;}
-                case 1: {skillTrajectry = BasicTrajectoryTable() * 0.25f;  printf("skillTrajectry1%.3f\n", skillTrajectry); break;}
-                case 2: {skillTrajectry = BasicTrajectoryTable() * 0.25f;  printf("skillTrajectry2%.3f\n", skillTrajectry); break;}
-                case 3: {skillTrajectry = BasicTrajectoryTable() * 0.25f;  printf("skillTrajectry3%.3f\n", skillTrajectry); break;}
-                default: break;
-            }
-            // 乱数生成の初期化
-            float roll = RandomGen::getRandomFloat();
-            isCrit = false;
-
-            if(roll < status.CritRate)
-            {
-                isCrit = true;    
-                if(isCritOnAttack == false) isCritOnAttack = true;
-            }
-            //ダメージ計算 変更
-            dmg = d.Damage_calc
-            (
-                d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
-                d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-                d.DamageCoefficient_calc(status.Ice_DMG_Boost, status.Skill_DMG_Boost),
-                d.WeakMultiplier(status.Weaken),
-                d.DamageCalc_defMultiplier(target.status.Level,
-                status.Level, target.status.Def, 0.0f, status.def_Ignore),
-                d.AttributeRes_calc(target.status.Ice_RES, status.Ice_RES_PEN),
-                d.DMGTaken_calc(status.Ice_DMG_Taken, status.Basic_DMG_Taken),
-                d.DMG_Mitigation_Multiplier(target.buffs),
-                d.BreakMulti_calc(target.status.Toughness),
-                &target.getStatus()
-            );
-
-            dmg_total += dmg;
-
-            BattleLog::addDamage
-            (
-                status.MaxHp, status.CurrentHp,
-                status.MaxToughness, status.Toughness,
-                status.MaxEP, status.CurrentEP,
-                status.MaxShield, status.Shield,
-                target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
-                target.status.MaxToughness, target.status.Toughness,
-                target.status.MaxEP, target.status.CurrentEP,
-                target.status.MaxShield, target.status.Shield,
-                this->name, target.name, static_cast<int>(dmg), isCrit,
-                "CtoE",
-                "basic"
-            );
-            if(isSamePath && isCrit)
-            {
-                lightCone->onWarmerCriticalHit(this, ctx, &target);
-            }
+            isCrit = true;    
+            if(isCritOnAttack == false) isCritOnAttack = true;
         }
-        //靭性削り
-        if(!target.isToughnessBreak())
-        {
-            target.reduceToughness(ctx, 20.0f, ELEMENT_ICE, id); //変更
-        }
-        //ログに記録
+        //ダメージ計算 変更
+        dmg = d.Damage_calc
+        (
+            d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
+            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
+            d.DamageCoefficient_calc(status.Quantum_DMG_Boost, status.Skill_DMG_Boost),
+            d.WeakMultiplier(status.Weaken),
+            d.DamageCalc_defMultiplier(target.status.Level,
+            status.Level, target.status.Def, 0.0f, status.def_Ignore),
+            d.AttributeRes_calc(target.status.Quantum_RES, status.Quantum_RES_PEN),
+            d.DMGTaken_calc(status.Quantum_DMG_Taken, status.Skill_DMG_Taken),
+            d.DMG_Mitigation_Multiplier(target.buffs),
+            d.BreakMulti_calc(target.status.Toughness),
+            &target.getStatus()
+        );
+
+        dmg_total += dmg;
+
         BattleLog::addDamage
         (
             status.MaxHp, status.CurrentHp,
             status.MaxToughness, status.Toughness,
             status.MaxEP, status.CurrentEP,
             status.MaxShield, status.Shield,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
+            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
             target.status.MaxToughness, target.status.Toughness,
             target.status.MaxEP, target.status.CurrentEP,
             target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), false,
+            this->name, target.name, static_cast<int>(dmg), isCrit,
             "CtoE",
-            "basic_total"
+            "basic"
         );
-
-        //追撃攻撃の処理
-        dmg_total += applyGiftFollowUpAttack(dmg_total, target, ctx);
-        
-        //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
+        if(isSamePath && isCrit)
+        {
+            lightCone->onWarmerCriticalHit(this, ctx, &target);
+        }
     }
+    //靭性削り
+    if(!target.isToughnessBreak())
+    {
+        target.reduceToughness(ctx, 20.0f, ELEMENT_QUANTUM, id); //変更
+    }
+    //ログに記録
+    BattleLog::addDamage
+    (
+        status.MaxHp, status.CurrentHp,
+        status.MaxToughness, status.Toughness,
+        status.MaxEP, status.CurrentEP,
+        status.MaxShield, status.Shield,
+        target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
+        target.status.MaxToughness, target.status.Toughness,
+        target.status.MaxEP, target.status.CurrentEP,
+        target.status.MaxShield, target.status.Shield,
+        this->name, target.name, static_cast<int>(dmg_total), false,
+        "CtoE",
+        "basic_total"
+    );
+        
+    //ダメージを与える
+    target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
+
     //遺物の処理
 
     //光円錐の処理
@@ -865,9 +773,16 @@ void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
     }
 
     //キャラの処理
-    applyGiftBuffBySkill();
-    applyAdditional2();
-    
+
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttackEnd(targetEnemies, ctx, select);
+            party[i]->onSkillEnd(targetEnemies, ctx, select);
+        }
+    }
+    applySkill(target, ctx);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
@@ -881,7 +796,7 @@ void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
 
 }
 
-void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
+void SilverWolf::useUltimate(Enemy& target, BattleContext& ctx, int select)
 {
     std::vector<Character*>& party = ctx.getParty();
     float dmg_total = 0.0f;
@@ -899,8 +814,16 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
         lightCone->onUltimate(this, ctx, targetEnemies);
     }
     //キャラの処理
-    applyUltCritRateBuff();
-    applyUltCritDmgBuff(); //isBuffActiveの中身を記述
+
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttack(targetEnemies, ctx, select);
+            party[i]->onUltimateStart(targetEnemies, ctx, select);
+        }
+    }
+
     //EPの消費と追加
     consumeEP();
     gainEP(5.0f);
@@ -947,12 +870,12 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
         (
             d.BaseDmg_calc(status.RealAtk, UltTrajectoryTable(), d.BaseDmg_Additive_calc(this, ctx, &target, "ult")),
             d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-            d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Ult_DMG_Boost),
+            d.DamageCoefficient_calc(status.Quantum_DMG_Boost, status.Ult_DMG_Boost),
             d.WeakMultiplier(status.Weaken),
             d.DamageCalc_defMultiplier(target.status.Level,
             status.Level,  target.status.Def, 0.0f, status.def_Ignore),
-            d.AttributeRes_calc(target.status.Fire_RES, status.Fire_RES_PEN),
-            d.DMGTaken_calc(status.Fire_DMG_Taken, status.Ult_DMG_Taken),
+            d.AttributeRes_calc(target.status.Quantum_RES, status.Quantum_RES_PEN),
+            d.DMGTaken_calc(status.Quantum_DMG_Taken, status.Ult_DMG_Taken),
             d.DMG_Mitigation_Multiplier(buffs),
             d.BreakMulti_calc(target.status.Toughness),
             &target.getStatus()
@@ -963,7 +886,7 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
         //靭性削り
         if(!target.isToughnessBreak())
         {
-            target.reduceToughness(ctx, 30.0f, ELEMENT_ICE, id);
+            target.reduceToughness(ctx, 20.0f, ELEMENT_QUANTUM, id);
         }
 
         //ログに記録
@@ -1011,6 +934,16 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
     }
 
     //キャラの処理
+
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttackEnd(targetEnemies, ctx, select);
+            party[i]->onUltimateEnd(targetEnemies, ctx, select);
+        }
+    }
+    applyUltDefDownDebuff(target, ctx);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
@@ -1023,28 +956,27 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
     
 }
 
-void Yanqing::onTurnStart(BattleContext& ctx)
+void SilverWolf::onHealStart(Character& target, BattleContext& ctx)
 {
-    if(!isBuffActive(BUFFID_YANQING_SOULSTEEL_SYNC))
-    {
-        removeBuffByBuffId(BUFFID_YANQING_GIFT_CRIT_RATE_UP); // 会心率
-        removeBuffByBuffId(BUFFID_YANQING_GIFT_CRIT_DMG_UP); // 会心ダメージ
-        removeBuffByBuffId(BUFFID_YANQING_ADDITIONAL2); 
-    }
 }
 
-void Yanqing::onTurnEnd(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
+void SilverWolf::onHealEnd(Character& target, BattleContext& ctx)
 {
-    if(!isBuffActive(BUFFID_YANQING_SOULSTEEL_SYNC))
-    {
-        removeBuffByBuffId(BUFFID_YANQING_GIFT_CRIT_RATE_UP); // 会心率
-        removeBuffByBuffId(BUFFID_YANQING_GIFT_CRIT_DMG_UP); // 会心ダメージ
-        removeBuffByBuffId(BUFFID_YANQING_ADDITIONAL2); 
-    }
 }
 
-void Yanqing::onTakeDamaged(Enemy& enemy, BattleContext& ctx, int select)
+void SilverWolf::onHealedStart(Character& target, BattleContext& ctx)
 {
-    //ダメージを受けたときにスキルのバフを解除する
-    resetBuffOnHit();
 }
+
+void SilverWolf::onHealedEnd(Character& target, BattleContext& ctx)
+{
+}
+
+void SilverWolf::onOutSiderHealStart(Character& target, BattleContext& ctx)
+{
+}
+
+void SilverWolf::onOutSiderHealEnd(Character& target, BattleContext& ctx)
+{
+}
+

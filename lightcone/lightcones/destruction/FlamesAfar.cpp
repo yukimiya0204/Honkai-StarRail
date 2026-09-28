@@ -59,7 +59,7 @@ void FlamesAfar::onWarmerHit(Character* character, BattleContext&, Enemy*)
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_FLAMES_AFAR_DMG_UP;
-    buff.type = BUFF_DMG_ALL_UP;
+    buff.type = BUFF_ALL_DMG_UP;
     buff.isOwnBuff = true;
     buff.isChar = true;
     buff.value = getDmgBoost();

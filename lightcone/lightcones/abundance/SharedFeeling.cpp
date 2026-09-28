@@ -34,7 +34,7 @@ void SharedFeeling::onEquip(Character* character)
     healingBoostBuff.isOwnBuff = false;
     healingBoostBuff.isChar = true;
     healingBoostBuff.isSkill = true;
-    healingBoostBuff.isSustain = false;
+    healingBoostBuff.isDoT = false;
     healingBoostBuff.value = getHealingBoost();
     healingBoostBuff.duration = -1;
     healingBoostBuff.stack = -1;
@@ -51,7 +51,7 @@ void SharedFeeling::onEquip(Character* character)
     epBuff.isOwnBuff = false;
     epBuff.isChar = true;
     epBuff.isSkill = true;
-    epBuff.isSustain = false;
+    epBuff.isDoT = false;
     epBuff.value = getEP();
     epBuff.duration = -1;
     epBuff.stack = -1;

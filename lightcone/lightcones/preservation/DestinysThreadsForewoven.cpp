@@ -57,7 +57,7 @@ void DestinysThreadsForewoven::onBattleStart(Character* character, BattleContext
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_DESTINYS_THREADS_FOREWOVEN_DMG_ALL_UP;
-    buff.type = BUFF_DMG_ALL_UP;
+    buff.type = BUFF_ALL_DMG_UP;
     buff.isChar = true;
     buff.value = std::min(getDmgBoost() * stack, maxDmgBoost());
     buff.duration = -1;

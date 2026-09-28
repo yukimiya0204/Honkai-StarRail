@@ -44,7 +44,7 @@ void PastAndFuture::onSkill(Character* character, BattleContext& ctx, std::vecto
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_PAST_AND_FUTURE_DMG_UP;
-    buff.type = BUFF_DMG_ALL_UP;
+    buff.type = BUFF_ALL_DMG_UP;
     buff.isOwnBuff = true;
     buff.isChar = true;
     buff.value = getDmgBoost();

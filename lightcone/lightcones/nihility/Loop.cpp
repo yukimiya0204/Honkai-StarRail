@@ -11,7 +11,7 @@ Loop::Loop(int rank)
     this->rank = rank;
     path = PATH_NIHILITY;
 
-    buff.type = BUFF_ELEMENT_DMG_ALL_UP;
+    buff.type = BUFF_ALL_ELEMENT_DMG_UP;
     buff.value = getDamageBoost();
 }
 
@@ -32,7 +32,7 @@ void Loop::onEquip(Character* character)
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = false;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = getDamageBoost();
     buff.duration = -1;
     buff.stack = -1;

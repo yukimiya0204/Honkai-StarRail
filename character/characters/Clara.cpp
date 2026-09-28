@@ -44,11 +44,6 @@ Clara::Clara()
     }
 }
 
-Clara::~Clara()
-{
-    //何もしない
-}
-
 
 
 float Clara::BasicTrajectoryTable() const 
@@ -104,7 +99,7 @@ void Clara::applyUltDmgMigrationBuff()
     buff.isOwnBuff = true;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = UltDmgReduceTrajectoryTable(); 
     buff.duration = 2; 
     buff.stack = -1;
@@ -126,7 +121,7 @@ void Clara::applyUltAggroUpBuff()
     buff.isOwnBuff = true;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = 0.20f; // アグロ +20%
     buff.duration = 2; 
     buff.stack = -1;
@@ -148,7 +143,7 @@ void Clara::applyTalentDmgMigrationBuff()
     buff.isOwnBuff = true;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = 0.10f; 
     buff.duration = -1; // 永続
     buff.stack = -1;
@@ -170,7 +165,7 @@ void Clara::applyCounterAttackStackBuff()
     buff.isOwnBuff = true;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = 0.0f; 
     buff.duration = 2; 
     buff.stack = 2; // スタック数を1に設定
@@ -192,7 +187,7 @@ void Clara::applyCounterAttackBuff(Enemy& target)
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = 0.0f; 
     buff.duration = -1; 
     buff.stack = -1; 
@@ -215,7 +210,7 @@ void Clara::applyAdditional3Buff()
     buff.isOwnBuff = true;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = 0.30f; 
     buff.duration = -1; 
     buff.stack = -1; 
@@ -227,477 +222,7 @@ void Clara::applyAdditional3Buff()
 }
 
 
-
-
-void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select) 
-{
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
-    float dmg_total = 0.0f;
-    float dmg = 0.0f;
-    bool isCrit = false;
-    isCritOnAttack = false;
-    targetEnemies.push_back(&target);
-
-    //遺物の処理
-
-    //光円錐の処理
-    if(isSamePath)
-    {
-        lightCone->onAttack(this, ctx, targetEnemies);
-        lightCone->onBasicAttack(this, ctx, targetEnemies);
-        lightCone->onInspectEnemy(this, ctx, &target);
-    }
-    //キャラの処理
-
-    //EPの追加
-    gainEP(10.0f);
-    //通常攻撃の処理
-    Damage d;
-    printf("[%s] 通常攻撃\n", name.c_str());
-
-    
-
-    //敵が攻撃可能でないとき
-    if(target.isTargetable() == false)
-    {
-        //ログに記録
-        BattleLog::addDamage
-        (
-        status.MaxHp, status.CurrentHp,
-        status.MaxToughness, status.Toughness,
-        status.MaxEP, status.CurrentEP,
-        status.MaxShield, status.Shield,
-        target.status.MaxHp, target.status.CurrentHp,
-        target.status.MaxToughness, target.status.Toughness,
-        target.status.MaxEP, target.status.CurrentEP,
-        target.status.MaxShield, target.status.Shield,
-        this->name, target.name, static_cast<int>(dmg_total), false,
-        "CtoE",
-        "basic_total"
-        );
-
-        //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
-    }
-    //敵が攻撃可能なとき
-    else 
-    {
-        //乱数の初期化と会心判定
-        float roll = RandomGen::getRandomFloat();
-        isCrit = false;
-        
-        if(roll < status.CritRate)
-        {
-            isCrit = true;    
-            if(isCritOnAttack == false) isCritOnAttack = true;
-        }
-        //ダメージ計算
-        dmg = d.Damage_calc
-        (
-            d.BaseDmg_calc(status.RealAtk, BasicTrajectoryTable(), 0.0f),
-            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-            d.DamageCoefficient_calc(status.Physical_DMG_Boost, status.Basic_DMG_Boost),
-            d.WeakMultiplier(status.Weaken),
-            d.DamageCalc_defMultiplier(target.status.Level,
-            status.Level, target.status.RealDef, 0.0f, status.def_Ignore),
-            d.AttributeRes_calc(target.status.Physical_RES, status.Physical_RES_PEN),
-            d.DMGTaken_calc(target.status.Physical_DMG_Taken, status.Basic_DMG_Taken),
-            d.DMG_Mitigation_Multiplier(target.buffs),
-            d.BreakMulti_calc(target.status.Toughness),
-            &target.status
-        );
-        dmg_total += dmg;
-        //靭性削り
-        if(!target.isToughnessBreak())
-        {
-            target.reduceToughness(ctx, 10.0f, ELEMENT_PHYSICAL, id);
-        }
-        //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), isCrit,
-            "CtoE",
-            "basic_total"
-        );
-
-        if(isSamePath && isCrit)
-        {
-            lightCone->onWarmerCriticalHit(this, ctx, &target);
-        }
-
-        //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
-
-    }
-    //遺物の処理
-       
-    //光円錐の処理
-    if(isSamePath)
-    {
-            lightCone->onInspectEnemyEnd(this, ctx, &target);
-            lightCone->onAttackEnd(this, ctx, targetEnemies);
-            lightCone->onBasicAttackEnd(this, ctx, targetEnemies);
-            if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx, &target);
-            if(!target.isAlive()) lightCone->onWarmerKill(this, ctx);
-    }
-
-    for(int i = 0; i < party.size(); i++)
-    {
-        if(party[i]->isSamePath)
-        {
-            if(target.isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies);
-            if(!target.isAlive())                   party[i]->lightCone->onKill(party[i], ctx);
-            if(isCritOnAttack)                    party[i]->lightCone->onCriticalHit(party[i], ctx);
-            
-        }
-    }
-
-    //キャラの処理
-    //この先固定の処理
-    checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
-
-    //弱点撃破していたらfirstToughnessをリセット
-    if(target.isFirstToughnessBreak())
-    {
-        target.resetFirstToughness();
-    }
-
-}
-
-
-
-void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
-{
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
-    float dmg_total = 0.0f;
-    float dmg = 0.0f;
-    float skillTrajectry = 0.0f;
-    bool isCrit = false;
-    isCritOnAttack = false;
-    for(auto e : enemies)  
-    {
-        targetEnemies.push_back(e);
-    }
-
-    //遺物の処理
-
-    //光円錐の処理
-    if(isSamePath) 
-    {
-        lightCone->onSkill(this, ctx, targetEnemies);
-        lightCone->onAttack(this, ctx, targetEnemies);
-    }
-    //キャラの処理
-
-    //EPの追加
-    gainEP(30.0f);
-    //スキルの処理
-    Damage d;
-    printf("[%s] スキル\n", name.c_str());
-
-    for(auto e : enemies)
-    {
-        if(isSamePath) lightCone->onInspectEnemy(this, ctx, e);
-
-        float dmg_personal = 0.0f;
-        //敵が攻撃可能でないとき
-        if(!e->isTargetable())
-        {
-            //ログに記録
-            BattleLog::addDamage
-            (
-                status.MaxHp, status.CurrentHp,
-                status.MaxToughness, status.Toughness,
-                status.MaxEP, status.CurrentEP,
-                status.MaxShield, status.Shield,
-                e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_personal)),
-                e->status.MaxToughness, e->status.Toughness,
-                e->status.MaxEP, e->status.CurrentEP,
-                e->status.MaxShield, e->status.Shield,
-                this->name, e->name, static_cast<int>(dmg_personal), false,
-                "CtoE",
-                "skill_total"
-            );
-            //ダメージを与える
-            e->takeDamage(static_cast<int>(dmg_personal), this, "skill_total", ctx);
-            if(isSamePath) lightCone->onInspectEnemyEnd(this, ctx, e);
-        }
-        //敵が攻撃可能なとき
-        else
-        {
-            skillTrajectry = SkillTrajectoryTable() * 0.25f;
-            //SkillHitCount回攻撃する  
-            for(int i = 0; i < SkillHitCount; i++)
-            {
-                //乱数の初期化と会心判定
-                float roll = RandomGen::getRandomFloat();
-                isCrit = false;
-        
-                if(roll < status.CritRate)
-                {
-                    isCrit = true;    
-                    if(isCritOnAttack == false) isCritOnAttack = true;
-                }        
-
-                //ダメージ計算
-                dmg = d.Damage_calc
-                (
-                    d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0.0f),
-                    d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-                    d.DamageCoefficient_calc(status.Physical_DMG_Boost, status.Skill_DMG_Boost),
-                    d.WeakMultiplier(status.Weaken),
-                    d.DamageCalc_defMultiplier(e->status.Level,
-                    status.Level, e->status.RealDef, 0.0f, status.def_Ignore),
-                    d.AttributeRes_calc(e->status.Physical_RES, status.Physical_RES_PEN),
-                    d.DMGTaken_calc(e->status.Physical_DMG_Taken, status.Skill_DMG_Taken),
-                    d.DMG_Mitigation_Multiplier(e->buffs),
-                    d.BreakMulti_calc(e->status.Toughness),
-                    &e->status
-                );
-                dmg_personal += dmg;
-                //ログに記録
-                BattleLog::addDamage
-                (
-                    status.MaxHp, status.CurrentHp,
-                    status.MaxToughness, status.Toughness,
-                    status.MaxEP, status.CurrentEP,
-                    status.MaxShield, status.Shield,
-                    e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg)),
-                    e->status.MaxToughness, e->status.Toughness,
-                    e->status.MaxEP, e->status.CurrentEP,
-                    e->status.MaxShield, e->status.Shield,
-                    this->name, e->name, static_cast<int>(dmg), isCrit,
-                    "CtoE",
-                    "skill"
-                );
-
-                if(isSamePath && isCrit)
-                {
-                    lightCone->onWarmerCriticalHit(this, ctx, e);
-                }
-            }
-            
-            //MARKが付与されている場合、追加でダメージを与える
-            if(BuffEntry* buff = searchBuff(DEBUFFID_CLARA_COUNTER_MARK, e); buff != nullptr)
-            {  
-                skillTrajectry = SkillSvargTrajectoryTable() * 0.25f;  
-                
-                for(int i = 0; i < SkillHitCount; i++)
-                {
-                    //乱数の初期化と会心判定
-                    float roll = RandomGen::getRandomFloat();
-                    bool isCrit = false;
-            
-                    if(roll < status.CritRate)
-                    {
-                        isCrit = true;    
-                        if(isCritOnAttack == false) isCritOnAttack = true;
-                    }        
-
-                    //ダメージ計算
-                    dmg = d.Damage_calc
-                    (
-                        d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0.0f),
-                        d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-                        d.DamageCoefficient_calc(status.Physical_DMG_Boost, status.Skill_DMG_Boost),
-                        d.WeakMultiplier(status.Weaken),
-                        d.DamageCalc_defMultiplier(e->status.Level,
-                        status.Level, e->status.RealDef, 0.0f, status.def_Ignore),
-                        d.AttributeRes_calc(e->status.Physical_RES, status.Physical_RES_PEN),
-                        d.DMGTaken_calc(e->status.Physical_DMG_Taken, status.Skill_DMG_Taken),
-                        d.DMG_Mitigation_Multiplier(e->buffs),
-                        d.BreakMulti_calc(e->status.Toughness),
-                        &e->status
-                    );
-                    dmg_personal += dmg;
-                    //ログに記録
-                    BattleLog::addDamage
-                    (
-                        status.MaxHp, status.CurrentHp,
-                        status.MaxToughness, status.Toughness,
-                        status.MaxEP, status.CurrentEP,
-                        status.MaxShield, status.Shield,
-                        e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg)),
-                        e->status.MaxToughness, e->status.Toughness,
-                        e->status.MaxEP, e->status.CurrentEP,
-                        e->status.MaxShield, e->status.Shield,
-                        this->name, e->name, static_cast<int>(dmg), isCrit,
-                        "CtoE",
-                        "skill"
-                    );
-                    if(isSamePath && isCrit)
-                    {
-                        lightCone->onWarmerCriticalHit(this, ctx, e);
-                    }
-                }
-                
-                //MARKを削除する
-                if(buff->buffId == DEBUFFID_CLARA_COUNTER_MARK)
-                {
-                    e->removeBuffByBuffId(DEBUFFID_CLARA_COUNTER_MARK);
-                }
-
-            }
-            //靭性削り
-            if(!e->isToughnessBreak())
-            {
-                e->reduceToughness(ctx, 10.0f, ELEMENT_PHYSICAL, id);
-            }
-            //ログに記録
-            BattleLog::addDamage
-            (
-                status.MaxHp, status.CurrentHp,
-                status.MaxToughness, status.Toughness,
-                status.MaxEP, status.CurrentEP,
-                status.MaxShield, status.Shield,
-                e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_personal)),
-                e->status.MaxToughness, e->status.Toughness,
-                e->status.MaxEP, e->status.CurrentEP,
-                e->status.MaxShield, e->status.Shield,
-                this->name, e->name, static_cast<int>(dmg_personal), false,
-                "CtoE",
-                "skill_total"
-            );
-            //ダメージを与える
-            e->takeDamage(static_cast<int>(dmg_personal), this, "skill_total", ctx);
-        }
-
-        //すべての敵に与えたダメージを合計する
-        dmg_total += dmg_personal;
-        
-        //敵１体に対する処理
-        //遺物の処理
-        //光円錐の処理
-        if(isSamePath)
-        {
-            lightCone->onInspectEnemyEnd(this, ctx, e);
-            if(e->isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx, e);
-            if(!e->isAlive()) lightCone->onWarmerKill(this, ctx);
-        }
-
-        for(int i = 0; i < party.size(); i++)
-        {
-            if(party[i]->isSamePath)
-            {
-                if(e->isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies); // 靭性破壊時の処理
-                if(!e->isAlive())                   party[i]->lightCone->onKill(party[i], ctx);      // 敵撃破時の処理
-            }
-        }
-        //キャラの処理
-        //弱点撃破していたらfirstToughnessをリセット
-        if(e->isFirstToughnessBreak())
-        {
-            e->resetFirstToughness();
-        }
-    }
-    //すべての敵の攻撃が終了した
-    //遺物の処理
-    //光円錐の処理
-    if(isSamePath) 
-    {
-        lightCone->onSkillEnd(this, ctx, targetEnemies);
-        lightCone->onAttackEnd(this, ctx, targetEnemies);
-    }
-
-    for(int i = 0; i < party.size(); i++)
-    {
-        if(party[i]->isSamePath)
-        {
-            if(isCritOnAttack) party[i]->lightCone->onCriticalHit(party[i], ctx);
-        }
-    }
-    //キャラの処理
-    //この先固定の処理
-    checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
-
-}
-
-void Clara::useUltimate(Enemy& target, BattleContext& ctx, int select)
-{
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
-    //遺物の処理
-    
-    //光円錐の処理
-    if(isSamePath) lightCone->onUltimate(this, ctx, targetEnemies);
-    //キャラの処理
-
-    //EPの消費と追加
-    consumeEP();
-    gainEP(5.0f);
-
-    //ウルトの処理
-    applyUltDmgMigrationBuff();         //ダメージ軽減バフ
-    applyUltAggroUpBuff();              //ヘイト値上昇バフ
-    applyCounterAttackStackBuff();      //反撃スタックバフ
-
-    //光円錐の処理
-    //遺物の処理
-}
-    
-
-
-void Clara::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
-{
-    // 反撃スタックがある場合
-    if(hasBuffStack(BUFFID_CLARA_COUNTER_STACK))
-    {
-        //スタックによる反撃を行う
-        useCounterAttackByStack(target, ctx, getBuff(BUFFID_CLARA_COUNTER_STACK));
-        return ;
-    }
-    
-    {
-        // 反撃スタックがない場合、通常の反撃を行う
-        useCounterAttack(target, ctx);
-        return ;
-    }
-}
-
-//CharacterクラスのtakeDamageをオーバーライドする
-void Clara::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
-{
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
-    //遺物の処理
-    //光円錐の処理
-    //キャラの処理
-
-    if(dmg < 0) dmg = 0;
-
-    //ダメージを受ける
-    status.CurrentHp -= dmg;
-    applyBuffsByDamageTaken(*this, ctx);
-    Status_ClampHp(&status);
-    if(!isAlive())
-    {
-        onDead(ctx);
-        applyBuffsByDeath(*this, ctx);
-    }
-
-    printf("[%s] %dダメージ -> %d/%d\n",
-    name.c_str(), dmg, 
-    status.CurrentHp, status.MaxHp);
-    //キャラの処理
-    applyCounterAttackBuff(*ctx.getEnemyById(id, enemy_id));            // 反撃マークを付与する
-    onTakeDamaged(*ctx.getEnemyById(id, enemy_id), ctx, 0);             // 反撃処理を行う
-    //光円錐の処理
-    //遺物の処理
-}
-
-
-void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
+void Clara::useCounterAttack(Enemy& target, BattleContext& ctx, int select)
 {
     std::vector<Character*>& party = ctx.getParty();
     Enemy* e = &target;
@@ -717,13 +242,18 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
         lightCone->onInspectEnemy(this, ctx, e);
     }
     // キャラの処理
-    
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttack(targetEnemies, ctx, select);
+        }
+    }
     // EPの追加
     gainEP(5.0f);
 
     Damage d;
     printf("[%s] 反撃\n", name.c_str());
-
 
     // 敵が攻撃可能でないとき
     if(!e->isTargetable())
@@ -830,6 +360,13 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx)
         }
     }
     //キャラの処理
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttackEnd(targetEnemies, ctx, select);
+        }
+    }
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //弱点撃破していたらfirstToughnessをリセット
     if(e->isFirstToughnessBreak())
@@ -854,7 +391,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
 
     //隣接する敵を取得する
     int targetIndex = ctx.getEnemyIndex(e);
-    std::vector<Enemy*>& adjacentEnemies = ctx.getAdjacentTargets(e, ctx, targetIndex);
+    std::vector<Enemy*>& adjacentEnemies = ctx.getAdjacentTargets(e, targetIndex);
     for(auto adjEnemy : adjacentEnemies)
     {
         targetEnemies.push_back(adjEnemy);
@@ -869,6 +406,14 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
         lightCone->onInspectEnemy(this, ctx, e);
     }
     //キャラの処理
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttack(targetEnemies, ctx, targetIndex);
+        }
+    }
+
     if(buff.stack <= 0) // 反撃スタックが0の場合
     {
         printf("[%s] 反撃スタックが0のため、反撃を行えませんでした。\n", name.c_str());
@@ -1145,12 +690,491 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
         }
     }
     //キャラの処理
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttackEnd(targetEnemies, ctx, targetIndex);
+        }
+    }
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
+}
+
+Clara::~Clara()
+{
+    //何もしない
+}
+
+
+
+
+void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select) 
+{
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    float dmg_total = 0.0f;
+    float dmg = 0.0f;
+    bool isCrit = false;
+    isCritOnAttack = false;
+    targetEnemies.push_back(&target);
+
+    //遺物の処理
+
+    //光円錐の処理
+    if(isSamePath)
+    {
+        lightCone->onAttack(this, ctx, targetEnemies);
+        lightCone->onBasicAttack(this, ctx, targetEnemies);
+        lightCone->onInspectEnemy(this, ctx, &target);
+    }
+    //キャラの処理
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttack(targetEnemies, ctx, select);
+            party[i]->onBasicAttackStart(targetEnemies, ctx, select);
+        }
+    }
+    //EPの追加
+    gainEP(10.0f);
+    //通常攻撃の処理
+    Damage d;
+    printf("[%s] 通常攻撃\n", name.c_str());
+
+    
+
+    //敵が攻撃可能でないとき
+    if(target.isTargetable() == false)
+    {
+        //ログに記録
+        BattleLog::addDamage
+        (
+        status.MaxHp, status.CurrentHp,
+        status.MaxToughness, status.Toughness,
+        status.MaxEP, status.CurrentEP,
+        status.MaxShield, status.Shield,
+        target.status.MaxHp, target.status.CurrentHp,
+        target.status.MaxToughness, target.status.Toughness,
+        target.status.MaxEP, target.status.CurrentEP,
+        target.status.MaxShield, target.status.Shield,
+        this->name, target.name, static_cast<int>(dmg_total), false,
+        "CtoE",
+        "basic_total"
+        );
+
+        //ダメージを与える
+        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
+    }
+    //敵が攻撃可能なとき
+    else 
+    {
+        //乱数の初期化と会心判定
+        float roll = RandomGen::getRandomFloat();
+        isCrit = false;
+        
+        if(roll < status.CritRate)
+        {
+            isCrit = true;    
+            if(isCritOnAttack == false) isCritOnAttack = true;
+        }
+        //ダメージ計算
+        dmg = d.Damage_calc
+        (
+            d.BaseDmg_calc(status.RealAtk, BasicTrajectoryTable(), 0.0f),
+            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
+            d.DamageCoefficient_calc(status.Physical_DMG_Boost, status.Basic_DMG_Boost),
+            d.WeakMultiplier(status.Weaken),
+            d.DamageCalc_defMultiplier(target.status.Level,
+            status.Level, target.status.RealDef, 0.0f, status.def_Ignore),
+            d.AttributeRes_calc(target.status.Physical_RES, status.Physical_RES_PEN),
+            d.DMGTaken_calc(target.status.Physical_DMG_Taken, status.Basic_DMG_Taken),
+            d.DMG_Mitigation_Multiplier(target.buffs),
+            d.BreakMulti_calc(target.status.Toughness),
+            &target.status
+        );
+        dmg_total += dmg;
+        //靭性削り
+        if(!target.isToughnessBreak())
+        {
+            target.reduceToughness(ctx, 10.0f, ELEMENT_PHYSICAL, id);
+        }
+        //ログに記録
+        BattleLog::addDamage
+        (
+            status.MaxHp, status.CurrentHp,
+            status.MaxToughness, status.Toughness,
+            status.MaxEP, status.CurrentEP,
+            status.MaxShield, status.Shield,
+            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
+            target.status.MaxToughness, target.status.Toughness,
+            target.status.MaxEP, target.status.CurrentEP,
+            target.status.MaxShield, target.status.Shield,
+            this->name, target.name, static_cast<int>(dmg_total), isCrit,
+            "CtoE",
+            "basic_total"
+        );
+
+        if(isSamePath && isCrit)
+        {
+            lightCone->onWarmerCriticalHit(this, ctx, &target);
+        }
+
+        //ダメージを与える
+        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
+
+    }
+    //遺物の処理
+       
+    //光円錐の処理
+    if(isSamePath)
+    {
+            lightCone->onInspectEnemyEnd(this, ctx, &target);
+            lightCone->onAttackEnd(this, ctx, targetEnemies);
+            lightCone->onBasicAttackEnd(this, ctx, targetEnemies);
+            if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx, &target);
+            if(!target.isAlive()) lightCone->onWarmerKill(this, ctx);
+    }
+
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i]->isSamePath)
+        {
+            if(target.isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies);
+            if(!target.isAlive())                   party[i]->lightCone->onKill(party[i], ctx);
+            if(isCritOnAttack)                    party[i]->lightCone->onCriticalHit(party[i], ctx);
+            
+        }
+    }
+
+    //キャラの処理
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i]->isSamePath)
+        {
+            party[i]->onAttackEnd(targetEnemies, ctx, select);
+            party[i]->onBasicAttackEnd(targetEnemies, ctx, select);
+        }
+    }
+    //この先固定の処理
+    checkTargetableForEnemies(targetEnemies, ctx);
+    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
+
+    //弱点撃破していたらfirstToughnessをリセット
+    if(target.isFirstToughnessBreak())
+    {
+        target.resetFirstToughness();
+    }
+
+}
+
+
+
+void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    float dmg_total = 0.0f;
+    float dmg = 0.0f;
+    float skillTrajectry = 0.0f;
+    bool isCrit = false;
+    isCritOnAttack = false;
+    for(auto e : enemies)  
+    {
+        targetEnemies.push_back(e);
+    }
+
+    //遺物の処理
+
+    //光円錐の処理
+    if(isSamePath) 
+    {
+        lightCone->onSkill(this, ctx, targetEnemies);
+        lightCone->onAttack(this, ctx, targetEnemies);
+    }
+    //キャラの処理
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttack(targetEnemies, ctx, select);
+            party[i]->onSkillStart(targetEnemies, ctx, select);
+        }
+    }
+    //EPの追加
+    gainEP(30.0f);
+    //スキルの処理
+    Damage d;
+    printf("[%s] スキル\n", name.c_str());
+
+    for(auto e : enemies)
+    {
+        if(isSamePath) lightCone->onInspectEnemy(this, ctx, e);
+
+        float dmg_personal = 0.0f;
+        //敵が攻撃可能でないとき
+        if(!e->isTargetable())
+        {
+            //ログに記録
+            BattleLog::addDamage
+            (
+                status.MaxHp, status.CurrentHp,
+                status.MaxToughness, status.Toughness,
+                status.MaxEP, status.CurrentEP,
+                status.MaxShield, status.Shield,
+                e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_personal)),
+                e->status.MaxToughness, e->status.Toughness,
+                e->status.MaxEP, e->status.CurrentEP,
+                e->status.MaxShield, e->status.Shield,
+                this->name, e->name, static_cast<int>(dmg_personal), false,
+                "CtoE",
+                "skill_total"
+            );
+            //ダメージを与える
+            e->takeDamage(static_cast<int>(dmg_personal), this, "skill_total", ctx);
+            if(isSamePath) lightCone->onInspectEnemyEnd(this, ctx, e);
+        }
+        //敵が攻撃可能なとき
+        else
+        {
+            skillTrajectry = SkillTrajectoryTable() * 0.25f;
+            //SkillHitCount回攻撃する  
+            for(int i = 0; i < SkillHitCount; i++)
+            {
+                //乱数の初期化と会心判定
+                float roll = RandomGen::getRandomFloat();
+                isCrit = false;
+        
+                if(roll < status.CritRate)
+                {
+                    isCrit = true;    
+                    if(isCritOnAttack == false) isCritOnAttack = true;
+                }        
+
+                //ダメージ計算
+                dmg = d.Damage_calc
+                (
+                    d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0.0f),
+                    d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
+                    d.DamageCoefficient_calc(status.Physical_DMG_Boost, status.Skill_DMG_Boost),
+                    d.WeakMultiplier(status.Weaken),
+                    d.DamageCalc_defMultiplier(e->status.Level,
+                    status.Level, e->status.RealDef, 0.0f, status.def_Ignore),
+                    d.AttributeRes_calc(e->status.Physical_RES, status.Physical_RES_PEN),
+                    d.DMGTaken_calc(e->status.Physical_DMG_Taken, status.Skill_DMG_Taken),
+                    d.DMG_Mitigation_Multiplier(e->buffs),
+                    d.BreakMulti_calc(e->status.Toughness),
+                    &e->status
+                );
+                dmg_personal += dmg;
+                //ログに記録
+                BattleLog::addDamage
+                (
+                    status.MaxHp, status.CurrentHp,
+                    status.MaxToughness, status.Toughness,
+                    status.MaxEP, status.CurrentEP,
+                    status.MaxShield, status.Shield,
+                    e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg)),
+                    e->status.MaxToughness, e->status.Toughness,
+                    e->status.MaxEP, e->status.CurrentEP,
+                    e->status.MaxShield, e->status.Shield,
+                    this->name, e->name, static_cast<int>(dmg), isCrit,
+                    "CtoE",
+                    "skill"
+                );
+
+                if(isSamePath && isCrit)
+                {
+                    lightCone->onWarmerCriticalHit(this, ctx, e);
+                }
+            }
+            
+            //MARKが付与されている場合、追加でダメージを与える
+            if(BuffEntry* buff = searchBuff(DEBUFFID_CLARA_COUNTER_MARK, e); buff != nullptr)
+            {  
+                skillTrajectry = SkillSvargTrajectoryTable() * 0.25f;  
+                
+                for(int i = 0; i < SkillHitCount; i++)
+                {
+                    //乱数の初期化と会心判定
+                    float roll = RandomGen::getRandomFloat();
+                    bool isCrit = false;
+            
+                    if(roll < status.CritRate)
+                    {
+                        isCrit = true;    
+                        if(isCritOnAttack == false) isCritOnAttack = true;
+                    }        
+
+                    //ダメージ計算
+                    dmg = d.Damage_calc
+                    (
+                        d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0.0f),
+                        d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
+                        d.DamageCoefficient_calc(status.Physical_DMG_Boost, status.Skill_DMG_Boost),
+                        d.WeakMultiplier(status.Weaken),
+                        d.DamageCalc_defMultiplier(e->status.Level,
+                        status.Level, e->status.RealDef, 0.0f, status.def_Ignore),
+                        d.AttributeRes_calc(e->status.Physical_RES, status.Physical_RES_PEN),
+                        d.DMGTaken_calc(e->status.Physical_DMG_Taken, status.Skill_DMG_Taken),
+                        d.DMG_Mitigation_Multiplier(e->buffs),
+                        d.BreakMulti_calc(e->status.Toughness),
+                        &e->status
+                    );
+                    dmg_personal += dmg;
+                    //ログに記録
+                    BattleLog::addDamage
+                    (
+                        status.MaxHp, status.CurrentHp,
+                        status.MaxToughness, status.Toughness,
+                        status.MaxEP, status.CurrentEP,
+                        status.MaxShield, status.Shield,
+                        e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg)),
+                        e->status.MaxToughness, e->status.Toughness,
+                        e->status.MaxEP, e->status.CurrentEP,
+                        e->status.MaxShield, e->status.Shield,
+                        this->name, e->name, static_cast<int>(dmg), isCrit,
+                        "CtoE",
+                        "skill"
+                    );
+                    if(isSamePath && isCrit)
+                    {
+                        lightCone->onWarmerCriticalHit(this, ctx, e);
+                    }
+                }
+                
+                //MARKを削除する
+                if(buff->buffId == DEBUFFID_CLARA_COUNTER_MARK)
+                {
+                    e->removeBuffByBuffId(DEBUFFID_CLARA_COUNTER_MARK);
+                }
+
+            }
+            //靭性削り
+            if(!e->isToughnessBreak())
+            {
+                e->reduceToughness(ctx, 10.0f, ELEMENT_PHYSICAL, id);
+            }
+            //ログに記録
+            BattleLog::addDamage
+            (
+                status.MaxHp, status.CurrentHp,
+                status.MaxToughness, status.Toughness,
+                status.MaxEP, status.CurrentEP,
+                status.MaxShield, status.Shield,
+                e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_personal)),
+                e->status.MaxToughness, e->status.Toughness,
+                e->status.MaxEP, e->status.CurrentEP,
+                e->status.MaxShield, e->status.Shield,
+                this->name, e->name, static_cast<int>(dmg_personal), false,
+                "CtoE",
+                "skill_total"
+            );
+            //ダメージを与える
+            e->takeDamage(static_cast<int>(dmg_personal), this, "skill_total", ctx);
+        }
+
+        //すべての敵に与えたダメージを合計する
+        dmg_total += dmg_personal;
+        
+        //敵１体に対する処理
+        //遺物の処理
+        //光円錐の処理
+        if(isSamePath)
+        {
+            lightCone->onInspectEnemyEnd(this, ctx, e);
+            if(e->isFirstToughnessBreak()) lightCone->onWarmerBreakEff(this, ctx, e);
+            if(!e->isAlive()) lightCone->onWarmerKill(this, ctx);
+        }
+
+        for(int i = 0; i < party.size(); i++)
+        {
+            if(party[i]->isSamePath)
+            {
+                if(e->isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(party[i], ctx, targetEnemies); // 靭性破壊時の処理
+                if(!e->isAlive())                   party[i]->lightCone->onKill(party[i], ctx);      // 敵撃破時の処理
+            }
+        }
+        //キャラの処理
+        //弱点撃破していたらfirstToughnessをリセット
+        if(e->isFirstToughnessBreak())
+        {
+            e->resetFirstToughness();
+        }
+    }
+    //すべての敵の攻撃が終了した
+    //遺物の処理
+    //光円錐の処理
+    if(isSamePath) 
+    {
+        lightCone->onSkillEnd(this, ctx, targetEnemies);
+        lightCone->onAttackEnd(this, ctx, targetEnemies);
+    }
+
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i]->isSamePath)
+        {
+            if(isCritOnAttack) party[i]->lightCone->onCriticalHit(party[i], ctx);
+        }
+    }
+    //キャラの処理
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i]->isSamePath)
+        {
+            party[i]->onAttackEnd(targetEnemies, ctx, select);
+            party[i]->onSkillEnd(targetEnemies, ctx, select);
+        }
+    }
+    //この先固定の処理
+    checkTargetableForEnemies(targetEnemies, ctx);
+    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
+
 }
 
 void Clara::useSkillToCharacter(Character& target, BattleContext& ctx, int select)
 {
    // 他のキャラクターにスキルを使用する場合の処理（ないので空でOK）  
+}
+
+void Clara::useUltimate(Enemy& target, BattleContext& ctx, int select)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    //遺物の処理
+    
+    //光円錐の処理
+    if(isSamePath) lightCone->onUltimate(this, ctx, targetEnemies);
+    //キャラの処理
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onUltimateStart(targetEnemies, ctx, select);
+        }
+    }
+
+    //EPの消費と追加
+    consumeEP();
+    gainEP(5.0f);
+
+    //ウルトの処理
+    applyUltDmgMigrationBuff();         //ダメージ軽減バフ
+    applyUltAggroUpBuff();              //ヘイト値上昇バフ
+    applyCounterAttackStackBuff();      //反撃スタックバフ
+
+    //遺物の処理
+    //光円錐の処理
+    if(isSamePath) lightCone->onUltimateEnd(this, ctx, targetEnemies);
+    //キャラの処理
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onUltimateEnd(targetEnemies, ctx, select);
+        }
+    }
 }
 
 void Clara::useUltimateToCharacter(Character& target, BattleContext& ctx, int select)
@@ -1183,6 +1207,79 @@ void Clara::onMyTurnEnd(BattleContext& ctx)
 
 void Clara::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) 
 {
+}
+    
+
+
+void Clara::onHealStart(Character& target, BattleContext& ctx)
+{
+}
+
+void Clara::onHealEnd(Character& target, BattleContext& ctx)
+{
+}
+
+void Clara::onHealedStart(Character& target, BattleContext& ctx)
+{
+}
+
+void Clara::onHealedEnd(Character& target, BattleContext& ctx)
+{
+}
+
+void Clara::onOutSiderHealStart(Character& target, BattleContext& ctx)
+{
+}
+
+void Clara::onOutSiderHealEnd(Character& target, BattleContext& ctx)
+{
+}
+
+void Clara::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
+{
+    // 反撃スタックがある場合
+    if(hasBuffStack(BUFFID_CLARA_COUNTER_STACK))
+    {
+        //スタックによる反撃を行う
+        useCounterAttackByStack(target, ctx, getBuff(BUFFID_CLARA_COUNTER_STACK));
+        return ;
+    }
+    
+    {
+        // 反撃スタックがない場合、通常の反撃を行う
+        useCounterAttack(target, ctx, select);
+        return ;
+    }
+}
+
+//CharacterクラスのtakeDamageをオーバーライドする
+void Clara::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
+{
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    //遺物の処理
+    //光円錐の処理
+    //キャラの処理
+
+    if(dmg < 0) dmg = 0;
+
+    //ダメージを受ける
+    status.CurrentHp -= dmg;
+    applyBuffsByDamageTaken(*this, ctx);
+    Status_ClampHp(&status);
+    if(!isAlive())
+    {
+        onDead(ctx);
+        applyBuffsByDeath(*this, ctx);
+    }
+
+    printf("[%s] %dダメージ -> %d/%d\n",
+    name.c_str(), dmg, 
+    status.CurrentHp, status.MaxHp);
+    //キャラの処理
+    applyCounterAttackBuff(*ctx.getEnemyById(id, enemy_id));            // 反撃マークを付与する
+    onTakeDamaged(*ctx.getEnemyById(id, enemy_id), ctx, 0);             // 反撃処理を行う
+    //光円錐の処理
+    //遺物の処理
 }
 
 

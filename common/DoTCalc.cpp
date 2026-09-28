@@ -17,7 +17,7 @@ float CalcRealChance(const float basechance, const float effectHit, const float 
 //弱点撃破による持続ダメージまたは付加ダメージ
 //------------------------------------------------
 //出血　は持続ダメージのみ
-int CalcBleedDmg(const Status* attacker, const Status* defender, bool isElite)
+float CalcBleedDmg(const Status* attacker, const Status* defender, bool isElite)
 {
     Damage d;
     float value = isElite ? DEBUFF_BLEED_ELITE_DAMAGE : DEBUFF_BLEED_NOMAL_DAMAGE;
@@ -33,7 +33,7 @@ int CalcBleedDmg(const Status* attacker, const Status* defender, bool isElite)
 }
 
 //燃焼　は持続ダメージのみ
-int CalcBurnDmg(const Status* attacker, Status* defender){
+float CalcBurnDmg(const Status* attacker, Status* defender){
     Damage d;
     float finalDmg =d.Sustain_calc(DEBUFF_BURN_BASE * levelStatusTable(attacker->Level - 1), 
         (1.0f + attacker->Fire_DMG_Boost + attacker->Dot_DMG_Boost),
@@ -48,7 +48,7 @@ int CalcBurnDmg(const Status* attacker, Status* defender){
 }
 
 //凍結の持続ダメージ計算
-int CalcFrozenDmg(const Status* attacker, const Status* defender)
+float CalcFrozenDmg(const Status* attacker, const Status* defender)
 {
     Damage d;
     float finalDmg =d.Sustain_calc(DEBUFF_FROZEN_BASE * levelStatusTable(attacker->Level - 1), 
@@ -65,7 +65,7 @@ int CalcFrozenDmg(const Status* attacker, const Status* defender)
 
 
 //感電　は持続ダメージのみ
-int CalcShockDmg(const Status* attacker, Status* defender){
+float CalcShockDmg(const Status* attacker, Status* defender){
     Damage d;
     float finalDmg =d.Sustain_calc(DEBUFF_SHOCK_BASE * levelStatusTable(attacker->Level - 1), 
         (1.0f + attacker->Lightning_DMG_Boost + attacker->Dot_DMG_Boost),
@@ -79,7 +79,7 @@ int CalcShockDmg(const Status* attacker, Status* defender){
     return finalDmg;
 }
 //風化 は通常的に１スタック、精鋭/ボスに3スタック付与(最大5スタック)
-int CalcWindshearDmg(const Status* attacker, const Status* defender, int &stack, bool isElite){
+float CalcWindshearDmg(const Status* attacker, const Status* defender, int &stack, bool isElite){
     Damage d;
     float finalDmg =d.Sustain_calc(DEBUFF_WINDSHEAR_BASE * stack * levelStatusTable(attacker->Level - 1), 
         (1.0f + attacker->Wind_DMG_Boost + attacker->Dot_DMG_Boost),
@@ -102,7 +102,7 @@ int CalcWindshearDmg(const Status* attacker, const Status* defender, int &stack,
 }
 
 
-int CalcEntanglementDmg(const Status* attacker, Status* defender, int &stack)
+float CalcEntanglementDmg(const Status* attacker, Status* defender, int &stack)
 {
     Damage d;
     float finalDmg =d.Sustain_calc(DEBUFF_ENTANGLEMENT_BASE * stack * levelStatusTable(attacker->Level - 1) * d.ToughnessMultiplier_calc(defender->MaxToughness), 
@@ -122,7 +122,7 @@ int CalcEntanglementDmg(const Status* attacker, Status* defender, int &stack)
 //キャラのスキルによる持続ダメージ
 //-----------------------------------
 //姫子用
-int HimekoSkillBurnDmg(const Status* himeko, const Status* enemy, float value){
+float HimekoSkillBurnDmg(const Status* himeko, const Status* enemy, float value){
     Damage d;
     float finalDmg =d.Sustain_calc(himeko->RealAtk * value,//倍率30%　攻撃力 
         (1.0f + himeko->Fire_DMG_Boost + himeko->Dot_DMG_Boost),
@@ -138,7 +138,7 @@ int HimekoSkillBurnDmg(const Status* himeko, const Status* enemy, float value){
 }
 
 //彦卿の天賦による凍結付加ダメージ
-int YanqingGiftFrozenDmg(const Status* yanqing, const Enemy* enemy, float value){
+float YanqingGiftFrozenDmg(const Status* yanqing, const Enemy* enemy, float value){
 
     // 乱数生成 of 初期化
     float roll = RandomGen::getRandomFloat();
@@ -168,7 +168,22 @@ int YanqingGiftFrozenDmg(const Status* yanqing, const Enemy* enemy, float value)
     return finalDmg;
 }
 
-int SilvermaneGunnerSkillBleedDmg(const Status* silvermanegunner, const Status* character, float value){
+float KafkaUltShockDoTDmg(const Status* kafka, const Status* enemy, float value){
+    Damage d;
+    float finalDmg =d.Sustain_calc(kafka->RealAtk * value,
+        (1.0f + kafka->Lightning_DMG_Boost + kafka->Dot_DMG_Boost),
+        d.DamageCalc_defMultiplier(enemy->Level,
+        kafka->Level, enemy->Def, 0.0f, kafka->def_Ignore),
+        //次は属性耐性係数から
+        d.AttributeRes_calc(enemy->Lightning_RES, kafka->Lightning_RES_PEN),
+        d.DMGTaken_calc(kafka->Lightning_DMG_Taken, 0.0f),
+        d.BreakMulti_calc(enemy->Toughness)
+    );
+    
+    return finalDmg;
+}
+
+float SilvermaneGunnerSkillBleedDmg(const Status* silvermanegunner, const Status* character, float value){
     Damage d;
     float finalDmg =d.Sustain_calc(character->MaxHp * value,
         (1.0f + silvermanegunner->BreakEff),
@@ -187,7 +202,7 @@ int SilvermaneGunnerSkillBleedDmg(const Status* silvermanegunner, const Status* 
 //-------------------------------------
 //光円錐による持続ダメージ
 //-------------------------------------
-int TrendOfTheUniversalMarketBurnDmg(const Status* character, const Status* enemy, float value){
+float TrendOfTheUniversalMarketBurnDmg(const Status* character, const Status* enemy, float value){
     Damage d;
     float finalDmg =d.Sustain_calc(character->RealDef * value,//倍率??%　防御力 
         (1.0f + character->Fire_DMG_Boost + character->Dot_DMG_Boost),

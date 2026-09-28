@@ -125,16 +125,16 @@ std::string JsonLoader::BuffDebuffTypeToString(const BuffType type){
     case BUFF_FOLLOW_DMG_UP: return "FOLLOW_DMG_UP";
     case BUFF_DOT_DMG_UP: return "DOT_DMG_UP";
     case BUFF_ADDITIONAL_DMG_UP: return "ADDITIONAL_DMG_UP";
-    case BUFF_DMG_ALL_UP: return "DMG_ALL_UP";
-    case BUFF_ELEMENT_DMG_ALL_UP: return "ELEMENT_DMG_ALL_UP";
+    case BUFF_ALL_DMG_UP: return "DMG_ALL_UP";
+    case BUFF_ALL_ELEMENT_DMG_UP: return "ELEMENT_DMG_ALL_UP";
     case DEBUFF_BASIC_DMG_DOWN: return "BASIC_DMG_DOWN";
     case DEBUFF_SKILL_DMG_DOWN: return "SKILL_DMG_DOWN";
     case DEBUFF_ULT_DMG_DOWN: return "ULT_DMG_DOWN";
     case DEBUFF_FOLLOW_DMG_DOWN: return "FOLLOW_DMG_DOWN";
     case DEBUFF_DOT_DMG_DOWN: return "DOT_DMG_DOWN";
     case DEBUFF_ADDITIONAL_DMG_DOWN: return "ADDITIONAL_DMG_DOWN";
-    case DEBUFF_DMG_ALL_DOWN: return "DMG_ALL_DOWN";
-    case DEBUFF_ELEMENT_DMG_ALL_DOWN: return "ELEMENT_DMG_ALL_DOWN";
+    case DEBUFF_ALL_DMG_DOWN: return "DMG_ALL_DOWN";
+    case DEBUFF_ALL_ELEMENT_DMG_DOWN: return "ELEMENT_DMG_ALL_DOWN";
 
     //=====防御関連=====
     case BUFF_DEF_IGNORE_UP: return "DEF_IGNORE_UP";
@@ -194,14 +194,14 @@ std::string JsonLoader::BuffDebuffTypeToString(const BuffType type){
     case BUFF_FOLLOW_DMG_TAKEN_UP: return "FOLLOW_DMG_TAKEN_UP";
     case BUFF_DOT_DMG_TAKEN_UP: return "DOT_DMG_TAKEN_UP";
     case BUFF_ADDITIONAL_DMG_TAKEN_UP: return "ADDITIONAL_DMG_TAKEN_UP";
-    case BUFF_DMG_TAKEN_ALL_UP: return "DMG_TAKEN_ALL_UP";
+    case BUFF_ALL_DMG_TAKEN_UP: return "DMG_TAKEN_ALL_UP";
     case DEBUFF_BASIC_DMG_TAKEN_DOWN: return "BASIC_DMG_TAKEN_DOWN";
     case DEBUFF_SKILL_DMG_TAKEN_DOWN: return "SKILL_DMG_TAKEN_DOWN";
     case DEBUFF_ULT_DMG_TAKEN_DOWN: return "ULT_DMG_TAKEN_DOWN";
     case DEBUFF_FOLLOW_DMG_TAKEN_DOWN: return "FOLLOW_DMG_TAKEN_DOWN";
     case DEBUFF_DOT_DMG_TAKEN_DOWN: return "DOT_DMG_TAKEN_DOWN";
     case DEBUFF_ADDITIONAL_DMG_TAKEN_DOWN: return "ADDITIONAL_DMG_TAKEN_DOWN";
-    case DEBUFF_DMG_TAKEN_ALL_DOWN: return "DMG_TAKEN_ALL_DOWN";
+    case DEBUFF_ALL_DMG_TAKEN_DOWN: return "DMG_TAKEN_ALL_DOWN";
 
     //==== 状態異常 ====
     case DEBUFF_BURN: return "BURN";
@@ -242,6 +242,7 @@ static const std::vector<CharInfo> masterList = {
     {"Aventurine", "アベンチュリン", 140}, {"Robin", "ロビン", 141}, {"Boothill", "ブートヒル", 142},
     {"Firefly", "ホタル", 143}, {"Jade", "ジェイド", 144}, {"Yunli", "雲璃", 145},
     {"Jiaoqiu", "椒丘", 146}, {"Feixiao", "飛霄", 147}, {"Lingsha", "霊砂", 148}, {"Clara", "クララ", 149}
+    ,{"SilverWolf_Enhanced", "銀狼（強化）", 150}
 };
 
 // --- static メンバ変数の実体定義 ---

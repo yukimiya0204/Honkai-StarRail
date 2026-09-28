@@ -42,11 +42,6 @@ Yanqing::Yanqing()
 
 }
 
-Yanqing::~Yanqing()
-{
-    //何もしない
-}
-
 float Yanqing::BasicTrajectoryTable() const 
 {
     const float table[] = { 0.50f, 0.60f, 0.70f, 0.80f, 0.90f, 1.00f, 1.10f };
@@ -113,7 +108,7 @@ void Yanqing::applyGiftBuffBySkill()
     buff.isOwnBuff = true;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = 0;
     buff.duration = 1; 
     buff.ableCount = -1;
@@ -134,7 +129,7 @@ void Yanqing::applyUltCritRateBuff()
     buff.isOwnBuff = true;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = ultCritRate;
     buff.duration = 1; 
     buff.ableCount = -1;
@@ -156,7 +151,7 @@ void Yanqing::applyUltCritDmgBuff()
     buff.isOwnBuff = true;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = UltCritDmgTrajctoryTable();
     buff.duration = 1; 
     buff.ableCount = -1;
@@ -177,7 +172,7 @@ void Yanqing::applyGiftCritRateBuff()
     buff.isOwnBuff = true;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = GiftCritRateTrajectoryTable();
     buff.duration = 1; 
     buff.ableCount = -1;
@@ -197,7 +192,7 @@ void Yanqing::applyGiftCritDmgBuff()
     buff.isOwnBuff = true;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = GiftCritDmgTrajectoryTable();
     buff.duration = 1; 
     buff.ableCount = -1;
@@ -227,41 +222,15 @@ float Yanqing::applyGift(float currentDmg, Enemy& target, BattleContext& ctx)
     }
 }
 
-void Yanqing::resetBuffOnHit()
-{
-    removeBuffByBuffId(BUFFID_YANQING_SOULSTEEL_SYNC);
-    removeBuffByBuffId(BUFFID_YANQING_GIFT_CRIT_RATE_UP);
-    removeBuffByBuffId(BUFFID_YANQING_GIFT_CRIT_DMG_UP);
-}
-
-void Yanqing::applyGiftFrozenDebuff(Enemy& target, BattleContext& ctx)
-{
-    BuffEntry buff = {};
-    buff.sourceId = id; 
-    buff.uniqueId = -1;
-    buff.either = DEBUFF;
-    buff.buffId = DEBUFFID_YANQING_GIFT_FROZEN;
-    buff.type = DEBUFF_FROZEN; 
-    buff.isOwnBuff = false;
-    buff.isChar = true;
-    buff.isSkill = true;
-    buff.isSustain = true;
-    buff.value = GiftAdditionalTrajectoryTable();
-    buff.duration = 1; 
-    buff.ableCount = -1;
-
-    target.removeBuffByBuffId(DEBUFFID_YANQING_GIFT_FROZEN);
-    target.addBuff(buff);
-}
-
 
 float Yanqing::applyGiftFollowUpAttack(float currentDmg, Enemy& target, BattleContext& ctx)
 {
+    std::vector<Character*>& party = ctx.getParty();
     // 乱数生成の初期化
     float roll = RandomGen::getRandomFloat();
     
     if(!(roll < GiftFixedRateTrajectoryTable())) return currentDmg;
-
+    int select = ctx.getEnemyIndex(&target);
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     float followTrajectory = 0.0f;
@@ -276,6 +245,14 @@ float Yanqing::applyGiftFollowUpAttack(float currentDmg, Enemy& target, BattleCo
         lightCone->onFollowUpAttack(this, ctx, targetEnemies);
     }
     //キャラの処理
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i]->isSamePath)
+        {
+            party[i]->onAttack(targetEnemies, ctx, select);
+            party[i]->onFollowUpAttack(targetEnemies, ctx, select);
+        }
+    }
 
     Damage d;
     if(!target.isTargetable())
@@ -371,8 +348,42 @@ float Yanqing::applyGiftFollowUpAttack(float currentDmg, Enemy& target, BattleCo
         lightCone->onFollowUpAttackEnd(this, ctx, targetEnemies);
     }
     //キャラの処理
-
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttackEnd(targetEnemies, ctx, select);
+            party[i]->onFollowUpAttackEnd(targetEnemies, ctx, select);
+        }
+    }
     return dmg_total;
+}
+
+void Yanqing::applyGiftFrozenDebuff(Enemy& target, BattleContext& ctx)
+{
+    BuffEntry buff = {};
+    buff.sourceId = id; 
+    buff.uniqueId = -1;
+    buff.either = DEBUFF;
+    buff.buffId = DEBUFFID_YANQING_GIFT_FROZEN;
+    buff.type = DEBUFF_FROZEN; 
+    buff.isOwnBuff = false;
+    buff.isChar = true;
+    buff.isSkill = true;
+    buff.isDoT = true;
+    buff.value = GiftAdditionalTrajectoryTable();
+    buff.duration = 1; 
+    buff.ableCount = -1;
+
+    target.removeBuffByBuffId(DEBUFFID_YANQING_GIFT_FROZEN);
+    target.addBuff(buff);
+}
+
+void Yanqing::resetBuffOnHit()
+{
+    removeBuffByBuffId(BUFFID_YANQING_SOULSTEEL_SYNC);
+    removeBuffByBuffId(BUFFID_YANQING_GIFT_CRIT_RATE_UP);
+    removeBuffByBuffId(BUFFID_YANQING_GIFT_CRIT_DMG_UP);
 }
 
 //いったん　デバック待ち
@@ -474,7 +485,7 @@ void Yanqing::applyAdditional2()
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = true;
+    buff.isDoT = true;
     buff.value = GiftAdditionalTrajectoryTable();
     buff.duration = 1; 
     buff.ableCount = -1;
@@ -495,13 +506,18 @@ void Yanqing::applyAdditional3()
     buff.isOwnBuff = true;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = GiftAdditionalTrajectoryTable();
     buff.duration = 1; 
     buff.ableCount = -1;
 
     //バフを適用
     addBuff(buff);
+}
+
+Yanqing::~Yanqing()
+{
+    //何もしない
 }
 
 
@@ -525,6 +541,15 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         lightCone->onInspectEnemy(this, ctx, &target);
     }
     //キャラの処理
+
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttack(targetEnemies, ctx, select);
+            party[i]->onBasicAttackStart(targetEnemies, ctx, select);
+        }
+    }
 
     //EPの追加
     gainEP(20.0f);
@@ -660,8 +685,15 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     }
 
     //キャラの処理
-    if(isCritOnAttack) 
 
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttackEnd(targetEnemies, ctx, select);
+            party[i]->onBasicAttackEnd(targetEnemies, ctx, select);
+        }
+    }
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
@@ -695,6 +727,14 @@ void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
         lightCone->onInspectEnemy(this, ctx, &target);
     }
     //キャラの処理
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttack(targetEnemies, ctx, select);
+            party[i]->onSkillStart(targetEnemies, ctx, select);
+        }
+    }
 
     //EPの追加　変更
     gainEP(30.0f);
@@ -831,6 +871,14 @@ void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
     }
 
     //キャラの処理
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttackEnd(targetEnemies, ctx, select);
+            party[i]->onSkillEnd(targetEnemies, ctx, select);
+        }
+    }
     applyGiftBuffBySkill();
     applyAdditional2();
     
@@ -865,6 +913,14 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
         lightCone->onUltimate(this, ctx, targetEnemies);
     }
     //キャラの処理
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttack(targetEnemies, ctx, select);
+            party[i]->onUltimateStart(targetEnemies, ctx, select);
+        }
+    }
     applyUltCritRateBuff();
     applyUltCritDmgBuff(); //isBuffActiveの中身を記述
     //EPの消費と追加
@@ -977,6 +1033,15 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
     }
 
     //キャラの処理
+
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttackEnd(targetEnemies, ctx, select);
+            party[i]->onUltimateEnd(targetEnemies, ctx, select);
+        }
+    }
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
@@ -1007,6 +1072,30 @@ void Yanqing::onTurnEnd(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, 
         removeBuffByBuffId(BUFFID_YANQING_GIFT_CRIT_DMG_UP); // 会心ダメージ
         removeBuffByBuffId(BUFFID_YANQING_ADDITIONAL2); 
     }
+}
+
+void Yanqing::onHealStart(Character& target, BattleContext& ctx)
+{
+}
+
+void Yanqing::onHealEnd(Character& target, BattleContext& ctx)
+{
+}
+
+void Yanqing::onHealedStart(Character& target, BattleContext& ctx)
+{
+}
+
+void Yanqing::onHealedEnd(Character& target, BattleContext& ctx)
+{
+}
+
+void Yanqing::onOutSiderHealStart(Character& target, BattleContext& ctx)
+{
+}
+
+void Yanqing::onOutSiderHealEnd(Character& target, BattleContext& ctx)
+{
 }
 
 void Yanqing::onTakeDamaged(Enemy& enemy, BattleContext& ctx, int select)

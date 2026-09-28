@@ -36,10 +36,6 @@ Bailu::Bailu()
 
 }
 
-Bailu::~Bailu()
-{
-}
-
 float Bailu::BasicTrajectoryTable() const 
 {
     const float table[] = {0.50f, 0.60f, 0.70f, 0.80f, 0.90f, 1.00f, 1.10f};
@@ -102,40 +98,6 @@ float Bailu::GiftForDeathValueTrajectoryTable() const
     return table[GiftTrajectory - 1];
 }
 
-float Bailu::healAmountByUltBuff(float maxHp) const
-{
-    float result = maxHp * GiftTrajectoryTable() + GiftValueTrajectoryTable();
-    printf("healAmountByUltBuff: %f\n", result);
-    return result;
-}
-
-void Bailu::onUltHeal(Character& target, BuffEntry& buff, BattleContext& ctx)
-{
-    if(buff.ableCount <= 0) return;
-    buff.ableCount--;
-    float healAmount = buff.value;
-    target.heal(healAmount);
-    BattleLog::addDamage
-    (
-        target.status.MaxHp, target.status.CurrentHp,
-        target.status.MaxToughness, target.status.Toughness,
-        target.status.MaxEP, target.status.CurrentEP,
-        target.status.MaxShield, target.status.Shield,
-        target.status.MaxHp, target.status.CurrentHp,
-        target.status.MaxToughness, target.status.Toughness,
-        target.status.MaxEP, target.status.CurrentEP,
-        target.status.MaxShield, target.status.Shield,
-        this->name, target.name, static_cast<int>(healAmount), false,
-        "CtoC",
-        "ult_heal"
-    );
-
-    if(target.status.CurrentHp >= target.status.MaxHp)
-    {
-        applyAdditional1(target, ctx);
-    }
-}
-
 //生生バフを適用する。すでに持っていた時は継続ターン+1
 void Bailu::applyUltBuff(Character& target, BattleContext& ctx)
 {
@@ -155,7 +117,7 @@ void Bailu::applyUltBuff(Character& target, BattleContext& ctx)
     buff.isOwnBuff = (target.name == this->name ? true : false);
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = healAmountByUltBuff(status.MaxHp); 
     buff.duration = 2; 
     buff.stack = -1;
@@ -166,14 +128,6 @@ void Bailu::applyUltBuff(Character& target, BattleContext& ctx)
     target.addBuff(buff);
     }
     applyAdditional3(target, ctx);
-}
-
-// 自身以外味方が死亡したときに１度だけ復活させる
-void Bailu::applyGiftForDeath(Character& target, BattleContext& ctx)
-{
-        float healAmount = status.MaxHp * GiftForDeathTrajectoryTable() + GiftForDeathValueTrajectoryTable();
-        target.heal(healAmount);
-        canApplyGiftForDeath = false;
 }
 
 // 回復したとき、味方の最大HPを超えたら、最大HP上昇のバフを付与する
@@ -189,7 +143,7 @@ void Bailu::applyAdditional1(Character& target, BattleContext& ctx)
     buff.isOwnBuff = (target.name == this->name ? true : false);
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = 0.10f; 
     buff.duration = 2; 
     buff.stack = -1;
@@ -218,7 +172,7 @@ void Bailu::applyAdditional3(Character& target, BattleContext& ctx)
     buff.isOwnBuff = (target.name == this->name ? true : false);
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = 0.10f; 
     buff.duration = -1; 
     buff.stack = -1;
@@ -228,6 +182,10 @@ void Bailu::applyAdditional3(Character& target, BattleContext& ctx)
     printf("[%s] 移行バフが適用されました。\n", name.c_str());
     removeBuffByBuffId(BUFFID_BAILU_MIGRATION_UP);
     target.addBuff(buff);
+}
+
+Bailu::~Bailu()
+{
 }
 
 
@@ -250,6 +208,14 @@ void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         lightCone->onInspectEnemy(this, ctx, &target);
     }
     //キャラの処理
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttack(targetEnemies, ctx, select);
+            party[i]->onBasicAttackStart(targetEnemies, ctx, select);
+        }
+    }
     //EPの追加
     gainEP(20.0f);
 
@@ -359,6 +325,14 @@ void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     
     
     //キャラの処理
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttackEnd(targetEnemies, ctx, select);
+            party[i]->onBasicAttackEnd(targetEnemies, ctx, select);
+        }
+    }
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
@@ -369,9 +343,15 @@ void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     }
 }
 
+void Bailu::useSkill(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
 void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int select)
 {
     std::vector<Character*>& party = ctx.getParty();
+    std::vector<Character*> targetCharacters;
+    targetCharacters.push_back(&target);
     //遺物の処理
     //光円錐の処理
     if(isSamePath) 
@@ -380,7 +360,16 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
         lightCone->onHeal(this, ctx);
     }
     //キャラの処理
-
+    onHealStart(target, ctx);
+    target.onHealedStart(*this, ctx);
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i] != this && party[i] != &target)
+        {
+            party[i]->onSkillToCharacterStart(targetCharacters, ctx, select);
+            party[i]->onOutSiderHealStart(target, ctx);
+        }
+    }
     //EPの追加
     gainEP(30.0f); 
 
@@ -428,6 +417,15 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
         party[idx]->heal(healAmount);
 
         //キャラの処理
+        party[idx]->onHealedStart(*this, ctx);
+        for(int i = 0; i < party.size(); i++)
+        {
+            if(party[i] != this && party[i] != party[idx])
+            {
+                party[i]->onOutSiderHealStart(*party[idx], ctx);
+            }
+        }
+
         if(party[idx]->status.CurrentHp >= party[idx]->status.MaxHp)
         {
             applyAdditional1(*party[idx], ctx);
@@ -455,6 +453,15 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
             lightCone->onHealEnd(this, party[idx], ctx);
         }
         //キャラの処理
+        party[idx]->onHealedEnd(*this, ctx);
+        for(int i = 0; i < party.size(); i++)
+        {
+            if(party[i] != this && party[i] != party[idx])
+            {
+                party[i]->onSkillToCharacterEnd(targetCharacters, ctx, select);
+                party[i]->onOutSiderHealEnd(*party[idx], ctx);
+            }
+        }
     }
 
     //遺物の処理
@@ -464,11 +471,28 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
         lightCone->onSkillEnd(this, ctx, targetEnemies);
     }
     //キャラの処理
+
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onSkillEnd(targetEnemies, ctx, select);
+        }
+    }
+}
+
+void Bailu::useUltimate(Enemy& target, BattleContext& ctx, int select)
+{
 }
 
 void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int select)
 {
     std::vector<Character*>& party = ctx.getParty();
+    std::vector<Character*> targetCharacters;
+    for(auto& member : party)
+    {
+        targetCharacters.push_back(member);
+    }
     //遺物の処理
     //光円錐の処理
     if(isSamePath) 
@@ -478,6 +502,13 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
     }
     //キャラの処理
 
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onUltimateToCharacterStart(targetCharacters, ctx, select);
+        }
+    }
     //EPの追加と消費
     consumeEP();
     gainEP(5.0f); 
@@ -491,6 +522,17 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
 
     for(auto& member : party)
     {
+        //キャラの処理
+        onHealStart(*member, ctx);
+        member->onHealedStart(*this, ctx);
+        for(auto& other : party)
+        {
+            if(other != this && other != member)
+            {
+                other->onOutSiderHealStart(*member, ctx);
+            }
+        }
+        
         member->heal(healAmount);
 
         //ログに追加
@@ -515,6 +557,15 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
             lightCone->onHealEnd(this, member, ctx);
         }
         //キャラの処理
+        onHealEnd(*member, ctx);
+        member->onHealedEnd(*this, ctx);
+        for(auto& other : party)
+        {
+            if(other != this && other != member)
+            {
+                other->onOutSiderHealEnd(*member, ctx);
+            }
+        }
         applyUltBuff(*member, ctx);
         if(member->status.CurrentHp >= member->status.MaxHp)
         {
@@ -523,36 +574,16 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
     }
     //遺物の処理
     //光円錐の処理
-    if(isSamePath) lightCone->onUltimateEnd(this, ctx, targetEnemies);
+    if(isSamePath) lightCone->onUltimate(this, ctx, targetEnemies);
     //キャラの処理
-}
-    
 
-void Bailu::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
-{
-    if(dmg < 0) dmg = 0;
-
-    status.CurrentHp -= dmg;
-    applyBuffsByDamageTaken(*this, ctx);
-    Status_ClampHp(&status);
-
-    if(!isAlive())
+    for(int i = 0; i < party.size(); ++i)
     {
-        onDead(ctx);
-        applyBuffsByDeath(*this, ctx);
+        if(party[i] != this)
+        {
+            party[i]->onUltimateToCharacterEnd(targetCharacters, ctx, select);
+        }
     }
-
-    printf("[%s] %dダメージ -> %d/%d\n",
-    name.c_str(), dmg,
-    status.CurrentHp, status.MaxHp);
-}
-
-void Bailu::useSkill(Enemy& target, BattleContext& ctx, int select)
-{
-}
-
-void Bailu::useUltimate(Enemy& target, BattleContext& ctx, int select)
-{
 }
 
 void Bailu::onBattleStart(BattleContext& ctx)
@@ -583,8 +614,94 @@ void Bailu::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int sele
 {   
 }
 
+void Bailu::onHealStart(Character& target, BattleContext& ctx)
+{
+}
+
+void Bailu::onHealEnd(Character& target, BattleContext& ctx)
+{
+}
+
+void Bailu::onHealedStart(Character& target, BattleContext& ctx)
+{
+}
+
+void Bailu::onHealedEnd(Character& target, BattleContext& ctx)
+{
+}
+
+void Bailu::onOutSiderHealStart(Character& target, BattleContext& ctx)
+{
+}
+
+void Bailu::onOutSiderHealEnd(Character& target, BattleContext& ctx)
+{
+}
+
 void Bailu::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
 {
+}
+    
+
+void Bailu::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
+{
+    if(dmg < 0) dmg = 0;
+
+    status.CurrentHp -= dmg;
+    applyBuffsByDamageTaken(*this, ctx);
+    Status_ClampHp(&status);
+
+    if(!isAlive())
+    {
+        onDead(ctx);
+        applyBuffsByDeath(*this, ctx);
+    }
+
+    printf("[%s] %dダメージ -> %d/%d\n",
+    name.c_str(), dmg,
+    status.CurrentHp, status.MaxHp);
+}
+
+void Bailu::onUltHeal(Character& target, BuffEntry& buff, BattleContext& ctx)
+{
+    if(buff.ableCount <= 0) return;
+    buff.ableCount--;
+    float healAmount = buff.value;
+    target.heal(healAmount);
+    BattleLog::addDamage
+    (
+        target.status.MaxHp, target.status.CurrentHp,
+        target.status.MaxToughness, target.status.Toughness,
+        target.status.MaxEP, target.status.CurrentEP,
+        target.status.MaxShield, target.status.Shield,
+        target.status.MaxHp, target.status.CurrentHp,
+        target.status.MaxToughness, target.status.Toughness,
+        target.status.MaxEP, target.status.CurrentEP,
+        target.status.MaxShield, target.status.Shield,
+        this->name, target.name, static_cast<int>(healAmount), false,
+        "CtoC",
+        "ult_heal"
+    );
+
+    if(target.status.CurrentHp >= target.status.MaxHp)
+    {
+        applyAdditional1(target, ctx);
+    }
+}
+
+// 自身以外味方が死亡したときに１度だけ復活させる
+void Bailu::applyGiftForDeath(Character& target, BattleContext& ctx)
+{
+        float healAmount = status.MaxHp * GiftForDeathTrajectoryTable() + GiftForDeathValueTrajectoryTable();
+        target.heal(healAmount);
+        canApplyGiftForDeath = false;
+}
+
+float Bailu::healAmountByUltBuff(float maxHp) const
+{
+    float result = maxHp * GiftTrajectoryTable() + GiftValueTrajectoryTable();
+    printf("healAmountByUltBuff: %f\n", result);
+    return result;
 }
 
 

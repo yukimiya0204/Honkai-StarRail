@@ -11,7 +11,7 @@ ASecretVow::ASecretVow(int rank)
     this->rank = rank;
     path = PATH_DESTRUCTION;
 
-    dmgAllBuff.type = BUFF_DMG_ALL_UP;
+    dmgAllBuff.type = BUFF_ALL_DMG_UP;
     dmgAllBuff.value = getDmgBoost();
 }
 
@@ -34,7 +34,7 @@ void ASecretVow::onEquip(Character* character)
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_A_SECRET_VOW_DMG_UP;
-    buff.type = BUFF_DMG_ALL_UP;
+    buff.type = BUFF_ALL_DMG_UP;
     buff.isChar = true;
     buff.value = getDmgBoost();
     buff.duration = -1;

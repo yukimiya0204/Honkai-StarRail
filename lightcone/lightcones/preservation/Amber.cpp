@@ -29,7 +29,7 @@ void Amber::onEquip(Character* character)
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = getDefBoost(); 
     buff.duration = -1; 
     buff.stack = -1; 
@@ -61,7 +61,7 @@ void Amber::updateLowHpBoost(Character* character)
             buff.isOwnBuff = false;
             buff.isChar = true;
             buff.isSkill = true;
-            buff.isSustain = false;
+            buff.isDoT = false;
             buff.value = getDefBoost(); 
             buff.duration = -1; 
             buff.stack = -1; 

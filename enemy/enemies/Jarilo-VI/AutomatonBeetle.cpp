@@ -112,6 +112,10 @@ void AutomatonBeetle::takeDamage(int dmg, Character* source,
         printf("current hp : %d\n", status.CurrentHp);
         if(status.CurrentHp == 0){
             IfKilledEnemy(ctx);
+            for(Character* c : party)
+            {
+                c->onEnemyKilled(*this, ctx, 0);
+            }
 
         }
 

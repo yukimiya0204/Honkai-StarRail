@@ -24,9 +24,9 @@ public:
     int getEnemyIndex(Enemy* e) const;
 
     // 選択した敵とその隣接敵を返す
-    std::vector<Enemy*>& getAdjacentTargets(Enemy* e, BattleContext& ctx, int selectEnemy);
-    std::vector<Character*>& getAdjacentCharacters(Character* c, BattleContext& ctx, int selectEnemy);
-    std::vector<Enemy*>& returnTarget(Character* c, int input, int selectEnemy, BattleContext& ctx);
+    std::vector<Enemy*>& getAdjacentTargets(Enemy* e, int selectEnemy);
+    std::vector<Character*>& getAdjacentCharacters(Character* c, int selectEnemy);
+    std::vector<Enemy*>& returnTarget(Character* c, int input, int selectEnemy);
 
     std::vector<Character*>& getParty() { return party; }
     std::vector<Enemy*>& getEnemies() { return enemies; } 
@@ -41,5 +41,5 @@ private:
 
 
     //デバック関数
-    void debugReturnTarget(std::vector<Enemy*>& targetEnemies, int selectEnemy, BattleContext& ctx);
+    void debugReturnTarget(std::vector<Enemy*>& targetEnemies, int selectEnemy);
 };

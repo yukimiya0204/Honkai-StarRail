@@ -26,7 +26,41 @@ public:
     void onMyTurnStart(BattleContext& ctx)                                                      override;
     void onMyTurnEnd(BattleContext& ctx)                                                        override;
     void onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)                override;
+    //characters.cppで記述する処理
+    void onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)                 override;
+    void onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)              override;
+    //通常攻撃の開始と終了
+    void onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)       override;
+    void onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)         override;
+    //スキルの開始と終了
+    void onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)             override;
+    void onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)               override;
+    void onSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select) override;
+    void onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)   override;
+    //必殺技の開始と終了
+    void onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)          override;
+    void onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)            override;
+    void onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select) override;
+    void onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)   override;
+    //追撃の開始と終了
+    void onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)         override;
+    void onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)      override;
+    
+    void onCriticalHit(Enemy& target, BattleContext& ctx)                                       override;
+    void onWarmerCriticalHit(Enemy& target, BattleContext& ctx)                                 override;
+    //回復の開始と終了
+    void onHealStart(Character& target, BattleContext& ctx)                                     override;
+    void onHealEnd(Character& target, BattleContext& ctx)                                       override;
+    //回復を受けたときの開始と終了
+    void onHealedStart(Character& target, BattleContext& ctx)                                   override;
+    void onHealedEnd(Character& target, BattleContext& ctx)                                     override;
+    //自身以外が回復を受けたときの開始と終了
+    void onOutSiderHealStart(Character& target, BattleContext& ctx)                             override;
+    void onOutSiderHealEnd(Character& target, BattleContext& ctx)                               override;
+    //ダメージを受けたときの処理
     void onTakeDamaged(Enemy& target, BattleContext& ctx, int select)                           override;
+    //敵のtakeDamageの中に記述する処理
+    void onEnemyKilled(Enemy& target, BattleContext& ctx, int select)                           override;
     void takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element) override;
     
 private:

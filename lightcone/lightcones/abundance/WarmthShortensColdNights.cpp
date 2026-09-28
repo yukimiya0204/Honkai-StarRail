@@ -35,7 +35,7 @@ void WarmthShortensColdNights::onEquip(Character* character)
     hpRateBuff.isOwnBuff = false;
     hpRateBuff.isChar = true;
     hpRateBuff.isSkill = true;
-    hpRateBuff.isSustain = false;
+    hpRateBuff.isDoT = false;
     hpRateBuff.value = getHpRate();
     hpRateBuff.duration = -1;
     hpRateBuff.stack = -1;
@@ -52,7 +52,7 @@ void WarmthShortensColdNights::onEquip(Character* character)
     healRateBuff.isOwnBuff = false;
     healRateBuff.isChar = true;
     healRateBuff.isSkill = true;
-    healRateBuff.isSustain = false;
+    healRateBuff.isDoT = false;
     healRateBuff.value = getHealRate();
     healRateBuff.duration = -1;
     healRateBuff.stack = -1;

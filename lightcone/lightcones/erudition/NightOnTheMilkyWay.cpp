@@ -62,9 +62,9 @@ void NightOnTheMilkyWay::onWarmerBreakEff(Character* character, BattleContext& c
             buff.sourceId = character->id;
             buff.either   = BUFF;
             buff.buffId   = BUFFID_HIMEKOLIGHTCONE_DMG_ALL_UP;   
-            buff.type     = BUFF_DMG_ALL_UP;
+            buff.type     = BUFF_ALL_DMG_UP;
             buff.isSkill  =false;
-            buff.isSustain = false;
+            buff.isDoT = false;
             buff.value    = getDmgBoost();
             buff.duration = 1;
             buff.stack = 0;

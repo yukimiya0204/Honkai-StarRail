@@ -36,7 +36,7 @@ void MutualDemise::onTurnStart(Character* character, BattleContext& ctx)
         buff.isOwnBuff = false;
         buff.isChar = true;
         buff.isSkill = true;
-        buff.isSustain = false;
+        buff.isDoT = false;
         buff.value = getCritRate(); 
         buff.duration = -1; 
         buff.stack = -1; 

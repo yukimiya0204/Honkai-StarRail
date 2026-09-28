@@ -36,7 +36,7 @@ void Arrows::onEquip(Character* character)
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = getCritRateTable(); 
     buff.duration = 3; 
     buff.stack = -1; 

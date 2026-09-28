@@ -27,7 +27,7 @@ void Sagacity::onUltimate(Character* character, BattleContext& ctx, std::vector<
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = getUltAtkBoost(); 
     buff.duration = 2; 
     buff.stack = -1; 

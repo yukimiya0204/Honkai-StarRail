@@ -52,7 +52,7 @@ void TheForeverVictual::onSkill(Character* character, BattleContext& ctx, std::v
         buff.uniqueId = -1;
         buff.either = BUFF;
         buff.buffId = BUFFID_THE_FOREVER_VICTUAL_DMG_UP;
-        buff.type = BUFF_DMG_ALL_UP;
+        buff.type = BUFF_ALL_DMG_UP;
         buff.isChar = true;
         buff.value = getAtk2Boost();
         buff.duration = -1;

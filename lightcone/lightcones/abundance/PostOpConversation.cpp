@@ -31,7 +31,7 @@ void PostOpConversation::onEquip(Character* character)
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = getEnergyRegenRate();
     buff.duration = -1;
     buff.stack = -1;

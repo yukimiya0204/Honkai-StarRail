@@ -27,7 +27,7 @@ void CollapsingSky::onEquip(Character* character)
     basicBuff.isOwnBuff = false;
     basicBuff.isChar = true;
     basicBuff.isSkill = true;
-    basicBuff.isSustain = false;
+    basicBuff.isDoT = false;
     basicBuff.value = getDmgBoost(); 
     basicBuff.duration = -1; 
     basicBuff.stack = -1; 
@@ -45,7 +45,7 @@ void CollapsingSky::onEquip(Character* character)
     skillBuff.isOwnBuff = false;
     skillBuff.isChar = true;
     skillBuff.isSkill = true;
-    skillBuff.isSustain = false;
+    skillBuff.isDoT = false;
     skillBuff.value = getDmgBoost(); 
     skillBuff.duration = -1; 
     skillBuff.stack = -1; 

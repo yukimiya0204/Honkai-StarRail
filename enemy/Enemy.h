@@ -30,7 +30,7 @@ public:
     std::vector<BuffEntry> buffs;
 
     //==== 弱点 ====
-    Element     weakList[ELEMENT_MAX];
+    std::vector<Element> weakList;
     int         weakCount;
 
     //======靭性======
@@ -67,14 +67,23 @@ public:
     bool isTargetable() const {return canBeTakenDamage;} // ターゲット可能かどうかを返す
     //=============バフ・デバフ処理==========
     void addBuff(BuffEntry buff);
-    void addSustainDebuff(BuffType debuff, int id, int duration);
     void tickBuffs(BattleContext& ctx);
     void tickBuffsOwnTurn();
     void applyBuffEffect(const BuffEntry& buff);
     void removeBuffEffect(const BuffEntry& buff);
     void removeBuffByBuffId(BuffId buffid);
     void tickDebuffs(BattleContext& ctx);
-    void tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff);
+    void tickDoTDebuffs(BattleContext& ctx, BuffEntry& buff);
+    void tickImmobileDebuffs(BattleContext& ctx, BuffEntry& buff);
+    void tickSkillDebuffs(BattleContext& ctx, BuffEntry& buff);
+    float DoTDmg(BattleContext& ctx, BuffEntry& buff, Character* character);
+    float SkillDoTDmg(BattleContext& ctx, BuffEntry& buff, Character* character);
+    float BleedDmg(BattleContext& ctx, BuffEntry& buff, Character* character);
+    float BurnDmg(BattleContext& ctx, BuffEntry& buff, Character* character);
+    float FrozenDmg(BattleContext& ctx, BuffEntry& buff, Character* character);
+    float ShockDmg(BattleContext& ctx, BuffEntry& buff, Character* character);
+    float WindShearDmg(BattleContext& ctx, BuffEntry& buff, Character* character);
+    float EntanglementDmg(BattleContext& ctx, BuffEntry& buff, Character* character);
     void applyBleedDebuff(BattleContext& ctx, Character& source);
     void applyBurnDebuff(BattleContext& ctx, Character& source);
     void applyFrozenDebuff(BattleContext& ctx, Character& source);

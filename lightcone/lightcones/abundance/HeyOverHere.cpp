@@ -32,7 +32,7 @@ void HeyOverHere::onEquip(Character* character)
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = getHpRate(); 
     buff.duration = -1; 
     buff.stack = -1; 
@@ -53,7 +53,7 @@ void HeyOverHere::onSkill(Character* character, BattleContext& ctx, std::vector<
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = getHealingBoost(); 
     buff.duration = 2; 
     buff.stack = -1; 

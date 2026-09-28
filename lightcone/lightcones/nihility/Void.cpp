@@ -27,7 +27,7 @@ void Void::onBattleStart(Character* character, BattleContext& ctx)
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = false;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = getEffectHitRate();
     buff.duration = 3;
     buff.stack = -1;

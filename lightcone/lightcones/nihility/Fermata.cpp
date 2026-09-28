@@ -10,7 +10,7 @@ Fermata::Fermata(int rank)
     this->rank = rank;
     path = PATH_NIHILITY;
 
-    buff.type = BUFF_DMG_ALL_UP;
+    buff.type = BUFF_ALL_DMG_UP;
     buff.value = getDmgBoost();
 
 }

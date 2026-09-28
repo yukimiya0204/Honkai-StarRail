@@ -71,7 +71,7 @@ void ConcertForTwo::onTurnStart(Character* character, BattleContext& ctx)
         buff.uniqueId = -1;
         buff.either = BUFF;
         buff.buffId = BUFFID_CONCERT_FOR_TWO_DMG_ALL_UP;
-        buff.type = BUFF_DMG_ALL_UP;
+        buff.type = BUFF_ALL_DMG_UP;
         buff.isChar = true;
         buff.value = getDmgBoost() * count;
         buff.duration = -1;

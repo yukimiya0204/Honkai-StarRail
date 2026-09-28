@@ -51,7 +51,7 @@ void DayOneOfMyNewLife::onBattleStart(Character* character, BattleContext& ctx)
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_DAY_ONE_OF_MY_NEW_LIFE_ELEMENT_RES_UP;
-    buff.type = BUFF_ELEMENT_RES_ALL_UP;
+    buff.type = BUFF_ALL_ELEMENT_RES_UP;
     buff.isChar = true;
     buff.value = getElementRes();
     buff.duration = -1;

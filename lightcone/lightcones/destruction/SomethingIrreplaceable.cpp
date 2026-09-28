@@ -45,9 +45,9 @@ void SomethingIrreplaceable::applyAttackBoostBuff(Character* character, BattleCo
             buff.sourceId = character->id;
             buff.either     = BUFF;
             buff.buffId     = BUFFID_SOMETHINGIRREPLACEABLE_DMG_UP;
-            buff.type     = BUFF_ELEMENT_DMG_ALL_UP;
+            buff.type     = BUFF_ALL_ELEMENT_DMG_UP;
             buff.isSkill    = false;
-            buff.isSustain  = false;
+            buff.isDoT  = false;
             buff.value    = getDmgBoost();
             buff.duration = -1;
             buff.stack    = 0;

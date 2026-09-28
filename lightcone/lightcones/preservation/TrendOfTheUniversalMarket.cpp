@@ -75,7 +75,7 @@ void TrendOfTheUniversalMarket::onHit(Character* character, BattleContext& ctx, 
         burnDebuff.type = BUFF_DEBUFF_MAX;
         burnDebuff.isChar = true;
         burnDebuff.isSkill = true;
-        burnDebuff.isSustain = true;
+        burnDebuff.isDoT = true;
         burnDebuff.value = getBurnDamage();
         burnDebuff.duration = 2;
         burnDebuff.stack = -1;

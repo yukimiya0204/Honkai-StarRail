@@ -47,11 +47,6 @@ Welt::Welt()
 
 }
 
-Welt::~Welt()
-{
-    //何もしない
-}
-
 float Welt::BasicTrajectoryTable() const 
 {
     // Lv.1～Lv.7: 50%, 60%, 70%, 80%, 90%, 100%, 110%
@@ -136,7 +131,7 @@ void Welt::applySkillSpdDownDebuff(Enemy& target, BattleContext& ctx)
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = 0.10f;
     buff.duration = 2; // ウルトの行動遅延のターン数を設定
     target.removeBuffByBuffId(DEBUFFID_WELT_SKILL_SPD_DOWN);
@@ -154,7 +149,7 @@ void Welt::applyImprisonedDebuff(Enemy& target, BattleContext& ctx)
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = false;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = 0;
     buff.duration = 1; // 封印のターン数を設定
     target.removeBuffByBuffId(DEBUFFID_WELT_IMPRISONED);
@@ -172,7 +167,7 @@ void Welt::applyUltSpdDownDebuff(Enemy& target, BattleContext& ctx)
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = 0.10f;
     buff.duration = 1; // ウルトの行動遅延のターン数を設定
     target.removeBuffByBuffId(DEBUFFID_WELT_ULT_SPD_DOWN);
@@ -200,23 +195,12 @@ void Welt::applyUltWeightlessDebuff(Enemy& target, BattleContext& ctx)
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = 0;
     buff.duration = 2; // ウルトの無重力のターン数を設定
     buff.ableCount = 8;
     target.removeBuffByBuffId(DEBUFFID_WELT_ULT_WEIGHTLESS);
     target.addBuff(buff);
-}
-
-void Welt::onUltWeightlessDebuff(Enemy& target, BattleContext& ctx)
-{
-    ActionPoints& ap = ctx.getActionPoints();
-    TurnUnit* unit = ap.getSearchUnit(&target);
-    if(unit)
-    {
-        ap.ActionPoints_minus_percent(unit, ultWeightlessRateByAttack);
-    }
-
 }
 void Welt::applyGiftWeightlessSpdDownDebuff(Enemy& target, BattleContext& ctx)
 {
@@ -229,7 +213,7 @@ void Welt::applyGiftWeightlessSpdDownDebuff(Enemy& target, BattleContext& ctx)
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = 0.05f;
     buff.duration = 2; // ウルトの無重力行動遅延のターン数を設定
     target.removeBuffByBuffId(DEBUFFID_WELT_GIFT_WEIGHTLESS_SPD_DOWN);
@@ -247,7 +231,7 @@ void Welt::applyGiftWeightlessDefDownDebuff(Enemy& target, BattleContext& ctx)
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = 0.40f;
     buff.duration = 2; // ウルトの無重力防御低下のターン数を設定
     target.removeBuffByBuffId(DEBUFFID_WELT_GIFT_WEIGHTLESS_DEF_DOWN);
@@ -326,52 +310,6 @@ float Welt::applyGiftWeightlessAdditionalDmg_calc(Enemy& target, BattleContext& 
             lightCone->onWarmerCriticalHit(this, ctx, &target);
         }
         return dmg_total;
-    }
-}
-
-
-void Welt::applyAdditional1(std::vector<Enemy*>& target, Character& character, BattleContext& ctx)
-{
-
-    for(auto& enemy : target)
-    {
-        if(enemy->isBuffActive(DEBUFFID_WELT_ULT_WEIGHTLESS))
-        {    
-            // 追加能力1の処理をここに実装
-            if(!character.isBuffActive(BUFFID_WELT_ADDITIONAL1))
-            {
-                BuffEntry buff;
-                buff.sourceId = id; // アタッカーのIDを設定
-                buff.uniqueId = -1;
-                buff.either = BUFF;
-                buff.buffId = BUFFID_WELT_ADDITIONAL1;
-                buff.type = BUFF_DMG_ALL_UP; // 追加能力1のタイプを設定
-                buff.isOwnBuff = (character.name == this->name ? true : false);
-                buff.isChar = true;
-                buff.isSkill = true;
-                buff.isSustain = false;
-                buff.value = additional1DmgBoost * buff.stack;
-                buff.duration = 2; // 追加能力1のターン数を設定
-                buff.stack = 1;
-                character.addBuff(buff);
-            }
-            else 
-            {
-                for(auto& buff : character.buffs)
-                {
-                    if(buff.buffId == BUFFID_WELT_ADDITIONAL1)
-                    {
-                        removeBuffEffect(buff);
-                        buff.stack += 1;
-                        buff.duration = 2;
-                        if(buff.stack <= additional1MaxStack) buff.value = additional1DmgBoost * buff.stack;
-                        applyBuffEffect(buff);
-                    }
-                }
-            }
-            targetEnemies.clear();
-            return;
-        }
     }
 }
 
@@ -485,7 +423,7 @@ void Welt::applyAdditional3Effect(float changeEffectHitToAtk, BattleContext& ctx
         buff.isOwnBuff = true;
         buff.isChar = true;
         buff.isSkill = true;
-        buff.isSustain = false;
+        buff.isDoT = false;
         buff.value = Additional3AtkBoost * buffStack;
         buff.duration = -1; 
         buff.stack = buffStack;
@@ -516,6 +454,11 @@ void Welt::applyAdditional3GainEp(Enemy& target, BattleContext& ctx)
     gainEP(5.0f); // 追加能力3のEP獲得処理
 }
 
+Welt::~Welt()
+{
+    //何もしない
+}
+
 void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
     std::vector<Character*>& party = ctx.getParty();
@@ -534,6 +477,15 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         lightCone->onInspectEnemy(this, ctx, &target);
     }
     //キャラの処理
+
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttack(targetEnemies, ctx, select);
+            party[i]->onBasicAttackStart(targetEnemies, ctx, select);
+        }
+    }
     //EPの追加
     gainEP(20.0f);
 
@@ -657,6 +609,15 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     }
 
     //キャラの処理
+
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttackEnd(targetEnemies, ctx, select);
+            party[i]->onBasicAttackEnd(targetEnemies, ctx, select);
+        }
+    }
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
@@ -688,6 +649,15 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
         lightCone->onAttack(this, ctx, targetEnemies);
     }
     //キャラの処理
+
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttack(targetEnemies, ctx, select);
+            party[i]->onSkillStart(targetEnemies, ctx, select);
+        }
+    }
     //EPの追加
     gainEP(30.0f);
 
@@ -944,6 +914,15 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
         lightCone->onAttackEnd(this, ctx, targetEnemies);
     }
     //キャラの処理
+
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttackEnd(targetEnemies, ctx, select);
+            party[i]->onSkillEnd(targetEnemies, ctx, select);
+        }
+    }
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
@@ -957,6 +936,10 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
         }
     }
 
+}
+
+void Welt::useSkillToCharacter(Character& target, BattleContext& ctx, int select)
+{
 }
 
 void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
@@ -981,6 +964,15 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
         lightCone->onUltimate(this, ctx, targetEnemies);
     }
     //キャラの処理
+
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttack(targetEnemies, ctx, select);
+            party[i]->onUltimateStart(targetEnemies, ctx, select);
+        }
+    }
     //EPの消費と追加
     consumeEP();
     gainEP(5.0f);
@@ -1144,8 +1136,17 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
         lightCone->onUltimate(this, ctx, targetEnemies);
     }
     //キャラの処理
+
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttackEnd(targetEnemies, ctx, select);
+            party[i]->onUltimateEnd(targetEnemies, ctx, select);
+        }
+    }
     //この先固定の処理
-checkTargetableForEnemies(targetEnemies, ctx);
+    checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //弱点撃破していたらfirstToughnessをリセット
@@ -1159,9 +1160,21 @@ checkTargetableForEnemies(targetEnemies, ctx);
     
 }
 
+void Welt::useUltimateToCharacter(Character& target, BattleContext& ctx, int select)
+{
+}
+
 void Welt::onBattleStart(BattleContext& ctx)
 {
     applyAdditional1GainEp(ctx);
+}
+
+void Welt::onAlive(BattleContext& ctx)
+{
+}
+
+void Welt::onDead(BattleContext& ctx)
+{
 }
 
 void Welt::onTurnStart(BattleContext& ctx)
@@ -1177,23 +1190,31 @@ void Welt::onMyTurnEnd(BattleContext& ctx)
 {
 }
 
-void Welt::useSkillToCharacter(Character& target, BattleContext& ctx, int select)
-{
-}
-
-void Welt::useUltimateToCharacter(Character& target, BattleContext& ctx, int select)
-{
-}
-
-void Welt::onAlive(BattleContext& ctx)
-{
-}
-
-void Welt::onDead(BattleContext& ctx)
-{
-}
-
 void Welt::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onHealStart(Character& target, BattleContext& ctx)
+{
+}
+
+void Welt::onHealEnd(Character& target, BattleContext& ctx)
+{
+}
+
+void Welt::onHealedStart(Character& target, BattleContext& ctx)
+{
+}
+
+void Welt::onHealedEnd(Character& target, BattleContext& ctx)
+{
+}
+
+void Welt::onOutSiderHealStart(Character& target, BattleContext& ctx)
+{
+}
+
+void Welt::onOutSiderHealEnd(Character& target, BattleContext& ctx)
 {
 }
 
@@ -1223,6 +1244,63 @@ void Welt::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx,
     //キャラの処理
     //光円錐の処理
     //遺物の処理
+}
+
+void Welt::onUltWeightlessDebuff(Enemy& target, BattleContext& ctx)
+{
+    ActionPoints& ap = ctx.getActionPoints();
+    TurnUnit* unit = ap.getSearchUnit(&target);
+    if(unit)
+    {
+        ap.ActionPoints_minus_percent(unit, ultWeightlessRateByAttack);
+    }
+
+}
+
+
+void Welt::applyAdditional1(std::vector<Enemy*>& target, Character& character, BattleContext& ctx)
+{
+
+    for(auto& enemy : target)
+    {
+        if(enemy->isBuffActive(DEBUFFID_WELT_ULT_WEIGHTLESS))
+        {    
+            // 追加能力1の処理をここに実装
+            if(!character.isBuffActive(BUFFID_WELT_ADDITIONAL1))
+            {
+                BuffEntry buff;
+                buff.sourceId = id; // アタッカーのIDを設定
+                buff.uniqueId = -1;
+                buff.either = BUFF;
+                buff.buffId = BUFFID_WELT_ADDITIONAL1;
+                buff.type = BUFF_ALL_DMG_UP; // 追加能力1のタイプを設定
+                buff.isOwnBuff = (character.name == this->name ? true : false);
+                buff.isChar = true;
+                buff.isSkill = true;
+                buff.isDoT = false;
+                buff.value = additional1DmgBoost * buff.stack;
+                buff.duration = 2; // 追加能力1のターン数を設定
+                buff.stack = 1;
+                character.addBuff(buff);
+            }
+            else 
+            {
+                for(auto& buff : character.buffs)
+                {
+                    if(buff.buffId == BUFFID_WELT_ADDITIONAL1)
+                    {
+                        removeBuffEffect(buff);
+                        buff.stack += 1;
+                        buff.duration = 2;
+                        if(buff.stack <= additional1MaxStack) buff.value = additional1DmgBoost * buff.stack;
+                        applyBuffEffect(buff);
+                    }
+                }
+            }
+            targetEnemies.clear();
+            return;
+        }
+    }
 }
 
 

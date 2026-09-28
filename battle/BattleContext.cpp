@@ -51,13 +51,12 @@ int BattleContext::getEnemyIndex(Enemy* e) const {
     return -1; // 見つからなかった場合
 }
 
-std::vector<Enemy*>& BattleContext::getAdjacentTargets(Enemy* e,
-     BattleContext& ctx, int selectEnemy)
+std::vector<Enemy*>& BattleContext::getAdjacentTargets(Enemy* e, int selectEnemy)
 {
     
     static std::vector<Enemy*> targets;
     targets.clear();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    std::vector<Enemy*>& enemies = getEnemies();
     int size = (int)enemies.size();
 
     if(selectEnemy -1 >= 0){
@@ -71,12 +70,11 @@ std::vector<Enemy*>& BattleContext::getAdjacentTargets(Enemy* e,
     return targets;
 }
 
-std::vector<Character*>& BattleContext::getAdjacentCharacters(Character* c,
-     BattleContext& ctx, int selectEnemy)
+std::vector<Character*>& BattleContext::getAdjacentCharacters(Character* c, int selectEnemy)
 {
     static std::vector<Character*> targets;
     targets.clear();
-    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Character*>& party = getParty();
     int size = (int)party.size();
 
     if(selectEnemy -1 >= 0){
@@ -91,10 +89,9 @@ std::vector<Character*>& BattleContext::getAdjacentCharacters(Character* c,
 }
 
 //通常攻撃とスキルによる攻撃を受ける敵の配列　ultは別
-std::vector<Enemy*>& BattleContext::returnTarget(Character* c, int input, int selectEnemy, 
-    BattleContext& ctx){
+std::vector<Enemy*>& BattleContext::returnTarget(Character* c, int input, int selectEnemy){
 
-        std::vector<Enemy*>& enemies = ctx.getEnemies();
+        std::vector<Enemy*>& enemies = getEnemies();
         static std::vector<Enemy*> targetEnemies;
         targetEnemies.clear();
         
@@ -104,30 +101,30 @@ std::vector<Enemy*>& BattleContext::returnTarget(Character* c, int input, int se
     //ゼーレ
     if(c->id == JsonLoader::nameToId("Seele") && input == 'q'){
         targetEnemies.push_back(enemies[selectEnemy]);
-        debugReturnTarget(targetEnemies, selectEnemy, ctx);
+        debugReturnTarget(targetEnemies, selectEnemy);
         return targetEnemies;
     }else if(c->id == JsonLoader::nameToId("Seele") && input == 'e'){
         targetEnemies.push_back(enemies[selectEnemy]);
-        debugReturnTarget(targetEnemies, selectEnemy, ctx);
+        debugReturnTarget(targetEnemies, selectEnemy);
         return targetEnemies;
     //姫子
     }else if(c->id == JsonLoader::nameToId("Himeko") && input == 'q'){
         targetEnemies.push_back(enemies[selectEnemy]);
-        debugReturnTarget(targetEnemies, selectEnemy, ctx);
+        debugReturnTarget(targetEnemies, selectEnemy);
         return targetEnemies;
     }else if(c->id == JsonLoader::nameToId("Himeko") && input == 'e'){
         targetEnemies.push_back(enemies[selectEnemy]);
-        debugReturnTarget(targetEnemies, selectEnemy, ctx);
-        targetEnemies = getAdjacentTargets(enemies[selectEnemy], ctx, selectEnemy);
-        debugReturnTarget(targetEnemies, selectEnemy, ctx);
+        debugReturnTarget(targetEnemies, selectEnemy);
+        targetEnemies = getAdjacentTargets(enemies[selectEnemy], selectEnemy);
+        debugReturnTarget(targetEnemies, selectEnemy);
         return targetEnemies;
     }else{
         return targetEnemies;
     }
 }
 
-void BattleContext::debugReturnTarget(std::vector<Enemy*>& targetEnemies, int selectEnemy, BattleContext& ctx){
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+void BattleContext::debugReturnTarget(std::vector<Enemy*>& targetEnemies, int selectEnemy){
+    std::vector<Enemy*>& enemies = getEnemies();
     if(targetEnemies.empty()){
         printf("[debugreturnTarget] empty\n");
     }

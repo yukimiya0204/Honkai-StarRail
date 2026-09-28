@@ -34,7 +34,7 @@ void NowhereToRun::onEquip(Character* character)
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = getAtkBoost();
     buff.duration = -1;
     buff.stack = -1;
@@ -51,7 +51,7 @@ void NowhereToRun::onEquip(Character* character)
     healBuff.isOwnBuff = false;
     healBuff.isChar = true;
     healBuff.isSkill = true;
-    healBuff.isSustain = false;
+    healBuff.isDoT = false;
     healBuff.value = getHealMultiplier();
     healBuff.duration = -1;
     healBuff.stack = -1;

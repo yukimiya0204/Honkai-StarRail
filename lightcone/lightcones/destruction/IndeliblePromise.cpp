@@ -33,7 +33,7 @@ void IndeliblePromise::onEquip(Character* character)
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = getBreakEffect();
     buff.duration = -1;
     buff.stack = -1;
@@ -53,7 +53,7 @@ void IndeliblePromise::onUltimate(Character* character, BattleContext&, std::vec
     buff.isOwnBuff = true;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = getCritRateBoost();
     buff.duration = 2;
     buff.stack = -1;

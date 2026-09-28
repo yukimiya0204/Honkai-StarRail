@@ -139,7 +139,8 @@ typedef struct{
     bool isOwnBuff;
     bool isChar;
     bool isSkill;
-    bool isSustain;
+    bool isImmobile;
+    bool isDoT;
     float value;
     int duration;
     int stack;

@@ -10,7 +10,7 @@ TheGreatCosmicEnterprise::TheGreatCosmicEnterprise(int rank)
     this->rank = rank;
     path = PATH_ERUDITION;
 
-    allDmgBuff.type = BUFF_DMG_ALL_UP;
+    allDmgBuff.type = BUFF_ALL_DMG_UP;
     maxStack = 7;
 }
 

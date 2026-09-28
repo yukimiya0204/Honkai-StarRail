@@ -93,7 +93,7 @@ void ItsShowtime::onDebuffApplied(Character* character, BattleContext& ctx, Enem
         buff.uniqueId = -1;
         buff.either = BUFF;
         buff.buffId = BUFFID_ITS_SHOWTIME_DMG_ALL_UP;
-        buff.type = BUFF_DMG_ALL_UP;
+        buff.type = BUFF_ALL_DMG_UP;
         buff.isChar = true;
         buff.value = getDmgBoost();
         buff.duration = 1;

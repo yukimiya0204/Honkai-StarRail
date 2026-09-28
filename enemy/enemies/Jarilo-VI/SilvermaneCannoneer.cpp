@@ -192,7 +192,7 @@ void SilvermaneCannoneer::CoveringSupport(BattleContext& ctx, int idx) {
     buff.type       = BUFF_DEBUFF_MAX;
     buff.isChar     = false;
     buff.isSkill    = true;
-    buff.isSustain  = false;
+    buff.isDoT  = false;
     buff.value      = 0.0f; 
     buff.duration   = -1; 
     buff.stack      = 0;

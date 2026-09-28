@@ -32,7 +32,7 @@ void HolidayThermaeEscapade::onEquip(Character* character)
     dmgBuff.uniqueId = -1;
     dmgBuff.either = BUFF;
     dmgBuff.buffId = BUFFID_HOLIDAY_THERMAE_ESCAPADE_DMG_UP;
-    dmgBuff.type = BUFF_DMG_ALL_UP;
+    dmgBuff.type = BUFF_ALL_DMG_UP;
     dmgBuff.isChar = true;
     dmgBuff.value = getDmgBoost();
     dmgBuff.duration = -1;
@@ -49,7 +49,7 @@ void HolidayThermaeEscapade::applyDebuff(Character* character, BattleContext& ct
     debuff.uniqueId = -1;
     debuff.either = DEBUFF;
     debuff.buffId = BUFFID_HOLIDAY_THERMAE_ESCAPADE_DMG_TAKEN_UP;
-    debuff.type = BUFF_DMG_TAKEN_ALL_UP;
+    debuff.type = BUFF_ALL_DMG_TAKEN_UP;
     debuff.isChar = false;
     debuff.value = getDmgTakenBoost();
     debuff.duration = 2;

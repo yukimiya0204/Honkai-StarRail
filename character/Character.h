@@ -95,12 +95,14 @@ public:
     void applyBuffsByDamageTaken(Character& target, BattleContext& ctx);
     void applyBuffsByDeath(Character& target, BattleContext& ctx);
   
-    //純粋仮想関数1
+    //純粋仮想関数
     virtual void useBasicAttack(Enemy& target, BattleContext& ctx, int select) = 0;
     virtual void useSkill(Enemy& target, BattleContext& ctx, int select) = 0;
     virtual void useSkillToCharacter(Character& target, BattleContext& ctx, int select) = 0;
     virtual void useUltimate(Enemy& target, BattleContext& ctx, int select) = 0;
     virtual void useUltimateToCharacter(Character& target, BattleContext& ctx, int select) = 0;
+    
+    //web.cppで記述
     virtual void onBattleStart(BattleContext& ctx) = 0;
     virtual void onAlive(BattleContext& ctx) = 0;
     virtual void onDead(BattleContext& ctx) = 0;    
@@ -108,8 +110,51 @@ public:
     virtual void onMyTurnStart(BattleContext& ctx) = 0;
     virtual void onMyTurnEnd(BattleContext& ctx) = 0;
     virtual void onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
+    //characters　cppに記述する処理
+    virtual void onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onCriticalHit(Enemy& target, BattleContext& ctx) = 0;
+    virtual void onWarmerCriticalHit(Enemy& target, BattleContext& ctx) = 0;
+    virtual void onHealStart(Character& target, BattleContext& ctx) = 0;
+    virtual void onHealEnd(Character& target, BattleContext& ctx) = 0;
+    virtual void onHealedStart(Character& target, BattleContext& ctx) = 0;
+    virtual void onHealedEnd(Character& target, BattleContext& ctx) = 0;
+    virtual void onOutSiderHealStart(Character& target, BattleContext& ctx) = 0;
+    virtual void onOutSiderHealEnd(Character& target, BattleContext& ctx) = 0;
     virtual void onTakeDamaged(Enemy& target, BattleContext& ctx, int select) = 0;
-
-    virtual void takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element) ;
+    //敵のtakeDamageの中に記述する処理
+    virtual void onEnemyKilled(Enemy& target, BattleContext& ctx, int select) = 0;
+    virtual void takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element) {};
 
 };
+
+//キャラクターの行動に関する処理をまとめる
+/*
+共通の攻撃
+通常
+本人が通常攻撃
+スキル
+本人がスキルを使用
+必殺技
+本人が必殺技を使用
+追加攻撃
+本人が追加攻撃
+onCriticalHit
+本人がクリティカルヒット
+第１者として味方を回復するときの処理
+第２者として味方を回復されるときの処理
+(第三者として味方がだれかに回復を行うとき)回復するときの処理
+
+*/

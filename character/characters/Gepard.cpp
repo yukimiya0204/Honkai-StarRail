@@ -40,10 +40,6 @@ Gepard::Gepard()
 
 }
 
-Gepard::~Gepard()
-{
-}
-
 float Gepard::BasicTrajectoryTable() const 
 {
     const float table[] = {0.50f, 0.60f, 0.70f, 0.80f, 0.90f, 1.00f, 1.10f};
@@ -92,7 +88,7 @@ void Gepard::applySkillDebuffs(BattleContext& ctx, Enemy& target)
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = true;
+    buff.isDoT = true;
     buff.value = SkillAdditionalDamageTrajectoryTable();
     buff.duration = 1; 
     buff.durationType = DURATION_TYPE_SUSTAIN;
@@ -148,7 +144,7 @@ void Gepard::applyAdditional3(BattleContext& ctx)
     buff.isOwnBuff = true;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = status.RealDef * additional3AtkBoost;
     buff.duration = -1; 
     buff.stack = -1; 
@@ -158,6 +154,10 @@ void Gepard::applyAdditional3(BattleContext& ctx)
 
     removeBuffByBuffId(BUFFID_GEPARD_ADDITIONAL3); //既存のバフを削除
     addBuff(buff);
+}
+
+Gepard::~Gepard()
+{
 }
 
 
@@ -182,7 +182,14 @@ void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         lightCone->onBasicAttack(this, ctx, targetEnemies);
     }
     // キャラの処理
-
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttack(targetEnemies, ctx, select);
+            party[i]->onBasicAttackStart(targetEnemies, ctx, select);
+        }
+    }
     //EPの追加
     gainEP(20.0f);
 
@@ -312,6 +319,14 @@ void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         }
     }
     //キャラの処理
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttackEnd(targetEnemies, ctx, select);
+            party[i]->onBasicAttackEnd(targetEnemies, ctx, select);
+        }
+    }
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
@@ -342,7 +357,14 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
         lightCone->onSkill(this, ctx, targetEnemies);
     }
     //キャラの処理
-
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttack(targetEnemies, ctx, select);
+            party[i]->onSkillStart(targetEnemies, ctx, select);
+        }
+    }
     //EPの追加
     gainEP(30.0f);
 
@@ -471,9 +493,15 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
             if(isCritOnAttack)                        party[i]->lightCone->onCriticalHit(party[i], ctx);
         }
     }
-
     //キャラの処理
-    
+    for(int i = 0; i < party.size(); i++)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onAttackEnd(targetEnemies, ctx, select);
+            party[i]->onSkillEnd(targetEnemies, ctx, select);
+        }
+    }
     float roll = RandomGen::getRandomFloat();
     bool isDebuffHit = (roll < d.DebuffHitRate_calc(skillBaseHitRate, status.EffectHit, target.status.EffectRes, 0.0f));
     //凍結する
@@ -492,15 +520,33 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
     }
 }
 
+void Gepard::useSkillToCharacter(Character& target, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::useUltimate(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
 void Gepard::useUltimateToCharacter(Character& target, BattleContext& ctx, int select) 
 {
     std::vector<Character*> party = ctx.getParty();
+    std::vector<Character*> targetCharacters;
+    targetCharacters.insert(targetCharacters.end(), party.begin(), party.end());
 
     //遺物の処理
     //光円錐の処理
     if(isSamePath) lightCone->onUltimate(this, ctx, targetEnemies);
     //キャラの処理
 
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onUltimateToCharacterStart(targetCharacters, ctx, select);
+        }
+    }
+    
     //EPの追加と消費
     consumeEP();
     gainEP(5.0f);
@@ -516,6 +562,31 @@ void Gepard::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
     //光円錐の処理
     if(isSamePath) lightCone->onUltimateEnd(this, ctx, targetEnemies);
     //キャラの処理
+
+    for(int i = 0; i < party.size(); ++i)
+    {
+        if(party[i] != this)
+        {
+            party[i]->onUltimateToCharacterEnd(targetCharacters, ctx, select);
+        }
+    }
+}
+
+void Gepard::onBattleStart(BattleContext& ctx)
+{
+}
+
+void Gepard::onAlive(BattleContext& ctx)
+{
+}
+
+void Gepard::onDead(BattleContext& ctx)
+{
+    applyGiftForDeath(ctx);
+}
+
+void Gepard::onTurnStart(BattleContext& ctx)
+{
 }
 
 //ターンの初めにジェパードの攻撃力を修正する
@@ -528,36 +599,35 @@ void Gepard::onMyTurnStart(BattleContext& ctx)
     applyAdditional3(ctx);
 }
 
-void Gepard::onDead(BattleContext& ctx)
-{
-    applyGiftForDeath(ctx);
-}
-
-void Gepard::useSkillToCharacter(Character& target, BattleContext& ctx, int select)
-{
-}
-
-void Gepard::useUltimate(Enemy& target, BattleContext& ctx, int select)
-{
-}
-
-void Gepard::onBattleStart(BattleContext& ctx)
-{
-}
-
-void Gepard::onAlive(BattleContext& ctx)
-{
-}
-
-void Gepard::onTurnStart(BattleContext& ctx)
-{
-}
-
 void Gepard::onMyTurnEnd(BattleContext& ctx)
 {
 }
 
 void Gepard::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onHealStart(Character& target, BattleContext& ctx)
+{
+}
+
+void Gepard::onHealEnd(Character& target, BattleContext& ctx)
+{
+}
+
+void Gepard::onHealedStart(Character& target, BattleContext& ctx)
+{
+}
+
+void Gepard::onHealedEnd(Character& target, BattleContext& ctx)
+{
+}
+
+void Gepard::onOutSiderHealStart(Character& target, BattleContext& ctx)
+{
+}
+
+void Gepard::onOutSiderHealEnd(Character& target, BattleContext& ctx)
 {
 }
 

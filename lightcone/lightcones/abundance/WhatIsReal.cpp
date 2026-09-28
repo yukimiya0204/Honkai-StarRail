@@ -39,7 +39,7 @@ void WhatIsReal::onEquip(Character* character)
     breakEffectBuff.isOwnBuff = false;
     breakEffectBuff.isChar = true;
     breakEffectBuff.isSkill = true;
-    breakEffectBuff.isSustain = false;
+    breakEffectBuff.isDoT = false;
     breakEffectBuff.value = getBreakEffect();
     breakEffectBuff.duration = -1;
     breakEffectBuff.stack = -1;
@@ -56,7 +56,7 @@ void WhatIsReal::onEquip(Character* character)
     healValueBuff.isOwnBuff = false;
     healValueBuff.isChar = true;
     healValueBuff.isSkill = true;
-    healValueBuff.isSustain = false;
+    healValueBuff.isDoT = false;
     healValueBuff.value = character->status.MaxHp * getHealRate() + getHealValue();
     healValueBuff.duration = -1;
     healValueBuff.stack = -1;

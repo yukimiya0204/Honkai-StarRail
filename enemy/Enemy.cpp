@@ -27,9 +27,6 @@ Enemy::Enemy()
     {
         status = Status_init();
 
-        for(int i = 0;i < ELEMENT_MAX; i++){
-            weakList[i]  = ELEMENT_PHYSICAL;
-        }
     }
 
     Enemy::~Enemy(){
@@ -262,25 +259,6 @@ void Enemy::Status_Spd_calc(bool isGame) {
     applyBuffEffect(buff);
     }
 
-    void Enemy::addSustainDebuff(BuffType debuff, int id, int duration){
-
-        BuffEntry buff;
-        buff.sourceId = id;   //自分自身の
-        buff.uniqueId = enemy_id;   //敵の固有ID
-        buff.type     = debuff;
-        buff.either   = DEBUFF;
-        buff.isSkill  = false;
-        buff.isChar   = false;
-        buff.isSustain = false;
-        buff.value    = 0.0f;
-        buff.duration = duration;
-        buff.stack   = 0;
-        buff.durationType = DURATION_TYPE_TURN;        
-
-        addBuff(buff);
-    }
-
-
 void Enemy::tickBuffs(BattleContext& ctx){
 
     // まず全バフの効果を status から取り除く
@@ -288,12 +266,12 @@ void Enemy::tickBuffs(BattleContext& ctx){
         removeBuffEffect(buff);
         // durationを減らして期限切れを削除
         if(buff.isOwnBuff)  { buff.isOwnBuff = false; continue; }
-        if(buff.durationType == DURATION_TYPE_TURN && buff.isSustain == false) buff.duration--;
+        if(buff.durationType == DURATION_TYPE_TURN && buff.isImmobile == false && buff.isDoT == false) buff.duration--;
     }
 
     buffs.erase(
         std::remove_if(buffs.begin(), buffs.end(),
-            [](const BuffEntry& b){ return b.durationType == DURATION_TYPE_TURN && b.duration <= 0 && b.isSustain == false; }),
+            [](const BuffEntry& b){ return b.durationType == DURATION_TYPE_TURN && b.duration <= 0 && b.isImmobile == false && b.isDoT == false; }),
         buffs.end()
     );
 
@@ -381,7 +359,7 @@ void Enemy::applyBuffEffect(const BuffEntry& buff){
         case BUFF_WIND_DMG_UP: status.Wind_DMG_Boost += buff.value; break;
         case BUFF_QUANTUM_DMG_UP: status.Quantum_DMG_Boost += buff.value; break;
         case BUFF_IMAGINARY_DMG_UP: status.Imaginary_DMG_Boost += buff.value; break;
-        case BUFF_ELEMENT_DMG_ALL_UP:
+        case BUFF_ALL_ELEMENT_DMG_UP:
             status.Physical_DMG_Boost += buff.value;
             status.Fire_DMG_Boost += buff.value;
             status.Ice_DMG_Boost += buff.value;
@@ -397,7 +375,7 @@ void Enemy::applyBuffEffect(const BuffEntry& buff){
         case DEBUFF_WIND_DMG_DOWN: status.Wind_DMG_Boost -= buff.value; break;
         case DEBUFF_QUANTUM_DMG_DOWN: status.Quantum_DMG_Boost -= buff.value; break;
         case DEBUFF_IMAGINARY_DMG_DOWN: status.Imaginary_DMG_Boost -= buff.value; break;
-        case DEBUFF_ELEMENT_DMG_ALL_DOWN:
+        case DEBUFF_ALL_ELEMENT_DMG_DOWN:
             status.Physical_DMG_Boost -= buff.value;
             status.Fire_DMG_Boost -= buff.value;
             status.Ice_DMG_Boost -= buff.value;
@@ -413,7 +391,7 @@ void Enemy::applyBuffEffect(const BuffEntry& buff){
         case BUFF_FOLLOW_DMG_UP: status.Follow_DMG_Boost += buff.value; break;
         case BUFF_DOT_DMG_UP: status.Dot_DMG_Boost += buff.value; break;
         case BUFF_ADDITIONAL_DMG_UP: status.Additional_DMG_Boost += buff.value; break;
-        case BUFF_DMG_ALL_UP:
+        case BUFF_ALL_DMG_UP:
             status.Basic_DMG_Boost += buff.value;
             status.Skill_DMG_Boost += buff.value;
             status.Ult_DMG_Boost += buff.value; 
@@ -427,7 +405,7 @@ void Enemy::applyBuffEffect(const BuffEntry& buff){
         case DEBUFF_FOLLOW_DMG_DOWN: status.Follow_DMG_Boost -= buff.value; break;
         case DEBUFF_DOT_DMG_DOWN: status.Dot_DMG_Boost -= buff.value; break;
         case DEBUFF_ADDITIONAL_DMG_DOWN: status.Additional_DMG_Boost -= buff.value; break;
-        case DEBUFF_DMG_ALL_DOWN:
+        case DEBUFF_ALL_DMG_DOWN:
             status.Basic_DMG_Boost -= buff.value;
             status.Skill_DMG_Boost -= buff.value;
             status.Ult_DMG_Boost -= buff.value; 
@@ -494,7 +472,7 @@ void Enemy::applyBuffEffect(const BuffEntry& buff){
         case BUFF_FOLLOW_DMG_TAKEN_UP: status.Follow_DMG_Taken += buff.value; break;
         case BUFF_DOT_DMG_TAKEN_UP: status.Dot_DMG_Taken += buff.value; break;
         case BUFF_ADDITIONAL_DMG_TAKEN_UP: status.Additional_DMG_Taken += buff.value; break;
-        case BUFF_DMG_TAKEN_ALL_UP: 
+        case BUFF_ALL_DMG_TAKEN_UP: 
             status.Basic_DMG_Taken += buff.value;
             status.Skill_DMG_Taken += buff.value;
             status.Ult_DMG_Taken += buff.value;
@@ -508,7 +486,7 @@ void Enemy::applyBuffEffect(const BuffEntry& buff){
         case DEBUFF_FOLLOW_DMG_TAKEN_DOWN: status.Follow_DMG_Taken -= buff.value; break;
         case DEBUFF_DOT_DMG_TAKEN_DOWN: status.Dot_DMG_Taken -= buff.value; break;
         case DEBUFF_ADDITIONAL_DMG_TAKEN_DOWN: status.Additional_DMG_Taken -= buff.value; break;
-        case DEBUFF_DMG_TAKEN_ALL_DOWN:
+        case DEBUFF_ALL_DMG_TAKEN_DOWN:
             status.Basic_DMG_Taken -= buff.value;
             status.Skill_DMG_Taken -= buff.value;
             status.Ult_DMG_Taken -= buff.value;
@@ -580,7 +558,7 @@ void Enemy::removeBuffEffect(const BuffEntry& buff){
         case BUFF_WIND_DMG_UP: status.Wind_DMG_Boost -= buff.value; break;
         case BUFF_QUANTUM_DMG_UP: status.Quantum_DMG_Boost -= buff.value; break;
         case BUFF_IMAGINARY_DMG_UP: status.Imaginary_DMG_Boost -= buff.value; break;
-        case BUFF_ELEMENT_DMG_ALL_UP:
+        case BUFF_ALL_ELEMENT_DMG_UP:
             status.Physical_DMG_Boost -= buff.value;
             status.Fire_DMG_Boost -= buff.value;
             status.Ice_DMG_Boost -= buff.value;
@@ -596,7 +574,7 @@ void Enemy::removeBuffEffect(const BuffEntry& buff){
         case DEBUFF_WIND_DMG_DOWN: status.Wind_DMG_Boost += buff.value; break;
         case DEBUFF_QUANTUM_DMG_DOWN: status.Quantum_DMG_Boost += buff.value; break;
         case DEBUFF_IMAGINARY_DMG_DOWN: status.Imaginary_DMG_Boost += buff.value; break;
-        case DEBUFF_ELEMENT_DMG_ALL_DOWN:
+        case DEBUFF_ALL_ELEMENT_DMG_DOWN:
             status.Physical_DMG_Boost += buff.value;
             status.Fire_DMG_Boost += buff.value;
             status.Ice_DMG_Boost += buff.value;
@@ -610,7 +588,7 @@ void Enemy::removeBuffEffect(const BuffEntry& buff){
         case BUFF_SKILL_DMG_UP: status.Skill_DMG_Boost -= buff.value; break;
         case BUFF_ULT_DMG_UP: status.Ult_DMG_Boost -= buff.value; break;
         case BUFF_FOLLOW_DMG_UP: status.Follow_DMG_Boost -= buff.value; break;
-        case BUFF_DMG_ALL_UP:
+        case BUFF_ALL_DMG_UP:
             status.Basic_DMG_Boost -= buff.value;
             status.Skill_DMG_Boost -= buff.value;
             status.Ult_DMG_Boost -= buff.value; break;
@@ -618,7 +596,7 @@ void Enemy::removeBuffEffect(const BuffEntry& buff){
         case DEBUFF_SKILL_DMG_DOWN: status.Skill_DMG_Boost += buff.value; break;
         case DEBUFF_ULT_DMG_DOWN: status.Ult_DMG_Boost += buff.value; break;
         case DEBUFF_FOLLOW_DMG_DOWN: status.Follow_DMG_Boost += buff.value; break;
-        case DEBUFF_DMG_ALL_DOWN:
+        case DEBUFF_ALL_DMG_DOWN:
             status.Basic_DMG_Boost += buff.value;
             status.Skill_DMG_Boost += buff.value;
             status.Ult_DMG_Boost += buff.value; break;
@@ -681,7 +659,7 @@ void Enemy::removeBuffEffect(const BuffEntry& buff){
         case BUFF_FOLLOW_DMG_TAKEN_UP: status.Follow_DMG_Taken -= buff.value; break;
         case BUFF_DOT_DMG_TAKEN_UP: status.Dot_DMG_Taken -= buff.value; break;
         case BUFF_ADDITIONAL_DMG_TAKEN_UP: status.Additional_DMG_Taken -= buff.value; break;
-        case BUFF_DMG_TAKEN_ALL_UP:
+        case BUFF_ALL_DMG_TAKEN_UP:
             status.Basic_DMG_Taken -= buff.value;
             status.Skill_DMG_Taken -= buff.value;
             status.Ult_DMG_Taken -= buff.value;
@@ -695,7 +673,7 @@ void Enemy::removeBuffEffect(const BuffEntry& buff){
         case DEBUFF_FOLLOW_DMG_TAKEN_DOWN: status.Follow_DMG_Taken += buff.value; break;
         case DEBUFF_DOT_DMG_TAKEN_DOWN: status.Dot_DMG_Taken += buff.value; break;
         case DEBUFF_ADDITIONAL_DMG_TAKEN_DOWN: status.Additional_DMG_Taken += buff.value; break;
-        case DEBUFF_DMG_TAKEN_ALL_DOWN:
+        case DEBUFF_ALL_DMG_TAKEN_DOWN:
             status.Basic_DMG_Taken += buff.value;
             status.Skill_DMG_Taken += buff.value;
             status.Ult_DMG_Taken += buff.value;
@@ -738,25 +716,33 @@ void Enemy::tickDebuffs(BattleContext& ctx)
 {
     for(auto& buff : buffs)
     {
-        if(buff.isSustain)
+        if(buff.isDoT)
         {
-            if(buff.isSkill)
-            {
-            tickSkillDebuffs(ctx, buff);
-            buff.duration--;
-            continue;
-            }
-            switch(buff.type)
-            {
-                case DEBUFF_BLEED:
+           tickDoTDebuffs(ctx, buff);
+        }
+        else if(buff.isImmobile)
+        {
+            tickImmobileDebuffs(ctx, buff);
+        }
+    }
+}
+
+void Enemy::tickDoTDebuffs(BattleContext& ctx, BuffEntry& buff)
+{
+    if(buff.isSkill)
+    {
+        tickSkillDebuffs(ctx, buff);
+        buff.duration--;
+    }
+    else
+    {
+        switch(buff.type)
+        {
+            case DEBUFF_BLEED:
                 {
-                    // sourceId からアタッカーのステータスを取得
+                    
                     Character* character = ctx.getCharacterById(buff.sourceId);
-                    if(character->isSamePath)
-                    {
-                        character->lightCone->onDoT(character, ctx, this);
-                    }
-                    float dmg = CalcBleedDmg(&character->status, &status, isEliteEnemy);
+                    float dmg = BleedDmg(ctx, buff, character);
                     BattleLog::addDamage
                     (
                         character->status.MaxHp, character->status.CurrentHp,
@@ -777,19 +763,12 @@ void Enemy::tickDebuffs(BattleContext& ctx)
                     {
                         character->lightCone->onDoTEnd(character, ctx, this);
                     }
-                    printf("[出血] %s に %d ダメージ (残り%dターン)\n",//デバック用
-                        EnemyLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
                     break;
                 }
-                case DEBUFF_BURN:
+            case DEBUFF_BURN:
                 {
-                    // sourceId からアタッカーのステータスを取得
                     Character* character = ctx.getCharacterById(buff.sourceId);
-                    if(character->isSamePath)
-                    {
-                        character->lightCone->onDoT(character, ctx, this);
-                    }
-                    float dmg = CalcBurnDmg(&character->status, &status);
+                    float dmg = BurnDmg(ctx, buff, character);
                     BattleLog::addDamage
                     (
                         character->status.MaxHp, character->status.CurrentHp,
@@ -814,14 +793,10 @@ void Enemy::tickDebuffs(BattleContext& ctx)
                         EnemyLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
                     break;
                 }
-                case DEBUFF_FROZEN:
+            case DEBUFF_FROZEN:
                 {
                     Character* character = ctx.getCharacterById(buff.sourceId);
-                    if(character->isSamePath)
-                    {
-                        character->lightCone->onDoT(character, ctx, this);
-                    }
-                    float dmg = CalcFrozenDmg(&character->status, &status);
+                    float dmg = FrozenDmg(ctx, buff, character);
                     BattleLog::addDamage
                     (
                         character->status.MaxHp, character->status.CurrentHp,
@@ -852,15 +827,10 @@ void Enemy::tickDebuffs(BattleContext& ctx)
                         JsonLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
                     break;
                 }
-                case DEBUFF_SHOCK:
+            case DEBUFF_SHOCK:
                 {     
-                    // sourceId からアタッカーのステータスを取得
                     Character* character = ctx.getCharacterById(buff.sourceId);
-                    if(character->isSamePath)
-                    {
-                        character->lightCone->onDoT(character, ctx, this);
-                    }
-                    float dmg = CalcShockDmg(&character->status, &status);
+                    float dmg = ShockDmg(ctx, buff, character);
                     BattleLog::addDamage
                     (
                         character->status.MaxHp, character->status.CurrentHp,
@@ -885,15 +855,10 @@ void Enemy::tickDebuffs(BattleContext& ctx)
                         EnemyLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
                     break;
                 }
-                case DEBUFF_WINDSHEAR:
+            case DEBUFF_WINDSHEAR:
                 {
-                    // sourceId からアタッカーのステータスを取得
                     Character* character = ctx.getCharacterById(buff.sourceId);
-                    if(character->isSamePath)
-                    {
-                        character->lightCone->onDoT(character, ctx, this);
-                    }
-                    float dmg = CalcWindshearDmg(&character->status, &status, buff.stack, isEliteEnemy);
+                    float dmg = WindShearDmg(ctx, buff, character);
                     BattleLog::addDamage
                     (
                         character->status.MaxHp, character->status.CurrentHp,
@@ -918,15 +883,10 @@ void Enemy::tickDebuffs(BattleContext& ctx)
                         EnemyLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
                     break;
                 }
-                case DEBUFF_ENTANGLEMENT:
+            case DEBUFF_ENTANGLEMENT:
                 {
-                    // sourceId からアタッカーのステータスを取得
                     Character* character = ctx.getCharacterById(buff.sourceId);
-                    if(character->isSamePath)
-                    {
-                        character->lightCone->onDoT(character, ctx, this);
-                    }
-                    float dmg = CalcEntanglementDmg(&character->status, &status, buff.stack);
+                    float dmg = EntanglementDmg(ctx, buff, character);
                     BattleLog::addDamage
                     (
                         character->status.MaxHp, character->status.CurrentHp,
@@ -951,24 +911,110 @@ void Enemy::tickDebuffs(BattleContext& ctx)
                         EnemyLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
                     break;
                 }
-                case DEBUFF_IMPRISMONMENT:
-                {
-                    buff.duration--;
-                    printf("[監禁] %s に残り%dターン\n",//デバック用
-                        JsonLoader::idToNameJp(id).c_str(), buff.duration);
-                    break;
-                }
                 default: break;
-            }
         }
     }
 }
+
+void Enemy::tickImmobileDebuffs(BattleContext& ctx, BuffEntry& buff)
+{
+    switch(buff.type)
+    {
+        case DEBUFF_IMPRISMONMENT:
+        {
+            buff.duration--;
+            printf("[監禁] %s に残り%dターン\n",//デバック用
+                JsonLoader::idToNameJp(id).c_str(), buff.duration);
+            break;
+        }
+        default: break;
+    }
+}
+
+
+float Enemy::BleedDmg(BattleContext& ctx, BuffEntry& buff, Character* character)
+{                
+    if(character->isSamePath)
+    {
+    character->lightCone->onDoT(character, ctx, this);
+    }
+    float dmg = CalcBleedDmg(&character->status, &status, isEliteEnemy);
+    return dmg;
+} 
+
+float Enemy::BurnDmg(BattleContext& ctx, BuffEntry& buff, Character* character)
+{
+    if(character->isSamePath)
+    {
+        character->lightCone->onDoT(character, ctx, this);
+    }
+    return CalcBurnDmg(&character->status, &status);
+}
+
+float Enemy::FrozenDmg(BattleContext& ctx, BuffEntry& buff, Character* character)
+{
+    if(character->isSamePath)
+    {
+        character->lightCone->onDoT(character, ctx, this);
+    }
+    return CalcFrozenDmg(&character->status, &status);
+}
+
+float Enemy::ShockDmg(BattleContext& ctx, BuffEntry& buff, Character* character)
+{
+    if(character->isSamePath)
+    {
+        character->lightCone->onDoT(character, ctx, this);
+    }
+    return CalcShockDmg(&character->status, &status);
+}
+
+float Enemy::WindShearDmg(BattleContext& ctx, BuffEntry& buff, Character* character)
+{
+    if(character->isSamePath)
+    {
+        character->lightCone->onDoT(character, ctx, this);
+    }
+    return CalcWindshearDmg(&character->status, &status, buff.stack, isEliteEnemy);
+}
+
+float Enemy::EntanglementDmg(BattleContext& ctx, BuffEntry& buff, Character* character)
+{
+    if(character->isSamePath)
+    {
+        character->lightCone->onDoT(character, ctx, this);
+    }
+    return CalcEntanglementDmg(&character->status, &status, buff.stack);
+}
+
+float Enemy::DoTDmg(BattleContext& ctx, BuffEntry& buff, Character* character)
+{
+    switch(buff.type)
+    {
+        case DEBUFF_BLEED:
+            return BleedDmg(ctx, buff, character);
+        case DEBUFF_BURN:
+            return BurnDmg(ctx, buff, character);
+        case DEBUFF_FROZEN:
+            return FrozenDmg(ctx, buff, character);
+        case DEBUFF_SHOCK:
+            return ShockDmg(ctx, buff, character);
+        case DEBUFF_WINDSHEAR:
+            return WindShearDmg(ctx, buff, character);
+        case DEBUFF_ENTANGLEMENT:
+            return EntanglementDmg(ctx, buff, character);
+        default:
+            return 0.0f;
+    }
+}
+
+
 
 //出血のデバフ適用
 void Enemy::applyBleedDebuff(BattleContext& ctx, Character& source) 
 {
     BuffEntry bleedDebuff;
-    bleedDebuff.sourceId = id; // アタッカーのIDを設定
+    bleedDebuff.sourceId = source.id; // アタッカーのIDを設定
     bleedDebuff.uniqueId = -1;
     bleedDebuff.either = DEBUFF;
     bleedDebuff.buffId = BUFFID_MAX;
@@ -976,7 +1022,8 @@ void Enemy::applyBleedDebuff(BattleContext& ctx, Character& source)
     bleedDebuff.isOwnBuff = false;
     bleedDebuff.isChar = true;
     bleedDebuff.isSkill = true;
-    bleedDebuff.isSustain = true;
+    bleedDebuff.isDoT = true;
+    bleedDebuff.isImmobile = false;
     bleedDebuff.value = 0.0f;
     bleedDebuff.duration = 2; // 出血のターン数を設定
     bleedDebuff.durationType = DURATION_TYPE_SUSTAIN;
@@ -987,7 +1034,7 @@ void Enemy::applyBleedDebuff(BattleContext& ctx, Character& source)
 void Enemy::applyBurnDebuff(BattleContext& ctx, Character& source)
 {
     BuffEntry burnDebuff;
-    burnDebuff.sourceId = id; // アタッカーのIDを設定
+    burnDebuff.sourceId = source.id; // アタッカーのIDを設定
     burnDebuff.uniqueId = -1;
     burnDebuff.either = DEBUFF;
     burnDebuff.buffId = BUFFID_MAX;
@@ -995,7 +1042,8 @@ void Enemy::applyBurnDebuff(BattleContext& ctx, Character& source)
     burnDebuff.isOwnBuff = false;
     burnDebuff.isChar = true;
     burnDebuff.isSkill = true;
-    burnDebuff.isSustain = true;
+    burnDebuff.isDoT = true;
+    burnDebuff.isImmobile = false;
     burnDebuff.value = 0.0f;
     burnDebuff.duration = 2; // 燃焼のターン数を設定
     burnDebuff.durationType = DURATION_TYPE_SUSTAIN;
@@ -1007,7 +1055,7 @@ void Enemy::applyFrozenDebuff(BattleContext& ctx, Character& source)
 {
     // 凍結デバフの適用処理をここに実装
     BuffEntry freezeDebuff;
-    freezeDebuff.sourceId = id; // アタッカーのIDを設定
+    freezeDebuff.sourceId = source.id; // アタッカーのIDを設定
     freezeDebuff.uniqueId = -1;
     freezeDebuff.either = DEBUFF;
     freezeDebuff.buffId = BUFFID_MAX;
@@ -1015,7 +1063,8 @@ void Enemy::applyFrozenDebuff(BattleContext& ctx, Character& source)
     freezeDebuff.isOwnBuff = false;
     freezeDebuff.isChar = true;
     freezeDebuff.isSkill = true;
-    freezeDebuff.isSustain = true;
+    freezeDebuff.isDoT = true;
+    freezeDebuff.isImmobile = true;
     freezeDebuff.value = 0.0f;
     freezeDebuff.duration = 1; // 凍結のターン数を設定
     freezeDebuff.durationType = DURATION_TYPE_SUSTAIN;
@@ -1026,7 +1075,7 @@ void Enemy::applyFrozenDebuff(BattleContext& ctx, Character& source)
 void Enemy::applyShockDebuff(BattleContext& ctx, Character& source)
 {
     BuffEntry shockDebuff;
-    shockDebuff.sourceId = id; // アタッカーのIDを設定
+    shockDebuff.sourceId = source.id; // アタッカーのIDを設定
     shockDebuff.uniqueId = -1;
     shockDebuff.either = DEBUFF;
     shockDebuff.buffId = BUFFID_MAX;
@@ -1034,7 +1083,8 @@ void Enemy::applyShockDebuff(BattleContext& ctx, Character& source)
     shockDebuff.isOwnBuff = false;
     shockDebuff.isChar = true;
     shockDebuff.isSkill = true;
-    shockDebuff.isSustain = true;
+    shockDebuff.isDoT = true;
+    shockDebuff.isImmobile = false;
     shockDebuff.value = 0.0f;
     shockDebuff.duration = 2; // 感電のターン数を設定
     shockDebuff.durationType = DURATION_TYPE_SUSTAIN;
@@ -1045,7 +1095,7 @@ void Enemy::applyShockDebuff(BattleContext& ctx, Character& source)
 void Enemy::applyWindShearDebuff(BattleContext& ctx, Character& source)
 {
     BuffEntry windshearDebuff;
-    windshearDebuff.sourceId = id; 
+    windshearDebuff.sourceId = source.id; 
     windshearDebuff.uniqueId = -1;
     windshearDebuff.either = DEBUFF;
     windshearDebuff.buffId = BUFFID_MAX;
@@ -1053,7 +1103,8 @@ void Enemy::applyWindShearDebuff(BattleContext& ctx, Character& source)
     windshearDebuff.isOwnBuff = false;
     windshearDebuff.isChar = true;
     windshearDebuff.isSkill = true;
-    windshearDebuff.isSustain = true;
+    windshearDebuff.isDoT = true;
+    windshearDebuff.isImmobile = false;
     windshearDebuff.value = 0.0f;
     windshearDebuff.duration = 2; 
     windshearDebuff.stack = (isEliteEnemy ? 3 : 1);
@@ -1065,7 +1116,7 @@ void Enemy::applyWindShearDebuff(BattleContext& ctx, Character& source)
 void Enemy::applyEntanglementDebuff(BattleContext& ctx, Character& source)
 {
     BuffEntry entangleDebuff;
-    entangleDebuff.sourceId = id; 
+    entangleDebuff.sourceId = source.id; // アタッカーのIDを設定
     entangleDebuff.uniqueId = -1;
     entangleDebuff.either = DEBUFF;
     entangleDebuff.buffId = BUFFID_MAX;
@@ -1073,7 +1124,8 @@ void Enemy::applyEntanglementDebuff(BattleContext& ctx, Character& source)
     entangleDebuff.isOwnBuff = false;
     entangleDebuff.isChar = true;
     entangleDebuff.isSkill = true;
-    entangleDebuff.isSustain = true;
+    entangleDebuff.isDoT = true;
+    entangleDebuff.isImmobile = false;
     entangleDebuff.value = 0.0f;
     entangleDebuff.duration = 1; 
     entangleDebuff.stack = 1;
@@ -1091,7 +1143,7 @@ void Enemy::applyEntanglementActionPointDebuff(BattleContext& ctx, Character& so
 
 void Enemy::applyImprisonmentDebuff(BattleContext& ctx, Character& source){
     BuffEntry imprisonDebuff;
-    imprisonDebuff.sourceId = id; // アタッカーのIDを設定
+    imprisonDebuff.sourceId = source.id; // アタッカーのIDを設定
     imprisonDebuff.uniqueId = -1;
     imprisonDebuff.either = DEBUFF;
     imprisonDebuff.buffId = DEBUFFID_IMPRISMONMENT;
@@ -1099,7 +1151,8 @@ void Enemy::applyImprisonmentDebuff(BattleContext& ctx, Character& source){
     imprisonDebuff.isOwnBuff = false;
     imprisonDebuff.isChar = true;
     imprisonDebuff.isSkill = true;
-    imprisonDebuff.isSustain = true;
+    imprisonDebuff.isDoT = false;
+    imprisonDebuff.isImmobile = true;
     imprisonDebuff.value = 0.10f;
     imprisonDebuff.duration = 1; 
     imprisonDebuff.durationType = DURATION_TYPE_SUSTAIN;
@@ -1200,20 +1253,21 @@ BuffEntry* Enemy::searchBuff(BuffId buffid, Enemy* target){
     return nullptr;
 }
 
-void Enemy::tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff){
+
+void Enemy::tickSkillDebuffs(BattleContext& ctx, BuffEntry& buff){
     
     switch(buff.buffId){
 
         case DEBUFFID_HIMEKO_ADDITIONAL1:
         {
-            Status* attackerStatus = ctx.getCharStatusById(buff.sourceId);
-            float dmg = HimekoSkillBurnDmg(attackerStatus, &status, buff.value);
+            Character* character = ctx.getCharacterById(buff.sourceId);
+            float dmg = SkillDoTDmg(ctx, buff, character);
             BattleLog::addDamage
             (
-                attackerStatus->MaxHp, attackerStatus->CurrentHp,
-                attackerStatus->MaxToughness, attackerStatus->Toughness,
-                attackerStatus->MaxEP, attackerStatus->CurrentEP,
-                attackerStatus->MaxShield, attackerStatus->Shield,
+                character->status.MaxHp, character->status.CurrentHp,
+                character->status.MaxToughness, character->status.Toughness,
+                character->status.MaxEP, character->status.CurrentEP,
+                character->status.MaxShield, character->status.Shield,
                 status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
                 status.MaxToughness, status.Toughness,
                 status.MaxEP, status.CurrentEP,
@@ -1229,38 +1283,15 @@ void Enemy::tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff){
         }
         case DEBUFFID_GEPARD_SKILL_FROZEN:
         {
-            Damage d;
-            Status* attacker = ctx.getCharStatusById(buff.sourceId);
-             // 乱数生成 of 初期化
-            float roll = RandomGen::getRandomFloat();
-            bool isCrit = false;
-
-            if(roll < attacker->CritRate)
-            {
-                isCrit = true;    
-            }
-
-            float dmg = d.Damage_calc
-            (
-                d.BaseDmg_calc(attacker->RealAtk, buff.value, 0),
-                d.DamageCalc_critMultiplier(isCrit, attacker->CritDmg),
-                d.DamageCoefficient_calc(attacker->Imaginary_DMG_Boost, 0.0f),
-                d.WeakMultiplier(attacker->Weaken),
-                d.DamageCalc_defMultiplier(status.Level,
-                attacker->Level, status.Def, 0.0f, attacker->def_Ignore),
-                d.AttributeRes_calc(attacker->Imaginary_RES, status.Imaginary_RES_PEN),
-                d.DMGTaken_calc(status.Imaginary_DMG_Taken, 0.0f),
-                d.DMG_Mitigation_Multiplier(buffs),
-                d.BreakMulti_calc(attacker->Toughness),
-                &status
-            ); 
+            Character* character = ctx.getCharacterById(buff.sourceId);
+            float dmg = SkillDoTDmg(ctx, buff, character);
 
             BattleLog::addDamage
             (
-                attacker->MaxHp, attacker->CurrentHp,
-                attacker->MaxToughness, attacker->Toughness,
-                attacker->MaxEP, attacker->CurrentEP,
-                attacker->MaxShield, attacker->Shield,
+                character->status.MaxHp, character->status.CurrentHp,
+                character->status.MaxToughness, character->status.Toughness,
+                character->status.MaxEP, character->status.CurrentEP,
+                character->status.MaxShield, character->status.Shield,
                 status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
                 status.MaxToughness, status.Toughness,
                 status.MaxEP, status.CurrentEP,
@@ -1277,14 +1308,14 @@ void Enemy::tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff){
         case DEBUFFID_YANQING_GIFT_FROZEN:
         {
             // 彦卿の天賦による凍結付加ダメージ処理
-            Status* attackerStatus = ctx.getCharStatusById(buff.sourceId);
-            float dmg = YanqingGiftFrozenDmg(attackerStatus, this, buff.value);
+            Character* character = ctx.getCharacterById(buff.sourceId);
+            float dmg = SkillDoTDmg(ctx, buff, character);
             BattleLog::addDamage
             (
-                attackerStatus->MaxHp, attackerStatus->CurrentHp,
-                attackerStatus->MaxToughness, attackerStatus->Toughness,
-                attackerStatus->MaxEP, attackerStatus->CurrentEP,
-                attackerStatus->MaxShield, attackerStatus->Shield,
+                character->status.MaxHp, character->status.CurrentHp,
+                character->status.MaxToughness, character->status.Toughness,
+                character->status.MaxEP, character->status.CurrentEP,
+                character->status.MaxShield, character->status.Shield,
                 status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
                 status.MaxToughness, status.Toughness,
                 status.MaxEP, status.CurrentEP,
@@ -1301,14 +1332,14 @@ void Enemy::tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff){
         case BUFFID_TREND_OF_THE_UNIVERSAL_MARKET_BURN:
         {
             // 光円錐の持続ダメージ処理
-            Status* attackerStatus = ctx.getCharStatusById(buff.sourceId);
-            float dmg = TrendOfTheUniversalMarketBurnDmg(attackerStatus, &status, buff.value);
+            Character* character = ctx.getCharacterById(buff.sourceId);
+            float dmg = SkillDoTDmg(ctx, buff, character);
             BattleLog::addDamage
             (
-                attackerStatus->MaxHp, attackerStatus->CurrentHp,
-                attackerStatus->MaxToughness, attackerStatus->Toughness,
-                attackerStatus->MaxEP, attackerStatus->CurrentEP,
-                attackerStatus->MaxShield, attackerStatus->Shield,
+                character->status.MaxHp, character->status.CurrentHp,
+                character->status.MaxToughness, character->status.Toughness,
+                character->status.MaxEP, character->status.CurrentEP,
+                character->status.MaxShield, character->status.Shield,
                 status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
                 status.MaxToughness, status.Toughness,
                 status.MaxEP, status.CurrentEP,
@@ -1324,6 +1355,48 @@ void Enemy::tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff){
         }
         default: break;
     }
+}
+
+float Enemy::SkillDoTDmg(BattleContext& ctx, BuffEntry& buff, Character* character) {
+    float dmg = 0.0f;
+    switch(buff.buffId) {
+        case DEBUFFID_HIMEKO_ADDITIONAL1:
+            dmg = HimekoSkillBurnDmg(&character->status, &status, buff.value);
+            break;
+        case DEBUFFID_GEPARD_SKILL_FROZEN:
+        {
+            Damage d;
+            float roll = RandomGen::getRandomFloat();
+            bool isCrit = roll < character->status.CritRate;
+            dmg = d.Damage_calc
+            (
+                d.BaseDmg_calc(character->status.RealAtk, buff.value, 0),
+                d.DamageCalc_critMultiplier(isCrit, character->status.CritDmg),
+                d.DamageCoefficient_calc(character->status.Imaginary_DMG_Boost, 0.0f),
+                d.WeakMultiplier(character->status.Weaken),
+                d.DamageCalc_defMultiplier(status.Level,
+                character->status.Level, status.Def, 0.0f, character->status.def_Ignore),
+                d.AttributeRes_calc(character->status.Imaginary_RES, status.Imaginary_RES_PEN),
+                d.DMGTaken_calc(character->status.Imaginary_DMG_Taken, 0.0f),
+                d.DMG_Mitigation_Multiplier(buffs),
+                d.BreakMulti_calc(character->status.Toughness),
+                &status
+            );
+            break;
+        }
+        case DEBUFFID_YANQING_GIFT_FROZEN:
+            dmg = YanqingGiftFrozenDmg(&character->status, this, buff.value);
+            break;
+        case DEBUFFID_KAFKA_ULT_SHOCK:
+            dmg = KafkaUltShockDoTDmg(&character->status, &status, buff.value);
+            break;
+        case BUFFID_TREND_OF_THE_UNIVERSAL_MARKET_BURN:
+            dmg = TrendOfTheUniversalMarketBurnDmg(&character->status, &status, buff.value);
+            break;
+        default:
+            break;
+    }
+    return dmg;
 }
 
 //あるキャラが誰かに攻撃をしたときにバフを確認する。

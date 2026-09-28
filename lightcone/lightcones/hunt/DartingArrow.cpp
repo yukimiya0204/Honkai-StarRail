@@ -28,7 +28,7 @@ void DartingArrow::onWarmerKill(Character* character, BattleContext& ctx)
     buff.isOwnBuff = true;
     buff.isChar = true;
     buff.isSkill = false;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = getAttackBoost();
     buff.duration = 3;
     buff.stack = -1;

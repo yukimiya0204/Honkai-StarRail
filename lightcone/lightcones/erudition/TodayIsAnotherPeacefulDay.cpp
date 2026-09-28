@@ -23,7 +23,7 @@ void TodayIsAnotherPeacefulDay::onBattleStart(Character* character, BattleContex
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_TODAY_IS_ANOTHER_PEACEFUL_DAY_DMG_UP;
-    buff.type = BUFF_DMG_ALL_UP;
+    buff.type = BUFF_ALL_DMG_UP;
     buff.isChar = true;
     buff.value = static_cast<float>(std::min(static_cast<int>(character->status.AbleEP), maxStack)) * getDamagePerEnergy();
     buff.duration = -1;

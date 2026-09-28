@@ -28,7 +28,7 @@ void QuidProQuo::onEquip(Character* character)
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
-    buff.isSustain = false;
+    buff.isDoT = false;
     buff.value = getEP();
     buff.duration = -1;
     buff.stack = -1;
