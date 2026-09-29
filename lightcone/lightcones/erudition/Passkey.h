@@ -5,9 +5,11 @@
 class Passkey : public LightCone {
 public:
     Passkey(int rank);
-    void onSkillEnd(Character* character, BattleContext& ctx, std::vector<Enemy*>& targetEnemies) override;
-    void onEquip(Character* character) override;
+    void onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies) override;
+    void onEquip(BattleContext& ctx) override;
+    void onMyTurnStart(BattleContext& ctx) override;
 
 private:
     float getEP() const;
+    bool wasActivated;
 };

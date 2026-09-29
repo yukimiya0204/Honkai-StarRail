@@ -1,6 +1,9 @@
 #include "NowhereToRun.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../battle/BattleLog.h"
+#include "../../../battle/BattleContext.h"
 
 NowhereToRun::NowhereToRun(int rank)
 {
@@ -23,8 +26,9 @@ float NowhereToRun::getHealMultiplier() const
     return table[rank - 1];
 }
 
-void NowhereToRun::onEquip(Character* character)
+void NowhereToRun::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -60,8 +64,9 @@ void NowhereToRun::onEquip(Character* character)
     character->addBuff(healBuff);
 }
 
-void NowhereToRun::onWarmerKill(Character* character, BattleContext& ctx)
+void NowhereToRun::onWarmerKill(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     float healAmount = character->status.RealAtk * getHealMultiplier();
     character->heal(static_cast<int>(healAmount));
     //ログに記録

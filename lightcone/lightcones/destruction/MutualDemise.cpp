@@ -1,5 +1,7 @@
 #include "MutualDemise.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 MutualDemise::MutualDemise(int rank)
     : critRateActive(false)
@@ -20,8 +22,9 @@ float MutualDemise::getCritRate() const
     return table[rank - 1];
 }
 
-void MutualDemise::onTurnStart(Character* character, BattleContext& ctx)
+void MutualDemise::onTurnStart(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     const bool shouldBeActive = character->status.CurrentHp < character->status.MaxHp * standardHp;
     if(shouldBeActive && critRateActive) return;
 

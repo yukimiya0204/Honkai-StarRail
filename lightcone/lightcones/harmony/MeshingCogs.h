@@ -5,9 +5,9 @@
 class MeshingCogs : public LightCone {
 public:
     MeshingCogs(int rank);
-    void onAttack(Character* character, BattleContext& ctx, std::vector<Enemy*>& targetEnemies) override;
-    void onHit(Character* character, BattleContext& ctx, Enemy* enemy) override;
-    void onMyTurnStart(Character* character, BattleContext& ctx) override;
+    void onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies) override;
+    void onWarmerHit(BattleContext& ctx, Enemy* enemy) override;
+    void onMyTurnStart(BattleContext& ctx) override;
 private:
     float getEP() const;
     bool restoredThisTurn;

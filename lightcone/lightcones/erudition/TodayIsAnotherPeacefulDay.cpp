@@ -1,5 +1,7 @@
 #include "TodayIsAnotherPeacefulDay.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 TodayIsAnotherPeacefulDay::TodayIsAnotherPeacefulDay(int rank)
 {
@@ -16,8 +18,9 @@ float TodayIsAnotherPeacefulDay::getDamagePerEnergy() const
     return table[rank - 1];
 }
 
-void TodayIsAnotherPeacefulDay::onBattleStart(Character* character, BattleContext& ctx)
+void TodayIsAnotherPeacefulDay::onBattleStart(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;

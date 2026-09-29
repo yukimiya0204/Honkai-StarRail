@@ -1,6 +1,9 @@
 #include "BoundlessChoreo.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../enemy/Enemy.h"
+#include "../../../battle/BattleContext.h"
 
 BoundlessChoreo::BoundlessChoreo(int rank)
 {
@@ -24,8 +27,9 @@ float BoundlessChoreo::getCritDmgBoost() const
     return table[rank - 1];
 }
 
-void BoundlessChoreo::onEquip(Character* character)
+void BoundlessChoreo::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry critRateBuff = {};
     critRateBuff.sourceId = id;
     critRateBuff.uniqueId = -1;
@@ -46,8 +50,9 @@ void BoundlessChoreo::onEquip(Character* character)
     character->addBuff(critDmgBuff);
 }
 
-void BoundlessChoreo::onInspectEnemy(Character* character, BattleContext& ctx, Enemy* enemy)
+void BoundlessChoreo::onInspectEnemy(BattleContext& ctx, Enemy* enemy)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if(enemy->isDebuffActive(DEBUFF_DEF_DOWN) || enemy->isDebuffActive(DEBUFF_SPD_DOWN))
     {
         character->status.CritDmg += getCritDmgBoost();
@@ -55,8 +60,9 @@ void BoundlessChoreo::onInspectEnemy(Character* character, BattleContext& ctx, E
     }
 }
 
-void BoundlessChoreo::onInspectEnemyEnd(Character* character, BattleContext& ctx, Enemy* enemy)
+void BoundlessChoreo::onInspectEnemyEnd(BattleContext& ctx, Enemy* enemy)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if(isActivated)
     {
         character->status.CritDmg -= getCritDmgBoost();

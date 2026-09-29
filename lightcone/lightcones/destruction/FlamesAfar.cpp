@@ -1,6 +1,9 @@
 #include "FlamesAfar.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../enemy/Enemy.h"
+#include "../../../battle/BattleContext.h"
 
 FlamesAfar::FlamesAfar(int rank)
  :available(true)
@@ -24,8 +27,9 @@ float FlamesAfar::getDmgBoost() const
     return table[rank - 1];
 }
 
-void FlamesAfar::onEquip(Character* character)
+void FlamesAfar::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     currentHp = character->status.CurrentHp;
     BuffEntry buff = {};
     buff.sourceId = id;
@@ -44,8 +48,9 @@ void FlamesAfar::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void FlamesAfar::onWarmerHit(Character* character, BattleContext&, Enemy*)
+void FlamesAfar::onWarmerHit(BattleContext& ctx , Enemy*)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if (!available || currentHp - character->status.CurrentHp < character->status.MaxHp * threshold) 
     { 
         currentHp = character->status.CurrentHp; return; 
@@ -72,7 +77,7 @@ void FlamesAfar::onWarmerHit(Character* character, BattleContext&, Enemy*)
     character->addBuff(buff);
 }
 
-void FlamesAfar::onMyTurnStart(Character*, BattleContext&)
+void FlamesAfar::onMyTurnStart(BattleContext&)
 {
     if (available) return;
     currentTurn++;

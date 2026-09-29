@@ -1,6 +1,9 @@
 #include "FinalVictor.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../enemy/Enemy.h"
+#include "../../../battle/BattleContext.h"
 
 FinalVictor::FinalVictor(int rank)
 {
@@ -23,8 +26,9 @@ float FinalVictor::getCritDmgBoost() const
     return table[rank - 1];
 }
 
-void FinalVictor::onEquip(Character* character)
+void FinalVictor::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -40,8 +44,9 @@ void FinalVictor::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void FinalVictor::onWarmerCriticalHit(Character* character, BattleContext& ctx, Enemy* enemy)
+void FinalVictor::onWarmerCriticalHit(BattleContext& ctx, Enemy* enemy)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if(!isCritOnAttack) 
     {
         isCritOnAttack = true;
@@ -77,8 +82,9 @@ void FinalVictor::onWarmerCriticalHit(Character* character, BattleContext& ctx, 
     }
 }
 
-void FinalVictor::onTurnEnd(Character* character, BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
+void FinalVictor::onTurnEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry& buff = character->getBuff(BUFFID_FINAL_VICTOR_CRIT_DMG_UP);
     character->removeBuffByBuffId(BUFFID_FINAL_VICTOR_CRIT_DMG_UP);
 }

@@ -18,8 +18,9 @@ float PastAndFuture::getDmgBoost() const
     return table[rank - 1];
 }
 
-Character* PastAndFuture::getNextAlly(Character* character, BattleContext& ctx) const
+Character* PastAndFuture::getNextAlly(BattleContext& ctx) const
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     ActionPoints& actionPoints = ctx.getActionPoints();
     actionPoints.ActionValue_calc();
 
@@ -34,9 +35,10 @@ Character* PastAndFuture::getNextAlly(Character* character, BattleContext& ctx) 
     return nextAlly;
 }
 
-void PastAndFuture::onSkill(Character* character, BattleContext& ctx, std::vector<Enemy*>&)
+void PastAndFuture::onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>&)
 {
-    Character* nextAlly = getNextAlly(character, ctx);
+    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* nextAlly = getNextAlly(ctx);
     if (nextAlly == nullptr) return;
 
     BuffEntry buff = {};

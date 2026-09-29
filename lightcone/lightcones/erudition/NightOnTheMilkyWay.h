@@ -7,10 +7,10 @@ public:
     NightOnTheMilkyWay(int rank);
    
 
-    void onTurnStart(Character* character, BattleContext& ctx) override;
-    void onWarmerBreakEff(Character* character, BattleContext& ctx, Enemy* enemy) override;
-    void DebugPrintBefore(Character* character) override;
-    void DebugPrintAfter(Character* character) override;
+    void onTurnStart(BattleContext& ctx) override;
+    void onWarmerBreakEff(BattleContext& ctx, Enemy* enemy) override;
+    void DebugPrintBefore(BattleContext& ctx) override;
+    void DebugPrintAfter(BattleContext& ctx) override;
 private:
     float getDmgBoost() const;   // 重層数に応じたブースト値
     float getAttackBoost() const; //重層数に応じた攻撃力ブースト値

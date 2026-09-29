@@ -35,7 +35,8 @@ float SomethingIrreplaceable::getHpBoost() const {
     return table[rank - 1];
 }
 
-void SomethingIrreplaceable::applyAttackBoostBuff(Character* character, BattleContext& ctx) {
+void SomethingIrreplaceable::applyAttackBoostBuff(BattleContext& ctx) {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if(!buffOn){
         buffOn = true;
         character->status.CurrentHp += character->status.Atk * HpHeal;
@@ -60,24 +61,28 @@ void SomethingIrreplaceable::applyAttackBoostBuff(Character* character, BattleCo
     }
 }
 
-void SomethingIrreplaceable::onEquip(Character* character){
+void SomethingIrreplaceable::onEquip(BattleContext& ctx){
+    Character* character = ctx.getCharacterByLightCone(*this);
     character->status.AtkBoost += AttackBoost;
 }
 
-void SomethingIrreplaceable::onTurnStart(Character* character, BattleContext& ctx){
+void SomethingIrreplaceable::onTurnStart(BattleContext& ctx){
+    Character* character = ctx.getCharacterByLightCone(*this);
     if(buffOn){
         buffOn = false;
     }
 }
 
-void SomethingIrreplaceable::onKill(Character* character, BattleContext& ctx){
-    applyAttackBoostBuff(character, ctx);
+void SomethingIrreplaceable::onKill(BattleContext& ctx){
+    Character* character = ctx.getCharacterByLightCone(*this);
+    applyAttackBoostBuff(ctx);
     character->status.CurrentHp += character->status.Atk * HpHeal;
     Status_ClampHp(&(character->status));
     
 };
-void SomethingIrreplaceable::onHit(Character* character, BattleContext& ctx, Enemy*){
-    applyAttackBoostBuff(character, ctx);
+void SomethingIrreplaceable::onHit(BattleContext& ctx, Enemy*){
+    Character* character = ctx.getCharacterByLightCone(*this);
+    applyAttackBoostBuff(ctx);
     character->status.CurrentHp += character->status.Atk * HpHeal;
     Status_ClampHp(&(character->status));
 };

@@ -17,7 +17,7 @@ float InPursuitOfTheWind::getBreakEffectBoost() const
     return table[rank - 1];
 }
 
-void InPursuitOfTheWind::onBattleStart(Character*, BattleContext& ctx)
+void InPursuitOfTheWind::onBattleStart(BattleContext& ctx)
 {
     BuffEntry buff = {};
     buff.sourceId = id;

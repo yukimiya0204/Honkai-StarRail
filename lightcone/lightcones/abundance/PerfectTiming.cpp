@@ -1,5 +1,7 @@
 #include "PerfectTiming.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 PerfectTiming::PerfectTiming(int rank)
 {
     id = LIGHTCONE_ID_Perfect_Timing;
@@ -24,15 +26,17 @@ float PerfectTiming::getLimit() const {
     return table[rank - 1];
 }
 
-float PerfectTiming::calcHealingBoost(Character* character) const 
+float PerfectTiming::calcHealingBoost(BattleContext& ctx) const 
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     float healingBoost = character->status.EffectRes * getHealingBoost();
     if(healingBoost > getLimit()) healingBoost = getLimit();
     return healingBoost;
 } 
 
-void PerfectTiming::onEquip(Character* character) 
+void PerfectTiming::onEquip(BattleContext& ctx) 
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry effectResBuff;
     effectResBuff.sourceId = this->id;
     effectResBuff.uniqueId = -1; 
@@ -62,7 +66,7 @@ void PerfectTiming::onEquip(Character* character)
     healingBoostBuff.isChar = true;
     healingBoostBuff.isSkill = true;
     healingBoostBuff.isDoT = false;
-    healingBoostBuff.value = calcHealingBoost(character); 
+    healingBoostBuff.value = calcHealingBoost(ctx); 
     healingBoostBuff.duration = -1; 
     healingBoostBuff.stack = -1; 
     healingBoostBuff.durationType = DURATION_TYPE_FOREVER; 

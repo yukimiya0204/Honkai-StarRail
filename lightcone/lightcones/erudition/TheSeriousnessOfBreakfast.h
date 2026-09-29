@@ -5,8 +5,8 @@
 class TheSeriousnessOfBreakfast : public LightCone {
 public:
     TheSeriousnessOfBreakfast(int rank);
-    void onEquip(Character* character) override;
-    void onWarmerKill(Character* character, BattleContext& ctx) override;
+    void onEquip(BattleContext& ctx) override;
+    void onWarmerKill(BattleContext& ctx) override;
 private:
     float getDmgBoost() const;
     float getAtkBoost() const;

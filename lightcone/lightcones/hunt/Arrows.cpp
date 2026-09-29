@@ -25,8 +25,9 @@ float Arrows::getCritRateTable() const
 }
 
 
-void Arrows::onEquip(Character* character)
+void Arrows::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
     buff.sourceId = this->id;
     buff.uniqueId = -1; 

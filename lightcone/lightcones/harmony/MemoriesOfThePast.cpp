@@ -1,5 +1,7 @@
 #include "MemoriesOfThePast.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 MemoriesOfThePast::MemoriesOfThePast(int rank)
 {
@@ -22,8 +24,9 @@ float MemoriesOfThePast::getEP() const
     return table[rank - 1];
 }
 
-void MemoriesOfThePast::onEquip(Character* character)
+void MemoriesOfThePast::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -37,16 +40,23 @@ void MemoriesOfThePast::onEquip(Character* character)
     buff.ableCount = -1;
     buff.durationType = DURATION_TYPE_FOREVER;
     character->addBuff(buff);
+
+    BuffEntry epBuff = buff;
+    epBuff.buffId = BUFFID_MEMORIES_OF_THE_PAST_EP_UP;
+    epBuff.type = BUFF_DEBUFF_MAX;
+    epBuff.value = getEP();
+    character->addBuff(epBuff);
 }
 
-void MemoriesOfThePast::onAttackEnd(Character* character, BattleContext&, std::vector<Enemy*>&)
+void MemoriesOfThePast::onWarmerAttackEnd(BattleContext& ctx , std::vector<Enemy*>&)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if (!available) return;
     available = false;
     character->gainEP(getEP());
 }
 
-void MemoriesOfThePast::onMyTurnStart(Character*, BattleContext&)
+void MemoriesOfThePast::onMyTurnStart(BattleContext&)
 {
     available = true;
 }

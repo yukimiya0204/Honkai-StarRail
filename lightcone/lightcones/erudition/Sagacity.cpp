@@ -1,5 +1,7 @@
 #include "Sagacity.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 Sagacity::Sagacity(int rank)
 {
@@ -16,15 +18,16 @@ float Sagacity::getUltAtkBoost() const
     return table[rank - 1];
 }
 
-void Sagacity::onUltimate(Character* character, BattleContext& ctx, std::vector<Enemy*>&)
+void Sagacity::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>&)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
     buff.sourceId = this->id;
     buff.uniqueId = -1; 
     buff.either = BUFF;
     buff.buffId = BUFFID_SAGACITY_ULT_ATK_BOOST; // Replace with the correct buff ID if needed
     buff.type = BUFF_ATK_UP;
-    buff.isOwnBuff = false;
+    buff.isOwnBuff = true;
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
@@ -34,5 +37,6 @@ void Sagacity::onUltimate(Character* character, BattleContext& ctx, std::vector<
     buff.durationType = DURATION_TYPE_TURN; 
     printf("[%s] 必殺技攻撃力ブーストバフが適用されました。\n", name.c_str());
 
+    character->removeBuffByBuffId(BUFFID_SAGACITY_ULT_ATK_BOOST);
     character->addBuff(buff);
 }

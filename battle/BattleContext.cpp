@@ -10,6 +10,13 @@ Character* BattleContext::getCharacterById(Unit_ID id) const {
     return nullptr;
 }
 
+Character* BattleContext::getCharacterByLightCone(const LightCone& lightCone) const {
+    for(auto* c : party) {
+        if(c->lightCone == &lightCone) return c;
+    }
+    return nullptr;
+}
+
 Character* BattleContext::getCharacterByLightConeId(Unit_ID lightConeId) const {
     for(auto* c : party) { // メンバ変数の party を使用
         if(c->lightCone->id == lightConeId) return c;

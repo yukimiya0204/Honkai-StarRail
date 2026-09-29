@@ -5,8 +5,8 @@
 class SharedFeeling : public LightCone {
 public:
     SharedFeeling(int rank);
-    void onEquip(Character* character) override;
-    void onSkill(Character* character, BattleContext& ctx, std::vector<Enemy*>& targetEnemies) override;
+    void onEquip(BattleContext& ctx) override;
+    void onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies) override;
 private:
     float getHealingBoost() const;
     float getEP() const;

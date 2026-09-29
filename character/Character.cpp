@@ -3,9 +3,9 @@
 
 
 #include "Character.h"
-#include "characters/Welt.h"
-#include "characters/Tingyun.h"
-#include "characters/Bailu.h"
+#include "characters/nihility/Welt.h"
+#include "characters/harmony/Tingyun.h"
+#include "characters/abundance/Bailu.h"
 #include "../battle/BattleLog.h"
 #include "../common/DoTCalc.h"
 #include "../loader/JsonLoader.h"
@@ -91,7 +91,7 @@ void Character::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext&
     }
 
     if(isSamePath && lightCone != nullptr){
-        lightCone->onHit(this, ctx, nullptr);
+        lightCone->onHit(ctx, nullptr);
     }
     applyBuffsByDamageTaken(*this, ctx);
     Status_ClampHp(&status);
@@ -100,13 +100,13 @@ void Character::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext&
         onDead(ctx);
         if(isSamePath) 
         {
-            lightCone->onWarmerDeath(this, ctx, ctx.getEnemyById(id, enemy_id));
+            lightCone->onWarmerDeath(ctx, ctx.getEnemyById(id, enemy_id));
         }
         for(Character* member : ctx.getParty())
         {
            if(member->isSamePath) 
            {
-                member->lightCone->onDeath(this, ctx, ctx.getEnemyById(id, enemy_id));
+                member->lightCone->onDeath(ctx, ctx.getEnemyById(id, enemy_id));
            }
         }
         applyBuffsByDeath(*this, ctx);
@@ -1182,7 +1182,7 @@ float Character::getBaseAggro(Path path) const {
 }
 
 
-void Character::equipLightCone(LightCone* lc){
+void Character::equipLightCone(LightCone* lc, BattleContext& ctx){
     if(lightCone != nullptr){
         printf("[%s]%sを外す", name.c_str(), lightCone->name.c_str());
         lightCone = nullptr;
@@ -1201,7 +1201,7 @@ void Character::equipLightCone(LightCone* lc){
         name.c_str(), lc->name.c_str());
         
     if(lc->path == path){
-        lc->onEquip(this);
+        lc->onEquip(ctx);
     } else {
         printf("[警告] %s の運命と光円錐の運命が一致しないため"
                "追加効果は発動しません\n", name.c_str());

@@ -1,5 +1,7 @@
 #include "UnderTheBlueSky.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 UnderTheBlueSky::UnderTheBlueSky(int rank)
 {
@@ -22,8 +24,9 @@ float UnderTheBlueSky::getCritRateBoost() const
     return table[rank - 1];
 }
 
-void UnderTheBlueSky::onEquip(Character* character)
+void UnderTheBlueSky::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -42,8 +45,9 @@ void UnderTheBlueSky::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void UnderTheBlueSky::onWarmerKill(Character* character, BattleContext&)
+void UnderTheBlueSky::onWarmerKill(BattleContext& ctx )
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
     buff.sourceId = id;
     buff.uniqueId = -1;

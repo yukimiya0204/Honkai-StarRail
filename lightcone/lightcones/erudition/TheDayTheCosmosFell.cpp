@@ -1,6 +1,9 @@
 #include "TheDayTheCosmosFell.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../enemy/Enemy.h"
+#include "../../../battle/BattleContext.h"
 
 TheDayTheCosmosFell::TheDayTheCosmosFell(int rank)
 {
@@ -23,16 +26,18 @@ float TheDayTheCosmosFell::getCritDmgBoost() const
     return table[rank - 1];
 }
 
-bool TheDayTheCosmosFell::hasMatchingWeakness(Character* character, Enemy* enemy) const
+bool TheDayTheCosmosFell::hasMatchingWeakness(BattleContext& ctx, Enemy* enemy) const
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     for (int index = 0; index < enemy->weakCount; ++index) {
         if (enemy->weakList[index] == character->element) return true;
     }
     return false;
 }
 
-void TheDayTheCosmosFell::onEquip(Character* character)
+void TheDayTheCosmosFell::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -48,11 +53,12 @@ void TheDayTheCosmosFell::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void TheDayTheCosmosFell::onAttackEnd(Character* character, BattleContext&, std::vector<Enemy*>& targetEnemies)
+void TheDayTheCosmosFell::onWarmerAttackEnd(BattleContext& ctx , std::vector<Enemy*>& targetEnemies)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     int matchingWeaknessCount = 0;
     for (Enemy* enemy : targetEnemies) {
-        if (hasMatchingWeakness(character, enemy)) matchingWeaknessCount++;
+        if (hasMatchingWeakness(ctx, enemy)) matchingWeaknessCount++;
     }
     if (matchingWeaknessCount < 2) return;
 

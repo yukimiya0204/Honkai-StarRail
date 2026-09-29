@@ -18,8 +18,9 @@ float Adversarial::getSpeedBoost() const
     return table[rank - 1];
 }
 
-void Adversarial::onWarmerKill(Character* character, BattleContext& ctx)
+void Adversarial::onWarmerKill(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     character->removeBuffByBuffId(BUFFID_ADVERSARIAL_SPD_UP);
 
     BuffEntry buff;

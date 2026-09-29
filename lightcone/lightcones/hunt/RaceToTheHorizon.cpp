@@ -1,5 +1,7 @@
 #include "RaceToTheHorizon.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 RaceToTheHorizon::RaceToTheHorizon(int rank)
 {
@@ -22,8 +24,9 @@ float RaceToTheHorizon::getCritDmgBoost() const
     return table[rank - 1];
 }
 
-void RaceToTheHorizon::onEquip(Character* character)
+void RaceToTheHorizon::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -39,8 +42,9 @@ void RaceToTheHorizon::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void RaceToTheHorizon::onFollowUpAttackEnd(Character* character, BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
+void RaceToTheHorizon::onFollowUpAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if(character->isBuffActive(BUFFID_RACE_TO_THE_HORIZON_CRIT_DMG_UP))
     {
         BuffEntry& buff = character->getBuff(BUFFID_RACE_TO_THE_HORIZON_CRIT_DMG_UP);

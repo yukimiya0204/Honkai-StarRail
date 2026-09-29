@@ -53,7 +53,6 @@ void DreamvilleAdventure::grantMatchingAbilityBoost(BattleContext& ctx, BuffId b
             {
                 member->addBuff(buff);
                 buff.type = BUFF_BASIC_DMG_UP;
-                member->removeBuffEffect(buff);
                 member->removeBuffByBuffId(buff.buffId);
             }
         }
@@ -63,7 +62,6 @@ void DreamvilleAdventure::grantMatchingAbilityBoost(BattleContext& ctx, BuffId b
             {
                 member->addBuff(buff);
                 buff.type = BUFF_SKILL_DMG_UP;
-                member->removeBuffEffect(buff);
                 member->removeBuffByBuffId(buff.buffId);
             }
         }
@@ -73,7 +71,6 @@ void DreamvilleAdventure::grantMatchingAbilityBoost(BattleContext& ctx, BuffId b
             {
                 member->addBuff(buff);
                 buff.type = BUFF_ULT_DMG_UP;
-                member->removeBuffEffect(buff);
                 member->removeBuffByBuffId(buff.buffId);
             }
         }
@@ -81,17 +78,17 @@ void DreamvilleAdventure::grantMatchingAbilityBoost(BattleContext& ctx, BuffId b
     }
 }
 
-void DreamvilleAdventure::onBasicAttack(Character*, BattleContext& ctx, std::vector<Enemy*>&)
+void DreamvilleAdventure::onWarmerBasicAttack(BattleContext& ctx, std::vector<Enemy*>&)
 {
     grantMatchingAbilityBoost(ctx, BUFFID_DREAMVILLE_ADVENTURE_BASIC_DMG_UP, BUFF_BASIC_DMG_UP, BASIC_DMG_UP);
 }
 
-void DreamvilleAdventure::onSkill(Character*, BattleContext& ctx, std::vector<Enemy*>&)
+void DreamvilleAdventure::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>&)
 {
     grantMatchingAbilityBoost(ctx, BUFFID_DREAMVILLE_ADVENTURE_SKILL_DMG_UP, BUFF_SKILL_DMG_UP, SKILL_DMG_UP);
 }
 
-void DreamvilleAdventure::onUltimate(Character*, BattleContext& ctx, std::vector<Enemy*>&)
+void DreamvilleAdventure::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>&)
 {
     grantMatchingAbilityBoost(ctx, BUFFID_DREAMVILLE_ADVENTURE_ULT_DMG_UP, BUFF_ULT_DMG_UP, ULT_DMG_UP);
 }

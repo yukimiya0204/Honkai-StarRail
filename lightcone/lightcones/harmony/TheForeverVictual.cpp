@@ -23,8 +23,9 @@ float TheForeverVictual::getAtk2Boost() const
     return table[rank - 1];
 }
 
-void TheForeverVictual::onEquip(Character* character)
+void TheForeverVictual::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -40,8 +41,9 @@ void TheForeverVictual::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void TheForeverVictual::onSkill(Character* character, BattleContext& ctx, std::vector<Enemy*>&)
+void TheForeverVictual::onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>&)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if (stackCount >= threshold) return;
     stackCount++;
 

@@ -1,5 +1,7 @@
 #include "ItsShowtime.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 ItsShowtime::ItsShowtime(int rank)
 {
@@ -23,8 +25,9 @@ float ItsShowtime::getDmgBoost() const
     return table[rank - 1];
 }
 
-void ItsShowtime::onBattleStart(Character* character, BattleContext&)
+void ItsShowtime::onBattleStart(BattleContext& ctx )
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if(character->status.EffectHit >= threshold)
     {
         BuffEntry buff = {};
@@ -44,8 +47,9 @@ void ItsShowtime::onBattleStart(Character* character, BattleContext&)
     }
 }
 
-void ItsShowtime::onTurnStart(Character* character, BattleContext& ctx)
+void ItsShowtime::onTurnStart(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if(character->status.EffectHit >= threshold)
     {
         if(!character->isBuffActive(BUFFID_ITS_SHOWTIME_ATK_UP))
@@ -74,8 +78,9 @@ void ItsShowtime::onTurnStart(Character* character, BattleContext& ctx)
     }
 }
 
-void ItsShowtime::onDebuffApplied(Character* character, BattleContext& ctx, Enemy* enemy)
+void ItsShowtime::onDebuffApplied(BattleContext& ctx, Enemy* enemy)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if(character->isBuffActive(BUFFID_ITS_SHOWTIME_DMG_ALL_UP))
     {
         BuffEntry buff = character->getBuff(BUFFID_ITS_SHOWTIME_DMG_ALL_UP);

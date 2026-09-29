@@ -5,9 +5,9 @@
 class MemoriesOfThePast : public LightCone {
 public:
     MemoriesOfThePast(int rank);
-    void onEquip(Character* character) override;
-    void onAttackEnd(Character* character, BattleContext& ctx, std::vector<Enemy*>& targetEnemies) override;
-    void onMyTurnStart(Character* character, BattleContext& ctx) override;
+    void onEquip(BattleContext& ctx) override;
+    void onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies) override;
+    void onMyTurnStart(BattleContext& ctx) override;
 private:
     float getBreakEffect() const;
     float getEP() const;

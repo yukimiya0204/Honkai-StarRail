@@ -5,9 +5,9 @@
 class BoundlessChoreo : public LightCone {
 public:
     BoundlessChoreo(int rank);
-    void onEquip(Character* character) override;
-    void onInspectEnemy(Character* character, BattleContext& ctx, Enemy* enemy) override;
-    void onInspectEnemyEnd(Character* character, BattleContext& ctx, Enemy* enemy) override;
+    void onEquip(BattleContext& ctx) override;
+    void onInspectEnemy(BattleContext& ctx, Enemy* enemy) override;
+    void onInspectEnemyEnd(BattleContext& ctx, Enemy* enemy) override;
 private:
     float getCritRateBoost() const;
     float getCritDmgBoost() const;

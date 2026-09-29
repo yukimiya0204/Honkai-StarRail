@@ -1,6 +1,9 @@
 #include "TheBirthOfTheSelf.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../enemy/Enemy.h"
+#include "../../../battle/BattleContext.h"
 
 TheBirthOfTheSelf::TheBirthOfTheSelf(int rank)
 {
@@ -19,8 +22,9 @@ float TheBirthOfTheSelf::getFollowDmgBoost() const
     return table[rank - 1];
 }
 
-void TheBirthOfTheSelf::onEquip(Character* character)
+void TheBirthOfTheSelf::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -36,8 +40,9 @@ void TheBirthOfTheSelf::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void TheBirthOfTheSelf::onInspectEnemy(Character* character, BattleContext&, Enemy* enemy)
+void TheBirthOfTheSelf::onWarmerInspectEnemy(BattleContext& ctx , Enemy* enemy)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if (enemy->status.CurrentHp * 2 > enemy->status.MaxHp) return;  
 
     if (!isActivated) {
@@ -46,8 +51,9 @@ void TheBirthOfTheSelf::onInspectEnemy(Character* character, BattleContext&, Ene
     }
 }
 
-void TheBirthOfTheSelf::onInspectEnemyEnd(Character* character, BattleContext&, Enemy*)
+void TheBirthOfTheSelf::onWarmerInspectEnemyEnd(BattleContext& ctx , Enemy*)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if (isActivated) {
         character->status.Follow_DMG_Boost -= getFollowDmgBoost();
         isActivated = false;

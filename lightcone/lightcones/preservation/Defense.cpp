@@ -1,6 +1,9 @@
 #include "Defense.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../battle/BattleLog.h"
+#include "../../../battle/BattleContext.h"
 
 Defense::Defense(int rank)
 {
@@ -17,8 +20,9 @@ float Defense::getHpHealRate() const
     return table[rank - 1];
 }
 
-void Defense::onEquip(Character* character)
+void Defense::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
     buff.sourceId = this->id;
     buff.uniqueId = -1; 
@@ -38,8 +42,9 @@ void Defense::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void Defense::onUltimate(Character* character, BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
+void Defense::onUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     float heal = character->status.MaxHp * getHpHealRate();
     character->heal(static_cast<int>(heal));
     //ロブに追加

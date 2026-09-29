@@ -1,5 +1,7 @@
 #include "DestinysThreadsForewoven.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 DestinysThreadsForewoven::DestinysThreadsForewoven(int rank)
 {
@@ -30,8 +32,9 @@ float DestinysThreadsForewoven::maxDmgBoost() const
     return table[rank - 1];
 }
 
-void DestinysThreadsForewoven::onEquip(Character* character)
+void DestinysThreadsForewoven::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -48,8 +51,9 @@ void DestinysThreadsForewoven::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void DestinysThreadsForewoven::onBattleStart(Character* character, BattleContext&)
+void DestinysThreadsForewoven::onBattleStart(BattleContext& ctx )
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     int stack = character->status.RealDef / threshold;
 
     BuffEntry buff = {};
@@ -68,8 +72,9 @@ void DestinysThreadsForewoven::onBattleStart(Character* character, BattleContext
     character->addBuff(buff);
 }
 
-void DestinysThreadsForewoven::onTurnStart(Character* character, BattleContext& ctx)
+void DestinysThreadsForewoven::onTurnStart(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry& buff = character->getBuff(BUFFID_DESTINYS_THREADS_FOREWOVEN_DMG_ALL_UP);
     character->removeBuffEffect(buff);
     int stack = character->status.RealDef / threshold;

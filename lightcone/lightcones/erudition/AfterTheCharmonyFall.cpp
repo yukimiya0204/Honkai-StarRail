@@ -1,5 +1,7 @@
 #include "AfterTheCharmonyFall.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 AfterTheCharmonyFall::AfterTheCharmonyFall(int rank)
 {
@@ -22,8 +24,9 @@ float AfterTheCharmonyFall::getSpdBoost() const
     return table[rank - 1];
 }
 
-void AfterTheCharmonyFall::onEquip(Character* character)
+void AfterTheCharmonyFall::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -39,8 +42,9 @@ void AfterTheCharmonyFall::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void AfterTheCharmonyFall::onUltimate(Character* character, BattleContext&, std::vector<Enemy*>&)
+void AfterTheCharmonyFall::onWarmerUltimateEnd(BattleContext& ctx , std::vector<Enemy*>&)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;

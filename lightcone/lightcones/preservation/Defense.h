@@ -5,8 +5,8 @@
 class Defense : public LightCone {
 public:
     Defense(int rank);
-    void onEquip(Character* character) override;
-    void onUltimate(Character* character, BattleContext& ctx, std::vector<Enemy*>& targetEnemies) override;
+    void onEquip(BattleContext& ctx) override;
+    void onUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies) override;
 private:
     float getHpHealRate() const;
 };

@@ -6,7 +6,7 @@ class DataBank : public LightCone {
 public:
     DataBank(int rank);
 
-    void onEquip(Character* character) override;
+    void onEquip(BattleContext& ctx) override;
 
 private:
     float getUltDmgBoost() const;

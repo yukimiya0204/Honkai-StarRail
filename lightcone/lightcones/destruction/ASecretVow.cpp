@@ -1,6 +1,9 @@
 #include "ASecretVow.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../enemy/Enemy.h"
+#include "../../../battle/BattleContext.h"
 
 ASecretVow::ASecretVow(int rank)
 : conditionalDmgApplied(false)
@@ -21,14 +24,16 @@ float ASecretVow::getDmgBoost() const
     return table[rank - 1];
 }
 
-bool ASecretVow::isTargetHpHigher(Character* character, Enemy* enemy) const
+bool ASecretVow::isTargetHpHigher(BattleContext& ctx, Enemy* enemy) const
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     return enemy->status.CurrentHp * character->status.MaxHp >=
         character->status.CurrentHp * enemy->status.MaxHp;
 }
 
-void ASecretVow::onEquip(Character* character)
+void ASecretVow::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -49,16 +54,18 @@ void ASecretVow::onEquip(Character* character)
     
 }
 
-void ASecretVow::onInspectEnemy(Character* character, BattleContext&, Enemy* enemy)
+void ASecretVow::onInspectEnemy(BattleContext& ctx , Enemy* enemy)
 {
-    if (!isTargetHpHigher(character, enemy)) return;
+    Character* character = ctx.getCharacterByLightCone(*this);
+    if (!isTargetHpHigher(ctx, enemy)) return;
 
     character->applyBuffEffect(dmgAllBuff);
     conditionalDmgApplied = true;
 }
 
-void ASecretVow::onInspectEnemyEnd(Character* character, BattleContext&, Enemy*)
+void ASecretVow::onInspectEnemyEnd(BattleContext& ctx , Enemy*)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if (conditionalDmgApplied) {
         character->removeBuffEffect(dmgAllBuff);
         conditionalDmgApplied = false;

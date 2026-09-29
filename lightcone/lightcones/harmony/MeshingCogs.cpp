@@ -1,5 +1,7 @@
 #include "MeshingCogs.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 MeshingCogs::MeshingCogs(int rank)
 {
@@ -17,21 +19,24 @@ float MeshingCogs::getEP() const
     return table[rank - 1];
 }
 
-void MeshingCogs::onAttack(Character* character, BattleContext& ctx, std::vector<Enemy*>&)
+void MeshingCogs::onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>&)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if(restoredThisTurn) return;
     character->gainEP(getEP());
     restoredThisTurn = true;
 }
 
-void MeshingCogs::onHit(Character* character, BattleContext& ctx, Enemy*)
+void MeshingCogs::onWarmerHit(BattleContext& ctx, Enemy*)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if(restoredThisTurn) return;
     character->gainEP(getEP());
     restoredThisTurn = true;
 }
 
-void MeshingCogs::onMyTurnStart(Character* character, BattleContext& ctx)
+void MeshingCogs::onMyTurnStart(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     restoredThisTurn = false;
 }

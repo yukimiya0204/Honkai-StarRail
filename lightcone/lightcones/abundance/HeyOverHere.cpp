@@ -1,5 +1,7 @@
 #include "HeyOverHere.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 HeyOverHere::HeyOverHere(int rank)
 {
@@ -21,8 +23,9 @@ float HeyOverHere::getHealingBoost() const {
 }
 
 
-void HeyOverHere::onEquip(Character* character) 
+void HeyOverHere::onEquip(BattleContext& ctx) 
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
     buff.sourceId = this->id;
     buff.uniqueId = -1; 
@@ -42,15 +45,16 @@ void HeyOverHere::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void HeyOverHere::onSkill(Character* character, BattleContext& ctx, std::vector<Enemy*>& targetEnemies) 
+void HeyOverHere::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
     buff.sourceId = this->id;
     buff.uniqueId = -1; 
     buff.either = BUFF;
     buff.buffId = BUFFID_HEY_OVER_HERE_HEALING_BOOST;
     buff.type = BUFF_HEALING_RATE_UP;
-    buff.isOwnBuff = false;
+    buff.isOwnBuff = true;
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;

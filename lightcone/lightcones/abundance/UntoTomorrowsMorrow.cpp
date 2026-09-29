@@ -23,8 +23,9 @@ float UntoTomorrowsMorrow::getDmgBoost() const
     return table[rank - 1];
 }
 
-void UntoTomorrowsMorrow::onEquip(Character* character)
+void UntoTomorrowsMorrow::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -42,8 +43,9 @@ void UntoTomorrowsMorrow::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void UntoTomorrowsMorrow::applyDmgBoost(Character* character)
+void UntoTomorrowsMorrow::applyDmgBoost(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -61,13 +63,15 @@ void UntoTomorrowsMorrow::applyDmgBoost(Character* character)
     character->addBuff(buff);
 }
 
-void UntoTomorrowsMorrow::onBattleStart(Character* character, BattleContext& ctx)
+void UntoTomorrowsMorrow::onBattleStart(BattleContext& ctx)
 {
-    applyDmgBoost(character);
+    Character* character = ctx.getCharacterByLightCone(*this);
+    applyDmgBoost(ctx);
 }
 
-void UntoTomorrowsMorrow::onTurnStart(Character* character, BattleContext& ctx)
+void UntoTomorrowsMorrow::onTurnStart(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     for(Character* c : ctx.getParty())
     {
         if(!(c->status.CurrentHp * 2 > c->status.MaxHp))
@@ -80,5 +84,5 @@ void UntoTomorrowsMorrow::onTurnStart(Character* character, BattleContext& ctx)
         }
     }
 
-    applyDmgBoost(character);
+    applyDmgBoost(ctx);
 }

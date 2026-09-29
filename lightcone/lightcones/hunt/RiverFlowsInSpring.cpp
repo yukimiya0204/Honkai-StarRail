@@ -1,5 +1,7 @@
 #include "RiverFlowsInSpring.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 RiverFlowsInSpring::RiverFlowsInSpring(int rank)
 {
@@ -22,8 +24,9 @@ float RiverFlowsInSpring::getDmgBoost() const
     return table[rank - 1];
 }
 
-void RiverFlowsInSpring::applyBuffs(Character* character, bool isTurnEnd)
+void RiverFlowsInSpring::applyBuffs(BattleContext& ctx, bool isTurnEnd)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry spdBuff = {};
     spdBuff.sourceId = id;
     spdBuff.uniqueId = -1;
@@ -46,19 +49,22 @@ void RiverFlowsInSpring::applyBuffs(Character* character, bool isTurnEnd)
     character->addBuff(dmgBuff);
 }
 
-void RiverFlowsInSpring::onBattleStart(Character* character, BattleContext&)
+void RiverFlowsInSpring::onBattleStart(BattleContext& ctx )
 {
-    applyBuffs(character, false);
+    Character* character = ctx.getCharacterByLightCone(*this);
+    applyBuffs(ctx, false);
 }
 
-void RiverFlowsInSpring::onHit(Character* character, BattleContext&, Enemy*)
+void RiverFlowsInSpring::onHit(BattleContext& ctx , Enemy*)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     character->removeBuffByBuffId(BUFFID_RIVER_FLOWS_IN_SPRING_SPD_UP);
     character->removeBuffByBuffId(BUFFID_RIVER_FLOWS_IN_SPRING_DMG_UP);
     suspended = true;
 }
 
-void RiverFlowsInSpring::onMyTurnEnd(Character* character, BattleContext&, std::vector<Enemy*>&)
+void RiverFlowsInSpring::onMyTurnEnd(BattleContext& ctx , std::vector<Enemy*>&)
 {
-    applyBuffs(character, true);
+    Character* character = ctx.getCharacterByLightCone(*this);
+    applyBuffs(ctx, true);
 }

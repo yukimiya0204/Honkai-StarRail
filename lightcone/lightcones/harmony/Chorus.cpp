@@ -17,8 +17,9 @@ float Chorus::getAttackBoost() const
     return table[rank - 1];
 }
 
-void Chorus::onBattleStart(Character* character, BattleContext& ctx)
+void Chorus::onBattleStart(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
         BuffEntry buff;
         buff.sourceId = character->id;
         buff.uniqueId = -1;

@@ -5,7 +5,7 @@
 class EyesOfThePrey : public LightCone {
 public:
     EyesOfThePrey(int rank);
-    void onEquip(Character* character) override;
+    void onEquip(BattleContext& ctx) override;
 private:
     float getEffectHitBoost() const;
     float getDotDmgBoost() const;

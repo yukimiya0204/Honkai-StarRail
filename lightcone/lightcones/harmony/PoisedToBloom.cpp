@@ -24,8 +24,9 @@ float PoisedToBloom::getCritDmgBoost() const
     return table[rank - 1];
 }
 
-void PoisedToBloom::onEquip(Character* character)
+void PoisedToBloom::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -41,8 +42,9 @@ void PoisedToBloom::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void PoisedToBloom::onBattleStart(Character* character, BattleContext& ctx)
+void PoisedToBloom::onBattleStart(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Character*> samePathMembers;
     int samePathCount = 0;

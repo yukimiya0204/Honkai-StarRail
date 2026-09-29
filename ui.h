@@ -7,6 +7,7 @@
 
 
 class BattleSimulator;
+class BattleContext;
 class Character;
 class Enemy;
 //---------------------
@@ -39,4 +40,4 @@ void drawCharacterStatus(std::vector<Character*> party,
 void drawCharacterSelect(Character* c,
                         std::vector<Enemy*> enemies, 
                         std::vector<Character*> party,
-                        BattleSimulator& sim);
+                        BattleSimulator& sim, BattleContext& ctx);

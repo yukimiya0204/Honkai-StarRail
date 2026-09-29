@@ -1,5 +1,7 @@
 #include "DataBank.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 DataBank::DataBank(int rank)
 {
@@ -16,8 +18,9 @@ float DataBank::getUltDmgBoost() const
     return table[rank - 1];
 }
 
-void DataBank::onEquip(Character* character)
+void DataBank::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
     buff.sourceId = this->id;
     buff.uniqueId = -1; 

@@ -1,5 +1,7 @@
 #include "TheSeriousnessOfBreakfast.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 TheSeriousnessOfBreakfast::TheSeriousnessOfBreakfast(int rank)
 {
@@ -22,8 +24,9 @@ float TheSeriousnessOfBreakfast::getAtkBoost() const
     return table[rank - 1];
 }
 
-void TheSeriousnessOfBreakfast::onEquip(Character* character)
+void TheSeriousnessOfBreakfast::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -39,8 +42,9 @@ void TheSeriousnessOfBreakfast::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void TheSeriousnessOfBreakfast::onWarmerKill(Character* character, BattleContext& ctx)
+void TheSeriousnessOfBreakfast::onWarmerKill(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if (stackCount >= 3) return;
     stackCount++;
 

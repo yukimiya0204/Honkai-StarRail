@@ -1,5 +1,7 @@
 #include "IndeliblePromise.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 IndeliblePromise::IndeliblePromise(int rank)
 {
@@ -22,8 +24,9 @@ float IndeliblePromise::getCritRateBoost() const
     return table[rank - 1];
 }
 
-void IndeliblePromise::onEquip(Character* character)
+void IndeliblePromise::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -42,8 +45,9 @@ void IndeliblePromise::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void IndeliblePromise::onUltimate(Character* character, BattleContext&, std::vector<Enemy*>&)
+void IndeliblePromise::onWarmerUltimate(BattleContext& ctx , std::vector<Enemy*>&)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
     buff.sourceId = id;
     buff.uniqueId = -1;

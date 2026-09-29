@@ -23,8 +23,9 @@ float JourneyForeverPeaceful::getDmgBoost() const
     return table[rank - 1];
 }
 
-void JourneyForeverPeaceful::onEquip(Character* character)
+void JourneyForeverPeaceful::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -41,8 +42,9 @@ void JourneyForeverPeaceful::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void JourneyForeverPeaceful::onTurnStart(Character* character, BattleContext& ctx)
+void JourneyForeverPeaceful::onTurnStart(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     std::vector<Character*> party = ctx.getParty();
     bool HaveShield = std::any_of(party.begin(), party.end(), [](Character* c) {
         return c->status.Shield > 0;

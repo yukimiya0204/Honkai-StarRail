@@ -1,6 +1,9 @@
 #include "EyesOfThePrey.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../enemy/Enemy.h"
+#include "../../../battle/BattleContext.h"
 
 EyesOfThePrey::EyesOfThePrey(int rank)
 {
@@ -23,8 +26,9 @@ float EyesOfThePrey::getDotDmgBoost() const
     return table[rank - 1];
 }
 
-void EyesOfThePrey::onEquip(Character* character)
+void EyesOfThePrey::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry effectHitBuff = {};
     effectHitBuff.sourceId = id;
     effectHitBuff.uniqueId = -1;

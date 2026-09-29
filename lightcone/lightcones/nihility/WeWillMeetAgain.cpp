@@ -1,8 +1,13 @@
 #include "WeWillMeetAgain.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../enemy/Enemy.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../battle/DamageCalc.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../battle/BattleLog.h"
+#include "../../../battle/BattleContext.h"
 
 WeWillMeetAgain::WeWillMeetAgain(int rank)
 {
@@ -19,8 +24,10 @@ float WeWillMeetAgain::getAdditionalDmgRate() const
     return table[rank - 1];
 }
 
-void WeWillMeetAgain::onEquip(Character* character)
-{  
+void WeWillMeetAgain::onEquip(BattleContext& ctx)
+{
+    Character* character = ctx.getCharacterByLightCone(*this);
+  
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -36,12 +43,13 @@ void WeWillMeetAgain::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void WeWillMeetAgain::applyAdditionalDmg(Character* character, BattleContext& ctx, std::vector<Enemy*>& enemies)
+void WeWillMeetAgain::applyAdditionalDmg(BattleContext& ctx, std::vector<Enemy*>& enemies)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     int index = RandomGen::getRandomInt(0, enemies.size() - 1);
     Enemy* target = enemies[index];
     float dmg_total = 0.0f;
-    std::vector<float*> statusList = std::move(elementStatus(character, target));
+    std::vector<float*> statusList = std::move(elementStatus(ctx, target));
     Damage d;
 
     if(!target->isTargetable())
@@ -107,8 +115,9 @@ void WeWillMeetAgain::applyAdditionalDmg(Character* character, BattleContext& ct
 }
     
 
-std::vector<float*> WeWillMeetAgain::elementStatus(Character* character, Enemy* enemy)
+std::vector<float*> WeWillMeetAgain::elementStatus(BattleContext& ctx, Enemy* enemy)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     std::vector<float*> statusList;
     switch(character->element)
     {
@@ -160,12 +169,14 @@ std::vector<float*> WeWillMeetAgain::elementStatus(Character* character, Enemy* 
     return statusList;
 }
 
-void WeWillMeetAgain::onBasicAttackEnd(Character* character, BattleContext& ctx, std::vector<Enemy*>& enemies)
+void WeWillMeetAgain::onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*>& enemies)
 {
-    applyAdditionalDmg(character, ctx, enemies);
+    Character* character = ctx.getCharacterByLightCone(*this);
+    applyAdditionalDmg(ctx, enemies);
 }
 
-void WeWillMeetAgain::onSkillEnd(Character* character, BattleContext& ctx, std::vector<Enemy*>& enemies)
+void WeWillMeetAgain::onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>& enemies)
 {
-    applyAdditionalDmg(character, ctx, enemies);
+    Character* character = ctx.getCharacterByLightCone(*this);
+    applyAdditionalDmg(ctx, enemies);
 }

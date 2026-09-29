@@ -5,8 +5,8 @@
 class QuidProQuo : public LightCone {
 public:
     QuidProQuo(int rank);
-    void onEquip(Character* character) override;
-    void onMyTurnStart(Character* character, BattleContext& ctx) override;
+    void onEquip(BattleContext& ctx) override;
+    void onMyTurnStart(BattleContext& ctx) override;
 private:
     float getEP() const;
 };

@@ -24,8 +24,9 @@ float WeAreWildfire::getMigrationRate() const
     return table[rank - 1];
 }
 
-void WeAreWildfire::onBattleStart(Character* character, BattleContext& ctx)
+void WeAreWildfire::onBattleStart(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     for(Character* ally : ctx.getParty()) {
         BuffEntry burnDebuff = {};
         burnDebuff.sourceId = id;

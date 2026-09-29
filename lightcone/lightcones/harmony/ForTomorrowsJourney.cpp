@@ -1,5 +1,7 @@
 #include "ForTomorrowsJourney.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 ForTomorrowsJourney::ForTomorrowsJourney(int rank)
 {
@@ -22,8 +24,9 @@ float ForTomorrowsJourney::getDmgBoost() const
     return table[rank - 1];
 }
 
-void ForTomorrowsJourney::onEquip(Character* character)
+void ForTomorrowsJourney::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -39,8 +42,9 @@ void ForTomorrowsJourney::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void ForTomorrowsJourney::onUltimate(Character* character, BattleContext&, std::vector<Enemy*>&)
+void ForTomorrowsJourney::onWarmerUltimateEnd(BattleContext& ctx , std::vector<Enemy*>&)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -54,6 +58,7 @@ void ForTomorrowsJourney::onUltimate(Character* character, BattleContext&, std::
     buff.stack = -1;
     buff.ableCount = -1;
     buff.durationType = DURATION_TYPE_TURN;
+    
     character->removeBuffByBuffId(BUFFID_FOR_TOMORROWS_JOURNEY_DMG_UP);
     character->addBuff(buff);
 }

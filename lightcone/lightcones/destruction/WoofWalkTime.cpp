@@ -1,6 +1,9 @@
 #include "WoofWalkTime.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../enemy/Enemy.h"
+#include "../../../battle/BattleContext.h"
 
 WoofWalkTime::WoofWalkTime(int rank)
 {
@@ -27,8 +30,9 @@ float WoofWalkTime::getDmgBoost() const
     return table[rank - 1];
 }
 
-void WoofWalkTime::onEquip(Character* character)
+void WoofWalkTime::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -44,32 +48,36 @@ void WoofWalkTime::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void WoofWalkTime::onInspectEnemy(Character* character, BattleContext&, Enemy* enemy)
+void WoofWalkTime::onInspectEnemy(BattleContext& ctx , Enemy* enemy)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if (!enemy->isDebuffActive(DEBUFF_BURN) && !enemy->isDebuffActive(DEBUFF_BLEED)) return;
 
     isDmgBuffActive = true;
     character->applyBuffEffect(dmgAllBuff);
 }
 
-void WoofWalkTime::onInspectEnemyEnd(Character* character, BattleContext&, Enemy*)
+void WoofWalkTime::onInspectEnemyEnd(BattleContext& ctx , Enemy*)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if (isDmgBuffActive) {
         character->removeBuffEffect(dmgAllBuff);
         isDmgBuffActive = false;
     }
 }
 
-void WoofWalkTime::onDoT(Character* character, BattleContext&, Enemy* enemy)
+void WoofWalkTime::onDoT(BattleContext& ctx , Enemy* enemy)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if (!enemy->isDebuffActive(DEBUFF_BURN) && !enemy->isDebuffActive(DEBUFF_BLEED)) return;
 
     isDmgBuffActive = true;
     character->applyBuffEffect(dmgAllBuff);
 }
 
-void WoofWalkTime::onDoTEnd(Character* character, BattleContext&, Enemy* enemy)
+void WoofWalkTime::onDoTEnd(BattleContext& ctx , Enemy* enemy)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if (isDmgBuffActive) {
         character->removeBuffEffect(dmgAllBuff);
         isDmgBuffActive = false;

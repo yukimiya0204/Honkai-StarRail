@@ -7,7 +7,7 @@ public:
     Arrows(int rank);
 
     // 戦闘開始時にCRIT率をブースト
-    void onEquip(Character* character)    override;
+    void onEquip(BattleContext& ctx)    override;
 
 private:
     float getCritRateTable() const; //重層数に応じたCRIT率ブースト値

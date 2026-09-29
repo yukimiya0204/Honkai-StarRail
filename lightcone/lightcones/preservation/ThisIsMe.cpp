@@ -1,5 +1,7 @@
 #include "ThisIsMe.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 ThisIsMe::ThisIsMe(int rank)
 {
@@ -22,8 +24,9 @@ float ThisIsMe::getMagnification() const
     return table[rank - 1];
 }
 
-float ThisIsMe::getAdditiveValue(Character* character, Unit_ID enemy_id) 
+float ThisIsMe::getAdditiveValue(BattleContext& ctx, Unit_ID enemy_id) 
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if(std::find(activatedEnemies.begin(), activatedEnemies.end(), enemy_id) != activatedEnemies.end())
     {
         return 0.0f;
@@ -33,8 +36,9 @@ float ThisIsMe::getAdditiveValue(Character* character, Unit_ID enemy_id)
 }
 
 
-void ThisIsMe::onEquip(Character* character)
+void ThisIsMe::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -57,7 +61,8 @@ void ThisIsMe::onEquip(Character* character)
     character->addBuff(buff2);
 }
 
-void ThisIsMe::onUltimateEnd(Character* character, BattleContext& ctx, std::vector<Enemy*>& enemies)
+void ThisIsMe::onWarmerUltimateEnd(BattleContext& ctx, std::vector<Enemy*>& enemies)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     activatedEnemies.clear();
 }

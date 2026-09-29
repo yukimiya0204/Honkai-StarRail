@@ -1,6 +1,9 @@
 #include "Swordplay.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../enemy/Enemy.h"
+#include "../../../battle/BattleContext.h"
 
 Swordplay::Swordplay(int rank)
 {
@@ -17,8 +20,9 @@ float Swordplay::getDmgBoost() const
     return table[rank - 1];
 }
 
-void Swordplay::onEquip(Character* character)
+void Swordplay::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -34,8 +38,9 @@ void Swordplay::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void Swordplay::onAttackEnd(Character* character, BattleContext& ctx, std::vector<Enemy*>& enemies)
+void Swordplay::onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>& enemies)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if(!isActivated)
     {
         isActivated = true;

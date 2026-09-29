@@ -1,6 +1,9 @@
 #include "ReturnToDarkness.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../enemy/Enemy.h"
+#include "../../../battle/BattleContext.h"
 
 ReturnToDarkness::ReturnToDarkness(int rank)
 {
@@ -23,8 +26,9 @@ float ReturnToDarkness::getBaseRate() const
     return table[rank - 1];
 }
 
-void ReturnToDarkness::onEquip(Character* character)
+void ReturnToDarkness::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -40,8 +44,9 @@ void ReturnToDarkness::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void ReturnToDarkness::onWarmerCriticalHit(Character* character, BattleContext& ctx, Enemy* enemy)
+void ReturnToDarkness::onWarmerCriticalHit(BattleContext& ctx, Enemy* enemy)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if(wasActivated) return;
 
     float roll = RandomGen::getRandomFloat();
@@ -52,7 +57,8 @@ void ReturnToDarkness::onWarmerCriticalHit(Character* character, BattleContext& 
     }
 }
 
-void ReturnToDarkness::onAttackEnd(Character* character, BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
+void ReturnToDarkness::onAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     wasActivated = false;
 }

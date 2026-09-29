@@ -1,6 +1,9 @@
 #include "Loop.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../enemy/Enemy.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 Loop::Loop(int rank)
     : InspectBoosted(false)
@@ -21,8 +24,9 @@ float Loop::getDamageBoost() const
     return table[rank - 1];
 }
 
-void Loop::onEquip(Character* character)
+void Loop::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -42,8 +46,9 @@ void Loop::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void Loop::onInspectEnemy(Character* character, BattleContext& ctx, Enemy* target)
+void Loop::onInspectEnemy(BattleContext& ctx, Enemy* target)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if(target == nullptr) return;
     if(target->isDebuffActive(DEBUFF_SPD_DOWN))
     {
@@ -53,8 +58,9 @@ void Loop::onInspectEnemy(Character* character, BattleContext& ctx, Enemy* targe
         
 }
 
-void Loop::onInspectEnemyEnd(Character* character, BattleContext& ctx, Enemy* target)
+void Loop::onInspectEnemyEnd(BattleContext& ctx, Enemy* target)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if(target == nullptr) return;
     if(InspectBoosted)
     {

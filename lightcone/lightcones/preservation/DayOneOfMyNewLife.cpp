@@ -24,8 +24,9 @@ float DayOneOfMyNewLife::getElementRes() const
     return table[rank - 1];
 }
 
-void DayOneOfMyNewLife::onEquip(Character* character)
+void DayOneOfMyNewLife::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -42,8 +43,9 @@ void DayOneOfMyNewLife::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void DayOneOfMyNewLife::onBattleStart(Character* character, BattleContext& ctx) 
+void DayOneOfMyNewLife::onBattleStart(BattleContext& ctx) 
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     std::vector<Character*>& party = ctx.getParty();
     
     BuffEntry buff = {};

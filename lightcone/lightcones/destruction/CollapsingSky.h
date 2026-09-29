@@ -7,7 +7,7 @@ public:
     CollapsingSky(int rank);
 
     // 通常攻撃・スキルの与ダメージをブースト
-    void onEquip(Character* character)    override;
+    void onEquip(BattleContext& ctx)    override;
 
 private:
     float getDmgBoost() const; //重層数に応じた与ダメブースト値

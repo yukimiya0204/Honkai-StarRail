@@ -30,10 +30,11 @@ float NightOnTheMilkyWay::getDmgBoost() const {
     return table[rank - 1];
 }
 
-void NightOnTheMilkyWay::onTurnStart(Character* character, BattleContext& ctx){
+void NightOnTheMilkyWay::onTurnStart(BattleContext& ctx){
+    Character* character = ctx.getCharacterByLightCone(*this);
     std::vector<Enemy*>& enemies = ctx.getEnemies();
 
-    DebugPrintBefore(character);  
+    DebugPrintBefore(ctx);  
 
     if(CurrentStacks > 0){
         character->status.AtkBoost -= getAttackBoost() * CurrentStacks;
@@ -49,12 +50,13 @@ void NightOnTheMilkyWay::onTurnStart(Character* character, BattleContext& ctx){
         if(CurrentStacks >= 5) CurrentStacks = 5;
     }
 
-    DebugPrintAfter(character);
+    DebugPrintAfter(ctx);
     
 
 }
 
-void NightOnTheMilkyWay::onWarmerBreakEff(Character* character, BattleContext& ctx, Enemy*){
+void NightOnTheMilkyWay::onWarmerBreakEff(BattleContext& ctx, Enemy*){
+    Character* character = ctx.getCharacterByLightCone(*this);
 
             printf("[onBreakEff] buff前\n");
 
@@ -75,14 +77,16 @@ void NightOnTheMilkyWay::onWarmerBreakEff(Character* character, BattleContext& c
             character->addBuff(buff);
 }
 
-void NightOnTheMilkyWay::DebugPrintBefore(Character* character){
+void NightOnTheMilkyWay::DebugPrintBefore(BattleContext& ctx){
+    Character* character = ctx.getCharacterByLightCone(*this);
      //デバック用 最終的に反映される前のステータスを表示する
     printf("[NightOnTheMilkyWay]反映前[%s]: AtkBoost: %.3f\nBasicBoost: %.3f\nSkillBoost: %.3f\nUltBoost: %.3f\n", name.c_str(), character->status.AtkBoost,
     character->status.Basic_DMG_Boost, character->status.Skill_DMG_Boost,
     character->status.Ult_DMG_Boost);
 }
 
-void NightOnTheMilkyWay::DebugPrintAfter(Character* character){
+void NightOnTheMilkyWay::DebugPrintAfter(BattleContext& ctx){
+    Character* character = ctx.getCharacterByLightCone(*this);
       //デバック用 最終的に反映されるステータスを表示する
      printf("[NightOnTheMilkyWay]反映後[%s]: AtkBoost: %.3f\nBasicBoost: %.3f\nSkillBoost: %.3f\nUltBoost: %.3f\n", name.c_str(), character->status.AtkBoost,
     character->status.Basic_DMG_Boost, character->status.Skill_DMG_Boost,

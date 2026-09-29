@@ -6,7 +6,7 @@ class MutualDemise : public LightCone {
 public:
     MutualDemise(int rank);
     
-    void onTurnStart(Character* character, BattleContext& ctx) override;
+    void onTurnStart(BattleContext& ctx) override;
 
 private:
     float getCritRate() const;

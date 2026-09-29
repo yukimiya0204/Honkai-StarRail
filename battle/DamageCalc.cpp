@@ -86,7 +86,7 @@ float Damage::BaseDmg_Additive_calc(Character* character, BattleContext& ctx, En
     if(character->lightCone->id == LIGHTCONE_ID_This_Is_Me && character->isSamePath && type == "Ult")
     {
         ThisIsMe* thisIsMe = dynamic_cast<ThisIsMe*>(character->lightCone);
-        additive += thisIsMe->getAdditiveValue(character, enemy->enemy_id);
+        additive += thisIsMe->getAdditiveValue(ctx, enemy->enemy_id);
     }
     return additive;
 }

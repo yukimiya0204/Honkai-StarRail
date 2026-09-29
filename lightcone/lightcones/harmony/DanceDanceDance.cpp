@@ -17,8 +17,9 @@ float DanceDanceDance::getAdvanceRate() const
     return table[rank - 1];
 }
 
-void DanceDanceDance::onUltimate(Character* character, BattleContext& ctx, std::vector<Enemy*>&)
+void DanceDanceDance::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>&)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     ActionPoints& actionPoints = ctx.getActionPoints();
     for (Character* member : ctx.getParty()) {
         if (member == character) continue;

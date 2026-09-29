@@ -29,7 +29,7 @@ float CarveTheMoonWeaveTheClouds::getEnergyRegenBoost() const
     return table[rank - 1];
 }
 
-void CarveTheMoonWeaveTheClouds::onMyTurnStart(Character*, BattleContext& ctx)
+void CarveTheMoonWeaveTheClouds::onMyTurnStart(BattleContext& ctx)
 {
     int effect = RandomGen::getRandomInt(Effect::EFFECT_ATK_UP, Effect::EFFECT_ENERGY_REGEN_UP);
     while (effect == previousEffect) effect = RandomGen::getRandomInt(Effect::EFFECT_ATK_UP, Effect::EFFECT_ENERGY_REGEN_UP);
@@ -68,8 +68,9 @@ void CarveTheMoonWeaveTheClouds::onMyTurnStart(Character*, BattleContext& ctx)
     }
 }
 
-void CarveTheMoonWeaveTheClouds::onWarmerDeath(Character* character, BattleContext& ctx, Enemy* enemy)
+void CarveTheMoonWeaveTheClouds::onWarmerDeath(BattleContext& ctx, Enemy* enemy)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if(previousEffect == EFFECT_ATK_UP) 
     {
         character->removeBuffByBuffId(BUFFID_CARVE_THE_MOON_ATK_UP);

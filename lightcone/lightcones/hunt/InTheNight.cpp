@@ -39,11 +39,13 @@ float InTheNight::getCritDmgBoost() const {
     return table[rank - 1];
 }
 
-void InTheNight::onEquip(Character* character){
+void InTheNight::onEquip(BattleContext& ctx){
+    Character* character = ctx.getCharacterByLightCone(*this);
     character->status.CritRate += getCritRateBoost();
 }
 
-void InTheNight::onBasicAttack(Character* character, BattleContext& ctx, std::vector<Enemy*>&){
+void InTheNight::onBasicAttack(BattleContext& ctx, std::vector<Enemy*>&){
+    Character* character = ctx.getCharacterByLightCone(*this);
     printf("[%s]バフ前通常与ダメージ %.2f\n", character->name.c_str(),character->status.Basic_DMG_Boost);
 
     if(CurrentStacks > 0){
@@ -69,7 +71,8 @@ void InTheNight::onBasicAttack(Character* character, BattleContext& ctx, std::ve
     
 }
 
-void InTheNight::onSkill(Character* character, BattleContext& ctx, std::vector<Enemy*>&) {
+void InTheNight::onSkill(BattleContext& ctx, std::vector<Enemy*>&) {
+    Character* character = ctx.getCharacterByLightCone(*this);
      printf("[%s]バフ前スキル与ダメージ %.2f", character->name.c_str(),character->status.Skill_DMG_Boost);
     if(CurrentStacks > 0){
         character->status.Basic_DMG_Boost -= basicAttackBoost * CurrentStacks;
@@ -94,7 +97,8 @@ void InTheNight::onSkill(Character* character, BattleContext& ctx, std::vector<E
 }
 
 
-void InTheNight::onUltimate(Character* character, BattleContext& ctx, std::vector<Enemy*>&) {
+void InTheNight::onUltimate(BattleContext& ctx, std::vector<Enemy*>&) {
+    Character* character = ctx.getCharacterByLightCone(*this);
     printf("[%s]バフ前会心ダメージ %.2f", character->name.c_str(),character->status.CritDmg);
     if(character->status.Spd >= 100){
        int NewStacks = (character->status.Spd - 100) / 10;
@@ -112,7 +116,8 @@ void InTheNight::onUltimate(Character* character, BattleContext& ctx, std::vecto
     
 }
 
-void InTheNight::onUltimateEnd(Character* character, BattleContext& ctx, std::vector<Enemy*>&){
+void InTheNight::onUltimateEnd(BattleContext& ctx, std::vector<Enemy*>&){
+    Character* character = ctx.getCharacterByLightCone(*this);
     if(CurrentStacks > 0){
         character->status.CritDmg -= ultCritDmgBoost * CurrentStacks;
         CurrentStacks = 0;  

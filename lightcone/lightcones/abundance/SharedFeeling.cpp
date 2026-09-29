@@ -23,8 +23,9 @@ float SharedFeeling::getEP() const
     return table[rank - 1];
 }
 
-void SharedFeeling::onEquip(Character* character)
+void SharedFeeling::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry healingBoostBuff;
     healingBoostBuff.sourceId = id;
     healingBoostBuff.uniqueId = -1;
@@ -60,7 +61,7 @@ void SharedFeeling::onEquip(Character* character)
     character->addBuff(epBuff);
 }
 
-void SharedFeeling::onSkill(Character*, BattleContext& ctx, std::vector<Enemy*>&)
+void SharedFeeling::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>&)
 {
     for (Character* member : ctx.getParty()) {
         member->gainEP(getEP());

@@ -1,5 +1,7 @@
 #include "SubscribeForMore.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 SubscribeForMore::SubscribeForMore(int rank)
 {
@@ -16,8 +18,9 @@ float SubscribeForMore::getDmgBoost() const
     return table[rank - 1];
 }
 
-void SubscribeForMore::onEquip(Character* character)
+void SubscribeForMore::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry basicBuff = {};
     basicBuff.sourceId = id;
     basicBuff.uniqueId = -1;
@@ -38,8 +41,9 @@ void SubscribeForMore::onEquip(Character* character)
     character->addBuff(skillBuff);
 }
 
-void SubscribeForMore::onTurnStart(Character* character, BattleContext& ctx)
+void SubscribeForMore::onTurnStart(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if(character->canUseUltimate() && !isActivated)
     {
         BuffEntry basicBuff = {};

@@ -1,5 +1,7 @@
 #include "Cornucopia.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 Cornucopia::Cornucopia(int rank)
 {
@@ -16,8 +18,45 @@ float Cornucopia::getHealingBoost() const
     return table[rank - 1];
 }
 
-void Cornucopia::onUltimate(Character* character, BattleContext& ctx, std::vector<Enemy*>&)
+void Cornucopia::applyHealingBoostBuff(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
+    character->status.HealingBoost += getHealingBoost();
+}
+
+void Cornucopia::removeHealingBoostBuff(BattleContext& ctx)
+{
+    Character* character = ctx.getCharacterByLightCone(*this);
+    character->status.HealingBoost -= getHealingBoost();
+}
+void Cornucopia::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
+{
+    Character* character = ctx.getCharacterByLightCone(*this);
+    applyHealingBoostBuff(ctx);
+}
+
+void Cornucopia::onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
+{
+    Character* character = ctx.getCharacterByLightCone(*this);
+    removeHealingBoostBuff(ctx);
+}
+
+void Cornucopia::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
+{
+    Character* character = ctx.getCharacterByLightCone(*this);
+    applyHealingBoostBuff(ctx);
+}
+
+void Cornucopia::onWarmerUltimateEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
+{
+    Character* character = ctx.getCharacterByLightCone(*this);
+    removeHealingBoostBuff(ctx);
+}
+
+/*
+void Cornucopia::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>&)
+{
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
     buff.sourceId = this->id;
     buff.uniqueId = -1; 
@@ -36,4 +75,7 @@ void Cornucopia::onUltimate(Character* character, BattleContext& ctx, std::vecto
 
     character->addBuff(buff);
 }
+*/
+
+
 

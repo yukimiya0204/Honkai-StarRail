@@ -1,6 +1,9 @@
 #include "GoodNightAndSleepWell.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../enemy/Enemy.h"
+#include "../../../battle/BattleContext.h"
 
 GoodNightAndSleepWell::GoodNightAndSleepWell(int rank)
 {
@@ -20,8 +23,9 @@ float GoodNightAndSleepWell::getDmgBoost() const
     return table[rank - 1];
 }
 
-void GoodNightAndSleepWell::onEquip(Character* character)
+void GoodNightAndSleepWell::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -37,34 +41,40 @@ void GoodNightAndSleepWell::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void GoodNightAndSleepWell::checkBuff(Character* character, BattleContext& ctx, Enemy* enemy)
+void GoodNightAndSleepWell::checkBuff(BattleContext& ctx, Enemy* enemy)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     buff.stack = std::min(enemy->countDebuffs(ctx), maxStack);
     buff.value = getDmgBoost() * buff.stack;
     character->applyBuffEffect(buff);
 }
 
-void GoodNightAndSleepWell::checkBuffEnd(Character* character, BattleContext& ctx, Enemy* enemy)
+void GoodNightAndSleepWell::checkBuffEnd(BattleContext& ctx, Enemy* enemy)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     character->removeBuffEffect(buff);
 }
 
-void GoodNightAndSleepWell::onInspectEnemy(Character* character, BattleContext& ctx, Enemy* enemy)
+void GoodNightAndSleepWell::onInspectEnemy(BattleContext& ctx, Enemy* enemy)
 {
-    checkBuff(character, ctx, enemy);
+    Character* character = ctx.getCharacterByLightCone(*this);
+    checkBuff(ctx, enemy);
 }
 
-void GoodNightAndSleepWell::onInspectEnemyEnd(Character* character, BattleContext& ctx, Enemy* enemy)
+void GoodNightAndSleepWell::onInspectEnemyEnd(BattleContext& ctx, Enemy* enemy)
 {
-    checkBuffEnd(character, ctx, enemy);
+    Character* character = ctx.getCharacterByLightCone(*this);
+    checkBuffEnd(ctx, enemy);
 }
 
-void GoodNightAndSleepWell::onDoT(Character* character, BattleContext& ctx, Enemy* enemy)
+void GoodNightAndSleepWell::onDoT(BattleContext& ctx, Enemy* enemy)
 {
-    checkBuff(character, ctx, enemy);
+    Character* character = ctx.getCharacterByLightCone(*this);
+    checkBuff(ctx, enemy);
 }
 
-void GoodNightAndSleepWell::onDoTEnd(Character* character, BattleContext& ctx, Enemy* enemy)
+void GoodNightAndSleepWell::onDoTEnd(BattleContext& ctx, Enemy* enemy)
 {
-    checkBuffEnd(character, ctx, enemy);
+    Character* character = ctx.getCharacterByLightCone(*this);
+    checkBuffEnd(ctx, enemy);
 }

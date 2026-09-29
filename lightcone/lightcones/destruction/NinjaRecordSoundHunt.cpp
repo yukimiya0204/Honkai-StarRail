@@ -1,5 +1,7 @@
 #include "NinjaRecordSoundHunt.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 NinjaRecordSoundHunt::NinjaRecordSoundHunt(int rank)
 {
@@ -25,8 +27,9 @@ float NinjaRecordSoundHunt::getCritDmgBoost() const
     return table[rank - 1];
 }
 
-void NinjaRecordSoundHunt::onEquip(Character* character)
+void NinjaRecordSoundHunt::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -42,18 +45,21 @@ void NinjaRecordSoundHunt::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void NinjaRecordSoundHunt::onWarmerHit(Character* character, BattleContext& ctx, Enemy*)
+void NinjaRecordSoundHunt::onWarmerHit(BattleContext& ctx, Enemy*)
 {
-    applyCritDmgBuff(character, ctx);
+    Character* character = ctx.getCharacterByLightCone(*this);
+    applyCritDmgBuff(ctx);
 }
 
-void NinjaRecordSoundHunt::onHealEnd(Character* character, Character* target, BattleContext& ctx)
+void NinjaRecordSoundHunt::onHealEnd(Character* target, BattleContext& ctx)
 {
-    applyCritDmgBuff(character, ctx);
+    Character* character = ctx.getCharacterByLightCone(*this);
+    applyCritDmgBuff(ctx);
 }
 
-void NinjaRecordSoundHunt::applyCritDmgBuff(Character* character, BattleContext& ctx)
+void NinjaRecordSoundHunt::applyCritDmgBuff(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if (!available) return;
     available = false;
 
@@ -74,7 +80,7 @@ void NinjaRecordSoundHunt::applyCritDmgBuff(Character* character, BattleContext&
     character->addBuff(buff);
 }
 
-void NinjaRecordSoundHunt::onMyTurnStart(Character*, BattleContext&)
+void NinjaRecordSoundHunt::onMyTurnStart(BattleContext&)
 {
     if (!available) {
         currentTurn++;

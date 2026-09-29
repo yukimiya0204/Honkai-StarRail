@@ -88,7 +88,7 @@ public:
     void printStatus();
     void printfBuffs();
     //光円錐装備 
-    void equipLightCone(LightCone* lc);
+    void equipLightCone(LightCone* lc, BattleContext& ctx);
     //各キャラの動きをすべてのキャラクターに適応できるようにまとめた
     float applyAdditionalByAttack(Enemy& target, BattleContext& ctx, float currentDmg);//攻撃中の付加ダメージ適応
     void applyBuffsByAttackForThis(std::vector<Enemy*>& target, Character& character, BattleContext& ctx);//すべての攻撃が終了した後のバフ適用

@@ -1,6 +1,9 @@
 #include "WhatIsReal.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h" 
+#include "../../../battle/BattleContext.h"
 #include "../../../battle/BattleLog.h"
+#include "../../../battle/BattleContext.h"
 
 WhatIsReal::WhatIsReal(int rank)
 {
@@ -28,8 +31,9 @@ float WhatIsReal::getHealValue() const
     return 800.0f;
 }
 
-void WhatIsReal::onEquip(Character* character)
+void WhatIsReal::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry breakEffectBuff;
     breakEffectBuff.sourceId = id;
     breakEffectBuff.uniqueId = -1;
@@ -67,8 +71,9 @@ void WhatIsReal::onEquip(Character* character)
 
 }
 
-void WhatIsReal::onBasicAttackEnd(Character* character, BattleContext&, std::vector<Enemy*>&)
+void WhatIsReal::onWarmerBasicAttackEnd(BattleContext& ctx , std::vector<Enemy*>&)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     character->heal(static_cast<int>(character->status.MaxHp * getHealRate() + getHealValue()));
     //ログに追加
     BattleLog::addDamage

@@ -59,7 +59,7 @@ void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCou
                 if(party[i]->path == lc->path)
                 { 
                     party[i]->isSamePath = true;
-                    party[i]->equipLightCone(lc);
+                    party[i]->equipLightCone(lc, ctx);
                 }
             }
         }
@@ -78,7 +78,7 @@ void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCou
 
     for(auto& c : party) {
         c->onBattleStart(ctx);
-        if(c->lightCone != nullptr) c->lightCone->onBattleStart(c, ctx);
+        if(c->lightCone != nullptr) c->lightCone->onBattleStart(ctx);
     }
     
 }
@@ -356,7 +356,7 @@ static int advanceUntilPlayerTurn(){
         c->onAlive(ctx);
         c->onTurnStart(ctx);
         if(!c->isSamePath) continue;          // ← ガード追加
-        c->lightCone->onTurnStart(c, ctx);
+        c->lightCone->onTurnStart(ctx);
         
         status_CalcAgain(true);//ステータス再計算
     }
@@ -374,7 +374,7 @@ static int advanceUntilPlayerTurn(){
             Character* c = (Character*)next->unit;
 
             c->onMyTurnStart(ctx);
-            if(c->isSamePath) c->lightCone->onMyTurnStart(c, ctx);
+            if(c->isSamePath) c->lightCone->onMyTurnStart(ctx);
             //バフ・デバフ
             if(!c->isAdditionalTurn){
                 c->tickDebuffs(ctx);
@@ -451,7 +451,7 @@ int doBasicAttack(int charIndex, int enemyIndex)
         member->onTurnEnd(targetEnemies, ctx, enemyIndex);
     }
     c->onMyTurnEnd(ctx);
-    if(c->isSamePath) c->lightCone->onMyTurnStart(c, ctx);
+    if(c->isSamePath) c->lightCone->onMyTurnStart(ctx);
     sim.removeDeadEnemy(ctx);
 
     // 再行動処理
@@ -516,7 +516,7 @@ int doSkill(int charIndex, int enemyIndex)
         member->onTurnEnd(targetEnemies, ctx, enemyIndex);
     }
     c->onMyTurnEnd(ctx);
-    if(c->isSamePath) c->lightCone->onMyTurnEnd(c, ctx, c->targetEnemies);
+    if(c->isSamePath) c->lightCone->onMyTurnEnd(ctx, c->targetEnemies);
 
     sim.removeDeadEnemy(ctx);
 
@@ -572,7 +572,7 @@ int doSkillToUs(int charIndex, int targetCharIndex)
     sim.ProcessCharacter(c, 'c', targetCharIndex, ctx);
 
     c->onMyTurnEnd(ctx);
-    if(c->isSamePath) c->lightCone->onMyTurnEnd(c, ctx, c->targetEnemies);
+    if(c->isSamePath) c->lightCone->onMyTurnEnd(ctx, c->targetEnemies);
     
     // 再行動処理
     for(int i = 0; i < (int)party.size(); i++){

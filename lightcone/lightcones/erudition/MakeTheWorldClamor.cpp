@@ -1,5 +1,7 @@
 #include "MakeTheWorldClamor.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 MakeTheWorldClamor::MakeTheWorldClamor(int rank)
 {
@@ -22,8 +24,9 @@ float MakeTheWorldClamor::getUltDmgBoost() const
     return table[rank - 1];
 }
 
-void MakeTheWorldClamor::onEquip(Character* character)
+void MakeTheWorldClamor::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -39,7 +42,8 @@ void MakeTheWorldClamor::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void MakeTheWorldClamor::onBattleStart(Character* character, BattleContext&)
+void MakeTheWorldClamor::onBattleStart(BattleContext& ctx )
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     character->gainEP(getEP());
 }

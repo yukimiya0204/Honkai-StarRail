@@ -1,6 +1,9 @@
 #include "BeforeTheTutorialMissionStarts.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../enemy/Enemy.h"
+#include "../../../battle/BattleContext.h"
 
 BeforeTheTutorialMissionStarts::BeforeTheTutorialMissionStarts(int rank)
 {
@@ -23,8 +26,9 @@ float BeforeTheTutorialMissionStarts::getEp() const
     return table[rank - 1];
 }
 
-void BeforeTheTutorialMissionStarts::onEquip(Character* character)
+void BeforeTheTutorialMissionStarts::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -45,8 +49,9 @@ void BeforeTheTutorialMissionStarts::onEquip(Character* character)
     character->addBuff(buffEp);
 }
 
-void BeforeTheTutorialMissionStarts::onAttackEnd(Character* character, BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
+void BeforeTheTutorialMissionStarts::onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     for (Enemy* enemy : targetEnemies)
     {
         if(enemy->isDebuffActive(DEBUFF_DEF_DOWN))

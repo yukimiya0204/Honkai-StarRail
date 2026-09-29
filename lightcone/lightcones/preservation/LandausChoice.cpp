@@ -1,5 +1,7 @@
 #include "LandausChoice.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 LandausChoice::LandausChoice(int rank)
 {
@@ -17,8 +19,9 @@ float LandausChoice::getAggroAndMigrationBoost() const
 }
 
 
-void LandausChoice::onEquip(Character* character) 
+void LandausChoice::onEquip(BattleContext& ctx) 
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry migrationBuff = {};
     migrationBuff.sourceId = id;
     migrationBuff.uniqueId = -1;

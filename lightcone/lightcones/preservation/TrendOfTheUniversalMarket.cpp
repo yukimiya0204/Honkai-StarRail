@@ -1,7 +1,11 @@
 #include "TrendOfTheUniversalMarket.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../enemy/Enemy.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../battle/DamageCalc.h"
+#include "../../../battle/BattleContext.h"
 
 TrendOfTheUniversalMarket::TrendOfTheUniversalMarket(int rank)
 {
@@ -31,8 +35,9 @@ float TrendOfTheUniversalMarket::getBaseRate() const
 }
 
 
-void TrendOfTheUniversalMarket::onEquip(Character* character)
+void TrendOfTheUniversalMarket::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -54,8 +59,9 @@ void TrendOfTheUniversalMarket::onEquip(Character* character)
     character->addBuff(buff2);
 }
 
-void TrendOfTheUniversalMarket::onHit(Character* character, BattleContext& ctx, Enemy* enemy)
+void TrendOfTheUniversalMarket::onHit(BattleContext& ctx, Enemy* enemy)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     Damage d;
     float rate = d.DebuffHitRate_calc
     (

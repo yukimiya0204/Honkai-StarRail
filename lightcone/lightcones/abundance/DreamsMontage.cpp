@@ -1,5 +1,9 @@
 #include "DreamsMontage.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
+#include "../../../enemy/Enemy.h"
+#include "../../../battle/BattleContext.h"
 
 DreamsMontage::DreamsMontage(int rank)
 {
@@ -27,8 +31,9 @@ int DreamsMontage::getAbleCount() const {
     return 2;
 }
 
-void DreamsMontage::onEquip(Character* character) 
+void DreamsMontage::onEquip(BattleContext& ctx) 
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
     buff.sourceId = this->id;
     buff.uniqueId = -1; 
@@ -48,13 +53,15 @@ void DreamsMontage::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void DreamsMontage::onMyTurnStart(Character* character, BattleContext& ctx) {
+void DreamsMontage::onMyTurnStart(BattleContext& ctx) {
+    Character* character = ctx.getCharacterByLightCone(*this);
     ableCount = getAbleCount();
 }
 
-void DreamsMontage::onInspectEnemy(Character* character, BattleContext& ctx, Enemy* enemy) {
-    if(ableCount <= 0) return;
-    
+void DreamsMontage::onWarmerInspectEnemyEnd(BattleContext& ctx, Enemy* enemy) {
+    Character* character = ctx.getCharacterByLightCone(*this);
+    if(ableCount <= 0 && enemy->isToughnessBreak()) return;
+
     character->gainEP(getEP());
     ableCount--;
 }

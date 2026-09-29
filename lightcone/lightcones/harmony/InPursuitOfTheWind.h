@@ -5,7 +5,7 @@
 class InPursuitOfTheWind : public LightCone {
 public:
     InPursuitOfTheWind(int rank);
-    void onBattleStart(Character* character, BattleContext& ctx) override;
+    void onBattleStart(BattleContext& ctx) override;
 private:
     float getBreakEffectBoost() const;
 };

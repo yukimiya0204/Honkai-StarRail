@@ -1,7 +1,11 @@
 #include "ResolutionShinesAsPearlsOfSweat.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../enemy/Enemy.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../battle/DamageCalc.h"
+#include "../../../battle/BattleContext.h"
 
 ResolutionShinesAsPearlsOfSweat::ResolutionShinesAsPearlsOfSweat(int rank)
 {
@@ -24,8 +28,9 @@ float ResolutionShinesAsPearlsOfSweat::getBaseRate() const
     return table[rank - 1];
 }
 
-void ResolutionShinesAsPearlsOfSweat::onInspectEnemy(Character* character, BattleContext& ctx, Enemy* enemy)
+void ResolutionShinesAsPearlsOfSweat::onWarmerInspectEnemy(BattleContext& ctx, Enemy* enemy)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if(!enemy->isBuffActive(BUFFID_RESOLUTION_SHINES_AS_PEARLS_OF_SWEAT_DEF_DOWN))
     {
         Damage d;

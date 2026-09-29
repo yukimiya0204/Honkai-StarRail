@@ -1,7 +1,11 @@
 #include "HolidayThermaeEscapade.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../enemy/Enemy.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../battle/DamageCalc.h"
+#include "../../../battle/BattleContext.h"
 
 HolidayThermaeEscapade::HolidayThermaeEscapade(int rank)
 {
@@ -25,8 +29,9 @@ float HolidayThermaeEscapade::getDmgTakenBoost() const
 }
 
 
-void HolidayThermaeEscapade::onEquip(Character* character)
+void HolidayThermaeEscapade::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry dmgBuff = {};
     dmgBuff.sourceId = id;
     dmgBuff.uniqueId = -1;
@@ -42,15 +47,16 @@ void HolidayThermaeEscapade::onEquip(Character* character)
     character->addBuff(dmgBuff);
 }
 
-void HolidayThermaeEscapade::applyDebuff(Character* character, BattleContext& ctx, Enemy* enemy)
+void HolidayThermaeEscapade::applyDebuff(BattleContext& ctx, Enemy* enemy)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry debuff = {};
     debuff.sourceId = id;
     debuff.uniqueId = -1;
     debuff.either = DEBUFF;
     debuff.buffId = BUFFID_HOLIDAY_THERMAE_ESCAPADE_DMG_TAKEN_UP;
     debuff.type = BUFF_ALL_DMG_TAKEN_UP;
-    debuff.isChar = false;
+    debuff.isChar = true;
     debuff.value = getDmgTakenBoost();
     debuff.duration = 2;
     debuff.stack = -1;
@@ -60,18 +66,22 @@ void HolidayThermaeEscapade::applyDebuff(Character* character, BattleContext& ct
     enemy->addBuff(debuff);
 }
 
-void HolidayThermaeEscapade::onInspectEnemy(Character* character, BattleContext& ctx, Enemy* enemy)
+void HolidayThermaeEscapade::onAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
 {
-    Damage d;
-    float rate = d.DebuffHitRate_calc
-    (
-        baseRate,
-        character->status.EffectHit, 
-        enemy->status.EffectRes,
-        0.0f
-    );
-    if(RandomGen::getRandomFloat() <= rate)
+    Character* character = ctx.getCharacterByLightCone(*this);
+    for(Enemy* enemy : targetEnemies)
     {
-        applyDebuff(character, ctx, enemy);
+        Damage d;
+        float rate = d.DebuffHitRate_calc
+        (
+            baseRate,
+            character->status.EffectHit, 
+            enemy->status.EffectRes,
+            0.0f
+        );
+        if(RandomGen::getRandomFloat() <= rate)
+        {
+            applyDebuff(ctx, enemy);
+        }
     }
 }

@@ -17,8 +17,9 @@ float Mediation::getSpdBoost() const
     return table[rank - 1];
 }
 
-void Mediation::onBattleStart(Character* character, BattleContext& ctx)
+void Mediation::onBattleStart(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     std::vector<Character*> party = ctx.getParty();
     BuffEntry buff;
     buff.sourceId = character->id;

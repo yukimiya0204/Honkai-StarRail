@@ -17,8 +17,9 @@ float PlanetaryRendezvous::getDmgBoost() const
     return table[rank - 1];
 }
 
-void PlanetaryRendezvous::onEquip(Character* character)
+void PlanetaryRendezvous::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -34,8 +35,9 @@ void PlanetaryRendezvous::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void PlanetaryRendezvous::onAttackEnd(Character* character, BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
+void PlanetaryRendezvous::onAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if(character->element == ctx.getCharacterByLightConeId(id)->element && !isActivated) 
     {
     isActivated = true;

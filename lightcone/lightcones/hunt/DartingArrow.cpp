@@ -17,8 +17,9 @@ float DartingArrow::getAttackBoost() const
     return table[rank - 1];
 }
 
-void DartingArrow::onWarmerKill(Character* character, BattleContext& ctx)
+void DartingArrow::onWarmerKill(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
     buff.sourceId = id;
     buff.uniqueId = -1;

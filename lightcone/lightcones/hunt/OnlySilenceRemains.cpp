@@ -23,8 +23,9 @@ float OnlySilenceRemains::getCritRateBoost() const
     return table[rank - 1];
 }
 
-void OnlySilenceRemains::onEquip(Character* character)
+void OnlySilenceRemains::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -40,8 +41,9 @@ void OnlySilenceRemains::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void OnlySilenceRemains::applyCritRateBuff(Character* character, BattleContext& ctx)
+void OnlySilenceRemains::applyCritRateBuff(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if(isActivated) return;
 
     isActivated = true;
@@ -60,8 +62,9 @@ void OnlySilenceRemains::applyCritRateBuff(Character* character, BattleContext& 
     character->addBuff(buff);
 }
 
-void OnlySilenceRemains::checkCritRateBuff(Character* character, BattleContext& ctx)
+void OnlySilenceRemains::checkCritRateBuff(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if (ctx.getEnemies().size() > 2) 
     {
         if(!isActivated) return;
@@ -73,17 +76,19 @@ void OnlySilenceRemains::checkCritRateBuff(Character* character, BattleContext& 
     }
     else
     {
-        applyCritRateBuff(character, ctx);
+        applyCritRateBuff(ctx);
     }
     
 }
 
-void OnlySilenceRemains::onTurnStart(Character* character, BattleContext& ctx)
+void OnlySilenceRemains::onTurnStart(BattleContext& ctx)
 {
-    checkCritRateBuff(character, ctx);
+    Character* character = ctx.getCharacterByLightCone(*this);
+    checkCritRateBuff(ctx);
 }
 
-void OnlySilenceRemains::onBattleStart(Character* character, BattleContext& ctx)
+void OnlySilenceRemains::onBattleStart(BattleContext& ctx)
 {
-    checkCritRateBuff(character, ctx);
+    Character* character = ctx.getCharacterByLightCone(*this);
+    checkCritRateBuff(ctx);
 }

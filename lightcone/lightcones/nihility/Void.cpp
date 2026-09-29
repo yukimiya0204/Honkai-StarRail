@@ -1,5 +1,7 @@
 #include "Void.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 Void::Void(int rank)
 {
@@ -16,8 +18,9 @@ float Void::getEffectHitRate() const
     return table[rank - 1];
 }
 
-void Void::onBattleStart(Character* character, BattleContext& ctx)
+void Void::onBattleStart(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
     buff.sourceId = character->id;
     buff.uniqueId = -1;

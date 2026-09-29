@@ -1,5 +1,7 @@
 #include "ShadowedByNight.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 ShadowedByNight::ShadowedByNight(int rank)
 {
@@ -22,8 +24,9 @@ float ShadowedByNight::getSpdBoost() const
     return table[rank - 1];
 }
 
-void ShadowedByNight::onEquip(Character* character)
+void ShadowedByNight::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -39,8 +42,9 @@ void ShadowedByNight::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void ShadowedByNight::grantSpdBoost(Character* character)
+void ShadowedByNight::grantSpdBoost(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -58,22 +62,25 @@ void ShadowedByNight::grantSpdBoost(Character* character)
     character->addBuff(buff);
 }
 
-void ShadowedByNight::onBattleStart(Character* character, BattleContext&)
+void ShadowedByNight::onBattleStart(BattleContext& ctx )
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if(isActivated) return;
-    grantSpdBoost(character);
+    grantSpdBoost(ctx);
     isActivated = true;
 }
 
-void ShadowedByNight::onWarmerBreakEff(Character* character, BattleContext&, Enemy*)
+void ShadowedByNight::onWarmerBreakEff(BattleContext& ctx , Enemy*)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if(isActivated) return;
-    grantSpdBoost(character);
+    grantSpdBoost(ctx);
     isActivated = true;
 }
 
-void ShadowedByNight::onMyTurnStart(Character* character, BattleContext& ctx)
+void ShadowedByNight::onMyTurnStart(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if(isActivated)
     {
         isActivated = false;

@@ -6,12 +6,12 @@ class Amber : public LightCone {
 public:
     Amber(int rank);
 
-    void onEquip(Character* character) override;
-    void onTurnStart(Character* character, BattleContext& ctx) override;
+    void onEquip(BattleContext& ctx) override;
+    void onTurnStart(BattleContext& ctx) override;
 
 private:
     float getDefBoost() const;
-    void updateLowHpBoost(Character* character);
+    void updateLowHpBoost(BattleContext& ctx);
 
     bool lowHpBoostActive;
 };

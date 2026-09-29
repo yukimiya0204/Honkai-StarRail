@@ -1,5 +1,7 @@
 #include "Passkey.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 Passkey::Passkey(int rank)
 {
@@ -16,8 +18,9 @@ float Passkey::getEP() const
     return table[rank - 1];
 }
 
-void Passkey::onEquip(Character* character)
+void Passkey::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
     buff.sourceId = this->id;
     buff.uniqueId = -1; 
@@ -37,8 +40,15 @@ void Passkey::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void Passkey::onSkillEnd(Character* character, BattleContext&, std::vector<Enemy*>&)
+void Passkey::onWarmerSkillEnd(BattleContext& ctx , std::vector<Enemy*>&)
 {
-    character->gainEP(getEP());
+    Character* character = ctx.getCharacterByLightCone(*this);
+    if(wasActivated) character->gainEP(getEP());
+}
+
+void Passkey::onMyTurnStart(BattleContext& ctx)
+{
+    Character* character = ctx.getCharacterByLightCone(*this);
+    wasActivated = false;
 }
 

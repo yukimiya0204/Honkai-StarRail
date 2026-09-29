@@ -16,6 +16,7 @@ public:
 
     // 既存のメソッド
     Character* getCharacterById(Unit_ID id) const;
+    Character* getCharacterByLightCone(const LightCone& lightCone) const;
     Character* getCharacterByLightConeId(Unit_ID lightConeId) const;
     Enemy* getEnemyById(Unit_ID id, Unit_ID enemy_id) const;
     Status* getCharStatusById(Unit_ID id) const;

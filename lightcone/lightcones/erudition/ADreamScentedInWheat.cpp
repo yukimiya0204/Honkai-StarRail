@@ -1,5 +1,7 @@
 #include "ADreamScentedInWheat.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 ADreamScentedInWheat::ADreamScentedInWheat(int rank)
 {
@@ -22,8 +24,9 @@ float ADreamScentedInWheat::getUltAndFollowUpBoost() const
     return table[rank - 1];
 }
 
-void ADreamScentedInWheat::onEquip(Character* character)
+void ADreamScentedInWheat::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry critBuff = {};
     critBuff.sourceId = id;
     critBuff.uniqueId = -1;

@@ -5,11 +5,11 @@
 class PerfectTiming : public LightCone {
 public:
     PerfectTiming(int rank);
-    void onEquip(Character* character) override;
+    void onEquip(BattleContext& ctx) override;
 private:
     float getEffectRes() const;
     float getHealingBoost() const;
     float getLimit() const;
 
-    float calcHealingBoost(Character* character) const;
+    float calcHealingBoost(BattleContext& ctx) const;
 };

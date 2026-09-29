@@ -5,12 +5,12 @@
 class ASecretVow : public LightCone {
 public:
     ASecretVow(int rank);
-    void onEquip(Character* character) override;
-    void onInspectEnemy(Character* character, BattleContext& ctx, Enemy* enemy) override;
-    void onInspectEnemyEnd(Character* character, BattleContext& ctx, Enemy* enemy) override;
+    void onEquip(BattleContext& ctx) override;
+    void onInspectEnemy(BattleContext& ctx, Enemy* enemy) override;
+    void onInspectEnemyEnd(BattleContext& ctx, Enemy* enemy) override;
 private:
     float getDmgBoost() const;
-    bool isTargetHpHigher(Character* character, Enemy* enemy) const;
+    bool isTargetHpHigher(BattleContext& ctx, Enemy* enemy) const;
     BuffEntry dmgAllBuff;
     bool conditionalDmgApplied;
 };

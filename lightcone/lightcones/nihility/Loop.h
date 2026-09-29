@@ -5,9 +5,9 @@
 class Loop : public LightCone {
 public:
     Loop(int rank);
-    void onEquip(Character* character) override;
-    void onInspectEnemy(Character* character, BattleContext& ctx, Enemy* target) override;
-    void onInspectEnemyEnd(Character* character, BattleContext& ctx, Enemy* target) override;
+    void onEquip(BattleContext& ctx) override;
+    void onInspectEnemy(BattleContext& ctx, Enemy* target) override;
+    void onInspectEnemyEnd(BattleContext& ctx, Enemy* target) override;
 private:
     bool InspectBoosted;
     float getDamageBoost() const;

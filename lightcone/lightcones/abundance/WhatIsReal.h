@@ -5,8 +5,8 @@
 class WhatIsReal : public LightCone {
 public:
     WhatIsReal(int rank);
-    void onEquip(Character* character) override;
-    void onBasicAttackEnd(Character* character, BattleContext& ctx, std::vector<Enemy*>& targetEnemies) override;
+    void onEquip(BattleContext& ctx) override;
+    void onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies) override;
 private:
     float getBreakEffect() const;
     float getHealRate() const;

@@ -1,5 +1,7 @@
 #include "GeniusesRepose.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 GeniusesRepose::GeniusesRepose(int rank)
 {
@@ -22,8 +24,9 @@ float GeniusesRepose::getCritDmgBoost() const
     return table[rank - 1];
 }
 
-void GeniusesRepose::onEquip(Character* character)
+void GeniusesRepose::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -39,8 +42,9 @@ void GeniusesRepose::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void GeniusesRepose::onWarmerKill(Character* character, BattleContext& ctx)
+void GeniusesRepose::onWarmerKill(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;

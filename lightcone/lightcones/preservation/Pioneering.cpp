@@ -1,6 +1,9 @@
 #include "Pioneering.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../battle/BattleLog.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 Pioneering::Pioneering(int rank)
 {
@@ -17,8 +20,9 @@ float Pioneering::getHpHealRate() const
     return table[rank - 1];
 }
 
-void Pioneering::onEquip(Character* character)
+void Pioneering::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
     buff.sourceId = this->id;
     buff.uniqueId = -1; 
@@ -38,8 +42,9 @@ void Pioneering::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void Pioneering::onWarmerBreakEff(Character* character, BattleContext& ctx, Enemy* enemy)
+void Pioneering::onWarmerBreakEff(BattleContext& ctx, Enemy* enemy)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     float heal = character->status.MaxHp * getHpHealRate();
     character->heal(static_cast<int>(heal));
     BattleLog::addDamage

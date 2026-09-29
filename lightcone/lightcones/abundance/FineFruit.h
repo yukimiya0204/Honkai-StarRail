@@ -5,7 +5,7 @@
 class FineFruit : public LightCone {
 public:
     FineFruit(int rank);
-    void onBattleStart(Character* character, BattleContext& ctx) override;
+    void onBattleStart(BattleContext& ctx) override;
 private:
     float getEP() const;
 };

@@ -5,9 +5,9 @@
 class DestinysThreadsForewoven : public LightCone {
 public:
     DestinysThreadsForewoven(int rank);
-    void onEquip(Character* character) override;
-    void onBattleStart(Character* character, BattleContext& ctx) override;
-    void onTurnStart(Character* character, BattleContext& ctx) override;
+    void onEquip(BattleContext& ctx) override;
+    void onBattleStart(BattleContext& ctx) override;
+    void onTurnStart(BattleContext& ctx) override;
 private:
     float getEffectRes() const;
     float getDmgBoost() const;

@@ -1,5 +1,7 @@
 #include "TheMolesWelcomeYou.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 TheMolesWelcomeYou::TheMolesWelcomeYou(int rank)
 {
@@ -16,8 +18,9 @@ float TheMolesWelcomeYou::getAtkBoost() const
     return table[rank - 1];
 }
 
-void TheMolesWelcomeYou::addAttackBoost(Character* character, bool& activated)
+void TheMolesWelcomeYou::addAttackBoost(BattleContext& ctx, bool& activated)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if (activated) return;
     activated = true;
 
@@ -49,17 +52,20 @@ void TheMolesWelcomeYou::addAttackBoost(Character* character, bool& activated)
     }
 }
 
-void TheMolesWelcomeYou::onBasicAttackEnd(Character* character, BattleContext&, std::vector<Enemy*>&)
+void TheMolesWelcomeYou::onWarmerBasicAttackEnd(BattleContext& ctx , std::vector<Enemy*>&)
 {
-    addAttackBoost(character, basicActivated);
+    Character* character = ctx.getCharacterByLightCone(*this);
+    addAttackBoost(ctx, basicActivated);
 }
 
-void TheMolesWelcomeYou::onSkillEnd(Character* character, BattleContext&, std::vector<Enemy*>&)
+void TheMolesWelcomeYou::onWarmerSkillEnd(BattleContext& ctx , std::vector<Enemy*>&)
 {
-    addAttackBoost(character, skillActivated);
+    Character* character = ctx.getCharacterByLightCone(*this);
+    addAttackBoost(ctx, skillActivated);
 }
 
-void TheMolesWelcomeYou::onUltimateEnd(Character* character, BattleContext&, std::vector<Enemy*>&)
+void TheMolesWelcomeYou::onWarmerUltimateEnd(BattleContext& ctx , std::vector<Enemy*>&)
 {
-    addAttackBoost(character, ultimateActivated);
+    Character* character = ctx.getCharacterByLightCone(*this);
+    addAttackBoost(ctx, ultimateActivated);
 }

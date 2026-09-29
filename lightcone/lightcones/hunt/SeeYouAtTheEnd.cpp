@@ -1,5 +1,7 @@
 #include "SeeYouAtTheEnd.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 SeeYouAtTheEnd::SeeYouAtTheEnd(int rank)
 {
@@ -22,8 +24,9 @@ float SeeYouAtTheEnd::getDmgBoost() const
     return table[rank - 1];
 }
 
-void SeeYouAtTheEnd::onEquip(Character* character)
+void SeeYouAtTheEnd::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry critBuff = {};
     critBuff.sourceId = id;
     critBuff.uniqueId = -1;

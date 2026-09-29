@@ -1,9 +1,14 @@
 #include "HiddenShadow.h"
+#include "../../../battle/BattleContext.h"
 
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../enemy/Enemy.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../battle/DamageCalc.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../battle/BattleLog.h"
+#include "../../../battle/BattleContext.h"
 
 HiddenShadow::HiddenShadow(int rank)
     : nextBasicBoosted(false)
@@ -21,8 +26,9 @@ float HiddenShadow::getBasicAttackBoost() const
     return table[rank - 1];
 }
 
-void HiddenShadow::onSkill(Character* character, BattleContext& ctx, std::vector<Enemy*>&)
+void HiddenShadow::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>&)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     nextBasicBoosted = true;
     BuffEntry buff;
     buff.sourceId = character->id;
@@ -45,8 +51,9 @@ void HiddenShadow::onSkill(Character* character, BattleContext& ctx, std::vector
 
 
 
-void HiddenShadow::onBasicAttackEnd(Character* character, BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
+void HiddenShadow::onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     if(!nextBasicBoosted) return;
 
     float dmg_total = 0.0f;

@@ -1,5 +1,7 @@
 #include "CollapsingSky.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 CollapsingSky::CollapsingSky(int rank)
 {
@@ -16,8 +18,9 @@ float CollapsingSky::getDmgBoost() const
     return table[rank - 1];
 }
 
-void CollapsingSky::onEquip(Character* character)
+void CollapsingSky::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry basicBuff;
     basicBuff.sourceId = this->id;
     basicBuff.uniqueId = -1; 

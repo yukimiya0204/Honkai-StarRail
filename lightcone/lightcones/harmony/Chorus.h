@@ -6,7 +6,7 @@ class Chorus : public LightCone {
 public:
     Chorus(int rank);
 
-    void onBattleStart(Character* character, BattleContext& ctx) override;
+    void onBattleStart(BattleContext& ctx) override;
 
 private:
     float getAttackBoost() const;

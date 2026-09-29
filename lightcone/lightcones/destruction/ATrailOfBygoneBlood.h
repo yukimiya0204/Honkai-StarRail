@@ -5,7 +5,7 @@
 class ATrailOfBygoneBlood : public LightCone {
 public:
     ATrailOfBygoneBlood(int rank);
-    void onEquip(Character* character) override;
+    void onEquip(BattleContext& ctx) override;
 private:
     float getCritRateBoost() const;
     float getSkillAndUltDmgBoost() const;

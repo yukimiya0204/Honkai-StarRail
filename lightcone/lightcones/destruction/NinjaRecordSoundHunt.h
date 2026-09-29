@@ -6,12 +6,12 @@ class NinjaRecordSoundHunt : public LightCone {
 public:
     NinjaRecordSoundHunt(int rank);
 
-    void onEquip(Character* character) override;
-    void onWarmerHit(Character* character, BattleContext& ctx, Enemy* enemy) override;
-    void onHealEnd(Character* character, Character* target, BattleContext& ctx) override;
-    void onMyTurnStart(Character* character, BattleContext& ctx) override;
+    void onEquip(BattleContext& ctx) override;
+    void onWarmerHit(BattleContext& ctx, Enemy* enemy) override;
+    void onHealEnd(Character* target, BattleContext& ctx) override;
+    void onMyTurnStart(BattleContext& ctx) override;
 private:
-    void applyCritDmgBuff(Character* character, BattleContext& ctx);
+    void applyCritDmgBuff(BattleContext& ctx);
     float getHpRate() const;
     float getCritDmgBoost() const;
     bool available = true;

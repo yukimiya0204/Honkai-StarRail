@@ -5,9 +5,9 @@
 class ItsShowtime : public LightCone {
 public:
     ItsShowtime(int rank);
-    void onBattleStart(Character* character, BattleContext& ctx) override;
-    void onTurnStart(Character* character, BattleContext& ctx) override;
-    void onDebuffApplied(Character* character, BattleContext& ctx, Enemy* enemy) override;
+    void onBattleStart(BattleContext& ctx) override;
+    void onTurnStart(BattleContext& ctx) override;
+    void onDebuffApplied(BattleContext& ctx, Enemy* enemy) override;
 private:
     float getAtkBoost() const;
     float getDmgBoost() const;

@@ -17,8 +17,9 @@ float FineFruit::getEP() const
     return table[rank - 1];
 }
 
-void FineFruit::onBattleStart(Character* character, BattleContext& ctx)
+void FineFruit::onBattleStart(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     for(Character* member : ctx.getParty())
     {
         member->gainEP(getEP());

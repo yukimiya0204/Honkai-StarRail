@@ -1,5 +1,7 @@
 #include "ShatteredHome.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 ShatteredHome::ShatteredHome(int rank)
 {
@@ -19,8 +21,9 @@ float ShatteredHome::getDmgBoost() const
     return table[rank - 1];
 }
 
-void ShatteredHome::onEquip(Character* character)
+void ShatteredHome::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
     buff.sourceId = this->id;
     buff.uniqueId = -1; 
@@ -40,12 +43,14 @@ void ShatteredHome::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void ShatteredHome::onAttack(Character* character, BattleContext& ctx, std::vector<Enemy*>&)
+void ShatteredHome::onAttack(BattleContext& ctx, std::vector<Enemy*>&)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     character->applyBuffEffect(buff);
 }
 
-void ShatteredHome::onAttackEnd(Character* character, BattleContext& ctx, std::vector<Enemy*>&)
+void ShatteredHome::onAttackEnd(BattleContext& ctx, std::vector<Enemy*>&)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     character->removeBuffEffect(buff);
 }

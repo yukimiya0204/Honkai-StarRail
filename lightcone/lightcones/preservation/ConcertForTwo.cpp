@@ -25,8 +25,9 @@ float ConcertForTwo::getDmgBoost() const
 
 
 
-void ConcertForTwo::onEquip(Character* character)
+void ConcertForTwo::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
     buff.sourceId = id;
     buff.uniqueId = -1;
@@ -43,8 +44,9 @@ void ConcertForTwo::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void ConcertForTwo::onTurnStart(Character* character, BattleContext& ctx) 
+void ConcertForTwo::onTurnStart(BattleContext& ctx) 
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     std::vector<Character*>& party = ctx.getParty();
     count = 0;
     

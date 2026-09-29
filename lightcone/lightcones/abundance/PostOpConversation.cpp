@@ -1,5 +1,7 @@
 #include "PostOpConversation.h"
+#include "../../../battle/BattleContext.h"
 #include "../../../character/Character.h"
+#include "../../../battle/BattleContext.h"
 
 PostOpConversation::PostOpConversation(int rank)
 {
@@ -20,8 +22,9 @@ float PostOpConversation::getHealingBoost() const {
     return table[rank - 1];
 }
 
-void PostOpConversation::onEquip(Character* character)
+void PostOpConversation::onEquip(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
     buff.sourceId = this->id;
     buff.uniqueId = -1;
@@ -41,12 +44,14 @@ void PostOpConversation::onEquip(Character* character)
     character->addBuff(buff);
 }
 
-void PostOpConversation::onUltimate(Character* character, BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
+void PostOpConversation::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     character->status.HealingBoost += getHealingBoost();
 }
 
-void PostOpConversation::onUltimateEnd(Character* character, BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
+void PostOpConversation::onWarmerUltimateEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     character->status.HealingBoost -= getHealingBoost();
 }
