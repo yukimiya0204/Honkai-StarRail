@@ -225,6 +225,7 @@ float Yanqing::applyGift(float currentDmg, Enemy& target, BattleContext& ctx)
 
 float Yanqing::applyGiftFollowUpAttack(float currentDmg, Enemy& target, BattleContext& ctx)
 {
+    Damage d;
     std::vector<Character*>& party = ctx.getParty();
     // 乱数生成の初期化
     float roll = RandomGen::getRandomFloat();
@@ -239,11 +240,8 @@ float Yanqing::applyGiftFollowUpAttack(float currentDmg, Enemy& target, BattleCo
 
     //遺物の処理
     //光円錐の処理
-    if(isSamePath)
-    {
-        lightCone->onInspectEnemy(ctx, &target);
-        lightCone->onFollowUpAttack(ctx, targetEnemies);
-    }
+    lightCone->onFirstFollowUpAttackLightCone(ctx, targetEnemies, select);
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     //キャラの処理
     for(int i = 0; i < party.size(); ++i)
     {
@@ -254,24 +252,11 @@ float Yanqing::applyGiftFollowUpAttack(float currentDmg, Enemy& target, BattleCo
         }
     }
 
-    Damage d;
+
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total + currentDmg)),
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg), false,
-            "CtoE",
-            "followup_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "followup_total" );
 
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "followup_total", ctx);
@@ -315,20 +300,9 @@ float Yanqing::applyGiftFollowUpAttack(float currentDmg, Enemy& target, BattleCo
             dmg_total += dmg;
 
 
-            BattleLog::addDamage
-            (
-                status.MaxHp, status.CurrentHp,
-                status.MaxToughness, status.Toughness,
-                status.MaxEP, status.CurrentEP,
-                status.MaxShield, status.Shield,
-                target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total + currentDmg)),
-                target.status.MaxToughness, target.status.Toughness,
-                target.status.MaxEP, target.status.CurrentEP,
-                target.status.MaxShield, target.status.Shield,
-                this->name, target.name, static_cast<int>(dmg), isCrit,
-                "CtoE",
-                "followup_total"
-            );
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "followup_total" );
+
+            lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
         }
 
         //靭性削り
@@ -342,11 +316,8 @@ float Yanqing::applyGiftFollowUpAttack(float currentDmg, Enemy& target, BattleCo
     //遺物の処理
 
     //光円錐の処理
-    if(isSamePath)
-    {
-        lightCone->onInspectEnemyEnd(ctx, &target);
-        lightCone->onFollowUpAttackEnd(ctx, targetEnemies);
-    }
+    lightCone->onLastFollowUpAttackLightCone(ctx, targetEnemies, select);
+    lightCone->onLastInspectEnemyLightCone(ctx, &target);
     //キャラの処理
     for(int i = 0; i < party.size(); ++i)
     {
@@ -406,20 +377,7 @@ void Yanqing::applyAdditional1(Enemy& target, BattleContext& ctx)
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg), false,
-            "CtoE",
-            "followup_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "followup_total" );
 
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg), this, "additiona;_total", ctx);
@@ -453,20 +411,7 @@ void Yanqing::applyAdditional1(Enemy& target, BattleContext& ctx)
         
 
 
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg), isCrit,
-            "CtoE",
-            "followup_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "followup_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg), this, "additional_total", ctx);
     
@@ -523,6 +468,8 @@ Yanqing::~Yanqing()
 
 void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
+    Damage d;
+    printf("[%s] 通常攻撃\n", name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
@@ -535,6 +482,7 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
     //光円錐の処理
     lightCone->onFirstBasicLightCone(ctx, targetEnemies, select);
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     //キャラの処理
 
     for(int i = 0; i < party.size(); ++i)
@@ -549,27 +497,11 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //EPの追加
     gainEP(20.0f);
 
-    Damage d;
-    printf("[%s] 通常攻撃\n", name.c_str());
 
-    
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, target.status.CurrentHp,
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), false,
-            "CtoE",
-            "basic_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
 
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
@@ -612,24 +544,9 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
             dmg_total += dmg;
 
-            BattleLog::addDamage
-            (
-                status.MaxHp, status.CurrentHp,
-                status.MaxToughness, status.Toughness,
-                status.MaxEP, status.CurrentEP,
-                status.MaxShield, status.Shield,
-                target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
-                target.status.MaxToughness, target.status.Toughness,
-                target.status.MaxEP, target.status.CurrentEP,
-                target.status.MaxShield, target.status.Shield,
-                this->name, target.name, static_cast<int>(dmg), isCrit,
-                "CtoE",
-                "basic"
-            );
-            if(isSamePath && isCrit)
-            {
-                lightCone->onWarmerCriticalHit(ctx, &target);
-            }
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
+            
+            lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
         }
         //靭性削り 
         if(!target.isToughnessBreak())
@@ -637,20 +554,7 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             target.reduceToughness(ctx, 10.0f, ELEMENT_ICE, id);
         }
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), false,
-            "CtoE",
-            "basic_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
 
         //追撃攻撃の処理
         dmg_total += applyGiftFollowUpAttack(dmg_total, target, ctx);
@@ -662,6 +566,7 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     //光円錐の処理
     lightCone->onLastBasicLightCone(ctx, targetEnemies, select);
+    lightCone->onLastInspectEnemyLightCone(ctx, &target);
     //キャラの処理
 
     for(int i = 0; i < party.size(); ++i)
@@ -687,6 +592,8 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
 void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
 {
+    Damage d;
+    printf("[%s] 戦闘スキル\n", name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
@@ -699,6 +606,7 @@ void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
     //光円錐の処理
     lightCone->onFirstSkillLightCone(ctx, targetEnemies, select);
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     //キャラの処理
     for(int i = 0; i < party.size(); ++i)
     {
@@ -712,27 +620,13 @@ void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
     //EPの追加　変更
     gainEP(30.0f);
 
-    Damage d;
-    printf("[%s] 戦闘スキル\n", name.c_str());
+    
 
     
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, target.status.CurrentHp,
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), false,
-            "CtoE",
-            "basic_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
 
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
@@ -776,24 +670,9 @@ void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
 
             dmg_total += dmg;
 
-            BattleLog::addDamage
-            (
-                status.MaxHp, status.CurrentHp,
-                status.MaxToughness, status.Toughness,
-                status.MaxEP, status.CurrentEP,
-                status.MaxShield, status.Shield,
-                target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
-                target.status.MaxToughness, target.status.Toughness,
-                target.status.MaxEP, target.status.CurrentEP,
-                target.status.MaxShield, target.status.Shield,
-                this->name, target.name, static_cast<int>(dmg), isCrit,
-                "CtoE",
-                "basic"
-            );
-            if(isSamePath && isCrit)
-            {
-                lightCone->onWarmerCriticalHit(ctx, &target);
-            }
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
+            
+            lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
         }
         //靭性削り
         if(!target.isToughnessBreak())
@@ -801,20 +680,7 @@ void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
             target.reduceToughness(ctx, 20.0f, ELEMENT_ICE, id); //変更
         }
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), false,
-            "CtoE",
-            "basic_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
 
         //追撃攻撃の処理
         dmg_total += applyGiftFollowUpAttack(dmg_total, target, ctx);
@@ -826,6 +692,7 @@ void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
 
     //光円錐の処理
     lightCone->onLastSkillLightCone(ctx, targetEnemies, select);
+    lightCone->onLastInspectEnemyLightCone(ctx, &target);
     //キャラの処理
     for(int i = 0; i < party.size(); ++i)
     {
@@ -853,6 +720,8 @@ void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
 
 void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
 {
+    Damage d;
+    printf("[%s] 奥義：\n", name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
@@ -863,6 +732,7 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
     //光円錐の処理
     lightCone->onFirstUltimateLightCone(ctx, targetEnemies, select);
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     //キャラの処理
     for(int i = 0; i < party.size(); ++i)
     {
@@ -878,27 +748,11 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
     consumeEP();
     gainEP(5.0f);
 
-    Damage d;
-    printf("[%s] 奥義：\n", name.c_str());
-
 
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, target.status.CurrentHp,
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), false,
-            "CtoE",
-            "ult_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "ult_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "ult_total", ctx);
     }
@@ -940,24 +794,8 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
         }
 
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)), 
-            target.status.MaxToughness, target.status.Toughness, 
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), isCrit,
-            "CtoE",
-            "ult_total"
-        );
-        if(isSamePath && isCrit)
-        {
-            lightCone->onWarmerCriticalHit(ctx, &target);
-        }
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "ult_total" );
+        lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
 
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "ult_total", ctx);
@@ -966,6 +804,7 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
 
     //光円錐の処理
     lightCone->onLastUltimateLightCone(ctx, targetEnemies, select);
+    lightCone->onLastInspectEnemyLightCone(ctx, &target);
     //キャラの処理
 
     for(int i = 0; i < party.size(); ++i)

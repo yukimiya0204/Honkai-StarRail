@@ -255,6 +255,8 @@ Seele::~Seele()
 
 void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
+    Damage d;
+    printf("[%s] 通常攻撃\n", name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
@@ -268,6 +270,7 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     
     //光円錐の処理
     lightCone->onFirstBasicLightCone(ctx, targetEnemies, select);
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     //キャラの処理
 
     for(int i = 0; i < party.size(); ++i)
@@ -287,27 +290,11 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //EPの回復
     gainEP(20.0f);
 
-    Damage d;
-    printf("[%s] 通常攻撃\n", name.c_str());
-
     
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, target.status.CurrentHp,
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), isCrit,
-            "CtoE",
-            "basic_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "basic_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
     }
@@ -348,24 +335,9 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
             dmg_total += dmg;
 
-            BattleLog::addDamage
-            (
-                status.MaxHp, status.CurrentHp,
-                status.MaxToughness, status.Toughness,
-                status.MaxEP, status.CurrentEP,
-                status.MaxShield, status.Shield,
-                target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
-                target.status.MaxToughness, target.status.Toughness,
-                target.status.MaxEP, target.status.CurrentEP,
-                target.status.MaxShield, target.status.Shield,
-                this->name, target.name, static_cast<int>(dmg), isCrit,
-                "CtoE",
-                "basic"
-            );
-            if(isSamePath && isCrit)
-            {
-                lightCone->onWarmerCriticalHit(ctx, &target);
-            }
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
+
+            lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
         }
         //靭性削り
         if(!target.isToughnessBreak())
@@ -373,20 +345,7 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             target.reduceToughness(ctx, 10.0f, ELEMENT_QUANTUM, id);
         }
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), false,
-            "CtoE",
-            "basic_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
         
@@ -395,6 +354,7 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     //光円錐の処理
     lightCone->onLastBasicLightCone(ctx, targetEnemies, select);
+    lightCone->onLastInspectEnemyLightCone(ctx, &target);
     //キャラの処理
 
     for(int i = 0; i < party.size(); ++i)
@@ -437,6 +397,8 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
 void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
 {
+    Damage d;
+    printf("[%s] スキル:\n", name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
@@ -449,6 +411,7 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
     //光円錐の処理
     lightCone->onFirstSkillLightCone(ctx, targetEnemies, select);
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     //キャラの処理
 
     for(int i = 0; i < party.size(); ++i)
@@ -464,30 +427,15 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
         canFollowUp =false; //追加攻撃フラグリセット      
     }
     addSpeedBoostBySkill();
+    
     //EPの追加
     gainEP(30.0f);
-
-    Damage d;
-    printf("[%s] スキル:\n", name.c_str());
     
 
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, target.status.CurrentHp,
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), false,
-            "CtoE",
-            "skill_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "skill_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
     }
@@ -529,24 +477,8 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
             );
             dmg_total += dmg;   
             //ログに記録
-            BattleLog::addDamage
-            (
-                status.MaxHp, status.CurrentHp,
-                status.MaxToughness, status.Toughness,
-                status.MaxEP, status.CurrentEP,
-                status.MaxShield, status.Shield,
-                target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
-                target.status.MaxToughness, target.status.Toughness,
-                target.status.MaxEP, target.status.CurrentEP,
-                target.status.MaxShield, target.status.Shield,
-                this->name, target.name, static_cast<int>(dmg), isCrit,
-                "CtoE",
-                "skill"
-            );
-            if(isSamePath && isCrit)
-            {
-                lightCone->onWarmerCriticalHit(ctx, &target);
-            }
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
+            lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
         }
 
         //靭性削り
@@ -555,20 +487,7 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
             target.reduceToughness(ctx, 20.0f, ELEMENT_QUANTUM, id);
         }
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), false,
-            "CtoE",
-            "skill_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "skill_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
     }
@@ -577,6 +496,7 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
     
     //光円錐の処理
     lightCone->onLastSkillLightCone(ctx, targetEnemies, select);
+    lightCone->onLastInspectEnemyLightCone(ctx, &target);
     //キャラの処理  
     for(int i = 0; i < party.size(); ++i)
     {
@@ -592,10 +512,6 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
     if(!target.isAlive())
     {  
         WhenKillEnemyBuff();
-        if(isSamePath)
-        {
-            lightCone->onKill(ctx);  
-        }
         //追加ターン
         if(!isAdditionalTurn)
         {
@@ -706,6 +622,8 @@ void Seele::useSkillByAttack(std::vector<Enemy*>& target, BattleContext& ctx, in
 
 void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
 {
+    Damage d;
+    printf("[%s] スキル:追加攻撃\n", name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
@@ -717,12 +635,8 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    if(isSamePath) 
-    {
-        lightCone->onInspectEnemy(ctx, &target);
-        lightCone->onAttack(ctx, targetEnemies);
-        lightCone->onSkill(ctx, targetEnemies);
-    }
+    lightCone->onFirstSkillLightCone(ctx, targetEnemies, select);
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     //キャラの処理
     for(int i = 0; i < party.size(); i++)
     {
@@ -737,27 +651,11 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
     //EPの追加
     gainEP(30.0f);
 
-    Damage d;
-    printf("[%s] スキル:追加攻撃\n", name.c_str());
-
 
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, target.status.CurrentHp,
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), false,
-            "CtoE",
-            "skill_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "skill_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
     }
@@ -801,25 +699,8 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
             dmg_total += dmg;
             
             //ログに記録
-            BattleLog::addDamage
-            (
-                status.MaxHp, status.CurrentHp,
-                status.MaxToughness, status.Toughness,
-                status.MaxEP, status.CurrentEP,
-                status.MaxShield, status.Shield,
-                target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)), 
-                target.status.MaxToughness, target.status.Toughness, 
-                target.status.MaxEP, target.status.CurrentEP,
-                target.status.MaxShield, target.status.Shield,
-                this->name, target.name, static_cast<int>(dmg), isCrit,
-                "CtoE",
-                "skill"
-            );
-            if(isSamePath && isCrit)
-            {
-                lightCone->onWarmerCriticalHit(ctx, &target);
-            }
-            
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
+            lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
         }
 
         //靭性削り
@@ -829,20 +710,7 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
         }
 
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
-            target.status.MaxToughness, target.status.Toughness, 
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), false,
-            "CtoE",
-            "skill_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "skill_total" );
 
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
@@ -851,23 +719,8 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理    
 
     //光円錐の処理
-    if(isSamePath)
-    {
-        lightCone->onInspectEnemyEnd(ctx, &target);
-        lightCone->onAttackEnd(ctx, targetEnemies);
-        lightCone->onSkillEnd(ctx, targetEnemies);
-        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(ctx, &target);
-        if(!target.isAlive()) lightCone->onWarmerKill(ctx);
-    }
-    for(int i = 0; i < party.size(); i++)
-    {
-        if(party[i]->isSamePath)
-        {
-            if(target.isFirstToughnessBreak())               party[i]->lightCone->onBreakEff(ctx, targetEnemies);
-            if(!target.isAlive())                       party[i]->lightCone->onKill(ctx);
-            if(isCritOnAttack)                          party[i]->lightCone->onCriticalHit(ctx);
-        }
-    }
+    lightCone->onLastSkillLightCone(ctx, targetEnemies, select);
+    lightCone->onLastInspectEnemyLightCone(ctx, &target);
 
     //キャラの処理
     for(int i = 0; i < party.size(); i++)
@@ -904,6 +757,8 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
 
 void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
 {
+    Damage d;
+    printf("[%s] スキル:追加攻撃\n", name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
@@ -915,12 +770,8 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    if(isSamePath) 
-    {
-        lightCone->onInspectEnemy(ctx, &target);
-        lightCone->onAttack(ctx, targetEnemies);
-        lightCone->onSkill(ctx, targetEnemies);
-    }
+    lightCone->onFirstSkillLightCone(ctx, targetEnemies, select);
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     //キャラの処理
     for(int i = 0; i < party.size(); i++)
     {
@@ -935,27 +786,11 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
     //EPの追加
     gainEP(30.0f);
     
-    Damage d;
-    printf("[%s] スキル:追加攻撃\n", name.c_str());
-
 
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, target.status.CurrentHp,
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), false,
-            "CtoE",
-            "skill_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "skill_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
     }
@@ -999,24 +834,8 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
             dmg_total += dmg;
 
             //ログに記録
-            BattleLog::addDamage
-            (
-                status.MaxHp, status.CurrentHp,
-                status.MaxToughness, status.Toughness,
-                status.MaxEP, status.CurrentEP,
-                status.MaxShield, status.Shield,
-                target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
-                target.status.MaxToughness, target.status.Toughness,
-                target.status.MaxEP, target.status.CurrentEP,
-                target.status.MaxShield, target.status.Shield,
-                this->name, target.name, static_cast<int>(dmg), isCrit,
-                "CtoE",
-                "skill"
-            );
-            if(isSamePath && isCrit)
-            {
-                lightCone->onWarmerCriticalHit(ctx, &target);
-            }
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
+            lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
 
         }
         //靭性削り
@@ -1026,46 +845,15 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
         }
 
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)), 
-            target.status.MaxToughness, target.status.Toughness, 
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), false,
-            "CtoE",
-            "skill_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "skill_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
     }
     //遺物の処理
 
     //光円錐の処理
-    if(isSamePath)
-    {
-        lightCone->onInspectEnemyEnd(ctx, &target);
-        lightCone->onAttackEnd(ctx, targetEnemies);
-        lightCone->onSkillEnd(ctx, targetEnemies);
-        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(ctx, &target);
-        if(!target.isAlive()) lightCone->onWarmerKill(ctx);
-    }
-    for(int i = 0; i < party.size(); i++)
-    {
-        if(party[i]->isSamePath)
-        {
-            if(target.isFirstToughnessBreak())          party[i]->lightCone->onBreakEff(ctx, targetEnemies);
-            if(!target.isAlive())                       party[i]->lightCone->onKill(ctx);
-            if(isCritOnAttack)                          party[i]->lightCone->onCriticalHit(ctx);
-
-           
-        }
-    }
-
+    lightCone->onLastInspectEnemyLightCone(ctx, &target);
+    lightCone->onLastSkillLightCone(ctx, targetEnemies, select);
     //キャラの処理
     for(int i = 0; i < party.size(); i++)
     {
@@ -1101,6 +889,8 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
 
 void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
 {
+    Damage d;
+    printf("[%s] 奥義：乱れ蝶\n", name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
@@ -1111,6 +901,7 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
     //光円錐の処理
     lightCone->onFirstUltimateLightCone(ctx, targetEnemies, select);
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     //キャラの処理
     for(int i = 0; i < party.size(); ++i)
     {
@@ -1131,27 +922,13 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
     consumeEP();
     gainEP(5.0f);
 
-    Damage d;
-    printf("[%s] 奥義：乱れ蝶\n", name.c_str());
+    
 
 
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, target.status.CurrentHp,
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), false,
-            "CtoE",
-            "ult_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "ult_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "ult_total", ctx);
     }
@@ -1193,24 +970,8 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
         }
 
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)), 
-            target.status.MaxToughness, target.status.Toughness, 
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), isCrit,
-            "CtoE",
-            "ult_total"
-        );
-        if(isSamePath && isCrit)
-        {
-            lightCone->onWarmerCriticalHit(ctx, &target);
-        }
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "ult_total" );
+        lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
 
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "ult_total", ctx);
@@ -1219,6 +980,7 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
 
     //光円錐の処理
     lightCone->onLastUltimateLightCone(ctx, targetEnemies, select);
+    lightCone->onLastInspectEnemyLightCone(ctx, &target);
     //キャラの処理
 
     for(int i = 0; i < party.size(); ++i)
@@ -1272,7 +1034,7 @@ void Seele::onMyTurnStart(BattleContext& ctx)
 {
 }
 
-void Seele::onMyTurnEnd(BattleContext& ctx)
+void Seele::onMyTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
 }
 

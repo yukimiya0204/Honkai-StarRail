@@ -23,6 +23,7 @@ Character::Character()
     ,isSamePath(false)
     ,isTurnSkip(false)
     ,lightCone(nullptr) 
+    ,notUseTurn(false)
     ,oneMore(false)
     ,isAdditionalTurn(false)
     ,isCritOnAttack(false)
@@ -70,10 +71,6 @@ bool Character::isAlive(){
 
 void Character::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
 {
-    //遺物の処理
-    //光円錐の処理
-    //キャラの処理
-    if(dmg <= 0) {dmg = 0; return; }
 
     if(status.Shield > 0)
     {
@@ -90,34 +87,20 @@ void Character::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext&
         status.CurrentHp -= dmg;
     }
 
-    if(isSamePath && lightCone != nullptr){
-        lightCone->onHit(ctx, nullptr);
-    }
+    lightCone->onHitLightCone(ctx, ctx.getEnemyById(id, enemy_id));
+    
     applyBuffsByDamageTaken(*this, ctx);
     Status_ClampHp(&status);
     if(!isAlive())
     {
         onDead(ctx);
-        if(isSamePath) 
-        {
-            lightCone->onWarmerDeath(ctx, ctx.getEnemyById(id, enemy_id));
-        }
-        for(Character* member : ctx.getParty())
-        {
-           if(member->isSamePath) 
-           {
-                member->lightCone->onDeath(ctx, ctx.getEnemyById(id, enemy_id));
-           }
-        }
+        lightCone->onDeathLightCone(ctx, ctx.getEnemyById(id, enemy_id));
         applyBuffsByDeath(*this, ctx);
     }
 
     printf("[%s] %dダメージ -> %d/%d\n",
     name.c_str(), dmg, 
     status.CurrentHp, status.MaxHp);
-    //キャラの処理
-    //光円錐の処理
-    //遺物の処理
 }
 
 void Character::takeDebuff(int dmg, Element element){
@@ -1205,9 +1188,17 @@ void Character::equipLightCone(LightCone* lc, BattleContext& ctx){
     } else {
         printf("[警告] %s の運命と光円錐の運命が一致しないため"
                "追加効果は発動しません\n", name.c_str());
-    }
+    }    
+}
 
-    
+void Character::resetEnemyFirstToughness(BattleContext& ctx)
+{
+    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    for(auto& enemy : enemies){
+        if(enemy->isFirstToughnessBreak()){
+            enemy->resetFirstToughness();
+        }
+    }
 }
 // 付加ダメージの適用
 float Character::applyAdditionalByAttack(Enemy& target, BattleContext& ctx, float currentDmg)

@@ -1,5 +1,9 @@
 #pragma once
 
+#include "../character/Character.h"
+#include "../enemy/Enemy.h"
+
+
 #include <string>
 #include <sstream>
 #include <vector>
@@ -35,7 +39,40 @@ public:
 
     static void clear();
 
-    static void addDamage(
+    static void addDamage(void* attacker, void* target, bool isCrit, int value, const std::string& vector, const std::string& type);
+
+    void addDamageCtoC(
+        Character* attacker,
+        Character* target,
+        int value,
+        bool isCrit,
+        const std::string& type
+    );
+    void addDamageCtoE(
+        Character* attacker,
+        Enemy* target,
+        int value,
+        bool isCrit,
+        const std::string& type
+    );
+
+    void addDamageEtoC(
+        Enemy* attacker,
+        Character* target,
+        int value,
+        bool isCrit,
+        const std::string& type
+    );
+
+    void addDamageEtoE(
+        Enemy* attacker,
+        Enemy* target,
+        int value,
+        bool isCrit,
+        const std::string& type
+    );
+
+    void addFinalDamage(
         int attackerMaxHp,
         int attackerCurrentHp,
         int attackerMaxToughness,
@@ -60,9 +97,7 @@ public:
         const std::string& type
     );
     
-    static void addFinalDamage(
-        int damage
-    );
+
 
     static std::string toJson();
 

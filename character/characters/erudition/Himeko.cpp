@@ -191,12 +191,8 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    if(isSamePath)  
-    {
-        lightCone->onAttack(ctx, targetEnemies);
-        lightCone->onFollowUpAttack(ctx, targetEnemies);
-        lightCone->onInspectEnemy(ctx, &target);
-    }
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
+    lightCone->onFirstFollowUpAttackLightCone(ctx, targetEnemies, select);
     //キャラの処理
     for(int i = 0; i < party.size(); i++)
     {
@@ -215,20 +211,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, target.status.CurrentHp,
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), false,
-            "CtoE",
-            "additional_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "additional_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "additional_total", ctx);
     }
@@ -273,24 +256,8 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
             dmg_total += dmg;
 
             //ログに記録
-            BattleLog::addDamage
-            (
-                status.MaxHp, status.CurrentHp,
-                status.MaxToughness, status.Toughness,
-                status.MaxEP, status.CurrentEP,
-                status.MaxShield, status.Shield,
-                target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
-                target.status.MaxToughness, target.status.Toughness,
-                target.status.MaxEP, target.status.CurrentEP,
-                target.status.MaxShield, target.status.Shield,
-                this->name, target.name, static_cast<int>(dmg), isCrit,
-                "CtoE",
-                "additional"
-            );
-            if(isSamePath && isCrit)
-            {
-                lightCone->onWarmerCriticalHit(ctx, &target);
-            }
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "additional" );
+            lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
         }
 
         //靭性削り
@@ -300,43 +267,14 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
         }
 
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), false,
-            "CtoE",
-            "additional_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "additional_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "additional_total", ctx);
     }
     //遺物の処理
     //光円錐の処理
-    if(isSamePath)  
-    {
-        lightCone->onInspectEnemyEnd(ctx, &target);
-        lightCone->onAttackEnd(ctx, targetEnemies);
-        lightCone->onFollowUpAttackEnd(ctx, targetEnemies);
-        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(ctx, &target);
-        if(!target.isAlive()) lightCone->onWarmerKill(ctx);
-    }
-
-    for(int i = 0; i < party.size(); i++)
-    {
-        if(party[i]->isSamePath)
-        {
-            if(target.isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(ctx, targetEnemies);
-            if(!target.isAlive())                   party[i]->lightCone->onKill(ctx);
-            if(isCritOnAttack)                        party[i]->lightCone->onCriticalHit(ctx);
-        }
-    }
+    lightCone->onLastInspectEnemyLightCone(ctx, &target);
+    lightCone->onLastFollowUpAttackLightCone(ctx, targetEnemies, select);
     //キャラの処理
     for(int i = 0; i < party.size(); i++)
     {
@@ -371,6 +309,8 @@ Himeko::~Himeko()
 
 void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
+    Damage d;
+    printf("[%s] 通常攻撃\n", name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
@@ -382,6 +322,7 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     lightCone->onFirstBasicLightCone(ctx, targetEnemies, select);
     //キャラの処理
     for(int i = 0; i < party.size(); i++)
@@ -397,28 +338,12 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //EPの追加
     gainEP(20.0f);
 
-    Damage d;
-    printf("[%s] 通常攻撃\n", name.c_str());
-
     
     //敵が攻撃可能でないとき
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, target.status.CurrentHp,
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), false,
-            "CtoE",
-            "basic_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
     }
@@ -461,24 +386,9 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
             dmg_total += dmg;
 
-            BattleLog::addDamage
-            (
-                status.MaxHp, status.CurrentHp,
-                status.MaxToughness, status.Toughness,
-                status.MaxEP, status.CurrentEP,
-                status.MaxShield, status.Shield,
-                target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
-                target.status.MaxToughness, target.status.Toughness,
-                target.status.MaxEP, target.status.CurrentEP,
-                target.status.MaxShield, target.status.Shield,
-                this->name, target.name, static_cast<int>(dmg), isCrit,
-                "CtoE",
-                "basic"
-            );
-            if(isSamePath && isCrit)
-            {
-                lightCone->onWarmerCriticalHit(ctx, &target);
-            }
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
+            
+            lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
         }
 
         //靭性削り
@@ -487,20 +397,7 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             target.reduceToughness(ctx, 10.0f, ELEMENT_FIRE, id);
         }
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), false,
-            "CtoE",
-            "basic_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
     }
@@ -530,6 +427,7 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
     //光円錐の処理
     lightCone->onLastBasicLightCone(ctx, targetEnemies, select);
+    lightCone->onLastInspectEnemyLightCone(ctx, &target);
     //キャラの処理
     for(int i = 0; i < party.size(); i++)
     {
@@ -552,6 +450,8 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
 void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
 {
+    Damage d;
+    printf("[%s] スキル:灼熱の波動\n", name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     std::vector<Enemy*>& targets = ctx.getAdjacentTargets(&target, select);
@@ -570,6 +470,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
     //光円錐の処理
     lightCone->onFirstSkillLightCone(ctx, targetEnemies, select);
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     //キャラの処理
     for(int i = 0; i < party.size(); i++)
     {
@@ -590,26 +491,12 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     //EPの追加
     gainEP(30.0f);
 
-    Damage d;
-    printf("[%s] スキル:灼熱の波動\n", name.c_str());
+
 
     
     if(!target.isTargetable())
     {
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), isCrit,
-            "CtoE",
-            "skill_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "skill_total" );
         target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
     }
     else
@@ -658,24 +545,9 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
             dmg_total += dmg;   
 
             //ログに記録
-            BattleLog::addDamage
-            (
-                status.MaxHp, status.CurrentHp,
-                status.MaxToughness, status.Toughness,
-                status.MaxEP, status.CurrentEP,
-                status.MaxShield, status.Shield,
-                target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
-                target.status.MaxToughness, target.status.Toughness,
-                target.status.MaxEP, target.status.CurrentEP,
-                target.status.MaxShield, target.status.Shield,
-                this->name, target.name, static_cast<int>(dmg), isCrit,
-                "CtoE",
-                "skill"
-            );
-            if(isSamePath && isCrit)
-            {
-                lightCone->onWarmerCriticalHit(ctx, &target);
-            }
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
+            
+            lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
         }
 
         //靭性削り
@@ -684,20 +556,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
             target.reduceToughness(ctx, 20.0f, ELEMENT_FIRE, id);
         }
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), false,
-            "CtoE",
-            "skill_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "skill_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
 
@@ -725,20 +584,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
         }
     }
     //光円錐の処理
-    if(isSamePath) 
-    {
-        lightCone->onInspectEnemyEnd(ctx, &target);
-        if(target.isFirstToughnessBreak()) lightCone->onWarmerBreakEff(ctx, &target);
-        if(!target.isAlive()) lightCone->onWarmerKill(ctx);
-    }
-    for(int i = 0; i < party.size(); i++)
-    {
-        if(party[i]->isSamePath)
-        {
-            if(target.isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(ctx, targetEnemies);
-            if(!target.isAlive())                   party[i]->lightCone->onKill(ctx);        
-        }
-    }
+    lightCone->onLastInspectEnemyLightCone(ctx, &target);
     //遺物の処理
 
     //弱点撃破していたらfirstToughnessをリセット
@@ -750,7 +596,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     //隣接する敵
     for(auto t : targets)
     {
-        if(isSamePath) lightCone->onInspectEnemy(ctx, t);
+        lightCone->onFirstInspectEnemyLightCone(ctx, t);
 
         float dmg_personal = 0.0f;
 
@@ -764,20 +610,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
         {
             isCrit = false;
             //ログに記録
-            BattleLog::addDamage
-            (
-                status.MaxHp, status.CurrentHp,
-                status.MaxToughness, status.Toughness,
-                status.MaxEP, status.CurrentEP,
-                status.MaxShield, status.Shield,
-                t->status.MaxHp, math.sub(t->status.CurrentHp, static_cast<int>(dmg_personal)),
-                t->status.MaxToughness, t->status.Toughness,
-                t->status.MaxEP, t->status.CurrentEP,
-                t->status.MaxShield, t->status.Shield,
-                this->name, t->name, static_cast<int>(dmg_personal), isCrit,
-                "CtoE",
-                "skill_total"
-            );
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(t), isCrit, static_cast<int>(dmg_personal), "CtoE", "skill_total" );
             //ダメージを与える
             t->takeDamage(static_cast<int>(dmg_personal), this, "skill_total", ctx);
         }
@@ -821,25 +654,9 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
                 //ダメージを合計
                 dmg_personal += dmg;
                 //ログに記録
-                BattleLog::addDamage
-                (
-                    status.MaxHp, status.CurrentHp,
-                    status.MaxToughness, status.Toughness,
-                    status.MaxEP, status.CurrentEP,
-                    status.MaxShield, status.Shield,
-                    t->status.MaxHp, math.sub(t->status.CurrentHp, static_cast<int>(dmg)),
-                    t->status.MaxToughness, t->status.Toughness,
-                    t->status.MaxEP, t->status.CurrentEP,
-                    t->status.MaxShield, t->status.Shield,
-                    this->name, t->name, static_cast<int>(dmg), isCrit,
-                    "CtoE",
-                    "skill"
-                );
+                BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(t), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
 
-                if(isSamePath && isCrit)
-                {
-                    lightCone->onWarmerCriticalHit(ctx, t);
-                }
+                lightCone->onCriticalHitLightCone(ctx, t, isCrit);
                 
             }
 
@@ -849,20 +666,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
                 t->reduceToughness(ctx, 10.0f, ELEMENT_FIRE, id);
             }
             //ログに記録
-            BattleLog::addDamage
-            (
-                status.MaxHp, status.CurrentHp,
-                status.MaxToughness, status.Toughness,
-                status.MaxEP, status.CurrentEP,
-                status.MaxShield, status.Shield,
-                t->status.MaxHp, math.sub(t->status.CurrentHp, static_cast<int>(dmg_personal)),
-                t->status.MaxToughness, t->status.Toughness,
-                t->status.MaxEP, t->status.CurrentEP,
-                t->status.MaxShield, t->status.Shield,
-                this->name, t->name, static_cast<int>(dmg_personal), false,
-                "CtoE",
-                "skill_total"
-            );
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(t), false, static_cast<int>(dmg_personal), "CtoE", "skill_total" );
             //ダメージを与える
             t->takeDamage(static_cast<int>(dmg_personal), this, "skill_total", ctx);
         }
@@ -871,22 +675,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
         //敵１体に対する処理
         //遺物の処理
         //光円錐の処理
-        if(isSamePath)
-        {
-            lightCone->onInspectEnemyEnd(ctx, t);
-            if(t->isFirstToughnessBreak()) lightCone->onWarmerBreakEff(ctx, t);
-            if(!t->isAlive()) lightCone->onWarmerKill(ctx);
-        }
-
-        for(int i = 0; i < party.size(); i++)
-        {
-            if(party[i]->isSamePath)
-            {
-                if(t->isFirstToughnessBreak()){     party[i]->lightCone->onBreakEff(ctx, targetEnemies); // 靭性破壊時の処理
-                                                    t->resetFirstToughness(); }
-                if(!t->isAlive())                   party[i]->lightCone->onKill(ctx);      // 敵撃破時の処理
-            }
-        }
+        lightCone->onLastInspectEnemyLightCone(ctx, t);
         //キャラの処理
         for(int i = 0; i < party.size(); i++)
         {
@@ -937,6 +726,8 @@ void Himeko::useSkillToCharacter(Character& target, BattleContext& ctx, int sele
 
 void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
 {
+    Damage d;
+    printf("[%s] 奥義：終末の業火\n", name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
@@ -969,32 +760,18 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
     consumeEP();
     gainEP(5.0f);
    
-    Damage d;
-    printf("[%s] 奥義：終末の業火\n", name.c_str());
+
 
     
     for(auto& e : enemies)
     {
-        if(isSamePath) lightCone->onInspectEnemy(ctx, e);
+        lightCone->onFirstInspectEnemyLightCone(ctx, e);
         float dmg_personal = 0.0f;
         //敵が攻撃可能でないとき
         if(!e->isTargetable())
         {
             //ログに記録
-            BattleLog::addDamage
-            (
-                status.MaxHp, status.CurrentHp,
-                status.MaxToughness, status.Toughness,
-                status.MaxEP, status.CurrentEP,
-                status.MaxShield, status.Shield,
-                e->status.MaxHp, e->status.CurrentHp,
-                e->status.MaxToughness, e->status.Toughness,
-                e->status.MaxEP, e->status.CurrentEP,
-                e->status.MaxShield, e->status.Shield,
-                this->name, e->name, static_cast<int>(dmg_personal), false,
-                "CtoE",
-                "ult_total"
-            );
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), false, static_cast<int>(dmg_personal), "CtoE", "ult_total" );
             //ダメージを与える
             e->takeDamage(static_cast<int>(dmg_personal), this, "ult_total", ctx);
         }
@@ -1034,24 +811,8 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
                 e->reduceToughness(ctx, 20.0f, ELEMENT_FIRE, id);
             }
             //ログに記録
-            BattleLog::addDamage
-            (
-                status.MaxHp, status.CurrentHp,
-                status.MaxToughness, status.Toughness,
-                status.MaxEP, status.CurrentEP,
-                status.MaxShield, status.Shield,
-                e->status.MaxHp, math.sub(e->status.CurrentHp, static_cast<int>(dmg_personal)),
-                e->status.MaxToughness, e->status.Toughness,
-                e->status.MaxEP, e->status.CurrentEP,
-                e->status.MaxShield, e->status.Shield,
-                this->name, e->name, static_cast<int>(dmg_personal), isCrit,
-                "CtoE",
-                "ult_total"
-            );
-            if(isSamePath && isCrit)
-            {
-                lightCone->onWarmerCriticalHit(ctx, e);
-            }
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg_personal), "CtoE", "ult_total" );
+            lightCone->onCriticalHitLightCone(ctx, e, isCrit);
             //ダメージを与える
             e->takeDamage(static_cast<int>(dmg_personal), this, "ult_total", ctx);
             
@@ -1060,21 +821,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
         //敵１体に対する処理
         //遺物の処理
         //光円錐の処理
-        if(isSamePath)
-        {
-            lightCone->onInspectEnemyEnd(ctx, e);
-            if(e->isFirstToughnessBreak()) lightCone->onWarmerBreakEff(ctx, e);
-            if(!e->isAlive()) lightCone->onWarmerKill(ctx);
-        }
-
-        for(int i = 0; i < party.size(); i++)
-        {
-            if(party[i]->isSamePath)
-            {
-                if(e->isFirstToughnessBreak())      party[i]->lightCone->onBreakEff(ctx, targetEnemies);
-                if(!e->isAlive())                   party[i]->lightCone->onKill(ctx);
-            }
-        }
+        lightCone->onLastInspectEnemyLightCone(ctx, e);
         //キャラの処理
         HimekoAdditional1(*e);
     }
@@ -1146,7 +893,7 @@ void Himeko::onTurnStart(BattleContext& ctx) {
 }
 void Himeko::onMyTurnStart(BattleContext& ctx) {
 }
-void Himeko::onMyTurnEnd(BattleContext& ctx) {
+void Himeko::onMyTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) {
 }
 void Himeko::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) {
     // ターン終了時の処理（なければ空でOK）

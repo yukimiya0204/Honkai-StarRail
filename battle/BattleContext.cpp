@@ -2,6 +2,7 @@
 #include "BattleSimulator.h"
 #include "ActionPoints.h"
 #include "../loader/JsonLoader.h"
+#include "../character/characters/destruction/Blade.h"
 
 Character* BattleContext::getCharacterById(Unit_ID id) const {
     for(auto* c : party) { // メンバ変数の party を使用
@@ -98,36 +99,69 @@ std::vector<Character*>& BattleContext::getAdjacentCharacters(Character* c, int 
 //通常攻撃とスキルによる攻撃を受ける敵の配列　ultは別
 std::vector<Enemy*>& BattleContext::returnTarget(Character* c, int input, int selectEnemy){
 
-        std::vector<Enemy*>& enemies = getEnemies();
-        static std::vector<Enemy*> targetEnemies;
-        targetEnemies.clear();
-        
-        //printf("c : %d nametoid : %d\n", c->id, JsonLoader::nameToId("Seele"));
-        //printf("[returnTarget] %s\n", enemies[selectEnemy]->name.c_str());
-    
-    //ゼーレ
-    if(c->id == JsonLoader::nameToId("Seele") && input == 'q'){
-        targetEnemies.push_back(enemies[selectEnemy]);
-        debugReturnTarget(targetEnemies, selectEnemy);
-        return targetEnemies;
-    }else if(c->id == JsonLoader::nameToId("Seele") && input == 'e'){
-        targetEnemies.push_back(enemies[selectEnemy]);
-        debugReturnTarget(targetEnemies, selectEnemy);
-        return targetEnemies;
-    //姫子
-    }else if(c->id == JsonLoader::nameToId("Himeko") && input == 'q'){
-        targetEnemies.push_back(enemies[selectEnemy]);
-        debugReturnTarget(targetEnemies, selectEnemy);
-        return targetEnemies;
-    }else if(c->id == JsonLoader::nameToId("Himeko") && input == 'e'){
-        targetEnemies.push_back(enemies[selectEnemy]);
-        debugReturnTarget(targetEnemies, selectEnemy);
-        targetEnemies = getAdjacentTargets(enemies[selectEnemy], selectEnemy);
-        debugReturnTarget(targetEnemies, selectEnemy);
-        return targetEnemies;
-    }else{
+    std::vector<Enemy*>& enemies = getEnemies();
+    static std::vector<Enemy*> targetEnemies;
+    targetEnemies.clear();
+
+    if(selectEnemy < 0 || selectEnemy >= (int)enemies.size()){
         return targetEnemies;
     }
+
+    //通常攻撃はどのキャラクターも選択した敵単体が対象
+    if(input == 'b'){
+        if(c->id == JsonLoader::nameToId("Blade")){
+            Blade* blade = static_cast<Blade*>(c);
+            if(blade->getIsHellscape()){
+                std::vector<Enemy*>& adjacent = getAdjacentTargets(enemies[selectEnemy], selectEnemy);
+                targetEnemies.insert(targetEnemies.end(), adjacent.begin(), adjacent.end());
+            }
+            else
+            {
+                targetEnemies.push_back(enemies[selectEnemy]);
+            }
+        }
+        else {
+            targetEnemies.push_back(enemies[selectEnemy]);
+        }
+        return targetEnemies;
+    }
+
+    if(input == 'e'){
+        //クラーラ：スキルは敵全体
+        if(c->id == JsonLoader::nameToId("Clara")){
+            for(auto* e : enemies) targetEnemies.push_back(e);
+        }
+        //姫子・カフカ：スキルは選択した敵とその隣接敵
+        else if(c->id == JsonLoader::nameToId("Himeko") ||
+                c->id == JsonLoader::nameToId("Kafka")){
+            targetEnemies.push_back(enemies[selectEnemy]);
+            std::vector<Enemy*>& adjacent = getAdjacentTargets(enemies[selectEnemy], selectEnemy);
+            targetEnemies.insert(targetEnemies.end(), adjacent.begin(), adjacent.end());
+        }
+        //ゼーレ・彦卿・銀狼・銀狼強化版・ヴェルト・ジェパード：スキルは選択した敵単体
+        else if(c->id == JsonLoader::nameToId("Seele")     ||
+                c->id == JsonLoader::nameToId("Yanqing")   ||
+                c->id == JsonLoader::nameToId("SilverWolf") ||
+                c->id == JsonLoader::nameToId("SilverWolf_Enhanced") ||
+                c->id == JsonLoader::nameToId("Welt")      ||
+                c->id == JsonLoader::nameToId("Gepard")){
+            targetEnemies.push_back(enemies[selectEnemy]);
+        }
+        //ブローニャ・白露・停雲・刃：スキルは味方対象のため敵は対象なし
+        debugReturnTarget(targetEnemies, selectEnemy);
+        return targetEnemies;
+    }
+
+    return targetEnemies;
+}
+
+std::vector<Character*>& BattleContext::returnTargetCharacter(Character* c, int input, int selectCharacter){
+
+    std::vector<Character*>& party = getParty();
+    static std::vector<Character*> targetCharacters;
+    targetCharacters.clear();
+
+    
 }
 
 void BattleContext::debugReturnTarget(std::vector<Enemy*>& targetEnemies, int selectEnemy){

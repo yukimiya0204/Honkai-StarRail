@@ -34,6 +34,7 @@ public:
     void gainEP(float amount);
     bool canUseUltimate()   const;
     void consumeEP();
+    bool notUseTurn;
     bool oneMore;
     bool isAdditionalTurn;
     int  remainingExtraTurn;  //追加ターンのストック数
@@ -89,6 +90,8 @@ public:
     void printfBuffs();
     //光円錐装備 
     void equipLightCone(LightCone* lc, BattleContext& ctx);
+    //敵の靭性をfirsttoughnessフラグをリセット
+    void resetEnemyFirstToughness(BattleContext& ctx);
     //各キャラの動きをすべてのキャラクターに適応できるようにまとめた
     float applyAdditionalByAttack(Enemy& target, BattleContext& ctx, float currentDmg);//攻撃中の付加ダメージ適応
     void applyBuffsByAttackForThis(std::vector<Enemy*>& target, Character& character, BattleContext& ctx);//すべての攻撃が終了した後のバフ適用
@@ -108,7 +111,7 @@ public:
     virtual void onDead(BattleContext& ctx) = 0;    
     virtual void onTurnStart(BattleContext& ctx) = 0;
     virtual void onMyTurnStart(BattleContext& ctx) = 0;
-    virtual void onMyTurnEnd(BattleContext& ctx) = 0;
+    virtual void onMyTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
     virtual void onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
     //characters　cppに記述する処理
     virtual void onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;

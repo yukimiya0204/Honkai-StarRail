@@ -165,6 +165,8 @@ Gepard::~Gepard()
 //通常攻撃  
 void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
+    printf("[%s]通常攻撃\n", name.c_str());
+    Damage d;
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
@@ -172,10 +174,12 @@ void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     float basicTrajectory = 0.0f;
     bool isCrit = false;
     isCritOnAttack = false;
+    targetEnemies.push_back(&target);
 
     // 遺物の処理
     // 光円錐の処理
     lightCone->onFirstBasicLightCone(ctx, targetEnemies, select);
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     // キャラの処理
     for(int i = 0; i < party.size(); i++)
     {
@@ -188,26 +192,11 @@ void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //EPの追加
     gainEP(20.0f);
 
-    printf("[%s]通常攻撃\n", name.c_str());
-    Damage d;
-
+    
     if(!target.isTargetable())
     {
         // ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, target.status.CurrentHp,
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), isCrit,
-            "CtoE",
-            "basic_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "basic_total" );
         // ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
     }
@@ -250,24 +239,9 @@ void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             dmg_total += dmg;
 
             //ログの記録
-            BattleLog::addDamage
-            (
-                status.MaxHp, status.CurrentHp,
-                status.MaxToughness, status.Toughness,
-                status.MaxEP, status.CurrentEP,
-                status.MaxShield, status.Shield,
-                target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
-                target.status.MaxToughness, target.status.Toughness,
-                target.status.MaxEP, target.status.CurrentEP,
-                target.status.MaxShield, target.status.Shield,
-                this->name, target.name, static_cast<int>(dmg), isCrit,
-                "CtoE",
-                "basic"
-            );
-            if(isSamePath && isCrit)
-            {
-                lightCone->onWarmerCriticalHit(ctx, &target);
-            }
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
+            
+            lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
         }
         //靭性削り
         if(!target.isToughnessBreak())
@@ -275,20 +249,7 @@ void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             target.reduceToughness(ctx, 20.0f, ELEMENT_ICE, id);
         }
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), false,
-            "CtoE",
-            "basic_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
     }
@@ -296,6 +257,7 @@ void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
     //光円錐の処理
     lightCone->onLastBasicLightCone(ctx, targetEnemies, select);
+    lightCone->onLastInspectEnemyLightCone(ctx, &target);
     //キャラの処理
     for(int i = 0; i < party.size(); i++)
     {
@@ -309,16 +271,15 @@ void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //弱点撃破していたらfirstToughnessをリセット
-    if(target.isFirstToughnessBreak())
-    {
-        target.resetFirstToughness();
-    }
+    resetEnemyFirstToughness(ctx);
 }
 
 
 
 void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
 {
+    printf("[%s] スキル:\n", name.c_str());
+    Damage d;
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
@@ -329,6 +290,7 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
     //光円錐の処理
     lightCone->onFirstSkillLightCone(ctx, targetEnemies, select);
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     //キャラの処理
     for(int i = 0; i < party.size(); i++)
     {
@@ -341,26 +303,12 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
     //EPの追加
     gainEP(30.0f);
 
-    printf("[%s] スキル:\n", name.c_str());
-    Damage d;
+    
 
     if(!target.isTargetable())
     {
         //ログの記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, target.status.CurrentHp,
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), isCrit,
-            "CtoE",
-            "skill_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "skill_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
     }
@@ -403,24 +351,8 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
             dmg_total += dmg;
 
             //ログの記録
-            BattleLog::addDamage
-            (
-                status.MaxHp, status.CurrentHp,
-                status.MaxToughness, status.Toughness,
-                status.MaxEP, status.CurrentEP,
-                status.MaxShield, status.Shield,
-                target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg)),
-                target.status.MaxToughness, target.status.Toughness,
-                target.status.MaxEP, target.status.CurrentEP,
-                target.status.MaxShield, target.status.Shield,
-                this->name, target.name, static_cast<int>(dmg), isCrit,
-                "CtoE",
-                "skill"
-            );
-            if(isSamePath && isCrit)
-            {
-                lightCone->onWarmerCriticalHit(ctx, &target);
-            }
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
+            lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
         }
         //靭性削り
         if(!target.isToughnessBreak())
@@ -428,20 +360,7 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
             target.reduceToughness(ctx, 30.0f, ELEMENT_QUANTUM, id);
         }
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), false,
-            "CtoE",
-            "skill_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "skill_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
     }
@@ -449,6 +368,7 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
     //光円錐の処理
     lightCone->onLastSkillLightCone(ctx, targetEnemies, select);
+    lightCone->onLastInspectEnemyLightCone(ctx, &target);
     //キャラの処理
     for(int i = 0; i < party.size(); i++)
     {
@@ -470,10 +390,7 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //弱点撃破していたらfirstToughnessをリセット
-    if(target.isFirstToughnessBreak())
-    {
-        target.resetFirstToughness();
-    }
+    resetEnemyFirstToughness(ctx);
 }
 
 void Gepard::useSkillToCharacter(Character& target, BattleContext& ctx, int select)
@@ -492,7 +409,7 @@ void Gepard::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstUltimateHealLightCone(ctx, targetCharacters, select);
+    lightCone->onFirstUltimateShieldLightCone(ctx, targetCharacters, select);
     //キャラの処理
 
     for(int i = 0; i < party.size(); ++i)
@@ -516,7 +433,7 @@ void Gepard::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastUltimateHealLightCone(ctx, targetCharacters, select);
+    lightCone->onLastUltimateShieldLightCone(ctx, targetCharacters, select);
     //キャラの処理
 
     for(int i = 0; i < party.size(); ++i)
@@ -555,7 +472,7 @@ void Gepard::onMyTurnStart(BattleContext& ctx)
     applyAdditional3(ctx);
 }
 
-void Gepard::onMyTurnEnd(BattleContext& ctx)
+void Gepard::onMyTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
 }
 

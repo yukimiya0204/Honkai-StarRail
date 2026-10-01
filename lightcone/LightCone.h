@@ -29,19 +29,33 @@ public:
     //戦闘開始時
     virtual void onEquip(BattleContext& ctx) {};
     virtual void onBattleStart(BattleContext& ctx) {};
+    //ターン開始時、後
+    virtual void onTurnStart(BattleContext& ctx) {};
+    virtual void onTurnEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies) {};
+    //自身のターン開始時、後
+    virtual void onMyTurnStart(BattleContext& ctx) {};
+    virtual void onMyTurnEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies) {};
 
     //１番最初のキャラクターの処理　主に敵全体を引数に持つ
     void onFirstBasicLightCone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select);
     void onFirstSkillLightCone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select);
+    void onFirstSkillBuffLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
+    void onFirstSkillShieldLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
     void onFirstSkillHealLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
     void onFirstUltimateLightCone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select);
+    void onFirstUltimateBuffLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
+    void onFirstUltimateShieldLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
     void onFirstUltimateHealLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
     void onFirstFollowUpAttackLightCone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select);
     //１番最後のキャラクターの処理　主に敵全体を引数に持ち、確認する
     void onLastBasicLightCone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select);
     void onLastSkillLightCone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select);
+    void onLastSkillBuffLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
+    void onLastSkillShieldLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
     void onLastSkillHealLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
     void onLastUltimateLightCone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select);
+    void onLastUltimateBuffLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
+    void onLastUltimateShieldLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
     void onLastUltimateHealLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
     void onLastFollowUpAttackLightCone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select);
     //critが発生したとき(１回)
@@ -49,8 +63,18 @@ public:
     //onInspectEnemyのみ
     void onFirstInspectEnemyLightCone(BattleContext& ctx, Enemy* enemy);
     void onLastInspectEnemyLightCone(BattleContext& ctx, Enemy* enemy);
-    //敵単体に対しての処理をまとめた
-    void onAttackLightCone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies);
+    //敵から攻撃を受けたときに
+    void onHitLightCone(BattleContext& ctx, Enemy* enemy);
+    //死亡したとき
+    void onDeathLightCone(BattleContext& ctx, Enemy* enemy);
+
+    //CからEへ持続ダメージを与えるとき
+    virtual void onDoT(BattleContext& ctx, Enemy* enemy) {};
+    virtual void onDoTEnd(BattleContext& ctx, Enemy* enemy) {};
+    //EからCへ持続ダメージを与えるとき
+    virtual void onDoTTaken(BattleContext& ctx, Enemy* enemy) {};
+    virtual void onDoTTakenEnd(BattleContext& ctx, Enemy* enemy) {};
+
 protected:
     //攻撃手段に関する関数
     //すべての攻撃に共通
@@ -91,12 +115,7 @@ protected:
     virtual void onWarmerInspectEnemy(BattleContext& ctx, Enemy* enemy) { onInspectEnemy(ctx, enemy); };
     virtual void onInspectEnemyEnd(BattleContext& ctx, Enemy* enemy) {};
     virtual void onWarmerInspectEnemyEnd(BattleContext& ctx, Enemy* enemy) { onInspectEnemyEnd(ctx, enemy); };
-    //ターン開始時、後
-    virtual void onTurnStart(BattleContext& ctx) {};
-    virtual void onTurnEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies) {};
-    //自身のターン開始時、後
-    virtual void onMyTurnStart(BattleContext& ctx) {};
-    virtual void onMyTurnEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies) {};
+    
 
     //味方に関する関数
     //回復されたとき　したとき
@@ -104,6 +123,11 @@ protected:
     virtual void onWarmerHeal(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select) {};
     virtual void onHealEnd(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select) {};
     virtual void onWarmerHealEnd(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select) {};
+    //シールドを追加したとき
+    virtual void onShield(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select) {};
+    virtual void onWarmerShield(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select) {};
+    virtual void onShieldEnd(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select) {};
+    virtual void onWarmerShieldEnd(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select) {};
     //死亡したとき
     virtual void onDeath(BattleContext& ctx, Enemy* enemy) {};
     virtual void onWarmerDeath(BattleContext& ctx, Enemy* enemy) {};
@@ -123,12 +147,7 @@ protected:
     //敵が弱点撃破されたとき
     virtual void onBreakEff(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select) {};
     virtual void onWarmerBreakEff(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select) {};
-    //CからEへ持続ダメージを与えるとき
-    virtual void onDoT(BattleContext& ctx, Enemy* enemy) {};
-    virtual void onDoTEnd(BattleContext& ctx, Enemy* enemy) {};
-    //EからCへ持続ダメージを与えるとき
-    virtual void onDoTTaken(BattleContext& ctx, Enemy* enemy) {};
-    virtual void onDoTTakenEnd(BattleContext& ctx, Enemy* enemy) {};
+    
     
     //バフ・デバフ関連関数
     virtual void onDebuffApplied(BattleContext& ctx, Enemy* enemy) {};

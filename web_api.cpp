@@ -7,6 +7,7 @@
 #include "common/BuffComment.h"
 #include "battle/BattleLog.h"
 #include "character/CharacterFactory.h"
+#include "character/characters/nihility/Blade.h"
 #include "battle/BattleSimulator.h"
 #include "battle/ActionPoints.h"
 #include "battle/BattleContext.h"
@@ -153,6 +154,7 @@ const char* getBattleState(){
         ss << "{"
             //名前
             << "\"name\":\"" << c->name << "\","
+            << "\"isHellscape\":" << (dynamic_cast<Blade*>(c) != nullptr && dynamic_cast<Blade*>(c)->getIsHellscape() ? "true" : "false") << ","
             //HP
             << "\"hp\":"    << c->status.Hp << ","
             << "\"maxHp\":" << c->status.MaxHp << ","
@@ -444,14 +446,13 @@ int doBasicAttack(int charIndex, int enemyIndex)
     std::vector<Enemy*> targetEnemies;
     
     sim.ProcessCharacter(c, 'b', enemyIndex, ctx);
-    targetEnemies = ctx.returnTarget(c, 'b', enemyIndex, ctx);
+    targetEnemies = ctx.returnTarget(c, 'b', enemyIndex);
 
     for(auto& member : party)
     {
         member->onTurnEnd(targetEnemies, ctx, enemyIndex);
     }
-    c->onMyTurnEnd(ctx);
-    if(c->isSamePath) c->lightCone->onMyTurnStart(ctx);
+   
     sim.removeDeadEnemy(ctx);
 
     // 再行動処理
@@ -465,6 +466,7 @@ int doBasicAttack(int charIndex, int enemyIndex)
             printf("[debug]oneMoreを立てる remain = %d\n", party[i]->remainingExtraTurn);
         }
 
+    
         if(party[i]->oneMore && party[i]->remainingExtraTurn > 0)
         {
             party[i]->oneMore = false;
@@ -478,8 +480,17 @@ int doBasicAttack(int charIndex, int enemyIndex)
             return 0;
         }
     }
-    if(!c->isAdditionalTurn ){
+    // ターンを消費するかの処理
+    if(c->notUseTurn)
+    {
+        c->notUseTurn = false;
+        c->isAdditionalTurn = false;
+    }
+
+    if(!c->isAdditionalTurn){
         c->tickBuffs(ctx);
+        c->onMyTurnEnd(targetEnemies, ctx, enemyIndex);
+    if(c->isSamePath) c->lightCone->onMyTurnEnd(ctx, targetEnemies);
     }
 
     c->isAdditionalTurn = false;
@@ -505,18 +516,7 @@ int doSkill(int charIndex, int enemyIndex)
     std::vector<Enemy*> targetEnemies;
 
     sim.ProcessCharacter(c, 'e', enemyIndex, ctx);
-    targetEnemies = ctx.returnTarget(c, 'e', enemyIndex, ctx);
-    if(targetEnemies.empty())
-    {
-        printf("empty\n");
-    }
-    
-    for(auto& member : party)
-    {
-        member->onTurnEnd(targetEnemies, ctx, enemyIndex);
-    }
-    c->onMyTurnEnd(ctx);
-    if(c->isSamePath) c->lightCone->onMyTurnEnd(ctx, c->targetEnemies);
+    targetEnemies = ctx.returnTarget(c, 'e', enemyIndex);
 
     sim.removeDeadEnemy(ctx);
 
@@ -544,6 +544,12 @@ int doSkill(int charIndex, int enemyIndex)
 
     if(!c->isAdditionalTurn){
         c->tickBuffs(ctx);
+        for(auto& member : party)
+        {
+            member->onTurnEnd(targetEnemies, ctx, enemyIndex);
+        }
+        c->onMyTurnEnd(targetEnemies, ctx, enemyIndex);
+        if(c->isSamePath) c->lightCone->onMyTurnEnd(ctx, targetEnemies);
     }
 
     c->isAdditionalTurn = false;
@@ -571,8 +577,6 @@ int doSkillToUs(int charIndex, int targetCharIndex)
 
     sim.ProcessCharacter(c, 'c', targetCharIndex, ctx);
 
-    c->onMyTurnEnd(ctx);
-    if(c->isSamePath) c->lightCone->onMyTurnEnd(ctx, c->targetEnemies);
     
     // 再行動処理
     for(int i = 0; i < (int)party.size(); i++){
@@ -601,6 +605,8 @@ int doSkillToUs(int charIndex, int targetCharIndex)
 
     if(!c->isAdditionalTurn){
         c->tickBuffs(ctx);
+        c->onMyTurnEnd(c->targetEnemies, ctx, targetCharIndex);
+        if(c->isSamePath) c->lightCone->onMyTurnEnd(ctx, c->targetEnemies);
     }
 
     c->isAdditionalTurn = false;

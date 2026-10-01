@@ -1400,7 +1400,7 @@ float Enemy::SkillDoTDmg(BattleContext& ctx, BuffEntry& buff, Character* charact
 }
 
 //あるキャラが誰かに攻撃をしたときにバフを確認する。
-void Enemy::onAttack(& target, BattleContext& ctx, int select) {
+void Enemy::onAttack(Character& target, BattleContext& ctx, int select) {
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     
     for(auto & buff : buffs){

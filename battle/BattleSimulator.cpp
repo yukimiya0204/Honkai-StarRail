@@ -2,6 +2,7 @@
 #include "BattleContext.h"
 #include "ActionPoints.h"
 #include "../loader/JsonLoader.h"
+#include "../character/characters/destruction/Blade.h"
 
 //コンストラクタ
 BattleSimulator::BattleSimulator()
@@ -37,8 +38,18 @@ void BattleSimulator::ProcessCharacter(Character* c, int input, int selectEnemy,
     {
         Enemy* target = enemies[selectEnemy];
         c->useBasicAttack(*target, ctx, selectEnemy);
-        gainSP();            //通常攻撃でSPを回復
-        printf("[SPを追加した] %d / %d\n", SkillPoints, MAX_SKILL_POINTS);      
+        if(c->name == "Blade")
+        {
+            Blade* blade = dynamic_cast<Blade*>(c);
+            if(blade->getIsHellscape()) break;
+            gainSP();
+            printf("[SPを追加した] %d / %d\n", SkillPoints, MAX_SKILL_POINTS);
+        }
+        else
+        {
+            gainSP();            //通常攻撃でSPを回復
+            printf("[SPを追加した] %d / %d\n", SkillPoints, MAX_SKILL_POINTS);    
+        }
         break;
     }
     case 'e':   

@@ -17,14 +17,13 @@ public:
     void useSkillToCharacter(Character& target, BattleContext& ctx, int select)                 override;
     void useUltimate(Enemy& target, BattleContext& ctx, int select)                             override;
     void useUltimateToCharacter(Character& target, BattleContext& ctx, int select)              override;
-    void applyFollowUp(Enemy& target, BattleContext& ctx, int select);
     //web.cppで記述
     void onBattleStart(BattleContext& ctx)                                                      override;
     void onAlive(BattleContext& ctx)                                                            override;
     void onDead(BattleContext& ctx)                                                             override;
     void onTurnStart(BattleContext& ctx)                                                        override;
     void onMyTurnStart(BattleContext& ctx)                                                      override;
-    void onMyTurnEnd(BattleContext& ctx)                                                        override;
+    void onMyTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)                        override;
     void onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)                override;
     //characters.cppで記述
     void onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)                                            override;
@@ -52,6 +51,10 @@ public:
     void onTakeDamaged(Enemy& target, BattleContext& ctx, int select)                           override;
     //敵のtakeDamageの中に記述する処理
     void onEnemyKilled(Enemy& target, BattleContext& ctx, int select)                           override;
+    void takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element) override;
+
+    void onHellscapeBasicAttack(Enemy& target, BattleContext& ctx, int select)                          ;
+    bool getIsHellscape() const { return isHellscape; }
 
 private:
     float BasicTrajectoryTable() const;
@@ -60,15 +63,21 @@ private:
     float SkillDmgBoostTrajectoryTable()const;
     float UltTrajectoryTable() const;
     float UltHpAmountTrajectoryTable() const;
+    float UltHpClearTrajectoryTable() const;
     float UltAdjacentTrajectoryTable() const;
     float UltAdjacentHpAmountTrajectoryTable() const;
+    float UltAdjacentHpClearTrajectoryTable() const;
     float GiftTrajectoryTable() const;
 
     void applyHpConsume(float rate);
+    void applyHpPlus(float amount);
     void useNormalBasicAttack(Enemy& enemy, BattleContext& ctx, int select);
     void useEnhancedBasicAttack(Enemy& enmey, BattleContext& ctx, int select);
+    void useFollowUpAttack(BattleContext& ctx);
+
     void applySkillDmgBoostBuff();
     void applyUltHpClear();
+    void applyUltHalfHp();
 
     void applyAdditional2();
     float applyEpAdditional3();
@@ -83,12 +92,23 @@ private:
     int BasicAttackMultiHitCount;
     int SkillHitCount;
     int FollowUpHitCount;
-    int GiftMaxHitCount;
-    int GiftCurrentHitCount;
+
 
     bool AdditionalAbility1_isOn;
     bool AdditionalAbility2_isOn;
     bool AdditionalAbility3_isOn;
+
+    float basicHpConsumeRate;
+    float skillHpConsumeRate;
+    float ultHpConsumeRate;
+
+    float ultHpAmount;
+    float ultHpMaxRate;
+
+    int giftStack;
+    int giftMaxStack;
+    bool canStack;
+        
 
     bool isHellscape; //地獄変状態かどうか
 };

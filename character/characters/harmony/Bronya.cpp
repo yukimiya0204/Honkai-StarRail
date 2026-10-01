@@ -161,20 +161,7 @@ void Bronya::applySkillDefuseDebuff(Character& target, BattleContext& ctx)
         target.buffs.erase(target.buffs.begin() + buffIndex);
 
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, target.status.CurrentHp,
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, 0, false,
-            "CtoC",
-            "defuse_debuff"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, 0, "CtoC", "defuse_debuff" );
     }
     else
     {
@@ -268,6 +255,8 @@ Bronya::~Bronya()
 
 void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
+    printf("[%s]通常攻撃\n", name.c_str());
+    Damage d;
     std::vector<Character*>& party = ctx.getParty();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
@@ -278,6 +267,7 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
     //光円錐の処理
     lightCone->onFirstBasicLightCone(ctx, targetEnemies, select);
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     //キャラの処理
     for(int i = 0; i < party.size(); i++)
     {
@@ -290,26 +280,12 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //EPの追加
     gainEP(20.0f);
 
-    printf("[%s]通常攻撃\n", name.c_str());
-    Damage d;
+
 
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, target.status.CurrentHp,
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), false,
-            "CtoE",
-            "basic_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
     }
@@ -349,25 +325,9 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         }
 
         //ログに記録
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), isCrit,
-            "CtoE",
-            "basic_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "basic_total" );
 
-        if(isSamePath && isCrit)
-        {
-            lightCone->onWarmerCriticalHit(ctx, &target);
-        }
+        lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
 
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
@@ -376,6 +336,7 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
     //光円錐の処理
     lightCone->onLastBasicLightCone(ctx, targetEnemies, select);
+    lightCone->onLastInspectEnemyLightCone(ctx, &target);
     //キャラの処理
     for(int i = 0; i < party.size(); i++)
     {
@@ -407,7 +368,7 @@ void Bronya::useSkillToCharacter(Character& target, BattleContext& ctx, int sele
     targetCharacters.push_back(&target);
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstSkillHealLightCone(ctx, targetCharacters, select);
+    lightCone->onFirstSkillBuffLightCone(ctx, targetCharacters, select);
     //キャラの処理
 
     for(int i = 0; i < party.size(); ++i)
@@ -424,26 +385,12 @@ void Bronya::useSkillToCharacter(Character& target, BattleContext& ctx, int sele
     //EPの追加
     gainEP(30.0f);
 
-    BattleLog::addDamage
-    (
-        status.MaxHp, status.CurrentHp,
-        status.MaxToughness, status.Toughness,
-        status.MaxEP, status.CurrentEP,
-        status.MaxShield, status.Shield,
-        target.status.MaxHp, target.status.CurrentHp,
-        0.0f, 0.0f,
-        target.status.MaxEP, target.status.CurrentEP,
-        target.status.MaxShield, target.status.Shield,
-        this->name, target.name, 0, false,
-        "CtoC",
-        "skill_buff"
-    );
+    BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, 0, "CtoC", "skill_buff" );
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastSkillHealLightCone(ctx, targetCharacters, select);
+    lightCone->onLastSkillBuffLightCone(ctx, targetCharacters, select);
     //キャラの処理
-
     for(int i = 0; i < party.size(); ++i)
     {
         if(party[i] != this)
@@ -467,9 +414,8 @@ void Bronya::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstUltimateHealLightCone(ctx, targetCharacters, select);
+    lightCone->onFirstUltimateBuffLightCone(ctx, targetCharacters, select);
     //キャラの処理
-
     for(int i = 0; i < party.size(); ++i)
     {
         if(party[i] != this)
@@ -486,27 +432,14 @@ void Bronya::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
         applyUltAttackBoostBuff(*party[i], ctx);
         applyUltCritDamageBuff(*party[i], ctx);
         
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            party[i]->status.MaxHp, party[i]->status.CurrentHp,
-            0.0f, 0.0f,
-            party[i]->status.MaxEP, party[i]->status.CurrentEP,
-            party[i]->status.MaxShield, party[i]->status.Shield,
-            this->name, party[i]->name, 0, false,
-            "CtoC",
-            "ult_buff"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(party[i]), false, 0, "CtoC", "ult_buff" );
     }
     
 
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastUltimateHealLightCone(ctx, targetCharacters, select);
+    lightCone->onLastUltimateBuffLightCone(ctx, targetCharacters, select);
     //キャラの処理
 
     for(int i = 0; i < party.size(); ++i)
@@ -557,7 +490,7 @@ void Bronya::onMyTurnStart(BattleContext& ctx)
 {
 }
 
-void Bronya::onMyTurnEnd(BattleContext& ctx)
+void Bronya::onMyTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
 }
 

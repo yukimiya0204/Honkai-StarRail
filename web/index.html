@@ -724,7 +724,7 @@ function isAllyTargetUltimate(casterName){
     const opts = CHARACTER_ULTIMATE_OPTIONS[casterName] || DEFAULT_ULTIMATE_OPTIONS;
     return opts.some(o => o.targetType === "ally");
 }
-const CHARACTER_SKILL_OPTIONS_FOR_CHARACTER= ["Tingyun", "Bailu", "Bronya"];
+const CHARACTER_SKILL_OPTIONS_FOR_CHARACTER= ["Tingyun", "Bailu", "Bronya", "Blade"];
 
 // キャラクター名ごとに、通常時に表示する行動ボタンを定義する
 const CHARACTER_ACTION_OPTIONS = {
@@ -1967,9 +1967,11 @@ async function doSkill(){
         return;
     }
 
+    const isBladeSelfSkill = attacker.name === "Blade";
     const isSkillUser = CHARACTER_SKILL_OPTIONS_FOR_CHARACTER.includes(attacker.name);
+    const targetCharIndex = isBladeSelfSkill ? activeIndex : selectedCharIndex;
     const target = isSkillUser
-        ? state.party[selectedCharIndex]
+        ? state.party[targetCharIndex]
         : state.enemies[selectedEnemyIndex];
 
     if (!target) {
@@ -1981,7 +1983,7 @@ async function doSkill(){
 
     // スキルは味方を対象にするため、Character版を呼び出す
     const res = isSkillUser
-        ? Module._doSkillToUs(activeIndex, selectedCharIndex)
+        ? Module._doSkillToUs(activeIndex, targetCharIndex)
         : Module._doSkill(activeIndex, selectedEnemyIndex);
 
     // 4. C++側が収集した詳細なログ（通常攻撃 → 反撃 → 状態異常など）を表示
@@ -2021,7 +2023,11 @@ function renderActionButtons(){
         const state = JSON.parse(Module.UTF8ToString(ptr));
         const activeIndex = state.activeCharIndex;
         const activeChar = state.party[activeIndex];
-        const options = getActionOptions(activeChar && activeChar.name);
+        const isBladeHellscape = activeChar
+            && activeChar.name === "Blade"
+            && activeChar.isHellscape === true;
+        const options = getActionOptions(activeChar && activeChar.name)
+            .filter(action => !(isBladeHellscape && action === "skill"));
 
         options.forEach(action => {
             const btn = document.createElement("button");

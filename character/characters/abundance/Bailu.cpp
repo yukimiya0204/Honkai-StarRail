@@ -222,20 +222,7 @@ void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     if(!target.isTargetable())
     {
         //ログに追加
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, target.status.CurrentHp,
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), false,
-            "CtoE",
-            "basic_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
     }
@@ -275,20 +262,7 @@ void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         }
 
         //ログに追加
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            target.status.MaxHp, math.sub(target.status.CurrentHp, static_cast<int>(dmg_total)),
-            target.status.MaxToughness, target.status.Toughness,
-            target.status.MaxEP, target.status.CurrentEP,
-            target.status.MaxShield, target.status.Shield,
-            this->name, target.name, static_cast<int>(dmg_total), isCrit,
-            "CtoE",
-            "basic_total"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "basic_total" );
         lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);   
@@ -323,6 +297,8 @@ void Bailu::useSkill(Enemy& target, BattleContext& ctx, int select)
 
 void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int select)
 {
+    Damage d;
+    printf("[%s]スキル使用\n", name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Character*> targetCharacters;
     targetCharacters.push_back(&target);
@@ -343,8 +319,6 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
     //EPの追加
     gainEP(30.0f); 
 
-    Damage d;
-    printf("[%s]スキル使用\n", name.c_str());
     
     //回復量の計算
     float healAmount = status.MaxHp * SkillTrajectoryTable() + SkillValueTrajectoryTable();
@@ -356,20 +330,7 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
         applyAdditional1(target, ctx);
     }
     //ログに追加
-    BattleLog::addDamage
-    (
-        status.MaxHp, status.CurrentHp,
-        status.MaxToughness, status.Toughness,
-        status.MaxEP, status.CurrentEP,
-        status.MaxShield, status.Shield,
-        target.status.MaxHp, target.status.CurrentHp,
-        target.status.MaxToughness, target.status.Toughness,
-        target.status.MaxEP, target.status.CurrentEP,
-        target.status.MaxShield, target.status.Shield,
-        this->name, target.name, static_cast<int>(healAmount), false,
-        "CtoC",
-        "heal"
-    );
+    BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(healAmount), "CtoC", "heal" );
     //遺物の処理
     //光円錐の処理
     //キャラの処理
@@ -398,20 +359,7 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
         }
 
         //ログに追加
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            party[idx]->status.MaxHp, party[idx]->status.CurrentHp,
-            party[idx]->status.MaxToughness, party[idx]->status.Toughness,
-            party[idx]->status.MaxEP, party[idx]->status.CurrentEP,
-            party[idx]->status.MaxShield, party[idx]->status.Shield,
-            this->name, party[idx]->name, static_cast<int>(healAmount), false,
-            "CtoC",
-            "heal"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(party[idx]), false, static_cast<int>(healAmount), "CtoC", "heal" );
         //遺物の処理
         //光円錐の処理
         //キャラの処理
@@ -491,20 +439,7 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
         member->heal(healAmount);
 
         //ログに追加
-        BattleLog::addDamage
-        (
-            status.MaxHp, status.CurrentHp,
-            status.MaxToughness, status.Toughness,
-            status.MaxEP, status.CurrentEP,
-            status.MaxShield, status.Shield,
-            member->status.MaxHp, member->status.CurrentHp,
-            member->status.MaxToughness, member->status.Toughness,
-            member->status.MaxEP, member->status.CurrentEP,
-            member->status.MaxShield, member->status.Shield,
-            this->name, member->name, static_cast<int>(healAmount), false,
-            "CtoC",
-            "heal"
-        );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(member), false, static_cast<int>(healAmount), "CtoC", "heal" );
         //遺物の処理
         //キャラの処理
         onHealEnd(*member, ctx);
@@ -556,7 +491,7 @@ void Bailu::onMyTurnStart(BattleContext& ctx)
 {
 }
 
-void Bailu::onMyTurnEnd(BattleContext& ctx)
+void Bailu::onMyTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
 }
 
@@ -618,20 +553,7 @@ void Bailu::onUltHeal(Character& target, BuffEntry& buff, BattleContext& ctx)
     buff.ableCount--;
     float healAmount = buff.value;
     target.heal(healAmount);
-    BattleLog::addDamage
-    (
-        target.status.MaxHp, target.status.CurrentHp,
-        target.status.MaxToughness, target.status.Toughness,
-        target.status.MaxEP, target.status.CurrentEP,
-        target.status.MaxShield, target.status.Shield,
-        target.status.MaxHp, target.status.CurrentHp,
-        target.status.MaxToughness, target.status.Toughness,
-        target.status.MaxEP, target.status.CurrentEP,
-        target.status.MaxShield, target.status.Shield,
-        this->name, target.name, static_cast<int>(healAmount), false,
-        "CtoC",
-        "ult_heal"
-    );
+    BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&target), false, static_cast<int>(healAmount), "CtoC", "ult_heal" );
 
     if(target.status.CurrentHp >= target.status.MaxHp)
     {

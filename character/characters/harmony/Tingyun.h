@@ -22,7 +22,7 @@ public:
     void onDead(BattleContext& ctx)                                                             override;
     void onTurnStart(BattleContext& ctx)                                                        override;
     void onMyTurnStart(BattleContext& ctx)                                                      override;
-    void onMyTurnEnd(BattleContext& ctx)                                                        override;
+    void onMyTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)                                                        override;
     void onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)                override;
     //characters.cppで記述する処理
     void onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)                 override;

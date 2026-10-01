@@ -1,4 +1,5 @@
 #include "BattleLog.h"
+
 // staticメンバの定義
 std::vector<DamageEvent> BattleLog::events;
 
@@ -7,7 +8,165 @@ void BattleLog::clear(){
     events.clear();
 }
 
-void BattleLog::addDamage(
+void BattleLog::addDamage(void* attacker, void* target, bool isCrit, int value, const std::string& vector, const std::string& type){
+    BattleLog b;
+
+    if(vector == "CtoC") {
+        Character* atk = static_cast<Character*>(attacker);
+        Character* tgt = static_cast<Character*>(target);
+        b.addDamageCtoC(atk, tgt, value, isCrit, type);
+    }
+    else if(vector == "CtoE") {
+        Character* atk = static_cast<Character*>(attacker);
+        Enemy* tgt = static_cast<Enemy*>(target);
+        b.addDamageCtoE(atk, tgt, value, isCrit, type);
+    }
+    else if(vector == "EtoC") {
+        Enemy* atk = static_cast<Enemy*>(attacker);
+        Character* tgt = static_cast<Character*>(target);
+        b.addDamageEtoC(atk, tgt, value, isCrit, type);
+    }
+    else if(vector == "EtoE") {
+        Enemy* atk = static_cast<Enemy*>(attacker);
+        Enemy* tgt = static_cast<Enemy*>(target);
+        b.addDamageEtoE(atk, tgt, value, isCrit, type);
+    }
+}
+
+void BattleLog::addDamageCtoC(
+    Character* attacker,
+    Character* target,
+    int value,
+    bool isCrit,
+    const std::string& type
+){
+    addFinalDamage
+    (
+        attacker->status.MaxHp,
+        attacker->status.CurrentHp,
+        attacker->status.MaxToughness,
+        attacker->status.Toughness,
+        attacker->status.MaxEP,
+        attacker->status.CurrentEP,
+        attacker->status.MaxShield,
+        attacker->status.Shield,
+        target->status.MaxHp,
+        target->status.CurrentHp,
+        target->status.MaxToughness,
+        target->status.Toughness,
+        target->status.MaxEP,
+        target->status.CurrentEP,
+        target->status.MaxShield,
+        target->status.Shield,
+        attacker->name,
+        target->name,
+        value,
+        isCrit,
+        "CtoC",
+        type
+    );
+}
+
+void BattleLog::addDamageCtoE(
+    Character* attacker,
+    Enemy* target,
+    int value,
+    bool isCrit,
+    const std::string& type
+){
+    addFinalDamage(
+        attacker->status.MaxHp,
+        attacker->status.CurrentHp,
+        attacker->status.MaxToughness,
+        attacker->status.Toughness,
+        attacker->status.MaxEP,
+        attacker->status.CurrentEP,
+        attacker->status.MaxShield,
+        attacker->status.Shield,
+        target->status.MaxHp,
+        target->status.CurrentHp,
+        target->status.MaxToughness,
+        target->status.Toughness,
+        target->status.MaxEP,
+        target->status.CurrentEP,
+        target->status.MaxShield,
+        target->status.Shield,
+        attacker->name,
+        target->name,
+        value,
+        isCrit,
+        "CtoE",
+        type
+    );
+}
+
+void BattleLog::addDamageEtoC(
+    Enemy* attacker,
+    Character* target,
+    int value,
+    bool isCrit,
+    const std::string& type
+){
+    addFinalDamage(
+        attacker->status.MaxHp,
+        attacker->status.CurrentHp,
+        attacker->status.MaxToughness,
+        attacker->status.Toughness,
+        attacker->status.MaxEP,
+        attacker->status.CurrentEP,
+        attacker->status.MaxShield,
+        attacker->status.Shield,
+        target->status.MaxHp,
+        target->status.CurrentHp,
+        target->status.MaxToughness,
+        target->status.Toughness,
+        target->status.MaxEP,
+        target->status.CurrentEP,
+        target->status.MaxShield,
+        target->status.Shield,
+        attacker->name,
+        target->name,
+        value,
+        isCrit,
+        "EtoC",
+        type
+    );
+}
+
+void BattleLog::addDamageEtoE(
+    Enemy* attacker,
+    Enemy* target,
+    int value,
+    bool isCrit,
+    const std::string& type
+){
+    addFinalDamage(
+        attacker->status.MaxHp,
+        attacker->status.CurrentHp,
+        attacker->status.MaxToughness,
+        attacker->status.Toughness,
+        attacker->status.MaxEP,
+        attacker->status.CurrentEP,
+        attacker->status.MaxShield,
+        attacker->status.Shield,
+        target->status.MaxHp,
+        target->status.CurrentHp,
+        target->status.MaxToughness,
+        target->status.Toughness,
+        target->status.MaxEP,
+        target->status.CurrentEP,
+        target->status.MaxShield,
+        target->status.Shield,
+        attacker->name,
+        target->name,
+        value,
+        isCrit,
+        "EtoE",
+        type
+    );
+}
+
+void BattleLog::addFinalDamage(
     int attackerMaxHp,
     int attackerCurrentHp,
     int attackerMaxToughness,
@@ -38,11 +197,7 @@ void BattleLog::addDamage(
         });
     }
 
-void BattleLog::addFinalDamage(
-    int damage
-){
-    
-}
+
 
 std::string BattleLog::toJson(){
     std::ostringstream ss;

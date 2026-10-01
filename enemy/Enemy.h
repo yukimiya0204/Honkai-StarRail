@@ -60,7 +60,7 @@ public:
     virtual void act(BattleContext& ctx) {};
     void onTurnStartToResetStack(BattleContext& ctx);// ターン開始時にスタックをリセットする処理
     void onTurnStartToCheckBuffs(BattleContext& ctx); // ターン開始時にバフをチェックする処理
-    void onAttack(& target, BattleContext& ctx, int select);
+    void onAttack(Character& target, BattleContext& ctx, int select);
     virtual void followUp(Character& target, BattleContext& ctx, int select) {};
     virtual void IfKilledEnemy(BattleContext& ctx) {};
     virtual void checkTargetable(BattleContext& ctx) {};
