@@ -1,6 +1,8 @@
 #pragma once
-#include "..\common\BuffId.h"
-#include "..\common\Types.h"
+
+#include "../common/buff/BuffId.h"
+#include "../common/Types.h"
+
 
 
 typedef struct{

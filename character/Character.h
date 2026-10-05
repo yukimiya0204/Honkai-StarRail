@@ -89,7 +89,7 @@ public:
     void printStatus();
     void printfBuffs();
     //光円錐装備 
-    void equipLightCone(LightCone* lc, BattleContext& ctx);
+    void equipCharacter(LightCone* lc, BattleContext& ctx);
     //敵の靭性をfirsttoughnessフラグをリセット
     void resetEnemyFirstToughness(BattleContext& ctx);
     //各キャラの動きをすべてのキャラクターに適応できるようにまとめた
@@ -113,33 +113,83 @@ public:
     virtual void onMyTurnStart(BattleContext& ctx) = 0;
     virtual void onMyTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
     virtual void onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
-    //characters　cppに記述する処理
+    //characters　cppに記述する処理  
+    //whatever this character attack to enemies
     virtual void onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
     virtual void onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
+    //basic attack to enemies
     virtual void onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
     virtual void onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
+    //skill attack to enemies  
     virtual void onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
     virtual void onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
+    //skill to character
     virtual void onSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onOwnSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select) = 0;
     virtual void onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select) = 0;
+    //ultimate attack to enemies
     virtual void onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
     virtual void onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
+    //ultimate to character
     virtual void onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onOwnUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select) = 0;
     virtual void onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select) = 0;
+    //follow up to enemies
     virtual void onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
     virtual void onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) = 0;
+    //crit hit
     virtual void onCriticalHit(Enemy& target, BattleContext& ctx) = 0;
-    virtual void onWarmerCriticalHit(Enemy& target, BattleContext& ctx) = 0;
+    virtual void onOwnCriticalHit(Enemy& target, BattleContext& ctx) = 0;
+    //heal to character 
     virtual void onHealStart(Character& target, BattleContext& ctx) = 0;
     virtual void onHealEnd(Character& target, BattleContext& ctx) = 0;
+    //healed by character
     virtual void onHealedStart(Character& target, BattleContext& ctx) = 0;
     virtual void onHealedEnd(Character& target, BattleContext& ctx) = 0;
+    //stare from outsider
     virtual void onOutSiderHealStart(Character& target, BattleContext& ctx) = 0;
     virtual void onOutSiderHealEnd(Character& target, BattleContext& ctx) = 0;
+
     virtual void onTakeDamaged(Enemy& target, BattleContext& ctx, int select) = 0;
     //敵のtakeDamageの中に記述する処理
     virtual void onEnemyKilled(Enemy& target, BattleContext& ctx, int select) = 0;
     virtual void takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element) {};
+
+    //上記の仮想関数をまとめる
+    //１番最初のキャラクターの処理　主に敵全体を引数に持つ
+    void onFirstBasicCharacter(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select);
+    void onFirstSkillCharacter(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select);
+    void onFirstSkillBuffCharacter(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
+    void onFirstSkillShieldCharacter(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
+    void onFirstSkillHealCharacter(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
+    void onFirstUltimateCharacter(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select);
+    void onFirstUltimateBuffCharacter(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
+    void onFirstUltimateShieldCharacter(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
+    void onFirstUltimateHealCharacter(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
+    void onFirstFollowUpAttackCharacter(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select);
+    //１番最後のキャラクターの処理　主に敵全体を引数に持ち、確認する
+    void onLastBasicCharacter(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select);
+    void onLastSkillCharacter(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select);
+    void onLastSkillBuffCharacter(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
+    void onLastSkillShieldCharacter(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
+    void onLastSkillHealCharacter(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
+    void onLastUltimateCharacter(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select);
+    void onLastUltimateBuffCharacter(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
+    void onLastUltimateShieldCharacter(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
+    void onLastUltimateHealCharacter(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
+    void onLastFollowUpAttackCharacter(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select);
 
 };
 

@@ -143,28 +143,10 @@ Character* CharacterFactory::create(const std::string& name) {
         for (const Relic& r : relics) {
             relicSet.equip(r.slot, r);
         }
-        //printf("[ca]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", c->status.AddedHpNotGame, c->status.AddedAtkNotGame, c->status.AddedDefNotGame, c->status.AddedSpdNotGame);
         relicSet.apply(c);   // ステータスに反映
-        //printf("[cb]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", c->status.AddedHpNotGame, c->status.AddedAtkNotGame, c->status.AddedDefNotGame, c->status.AddedSpdNotGame);
     }
     printf("[create] id : %d\n", c->id);
-    printf("[cc]AddedHpNotGame=%d AtkValue=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", c->status.AddedHpNotGame, c->status.AtkValue, c->status.AddedAtkNotGame, c->status.AddedDefNotGame, c->status.AddedSpdNotGame);
-    
-   
 
-    printf("[DEBUG] 代入後 Hp=%d Atk=%d addedAtk=%d NotGame=%d Def=%d Spd=%d EP=%.1f Level=%d\n\n",
-    c->status.Hp, c->status.Atk,c->status.AddedAtk, c->status.AddedAtkNotGame, c->status.Def, c->status.Spd, c->status.MaxEP, c->status.Level);
-
-
-    printf("基礎ステ%d : 追加ステ%d : 追加後ステ%d\n", c->status.Atk, c->status.AddedAtkNotGame, c->status.RealAtk);
-
-      // ★デバッグ：Statusに代入された後の値を出力 [CharacterFactory.cpp]からの呼び出し
-    printf("[DEBUG] 代入後 MaxHp=%d Atk=%d Def=%d Spd=%d CritRate=%5f,CritDmg=%5f, MaxEP=%.1f\n",
-        c->status.MaxHp, c->status.Atk, c->status.Def, c->status.Spd, c->status.CritRate,
-        c->status.MaxEP, c->status.CritDmg);
-
-    
-    
     printf("[CharacterFactory] %s を生成しました\n",
         name.c_str());
     

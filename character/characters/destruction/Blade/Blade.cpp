@@ -141,7 +141,7 @@ void Blade::useNormalBasicAttack(Enemy& target, BattleContext& ctx, int select)
     }
     gainEP(20.0f);
 
-    Damage d;
+
     printf("[%s] 通常攻撃\n", name.c_str());
 
     

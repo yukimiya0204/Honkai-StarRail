@@ -134,7 +134,7 @@ $sources = @(
     "lightcone\lightcones\harmony\TheForeverVictual.cpp",
     "lightcone\lightcones\harmony\CarveTheMoonWeaveTheClouds.cpp",
     "lightcone\lightcones\harmony\InPursuitOfTheWind.cpp",
-    "common\BuffComment.cpp",
+    "common\buff\BuffComment.cpp",
     "common\Table.cpp",
     "common\DoTCalc.cpp",
     "common\EnemyIdgenerator.cpp"
