@@ -37,6 +37,7 @@ typedef float       AVValue;            //行動値
 #define TOUGHNESS_MULTIPLIER_BASE 0.50f
 #define TOUGHNESS_DENOMINATOR 40.0f
 
+//random rate(int / float) generator
 class RandomGen
 {
 public:
@@ -62,18 +63,23 @@ public:
 
 };
 
+//win judge 
 typedef enum{
     BATTLE_ONGOING,
     BATTLE_WIN,
     BATTLE_LOSE
 }BattleResult;
 
+
+//buff or debuff
 typedef enum{
 //==================================
 //      バフ
 //-----------------
 //      デバフ
 //================================
+
+
 //======基礎ステータス======
 //割合
     //--- BUFF ---
@@ -304,19 +310,18 @@ typedef enum{
 }BuffType;
 
 
-
+//buff or debuff duration type
 typedef enum {
     DURATION_TYPE_TURN,       // 通常のターン数カウント
-    DURATION_TYPE_FOREVER,
+    DURATION_TYPE_FOREVER,    //ターンを減らさない
     DURATION_TYPE_OWN_TURN,   // 自身のターン終了時に消える
     DURATION_TYPE_SUSTAIN
 } DurationType;
 
 
-
+//LightCone Id
 typedef enum {
 //Abundance　豊穣光円錐
-//Abundance 豊穣光円錐
 //星3
     LIGHTCONE_ID_Cornucopia = 100,
     LIGHTCONE_ID_Fine_Fruit = 101,

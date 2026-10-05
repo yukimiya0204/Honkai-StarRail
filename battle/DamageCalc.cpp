@@ -257,3 +257,28 @@ float Damage::ShieldValue_calc(const float baseShield, const float shieldBonus,
     float finalShield = (baseShield * shieldBonus + additiveShield) * (1 + shieldBonusMultiplier);
     return finalShield;
 }
+
+//------------------------
+//キャラクター名によるダメージ計算
+//-----------------------
+float Damage::DamageByCharacterName_calc(const void* attacker, const void* target, std::string vector, std::string type, bool isCrit){
+    
+    
+    if(vector == "CtoC")
+    {
+        return DamageByCharacter(static_cast<const Character*>(attacker), static_cast<const Character*>(target), type, isCrit);
+    }
+    else if(vector == "CtoE")
+    {
+        return DamageByCharacter(static_cast<const Character*>(attacker), static_cast<const Enemy*>(target), type, isCrit);
+    }
+    else if(vector == "EtoC")
+    {
+        return DamageByEnemy(static_cast<const Enemy*>(attacker), static_cast<const Character*>(target), type, isCrit);
+    }
+    else if(vector == "EtoE")
+    {
+        return DamageByEnemy(static_cast<const Enemy*>(attacker), static_cast<const Enemy*>(target), type, isCrit);
+    }
+    return 0.0f; // デフォルトの戻り値
+}

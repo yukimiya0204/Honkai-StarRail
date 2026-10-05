@@ -73,6 +73,7 @@ public:
         const float additiveShield, const float shieldBonusMultiplier);
 
     //キャラクター名によるダメージ計算
-    float DamageByCharacterName_calc(const void* attacker, const void* target, std::string type, );
-
+    float DamageByCharacterName_calc(const void* attacker, const void* target, std::string vector, std::string type, bool isCrit);
+    float DamageByCharacter(const Character* attacker, const Enemy* target, std::string type, bool isCrit);
+    float DamageByEnemy(const Enemy* attacker, const Character* target, std::string type, bool isCrit);
 };

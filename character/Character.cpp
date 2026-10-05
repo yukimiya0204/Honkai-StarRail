@@ -1288,3 +1288,5 @@ void Character::printfBuffs(){
     printf("value   :%.1f\n", b.value);
     }
 }
+
+

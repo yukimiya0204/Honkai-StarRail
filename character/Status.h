@@ -1,5 +1,5 @@
 #pragma once
-#include "../common/BuffId.h"
+#include "../common/buff/BuffId.h"
 #include "../common/Types.h"
 
 

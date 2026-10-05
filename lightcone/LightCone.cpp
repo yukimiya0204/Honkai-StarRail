@@ -27,6 +27,9 @@ void LightCone::print() const{
     Status_print(&baseStatus);
 }
 
+//-------------------------------
+//first basic attack 
+//-------------------------------
 void LightCone::onFirstBasicLightCone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
@@ -48,6 +51,9 @@ void LightCone::onFirstBasicLightCone(BattleContext& ctx, std::vector<Enemy*>& t
     }
 }
 
+//-------------------------------
+//first skill attack  
+//-------------------------------
 void LightCone::onFirstSkillLightCone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
@@ -70,6 +76,9 @@ void LightCone::onFirstSkillLightCone(BattleContext& ctx, std::vector<Enemy*>& t
     
 }
 
+//-------------------------------
+//first skill buff
+//-------------------------------
 void LightCone::onFirstSkillBuffLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
@@ -87,6 +96,9 @@ void LightCone::onFirstSkillBuffLightCone(BattleContext& ctx, std::vector<Charac
     }
 }
 
+//-------------------------------
+//first skill shield
+//-------------------------------
 void LightCone::onFirstSkillShieldLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
@@ -106,6 +118,9 @@ void LightCone::onFirstSkillShieldLightCone(BattleContext& ctx, std::vector<Char
     }
 }
 
+//-------------------------------
+//first skill heal
+//-------------------------------
 void LightCone::onFirstSkillHealLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
@@ -125,6 +140,9 @@ void LightCone::onFirstSkillHealLightCone(BattleContext& ctx, std::vector<Charac
     }
 }
 
+//-------------------------------
+//first ultimate attack
+//-------------------------------
 void LightCone::onFirstUltimateLightCone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
@@ -146,6 +164,9 @@ void LightCone::onFirstUltimateLightCone(BattleContext& ctx, std::vector<Enemy*>
     }
 }
 
+//-------------------------------
+//first ultimate buff
+//-------------------------------
 void LightCone::onFirstUltimateBuffLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
@@ -163,6 +184,9 @@ void LightCone::onFirstUltimateBuffLightCone(BattleContext& ctx, std::vector<Cha
     }
 }
 
+//-------------------------------
+//fisrt ultimate shield 
+//-------------------------------
 void LightCone::onFirstUltimateShieldLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
@@ -182,6 +206,9 @@ void LightCone::onFirstUltimateShieldLightCone(BattleContext& ctx, std::vector<C
     }
 }
 
+//-------------------------------
+//first ultimate heal
+//-------------------------------
 void LightCone::onFirstUltimateHealLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
@@ -203,6 +230,9 @@ void LightCone::onFirstUltimateHealLightCone(BattleContext& ctx, std::vector<Cha
 
 }
 
+//-------------------------------
+//first follow up attack
+//-------------------------------
 void LightCone::onFirstFollowUpAttackLightCone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
@@ -224,6 +254,9 @@ void LightCone::onFirstFollowUpAttackLightCone(BattleContext& ctx, std::vector<E
     }
 }
 
+//-------------------------------
+//あとはai
+//-------------------------------
 void LightCone::onLastBasicLightCone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
