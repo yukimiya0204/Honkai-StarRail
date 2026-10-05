@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../../LightCone.h"
+#include "..\..\LightCone.h"
 
 class Adversarial : public LightCone {
 public:

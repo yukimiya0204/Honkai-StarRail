@@ -1,6 +1,6 @@
 #pragma once
-#include "../common/BuffId.h"
-#include "../common/Types.h"
+#include "..\common\BuffId.h"
+#include "..\common\Types.h"
 
 
 typedef struct{
@@ -68,6 +68,16 @@ typedef struct{
     Rate shieldBoost;
 
     int Level;
+
+    int BasicTrajectory;
+    int SkillTrajectory;
+    int UltTrajectory;
+    int GiftTrajectory;
+    int SkillTrajectory_Main;
+    int SkillTrajectory_Sub;
+    int ClaraSkillSvargTrajectory;
+    int ClaraUltDmgReduceTrajectory;
+    int ClaraUltSvargTrajectory;
 
     float CurrentEP;
     float AbleEP;

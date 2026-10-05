@@ -1,8 +1,8 @@
 #pragma once
 #include <vector>
-#include "../common/Types.h"
-#include "../character/Character.h"
-#include "../enemy/Enemy.h"
+#include "..\common\Types.h"
+#include "..\character\Character.h"
+#include "..\enemy\Enemy.h"
 
 class BattleSimulator;
 class ActionPoints;
@@ -15,12 +15,12 @@ public:
         : party(p), enemies(e), battleSimulator(sim), actionPoints(ap) {}
 
     // 既存のメソッド
-    Character* getCharacterById(Unit_ID id) const;
+    Character* getCharacterById(CharacterID id) const;
     Character* getCharacterByLightCone(const LightCone& lightCone) const;
-    Character* getCharacterByLightConeId(Unit_ID lightConeId) const;
-    Enemy* getEnemyById(Unit_ID id, Unit_ID enemy_id) const;
-    Status* getCharStatusById(Unit_ID id) const;
-    Status* getEnemyStatusById(Unit_ID id, Unit_ID enemy_id) const;
+    Character* getCharacterByLightConeId(LightConeID lightConeId) const;
+    Enemy* getEnemyById(EnemyID id, Unit_ID enemy_id) const;
+    Status* getCharStatusById(CharacterID id) const;
+    Status* getEnemyStatusById(EnemyID id, Unit_ID enemy_id) const;
     int getCharacterIndex(Character* c) const;
     int getEnemyIndex(Enemy* e) const;
 

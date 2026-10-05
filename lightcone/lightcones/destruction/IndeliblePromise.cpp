@@ -1,7 +1,7 @@
 #include "IndeliblePromise.h"
-#include "../../../battle/BattleContext.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\battle\BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
 
 IndeliblePromise::IndeliblePromise(int rank)
 {

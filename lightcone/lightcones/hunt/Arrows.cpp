@@ -1,9 +1,9 @@
 #include <cstdio>
 
 #include "Arrows.h"
-#include "../../../character/Character.h"
-#include "../../../loader/JsonLoader.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\loader\JsonLoader.h"
+#include "..\..\..\battle\BattleContext.h"
 
 
 Arrows::Arrows(int rank) {

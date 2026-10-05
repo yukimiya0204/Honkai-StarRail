@@ -1,6 +1,6 @@
 #include "DreamvilleAdventure.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
 
 DreamvilleAdventure::DreamvilleAdventure(int rank)
 {

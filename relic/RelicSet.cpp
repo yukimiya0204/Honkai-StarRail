@@ -2,7 +2,7 @@
 #include <cstring>
 
 #include "RelicSet.h"
-#include "../loader/jsonloader/RelicJson.h"
+#include "..\loader\jsonloader\RelicJson.h"
 
 
 

@@ -1,7 +1,7 @@
 #include "UnderTheBlueSky.h"
-#include "../../../battle/BattleContext.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\battle\BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
 
 UnderTheBlueSky::UnderTheBlueSky(int rank)
 {

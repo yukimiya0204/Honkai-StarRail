@@ -3,10 +3,10 @@
 #include <string>
 #include <vector>
 
-#include "../common/Types.h"
-#include "../common/Element.h"
-#include "../character/Status.h"
-#include "../common/Math.h"
+#include "..\common\Types.h"
+#include "..\common\Element.h"
+#include "..\character\Status.h"
+#include "..\common\Math.h"
 
 class Character;
 class Enemy;

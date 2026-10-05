@@ -1,7 +1,7 @@
 #include "SomethingIrreplaceable.h"
-#include "../../../character/Character.h"   
-#include "../../../enemy/Enemy.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\character\Character.h"   
+#include "..\..\..\enemy\Enemy.h"
+#include "..\..\..\battle\BattleContext.h"
 #include <cstdio>
 
 SomethingIrreplaceable::SomethingIrreplaceable(int rank) {

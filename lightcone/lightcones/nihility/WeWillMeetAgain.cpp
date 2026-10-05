@@ -1,13 +1,13 @@
 #include "WeWillMeetAgain.h"
-#include "../../../battle/BattleContext.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
-#include "../../../enemy/Enemy.h"
-#include "../../../battle/BattleContext.h"
-#include "../../../battle/DamageCalc.h"
-#include "../../../battle/BattleContext.h"
-#include "../../../battle/BattleLog.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\battle\BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
+#include "..\..\..\enemy\Enemy.h"
+#include "..\..\..\battle\BattleContext.h"
+#include "..\..\..\battle\damage\DamageCalc.h"
+#include "..\..\..\battle\BattleContext.h"
+#include "..\..\..\battle\BattleLog.h"
+#include "..\..\..\battle\BattleContext.h"
 
 WeWillMeetAgain::WeWillMeetAgain(int rank)
 {

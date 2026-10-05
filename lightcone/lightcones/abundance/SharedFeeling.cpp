@@ -1,6 +1,6 @@
 #include "SharedFeeling.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
 
 SharedFeeling::SharedFeeling(int rank)
 {

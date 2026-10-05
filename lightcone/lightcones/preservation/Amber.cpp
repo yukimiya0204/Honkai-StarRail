@@ -1,6 +1,6 @@
 #include "Amber.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
 
 Amber::Amber(int rank)
     : lowHpBoostActive(false)

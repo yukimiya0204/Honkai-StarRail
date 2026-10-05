@@ -1,6 +1,6 @@
 #include "QuidProQuo.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
 
 QuidProQuo::QuidProQuo(int rank)
 {

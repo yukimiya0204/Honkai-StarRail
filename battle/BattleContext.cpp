@@ -1,8 +1,8 @@
 #include "BattleContext.h"
 #include "BattleSimulator.h"
 #include "ActionPoints.h"
-#include "../loader/JsonLoader.h"
-#include "../character/characters/destruction/Blade.h"
+#include "..\loader\JsonLoader.h"
+#include "..\character\characters\destruction\Blade\Blade.h"
 
 Character* BattleContext::getCharacterById(Unit_ID id) const {
     for(auto* c : party) { // メンバ変数の party を使用

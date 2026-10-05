@@ -1,6 +1,6 @@
 #include "DoTCalc.h"
 #include "Table.h"
-#include "../battle/DamageCalc.h"
+#include "..\battle\damage\DamageCalc.h"
 
 //------------------------------------
 // デバフ付与確率

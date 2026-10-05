@@ -1,6 +1,6 @@
 #include "TheForeverVictual.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
 
 TheForeverVictual::TheForeverVictual(int rank)
 {

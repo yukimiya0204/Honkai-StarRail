@@ -4,9 +4,9 @@
 #include <vector>
 #include <unordered_map>   // ← 追加
 
-#include "../JsonLoader.h"
-#include "../../relic/Relic.h"        // ← 追加（Relic構造体）
-#include "../../relic/RelicSet.h"     // RelicSetDefh"
+#include "..\JsonLoader.h"
+#include "..\..\relic\Relic.h"        // ← 追加（Relic構造体）
+#include "..\..\relic\RelicSet.h"     // RelicSetDefh"
 
 class RelicJson : public JsonLoader{
 public : 

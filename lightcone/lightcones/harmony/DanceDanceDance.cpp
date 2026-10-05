@@ -1,6 +1,6 @@
 #include "DanceDanceDance.h"
-#include "../../../battle/BattleContext.h"
-#include "../../../battle/ActionPoints.h"
+#include "..\..\..\battle\BattleContext.h"
+#include "..\..\..\battle\ActionPoints.h"
 
 DanceDanceDance::DanceDanceDance(int rank)
 {

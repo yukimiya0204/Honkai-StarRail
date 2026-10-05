@@ -2,7 +2,7 @@
 
 #include <string>
 
-#include "../character/Status.h"
-#include "../battle/BattleContext.h"
+#include "..\character\Status.h"
+#include "..\battle\BattleContext.h"
 
 std::string commentedBuff(BuffEntry& buff, BattleContext& ctx);

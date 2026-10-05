@@ -1,6 +1,6 @@
 #include "Adversarial.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
 #include <cstdio>
 
 Adversarial::Adversarial(int rank)

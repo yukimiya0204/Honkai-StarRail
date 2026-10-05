@@ -1,5 +1,8 @@
 #include "BattleLog.h"
 
+#include "..\character\Character.h"
+#include "..\enemy\Enemy.h"
+
 // staticメンバの定義
 std::vector<DamageEvent> BattleLog::events;
 

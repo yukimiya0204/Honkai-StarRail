@@ -1,7 +1,7 @@
 #include "GeniusesRepose.h"
-#include "../../../battle/BattleContext.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\battle\BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
 
 GeniusesRepose::GeniusesRepose(int rank)
 {

@@ -1,7 +1,7 @@
 #include "PastAndFuture.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
-#include "../../../battle/ActionPoints.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
+#include "..\..\..\battle\ActionPoints.h"
 
 PastAndFuture::PastAndFuture(int rank)
 {

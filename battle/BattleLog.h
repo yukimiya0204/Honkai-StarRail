@@ -1,8 +1,7 @@
 #pragma once
 
-#include "../character/Character.h"
-#include "../enemy/Enemy.h"
-
+class Character;
+class Enemy;
 
 #include <string>
 #include <sstream>

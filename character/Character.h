@@ -4,15 +4,15 @@
 #include <vector>
 
 
-#include "../lightcone/LightCone.h"
-#include "../common/Math.h"
+#include "..\lightcone\LightCone.h"
+#include "..\common\Math.h"
 
 class BattleContext;
 class Enemy;
 
 class Character{
 public:
-    Unit_ID id;
+    CharacterID id;
     std::string name;
     Element     element;
     Path        path;

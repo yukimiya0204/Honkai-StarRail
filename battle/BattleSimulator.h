@@ -3,8 +3,8 @@
 
 
 #include <vector>
-#include "../character/Character.h"
-#include "../enemy/Enemy.h"
+#include "..\character\Character.h"
+#include "..\enemy\Enemy.h"
 class ActionPoints;
 
 class BattleSimulator{

@@ -1,6 +1,6 @@
 #include "CarveTheMoonWeaveTheClouds.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
 
 CarveTheMoonWeaveTheClouds::CarveTheMoonWeaveTheClouds(int rank)
 {

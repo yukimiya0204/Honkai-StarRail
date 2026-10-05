@@ -1,7 +1,7 @@
 #include "ATrailOfBygoneBlood.h"
-#include "../../../battle/BattleContext.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\battle\BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
 
 ATrailOfBygoneBlood::ATrailOfBygoneBlood(int rank)
 {

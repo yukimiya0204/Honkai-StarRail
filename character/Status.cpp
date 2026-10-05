@@ -73,6 +73,15 @@ Status Status_init(){
     s.shieldBoost = 0.0f;
 
     s.Level = 0;
+    s.BasicTrajectory = 1;
+    s.SkillTrajectory = 1;
+    s.UltTrajectory = 1;
+    s.GiftTrajectory = 1;
+    s.SkillTrajectory_Main = 1;
+    s.SkillTrajectory_Sub = 1;
+    s.ClaraSkillSvargTrajectory = 10;
+    s.ClaraUltDmgReduceTrajectory = 10;
+    s.ClaraUltSvargTrajectory = 10;
 
     s.CurrentEP = 0.0f;
     s.AbleEP = 0.0f;
@@ -164,6 +173,12 @@ Status Status_add(Status a, Status b){
     result.Spd = a.Spd + b.Spd;
 
     result.Level = a.Level;
+    result.BasicTrajectory = a.BasicTrajectory;
+    result.SkillTrajectory = a.SkillTrajectory;
+    result.UltTrajectory = a.UltTrajectory;
+    result.GiftTrajectory = a.GiftTrajectory;
+    result.SkillTrajectory_Main = a.SkillTrajectory_Main;
+    result.SkillTrajectory_Sub = a.SkillTrajectory_Sub;
 
     result.CritDmg = a.CritDmg + b.CritDmg;
     result.CritRate = a.CritRate + b.CritRate;

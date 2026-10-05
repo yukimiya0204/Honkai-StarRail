@@ -3,7 +3,7 @@
 #include <cstring>
 
 #include "Relic.h"
-#include "../character/Character.h"
+#include "..\character\Character.h"
 
 typedef struct{
     int requireCount;//必要なセット数

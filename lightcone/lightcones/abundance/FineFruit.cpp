@@ -1,6 +1,6 @@
 #include "FineFruit.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
 
 FineFruit::FineFruit(int rank)
 {

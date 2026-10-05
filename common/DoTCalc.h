@@ -1,7 +1,7 @@
 #pragma once
 
 
-#include "../character/Status.h"
+#include "..\character\Status.h"
 
 //デバフ付与確率
 float CalcRealChance(const float basechance, const float effectHit, const float effectRes, const float DebuffRes);

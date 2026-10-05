@@ -1,6 +1,6 @@
 #include "ConcertForTwo.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
 
 ConcertForTwo::ConcertForTwo(int rank)
 {

@@ -1,9 +1,9 @@
 #pragma once
 
 #include <string>
-#include "../common/Types.h"
-#include "../common/Element.h"
-#include "../character/Status.h"
+#include "..\common\Types.h"
+#include "..\common\Element.h"
+#include "..\character\Status.h"
 
 
 

@@ -4,8 +4,8 @@
 #include <vector>
 #include <unordered_map>   // ← 追加
 
-#include "../JsonLoader.h"
-#include "../../lightcone/LightCone.h"
+#include "..\JsonLoader.h"
+#include "..\..\lightcone\LightCone.h"
 
 class LightConeJson : public JsonLoader{
 public:

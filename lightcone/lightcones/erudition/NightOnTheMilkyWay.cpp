@@ -1,10 +1,10 @@
 #include <cstdio>
 
 #include "NightOnTheMilkyWay.h"
-#include "../../../character/Character.h"
-#include "../../../enemy/Enemy.h"
-#include "../../../common/DoTCalc.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\enemy\Enemy.h"
+#include "..\..\..\common\DoTCalc.h"
+#include "..\..\..\battle\BattleContext.h"
 
 
 NightOnTheMilkyWay::NightOnTheMilkyWay(int rank) {

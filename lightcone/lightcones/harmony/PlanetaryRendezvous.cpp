@@ -1,6 +1,6 @@
 #include "PlanetaryRendezvous.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
 
 PlanetaryRendezvous::PlanetaryRendezvous(int rank)
 {

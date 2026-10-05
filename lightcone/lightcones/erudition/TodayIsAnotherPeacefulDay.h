@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../../LightCone.h"
+#include "..\..\LightCone.h"
 
 class TodayIsAnotherPeacefulDay : public LightCone {
 public:

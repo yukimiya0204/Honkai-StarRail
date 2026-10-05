@@ -1,6 +1,6 @@
 #include "JourneyForeverPeaceful.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
 
 JourneyForeverPeaceful::JourneyForeverPeaceful(int rank)
 {

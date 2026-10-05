@@ -4,9 +4,9 @@
 #include <vector>
 
 
-#include "../common/Element.h"
-#include "../common/DoTCalc.h"
-#include "../common/Math.h"
+#include "..\common\Element.h"
+#include "..\common\DoTCalc.h"
+#include "..\common\Math.h"
 
 
 class BattleContext;
@@ -17,7 +17,7 @@ class Enemy{
 public:
     Enemy();
     virtual ~Enemy();
-    Unit_ID id;
+    EnemyID id;
     Unit_ID enemy_id;
     std::string name;
     bool        isTurnSkip;

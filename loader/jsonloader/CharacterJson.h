@@ -5,8 +5,8 @@
 #include <unordered_map>   // ← 追加
 
 
-#include "../JsonLoader.h"
-#include "../../character/Status.h"
+#include "..\JsonLoader.h"
+#include "..\..\character\Status.h"
 class CharacterJson : public JsonLoader{
 public:
     // characters.json からステータスを読む

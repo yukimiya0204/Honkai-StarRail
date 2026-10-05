@@ -1,6 +1,6 @@
 #include "PoisedToBloom.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
 
 PoisedToBloom::PoisedToBloom(int rank)
 {

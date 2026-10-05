@@ -1,9 +1,9 @@
 #include <cstdio>
 
 #include "InTheNight.h"
-#include "../../../character/Character.h"
-#include "../../../loader/JsonLoader.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\loader\JsonLoader.h"
+#include "..\..\..\battle\BattleContext.h"
 
 
 InTheNight::InTheNight(int rank) {

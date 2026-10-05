@@ -5,8 +5,8 @@
 #include <unordered_map>   // ← 追加
 
 #include "json.hpp"
-#include "../common/Types.h"       // ← 追加（Unit_ID, BuffType など）
-#include "../common/Element.h"     // Element, Path
+#include "..\common\Types.h"       // ← 追加（Unit_ID, BuffType など）
+#include "..\common\Element.h"     // Element, Path
 
 using json = nlohmann::json;
 
@@ -22,7 +22,7 @@ public:
 
 
     // --- IDと名前の相互変換 ---
-    static Unit_ID nameToId(const std::string& name);
+    static CharacterID nameToId(const std::string& name);
     static std::string idToNameEn(const Unit_ID id);
     static std::string idToNameJp(const Unit_ID id);
     
@@ -42,8 +42,8 @@ protected:
    
     
      // --- マップの宣言 ---
-    static std::unordered_map<std::string, Unit_ID> enToIdMap;
-    static std::unordered_map<std::string, Unit_ID> jpToIdMap;
+    static std::unordered_map<std::string, CharacterID> enToIdMap;
+    static std::unordered_map<std::string, CharacterID> jpToIdMap;
     static std::unordered_map<Unit_ID, std::string> idToJpMap;
     static std::unordered_map<Unit_ID, std::string> idToEnMap;
     
@@ -57,15 +57,15 @@ protected:
 struct EnemyInfo {
     std::string key; // 内部識別名（例: "AutomatonBeetle"）
     std::string jp;  // 日本語名（例: "スライム"）
-    Unit_ID id;          // 数値ID
+    EnemyID id;          // 数値ID
 };
 
 class EnemyLoader {
 private:
     static const std::vector<EnemyInfo> masterList;
 
-    static std::unordered_map<std::string, int> keyToIdMap;
-    static std::unordered_map<std::string, int> jpToIdMap;
+    static std::unordered_map<std::string, EnemyID> keyToIdMap;
+    static std::unordered_map<std::string, EnemyID> jpToIdMap;
     static std::unordered_map<int, std::string> idToJpMap;
     static std::unordered_map<int, std::string> idToKeyMap;
     static bool isInitialized;
@@ -73,7 +73,7 @@ private:
     static void initNameMaps();
 
 public:
-    static Unit_ID nameToId(const std::string& name);
+    static EnemyID nameToId(const std::string& name);
     static std::string keyToJp(const std::string& keyName);
     static std::string jpToKey(const std::string& jpName);
     static std::string idToNameKey(const int id);

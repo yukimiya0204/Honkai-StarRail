@@ -218,36 +218,36 @@ std::string JsonLoader::BuffDebuffTypeToString(const BuffType type){
 struct CharInfo {
     std::string en;
     std::string jp;
-    Unit_ID id;
+    CharacterID id;
 };
 
 
 
 // --- マスターリスト（ここを編集するだけですべて自動反映されます） ---
 static const std::vector<CharInfo> masterList = {
-    {"Trailblazer", "開拓者", 10}, {"Himeko", "姫子", 11}, {"Welt", "ヴェルト", 12},
-    {"March 7th", "三月なのか", 13}, {"Dan Heng", "丹恒", 14}, {"Arlan", "アーラン", 15},
-    {"Asta", "アスター", 16}, {"Herta", "ヘルタ", 117}, {"Bronya", "ブローニャ", 118},
-    {"Seele", "ゼーレ", 19}, {"Tingyun", "停雲", 110}, {"Pela", "ペラ", 111},
-    {"Sampo", "サンポ", 112}, {"Jing Yuan", "景元", 113}, {"Sushang", "素裳", 114},
-    {"Bailu", "白露", 115}, {"Yanqing", "彦卿", 116}, {"Silver Wolf", "銀狼", 117},
-    {"Luocha", "羅刹", 118}, {"Yukong", "御空", 119}, {"Blade", "刃", 120},
-    {"Kafka", "カフカ", 121}, {"Luka", "ルカ", 122}, {"Dan Heng Imbibitor Lunae", "丹恒・飲月", 123},
-    {"Fu Xuan", "符玄", 124}, {"Lynx", "リンクス", 125}, {"Jingliu", "鏡流", 126},
-    {"Topaz & Numby", "トパーズ＆カブ", 127}, {"Guinaifen", "桂乃芬", 128},
-    {"Huohuo", "フォフォ", 129}, {"Argenti", "アルジェンティ", 130}, {"Hanya", "寒鴉", 131},
-    {"Ruan Mei", "ルアン・メェイ", 132}, {"Dr. Ratio", "Dr.レイシオ", 133},
-    {"Xueyi", "雪衣", 134}, {"Black Swan", "ブラックスワン", 135}, {"Misha", "ミーシャ", 136},
-    {"Sparkle", "花火", 137}, {"Acheron", "黄泉", 138}, {"Gallagher", "ギャラガー", 139},
-    {"Aventurine", "アベンチュリン", 140}, {"Robin", "ロビン", 141}, {"Boothill", "ブートヒル", 142},
-    {"Firefly", "ホタル", 143}, {"Jade", "ジェイド", 144}, {"Yunli", "雲璃", 145},
-    {"Jiaoqiu", "椒丘", 146}, {"Feixiao", "飛霄", 147}, {"Lingsha", "霊砂", 148}, {"Clara", "クララ", 149}
-    ,{"SilverWolf_Enhanced", "銀狼（強化）", 150}
+    {"Trailblazer", "開拓者", CHARACTER_ID_TRAILBLAZER}, {"Himeko", "姫子", CHARACTER_ID_HIMEKO}, {"Welt", "ヴェルト", CHARACTER_ID_WELT},
+    {"March 7th", "三月なのか", CHARACTER_ID_MARCH_7TH}, {"Dan Heng", "丹恒", CHARACTER_ID_DAN_HENG}, {"Arlan", "アーラン", CHARACTER_ID_ARLAN},
+    {"Asta", "アスター", CHARACTER_ID_ASTA}, {"Herta", "ヘルタ", CHARACTER_ID_HERTA}, {"Bronya", "ブローニャ", CHARACTER_ID_BRONYA},
+    {"Seele", "ゼーレ", CHARACTER_ID_SEELE}, {"Tingyun", "停雲", CHARACTER_ID_TINGYUN}, {"Pela", "ペラ", CHARACTER_ID_PELA},
+    {"Sampo", "サンポ", CHARACTER_ID_SAMPO}, {"Jing Yuan", "景元", CHARACTER_ID_JING_YUAN}, {"Sushang", "素裳", CHARACTER_ID_SUSHANG},
+    {"Bailu", "白露", CHARACTER_ID_BAILU}, {"Yanqing", "彦卿", CHARACTER_ID_YANQING}, {"Silver Wolf", "銀狼", CHARACTER_ID_SILVER_WOLF},
+    {"Luocha", "羅刹", CHARACTER_ID_LUOCHA}, {"Yukong", "御空", CHARACTER_ID_YUKONG}, {"Blade", "刃", CHARACTER_ID_BLADE},
+    {"Kafka", "カフカ", CHARACTER_ID_KAFKA}, {"Luka", "ルカ", CHARACTER_ID_LUKA}, {"Dan Heng Imbibitor Lunae", "丹恒・飲月", CHARACTER_ID_DAN_HENG_IMBIBITOR_LUNAE},
+    {"Fu Xuan", "符玄", CHARACTER_ID_FU_XUAN}, {"Lynx", "リンクス", CHARACTER_ID_LYNX}, {"Jingliu", "鏡流", CHARACTER_ID_JINGLIU},
+    {"Topaz & Numby", "トパーズ＆カブ", CHARACTER_ID_TOPAZ_NUMBY}, {"Guinaifen", "桂乃芬", CHARACTER_ID_GUINAIFEN},
+    {"Huohuo", "フォフォ", CHARACTER_ID_HUOHUO}, {"Argenti", "アルジェンティ", CHARACTER_ID_ARGENTI}, {"Hanya", "寒鴉", CHARACTER_ID_HANYA},
+    {"Ruan Mei", "ルアン・メェイ", CHARACTER_ID_RUAN_MEI}, {"Dr. Ratio", "Dr.レイシオ", CHARACTER_ID_DR_RATIO},
+    {"Xueyi", "雪衣", CHARACTER_ID_XUEYI}, {"Black Swan", "ブラックスワン", CHARACTER_ID_BLACK_SWAN}, {"Misha", "ミーシャ", CHARACTER_ID_MISHA},
+    {"Sparkle", "花火", CHARACTER_ID_SPARKLE}, {"Acheron", "黄泉", CHARACTER_ID_ACHERON}, {"Gallagher", "ギャラガー", CHARACTER_ID_GALLAGHER},
+    {"Aventurine", "アベンチュリン", CHARACTER_ID_AVENTURINE}, {"Robin", "ロビン", CHARACTER_ID_ROBIN}, {"Boothill", "ブートヒル", CHARACTER_ID_BOOTHILL},
+    {"Firefly", "ホタル", CHARACTER_ID_FIREFLY}, {"Jade", "ジェイド", CHARACTER_ID_JADE}, {"Yunli", "雲璃", CHARACTER_ID_YUNLI},
+    {"Jiaoqiu", "椒丘", CHARACTER_ID_JIAOQIU}, {"Feixiao", "飛霄", CHARACTER_ID_FEIXIAO}, {"Lingsha", "霊砂", CHARACTER_ID_LINGSHA}, {"Clara", "クララ", CHARACTER_ID_CLARA},
+    {"SilverWolf_Enhanced", "銀狼（強化）", CHARACTER_ID_SILVER_WOLF_ENHANCED}
 };
 
 // --- static メンバ変数の実体定義 ---
-std::unordered_map<std::string, Unit_ID> JsonLoader::enToIdMap;
-std::unordered_map<std::string, Unit_ID> JsonLoader::jpToIdMap;
+std::unordered_map<std::string, CharacterID> JsonLoader::enToIdMap;
+std::unordered_map<std::string, CharacterID> JsonLoader::jpToIdMap;
 std::unordered_map<Unit_ID, std::string> JsonLoader::idToJpMap;
 std::unordered_map<Unit_ID, std::string> JsonLoader::idToEnMap;
 bool JsonLoader::isInitialized = false;
@@ -267,11 +267,11 @@ void JsonLoader::initNameMaps() {
 }
 
 // --- 検索・変換関数 ---
-Unit_ID JsonLoader::nameToId(const std::string& name) {
+CharacterID JsonLoader::nameToId(const std::string& name) {
     initNameMaps();
     if (enToIdMap.count(name)) return enToIdMap.at(name);
     if (jpToIdMap.count(name)) return jpToIdMap.at(name);
-    return -1; // 見つからない場合
+    return CHARACTER_ID_UNKNOWN; // 見つからない場合
 }
 
 std::string JsonLoader::enToJp(const std::string& enName) {
@@ -306,19 +306,20 @@ std::string JsonLoader::idToNameJp(const Unit_ID id) {
 
 // --- マスターリスト（ここを編集して敵を追加・変更します） ---
 const std::vector<EnemyInfo> EnemyLoader::masterList = {
-    {"AutomatonBeetle", "オートマトン・ビートル", 20},
-    {"AutomatonHound", "オートマトン・ホウンド", 21},
-    {"AutomatonSpider", "オートマトン・スパイダー", 22},
-    {"SilvermaneCannoneer", "シルバーメイン・キャノニア", 23},
-    {"SilvermaneGunner", "シルバーメイン・ガンナー", 24},
-    {"SilvermaneSoldier", "シルバーメイン戦士", 25},
-    {"Test", "テスト", 2100}
+    {"AutomatonBeetle", "オートマトン・ビートル", ENEMY_ID_AUTOMATON_BEETLE},
+    {"AutomatonHound", "オートマトン・ホウンド", ENEMY_ID_AUTOMATON_HOUND},
+    {"AutomatonSpider", "オートマトン・スパイダー", ENEMY_ID_AUTOMATON_SPIDER},
+    {"SilvermaneCannoneer", "シルバーメイン・キャノニア", ENEMY_ID_SILVERMANE_CANNONEER},
+    {"SilvermaneGunner", "シルバーメイン・ガンナー", ENEMY_ID_SILVERMANE_GUNNER},
+    {"SilvermaneSoldier", "シルバーメイン戦士", ENEMY_ID_SILVERMANE_SOLDIER},
+    {"FuriaeArcher", "フリアエ・アーチャー", ENEMY_ID_FURIAE_ARCHER},
+    {"Test", "テスト", ENEMY_ID_TEST}
     // 必要に応じてここに追加していく
 };
 
 // --- static メンバ変数の実体定義 ---
-std::unordered_map<std::string, int> EnemyLoader::keyToIdMap;
-std::unordered_map<std::string, int> EnemyLoader::jpToIdMap;
+std::unordered_map<std::string, EnemyID> EnemyLoader::keyToIdMap;
+std::unordered_map<std::string, EnemyID> EnemyLoader::jpToIdMap;
 std::unordered_map<int, std::string> EnemyLoader::idToJpMap;
 std::unordered_map<int, std::string> EnemyLoader::idToKeyMap;
 bool EnemyLoader::isInitialized = false;
@@ -338,11 +339,11 @@ void EnemyLoader::initNameMaps() {
 }
 
 // --- 検索・変換関数 ---
-Unit_ID EnemyLoader::nameToId(const std::string& name) {
+EnemyID EnemyLoader::nameToId(const std::string& name) {
     initNameMaps();
     if (keyToIdMap.count(name)) return keyToIdMap.at(name);
     if (jpToIdMap.count(name)) return jpToIdMap.at(name);
-    return -1; // 見つからない場合
+    return ENEMY_ID_UNKNOWN; // 見つからない場合
 }
 
 std::string EnemyLoader::keyToJp(const std::string& keyName) {

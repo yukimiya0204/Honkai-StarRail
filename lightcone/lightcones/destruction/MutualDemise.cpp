@@ -1,7 +1,7 @@
 #include "MutualDemise.h"
-#include "../../../battle/BattleContext.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\battle\BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
 
 MutualDemise::MutualDemise(int rank)
     : critRateActive(false)

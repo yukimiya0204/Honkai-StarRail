@@ -1,9 +1,9 @@
 #include "Swordplay.h"
-#include "../../../battle/BattleContext.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
-#include "../../../enemy/Enemy.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\battle\BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
+#include "..\..\..\enemy\Enemy.h"
+#include "..\..\..\battle\BattleContext.h"
 
 Swordplay::Swordplay(int rank)
 {

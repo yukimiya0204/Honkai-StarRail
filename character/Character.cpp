@@ -3,14 +3,14 @@
 
 
 #include "Character.h"
-#include "characters/nihility/Welt.h"
-#include "characters/harmony/Tingyun.h"
-#include "characters/abundance/Bailu.h"
-#include "../battle/BattleLog.h"
-#include "../common/DoTCalc.h"
-#include "../loader/JsonLoader.h"
-#include "../battle/BattleContext.h"
-#include "../battle/ActionPoints.h"
+#include "characters\nihility\Welt\Welt.h"
+#include "characters\harmony\Tingyun\Tingyun.h"
+#include "characters\abundance\Bailu\Bailu.h"
+#include "..\battle\BattleLog.h"
+#include "..\common\DoTCalc.h"
+#include "..\loader\JsonLoader.h"
+#include "..\battle\BattleContext.h"
+#include "..\battle\ActionPoints.h"
 
 
 

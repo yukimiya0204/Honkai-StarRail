@@ -4,13 +4,13 @@
 
 
 #include "Enemy.h"
-#include "../character/characters/nihility/Welt.h"
-#include "../character/characters/harmony/Tingyun.h"
-#include "../loader/JsonLoader.h"
-#include "../battle/BattleLog.h"
-#include "../battle/DamageCalc.h"
-#include "../battle/BattleContext.h"
-#include "../battle/ActionPoints.h"
+#include "..\character\characters\nihility\Welt\Welt.h"
+#include "..\character\characters\harmony\Tingyun\Tingyun.h"
+#include "..\loader\JsonLoader.h"
+#include "..\battle\BattleLog.h"
+#include "..\battle\damage\DamageCalc.h"
+#include "..\battle\BattleContext.h"
+#include "..\battle\ActionPoints.h"
 
 
 Enemy::Enemy()

@@ -1,7 +1,7 @@
 #include "ADreamScentedInWheat.h"
-#include "../../../battle/BattleContext.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\battle\BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
 
 ADreamScentedInWheat::ADreamScentedInWheat(int rank)
 {

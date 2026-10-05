@@ -1,6 +1,6 @@
 #include "OnlySilenceRemains.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
 
 OnlySilenceRemains::OnlySilenceRemains(int rank)
 {

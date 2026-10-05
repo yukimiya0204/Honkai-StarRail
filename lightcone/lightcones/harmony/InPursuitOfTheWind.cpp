@@ -1,6 +1,6 @@
 #include "InPursuitOfTheWind.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
 
 InPursuitOfTheWind::InPursuitOfTheWind(int rank)
 {

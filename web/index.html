@@ -195,6 +195,56 @@
             overflow: hidden;
             flex: 0 0 auto;
         }
+        #trajectory-slots {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        .trajectory-slot {
+            width: 160px;
+            min-width: 0;
+            flex: 0 0 160px;
+            padding: 8px;
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 4px;
+        }
+        .trajectory-slot-title {
+            display: block;
+            overflow: hidden;
+            margin-bottom: 6px;
+            color: #ddd;
+            font-size: 13px;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .trajectory-level-row {
+            display: flex;
+            min-height: 28px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            font-size: 12px;
+        }
+        .trajectory-level-row label {
+            min-width: 0;
+            flex: 1;
+            overflow-wrap: anywhere;
+        }
+        .trajectory-level-row select {
+            width: 54px;
+            height: 25px;
+            flex: 0 0 54px;
+            border: 1px solid #555;
+            border-radius: 4px;
+            background: #333;
+            color: #fff;
+        }
+        .trajectory-empty {
+            color: #777;
+            font-size: 13px;
+        }
         .card.character-card,
         .card.enemy-card {
             position: relative;
@@ -551,6 +601,10 @@
         <!-- JSで光円錐スロットを生成します -->
     </div>
 
+    <h3>軌跡レベル</h3>
+    <p style="margin-bottom: 8px; color: #bbb; font-size: 13px;">通常攻撃: 1～7 / その他: 1～12（各項目を個別に設定）</p>
+    <div id="trajectory-slots"></div>
+
     <div style="margin: 10px 0 16px; color: #bbb;">
             まず各スロットのキャラクターを選択し、続けてそのキャラクターに装備する光円錐を選択してください。
         </div>
@@ -783,6 +837,44 @@ const LIGHTCONE_CARD_BG_OPACITY = 0.9;
 const LIGHTCONES = [];
 let lightconeSlots = [null, null, null, null];
 let lightconesLoaded = false;
+let trajectoryLevelsBySlot = Array.from({ length: 4 }, () => Object.create(null));
+
+const TRAJECTORY_FIELD_INDEX = {
+    BasicTrajectory: 0,
+    SkillTrajectory: 1,
+    UltTrajectory: 2,
+    GiftTrajectory: 3
+};
+const DEFAULT_TRAJECTORY_VALUES = [1, 1, 1, 1];
+const STANDARD_TRAJECTORY_OPTIONS = [
+    { field: "BasicTrajectory", label: "通常攻撃", max: 7 },
+    { field: "SkillTrajectory", label: "戦闘スキル", max: 12 },
+    { field: "UltTrajectory", label: "必殺技", max: 12 },
+    { field: "GiftTrajectory", label: "天賦", max: 12 }
+];
+const CHARACTER_TRAJECTORY_OPTIONS = {
+    Himeko: STANDARD_TRAJECTORY_OPTIONS,
+    Clara: STANDARD_TRAJECTORY_OPTIONS,
+    Blade: STANDARD_TRAJECTORY_OPTIONS,
+    Seele: STANDARD_TRAJECTORY_OPTIONS,
+    Bronya: STANDARD_TRAJECTORY_OPTIONS,
+    Welt: STANDARD_TRAJECTORY_OPTIONS,
+    Bailu: STANDARD_TRAJECTORY_OPTIONS,
+    Tingyun: STANDARD_TRAJECTORY_OPTIONS,
+    Gepard: STANDARD_TRAJECTORY_OPTIONS,
+    Kafka: STANDARD_TRAJECTORY_OPTIONS,
+    SilverWolf: STANDARD_TRAJECTORY_OPTIONS,
+    SilverWolf_Enhanced: STANDARD_TRAJECTORY_OPTIONS,
+    Yanqing: STANDARD_TRAJECTORY_OPTIONS
+};
+
+function getTrajectoryValues(slotIndex, characterName) {
+    const slotValues = trajectoryLevelsBySlot[slotIndex];
+    if (!slotValues[characterName]) {
+        slotValues[characterName] = [...DEFAULT_TRAJECTORY_VALUES];
+    }
+    return slotValues[characterName];
+}
 
 function getLightconeLabel(lc) {
     return lc.name ? lc.name : lc.classkey ? lc.classkey : "不明";
@@ -923,6 +1015,63 @@ function renderLightconeSlots() {
             };
         }
         div.appendChild(card);
+    });
+    renderTrajectorySlots();
+}
+
+function renderTrajectorySlots() {
+    const div = document.getElementById("trajectory-slots");
+    if (!div) return;
+    div.innerHTML = "";
+
+    partySlots.forEach((characterName, slotIndex) => {
+        const column = document.createElement("div");
+        column.className = "trajectory-slot";
+
+        if (!characterName) {
+            const emptyLabel = document.createElement("span");
+            emptyLabel.className = "trajectory-empty";
+            emptyLabel.textContent = "未選択";
+            column.appendChild(emptyLabel);
+            div.appendChild(column);
+            return;
+        }
+
+        const title = document.createElement("strong");
+        title.className = "trajectory-slot-title";
+        title.textContent = characterName;
+        column.appendChild(title);
+
+        const values = getTrajectoryValues(slotIndex, characterName);
+        const options = CHARACTER_TRAJECTORY_OPTIONS[characterName] || STANDARD_TRAJECTORY_OPTIONS;
+        options.forEach(option => {
+            const row = document.createElement("div");
+            row.className = "trajectory-level-row";
+
+            const selectId = `trajectory-${slotIndex}-${option.field}`;
+            const label = document.createElement("label");
+            label.htmlFor = selectId;
+            label.textContent = option.label;
+            label.title = option.label;
+
+            const select = document.createElement("select");
+            select.id = selectId;
+            for (let level = 1; level <= option.max; level++) {
+                const item = document.createElement("option");
+                item.value = String(level);
+                item.textContent = String(level);
+                select.appendChild(item);
+            }
+            const fieldIndex = TRAJECTORY_FIELD_INDEX[option.field];
+            select.value = String(values[fieldIndex]);
+            select.onchange = () => {
+                values[fieldIndex] = Number(select.value);
+            };
+
+            row.append(label, select);
+            column.appendChild(row);
+        });
+        div.appendChild(column);
     });
 }
 
@@ -1233,11 +1382,15 @@ function goToStatusConfirm(){
         if (name !== null) acc.push(lightconeSlots[idx] || "");
         return acc;
     }, []);
+    const selectedTrajectoryLevels = partySlots.flatMap((name, slotIndex) =>
+        name !== null ? getTrajectoryValues(slotIndex, name) : []
+    );
 
         // ★ ここでログを出して確認！
     console.log("選択された味方:", selectedChars);
     console.log("選択された敵:", selectedEnemies);
     console.log("選択された光円錐:", selectedLightcones);
+    console.log("選択された軌跡レベル:", selectedTrajectoryLevels);
     
    if (selectedChars.length === 0 || selectedEnemies.length === 0) {
         alert("味方と敵をそれぞれ選択してください。");
@@ -1263,16 +1416,23 @@ function goToStatusConfirm(){
     const charData = prepareWasmData(selectedChars);
     const enemyData = prepareWasmData(selectedEnemies);
     const lightconeData = prepareWasmData(selectedLightcones);
+    const trajectoryDataPtr = Module._malloc(selectedTrajectoryLevels.length * 4);
+    selectedTrajectoryLevels.forEach((level, index) => {
+        Module.setValue(trajectoryDataPtr + index * 4, level, "i32");
+    });
 
     // 3. C++呼び出し
     try {
         Module._initBattle(
             charData.arrayPtr, charData.count, 
             enemyData.arrayPtr, enemyData.count,
-            lightconeData.arrayPtr, lightconeData.count
+            lightconeData.arrayPtr, lightconeData.count,
+            trajectoryDataPtr
         );
     } catch (e) {
         console.error("C++エラー:", e);
+        alert("戦闘の初期化に失敗しました。コンソールのエラーを確認してください。");
+        return;
     } finally {
         // 4. 全メモリ解放
         charData.ptrs.forEach(p => Module._free(p));
@@ -1281,6 +1441,7 @@ function goToStatusConfirm(){
         Module._free(enemyData.arrayPtr);
         lightconeData.ptrs.forEach(p => Module._free(p));
         Module._free(lightconeData.arrayPtr);
+        Module._free(trajectoryDataPtr);
     }
 
     Module._status_CalcAgain(false);

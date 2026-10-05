@@ -1,6 +1,6 @@
 #include "Chorus.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
 
 Chorus::Chorus(int rank)
 {

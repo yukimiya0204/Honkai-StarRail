@@ -1,7 +1,7 @@
 #include "ForTomorrowsJourney.h"
-#include "../../../battle/BattleContext.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\battle\BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
 
 ForTomorrowsJourney::ForTomorrowsJourney(int rank)
 {

@@ -1,6 +1,6 @@
 #include "Multiplication.h"
-#include "../../../battle/ActionPoints.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\battle\ActionPoints.h"
+#include "..\..\..\battle\BattleContext.h"
     
 Multiplication::Multiplication(int rank)
 {

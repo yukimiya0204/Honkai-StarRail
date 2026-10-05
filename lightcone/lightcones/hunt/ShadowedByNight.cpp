@@ -1,7 +1,7 @@
 #include "ShadowedByNight.h"
-#include "../../../battle/BattleContext.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\battle\BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
 
 ShadowedByNight::ShadowedByNight(int rank)
 {

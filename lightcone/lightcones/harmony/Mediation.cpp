@@ -1,6 +1,6 @@
 #include "Mediation.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
 
 Mediation::Mediation(int rank)
 {

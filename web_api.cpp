@@ -7,7 +7,7 @@
 #include "common/BuffComment.h"
 #include "battle/BattleLog.h"
 #include "character/CharacterFactory.h"
-#include "character/characters/nihility/Blade.h"
+#include "character/characters/destruction/Blade/Blade.h"
 #include "battle/BattleSimulator.h"
 #include "battle/ActionPoints.h"
 #include "battle/BattleContext.h"
@@ -34,7 +34,7 @@ int getCharacterIndex(Character* c){
 }
 
 EMSCRIPTEN_KEEPALIVE
-void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCount, char** lightconeNames, int lightconeCount){
+void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCount, char** lightconeNames, int lightconeCount, const int* trajectoryLevels){
     ap.units.clear();
     currentActiveIndex = -1;
     CharacterFactory::destroyParty(party);
@@ -54,6 +54,20 @@ void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCou
 
     party = CharacterFactory::createParty(cNames);
     for(int i = 0; i < (int)party.size(); i++){
+        if(trajectoryLevels != nullptr){
+            const int* levels = trajectoryLevels + i * 4;
+            party[i]->status.BasicTrajectory = levels[0];
+            party[i]->status.SkillTrajectory = levels[1];
+            party[i]->status.UltTrajectory = levels[2];
+            party[i]->status.GiftTrajectory = levels[3];
+            party[i]->status.SkillTrajectory_Main = levels[1];
+            party[i]->status.SkillTrajectory_Sub = levels[1];
+            if(party[i]->name == "Clara"){
+                party[i]->status.ClaraSkillSvargTrajectory = levels[1];
+                party[i]->status.ClaraUltDmgReduceTrajectory = levels[2];
+                party[i]->status.ClaraUltSvargTrajectory = levels[2];
+            }
+        }
         if(i < (int)lcKeys.size() && !lcKeys[i].empty()){
             LightCone* lc = CharacterFactory::createLightConeByKey(lcKeys[i]);
             if(lc != nullptr) {
@@ -154,6 +168,16 @@ const char* getBattleState(){
         ss << "{"
             //名前
             << "\"name\":\"" << c->name << "\","
+            << "\"trajectory\":{"
+            << "\"BasicTrajectory\":" << c->status.BasicTrajectory << ","
+            << "\"SkillTrajectory\":" << c->status.SkillTrajectory << ","
+            << "\"UltTrajectory\":" << c->status.UltTrajectory << ","
+            << "\"GiftTrajectory\":" << c->status.GiftTrajectory << ","
+            << "\"SkillTrajectory_Main\":" << c->status.SkillTrajectory_Main << ","
+            << "\"SkillTrajectory_Sub\":" << c->status.SkillTrajectory_Sub << ","
+            << "\"ClaraSkillSvargTrajectory\":" << c->status.ClaraSkillSvargTrajectory << ","
+            << "\"ClaraUltDmgReduceTrajectory\":" << c->status.ClaraUltDmgReduceTrajectory << ","
+            << "\"ClaraUltSvargTrajectory\":" << c->status.ClaraUltSvargTrajectory << "},"
             << "\"isHellscape\":" << (dynamic_cast<Blade*>(c) != nullptr && dynamic_cast<Blade*>(c)->getIsHellscape() ? "true" : "false") << ","
             //HP
             << "\"hp\":"    << c->status.Hp << ","

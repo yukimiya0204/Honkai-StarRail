@@ -1,7 +1,7 @@
 #include "TheMolesWelcomeYou.h"
-#include "../../../battle/BattleContext.h"
-#include "../../../character/Character.h"
-#include "../../../battle/BattleContext.h"
+#include "..\..\..\battle\BattleContext.h"
+#include "..\..\..\character\Character.h"
+#include "..\..\..\battle\BattleContext.h"
 
 TheMolesWelcomeYou::TheMolesWelcomeYou(int rank)
 {

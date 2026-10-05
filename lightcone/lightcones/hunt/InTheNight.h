@@ -1,7 +1,7 @@
 // include/lightcone/lightcones/InTheNight.h
 #pragma once
 
-#include "../../LightCone.h"
+#include "..\..\LightCone.h"
 
 class InTheNight : public LightCone {
 public:
