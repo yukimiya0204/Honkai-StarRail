@@ -155,7 +155,7 @@ Enemy::Enemy()
             if(buff.buffId == DEBUFFID_WELT_ULT_WEIGHTLESS && buff.ableCount > 0)
             {
                 auto it = std::find_if(party.begin(), party.end(), [](Character* character){
-                    return character->name == "Welt";
+                    return character->status.name == "Welt";
                 });
                 if(it != party.end()){
                     Welt* welt = dynamic_cast<Welt*>(*it);

@@ -15,8 +15,8 @@
 Welt::Welt()
 {
     //Character基底クラスのメンバを設定
-    name = "Welt";
-    id   = JsonLoader::nameToId(name);
+    status.name = "Welt";
+    id   = JsonLoader::nameToId(status.name);
     element = ELEMENT_IMAGINARY;
     path = PATH_NIHILITY;
     status.BaseAggro = getBaseAggro(path); //アグロ値の初期化
@@ -356,7 +356,7 @@ Welt::~Welt()
 void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
     Damage d;
-    printf("[%s] 通常攻撃\n", name.c_str());
+    printf("[%s] 通常攻撃\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
@@ -478,7 +478,7 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
 {
     Damage d;
-    printf("[%s] スキル\n", name.c_str());
+    printf("[%s] スキル\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
@@ -693,7 +693,7 @@ void Welt::useSkillToCharacter(Character& target, BattleContext& ctx, int select
 void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
 {
     Damage d;
-    printf("[%s] 必殺技\n", name.c_str());
+    printf("[%s] 必殺技\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();;
     float dmg_total = 0.0f;
@@ -875,6 +875,126 @@ void Welt::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int selec
 {
 }
 
+void Welt::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onOwnSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onCriticalHit(Enemy& target, BattleContext& ctx)
+{
+}
+
+void Welt::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
+{
+}
+
 void Welt::onHealStart(Character& target, BattleContext& ctx)
 {
 }
@@ -903,6 +1023,10 @@ void Welt::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
+void Welt::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
 void Welt::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
 {
     //遺物の処理
@@ -920,7 +1044,7 @@ void Welt::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx,
     }
 
     printf("[%s] %dダメージ -> %d/%d\n",
-    name.c_str(), dmg, 
+    status.name.c_str(), dmg, 
     status.CurrentHp, status.MaxHp);
     //キャラの処理
     //光円錐の処理
@@ -955,7 +1079,7 @@ void Welt::applyAdditional1(std::vector<Enemy*>& target, Character& character, B
                 buff.either = BUFF;
                 buff.buffId = BUFFID_WELT_ADDITIONAL1;
                 buff.type = BUFF_ALL_DMG_UP; // 追加能力1のタイプを設定
-                buff.isOwnBuff = (character.name == this->name ? true : false);
+                buff.isOwnBuff = (character.status.name == this->status.name ? true : false);
                 buff.isChar = true;
                 buff.isSkill = true;
                 buff.isDoT = false;

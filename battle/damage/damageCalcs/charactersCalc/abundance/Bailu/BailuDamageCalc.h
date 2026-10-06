@@ -14,6 +14,7 @@ public:
         AttackType type,
         CharacterID characterId,
         EnemyID enemyId,
+        Unit_ID enemy_id,
         std::vector<BuffEntry>& buffs,
         int HitCount,
         bool isCrit,
@@ -21,7 +22,7 @@ public:
 private:
 
     float Basic_DamageCalc(const Status& attacker, const Status& target, 
-        CharacterID characterId, EnemyID enemyId,
+        CharacterID characterId, EnemyID enemyId, Unit_ID enemy_id,
         std::vector<BuffEntry>& buffs, int HitCount, 
         bool isCrit, BattleContext& ctx) override;
 };

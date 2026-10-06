@@ -6,6 +6,9 @@
 
 Status Status_init(){
     Status s;
+
+    s.name = "";
+    
     s.Hp = 0;
     s.CurrentHp = 0;
     s.MaxHp = 0;

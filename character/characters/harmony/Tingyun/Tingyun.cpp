@@ -17,8 +17,8 @@ Tingyun::Tingyun()
 {
     //Character基底クラスのメンバを設定
     
-    name = "Tingyun";
-    id   = JsonLoader::nameToId(name);
+    status.name = "Tingyun";
+    id   = JsonLoader::nameToId(status.name);
     printf("[Tingyun コンストラクタ]id : %d\n", id);
     element = ELEMENT_LIGHTNING;
     path = PATH_HARMONY;
@@ -65,7 +65,7 @@ void Tingyun::applySkillAttack(Character& target, BattleContext& ctx)
     buff.either   = BUFF;
     buff.buffId   = BUFFID_TINGYUN_SKILL;
     buff.type     = BUFF_ATK_UP;
-    buff.isOwnBuff = (target.name == this->name ? true : false);
+    buff.isOwnBuff = (target.status.name == this->status.name ? true : false);
     buff.isChar   = true;
     buff.isSkill   = true;
     buff.isDoT = false;
@@ -96,7 +96,7 @@ void Tingyun::applyUltDmgBoostBuff(Character& target, BattleContext& ctx)
     buff.either   = BUFF;
     buff.buffId   = BUFFID_TINGYUN_ULT_DMG_BOOST;
     buff.type     = BUFF_ALL_DMG_UP;
-    buff.isOwnBuff = (target.name == this->name ? true : false);
+    buff.isOwnBuff = (target.status.name == this->status.name ? true : false);
     buff.isChar   = true;
     buff.isSkill   = true;
     buff.isDoT = false;
@@ -178,7 +178,7 @@ void Tingyun::applyAdditional1(BattleContext& ctx)
     removeBuffByBuffId(BUFFID_TINGYUN_ADDITIONAL1);
     addBuff(buff);
 
-    printf("[%s] 戦闘スキル発動による追加効果1を適用\n", name.c_str());
+    printf("[%s] 戦闘スキル発動による追加効果1を適用\n", status.name.c_str());
     for(auto& buff: buffs)
     {
         printf("  適用されたバフ: %s\n", JsonLoader::BuffDebuffTypeToString(buff.type).c_str());
@@ -253,7 +253,7 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     gainEP(20.0f);
 
     Damage d;
-    printf("[%s] 通常攻撃\n", name.c_str());
+    printf("[%s] 通常攻撃\n", status.name.c_str());
 
     
     if(!target.isTargetable())
@@ -385,7 +385,7 @@ void Tingyun::useSkillToCharacter(Character& target, BattleContext& ctx, int sel
     //EPの追加
     gainEP(30.0f);
 
-    printf("[%s]スキル\n", name.c_str());
+    printf("[%s]スキル\n", status.name.c_str());
     if(!isSkillActive) { isSkillActive = true; }
 
     applySkillAttack(target, ctx);
@@ -441,7 +441,7 @@ void Tingyun::useUltimateToCharacter(Character& target, BattleContext& ctx, int 
     gainEP(5.0f);
 
     Damage d;
-    printf("[%s]必殺技\n", name.c_str());
+    printf("[%s]必殺技\n", status.name.c_str());
 
     //対象にEPを付与
     target.gainEP(50.0f);
@@ -494,6 +494,126 @@ void Tingyun::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int se
 {
 }
 
+void Tingyun::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onOwnSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onCriticalHit(Enemy& target, BattleContext& ctx)
+{
+}
+
+void Tingyun::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
+{
+}
+
 void Tingyun::onHealStart(Character& target, BattleContext& ctx)
 {
 }
@@ -523,6 +643,10 @@ void Tingyun::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
 }
 
 
+void Tingyun::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
 void Tingyun::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
 {
     //遺物の処理
@@ -540,7 +664,7 @@ void Tingyun::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& c
     }
 
     printf("[%s] %dダメージ -> %d/%d\n",
-    name.c_str(), dmg, 
+    status.name.c_str(), dmg, 
     status.CurrentHp, status.MaxHp);
     //キャラの処理
     //光円錐の処理

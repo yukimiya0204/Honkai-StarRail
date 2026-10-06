@@ -17,8 +17,8 @@ SilverWolf_Enhanced::SilverWolf_Enhanced()
 {
     //Character基底クラスのメンバを設定
     
-    name = "SilverWolf_Enhanced";
-    id   = JsonLoader::nameToId(name);
+    status.name = "SilverWolf_Enhanced";
+    id   = JsonLoader::nameToId(status.name);
     printf("[SilverWolf コンストラクタ]id : %d\n", id);
     element = ELEMENT_QUANTUM;
     path = PATH_NIHILITY;
@@ -412,7 +412,7 @@ SilverWolf_Enhanced::~SilverWolf_Enhanced()
 void SilverWolf_Enhanced::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
     Damage d;
-    printf("[%s] 通常攻撃\n", name.c_str());
+    printf("[%s] 通常攻撃\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
@@ -528,7 +528,7 @@ void SilverWolf_Enhanced::useBasicAttack(Enemy& target, BattleContext& ctx, int 
 void SilverWolf_Enhanced::useSkill(Enemy& target, BattleContext& ctx, int select)
 {
     Damage d;
-    printf("[%s] 戦闘スキル\n", name.c_str());
+    printf("[%s] 戦闘スキル\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
@@ -634,10 +634,14 @@ void SilverWolf_Enhanced::useSkill(Enemy& target, BattleContext& ctx, int select
 
 }
 
+void SilverWolf_Enhanced::useSkillToCharacter(Character& target, BattleContext& ctx, int select)
+{
+}
+
 void SilverWolf_Enhanced::useUltimate(Enemy& target, BattleContext& ctx, int select)
 {
     Damage d;
-    printf("[%s] 奥義：\n", name.c_str());
+    printf("[%s] 奥義：\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
@@ -739,16 +743,160 @@ void SilverWolf_Enhanced::useUltimate(Enemy& target, BattleContext& ctx, int sel
     
 }
 
+void SilverWolf_Enhanced::useUltimateToCharacter(Character& target, BattleContext& ctx, int select)
+{
+}
+
 void SilverWolf_Enhanced::onBattleStart(BattleContext& ctx)
 {
     if(AdditionalAbility2_isOn) gainEP(5.0f);
     if(AdditionalAbility3_isOn) applyAdditional3();
 }
 
+void SilverWolf_Enhanced::onAlive(BattleContext& ctx)
+{
+}
+
+void SilverWolf_Enhanced::onDead(BattleContext& ctx)
+{
+}
+
+void SilverWolf_Enhanced::onTurnStart(BattleContext& ctx)
+{
+}
+
 void SilverWolf_Enhanced::onMyTurnStart(BattleContext& ctx)
 {
     if(AdditionalAbility2_isOn) gainEP(20.0f);
     if(AdditionalAbility3_isOn) applyAdditional3();
+}
+
+void SilverWolf_Enhanced::onMyTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onOwnSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf_Enhanced::onCriticalHit(Enemy& target, BattleContext& ctx)
+{
+}
+
+void SilverWolf_Enhanced::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
+{
 }
 
 void SilverWolf_Enhanced::onHealStart(Character& target, BattleContext& ctx)
@@ -772,6 +920,10 @@ void SilverWolf_Enhanced::onOutSiderHealStart(Character& target, BattleContext& 
 }
 
 void SilverWolf_Enhanced::onOutSiderHealEnd(Character& target, BattleContext& ctx)
+{
+}
+
+void SilverWolf_Enhanced::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
@@ -803,5 +955,9 @@ void SilverWolf_Enhanced::onEnemyKilled(Enemy& target, BattleContext& ctx, int s
             applyElementDebuff(*selectedEnemy, ctx, getElementFromBuffId(AppliedElement));
         }
     }
+}
+
+void SilverWolf_Enhanced::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
+{
 }
 

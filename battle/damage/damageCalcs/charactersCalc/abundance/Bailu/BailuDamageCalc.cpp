@@ -11,6 +11,7 @@ float BailuDamageCalc::Damage(
     AttackType type,
     CharacterID characterId,
     EnemyID enemyId,
+    Unit_ID enemy_id,
     std::vector<BuffEntry>& buffs,
     int HitCount,
     bool isCrit,
@@ -21,22 +22,17 @@ float BailuDamageCalc::Damage(
     switch(type)
     {
         case Basic: 
-            return Basic_DamageCalc(attacker, target, characterId, enemyId, buffs, HitCount, isCrit, ctx);
+            return Basic_DamageCalc(attacker, target, characterId, enemyId, enemy_id, buffs, HitCount, isCrit, ctx);
         default:
             return 0.0f;
     }
 }
 
 
-float BailuDamageCalc::Basic_DamageCalc(
-    const Status& attacker, 
-    const Status& target,
-    CharacterID characterId,
-    EnemyID enemyId,
-    std::vector<BuffEntry>& buffs,
-    int HitCount,
-    bool isCrit,
-    BattleContext& ctx)
+float BailuDamageCalc::Basic_DamageCalc(const Status& attacker, const Status& target,
+    CharacterID characterId, EnemyID enemyId, Unit_ID enemy_id,
+    std::vector<BuffEntry>& buffs, int HitCount, 
+    bool isCrit, BattleContext& ctx)
 {
     float dmg = Damage_calc
     (

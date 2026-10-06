@@ -17,8 +17,8 @@ Seele::Seele()
 {
     //Character基底クラスのメンバを設定
     
-    name = "Seele";
-    id   = JsonLoader::nameToId(name);
+    status.name = "Seele";
+    id   = JsonLoader::nameToId(status.name);
     printf("[Seele コンストラクタ]id : %d\n", id);
     element = ELEMENT_QUANTUM;
     path = PATH_THEHUNT;
@@ -210,7 +210,7 @@ Seele::~Seele()
 void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
     Damage d;
-    printf("[%s] 通常攻撃\n", name.c_str());
+    printf("[%s] 通常攻撃\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
@@ -352,7 +352,7 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
 {
     Damage d;
-    printf("[%s] スキル:\n", name.c_str());
+    printf("[%s] スキル:\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
@@ -577,7 +577,7 @@ void Seele::useSkillByAttack(std::vector<Enemy*>& target, BattleContext& ctx, in
 void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
 {
     Damage d;
-    printf("[%s] スキル:追加攻撃\n", name.c_str());
+    printf("[%s] スキル:追加攻撃\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
@@ -712,7 +712,7 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
 void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
 {
     Damage d;
-    printf("[%s] スキル:追加攻撃\n", name.c_str());
+    printf("[%s] スキル:追加攻撃\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
@@ -844,7 +844,7 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
 void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
 {
     Damage d;
-    printf("[%s] 奥義：乱れ蝶\n", name.c_str());
+    printf("[%s] 奥義：乱れ蝶\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
@@ -1022,6 +1022,126 @@ void Seele::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int sele
     }
 }
 
+void Seele::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onOwnSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onCriticalHit(Enemy& target, BattleContext& ctx)
+{
+}
+
+void Seele::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
+{
+}
+
 void Seele::onHealStart(Character& target, BattleContext& ctx)
 {
 }
@@ -1051,6 +1171,10 @@ void Seele::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
 }
 
 //CharacterクラスのtakeDamageをオーバーライドする
+void Seele::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
 void Seele::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
 {
     //遺物の処理
@@ -1068,7 +1192,7 @@ void Seele::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx
     }
 
     printf("[%s] %dダメージ -> %d/%d\n",
-    name.c_str(), dmg, 
+    status.name.c_str(), dmg, 
     status.CurrentHp, status.MaxHp);
     //キャラの処理
     //光円錐の処理

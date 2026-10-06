@@ -13,7 +13,6 @@ class Enemy;
 class Character{
 public:
     CharacterID id;
-    std::string name;
     Element     element;
     Path        path;
     bool        isSamePath;
@@ -22,6 +21,7 @@ public:
     bool        isCritOnAttack;
     Status      status;
     Math        math;
+    
 
     LightCone* lightCone;
     std::vector<BuffEntry> buffs;

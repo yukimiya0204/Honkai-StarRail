@@ -14,8 +14,8 @@ Kafka::Kafka()
 {
     //Character基底クラスのメンバを設定
     
-    name = "Kafka";
-    id   = JsonLoader::nameToId(name);
+    status.name = "Kafka";
+    id   = JsonLoader::nameToId(status.name);
     printf("[Kafka コンストラクタ]id : %d\n", id);
     element = ELEMENT_LIGHTNING;
     path = PATH_NIHILITY;
@@ -140,7 +140,7 @@ void Kafka::applyUltDoT(Enemy& target, BattleContext& ctx)
 void Kafka::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
     Damage d;
-    printf("[%s] 通常攻撃\n", name.c_str());
+    printf("[%s] 通常攻撃\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
@@ -260,7 +260,7 @@ void Kafka::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 void Kafka::useSkill(Enemy& target, BattleContext& ctx, int select)
 {
     Damage d;
-    printf("[%s] 戦闘スキル\n", name.c_str());
+    printf("[%s] 戦闘スキル\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     std::vector<Enemy*> AdjacentTargets = ctx.getAdjacentTargets(&target, std::find(enemies.begin(), enemies.end(), &target) - enemies.begin());
@@ -455,7 +455,7 @@ void Kafka::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
 void Kafka::useUltimate(Enemy& target, BattleContext& ctx, int select)
 {
     Damage d;
-    printf("[%s] 奥義：\n", name.c_str());
+    printf("[%s] 奥義：\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
@@ -580,7 +580,7 @@ void Kafka::applyFollowUp(Enemy& target, BattleContext& ctx, int select)
     GiftCurrentHitCount--;
     
     Damage d;
-    printf("[%s] 追撃\n", name.c_str());
+    printf("[%s] 追撃\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
@@ -730,7 +730,15 @@ void Kafka::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int selec
 {
 }
 
+void Kafka::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
 void Kafka::onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Kafka::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
 }
 
@@ -738,7 +746,15 @@ void Kafka::onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx,
 {
 }
 
+void Kafka::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
 void Kafka::onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Kafka::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
 }
 
@@ -746,7 +762,31 @@ void Kafka::onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int s
 {
 }
 
+void Kafka::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
 void Kafka::onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Kafka::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Kafka::onSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Kafka::onOwnSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Kafka::onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Kafka::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
@@ -754,7 +794,31 @@ void Kafka::onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, in
 {
 }
 
+void Kafka::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
 void Kafka::onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Kafka::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Kafka::onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Kafka::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Kafka::onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Kafka::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
@@ -762,7 +826,15 @@ void Kafka::onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, i
 {
 }
 
+void Kafka::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
 void Kafka::onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Kafka::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
 }
 
@@ -770,18 +842,9 @@ void Kafka::onCriticalHit(Enemy& target, BattleContext& ctx)
 {
 }
 
-void Kafka::onWarmerCriticalHit(Enemy& target, BattleContext& ctx)
+void Kafka::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
 {
 }
-
-void Kafka::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
-{
-}
-
-void Kafka::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
-{
-}
-
 
 void Kafka::onHealStart(Character& target, BattleContext& ctx)
 {
@@ -804,6 +867,14 @@ void Kafka::onOutSiderHealStart(Character& target, BattleContext& ctx)
 }
 
 void Kafka::onOutSiderHealEnd(Character& target, BattleContext& ctx)
+{
+}
+
+void Kafka::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Kafka::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
 {
 }
 

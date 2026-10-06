@@ -7,6 +7,8 @@
 
 typedef struct{
 
+    std::string name;
+
     HP Hp;
     HP CurrentHp; 
     HP MaxHp;

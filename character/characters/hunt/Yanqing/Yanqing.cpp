@@ -17,8 +17,8 @@ Yanqing::Yanqing()
 {
     //Character基底クラスのメンバを設定
     
-    name = "Yanqing";
-    id   = JsonLoader::nameToId(name);
+    status.name = "Yanqing";
+    id   = JsonLoader::nameToId(status.name);
     printf("[Tingyun コンストラクタ]id : %d\n", id);
     element = ELEMENT_ICE;
     path = PATH_THEHUNT;
@@ -411,7 +411,7 @@ Yanqing::~Yanqing()
 void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
     Damage d;
-    printf("[%s] 通常攻撃\n", name.c_str());
+    printf("[%s] 通常攻撃\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
@@ -535,7 +535,7 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
 {
     Damage d;
-    printf("[%s] 戦闘スキル\n", name.c_str());
+    printf("[%s] 戦闘スキル\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
@@ -660,10 +660,14 @@ void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
 
 }
 
+void Yanqing::useSkillToCharacter(Character& target, BattleContext& ctx, int select)
+{
+}
+
 void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
 {
     Damage d;
-    printf("[%s] 奥義：\n", name.c_str());
+    printf("[%s] 奥義：\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
@@ -769,6 +773,22 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
     
 }
 
+void Yanqing::useUltimateToCharacter(Character& target, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onBattleStart(BattleContext& ctx)
+{
+}
+
+void Yanqing::onAlive(BattleContext& ctx)
+{
+}
+
+void Yanqing::onDead(BattleContext& ctx)
+{
+}
+
 void Yanqing::onTurnStart(BattleContext& ctx)
 {
     if(!isBuffActive(BUFFID_YANQING_SOULSTEEL_SYNC))
@@ -779,6 +799,14 @@ void Yanqing::onTurnStart(BattleContext& ctx)
     }
 }
 
+void Yanqing::onMyTurnStart(BattleContext& ctx)
+{
+}
+
+void Yanqing::onMyTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
 void Yanqing::onTurnEnd(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
 {
     if(!isBuffActive(BUFFID_YANQING_SOULSTEEL_SYNC))
@@ -787,6 +815,126 @@ void Yanqing::onTurnEnd(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, 
         removeBuffByBuffId(BUFFID_YANQING_GIFT_CRIT_DMG_UP); // 会心ダメージ
         removeBuffByBuffId(BUFFID_YANQING_ADDITIONAL2); 
     }
+}
+
+void Yanqing::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onOwnSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onCriticalHit(Enemy& target, BattleContext& ctx)
+{
+}
+
+void Yanqing::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
+{
 }
 
 void Yanqing::onHealStart(Character& target, BattleContext& ctx)
@@ -818,3 +966,11 @@ void Yanqing::onTakeDamaged(Enemy& enemy, BattleContext& ctx, int select)
     //ダメージを受けたときにスキルのバフを解除する
     resetBuffOnHit();
 }
+void Yanqing::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
+{
+}
+

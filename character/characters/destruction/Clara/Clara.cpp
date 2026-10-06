@@ -13,8 +13,8 @@
 Clara::Clara()
 {
     //Character基底クラスのメンバを設定
-    name = "Clara";
-    id   = JsonLoader::nameToId(name);
+    status.name = "Clara";
+    id   = JsonLoader::nameToId(status.name);
     element = ELEMENT_PHYSICAL;
     path = PATH_DESTRUCTION;
     status.BaseAggro = getBaseAggro(path); //アグロ値の初期化
@@ -57,7 +57,7 @@ void Clara::applyUltDmgMigrationBuff()
     buff.duration = 2; 
     buff.stack = -1;
     buff.durationType = DURATION_TYPE_TURN; 
-    printf("[%s] ダメージ移行バフが適用されました。\n", name.c_str());
+    printf("[%s] ダメージ移行バフが適用されました。\n", status.name.c_str());
 
     removeBuffByBuffId(BUFFID_CLARA_DMG_MIGRATION_ULT);
     addBuff(buff);
@@ -79,7 +79,7 @@ void Clara::applyUltAggroUpBuff()
     buff.duration = 2; 
     buff.stack = -1;
     buff.durationType = DURATION_TYPE_TURN; 
-    printf("[%s] アグロ上昇バフが適用されました。\n", name.c_str());
+    printf("[%s] アグロ上昇バフが適用されました。\n", status.name.c_str());
 
     removeBuffByBuffId(BUFFID_CLARA_AGGRO_UP_ULT);
     addBuff(buff);
@@ -101,7 +101,7 @@ void Clara::applyTalentDmgMigrationBuff()
     buff.duration = -1; // 永続
     buff.stack = -1;
     buff.durationType = DURATION_TYPE_FOREVER; // 永続
-    printf("[%s] ダメージ移行バフが適用されました。\n", name.c_str());
+    printf("[%s] ダメージ移行バフが適用されました。\n", status.name.c_str());
 
     removeBuffByBuffId(BUFFID_CLARA_DMG_MIGRATION_TALENT);
     addBuff(buff);
@@ -123,7 +123,7 @@ void Clara::applyCounterAttackStackBuff()
     buff.duration = 2; 
     buff.stack = 2; // スタック数を1に設定
     buff.durationType = DURATION_TYPE_TURN; // ターン終了時に消える
-    printf("[%s] 反撃スタックバフが適用されました。\n", name.c_str());
+    printf("[%s] 反撃スタックバフが適用されました。\n", status.name.c_str());
 
     removeBuffByBuffId(BUFFID_CLARA_COUNTER_STACK);
     addBuff(buff);
@@ -146,7 +146,7 @@ void Clara::applyCounterAttackBuff(Enemy& target)
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_FOREVER; // 永続
 
-    printf("[%s] 反撃バフが適用されました。\n", name.c_str());
+    printf("[%s] 反撃バフが適用されました。\n", status.name.c_str());
 
     target.removeBuffByBuffId(DEBUFFID_CLARA_COUNTER_MARK);
     target.addBuff(buff);
@@ -168,7 +168,7 @@ void Clara::applyAdditional3Buff()
     buff.duration = -1; 
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_FOREVER; // 永続
-    printf("[%s] 追加3バフが適用されました。\n", name.c_str());
+    printf("[%s] 追加3バフが適用されました。\n", status.name.c_str());
 
     removeBuffByBuffId(BUFFID_CLARA_ADDITIONAL3);
     addBuff(buff);
@@ -179,7 +179,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx, int select)
 {
     
     Damage d;
-    printf("[%s] 反撃\n", name.c_str());
+    printf("[%s] 反撃\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     Enemy* e = &target;
     float dmg_total = 0.0f;
@@ -320,7 +320,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
 
     if(buff.stack <= 0) // 反撃スタックが0の場合
     {
-        printf("[%s] 反撃スタックが0のため、反撃を行えませんでした。\n", name.c_str());
+        printf("[%s] 反撃スタックが0のため、反撃を行えませんでした。\n", status.name.c_str());
         return ;
     }
 
@@ -330,7 +330,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
     gainEP(5.0f);
 
     Damage d;
-    printf("[%s] 反撃（スタック）\n", name.c_str());
+    printf("[%s] 反撃（スタック）\n", status.name.c_str());
 
 
     // 敵が攻撃可能でないとき
@@ -398,6 +398,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
         {
             e->resetFirstToughness();
         }
+        
 
         //隣接する敵へのダメージ処理1
         for(auto adjacentEnemy : adjacentEnemies)
@@ -416,45 +417,18 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
             }
             else
             {
-                counterTrajectory = mTable.Clara_GiftTrajectoryTable.Get() + mTable.Clara_UltSvargTrajectoryTable.Get();
-
-                // 乱数の初期化と会心判定
-                float roll = RandomGen::getRandomFloat();
-                isCrit = false;
-
-                if(roll < status.CritRate)
-                {
-                    isCrit = true;    
-                    if(isCritOnAttack == false) isCritOnAttack = true;
-                }        
-
-                //ダメージ計算
-                dmg = d.Damage_calc
-                (
-                    d.BaseDmg_calc(status.RealAtk, counterTrajectory, 0.0f),
-                    d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-                    d.DamageCoefficient_calc(status.Physical_DMG_Boost, status.Follow_DMG_Boost),
-                    d.WeakMultiplier(status.Weaken),
-                    d.DamageCalc_defMultiplier(adjacentEnemy->status.Level,
-                    status.Level, adjacentEnemy->status.RealDef, 0.0f, status.def_Ignore),
-                    d.AttributeRes_calc(adjacentEnemy->status.Physical_RES, status.Physical_RES_PEN),
-                    d.DMGTaken_calc(adjacentEnemy->status.Physical_DMG_Taken, status.Follow_DMG_Taken),
-                    d.DMG_Mitigation_Multiplier(adjacentEnemy->buffs),
-                    d.BreakMulti_calc(adjacentEnemy->status.Toughness),
-                    &adjacentEnemy->status
-                );
-
-                dmg_personal += dmg;
+                dmg_personal = DamageCalc.EnhancedFollowUpAdjacent_DamageCalc(
+                    status, adjacentEnemy->status,
+                    id, adjacentEnemy->id, adjacentEnemy->enemy_id,
+                    buffs, HitCount,
+                    isCrit, ctx);
+                
                 // ログに記録
                 BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(adjacentEnemy), isCrit, static_cast<int>(dmg), "CtoE", "counter" );
                 lightCone->onCriticalHitLightCone(ctx, adjacentEnemy, isCrit);
             }
-
-            //ログに記録
-            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(adjacentEnemy), false, static_cast<int>(dmg_personal), "CtoE", "counter" );
-            
             //ダメージを与える
-                adjacentEnemy->takeDamage(static_cast<int>(dmg_personal), this, "counter", ctx);
+            adjacentEnemy->takeDamage(static_cast<int>(dmg_personal), this, "counter", ctx);
 
             //すべての敵に与えたダメージを合計する
             dmg_total += dmg_personal;
@@ -491,7 +465,7 @@ Clara::~Clara()
 void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select) 
 {
     Damage d;
-    printf("[%s] 通常攻撃\n", name.c_str());
+    printf("[%s] 通常攻撃\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
@@ -627,7 +601,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
     gainEP(30.0f);
     //スキルの処理
     Damage d;
-    printf("[%s] スキル\n", name.c_str());
+    printf("[%s] スキル\n", status.name.c_str());
 
     for(auto e : enemies)
     {
@@ -845,6 +819,126 @@ void Clara::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int sele
     
 
 
+void Clara::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onOwnSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onCriticalHit(Enemy& target, BattleContext& ctx)
+{
+}
+
+void Clara::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
+{
+}
+
 void Clara::onHealStart(Character& target, BattleContext& ctx)
 {
 }
@@ -887,6 +981,10 @@ void Clara::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
 }
 
 //CharacterクラスのtakeDamageをオーバーライドする
+void Clara::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
 void Clara::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
 {
     std::vector<Enemy*>& enemies = ctx.getEnemies();
@@ -907,7 +1005,7 @@ void Clara::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx
     }
 
     printf("[%s] %dダメージ -> %d/%d\n",
-    name.c_str(), dmg, 
+    status.name.c_str(), dmg, 
     status.CurrentHp, status.MaxHp);
     //キャラの処理
     applyCounterAttackBuff(*ctx.getEnemyById(id, enemy_id));            // 反撃マークを付与する

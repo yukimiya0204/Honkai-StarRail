@@ -17,8 +17,8 @@ SilverWolf::SilverWolf()
 {
     //Character基底クラスのメンバを設定
     
-    name = "SilverWolf";
-    id   = JsonLoader::nameToId(name);
+    status.name = "SilverWolf";
+    id   = JsonLoader::nameToId(status.name);
     printf("[SilverWolf コンストラクタ]id : %d\n", id);
     element = ELEMENT_QUANTUM;
     path = PATH_NIHILITY;
@@ -368,7 +368,7 @@ SilverWolf::~SilverWolf()
 void SilverWolf::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
     Damage d;
-    printf("[%s] 通常攻撃\n", name.c_str());
+    printf("[%s] 通常攻撃\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
@@ -486,7 +486,7 @@ void SilverWolf::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 void SilverWolf::useSkill(Enemy& target, BattleContext& ctx, int select)
 {
     Damage d;
-    printf("[%s] 戦闘スキル\n", name.c_str());
+    printf("[%s] 戦闘スキル\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
@@ -594,10 +594,14 @@ void SilverWolf::useSkill(Enemy& target, BattleContext& ctx, int select)
 
 }
 
+void SilverWolf::useSkillToCharacter(Character& target, BattleContext& ctx, int select)
+{
+}
+
 void SilverWolf::useUltimate(Enemy& target, BattleContext& ctx, int select)
 {
     Damage d;
-    printf("[%s] 奥義：\n", name.c_str());
+    printf("[%s] 奥義：\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
@@ -700,6 +704,158 @@ void SilverWolf::useUltimate(Enemy& target, BattleContext& ctx, int select)
     
 }
 
+void SilverWolf::useUltimateToCharacter(Character& target, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onBattleStart(BattleContext& ctx)
+{
+}
+
+void SilverWolf::onAlive(BattleContext& ctx)
+{
+}
+
+void SilverWolf::onDead(BattleContext& ctx)
+{
+}
+
+void SilverWolf::onTurnStart(BattleContext& ctx)
+{
+}
+
+void SilverWolf::onMyTurnStart(BattleContext& ctx)
+{
+}
+
+void SilverWolf::onMyTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onOwnSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onCriticalHit(Enemy& target, BattleContext& ctx)
+{
+}
+
+void SilverWolf::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
+{
+}
+
 void SilverWolf::onHealStart(Character& target, BattleContext& ctx)
 {
 }
@@ -721,6 +877,18 @@ void SilverWolf::onOutSiderHealStart(Character& target, BattleContext& ctx)
 }
 
 void SilverWolf::onOutSiderHealEnd(Character& target, BattleContext& ctx)
+{
+}
+
+void SilverWolf::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
 {
 }
 

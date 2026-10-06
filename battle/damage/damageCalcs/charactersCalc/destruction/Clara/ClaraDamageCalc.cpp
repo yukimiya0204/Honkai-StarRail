@@ -3,46 +3,118 @@
 ClaraDamageCalc::ClaraDamageCalc() {}
 ClaraDamageCalc::~ClaraDamageCalc() {}
 
-float ClaraDamageCalc::Damage(const Status& attacker, const Status& target, AttackType type, CharacterID, EnemyID, std::vector<BuffEntry>& buffs, int, bool isCrit, BattleContext&)
+float ClaraDamageCalc::Damage(const Status& attacker, const Status& target, 
+	AttackType type, CharacterID characterID, EnemyID enemyID, Unit_ID enemy_id,
+	std::vector<BuffEntry>& buffs, int HitCount, 
+	bool isCrit, BattleContext& ctx)
 {
 	Status trajectoryStatus = attacker;
 	mTable.Inititalize(&trajectoryStatus);
+
 	switch(type)
 	{
-		case Basic:
-		case EnhancedBasic: return BasicDamageCalc(attacker, target, buffs, isCrit);
-		case Skill:
-		case EnhancedSkill: return SkillDamageCalc(attacker, target, buffs, isCrit);
-		case FollowUp:
-		case EnhancedFollowUp: return FollowUpDamageCalc(attacker, target, buffs, isCrit);
+		case Basic: return Basic_DamageCalc(attacker, target, characterID, enemyID, enemy_id, buffs, HitCount, isCrit, ctx);
+		case Skill: return Skill_DamageCalc(attacker, target, characterID, enemyID, enemy_id, buffs, HitCount, isCrit, ctx);
+		case FollowUp: return FollowUp_DamageCalc(attacker, target, characterID, enemyID, enemy_id, buffs, HitCount, isCrit, ctx);
+		case EnhancedFollowUp: return EnhancedFollowUp_DamageCalc(attacker, target, characterID, enemyID, enemy_id, buffs, HitCount, isCrit, ctx);
+		case EnhancedFollowUp_Adjacent: return EnhancedFollowUpAdjacent_DamageCalc(attacker, target, characterID, enemyID, enemy_id, buffs, HitCount, isCrit, ctx);
 		default: return 0.0f;
 	}
 }
 
-float ClaraDamageCalc::BasicDamageCalc(const Status& attacker, const Status& target, std::vector<BuffEntry>& buffs, bool isCrit)
+float ClaraDamageCalc::Basic_DamageCalc(const Status& attacker, const Status& target,
+	CharacterID characterId, EnemyID enemyId, Unit_ID enemy_id, 
+	std::vector<BuffEntry>& buffs, int HitCount,
+	bool isCrit, BattleContext& ctx)
 {
-	return CalculateDamage(attacker, target, Basic, attacker.RealAtk, mTable.Clara_BasicTrajectoryTable.Get(), buffs, isCrit);
+	float dmg = Damage_calc
+        (
+            BaseDmg_calc(attacker.RealAtk, mTable.Clara_BasicTrajectoryTable.Get(), 0.0f),
+            DamageCalc_critMultiplier(isCrit, attacker.CritDmg),
+            DamageCoefficient_calc(attacker.Physical_DMG_Boost, attacker.Basic_DMG_Boost),
+            WeakMultiplier(attacker.Weaken),
+            DamageCalc_defMultiplier(target.Level,
+            attacker.Level, target.RealDef, 0.0f, attacker.def_Ignore),
+            AttributeRes_calc(target.Physical_RES, attacker.Physical_RES_PEN),
+            DMGTaken_calc(target.Physical_DMG_Taken, attacker.Basic_DMG_Taken),
+            DMG_Mitigation_Multiplier(buffs),
+            BreakMulti_calc(target.Toughness),
+            &target
+        );
+	return dmg;
 }
 
-float ClaraDamageCalc::SkillDamageCalc(const Status& attacker, const Status& target, std::vector<BuffEntry>& buffs, bool isCrit)
+float ClaraDamageCalc::Skill_DamageCalc(const Status& attacker, const Status& target,
+	CharacterID characterId, EnemyID enemyId, Unit_ID enemy_id, 
+	std::vector<BuffEntry>& buffs, int HitCount,
+	bool isCrit, BattleContext& ctx)
 {
-	return CalculateDamage(attacker, target, Skill, attacker.RealAtk, mTable.Clara_SkillTrajectoryTable.Get(), buffs, isCrit);
+	float dmg = Damage_calc
+                (
+                    BaseDmg_calc(attacker.RealAtk, mTable.Clara_SkillTrajectoryTable.Get(), 0.0f),
+                    DamageCalc_critMultiplier(isCrit, attacker.CritDmg),
+                    DamageCoefficient_calc(attacker.Physical_DMG_Boost, attacker.Skill_DMG_Boost),
+                    WeakMultiplier(attacker.Weaken),
+                    DamageCalc_defMultiplier(target.Level,
+                    attacker.Level, target.RealDef, 0.0f, attacker.def_Ignore),
+                    AttributeRes_calc(target.Physical_RES, attacker.Physical_RES_PEN),
+                    DMGTaken_calc(target.Physical_DMG_Taken, attacker.Skill_DMG_Taken),
+                    DMG_Mitigation_Multiplier(buffs),
+                    BreakMulti_calc(target.Toughness),
+                    &target
+                );
+	return dmg;
 }
 
-float ClaraDamageCalc::FollowUpDamageCalc(const Status& attacker, const Status& target, std::vector<BuffEntry>& buffs, bool isCrit)
+float ClaraDamageCalc::FollowUp_DamageCalc(const Status& attacker, const Status& target,
+	CharacterID characterId, EnemyID enemyId, Unit_ID enemy_id, 
+	std::vector<BuffEntry>& buffs, int HitCount,
+	bool isCrit, BattleContext& ctx)
 {
-	const float trajectory = mTable.Clara_GiftTrajectoryTable.Get() + mTable.Clara_UltSvargTrajectoryTable.Get();
-	return CalculateDamage(attacker, target, FollowUp, attacker.RealAtk, trajectory, buffs, isCrit);
+	float dmg = Damage_calc
+        (
+            BaseDmg_calc(attacker.RealAtk, mTable.Clara_GiftTrajectoryTable.Get(), 0.0f),
+            DamageCalc_critMultiplier(isCrit, attacker.CritDmg),
+            DamageCoefficient_calc(attacker.Physical_DMG_Boost, attacker.Follow_DMG_Boost),
+            WeakMultiplier(attacker.Weaken),
+            DamageCalc_defMultiplier(target.Level,
+            attacker.Level, target.RealDef, 0.0f, attacker.def_Ignore),
+            AttributeRes_calc(target.Physical_RES, attacker.Physical_RES_PEN),
+            DMGTaken_calc(target.Physical_DMG_Taken, attacker.Follow_DMG_Taken),
+            DMG_Mitigation_Multiplier(buffs),
+            BreakMulti_calc(target.Toughness),
+            &target
+        );
+	return dmg;
 }
 
-float ClaraDamageCalc::CalculateDamage(const Status& attacker, const Status& target, AttackType type, int referStatus, float trajectory, std::vector<BuffEntry>& buffs, bool isCrit)
+float ClaraDamageCalc::EnhancedFollowUp_DamageCalc(const Status& attacker, const Status& target,
+	CharacterID characterId, EnemyID enemyId, Unit_ID enemy_id, 
+	std::vector<BuffEntry>& buffs, int HitCount,
+	bool isCrit, BattleContext& ctx)
 {
-	const bool basic = type == Basic || type == EnhancedBasic;
-	const float attackBoost = basic ? attacker.Basic_DMG_Boost : (type == Skill || type == EnhancedSkill ? attacker.Skill_DMG_Boost : attacker.Follow_DMG_Boost);
-	const float damageTaken = basic ? target.Basic_DMG_Taken : (type == Skill || type == EnhancedSkill ? target.Skill_DMG_Taken : target.Follow_DMG_Taken);
-	return Damage_calc(BaseDmg_calc(referStatus, trajectory, 0.0f), DamageCalc_critMultiplier(isCrit, attacker.CritDmg),
-		DamageCoefficient_calc(attacker.Physical_DMG_Boost, attackBoost), WeakMultiplier(attacker.Weaken),
-		DamageCalc_defMultiplier(target.Level, attacker.Level, target.RealDef, 0.0f, attacker.def_Ignore),
-		AttributeRes_calc(target.Physical_RES, attacker.Physical_RES_PEN), DMGTaken_calc(target.Physical_DMG_Taken, damageTaken),
-		DMG_Mitigation_Multiplier(buffs), BreakMulti_calc(target.Toughness), &target);
+	float dmg = Damage_calc
+        (
+            BaseDmg_calc(attacker.RealAtk, mTable.Clara_UltSvargTrajectoryTable.Get(), 0.0f),
+            DamageCalc_critMultiplier(isCrit, attacker.CritDmg),
+            DamageCoefficient_calc(attacker.Physical_DMG_Boost, attacker.Follow_DMG_Boost),
+            WeakMultiplier(attacker.Weaken),
+            DamageCalc_defMultiplier(target.Level,
+            attacker.Level, target.RealDef, 0.0f, attacker.def_Ignore),
+            AttributeRes_calc(target.Physical_RES, attacker.Physical_RES_PEN),
+            DMGTaken_calc(target.Physical_DMG_Taken, attacker.Follow_DMG_Taken),
+            DMG_Mitigation_Multiplier(buffs),
+            BreakMulti_calc(target.Toughness),
+            &target
+        );
+	counterAdjacent = dmg * 0.5f;
+	return dmg;
+}
+
+float ClaraDamageCalc::EnhancedFollowUpAdjacent_DamageCalc(const Status& attacker, const Status& target,
+	CharacterID characterId, EnemyID enemyId, Unit_ID enemy_id, 
+	std::vector<BuffEntry>& buffs, int HitCount,
+	bool isCrit, BattleContext& ctx)
+{
+	return counterAdjacent;
 }

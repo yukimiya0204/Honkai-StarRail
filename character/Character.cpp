@@ -16,8 +16,7 @@
 
 
 Character::Character()
-    :id(0)
-    ,name("")
+    :id(CHARACTER_ID_UNKNOWN)
     ,element(ELEMENT_PHYSICAL)
     ,path(PATH_THEHUNT)
     ,isSamePath(false)
@@ -44,7 +43,7 @@ void Character::heal(int amount){
     Status_ClampHp(&status);
 
     printf("[%s] %d回復 -> %d/%d\n",
-    name.c_str(), amount,
+    status.name.c_str(), amount,
     status.CurrentHp, status.MaxHp);
 }
 
@@ -99,7 +98,7 @@ void Character::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext&
     }
 
     printf("[%s] %dダメージ -> %d/%d\n",
-    name.c_str(), dmg, 
+    status.name.c_str(), dmg, 
     status.CurrentHp, status.MaxHp);
 }
 
@@ -111,7 +110,7 @@ void Character::takeDebuff(int dmg, Element element){
     Status_ClampHp(&status);
     
     printf("[%s] %dダメージ -> HP %d / %d\n", 
-        name.c_str(), dmg,
+        status.name.c_str(), dmg,
         status.CurrentHp, status.MaxHp);
 
 }
@@ -1167,12 +1166,12 @@ float Character::getBaseAggro(Path path) const {
 
 void Character::equipLightCone(LightCone* lc, BattleContext& ctx){
     if(lightCone != nullptr){
-        printf("[%s]%sを外す", name.c_str(), lightCone->name.c_str());
+        printf("[%s]%sを外す", status.name.c_str(), lightCone->name.c_str());
         lightCone = nullptr;
     }
   
     if(lc == nullptr){
-        printf("[%s] 光円錐を外した\n", name.c_str());
+        printf("[%s] 光円錐を外した\n", status.name.c_str());
         return;
     }
 
@@ -1181,13 +1180,13 @@ void Character::equipLightCone(LightCone* lc, BattleContext& ctx){
     // 基礎ステータスは常に加算
     status = Status_add(status, lc->baseStatus);
     printf("[%s] 光円錐 %s を装備しました\n",
-        name.c_str(), lc->name.c_str());
+        status.name.c_str(), lc->name.c_str());
         
     if(lc->path == path){
         lc->onEquip(ctx);
     } else {
         printf("[警告] %s の運命と光円錐の運命が一致しないため"
-               "追加効果は発動しません\n", name.c_str());
+               "追加効果は発動しません\n", status.name.c_str());
     }    
 }
 
@@ -1264,7 +1263,7 @@ void Character::applyBuffsByDeath(Character& target, BattleContext& ctx)
     for(auto& member : party)
     {
         //バイルーがいる場合
-        if(member->id == JsonLoader::nameToId("Bailu") && target.name == member->name)
+        if(member->id == JsonLoader::nameToId("Bailu") && target.status.name == member->status.name)
         {
             Bailu* bailu = dynamic_cast<Bailu*>(member);
             if(bailu && bailu->getGiftFlag()) bailu->applyGiftForDeath(target, ctx);
@@ -1275,7 +1274,7 @@ void Character::applyBuffsByDeath(Character& target, BattleContext& ctx)
 
 
 void Character::printStatus(){
-    printf("=== %s ===\n", name.c_str());
+    printf("=== %s ===\n", status.name.c_str());
     Status_print(&status);
     printf("SP      : %d / %d\n", 0, MAX_SKILL_POINTS);
     printf("Buff    : %zu個\n", buffs.size());
@@ -1283,7 +1282,7 @@ void Character::printStatus(){
 
 void Character::printfBuffs(){
     for(auto& b : buffs){
-    printf("=== %s ===", name.c_str());
+    printf("=== %s ===", status.name.c_str());
     printf("buff    :%s\n", JsonLoader::BuffDebuffTypeToString(b.type).c_str());
     printf("value   :%.1f\n", b.value);
     }

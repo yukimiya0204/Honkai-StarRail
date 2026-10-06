@@ -12,8 +12,8 @@
 Gepard::Gepard()
 {
     //Character基底クラスのメンバを設定
-    name = "Gepard";
-    id   = JsonLoader::nameToId(name);
+    status.name = "Gepard";
+    id   = JsonLoader::nameToId(status.name);
     element = ELEMENT_ICE;
     path = PATH_PRESERVATION;
     status.BaseAggro = getBaseAggro(path); //アグロ値の初期化
@@ -72,10 +72,10 @@ void Gepard::applyUltimateShieldBuff(BattleContext& ctx, Character& target)
 
 void Gepard::applyGiftForDeath(BattleContext& ctx)
 {
-    printf("[%s]体力 %d/ 最大体力 %d\n", name.c_str(), status.CurrentHp, status.MaxHp);
+    printf("[%s]体力 %d/ 最大体力 %d\n", status.name.c_str(), status.CurrentHp, status.MaxHp);
     status.CurrentHp += status.MaxHp * mTable.Gepard_GiftTrajectoryTable.Get();
     Status_ClampHp(&status); //一応
-    printf("[%s]体力 %d/ 最大体力 %d\n", name.c_str(), status.CurrentHp, status.MaxHp);
+    printf("[%s]体力 %d/ 最大体力 %d\n", status.name.c_str(), status.CurrentHp, status.MaxHp);
 }
 
 void Gepard::applyAdditional1(BattleContext& ctx)
@@ -110,7 +110,7 @@ void Gepard::applyAdditional3(BattleContext& ctx)
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_FOREVER;
 
-    printf("[%s] 攻撃力バフが適用されました。\n", name.c_str());
+    printf("[%s] 攻撃力バフが適用されました。\n", status.name.c_str());
 
     removeBuffByBuffId(BUFFID_GEPARD_ADDITIONAL3); //既存のバフを削除
     addBuff(buff);
@@ -125,7 +125,7 @@ Gepard::~Gepard()
 //通常攻撃  
 void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
-    printf("[%s]通常攻撃\n", name.c_str());
+    printf("[%s]通常攻撃\n", status.name.c_str());
     Damage d;
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
@@ -238,7 +238,7 @@ void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
 void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
 {
-    printf("[%s] スキル:\n", name.c_str());
+    printf("[%s] スキル:\n", status.name.c_str());
     Damage d;
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
@@ -384,7 +384,7 @@ void Gepard::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
     consumeEP();
     gainEP(5.0f);
 
-    printf("[%s] 必殺技:\n", name.c_str());
+    printf("[%s] 必殺技:\n", status.name.c_str());
 
     for(int i = 0; i < party.size(); i++)
     {
@@ -441,6 +441,126 @@ void Gepard::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int sel
 {
 }
 
+void Gepard::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onOwnSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onCriticalHit(Enemy& target, BattleContext& ctx)
+{
+}
+
+void Gepard::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
+{
+}
+
 void Gepard::onHealStart(Character& target, BattleContext& ctx)
 {
 }
@@ -466,6 +586,10 @@ void Gepard::onOutSiderHealEnd(Character& target, BattleContext& ctx)
 }
 
 void Gepard::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
 {
 }
 

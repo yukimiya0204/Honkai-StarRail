@@ -4,12 +4,24 @@
 #include "..\loader\JsonLoader.h"
 #include "..\character\characters\destruction\Blade\Blade.h"
 
-Character* BattleContext::getCharacterById(Unit_ID id) const {
+Character* BattleContext::getCharacterById(CharacterID id) const {
     for(auto* c : party) { // メンバ変数の party を使用
         if(c->id == id) return c;
     }
     return nullptr;
 }
+
+Character* BattleContext::getCharacterByName(std::string name, int character_id) const{
+    for(auto* c : party)
+    {
+        if(c->status.name == name && getCharacterIndex(c) == character_id)
+        return c;
+    }
+
+    return nullptr;
+
+}
+
 
 Character* BattleContext::getCharacterByLightCone(const LightCone& lightCone) const {
     for(auto* c : party) {
@@ -18,27 +30,27 @@ Character* BattleContext::getCharacterByLightCone(const LightCone& lightCone) co
     return nullptr;
 }
 
-Character* BattleContext::getCharacterByLightConeId(Unit_ID lightConeId) const {
+Character* BattleContext::getCharacterByLightConeId(LightConeID lightConeId) const {
     for(auto* c : party) { // メンバ変数の party を使用
         if(c->lightCone->id == lightConeId) return c;
     }
     return nullptr;
 }
 
-Enemy* BattleContext::getEnemyById(Unit_ID id, Unit_ID enemy_id) const {
+Enemy* BattleContext::getEnemyById(EnemyID id, Unit_ID enemy_id) const {
     for(auto* e : enemies) { // メンバ変数の enemies を使用
         if(e->id == id && e->enemy_id == enemy_id) return e;
     }
     return nullptr;
 }
 
-Status* BattleContext::getCharStatusById(Unit_ID id) const {
+Status* BattleContext::getCharStatusById(CharacterID id) const {
     Character* c = getCharacterById(id);
     if(c != nullptr) return &c->status;
     return nullptr;
 }
 
-Status* BattleContext::getEnemyStatusById(Unit_ID id, Unit_ID enemy_id) const {
+Status* BattleContext::getEnemyStatusById(EnemyID id, Unit_ID enemy_id) const {
     Enemy* e = getEnemyById(id, enemy_id);
     if(e != nullptr) return &e->status;
 

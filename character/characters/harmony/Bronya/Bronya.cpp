@@ -14,8 +14,8 @@
 Bronya::Bronya()
 {
     //Character基底クラスのメンバを設定
-    name = "Bronya";
-    id   = JsonLoader::nameToId(name);
+    status.name = "Bronya";
+    id   = JsonLoader::nameToId(status.name);
     element = ELEMENT_WIND;
     path = PATH_HARMONY;
     status.BaseAggro = getBaseAggro(path); //アグロ値の初期化
@@ -43,7 +43,7 @@ void Bronya::applyBronyaAdditional1(Character& target, BattleContext& ctx)
     buff.either = BUFF;
     buff.buffId = BUFFID_BRONYA_ADDITIONAL1;
     buff.type = BUFF_ALL_ELEMENT_DMG_UP;
-    buff.isOwnBuff = (target.name == this->name ? true : false);
+    buff.isOwnBuff = (target.status.name == this->status.name ? true : false);
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
@@ -52,7 +52,7 @@ void Bronya::applyBronyaAdditional1(Character& target, BattleContext& ctx)
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_FOREVER;
 
-    printf("[%s] ダメージバフが適用されました。\n", name.c_str());
+    printf("[%s] ダメージバフが適用されました。\n", status.name.c_str());
     
     target.addBuff(buff);   
     
@@ -76,7 +76,7 @@ void Bronya::applyBronyaAdditional3(Character& target, BattleContext& ctx)
     buff.either = BUFF;
     buff.buffId = BUFFID_BRONYA_ADDITIONAL3;
     buff.type = BUFF_DEF_UP;
-    buff.isOwnBuff = (target.name == this->name ? true : false);
+    buff.isOwnBuff = (target.status.name == this->status.name ? true : false);
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
@@ -85,7 +85,7 @@ void Bronya::applyBronyaAdditional3(Character& target, BattleContext& ctx)
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_TURN;
 
-    printf("[%s] 防御バフが適用されました。\n", name.c_str());
+    printf("[%s] 防御バフが適用されました。\n", status.name.c_str());
 
     target.addBuff(buff);   
    
@@ -141,7 +141,7 @@ void Bronya::applySkillBuff(Character& target, BattleContext& ctx)
     buff.either = BUFF;
     buff.buffId = BUFFID_BRONYA_SKILL_DMG_ALL_UP; 
     buff.type = BUFF_ALL_ELEMENT_DMG_UP;
-    buff.isOwnBuff = (target.name == this->name ? true : false);
+    buff.isOwnBuff = (target.status.name == this->status.name ? true : false);
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
@@ -150,7 +150,7 @@ void Bronya::applySkillBuff(Character& target, BattleContext& ctx)
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_OWN_TURN;
 
-    printf("[%s] 反撃バフが適用されました。\n", name.c_str());
+    printf("[%s] 反撃バフが適用されました。\n", status.name.c_str());
 
     target.removeBuffByBuffId(BUFFID_BRONYA_SKILL_DMG_ALL_UP); //既存のバフを削除
     target.addBuff(buff);
@@ -165,7 +165,7 @@ void Bronya::applyUltAttackBoostBuff(Character& target, BattleContext& ctx)
     buff.either = BUFF;
     buff.buffId = BUFFID_BRONYA_ULT_ATTACK_UP;
     buff.type = BUFF_ATK_UP;
-    buff.isOwnBuff = (target.name == this->name ? true : false);
+    buff.isOwnBuff = (target.status.name == this->status.name ? true : false);
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
@@ -174,7 +174,7 @@ void Bronya::applyUltAttackBoostBuff(Character& target, BattleContext& ctx)
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_TURN;
 
-    printf("[%s] 攻撃力バフが適用されました。\n", name.c_str());
+    printf("[%s] 攻撃力バフが適用されました。\n", status.name.c_str());
 
     target.removeBuffByBuffId(BUFFID_BRONYA_ULT_ATTACK_UP); //既存のバフを削除
     target.addBuff(buff);
@@ -189,7 +189,7 @@ void Bronya::applyUltCritDamageBuff(Character& target, BattleContext& ctx)
     buff.either = BUFF;
     buff.buffId = BUFFID_BRONYA_ULT_CRIT_DMG_UP;
     buff.type = BUFF_CRIT_DMG_UP;
-    buff.isOwnBuff = (target.name == this->name ? true : false);
+    buff.isOwnBuff = (target.status.name == this->status.name ? true : false);
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
@@ -198,7 +198,7 @@ void Bronya::applyUltCritDamageBuff(Character& target, BattleContext& ctx)
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_TURN;
 
-    printf("[%s] 会心ダメージバフが適用されました。\n", name.c_str());
+    printf("[%s] 会心ダメージバフが適用されました。\n", status.name.c_str());
 
     target.removeBuffByBuffId(BUFFID_BRONYA_ULT_CRIT_DMG_UP); //既存のバフを削除
     target.addBuff(buff);
@@ -212,7 +212,7 @@ Bronya::~Bronya()
 
 void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
-    printf("[%s]通常攻撃\n", name.c_str());
+    printf("[%s]通常攻撃\n", status.name.c_str());
     Damage d;
     std::vector<Character*>& party = ctx.getParty();
     float dmg_total = 0.0f;
@@ -456,6 +456,126 @@ void Bronya::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int sel
 {
 }
 
+void Bronya::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onOwnSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onCriticalHit(Enemy& target, BattleContext& ctx)
+{
+}
+
+void Bronya::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
+{
+}
+
 void Bronya::onHealStart(Character& target, BattleContext& ctx)
 {
 }
@@ -485,6 +605,10 @@ void Bronya::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
 
 }
 
+void Bronya::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
 void Bronya::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
 {
     if(dmg < 0) dmg = 0;
@@ -500,6 +624,6 @@ void Bronya::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ct
     }
 
     printf("[%s] %dダメージ -> %d/%d\n",
-    name.c_str(), dmg,
+    status.name.c_str(), dmg,
     status.CurrentHp, status.MaxHp);
 }

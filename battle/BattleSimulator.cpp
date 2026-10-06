@@ -30,7 +30,7 @@ void BattleSimulator::ProcessCharacter(Character* c, int input, int selectEnemy,
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     std::vector<Character*>& party = ctx.getParty();
     
-    printf("[%s]のターン", c->name.c_str());
+    printf("[%s]のターン", c->status.name.c_str());
 
     switch (input)
     {
@@ -38,7 +38,7 @@ void BattleSimulator::ProcessCharacter(Character* c, int input, int selectEnemy,
     {
         Enemy* target = enemies[selectEnemy];
         c->useBasicAttack(*target, ctx, selectEnemy);
-        if(c->name == "Blade")
+        if(c->status.name == "Blade")
         {
             Blade* blade = dynamic_cast<Blade*>(c);
             if(blade->getIsHellscape()) break;
@@ -59,7 +59,7 @@ void BattleSimulator::ProcessCharacter(Character* c, int input, int selectEnemy,
         { 
             c->useSkill(*target, ctx, selectEnemy);
             consumeSP();
-            printf("[%s] SP残り: %d\n", c->name.c_str(), SkillPoints);   //残りSPを表示    
+            printf("[%s] SP残り: %d\n", c->status.name.c_str(), SkillPoints);   //残りSPを表示    
         }
         break; 
     }
@@ -70,7 +70,7 @@ void BattleSimulator::ProcessCharacter(Character* c, int input, int selectEnemy,
         { 
             c->useSkillToCharacter(*targetChar, ctx, selectEnemy);
             consumeSP();
-            printf("[%s] SP残り: %d\n", c->name.c_str(), SkillPoints);  //残りSPを表示    
+            printf("[%s] SP残り: %d\n", c->status.name.c_str(), SkillPoints);  //残りSPを表示    
         }   
         break;
     }

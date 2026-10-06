@@ -59,8 +59,8 @@ Blade::Blade()
 {
     //Character基底クラスのメンバを設定
     
-    name = "Blade";
-    id   = JsonLoader::nameToId(name);
+    status.name = "Blade";
+    id   = JsonLoader::nameToId(status.name);
     printf("[Blade コンストラクタ]id : %d\n", id);
     element = ELEMENT_FIRE;
     path = PATH_NIHILITY;
@@ -142,7 +142,7 @@ void Blade::useNormalBasicAttack(Enemy& target, BattleContext& ctx, int select)
     gainEP(20.0f);
 
 
-    printf("[%s] 通常攻撃\n", name.c_str());
+    printf("[%s] 通常攻撃\n", status.name.c_str());
 
     
     if(!target.isTargetable())
@@ -231,7 +231,7 @@ void Blade::useNormalBasicAttack(Enemy& target, BattleContext& ctx, int select)
 void Blade::useEnhancedBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
     Damage d;
-    printf("[%s] 通常こうげき：\n", name.c_str());
+    printf("[%s] 通常こうげき：\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     std::vector<Enemy*> adjacentEnemies = ctx.getAdjacentTargets(&target, select);
@@ -432,7 +432,7 @@ void Blade::useFollowUpAttack(BattleContext& ctx)
     gainEP(20.0f);
 
     Damage d;
-    printf("[%s] 通常攻撃\n", name.c_str());
+    printf("[%s] 通常攻撃\n", status.name.c_str());
 
     
     for(Enemy* enemy : enemies)
@@ -597,7 +597,7 @@ void Blade::useSkill(Enemy& target, BattleContext& ctx, int select)
 void Blade::useSkillToCharacter(Character& target, BattleContext& ctx, int select)
 {
     Damage d;
-    printf("[%s] 戦闘スキル\n", name.c_str());
+    printf("[%s] 戦闘スキル\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     std::vector<Character*> targetCharacters;
@@ -629,7 +629,7 @@ void Blade::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
 void Blade::useUltimate(Enemy& target, BattleContext& ctx, int select)
 {
     Damage d;
-    printf("[%s] 奥義：\n", name.c_str());
+    printf("[%s] 奥義：\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     std::vector<Enemy*> adjacentEnemies;
@@ -838,7 +838,15 @@ void Blade::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int selec
 {
 }
 
+void Blade::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
 void Blade::onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Blade::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
 }
 
@@ -846,7 +854,15 @@ void Blade::onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx,
 {
 }
 
+void Blade::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
 void Blade::onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Blade::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
 }
 
@@ -854,7 +870,15 @@ void Blade::onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int s
 {
 }
 
+void Blade::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
 void Blade::onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Blade::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
 }
 
@@ -862,11 +886,23 @@ void Blade::onSkillToCharacterStart(std::vector<Character*>& targets, BattleCont
 {
 }
 
+void Blade::onOwnSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
 void Blade::onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
+void Blade::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
 void Blade::onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Blade::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
 }
 
@@ -875,7 +911,15 @@ void Blade::onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int 
     applyUltHpClear();
 }
 
+void Blade::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
 void Blade::onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Blade::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
@@ -883,7 +927,15 @@ void Blade::onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleCon
 {
 }
 
+void Blade::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
 void Blade::onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Blade::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
 }
 
@@ -891,11 +943,15 @@ void Blade::onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx
 {
 }
 
+void Blade::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
 void Blade::onCriticalHit(Enemy& target, BattleContext& ctx)
 {
 }
 
-void Blade::onWarmerCriticalHit(Enemy& target, BattleContext& ctx)
+void Blade::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
 {
 }
 
@@ -957,7 +1013,7 @@ void Blade::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx
     }
 
     printf("[%s] %dダメージ -> %d/%d\n",
-    name.c_str(), dmg, 
+    status.name.c_str(), dmg, 
     status.CurrentHp, status.MaxHp);
     //キャラの処理
     onTakeDamaged(*ctx.getEnemyById(id, enemy_id), ctx, 0);             // 反撃処理を行う

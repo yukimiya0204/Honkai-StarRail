@@ -22,6 +22,7 @@ public:
         AttackType type,
         CharacterID characterId,
         EnemyID enemyId,
+        Unit_ID enemy_id,
         std::vector<BuffEntry>& buffs,
         int HitCount,
         bool isCrit,
@@ -93,77 +94,87 @@ protected:
     float ToughnessMultiplier_calc(const float maxToughness);
 
 
-         // 最終ダメージを計算する
+    // 最終ダメージを計算する
+    //basic attack to target (main or adjacent)
     virtual float Basic_DamageCalc(const Status& attacker, const Status& target, 
-        CharacterID characterId, EnemyID enemyId,
+        CharacterID characterId, EnemyID enemyId, Unit_ID enemy_id,
         std::vector<BuffEntry>& buffs, int HitCount, 
         bool isCrit, BattleContext& ctx) {};
     virtual float BasicAdjacent_DamageCalc(const Status& attacker, const Status& target, 
-        CharacterID characterId, EnemyID enemyId,
+        CharacterID characterId, EnemyID enemyId, Unit_ID enemy_id,
         std::vector<BuffEntry>& buffs, int HitCount, 
         bool isCrit, BattleContext& ctx) {};
+    //enhanced basic attack to target (main or adjacent)
     virtual float EnhancedBasic_DamageCalc(const Status& attacker, const Status& target, 
-        CharacterID characterId, EnemyID enemyId,
+        CharacterID characterId, EnemyID enemyId, Unit_ID enemy_id,
         std::vector<BuffEntry>& buffs, int HitCount, 
         bool isCrit, BattleContext& ctx) {};
     virtual float EnhancedBasicAdjacent_DamageCalc(const Status& attacker, const Status& target, 
-        CharacterID characterId, EnemyID enemyId,
+        CharacterID characterId, EnemyID enemyId, Unit_ID enemy_id,
         std::vector<BuffEntry>& buffs, int HitCount, 
         bool isCrit, BattleContext& ctx) {};
+    //skill attack to target (main or adjacent)
     virtual float Skill_DamageCalc(const Status& attacker, const Status& target, 
-        CharacterID characterId, EnemyID enemyId,
+        CharacterID characterId, EnemyID enemyId, Unit_ID enemy_id,
         std::vector<BuffEntry>& buffs, int HitCount, 
         bool isCrit, BattleContext& ctx) {};
     virtual float SkillAdjacent_DamageCalc(const Status& attacker, const Status& target, 
-        CharacterID characterId, EnemyID enemyId,
+        CharacterID characterId, EnemyID enemyId, Unit_ID enemy_id,
         std::vector<BuffEntry>& buffs, int HitCount, 
         bool isCrit, BattleContext& ctx) {};
+    //enhanced skill attack to target (main or adjacent)
     virtual float EnhancedSkill_DamageCalc(const Status& attacker, const Status& target, 
-        CharacterID characterId, EnemyID enemyId,
+        CharacterID characterId, EnemyID enemyId, Unit_ID enemy_id,
         std::vector<BuffEntry>& buffs, int HitCount, 
         bool isCrit, BattleContext& ctx) {};
     virtual float EnhancedSkillAdjacent_DamageCalc(const Status& attacker, const Status& target, 
-        CharacterID characterId, EnemyID enemyId,
+        CharacterID characterId, EnemyID enemyId, Unit_ID enemy_id,
         std::vector<BuffEntry>& buffs, int HitCount, 
         bool isCrit, BattleContext& ctx) {};
+    //ultimate attack to target (main or adjacent)
     virtual float Ult_DamageCalc(const Status& attacker, const Status& target, 
-        CharacterID characterId, EnemyID enemyId,
+        CharacterID characterId, EnemyID enemyId, Unit_ID enemy_id,
         std::vector<BuffEntry>& buffs, int HitCount, 
         bool isCrit, BattleContext& ctx) {};
     virtual float UltAdjacent_DamageCalc(const Status& attacker, const Status& target, 
-        CharacterID characterId, EnemyID enemyId,
+        CharacterID characterId, EnemyID enemyId, Unit_ID enemy_id,
         std::vector<BuffEntry>& buffs, int HitCount, 
         bool isCrit, BattleContext& ctx) {};
+    //enhanced ultimate attack to target (main or adjacent)
     virtual float EnhancedUlt_DamageCalc(const Status& attacker, const Status& target, 
-        CharacterID characterId, EnemyID enemyId,
+        CharacterID characterId, EnemyID enemyId, Unit_ID enemy_id,
         std::vector<BuffEntry>& buffs, int HitCount, 
         bool isCrit, BattleContext& ctx) {};
     virtual float EnhancedUltAdjacent_DamageCalc(const Status& attacker, const Status& target, 
-        CharacterID characterId, EnemyID enemyId,
+        CharacterID characterId, EnemyID enemyId, Unit_ID enemy_id,
         std::vector<BuffEntry>& buffs, int HitCount, 
         bool isCrit, BattleContext& ctx) {};
+    //follow up attack to target (main or adjacent)
     virtual float FollowUp_DamageCalc(const Status& attacker, const Status& target, 
-        CharacterID characterId, EnemyID enemyId,
+        CharacterID characterId, EnemyID enemyId, Unit_ID enemy_id,
         std::vector<BuffEntry>& buffs, int HitCount, 
         bool isCrit, BattleContext& ctx) {};
     virtual float FollowUpAdjacent_DamageCalc(const Status& attacker, const Status& target, 
-        CharacterID characterId, EnemyID enemyId,
+        CharacterID characterId, EnemyID enemyId, Unit_ID enemy_id,
         std::vector<BuffEntry>& buffs, int HitCount, 
         bool isCrit, BattleContext& ctx) {};
+    //enhanced follow up attack to target (main or adjacent)
     virtual float EnhancedFollowUp_DamageCalc(const Status& attacker, const Status& target, 
-        CharacterID characterId, EnemyID enemyId,
+        CharacterID characterId, EnemyID enemyId, Unit_ID enemy_id,
         std::vector<BuffEntry>& buffs, int HitCount, 
         bool isCrit, BattleContext& ctx) {};
     virtual float EnhancedFollowUpAdjacent_DamageCalc(const Status& attacker, const Status& target, 
-        CharacterID characterId, EnemyID enemyId,
+        CharacterID characterId, EnemyID enemyId, Unit_ID enemy_id,
         std::vector<BuffEntry>& buffs, int HitCount, 
         bool isCrit, BattleContext& ctx) {};
+    //additional attack to targtet 
     virtual float Additional_DamageCalc(const Status& attacker, const Status& target, 
-        CharacterID characterId, EnemyID enemyId,
+        CharacterID characterId, EnemyID enemyId, Unit_ID enemy_id,
         std::vector<BuffEntry>& buffs, int HitCount, 
         bool isCrit, BattleContext& ctx) {};
+    //enhanced additional attack to target
     virtual float EnhancedAdditionalDamageCalc(const Status& attacker, const Status& target, 
-        CharacterID characterId, EnemyID enemyId,
+        CharacterID characterId, EnemyID enemyId, Unit_ID enemy_id,
         std::vector<BuffEntry>& buffs, int HitCount, 
         bool isCrit, BattleContext& ctx) {};
 };

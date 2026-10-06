@@ -62,7 +62,7 @@ void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCou
             party[i]->status.GiftTrajectory = levels[3];
             party[i]->status.SkillTrajectory_Main = levels[1];
             party[i]->status.SkillTrajectory_Sub = levels[1];
-            if(party[i]->name == "Clara"){
+            if(party[i]->status.name == "Clara"){
                 party[i]->status.ClaraSkillSvargTrajectory = levels[1];
                 party[i]->status.ClaraUltDmgReduceTrajectory = levels[2];
                 party[i]->status.ClaraUltSvargTrajectory = levels[2];
@@ -82,7 +82,7 @@ void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCou
     for(auto& c : party) {
         printf("id : %d\n", c->id);
         for(auto& buff : c->buffs){
-            printf("[initBattle][%s] バフID: %d, タイプ: %d, 値: %.2f, 残りターン: %d\n", c->name.c_str(), buff.buffId, buff.type, buff.value, buff.duration);
+            printf("[initBattle][%s] バフID: %d, タイプ: %d, 値: %.2f, 残りターン: %d\n", c->status.name.c_str(), buff.buffId, buff.type, buff.value, buff.duration);
         }
     }
     
@@ -104,7 +104,7 @@ for(int i = 0; i < party.size(); i++){
     Character* c = party[i]; 
     c->Status_Atk_calc(check);
     /*printf("[%s atk] AddedAtkNotGame=%d AddedAtkValue=%d AddedAtkGame=%d AddedAtk=%d Atk=%d\n",
-        c->name.c_str(), 
+        c->status.name.c_str(), 
         c->status.AddedAtkNotGame,
         c->status.AtkValue, 
         c->status.AddedAtkGame, 
@@ -167,7 +167,7 @@ const char* getBattleState(){
         if(i > 0) ss << ",";
         ss << "{"
             //名前
-            << "\"name\":\"" << c->name << "\","
+            << "\"name\":\"" << c->status.name << "\","
             << "\"trajectory\":{"
             << "\"BasicTrajectory\":" << c->status.BasicTrajectory << ","
             << "\"SkillTrajectory\":" << c->status.SkillTrajectory << ","
@@ -330,7 +330,7 @@ const char* getBattleState(){
         if (i > 0) ss << ",";
 
         std::string unitName = units[i].isCharacter ? 
-        ((Character*)units[i].unit)->name : ((Enemy*)units[i].unit)->name;
+        ((Character*)units[i].unit)->status.name : ((Enemy*)units[i].unit)->name;
         // あとはそれを使うだけ
         ss << "{"
         << "\"name\":\"" << unitName << "\","
@@ -407,9 +407,9 @@ static int advanceUntilPlayerTurn(){
             }
             if(c->isTurnSkip) { c->isTurnSkip = false; continue; }
             status_CalcAgain(true);//ステータス再計算
-            printf("[a] name : %s id : %d\n",c->name.c_str(), c->id);
+            printf("[a] name : %s id : %d\n",c->status.name.c_str(), c->id);
             currentActiveIndex = getCharacterIndex(c);
-            //if(c->isAdditionalTurn) printf("[oneMore] %s\n", c->name.c_str());
+            //if(c->isAdditionalTurn) printf("[oneMore] %s\n", c->status.name.c_str());
             return 0;
         } else {
             // 敵のターン → 自動で行動
@@ -428,7 +428,7 @@ static int advanceUntilPlayerTurn(){
             // 倒された味方をチェック
             for(int j = (int)party.size() - 1; j >= 0; j--){
                 if(!party[j]->isAlive()){
-                    printf("[%s] 戦闘不能\n", party[j]->name.c_str());
+                    printf("[%s] 戦闘不能\n", party[j]->status.name.c_str());
                 }
             }
 
@@ -536,7 +536,7 @@ int doSkill(int charIndex, int enemyIndex)
     if(!sim.canUseSkill()) return 0;
 
     Character* c = party[charIndex];
-    printf("[doskill] name : %s id : %d\n",c->name.c_str(), c->id);
+    printf("[doskill] name : %s id : %d\n",c->status.name.c_str(), c->id);
     std::vector<Enemy*> targetEnemies;
 
     sim.ProcessCharacter(c, 'e', enemyIndex, ctx);
@@ -596,7 +596,7 @@ int doSkillToUs(int charIndex, int targetCharIndex)
 
     Character* c = party[charIndex];
     Character* target = party[targetCharIndex];
-    printf("[doskillToUs] name : %s id : %d\n",c->name.c_str(), c->id);
+    printf("[doskillToUs] name : %s id : %d\n",c->status.name.c_str(), c->id);
     std::vector<Character*> targetCharacters;
 
     sim.ProcessCharacter(c, 'c', targetCharIndex, ctx);
@@ -623,7 +623,7 @@ int doSkillToUs(int charIndex, int targetCharIndex)
         //デバック
         if(party[i]->oneMore)
         {
-            printf("[%s %d - 3] onemore は立っている\n",party[i]->name.c_str(), i);
+            printf("[%s %d - 3] onemore は立っている\n",party[i]->status.name.c_str(), i);
         }
     }
 

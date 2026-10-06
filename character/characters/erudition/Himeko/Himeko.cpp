@@ -17,8 +17,8 @@
 Himeko::Himeko()
 {
     //Character基底クラスのメンバを設定
-    name = "Himeko";
-    id   = JsonLoader::nameToId(name);
+    status.name = "Himeko";
+    id   = JsonLoader::nameToId(status.name);
     element = ELEMENT_FIRE;
     path = PATH_ERUDITION;
     status.BaseAggro = getBaseAggro(path); //アグロ値の初期化
@@ -73,7 +73,7 @@ void Himeko::HimekoAdditional1(Enemy& target)
     float roll = RandomGen::getRandomFloat();
     if(roll <= realchance)
     {
-        printf("[%s] skillDbuff\n", name.c_str());
+        printf("[%s] skillDbuff\n", status.name.c_str());
         BuffEntry buff;
             buff.sourceId = this->id;   // Himeko固有のID
             buff.uniqueId = -1; 
@@ -99,7 +99,7 @@ void Himeko::HimekoAdditional1(Enemy& target)
 
 void Himeko::applyAdditional3Boost()
 {
-    printf("[昇格６適用前%s 会心率] : %.2f\n", name.c_str(), status.CritRate);
+    printf("[昇格６適用前%s 会心率] : %.2f\n", status.name.c_str(), status.CritRate);
     if(!AdditionalAbility3_isOn || !isHpAbove80()) 
     {
         for(size_t i = 0; i < this->buffs.size(); i++)
@@ -129,7 +129,7 @@ void Himeko::applyAdditional3Boost()
     removeBuffByBuffId(buff.buffId);
     addBuff(buff);
 
-    printf("[昇格６適用後%s 会心率] : %.2f\n", name.c_str(), status.CritRate);
+    printf("[昇格６適用後%s 会心率] : %.2f\n", status.name.c_str(), status.CritRate);
     return ;
 }
 
@@ -168,7 +168,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
     gainEP(10.0f);
 
     Damage d;
-    printf("[%s] 追撃発動！\n", name.c_str());
+    printf("[%s] 追撃発動！\n", status.name.c_str());
 
     if(!target.isTargetable())
     {
@@ -272,7 +272,7 @@ Himeko::~Himeko()
 void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
     Damage d;
-    printf("[%s] 通常攻撃\n", name.c_str());
+    printf("[%s] 通常攻撃\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
@@ -377,7 +377,7 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     {
         trailblazingCharges++;
         printf("[%s] 炎核スタック: %d / 3\n", 
-            name.c_str(), trailblazingCharges);
+            status.name.c_str(), trailblazingCharges);
         //スタックが3になったら追撃フラグを立てる
         if(trailblazingCharges >= 3)
         {
@@ -413,7 +413,7 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
 {
     Damage d;
-    printf("[%s] スキル:灼熱の波動\n", name.c_str());
+    printf("[%s] スキル:灼熱の波動\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     std::vector<Enemy*>& targets = ctx.getAdjacentTargets(&target, select);
@@ -537,7 +537,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     {
         trailblazingCharges++;
         printf("[%s] 炎核スタック: %d / 3\n", 
-            name.c_str(), trailblazingCharges);
+            status.name.c_str(), trailblazingCharges);
         //スタックが3になったら追撃フラグを立てる
         if(trailblazingCharges >= 3)
         {
@@ -689,7 +689,7 @@ void Himeko::useSkillToCharacter(Character& target, BattleContext& ctx, int sele
 void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
 {
     Damage d;
-    printf("[%s] 奥義：終末の業火\n", name.c_str());
+    printf("[%s] 奥義：終末の業火\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
@@ -860,6 +860,126 @@ void Himeko::onMyTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int s
 void Himeko::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) {
     // ターン終了時の処理（なければ空でOK）
 }
+void Himeko::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onOwnSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onCriticalHit(Enemy& target, BattleContext& ctx)
+{
+}
+
+void Himeko::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
+{
+}
+
 void Himeko::onHealStart(Character& target, BattleContext& ctx)
 {
 }
@@ -888,6 +1008,10 @@ void Himeko::onTakeDamaged(Enemy& target, BattleContext& ctx, int select) {
     // ダメージを受けた時の処理（なければ空でOK）
 }
 
+void Himeko::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
 void Himeko::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
 {
     if(dmg < 0) dmg = 0;
@@ -904,6 +1028,6 @@ void Himeko::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ct
     }
 
     printf("[%s] %dダメージ -> %d/%d\n",
-    name.c_str(), dmg, 
+    status.name.c_str(), dmg, 
     status.CurrentHp, status.MaxHp);
 }
