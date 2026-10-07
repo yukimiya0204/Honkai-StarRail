@@ -81,7 +81,7 @@ public:
     void onTakeDamaged(Enemy& target, BattleContext& ctx, int select) override;
     //敵のtakeDamageの中に記述する処理
     void onEnemyKilled(Enemy& target, BattleContext& ctx, int select) override;
-    void takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element) override;
+    void takeDamage(int dmg, EnemyID id, Unit_ID enemy_id, BattleContext& ctx, Element element) override;
 
 private:
     ClaraTables mTable;
@@ -95,7 +95,7 @@ public:
     void applyCounterAttackBuff(Enemy& target);
     void applyAdditional3Buff();
     void useCounterAttack(Enemy& target, BattleContext& ctx, int select);
-    void useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry& buff);
+    void useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry& buff, int select);
         
 
     float CounterAttackDamageMultiplier; // 反撃ダメージ倍率 この倍率は一定であり、追加能力の3である。

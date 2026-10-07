@@ -67,6 +67,28 @@ bool Character::isAlive(){
     return Status_isAlive(&status);
 }
 
+bool Character::isCritical(){
+
+    // 乱数の初期化と会心判定
+    float roll = RandomGen::getRandomFloat();
+    bool isCrit = false;
+
+    if(roll < status.CritRate)
+    {
+        isCrit = true;    
+        if(isCritOnAttack == false) isCritOnAttack = true;
+    }     
+    return isCrit;
+}
+
+void Character::reductionToughness(Enemy& enemy, float amount, Element element, BattleContext& ctx)
+{
+    if(!enemy.isToughnessBreak())
+    {
+        enemy.reduceToughness(ctx, amount, element, id);
+    }   
+}
+
 
 void Character::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
 {
@@ -1288,4 +1310,315 @@ void Character::printfBuffs(){
     }
 }
 
+
+void Character::onFirstBasicCharacter(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    onOwnAttack(targetEnemies, ctx, select);
+    onOwnBasicAttackStart(targetEnemies, ctx, select);
+    for(auto& member : party)
+    {
+        if(member != this)
+        {
+            member->onAttack(targetEnemies, ctx, select);
+            member->onBasicAttackStart(targetEnemies, ctx, select);
+        }
+    }
+}
+
+void Character::onFirstSkillCharacter(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    onOwnSkillStart(targetEnemies, ctx, select);
+    onOwnAttack(targetEnemies, ctx, select);
+    for(auto& member : party)
+    {
+        if(member != this)
+        {
+            member->onSkillStart(targetEnemies, ctx, select);
+            member->onAttack(targetEnemies, ctx, select);
+        }
+    }
+}
+
+void Character::onFirstSkillBuffCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    onOwnSkillToCharacterStart(targetCharacters, ctx, select);
+    for(auto& member : party)
+    {
+        if(member != this)
+        {
+            member->onSkillToCharacterStart(targetCharacters, ctx, select);
+        }
+    }
+}
+
+void Character::onFirstSkillShieldCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    onOwnSkillToCharacterStart(targetCharacters, ctx, select);
+    for(auto& member : party)
+    {
+        if(member != this)
+        {
+            member->onSkillToCharacterStart(targetCharacters, ctx, select);     
+        }
+       
+    }
+}
+
+void Character::onFirstSkillHealCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    onOwnSkillToCharacterStart(targetCharacters, ctx, select);
+    onHealStart(targetCharacters, ctx, select);
+    for(auto& member : party)
+    {
+        if(member != this)
+        {
+            member->onSkillToCharacterStart(targetCharacters, ctx, select);
+        }
+    }
+}
+
+void Character::onFirstUltimateCharacter(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    onOwnAttack(targetEnemies, ctx, select);
+    onOwnUltimateStart(targetEnemies, ctx, select);
+    for(auto& member : party)
+    {
+        if(member != this)
+        {
+            member->onAttack(targetEnemies, ctx, select);
+            member->onUltimateStart(targetEnemies, ctx, select);
+        }
+    }
+}
+
+void Character::onFirstUltimateBuffCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    onOwnUltimateToCharacterStart(targetCharacters, ctx, select);
+    for(auto& member : party)
+    {
+        if(member != this)
+        {
+            member->onUltimateToCharacterStart(targetCharacters, ctx, select);
+        }
+    }
+    
+}
+
+void Character::onFirstUltimateShieldCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    onOwnUltimateToCharacterStart(targetCharacters, ctx, select);
+    for(auto& member : party)
+    {
+        if(member != this)
+        {
+            member->onUltimateToCharacterStart(targetCharacters, ctx, select);
+        }
+    }
+}
+
+void Character::onFirstUltimateHealCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    onOwnUltimateToCharacterStart(targetCharacters, ctx, select);
+    onHealStart(targetCharacters, ctx, select);
+    for(auto& member : party)
+    {
+        if(member != this)
+        {
+            member->onUltimateToCharacterStart(targetCharacters, ctx, select);
+            member->onOutSiderHealStart(*this, targetCharacters, ctx, select);
+        }
+    }
+    
+    for(auto& target : targetCharacters)
+    {
+        if(target != this)
+        {
+        target->onHealedStart(*this, targetCharacters, ctx, select);
+        }
+    }
+}
+
+void Character::onFirstFollowUpAttackCharacter(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    onOwnAttack(targetEnemies, ctx, select);
+    onOwnFollowUpAttack(targetEnemies, ctx, select);
+    for(auto& member : party)
+    {
+        if(member != this)
+        {
+            member->onAttack(targetEnemies, ctx, select);
+            member->onFollowUpAttack(targetEnemies, ctx, select);
+        }
+    }
+    
+}
+
+void Character::onLastBasicCharacter(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    onOwnAttackEnd(targetEnemies, ctx, select);
+    onOwnBasicAttackEnd(targetEnemies, ctx, select);
+    for(auto& member : party)
+    {
+        if(member != this)
+        {
+            member->onAttackEnd(targetEnemies, ctx, select);
+            member->onBasicAttackEnd(targetEnemies, ctx, select);
+        }
+    }
+}
+
+void Character::onLastSkillCharacter(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    onOwnSkillEnd(targetEnemies, ctx, select);
+    onOwnAttackEnd(targetEnemies, ctx, select);
+    for(auto& member : party)
+    {
+        if(member != this)
+        {
+            member->onSkillEnd(targetEnemies, ctx, select);
+            member->onAttackEnd(targetEnemies, ctx, select);
+        }   
+    }
+}
+
+void Character::onLastSkillBuffCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    onOwnSkillToCharacterEnd(targetCharacters, ctx, select);
+    for(auto& member : party)
+    {
+        if(member != this)
+        {
+            member->onSkillToCharacterEnd(targetCharacters, ctx, select);
+        }
+    }
+}
+
+void Character::onLastSkillShieldCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    onOwnSkillToCharacterEnd(targetCharacters, ctx, select);
+    for(auto& member : party)
+    {
+        if(member != this)
+        {
+            member->onSkillToCharacterEnd(targetCharacters, ctx, select);     
+        }
+       
+    }   
+}
+
+void Character::onLastSkillHealCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    onOwnSkillToCharacterEnd(targetCharacters, ctx, select);
+    onHealEnd(targetCharacters, ctx, select);
+    for(auto& member : party)
+    {
+        if(member != this)
+        {
+            member->onSkillToCharacterEnd(targetCharacters, ctx, select);
+            member->onOutSiderHealEnd(*this, targetCharacters, ctx, select);
+        }
+    }
+    
+    for(auto& target : targetCharacters)
+    {
+        if(target != this)
+        {
+        target->onHealedEnd(*this, targetCharacters, ctx, select);
+        }
+    }
+}
+
+void Character::onLastUltimateCharacter(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    onOwnUltimateEnd(targetEnemies, ctx, select);
+    onOwnAttack(targetEnemies, ctx, select);
+    for(auto& member : party)
+    {
+        if(member != this)
+        {
+            member->onAttackEnd(targetEnemies, ctx, select);
+            member->onUltimateEnd(targetEnemies, ctx, select);
+        }
+    }
+}
+
+void Character::onLastUltimateBuffCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    onOwnUltimateToCharacterEnd(targetCharacters, ctx, select);
+    for(auto& member : party)
+    {
+        if(member != this)
+        {
+            member->onUltimateToCharacterEnd(targetCharacters, ctx, select);
+        }
+    }
+}
+
+void Character::onLastUltimateShieldCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    onOwnUltimateToCharacterEnd(targetCharacters, ctx, select);
+    for(auto& member : party)
+    {
+        if(member != this)
+        {
+            member->onOwnUltimateToCharacterEnd(targetCharacters, ctx, select);
+        }
+    }
+}
+
+void Character::onLastUltimateHealCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    onOwnUltimateToCharacterEnd(targetCharacters, ctx, select);
+    onHealEnd(targetCharacters, ctx, select);
+    for(auto& member : party)
+    {
+        if(member != this)
+        {
+            member->onUltimateToCharacterEnd(targetCharacters, ctx, select);
+            member->onOutSiderHealEnd(*this, targetCharacters, ctx, select);
+        }
+    }
+    
+    for(auto& target : targetCharacters)
+    {
+        if(target != this)
+        {
+            target->onHealedEnd(*this, targetCharacters, ctx, select);
+        }
+    }
+}
+
+void Character::onLastFollowUpAttackCharacter(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    onOwnAttackEnd(targetEnemies, ctx, select);
+    onOwnFollowUpAttackEnd(targetEnemies, ctx, select);
+    for(auto& member : party)
+    {
+        if(member != this)
+        {
+            member->onAttackEnd(targetEnemies, ctx, select);
+            member->onFollowUpAttackEnd(targetEnemies, ctx, select);
+        }
+    }
+}
 

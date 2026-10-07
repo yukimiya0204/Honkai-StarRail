@@ -177,8 +177,6 @@ void Clara::applyAdditional3Buff()
 
 void Clara::useCounterAttack(Enemy& target, BattleContext& ctx, int select)
 {
-    
-    Damage d;
     printf("[%s] 反撃\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     Enemy* e = &target;
@@ -217,40 +215,13 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx, int select)
     // 敵が攻撃可能なとき
     else
     {
-        counterTrajectory = mTable.Clara_GiftTrajectoryTable.Get();
-
-        // 乱数の初期化と会心判定
-        float roll = RandomGen::getRandomFloat();
-        isCrit = false;
-
-        if(roll < status.CritRate)
-        {
-            isCrit = true;    
-            if(isCritOnAttack == false) isCritOnAttack = true;
-        }        
-
+        isCrit = isCritical();
         //ダメージ計算
-        dmg = d.Damage_calc
-        (
-            d.BaseDmg_calc(status.RealAtk, counterTrajectory, 0.0f),
-            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-            d.DamageCoefficient_calc(status.Physical_DMG_Boost, status.Follow_DMG_Boost),
-            d.WeakMultiplier(status.Weaken),
-            d.DamageCalc_defMultiplier(e->status.Level,
-            status.Level, e->status.RealDef, 0.0f, status.def_Ignore),
-            d.AttributeRes_calc(e->status.Physical_RES, status.Physical_RES_PEN),
-            d.DMGTaken_calc(e->status.Physical_DMG_Taken, status.Follow_DMG_Taken),
-            d.DMG_Mitigation_Multiplier(e->buffs),
-            d.BreakMulti_calc(e->status.Toughness),
-            &e->status
-        );
+        dmg = mDamageCalc.Damage(*this, *e, FollowUp, -1, isCrit, ctx);
         dmg_total += dmg;
 
         //靭性削り
-        if(!e->isToughnessBreak())
-        {
-            e->reduceToughness(ctx, 10.0f, ELEMENT_PHYSICAL, id);
-        }
+        reductionToughness(*e, 10.0f, ELEMENT_PHYSICAL, ctx);
 
         // ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg_total), "CtoE", "counter" );
@@ -285,7 +256,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx, int select)
         
 
 
-void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry& buff)
+void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry& buff, int select)
 {
     std::vector<Character*>& party = ctx.getParty();
     Enemy* e = &target;
@@ -329,7 +300,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
     // EPの追加
     gainEP(5.0f);
 
-    Damage d;
+    
     printf("[%s] 反撃（スタック）\n", status.name.c_str());
 
 
@@ -346,39 +317,15 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
     {   
         counterTrajectory = mTable.Clara_GiftTrajectoryTable.Get() + mTable.Clara_UltSvargTrajectoryTable.Get();
 
-        // 乱数の初期化と会心判定
-        float roll = RandomGen::getRandomFloat();
-        isCrit = false;
-
-        if(roll < status.CritRate)
-        {
-            isCrit = true;    
-            if(isCritOnAttack == false) isCritOnAttack = true;
-        }        
+           isCrit = isCritical();
 
         //ダメージ計算
-        dmg = d.Damage_calc
-        (
-            d.BaseDmg_calc(status.RealAtk, counterTrajectory, 0.0f),
-            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-            d.DamageCoefficient_calc(status.Physical_DMG_Boost, status.Follow_DMG_Boost),
-            d.WeakMultiplier(status.Weaken),
-            d.DamageCalc_defMultiplier(e->status.Level,
-            status.Level, e->status.RealDef, 0.0f, status.def_Ignore),
-            d.AttributeRes_calc(e->status.Physical_RES, status.Physical_RES_PEN),
-            d.DMGTaken_calc(e->status.Physical_DMG_Taken, status.Follow_DMG_Taken),
-            d.DMG_Mitigation_Multiplier(e->buffs),
-            d.BreakMulti_calc(e->status.Toughness),
-            &e->status
-        );
+        dmg = mDamageCalc.Damage(*this, *e, EnhancedFollowUp, -1, isCrit, ctx);
 
         dmg_total += dmg;
 
         //靭性削り
-        if(!e->isToughnessBreak())
-        {
-            e->reduceToughness(ctx, 10.0f, ELEMENT_PHYSICAL, id);
-        }
+        reductionToughness(*e, 10.0f, ELEMENT_PHYSICAL, ctx);
 
         // ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg_total), "CtoE", "counter" );
@@ -417,15 +364,11 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
             }
             else
             {
-                dmg_personal = DamageCalc.EnhancedFollowUpAdjacent_DamageCalc(
-                    status, adjacentEnemy->status,
-                    id, adjacentEnemy->id, adjacentEnemy->enemy_id,
-                    buffs, HitCount,
-                    isCrit, ctx);
+                dmg_personal = mDamageCalc.Damage(*this, *adjacentEnemy, EnhancedFollowUp_Adjacent,
+                -1, false, ctx);
                 
                 // ログに記録
                 BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(adjacentEnemy), isCrit, static_cast<int>(dmg), "CtoE", "counter" );
-                lightCone->onCriticalHitLightCone(ctx, adjacentEnemy, isCrit);
             }
             //ダメージを与える
             adjacentEnemy->takeDamage(static_cast<int>(dmg_personal), this, "counter", ctx);
@@ -451,7 +394,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
     //すべての隣接する敵の攻撃が終了した
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastFollowUpAttackLightCone(ctx, targetEnemies, ctx.getEnemyIndex(&target));
+    lightCone->onLastFollowUpAttackLightCone(ctx, targetEnemies, select);
     //キャラの処理
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 }
@@ -464,7 +407,7 @@ Clara::~Clara()
 
 void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select) 
 {
-    Damage d;
+    
     printf("[%s] 通常攻撃\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
@@ -506,35 +449,14 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     else 
     {
         //乱数の初期化と会心判定
-        float roll = RandomGen::getRandomFloat();
-        isCrit = false;
-        
-        if(roll < status.CritRate)
-        {
-            isCrit = true;    
-            if(isCritOnAttack == false) isCritOnAttack = true;
-        }
+        isCrit = isCritical();
+
         //ダメージ計算
-        dmg = d.Damage_calc
-        (
-            d.BaseDmg_calc(status.RealAtk, mTable.Clara_BasicTrajectoryTable.Get(), 0.0f),
-            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-            d.DamageCoefficient_calc(status.Physical_DMG_Boost, status.Basic_DMG_Boost),
-            d.WeakMultiplier(status.Weaken),
-            d.DamageCalc_defMultiplier(target.status.Level,
-            status.Level, target.status.RealDef, 0.0f, status.def_Ignore),
-            d.AttributeRes_calc(target.status.Physical_RES, status.Physical_RES_PEN),
-            d.DMGTaken_calc(target.status.Physical_DMG_Taken, status.Basic_DMG_Taken),
-            d.DMG_Mitigation_Multiplier(target.buffs),
-            d.BreakMulti_calc(target.status.Toughness),
-            &target.status
-        );
+        dmg = mDamageCalc.Damage(*this, target, Basic, -1, isCrit, ctx);
         dmg_total += dmg;
+
         //靭性削り
-        if(!target.isToughnessBreak())
-        {
-            target.reduceToughness(ctx, 10.0f, ELEMENT_PHYSICAL, id);
-        }
+        reductionToughness(target, 10.0f, ELEMENT_PHYSICAL, ctx);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "basic_total" );
 
@@ -600,7 +522,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
     //EPの追加
     gainEP(30.0f);
     //スキルの処理
-    Damage d;
+    
     printf("[%s] スキル\n", status.name.c_str());
 
     for(auto e : enemies)
@@ -623,31 +545,10 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
             //SkillHitCount回攻撃する  
             for(int i = 0; i < SkillHitCount; i++)
             {
-                //乱数の初期化と会心判定
-                float roll = RandomGen::getRandomFloat();
-                isCrit = false;
-        
-                if(roll < status.CritRate)
-                {
-                    isCrit = true;    
-                    if(isCritOnAttack == false) isCritOnAttack = true;
-                }        
+                isCrit = isCritical();
 
                 //ダメージ計算
-                dmg = d.Damage_calc
-                (
-                    d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0.0f),
-                    d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-                    d.DamageCoefficient_calc(status.Physical_DMG_Boost, status.Skill_DMG_Boost),
-                    d.WeakMultiplier(status.Weaken),
-                    d.DamageCalc_defMultiplier(e->status.Level,
-                    status.Level, e->status.RealDef, 0.0f, status.def_Ignore),
-                    d.AttributeRes_calc(e->status.Physical_RES, status.Physical_RES_PEN),
-                    d.DMGTaken_calc(e->status.Physical_DMG_Taken, status.Skill_DMG_Taken),
-                    d.DMG_Mitigation_Multiplier(e->buffs),
-                    d.BreakMulti_calc(e->status.Toughness),
-                    &e->status
-                );
+                dmg = mDamageCalc.Damage(*this, *e, Skill, -1, isCrit, ctx);
                 dmg_personal += dmg;
                 //ログに記録
                 BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
@@ -969,7 +870,7 @@ void Clara::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
     if(hasBuffStack(BUFFID_CLARA_COUNTER_STACK))
     {
         //スタックによる反撃を行う
-        useCounterAttackByStack(target, ctx, getBuff(BUFFID_CLARA_COUNTER_STACK));
+        useCounterAttackByStack(target, ctx, getBuff(BUFFID_CLARA_COUNTER_STACK), select);
         return ;
     }
     
@@ -985,7 +886,7 @@ void Clara::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Clara::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
+void Clara::takeDamage(int dmg, EnemyID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
 {
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     //遺物の処理

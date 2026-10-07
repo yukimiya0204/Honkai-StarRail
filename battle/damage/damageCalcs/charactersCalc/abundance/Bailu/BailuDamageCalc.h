@@ -9,20 +9,17 @@ public:
     BailuTables mTable;
 
     float Damage(
-        const Status& attacker, 
-        const Status& target, 
+        Character& c,
+        Enemy& e,
         AttackType type,
-        CharacterID characterId,
-        EnemyID enemyId,
-        Unit_ID enemy_id,
-        std::vector<BuffEntry>& buffs,
         int HitCount,
         bool isCrit,
         BattleContext& ctx) override;
 private:
 
-    float Basic_DamageCalc(const Status& attacker, const Status& target, 
-        CharacterID characterId, EnemyID enemyId, Unit_ID enemy_id,
-        std::vector<BuffEntry>& buffs, int HitCount, 
+    float Basic_DamageCalc(
+        Character& c,
+        Enemy& e,
+        int HitCount, 
         bool isCrit, BattleContext& ctx) override;
 };

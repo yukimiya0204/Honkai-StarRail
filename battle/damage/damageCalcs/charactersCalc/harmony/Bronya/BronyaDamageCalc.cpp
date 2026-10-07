@@ -3,17 +3,31 @@
 BronyaDamageCalc::BronyaDamageCalc() {}
 BronyaDamageCalc::~BronyaDamageCalc() {}
 
-float BronyaDamageCalc::Damage(const Status& attacker, const Status& target, AttackType type, CharacterID, EnemyID, std::vector<BuffEntry>& buffs, int, bool isCrit, BattleContext&)
+float BronyaDamageCalc::Damage(Character& c, Enemy& e, AttackType type,
+	int HitCount, 
+	bool isCrit, BattleContext& ctx)
 {
-	Status trajectoryStatus = attacker;
-	mTable.Inititalize(&trajectoryStatus);
+
 	switch(type)
 	{
 		case Basic:
 		case EnhancedBasic:
-			return BasicDamageCalc(attacker, target, buffs, isCrit);
+			return Basic_DamageCalc(c, e, HitCount, isCrit, ctx);
 		default:
 			return 0.0f;
 	}
 }
 
+float BronyaDamageCalc::Basic_DamageCalc(Character& c, Enemy& e,
+	int HitCount,
+	bool isCrit, BattleContext& ctx)
+{
+	
+}
+
+float BronyaDamageCalc::Additional_DamageCalc(Character& c, Enemy& e,
+	int HitCount,
+	bool isCrit, BattleContext& ctx)
+{
+	
+}

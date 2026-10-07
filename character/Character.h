@@ -45,6 +45,13 @@ public:
     //生死判定
     bool isAlive();
 
+    //会心判定
+    bool isCritical();
+
+    //靭性
+    //靭性削り(判定込み)
+    void reductionToughness(Enemy& enemy, float amount, Element element, BattleContext& ctx);
+
     //バフ後のステータス再計算
     void Status_Atk_calc(bool isGame); // ステータス管理：攻撃力（バフ）計算
     void Status_Def_calc(bool isGame); // ステータス管理：防御力（バフ）計算
@@ -153,43 +160,43 @@ public:
     virtual void onCriticalHit(Enemy& target, BattleContext& ctx) = 0;
     virtual void onOwnCriticalHit(Enemy& target, BattleContext& ctx) = 0;
     //heal to character 
-    virtual void onHealStart(Character& target, BattleContext& ctx) = 0;
-    virtual void onHealEnd(Character& target, BattleContext& ctx) = 0;
+    virtual void onHealStart(std::vector<Character*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onHealEnd(std::vector<Character*>& targets, BattleContext& ctx, int select) = 0;
     //healed by character
-    virtual void onHealedStart(Character& target, BattleContext& ctx) = 0;
-    virtual void onHealedEnd(Character& target, BattleContext& ctx) = 0;
+    virtual void onHealedStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onHealedEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select) = 0;
     //stare from outsider
-    virtual void onOutSiderHealStart(Character& target, BattleContext& ctx) = 0;
-    virtual void onOutSiderHealEnd(Character& target, BattleContext& ctx) = 0;
+    virtual void onOutSiderHealStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select) = 0;
+    virtual void onOutSiderHealEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select) = 0;
 
     virtual void onTakeDamaged(Enemy& target, BattleContext& ctx, int select) = 0;
     //敵のtakeDamageの中に記述する処理
     virtual void onEnemyKilled(Enemy& target, BattleContext& ctx, int select) = 0;
-    virtual void takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element) {};
+    virtual void takeDamage(int dmg, EnemyID id, Unit_ID enemy_id, BattleContext& ctx, Element element) {};
 
     //上記の仮想関数をまとめる
     //１番最初のキャラクターの処理　主に敵全体を引数に持つ
-    void onFirstBasicCharacter(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select);
-    void onFirstSkillCharacter(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select);
-    void onFirstSkillBuffCharacter(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
-    void onFirstSkillShieldCharacter(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
-    void onFirstSkillHealCharacter(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
-    void onFirstUltimateCharacter(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select);
-    void onFirstUltimateBuffCharacter(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
-    void onFirstUltimateShieldCharacter(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
-    void onFirstUltimateHealCharacter(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
-    void onFirstFollowUpAttackCharacter(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select);
+    void onFirstBasicCharacter(std::vector<Enemy*>& targets, BattleContext& ctx, int select);
+    void onFirstSkillCharacter(std::vector<Enemy*>& targets, BattleContext& ctx, int select);
+    void onFirstSkillBuffCharacter(std::vector<Character*>& targets, BattleContext& ctx, int select);
+    void onFirstSkillShieldCharacter(std::vector<Character*>& targets, BattleContext& ctx, int select);
+    void onFirstSkillHealCharacter(std::vector<Character*>& targets, BattleContext& ctx, int select);
+    void onFirstUltimateCharacter(std::vector<Enemy*>& targets, BattleContext& ctx, int select);
+    void onFirstUltimateBuffCharacter(std::vector<Character*>& targets, BattleContext& ctx, int select);
+    void onFirstUltimateShieldCharacter(std::vector<Character*>& targets, BattleContext& ctx, int select);
+    void onFirstUltimateHealCharacter(std::vector<Character*>& targets, BattleContext& ctx, int select);
+    void onFirstFollowUpAttackCharacter(std::vector<Enemy*>& targets, BattleContext& ctx, int select);
     //１番最後のキャラクターの処理　主に敵全体を引数に持ち、確認する
-    void onLastBasicCharacter(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select);
-    void onLastSkillCharacter(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select);
-    void onLastSkillBuffCharacter(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
-    void onLastSkillShieldCharacter(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
-    void onLastSkillHealCharacter(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
-    void onLastUltimateCharacter(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select);
-    void onLastUltimateBuffCharacter(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
-    void onLastUltimateShieldCharacter(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
-    void onLastUltimateHealCharacter(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select);
-    void onLastFollowUpAttackCharacter(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select);
+    void onLastBasicCharacter(std::vector<Enemy*>& targets, BattleContext& ctx, int select);
+    void onLastSkillCharacter(std::vector<Enemy*>& targets, BattleContext& ctx, int select);
+    void onLastSkillBuffCharacter(std::vector<Character*>& targets, BattleContext& ctx, int select);
+    void onLastSkillShieldCharacter(std::vector<Character*>& targets, BattleContext& ctx, int select);
+    void onLastSkillHealCharacter(std::vector<Character*>& targets, BattleContext& ctx, int select);
+    void onLastUltimateCharacter(std::vector<Enemy*>& targets, BattleContext& ctx, int select);
+    void onLastUltimateBuffCharacter(std::vector<Character*>& targets, BattleContext& ctx, int select);
+    void onLastUltimateShieldCharacter(std::vector<Character*>& targets, BattleContext& ctx, int select);
+    void onLastUltimateHealCharacter(std::vector<Character*>& targets, BattleContext& ctx, int select);
+    void onLastFollowUpAttackCharacter(std::vector<Enemy*>& targets, BattleContext& ctx, int select);
 
 };
 

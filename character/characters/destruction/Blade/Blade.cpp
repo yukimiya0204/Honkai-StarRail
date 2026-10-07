@@ -174,20 +174,7 @@ void Blade::useNormalBasicAttack(Enemy& target, BattleContext& ctx, int select)
                 if(isCritOnAttack == false) isCritOnAttack = true;
             }
             //ダメージ計算　
-            dmg = d.Damage_calc
-            (
-                d.BaseDmg_calc(status.MaxHp, basicTrajectry, 0.0f),
-                d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-                d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Basic_DMG_Boost),
-                d.WeakMultiplier(status.Weaken),
-                d.DamageCalc_defMultiplier(target.status.Level,
-                status.Level, target.status.Def, 0.0f, status.def_Ignore),
-                d.AttributeRes_calc(target.status.Fire_RES, status.Fire_RES_PEN),
-                d.DMGTaken_calc(status.Fire_DMG_Taken, status.Basic_DMG_Taken),
-                d.DMG_Mitigation_Multiplier(target.buffs),
-                d.BreakMulti_calc(target.status.Toughness),
-                &target.getStatus()
-            );
+            dmg = mDamageCalc.Basic_DamageCalc(status, target.statu
 
             dmg_total += dmg;
 
