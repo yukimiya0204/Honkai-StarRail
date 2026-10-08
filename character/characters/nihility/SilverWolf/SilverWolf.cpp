@@ -4,7 +4,7 @@
 
 #include "SilverWolf.h"
 #include "..\..\..\..\battle\BattleLog.h"
-#include "..\..\..\..\common\DoTCalc.h"
+#include "..\..\..\..\battle\damage\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\..\..\..\battle\damage\DamageCalc.h"
 #include "..\..\..\..\battle\BattleSimulator.h"
 #include "..\..\..\..\loader\JsonLoader.h"

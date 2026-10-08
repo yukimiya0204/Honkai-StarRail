@@ -7,7 +7,7 @@
 #include "characters\harmony\Tingyun\Tingyun.h"
 #include "characters\abundance\Bailu\Bailu.h"
 #include "..\battle\BattleLog.h"
-#include "..\common\DoTCalc.h"
+#include "..\battle\damage\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\loader\JsonLoader.h"
 #include "..\battle\BattleContext.h"
 #include "..\battle\ActionPoints.h"
@@ -755,20 +755,7 @@ void Character::tickDebuffs(BattleContext& ctx) {
                     // sourceId からアタッカーのステータスを取得
                     Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
                     float dmg = CalcBleedDmg(&attacker->status, &status, attacker->isEliteEnemy);
-                    BattleLog::addDamage
-                    (
-                        attacker->status.MaxHp, attacker->status.CurrentHp,
-                        attacker->status.MaxToughness, attacker->status.Toughness,
-                        attacker->status.MaxEP, attacker->status.CurrentEP,
-                        attacker->status.MaxShield, attacker->status.Shield,
-                        status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
-                        status.MaxToughness, status.Toughness,
-                        status.MaxEP, status.CurrentEP,
-                        status.MaxShield, status.Shield,
-                        EnemyLoader::idToNameJp(buff.sourceId), JsonLoader::idToNameJp(id), static_cast<int>(dmg), false,
-                        "EtoC",
-                        "dot_bleed"
-                    );
+                    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), false, static_cast<int>(dmg), "EtoC", "dot_bleed");
                     takeDebuff(static_cast<int>(dmg), ELEMENT_PHYSICAL);
                     buff.duration--;
                     printf("[出血] %s に %d ダメージ (残り%dターン)\n",//デバック用
@@ -779,22 +766,9 @@ void Character::tickDebuffs(BattleContext& ctx) {
                 case DEBUFF_BURN:
                 {
                     // sourceId からアタッカーのステータスを取得
-                    Status* attackerStatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
-                    float dmg = CalcBurnDmg(attackerStatus, &status);
-                    BattleLog::addDamage
-                    (
-                        attackerStatus->MaxHp, attackerStatus->CurrentHp,
-                        attackerStatus->MaxToughness, attackerStatus->Toughness,
-                        attackerStatus->MaxEP, attackerStatus->CurrentEP,
-                        attackerStatus->MaxShield, attackerStatus->Shield,
-                        status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
-                        status.MaxToughness, status.Toughness,
-                        status.MaxEP, status.CurrentEP,
-                        status.MaxShield, status.Shield,
-                        EnemyLoader::idToNameJp(buff.sourceId), JsonLoader::idToNameJp(id), static_cast<int>(dmg), false,
-                        "EtoC",
-                        "dot_burn"
-                    );
+                    Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
+                    float dmg = CalcBurnDmg(&attacker->status, &status);
+                    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), false, static_cast<int>(dmg), "EtoC", "dot_burn");
                     takeDebuff(static_cast<int>(dmg), ELEMENT_FIRE);
                     buff.duration--;
                     printf("[火傷] %s に %d ダメージ (残り%dターン)\n",//デバック用
@@ -805,22 +779,9 @@ void Character::tickDebuffs(BattleContext& ctx) {
                 //凍結デバフ
                 case DEBUFF_FROZEN:
                 {
-                    Status* attackerStatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
-                    float dmg = CalcFrozenDmg(attackerStatus, &status);
-                    BattleLog::addDamage
-                    (
-                        attackerStatus->MaxHp, attackerStatus->CurrentHp,
-                        attackerStatus->MaxToughness, attackerStatus->Toughness,
-                        attackerStatus->MaxEP, attackerStatus->CurrentEP,
-                        attackerStatus->MaxShield, attackerStatus->Shield,
-                        status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
-                        status.MaxToughness, status.Toughness,
-                        status.MaxEP, status.CurrentEP,
-                        status.MaxShield, status.Shield,
-                        EnemyLoader::idToNameJp(buff.sourceId), JsonLoader::idToNameJp(id), static_cast<int>(dmg), false,
-                        "EtoC",
-                        "dot_frozen"
-                    );
+                    Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
+                    float dmg = CalcFrozenDmg(&attacker->status, &status);
+                    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), false, static_cast<int>(dmg), "EtoC", "dot_frozen");
                     takeDebuff(static_cast<int>(dmg), ELEMENT_ICE);
                     buff.duration--;
                     isTurnSkip = true;
@@ -837,22 +798,9 @@ void Character::tickDebuffs(BattleContext& ctx) {
                 case DEBUFF_SHOCK:
                 {
                     // sourceId からアタッカーのステータスを取得
-                    Status* attackerStatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
-                    float dmg = CalcShockDmg(attackerStatus, &status);
-                    BattleLog::addDamage
-                    (
-                        attackerStatus->MaxHp, attackerStatus->CurrentHp,
-                        attackerStatus->MaxToughness, attackerStatus->Toughness,
-                        attackerStatus->MaxEP, attackerStatus->CurrentEP,
-                        attackerStatus->MaxShield, attackerStatus->Shield,
-                        status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
-                        status.MaxToughness, status.Toughness,
-                        status.MaxEP, status.CurrentEP,
-                        status.MaxShield, status.Shield,
-                        EnemyLoader::idToNameJp(buff.sourceId), JsonLoader::idToNameJp(id), static_cast<int>(dmg), false,
-                        "EtoC",
-                        "dot_shock"
-                    );
+                    Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
+                    float dmg = CalcShockDmg(&attacker->status, &status);
+                    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), false, static_cast<int>(dmg), "EtoC", "dot_shock");
                     takeDebuff(static_cast<int>(dmg), ELEMENT_LIGHTNING);
                     buff.duration--;
                     printf("[感電] %s に %d ダメージ (残り%dターン)\n",//デバック用
@@ -863,22 +811,9 @@ void Character::tickDebuffs(BattleContext& ctx) {
                 case DEBUFF_WINDSHEAR:
                 {
                     // sourceId からアタッカーのステータスを取得
-                    Status* attackerStatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
-                    float dmg = CalcWindshearDmg(attackerStatus, &status, buff.stack, buff.stack);
-                    BattleLog::addDamage
-                    (
-                        attackerStatus->MaxHp, attackerStatus->CurrentHp,
-                        attackerStatus->MaxToughness, attackerStatus->Toughness,
-                        attackerStatus->MaxEP, attackerStatus->CurrentEP,
-                        attackerStatus->MaxShield, attackerStatus->Shield,
-                        status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
-                        status.MaxToughness, status.Toughness,
-                        status.MaxEP, status.CurrentEP,
-                        status.MaxShield, status.Shield,
-                        EnemyLoader::idToNameJp(buff.sourceId), JsonLoader::idToNameJp(id), static_cast<int>(dmg), false,
-                        "EtoC",
-                        "dot_windshear"
-                    );
+                    Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
+                    float dmg = CalcWindshearDmg(&attacker->status, &status, buff.stack, buff.stack);
+                    BattleLog::addDamage(static_cast<void*>(attacker), static_cast<void*>(this), false, static_cast<int>(dmg), "EtoC", "dot_windshear");
                     takeDebuff(static_cast<int>(dmg), ELEMENT_WIND);
                     buff.duration--;
                     printf("[風化] %s に %d ダメージ (残り%dターン)\n",//デバック用
@@ -1066,22 +1001,9 @@ void Character::tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff){
     switch(buff.buffId){
         case DEBUFFID_SILVERMANEGUNNER_BLEED:
         {
-            Status* attackerstatus = ctx.getEnemyStatusById(buff.sourceId, buff.uniqueId);
-            float dmg = SilvermaneGunnerSkillBleedDmg(attackerstatus, &status, buff.value);
-            BattleLog::addDamage
-            (
-                attackerstatus->MaxHp, attackerstatus->CurrentHp,
-                attackerstatus->MaxToughness, attackerstatus->Toughness,
-                attackerstatus->MaxEP, attackerstatus->CurrentEP,
-                attackerstatus->MaxShield, attackerstatus->Shield,
-                status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
-                status.MaxToughness, status.Toughness,
-                status.MaxEP, status.CurrentEP,
-                status.MaxShield, status.Shield,
-                EnemyLoader::idToNameJp(buff.sourceId), JsonLoader::idToNameJp(id), static_cast<int>(dmg), false,
-                "EtoC",
-                "dot_bleed"
-            );
+            Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
+            float dmg = SilvermaneGunnerSkillBleedDmg(&attacker->status, &status, buff.value);
+            BattleLog::addDamage(static_cast<void*>(attacker), static_cast<void*>(this), false, static_cast<int>(dmg), "EtoC", "dot_bleed");
             takeDebuff(static_cast<int>(dmg), ELEMENT_PHYSICAL); 
             printf("[物理持続] %s に %d ダメージ (残り%dターン)\n",//デバック用
                 JsonLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);

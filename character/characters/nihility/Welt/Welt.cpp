@@ -3,7 +3,7 @@
 
 #include "Welt.h"
 #include "..\..\..\..\battle\BattleLog.h"
-#include "..\..\..\..\common\DoTCalc.h"
+#include "..\..\..\..\battle\damage\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\..\..\..\battle\ActionPoints.h"
 #include "..\..\..\..\battle\damage\DamageCalc.h"
 #include "..\..\..\..\battle\BattleSimulator.h"
@@ -604,7 +604,7 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
             }
 
             //ログに記録
-            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg_personal), "CtoE", "ult_total" );
+            BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg_personal), "CtoE", "ult_total" );
             //付加ダメージの処理
             if(enemy->isDebuffActive(DEBUFF_SPD_DOWN))
             {

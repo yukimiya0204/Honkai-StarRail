@@ -22,7 +22,7 @@ public:
         AttackType type,
         int HitCount,
         bool isCrit,
-        BattleContext& ctx) = 0;
+        BattleContext& ctx) {};
 
     float CalcToughnessBreak(const float baseToughness, 
         const float additiveToughness, const float toughnessReductionIncrease,
@@ -45,12 +45,12 @@ public:
 
 
 protected:
-    //防御補正を計算                                                            //完成
+    //防御補正を計算                                                         
     float DamageCalc_defMultiplier(const int target_lv,
     const int attacker_lv, const float Real_Def, const float def_Debuff, const float def_Ignore);
-    //会心ダメージを計算                                                        //完成
+    //会心ダメージを計算                                                       
     float DamageCalc_critMultiplier(bool isCrit, float critDmg);
-    //ダメージ基礎値                                                            // 一旦完成
+    //ダメージ基礎値                                                         
     float BaseDmg_calc(const int referStatus,
         const float trajectoryMagnification, const float AddedDamage);
 
@@ -58,15 +58,15 @@ protected:
     float BaseDmg_Additive_calc(Character* character, BattleContext& ctx, Enemy* enemy, std::string type);
     
     //弱体化
-    float WeakMultiplier(const float Weaken);                                 //完成 statusにweakenを追加
-    //与ダメージ係数                                                            //完成
+    float WeakMultiplier(const float Weaken);                                
+    //与ダメージ係数                                                            
     float DamageCoefficient_calc(const float Element_Percent,
         const float Attack_Added_Percent);
-    //属性耐性係数                                                              //完成
+    //属性耐性係数                                                              
     float AttributeRes_calc(const float trajectoryRes, const float resPenetration);
-    //被ダメージ係数                                                            //完成
+    //被ダメージ係数                                                            
     float DMGTaken_calc( const float Element_DMGTaken, const float bonus_DMGTaken);
-    //DMG緩和倍率                                                              //完成
+    //DMG緩和倍率                                                              
     float DMG_Mitigation_Multiplier(const std::vector<BuffEntry>& buffs);
 
     //撃破係数                                                                  

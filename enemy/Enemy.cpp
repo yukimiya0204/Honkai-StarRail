@@ -15,7 +15,7 @@
 
 
 Enemy::Enemy()
-    :id(0)
+    :id()
     ,enemy_id(0)
     ,name("")
     ,weakCount(0)
@@ -55,7 +55,7 @@ Enemy::Enemy()
         }
 
         if(isWeak){
-            Damage d;
+            DamageCalc d;
             float abilitymultiplier = 1.0f;//この中にはアビリティの属性値が入る。(指定されているとき)
             float finaltoughness = d.CalcToughnessBreak(amount, 
                 0.0f, 0.0f, 0.0f, 0.0f, abilitymultiplier);
@@ -746,17 +746,10 @@ void Enemy::tickDoTDebuffs(BattleContext& ctx, BuffEntry& buff)
                     float dmg = BleedDmg(ctx, buff, character);
                     BattleLog::addDamage
                     (
-                        character->status.MaxHp, character->status.CurrentHp,
-                        character->status.MaxToughness, character->status.Toughness,
-                        character->status.MaxEP, character->status.CurrentEP,
-                        character->status.MaxShield, character->status.Shield,
-                        status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
-                        status.MaxToughness, status.Toughness,
-                        status.MaxEP, status.CurrentEP,
-                        status.MaxShield, status.Shield,
-                        JsonLoader::idToNameJp(buff.sourceId), EnemyLoader::idToNameJp(id), dmg, false,
-                        "CtoE",
-                        "dot_bleed"
+                        static_cast<void*>(character), 
+                        static_cast<void*>(this), 
+                        false, 
+                        static_cast<int>(dmg), "CtoE", "dot_bleed" 
                     );
                     takeDebuff(static_cast<int>(dmg), ELEMENT_PHYSICAL);
                     buff.duration--;
@@ -772,17 +765,10 @@ void Enemy::tickDoTDebuffs(BattleContext& ctx, BuffEntry& buff)
                     float dmg = BurnDmg(ctx, buff, character);
                     BattleLog::addDamage
                     (
-                        character->status.MaxHp, character->status.CurrentHp,
-                        character->status.MaxToughness, character->status.Toughness,
-                        character->status.MaxEP, character->status.CurrentEP,
-                        character->status.MaxShield, character->status.Shield,
-                        status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
-                        status.MaxToughness, status.Toughness,
-                        status.MaxEP, status.CurrentEP,
-                        status.MaxShield, status.Shield,
-                        JsonLoader::idToNameJp(buff.sourceId), EnemyLoader::idToNameJp(id), dmg, false,
-                        "CtoE",
-                        "dot_burn"
+                        static_cast<void*>(character), 
+                        static_cast<void*>(this), 
+                        false, 
+                        static_cast<int>(dmg), "CtoE", "dot_burn" 
                     );
                     takeDebuff(static_cast<int>(dmg), ELEMENT_FIRE);
                     buff.duration--;
@@ -800,17 +786,10 @@ void Enemy::tickDoTDebuffs(BattleContext& ctx, BuffEntry& buff)
                     float dmg = FrozenDmg(ctx, buff, character);
                     BattleLog::addDamage
                     (
-                        character->status.MaxHp, character->status.CurrentHp,
-                        character->status.MaxToughness, character->status.Toughness,
-                        character->status.MaxEP, character->status.CurrentEP,
-                        character->status.MaxShield, character->status.Shield,
-                        status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
-                        status.MaxToughness, status.Toughness,
-                        status.MaxEP, status.CurrentEP,
-                        status.MaxShield, status.Shield,
-                        JsonLoader::idToNameJp(buff.sourceId), EnemyLoader::idToNameJp(id), static_cast<int>(dmg), false,
-                        "EtoC",
-                        "dot_frozen"
+                        static_cast<void*>(character), 
+                        static_cast<void*>(this), 
+                        false, 
+                        static_cast<int>(dmg), "CtoE", "dot_frozen"
                     );
 
                     takeDebuff(static_cast<int>(dmg), ELEMENT_ICE);
@@ -834,17 +813,10 @@ void Enemy::tickDoTDebuffs(BattleContext& ctx, BuffEntry& buff)
                     float dmg = ShockDmg(ctx, buff, character);
                     BattleLog::addDamage
                     (
-                        character->status.MaxHp, character->status.CurrentHp,
-                        character->status.MaxToughness, character->status.Toughness,
-                        character->status.MaxEP, character->status.CurrentEP,
-                        character->status.MaxShield, character->status.Shield,
-                        status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
-                        status.MaxToughness, status.Toughness,
-                        status.MaxEP, status.CurrentEP,
-                        status.MaxShield, status.Shield,
-                        JsonLoader::idToNameJp(buff.sourceId), EnemyLoader::idToNameJp(id), dmg, false,
-                        "CtoE",
-                        "dot_shock"
+                        static_cast<void*>(character), 
+                        static_cast<void*>(this), 
+                        false, 
+                        static_cast<int>(dmg), "CtoE", "dot_shock"
                     );
                     takeDebuff(static_cast<int>(dmg), ELEMENT_LIGHTNING);
                     buff.duration--;
@@ -862,17 +834,10 @@ void Enemy::tickDoTDebuffs(BattleContext& ctx, BuffEntry& buff)
                     float dmg = WindShearDmg(ctx, buff, character);
                     BattleLog::addDamage
                     (
-                        character->status.MaxHp, character->status.CurrentHp,
-                        character->status.MaxToughness, character->status.Toughness,
-                        character->status.MaxEP, character->status.CurrentEP,
-                        character->status.MaxShield, character->status.Shield,
-                        status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
-                        status.MaxToughness, status.Toughness,
-                        status.MaxEP, status.CurrentEP,
-                        status.MaxShield, status.Shield,
-                        JsonLoader::idToNameJp(buff.sourceId), EnemyLoader::idToNameJp(id), dmg, false,
-                        "CtoE",
-                        "dot_windshear"
+                        static_cast<void*>(character), 
+                        static_cast<void*>(this), 
+                        false, 
+                        static_cast<int>(dmg), "CtoE", "dot_windshear"
                     );
                     takeDebuff(static_cast<int>(dmg), ELEMENT_WIND);  
                     buff.duration--;
@@ -890,17 +855,10 @@ void Enemy::tickDoTDebuffs(BattleContext& ctx, BuffEntry& buff)
                     float dmg = EntanglementDmg(ctx, buff, character);
                     BattleLog::addDamage
                     (
-                        character->status.MaxHp, character->status.CurrentHp,
-                        character->status.MaxToughness, character->status.Toughness,
-                        character->status.MaxEP, character->status.CurrentEP,
-                        character->status.MaxShield, character->status.Shield,
-                        status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
-                        status.MaxToughness, status.Toughness,
-                        status.MaxEP, status.CurrentEP,
-                        status.MaxShield, status.Shield,
-                        JsonLoader::idToNameJp(buff.sourceId), EnemyLoader::idToNameJp(id), dmg, false,
-                        "CtoE",
-                        "dot_entanglement"
+                        static_cast<void*>(character), 
+                        static_cast<void*>(this), 
+                        false, 
+                        static_cast<int>(dmg), "CtoE", "dot_entanglement"
                     );
                     takeDebuff(static_cast<int>(dmg), ELEMENT_QUANTUM);  
                     buff.duration--;
@@ -1263,19 +1221,11 @@ void Enemy::tickSkillDebuffs(BattleContext& ctx, BuffEntry& buff){
         {
             Character* character = ctx.getCharacterById(buff.sourceId);
             float dmg = SkillDoTDmg(ctx, buff, character);
-            BattleLog::addDamage
-            (
-                character->status.MaxHp, character->status.CurrentHp,
-                character->status.MaxToughness, character->status.Toughness,
-                character->status.MaxEP, character->status.CurrentEP,
-                character->status.MaxShield, character->status.Shield,
-                status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
-                status.MaxToughness, status.Toughness,
-                status.MaxEP, status.CurrentEP,
-                status.MaxShield, status.Shield,
-                JsonLoader::idToNameJp(buff.sourceId), EnemyLoader::idToNameJp(id), dmg, false,
-                "CtoE",
-                "dot_burn"
+            BattleLog::addDamage(
+                static_cast<void*>(character), 
+                static_cast<void*>(this), 
+                false, 
+                static_cast<int>(dmg), "CtoE", "dot_burn"
             );
             takeDebuff(static_cast<int>(dmg), ELEMENT_FIRE);
             printf("[スキル持続] %s に %d ダメージ (残り%dターン)\n",//デバック用
@@ -1287,19 +1237,11 @@ void Enemy::tickSkillDebuffs(BattleContext& ctx, BuffEntry& buff){
             Character* character = ctx.getCharacterById(buff.sourceId);
             float dmg = SkillDoTDmg(ctx, buff, character);
 
-            BattleLog::addDamage
-            (
-                character->status.MaxHp, character->status.CurrentHp,
-                character->status.MaxToughness, character->status.Toughness,
-                character->status.MaxEP, character->status.CurrentEP,
-                character->status.MaxShield, character->status.Shield,
-                status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
-                status.MaxToughness, status.Toughness,
-                status.MaxEP, status.CurrentEP,
-                status.MaxShield, status.Shield,
-                JsonLoader::idToNameJp(buff.sourceId), EnemyLoader::idToNameJp(id), static_cast<int>(dmg), false,
-                "CtoE",
-                "dot_frozen"
+            BattleLog::addDamage(
+                static_cast<void*>(character), 
+                static_cast<void*>(this), 
+                false, 
+                static_cast<int>(dmg), "CtoE", "dot_frozen"
             );
             takeDebuff(static_cast<int>(dmg), ELEMENT_ICE);
             printf("[スキル持続] %s に %d ダメージ (残り%dターン)\n",//デバック用
@@ -1311,19 +1253,11 @@ void Enemy::tickSkillDebuffs(BattleContext& ctx, BuffEntry& buff){
             // 彦卿の天賦による凍結付加ダメージ処理
             Character* character = ctx.getCharacterById(buff.sourceId);
             float dmg = SkillDoTDmg(ctx, buff, character);
-            BattleLog::addDamage
-            (
-                character->status.MaxHp, character->status.CurrentHp,
-                character->status.MaxToughness, character->status.Toughness,
-                character->status.MaxEP, character->status.CurrentEP,
-                character->status.MaxShield, character->status.Shield,
-                status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
-                status.MaxToughness, status.Toughness,
-                status.MaxEP, status.CurrentEP,
-                status.MaxShield, status.Shield,
-                JsonLoader::idToNameJp(buff.sourceId), EnemyLoader::idToNameJp(id), static_cast<int>(dmg), false,
-                "CtoE",
-                "dot_frozen"
+            BattleLog::addDamage(
+                static_cast<void*>(character), 
+                static_cast<void*>(this), 
+                false, 
+                static_cast<int>(dmg), "CtoE", "dot_frozen"
             );
             takeDebuff(static_cast<int>(dmg), ELEMENT_ICE);
             printf("[スキル持続] %s に %d ダメージ (残り%dターン)\n",//デバック用
@@ -1335,19 +1269,11 @@ void Enemy::tickSkillDebuffs(BattleContext& ctx, BuffEntry& buff){
             // 光円錐の持続ダメージ処理
             Character* character = ctx.getCharacterById(buff.sourceId);
             float dmg = SkillDoTDmg(ctx, buff, character);
-            BattleLog::addDamage
-            (
-                character->status.MaxHp, character->status.CurrentHp,
-                character->status.MaxToughness, character->status.Toughness,
-                character->status.MaxEP, character->status.CurrentEP,
-                character->status.MaxShield, character->status.Shield,
-                status.MaxHp, math.sub(status.CurrentHp, static_cast<int>(dmg)),
-                status.MaxToughness, status.Toughness,
-                status.MaxEP, status.CurrentEP,
-                status.MaxShield, status.Shield,
-                JsonLoader::idToNameJp(buff.sourceId), EnemyLoader::idToNameJp(id), dmg, false,
-                "CtoE",
-                "dot_burn"
+            BattleLog::addDamage(
+                static_cast<void*>(character), 
+                static_cast<void*>(this), 
+                false, 
+                static_cast<int>(dmg), "CtoE", "dot_burn"
             );
             takeDebuff(static_cast<int>(dmg), ELEMENT_FIRE);
             printf("[スキル持続] %s に %d ダメージ (残り%dターン)\n",//デバック用

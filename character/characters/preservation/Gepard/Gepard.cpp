@@ -3,7 +3,7 @@
 
 #include "Gepard.h"
 #include "..\..\..\..\battle\BattleLog.h"
-#include "..\..\..\..\common\DoTCalc.h"
+#include "..\..\..\..\battle\damage\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\..\..\..\battle\damage\DamageCalc.h"
 #include "..\..\..\..\battle\BattleSimulator.h"
 #include "..\..\..\..\loader\JsonLoader.h"
@@ -210,7 +210,7 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
     if(!target.isTargetable())
     {
         //ログの記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "skill_total" );
+        BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "skill_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
     }

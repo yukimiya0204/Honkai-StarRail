@@ -159,3 +159,13 @@ float BladeDamageCalc::FollowUp_DamageCalc(
                 );
     return dmg;
 }
+
+float BladeDamageCalc::Basic_HitCount(int hitCount)
+{
+    switch(hitCount)
+    {
+        case 0: 
+        case 1: return mTable.Blade_BasicTrajectoryTable.Get() * 0.50f;
+        default: return 0.0f;
+    }
+}

@@ -96,7 +96,7 @@ public:
     void printStatus();
     void printfBuffs();
     //光円錐装備 
-    void equipCharacter(LightCone* lc, BattleContext& ctx);
+    void equipLightCone(LightCone* lc, BattleContext& ctx);
     //敵の靭性をfirsttoughnessフラグをリセット
     void resetEnemyFirstToughness(BattleContext& ctx);
     //各キャラの動きをすべてのキャラクターに適応できるようにまとめた

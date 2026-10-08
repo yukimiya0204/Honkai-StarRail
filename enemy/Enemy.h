@@ -5,7 +5,7 @@
 
 
 #include "..\common\Element.h"
-#include "..\common\DoTCalc.h"
+#include "..\battle\damage\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\common\Math.h"
 
 
@@ -24,7 +24,6 @@ public:
     bool        isNormalEnemy;
     bool        isEliteEnemy;
     Status      status;
-
     Math      math;
 
     std::vector<BuffEntry> buffs;

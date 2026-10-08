@@ -3,7 +3,7 @@
 #include "NightOnTheMilkyWay.h"
 #include "..\..\..\character\Character.h"
 #include "..\..\..\enemy\Enemy.h"
-#include "..\..\..\common\DoTCalc.h"
+#include "..\..\..\battle\damage\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\..\..\battle\BattleContext.h"
 
 

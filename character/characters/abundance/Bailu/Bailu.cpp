@@ -3,7 +3,7 @@
 
 #include "Bailu.h"
 #include "..\..\..\..\battle\BattleLog.h"
-#include "..\..\..\..\common\DoTCalc.h"
+#include "..\..\..\..\battle\damage\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\..\..\..\battle\damage\DamageCalc.h"
 #include "..\..\..\..\battle\BattleSimulator.h"
 #include "..\..\..\..\loader\JsonLoader.h"
@@ -142,18 +142,10 @@ void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     lightCone->onFirstBasicLightCone(ctx, targetEnemies, select);
     //キャラの処理
-    for(int i = 0; i < party.size(); i++)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttack(targetEnemies, ctx, select);
-            party[i]->onBasicAttackStart(targetEnemies, ctx, select);
-        }
-    }
+    onFirstBasicCharacter(targetEnemies, ctx, select);
     
     //EPの追加
     gainEP(20.0f);
-
 
     lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     if(!target.isTargetable())
@@ -167,25 +159,13 @@ void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     else
     {
         //乱数の初期化と会心判定
-        float roll = RandomGen::getRandomFloat();
-        isCrit = false;
-
-        if(roll < status.CritRate)
-        {
-            isCrit = true;    
-            if(isCritOnAttack == false) isCritOnAttack = true;
-        }
+        isCrit = isCritical();
 
         //ダメージ計算
-        dmg = mDamageCalc.Damage(status, target.status, 
-            Basic, id, target.id, target.enemy_id,
-            target.buffs, -1, isCrit, ctx);
+        dmg = mDamageCalc.Damage(*this, target, Basic, -1, isCrit, ctx);
         dmg_total += dmg;
 
-        if(!target.isToughnessBreak())
-        {
-            target.reduceToughness(ctx, 10.0f, ELEMENT_LIGHTNING, id);
-        }
+        reductionToughness(target, 10.0f, ELEMENT_LIGHTNING, ctx);
 
         //ログに追加
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "basic_total" );
@@ -199,14 +179,7 @@ void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     lightCone->onLastBasicLightCone(ctx, targetEnemies, select);
     //キャラの処理
-    for(int i = 0; i < party.size(); i++)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttackEnd(targetEnemies, ctx, select);
-            party[i]->onBasicAttackEnd(targetEnemies, ctx, select);
-        }
-    }
+    onLastBasicCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
@@ -231,16 +204,7 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
     //光円錐の処理
     lightCone->onFirstSkillHealLightCone(ctx, targetCharacters, select);
     //キャラの処理
-    onHealStart(targetCharacters, ctx, select);
-    target.onHealedStart(*this, targetCharacters, ctx, select);
-    for(int i = 0; i < party.size(); i++)
-    {
-        if(party[i] != this && party[i] != &target)
-        {
-            party[i]->onSkillToCharacterStart(targetCharacters, ctx, select);
-            party[i]->onOutSiderHealStart(*this, targetCharacters, ctx, select);
-        }
-    }
+    onFirstSkillHealCharacter(targetCharacters, ctx, select);
     //EPの追加
     gainEP(30.0f); 
 
@@ -271,15 +235,6 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
         party[idx]->heal(healAmount);
 
         //キャラの処理
-        party[idx]->onHealedStart(*this, healedTargets, ctx, select);
-        for(int i = 0; i < party.size(); i++)
-        {
-            if(party[i] != this && party[i] != party[idx])
-            {
-                party[i]->onOutSiderHealStart(*this, healedTargets, ctx, select);
-            }
-        }
-
         if(party[idx]->status.CurrentHp >= party[idx]->status.MaxHp)
         {
             applyAdditional1(*party[idx], ctx);
@@ -290,29 +245,13 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
         //遺物の処理
         //光円錐の処理
         //キャラの処理
-        party[idx]->onHealedEnd(*this, healedTargets, ctx, select);
-        for(int i = 0; i < party.size(); i++)
-        {
-            if(party[i] != this && party[i] != party[idx])
-            {
-                party[i]->onSkillToCharacterEnd(targetCharacters, ctx, select);
-                party[i]->onOutSiderHealEnd(*this, healedTargets, ctx, select);
-            }
-        }
     }
 
     //遺物の処理
     //光円錐の処理
     lightCone->onLastSkillHealLightCone(ctx, targetCharacters, select);
     //キャラの処理
-
-    for(int i = 0; i < party.size(); ++i)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onSkillEnd(targetEnemies, ctx, select);
-        }
-    }
+    onLastSkillHealCharacter(targetCharacters, ctx, select);
 }
 
 void Bailu::useUltimate(Enemy& target, BattleContext& ctx, int select)
@@ -331,14 +270,8 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
     //光円錐の処理
     lightCone->onFirstUltimateHealLightCone(ctx, targetCharacters, select);
     //キャラの処理
+    onFirstUltimateHealCharacter(targetCharacters, ctx, select);
 
-    for(int i = 0; i < party.size(); ++i)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onUltimateToCharacterStart(targetCharacters, ctx, select);
-        }
-    }
     //EPの追加と消費
     consumeEP();
     gainEP(5.0f); 
@@ -355,29 +288,12 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
         //キャラの処理
         onHealStart(targetCharacters, ctx, select);
         member->onHealedStart(*this, targetCharacters, ctx, select);
-        for(auto& other : party)
-        {
-            if(other != this && other != member)
-            {
-                other->onOutSiderHealStart(*this, targetCharacters, ctx, select);
-            }
-        }
-        
         member->heal(healAmount);
 
         //ログに追加
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(member), false, static_cast<int>(healAmount), "CtoC", "heal" );
         //遺物の処理
         //キャラの処理
-        onHealEnd(targetCharacters, ctx, select);
-        member->onHealedEnd(*this, targetCharacters, ctx, select);
-        for(auto& other : party)
-        {
-            if(other != this && other != member)
-            {
-                other->onOutSiderHealEnd(*this, targetCharacters, ctx, select);
-            }
-        }
         applyUltBuff(*member, ctx);
         if(member->status.CurrentHp >= member->status.MaxHp)
         {
@@ -388,14 +304,7 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
     //光円錐の処理
     lightCone->onLastUltimateHealLightCone(ctx, targetCharacters, select);
     //キャラの処理
-
-    for(int i = 0; i < party.size(); ++i)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onUltimateToCharacterEnd(targetCharacters, ctx, select);
-        }
-    }
+    onLastUltimateHealCharacter(targetCharacters, ctx, select);
 }
 
 void Bailu::onBattleStart(BattleContext& ctx)
