@@ -220,7 +220,6 @@ void Blade::useEnhancedBasicAttack(Enemy& target, BattleContext& ctx, int select
         {
             //乱数生成の初期化
             isCrit = isCritical();
-
             //ダメージ計算 変更
             dmg = mDamageCalc.Damage(*this, target, EnhancedBasic, i, isCrit, ctx);
             dmg_total += dmg;
@@ -247,9 +246,9 @@ void Blade::useEnhancedBasicAttack(Enemy& target, BattleContext& ctx, int select
         if(!enemy->isTargetable())
         {
             //ログに記録
-            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_personal), "CtoE", "basic_total" );
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(enemy)), false, static_cast<int>(dmg_personal), "CtoE", "basic_total" );
             //ダメージを与える
-            target.takeDamage(static_cast<int>(dmg_personal), this, "basic_total", ctx);
+            enemy->takeDamage(static_cast<int>(dmg_personal), this, "basic_total", ctx);
         }
         else
         {
@@ -258,19 +257,18 @@ void Blade::useEnhancedBasicAttack(Enemy& target, BattleContext& ctx, int select
                
                 //乱数生成の初期化
                 isCrit = isCritical();
-
                 //ダメージ計算 変更
                 dmg = mDamageCalc.Damage(*this, *enemy, EnhancedBasic_Adjacent, i, isCrit, ctx);
                 dmg_total += dmg;
                 dmg_personal += dmg;
 
                 //ログに記録
-                BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic_adjacent" );
-                lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
+                BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), isCrit, static_cast<int>(dmg), "CtoE", "basic_adjacent" );
+                lightCone->onCriticalHitLightCone(ctx, enemy, isCrit);
             }
 
             //ログに記録
-            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_personal), "CtoE", "basic_adjacent_personal" );
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), isCrit, static_cast<int>(dmg_personal), "CtoE", "basic_adjacent_personal" );
             
             //靭性削り
             reductionToughness(*enemy, 10.0f, ELEMENT_FIRE, ctx);
@@ -308,11 +306,9 @@ void Blade::useFollowUpAttack(BattleContext& ctx)
     //光円錐の処理
     lightCone->onFirstFollowUpAttackLightCone(ctx, targetEnemies, -1);
     //キャラの処理
-    
+    onFirstFollowUpAttackCharacter(targetEnemies, ctx, -1);
     gainEP(20.0f);
-
-    Damage d;
-    printf("[%s] 通常攻撃\n", status.name.c_str());
+    printf("[%s] 追加攻撃\n", status.name.c_str());
 
     
     for(Enemy* enemy : enemies)
@@ -323,7 +319,6 @@ void Blade::useFollowUpAttack(BattleContext& ctx)
         {
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg_personal), "CtoE", "followUp_total" );
-
             //ダメージを与える
             enemy->takeDamage(static_cast<int>(dmg_personal), this, "followUp_total", ctx);
         }
@@ -331,39 +326,10 @@ void Blade::useFollowUpAttack(BattleContext& ctx)
         {
             for(int i = 0; i < FollowUpHitCount; i++)
             {
-                switch(i)
-                {
-                    case 0: {folloUpTrajectory = mTable.Blade_BasicTrajectoryTable.Get() * 0.33f;  printf("folloUpTrajectory0%.3f\n", folloUpTrajectory); break;}
-                    case 1: {folloUpTrajectory = mTable.Blade_BasicTrajectoryTable.Get() * 0.33f;  printf("folloUpTrajectory1%.3f\n", folloUpTrajectory); break;}
-                    case 2: {folloUpTrajectory = mTable.Blade_BasicTrajectoryTable.Get() * 0.34f;  printf("folloUpTrajectory2%.3f\n", folloUpTrajectory); break;}
-
-                    default: break;
-                }
                 // 乱数生成の初期化
-                float roll = RandomGen::getRandomFloat();
-                isCrit = false;
-
-                if(roll < status.CritRate)
-                {
-                    isCrit = true;    
-                    if(isCritOnAttack == false) isCritOnAttack = true;
-                }
+                isCrit = isCritical();
                 //ダメージ計算　
-                dmg = d.Damage_calc
-                (
-                    d.BaseDmg_calc(status.MaxHp, folloUpTrajectory, 0.0f),
-                    d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-                    d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Basic_DMG_Boost),
-                    d.WeakMultiplier(status.Weaken),
-                    d.DamageCalc_defMultiplier(enemy->status.Level,
-                    status.Level, enemy->status.Def, 0.0f, status.def_Ignore),
-                    d.AttributeRes_calc(enemy->status.Fire_RES, status.Fire_RES_PEN),
-                    d.DMGTaken_calc(status.Fire_DMG_Taken, status.Basic_DMG_Taken),
-                    d.DMG_Mitigation_Multiplier(enemy->buffs),
-                    d.BreakMulti_calc(enemy->status.Toughness),
-                    &enemy->getStatus()
-                );
-
+                dmg = mDamageCalc.Damage(*this, *enemy, FollowUp, i, isCrit, ctx);
                 dmg_total += dmg;
                 dmg_personal += dmg;
 
@@ -372,13 +338,9 @@ void Blade::useFollowUpAttack(BattleContext& ctx)
             }
 
             //靭性削り 
-            if(!enemy->isToughnessBreak())
-            {
-                enemy->reduceToughness(ctx, 10.0f, ELEMENT_FIRE, id);
-            }
+            reductionToughness(*enemy, 20.0f, ELEMENT_FIRE, ctx);
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg_personal), "CtoE", "followUp_total" );
-
             //ダメージを与える
             enemy->takeDamage(static_cast<int>(dmg_personal), this, "followUp_total", ctx);
         }   
@@ -388,6 +350,7 @@ void Blade::useFollowUpAttack(BattleContext& ctx)
     //光円錐の処理
     lightCone->onLastFollowUpAttackLightCone(ctx, targetEnemies, -1);
     //キャラの処理
+    onLastFollowUpAttackCharacter(targetEnemies, ctx, -1);
     giftStack = 0;
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
@@ -476,7 +439,6 @@ void Blade::useSkill(Enemy& target, BattleContext& ctx, int select)
 
 void Blade::useSkillToCharacter(Character& target, BattleContext& ctx, int select)
 {
-    Damage d;
     printf("[%s] 戦闘スキル\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
@@ -487,6 +449,7 @@ void Blade::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
     //光円錐の処理
     lightCone->onFirstSkillBuffLightCone(ctx, targetCharacters, select);
     //キャラの処理
+    onFirstSkillBuffCharacter(targetCharacters, ctx, select);
     applyHpConsume(skillHpConsumeRate);
     applySkillDmgBoostBuff();
     //アグロ上げる
@@ -496,6 +459,7 @@ void Blade::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
     //光円錐の処理
     lightCone->onLastSkillBuffLightCone(ctx, targetCharacters, select);  
     //キャラの処理
+    onLastSkillBuffCharacter(targetCharacters, ctx, select);
 
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
@@ -508,7 +472,6 @@ void Blade::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
 
 void Blade::useUltimate(Enemy& target, BattleContext& ctx, int select)
 {
-    Damage d;
     printf("[%s] 奥義：\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
@@ -528,14 +491,7 @@ void Blade::useUltimate(Enemy& target, BattleContext& ctx, int select)
     lightCone->onFirstUltimateLightCone(ctx, targetEnemies, select);
     lightCone->onLastInspectEnemyLightCone(ctx, &target);
     //キャラの処理
-    for(int i = 0; i < party.size(); i++)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttack(targetEnemies, ctx, select);
-            party[i]->onUltimateStart(targetEnemies, ctx, select);
-        }
-    }
+    onFirstUltimateCharacter(targetEnemies, ctx, select);
     applyUltHalfHp();
 
     //EPの消費と追加
@@ -552,44 +508,17 @@ void Blade::useUltimate(Enemy& target, BattleContext& ctx, int select)
     else
     {
         //乱数生成の初期化
-        float roll = RandomGen::getRandomFloat();
-        isCrit = false;
-
-        if(roll < status.CritRate)
-        {
-            isCrit = true;    
-            if(isCritOnAttack == false) isCritOnAttack = true;
-        }
+        isCrit = isCritical();
 
         //ダメージ計算 変更
-        dmg = d.Damage_calc
-        (
-            d.BaseDmg_calc(status.RealAtk, 0.0f, d.BaseDmg_Additive_calc(this, ctx, &target, "ult"))
-            + d.BaseDmg_calc(status.MaxHp, 0.0f, d.BaseDmg_Additive_calc(this, ctx, &target, "ult"))
-            + d.BaseDmg_calc(ultHpAmount, 0.0f, d.BaseDmg_Additive_calc(this, ctx, &target, "ult")),
-            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-            d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Ult_DMG_Boost),
-            d.WeakMultiplier(status.Weaken),
-            d.DamageCalc_defMultiplier(target.status.Level,
-            status.Level,  target.status.Def, 0.0f, status.def_Ignore),
-            d.AttributeRes_calc(target.status.Fire_RES, status.Fire_RES_PEN),
-            d.DMGTaken_calc(status.Fire_DMG_Taken, status.Ult_DMG_Taken),
-            d.DMG_Mitigation_Multiplier(buffs),
-            d.BreakMulti_calc(target.status.Toughness),
-            &target.getStatus()
-        );
-
+        dmg = mDamageCalc.Damage(*this, target, Ultimate, -1, isCrit, ctx);
         dmg_total += dmg;
         
         //靭性削り
-        if(!target.isToughnessBreak())
-        {
-            target.reduceToughness(ctx, 20.0f, ELEMENT_FIRE, id);
-        }
+        reductionToughness(target, 20.0f, ELEMENT_FIRE, ctx);
 
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "ult_total" );
-        
         lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "ult_total", ctx);
@@ -614,45 +543,17 @@ void Blade::useUltimate(Enemy& target, BattleContext& ctx, int select)
         {
 
             //乱数生成の初期化
-            float roll = RandomGen::getRandomFloat();
-            isCrit = false;
-
-            if(roll < status.CritRate)
-            {
-                isCrit = true;    
-                if(isCritOnAttack == false) isCritOnAttack = true;
-            }
-
+            isCrit = isCritical();
             //ダメージ計算 変更
-            dmg = d.Damage_calc
-            (
-                d.BaseDmg_calc(status.RealAtk, 0.0f, d.BaseDmg_Additive_calc(this, ctx, enemy, "ult"))
-                + d.BaseDmg_calc(status.MaxHp, 0.0f, d.BaseDmg_Additive_calc(this, ctx, enemy, "ult"))
-                + d.BaseDmg_calc(ultHpAmount, 0.0f, d.BaseDmg_Additive_calc(this, ctx, enemy, "ult")),
-                d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-                d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Ult_DMG_Boost),
-                d.WeakMultiplier(status.Weaken),
-                d.DamageCalc_defMultiplier(enemy->status.Level,
-                status.Level,  enemy->status.Def, 0.0f, status.def_Ignore),
-                d.AttributeRes_calc(enemy->status.Fire_RES, status.Fire_RES_PEN),
-                d.DMGTaken_calc(status.Fire_DMG_Taken, status.Ult_DMG_Taken),
-                d.DMG_Mitigation_Multiplier(buffs),
-                d.BreakMulti_calc(enemy->status.Toughness),
-                &enemy->getStatus()
-            );
-
+            dmg = mDamageCalc.Damage(*this, *enemy, Ultimate, -1, isCrit, ctx);
             dmg_total += dmg;
             dmg_personal = dmg;
             
             //靭性削り
-            if(!enemy->isToughnessBreak())
-            {
-                enemy->reduceToughness(ctx, 20.0f, ELEMENT_FIRE, id);
-            }
+            reductionToughness(*enemy, 20.0f, ELEMENT_FIRE, ctx);
 
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), isCrit, static_cast<int>(dmg_personal), "CtoE", "ult_total" );
-            
             lightCone->onCriticalHitLightCone(ctx, enemy, isCrit);
             //ダメージを与える
             enemy->takeDamage(static_cast<int>(dmg_personal), this, "ult_total", ctx);
@@ -663,14 +564,7 @@ void Blade::useUltimate(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     lightCone->onLastUltimateLightCone(ctx, targetEnemies, select);
     //キャラの処理
-    for(int i = 0; i < party.size(); ++i)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttackEnd(targetEnemies, ctx, select);
-            party[i]->onUltimateEnd(targetEnemies, ctx, select);
-        }
-    }
+    onLastUltimateCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
