@@ -1,6 +1,5 @@
 #include "DoTCalc.h"
 #include "..\..\..\..\common\Table.h"
-#include "..\..\DamageCalc.h"
 #include "..\..\..\..\enemy\Enemy.h"
 
 //------------------------------------

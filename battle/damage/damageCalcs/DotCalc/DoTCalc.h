@@ -1,7 +1,7 @@
 #pragma once
 
-
 #include "..\..\..\..\character\Status.h"
+#include "..\..\DamageCalc.h"
 
 class Enemy;
 
