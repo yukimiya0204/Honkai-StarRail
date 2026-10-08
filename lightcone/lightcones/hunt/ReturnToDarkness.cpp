@@ -30,7 +30,7 @@ void ReturnToDarkness::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_RETURN_TO_DARKNESS_CRIT_RATE_UP;

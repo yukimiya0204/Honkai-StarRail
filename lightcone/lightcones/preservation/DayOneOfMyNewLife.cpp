@@ -28,7 +28,7 @@ void DayOneOfMyNewLife::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_DAY_ONE_OF_MY_NEW_LIFE_DEF_UP;
@@ -49,7 +49,7 @@ void DayOneOfMyNewLife::onBattleStart(BattleContext& ctx)
     std::vector<Character*>& party = ctx.getParty();
     
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_DAY_ONE_OF_MY_NEW_LIFE_ELEMENT_RES_UP;

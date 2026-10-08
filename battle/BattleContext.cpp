@@ -37,7 +37,7 @@ Character* BattleContext::getCharacterByLightConeId(LightConeID lightConeId) con
     return nullptr;
 }
 
-Enemy* BattleContext::getEnemyById(EnemyID id, Unit_ID enemy_id) const {
+Enemy* BattleContext::getEnemyById(CharacterID id, Unit_ID enemy_id) const {
     for(auto* e : enemies) { // メンバ変数の enemies を使用
         if(e->id == id && e->enemy_id == enemy_id) return e;
     }
@@ -50,7 +50,7 @@ Status* BattleContext::getCharStatusById(CharacterID id) const {
     return nullptr;
 }
 
-Status* BattleContext::getEnemyStatusById(EnemyID id, Unit_ID enemy_id) const {
+Status* BattleContext::getEnemyStatusById(CharacterID id, Unit_ID enemy_id) const {
     Enemy* e = getEnemyById(id, enemy_id);
     if(e != nullptr) return &e->status;
 
@@ -182,4 +182,3 @@ void BattleContext::debugReturnTarget(std::vector<Enemy*>& targetEnemies, int se
         printf("[debugreturnTarget] empty\n");
     }
 }
-

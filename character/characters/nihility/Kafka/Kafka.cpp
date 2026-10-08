@@ -86,7 +86,7 @@ void Kafka::applySkillDoTFromDoT(Enemy& target, BattleContext& ctx, Character& c
     float dmg = target.DoTDmg(ctx, buff, &character) * trajectory;
     
     target.takeDamage(static_cast<int>(dmg), this, "skill_dot", ctx);
-    BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "skill_dot" );
+    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "skill_dot" );
 
 }
 
@@ -139,7 +139,6 @@ void Kafka::applyUltDoT(Enemy& target, BattleContext& ctx)
 
 void Kafka::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
-    Damage d;
     printf("[%s] 通常攻撃\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
@@ -154,15 +153,8 @@ void Kafka::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     lightCone->onFirstBasicLightCone(ctx, targetEnemies, select);
     lightCone->onFirstInspectEnemyLightCone(ctx, &target);
-    //キャラの処理
-    for(int i = 0; i < party.size(); i++)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttack(targetEnemies, ctx, select);
-            party[i]->onBasicAttackStart(targetEnemies, ctx, select);
-        }
-    }
+    //キャラの処理  
+    onFirstBasicCharacter(targetEnemies, ctx, select);
     //EPの追加
     gainEP(20.0f);
 
@@ -173,7 +165,6 @@ void Kafka::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     {
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
-
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
     }
@@ -181,49 +172,18 @@ void Kafka::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     {
         for(int i = 0; i < BasicAttackHitCount; i++)
         {
-            switch(i)
-            {
-                case 0: {basicTrajectry = mTable.Kafka_BasicTrajectoryTable.Get() * 0.50f;  printf("basicTrajectry0%.3f\n", basicTrajectry); break;}
-                case 1: {basicTrajectry = mTable.Kafka_BasicTrajectoryTable.Get() * 0.50f;  printf("basicTrajectry1%.3f\n", basicTrajectry); break;}
-        
-                default: break;
-            }
+          
             // 乱数生成の初期化
-            float roll = RandomGen::getRandomFloat();
-            isCrit = false;
-
-            if(roll < status.CritRate)
-            {
-                isCrit = true;    
-                if(isCritOnAttack == false) isCritOnAttack = true;
-            }
+            isCrit = isCritical();
             //ダメージ計算　変更
-            dmg = d.Damage_calc
-            (
-                d.BaseDmg_calc(status.RealAtk, basicTrajectry, 0),
-                d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-                d.DamageCoefficient_calc(status.Lightning_DMG_Boost, status.Basic_DMG_Boost),
-                d.WeakMultiplier(status.Weaken),
-                d.DamageCalc_defMultiplier(target.status.Level,
-                status.Level, target.status.Def, 0.0f, status.def_Ignore),
-                d.AttributeRes_calc(target.status.Lightning_RES, status.Lightning_RES_PEN),
-                d.DMGTaken_calc(status.Lightning_DMG_Taken, status.Basic_DMG_Taken),
-                d.DMG_Mitigation_Multiplier(target.buffs),
-                d.BreakMulti_calc(target.status.Toughness),
-                &target.getStatus()
-            );
-
+            dmg = mDamageCalc.Damage(*this, target, Basic, i, isCrit, ctx);
             dmg_total += dmg;
-
+            // ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
-            
             lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
         }
         //靭性削り 
-        if(!target.isToughnessBreak())
-        {
-            target.reduceToughness(ctx, 10.0f, ELEMENT_LIGHTNING, id);
-        }
+        reductionToughness(target, 10.0f, ELEMENT_LIGHTNING, ctx);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
 
@@ -236,14 +196,7 @@ void Kafka::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     lightCone->onLastBasicLightCone(ctx, targetEnemies, select);
     lightCone->onLastInspectEnemyLightCone(ctx, &target);
     //キャラの処理
-    for(int i = 0; i < party.size(); ++i)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttackEnd(targetEnemies, ctx, select);
-            party[i]->onBasicAttackEnd(targetEnemies, ctx, select);
-        }
-    }
+    onLastBasicCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
@@ -259,12 +212,12 @@ void Kafka::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
 void Kafka::useSkill(Enemy& target, BattleContext& ctx, int select)
 {
-    Damage d;
     printf("[%s] 戦闘スキル\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     std::vector<Enemy*> AdjacentTargets = ctx.getAdjacentTargets(&target, std::find(enemies.begin(), enemies.end(), &target) - enemies.begin());
     float dmg_total = 0.0f;
+    float dmg_personal = 0.0f;  
     float dmg = 0.0f;
     float skillTrajectry = 0.0f;
     bool isCrit = false;
@@ -279,73 +232,30 @@ void Kafka::useSkill(Enemy& target, BattleContext& ctx, int select)
     lightCone->onFirstSkillLightCone(ctx, targetEnemies, select);
     lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     //キャラの処理
-    for(int i = 0; i < party.size(); i++)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttack(targetEnemies, ctx, select);
-            party[i]->onSkillStart(targetEnemies, ctx, select);
-        }
-    }
+    onFirstSkillCharacter(targetEnemies, ctx, select);
     //EPの追加　変更
     gainEP(30.0f);
 
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
-
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "skill_total" );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
     }
     else
     {
         for(int i = 0; i < SkillHitCount; i++)
         {
-            switch(i)
-            {
-                case 0: {skillTrajectry = mTable.Kafka_SkillTrajectoryTable.Get() * 0.20f; break;}
-                case 1: {skillTrajectry = mTable.Kafka_SkillTrajectoryTable.Get() * 0.30f; break;}
-                case 2: {skillTrajectry = mTable.Kafka_SkillTrajectoryTable.Get() * 0.50f; break;}
-                default: {skillTrajectry = 0.0f; break;}
-            }
-
-            float roll = RandomGen::getRandomFloat();
-            isCrit = false;
-            if(roll < status.CritRate)
-            {
-                isCrit = true;
-                if(!isCritOnAttack) isCritOnAttack = true;
-            }
-
-            dmg = d.Damage_calc
-            (
-                d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
-                d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-                d.DamageCoefficient_calc(status.Lightning_DMG_Boost, status.Skill_DMG_Boost),
-                d.WeakMultiplier(status.Weaken),
-                d.DamageCalc_defMultiplier(target.status.Level,
-                status.Level, target.status.Def, 0.0f, status.def_Ignore),
-                d.AttributeRes_calc(target.status.Lightning_RES, status.Lightning_RES_PEN),
-                d.DMGTaken_calc(status.Lightning_DMG_Taken, status.Skill_DMG_Taken),
-                d.DMG_Mitigation_Multiplier(target.buffs),
-                d.BreakMulti_calc(target.status.Toughness),
-                &target.getStatus()
-            );
-
+            isCrit = isCritical();
+            dmg = mDamageCalc.Damage(*this, target, AttackType::Skill, i, isCrit, ctx);
             dmg_total += dmg;
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
-            
             lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
         }
     }
     //靭性削り
-    if(!target.isToughnessBreak())
-    {
-        target.reduceToughness(ctx, 20.0f, ELEMENT_LIGHTNING, id); 
-    }
-    //ログに記録
-    BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "skill_total" );
+    reductionToughness(target, 20.0f, ELEMENT_LIGHTNING, ctx); 
         
     //ダメージを与える
     target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
@@ -358,8 +268,7 @@ void Kafka::useSkill(Enemy& target, BattleContext& ctx, int select)
     for(Enemy* t : AdjacentTargets)
     {
         lightCone->onFirstInspectEnemyLightCone(ctx, t);
-
-        float adjacentDmgTotal = 0.0f;
+        dmg_personal = 0.0f;
         if(!t->isTargetable())
         {
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(t), false, 0, "CtoE", "skill_total" );
@@ -369,44 +278,16 @@ void Kafka::useSkill(Enemy& target, BattleContext& ctx, int select)
         {
             for(int i = 0; i < SkillHitCount; i++)
             {
-                switch(i)
-                {
-                    case 0: {skillTrajectry = mTable.Kafka_SkillAdjacentTrajectoryTable.Get() * 0.20f; break;}
-                    case 1: {skillTrajectry = mTable.Kafka_SkillAdjacentTrajectoryTable.Get() * 0.30f; break;}
-                    case 2: {skillTrajectry = mTable.Kafka_SkillAdjacentTrajectoryTable.Get() * 0.50f; break;}
-                    default: {skillTrajectry = 0.0f; break;}
-                }
-
-                float roll = RandomGen::getRandomFloat();
-                isCrit = roll < status.CritRate;
-                if(isCrit) isCritOnAttack = true;
-
-                dmg = d.Damage_calc
-                (
-                    d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
-                    d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-                    d.DamageCoefficient_calc(status.Lightning_DMG_Boost, status.Skill_DMG_Boost),
-                    d.WeakMultiplier(status.Weaken),
-                    d.DamageCalc_defMultiplier(t->status.Level,
-                    status.Level, t->status.Def, 0.0f, status.def_Ignore),
-                    d.AttributeRes_calc(t->status.Lightning_RES, status.Lightning_RES_PEN),
-                    d.DMGTaken_calc(status.Lightning_DMG_Taken, status.Skill_DMG_Taken),
-                    d.DMG_Mitigation_Multiplier(t->buffs),
-                    d.BreakMulti_calc(t->status.Toughness),
-                    &t->getStatus()
-                );
-
-                adjacentDmgTotal += dmg;
+                isCrit = isCritical();
+                dmg = mDamageCalc.Damage(*this, *t, Skill_Adjacent, i, isCrit, ctx);
+                dmg_personal += dmg;
                 BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(t), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
                 lightCone->onCriticalHitLightCone(ctx, t, isCrit);
             }
 
-            if(!t->isToughnessBreak())
-            {
-                t->reduceToughness(ctx, 10.0f, ELEMENT_LIGHTNING, id);
-            }
-            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(t), false, static_cast<int>(adjacentDmgTotal), "CtoE", "skill_total" );
-            t->takeDamage(static_cast<int>(adjacentDmgTotal), this, "skill_total", ctx);
+            reductionToughness(*t, 20.0f, ELEMENT_LIGHTNING, ctx); 
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(t), false, static_cast<int>(dmg_personal), "CtoE", "skill_total" );
+            t->takeDamage(static_cast<int>(dmg_personal), this, "skill_total", ctx);
         }
 
         //敵1体に対しての処理
@@ -427,14 +308,7 @@ void Kafka::useSkill(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     lightCone->onLastSkillLightCone(ctx, targetEnemies, select);
     //キャラの処理
-    for(int i = 0; i < party.size(); ++i)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttackEnd(targetEnemies, ctx, select);
-            party[i]->onSkillEnd(targetEnemies, ctx, select);
-        }
-    }
+    onLastSkillCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
@@ -454,7 +328,6 @@ void Kafka::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
 
 void Kafka::useUltimate(Enemy& target, BattleContext& ctx, int select)
 {
-    Damage d;
     printf("[%s] 奥義：\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
@@ -470,14 +343,7 @@ void Kafka::useUltimate(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     lightCone->onFirstUltimateLightCone(ctx, targetEnemies, select);
     //キャラの処理
-    for(int i = 0; i < party.size(); i++)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttack(targetEnemies, ctx, select);
-            party[i]->onUltimateStart(targetEnemies, ctx, select);
-        }
-    }
+    onFirstUltimateCharacter(targetEnemies, ctx, select);
     //EPの消費と追加
     consumeEP();
     gainEP(5.0f);
@@ -497,40 +363,15 @@ void Kafka::useUltimate(Enemy& target, BattleContext& ctx, int select)
         else
         {
             //乱数生成の初期化
-            float roll = RandomGen::getRandomFloat();
-            isCrit = false;
-
-            if(roll < status.CritRate)
-            {
-                isCrit = true;    
-                if(isCritOnAttack == false) isCritOnAttack = true;
-            }
+            isCrit = isCritical();
 
             //ダメージ計算 変更
-            dmg = d.Damage_calc
-            (
-                d.BaseDmg_calc(status.RealAtk, mTable.Kafka_UltTrajectoryTable.Get(), d.BaseDmg_Additive_calc(this, ctx, &target, "ult")),
-                d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-                d.DamageCoefficient_calc(status.Lightning_DMG_Boost, status.Ult_DMG_Boost),
-                d.WeakMultiplier(status.Weaken),
-                d.DamageCalc_defMultiplier(enemy->status.Level,
-                status.Level,  enemy->status.Def, 0.0f, status.def_Ignore),
-                d.AttributeRes_calc(enemy->status.Lightning_RES, status.Lightning_RES_PEN),
-                d.DMGTaken_calc(status.Lightning_DMG_Taken, status.Ult_DMG_Taken),
-                d.DMG_Mitigation_Multiplier(buffs),
-                d.BreakMulti_calc(enemy->status.Toughness),
-                &enemy->getStatus()
-            );
-
+            dmg = mDamageCalc.Damage(*this, *enemy, Ultimate, 0, isCrit, ctx);
             dmg_total += dmg;
             dmg_personal = dmg;
             
             //靭性削り
-            if(!enemy->isToughnessBreak())
-            {
-                enemy->reduceToughness(ctx, 20.0f, ELEMENT_LIGHTNING, id);
-            }
-
+            reductionToughness(*enemy, 20.0f, ELEMENT_LIGHTNING, ctx);
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), isCrit, static_cast<int>(dmg_personal), "CtoE", "ult_total" );
             lightCone->onCriticalHitLightCone(ctx, enemy, isCrit);
@@ -551,15 +392,7 @@ void Kafka::useUltimate(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     lightCone->onLastUltimateLightCone(ctx, targetEnemies, select);
     //キャラの処理
-
-    for(int i = 0; i < party.size(); ++i)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttackEnd(targetEnemies, ctx, select);
-            party[i]->onUltimateEnd(targetEnemies, ctx, select);
-        }
-    }
+    onLastUltimateCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
@@ -578,8 +411,7 @@ void Kafka::applyFollowUp(Enemy& target, BattleContext& ctx, int select)
 {
     if(GiftCurrentHitCount >= GiftMaxHitCount || GiftCurrentHitCount < 0) return;
     GiftCurrentHitCount--;
-    
-    Damage d;
+
     printf("[%s] 追撃\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     float dmg_total = 0.0f;
@@ -593,14 +425,7 @@ void Kafka::applyFollowUp(Enemy& target, BattleContext& ctx, int select)
     lightCone->onFirstFollowUpAttackLightCone(ctx, targetEnemies, select);
     lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     //キャラの処理
-    for(int i = 0; i < party.size(); ++i)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttack(targetEnemies, ctx, select);
-            party[i]->onFollowUpAttack(targetEnemies, ctx, select);
-        }
-    }
+    onFirstFollowUpAttackCharacter(targetEnemies, ctx, select);
     applyUltDoTDebuff(target, ctx);
     onFollowUpAttack(targetEnemies, ctx, select);
 
@@ -611,64 +436,26 @@ void Kafka::applyFollowUp(Enemy& target, BattleContext& ctx, int select)
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
-
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "followUp_total" );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "followUp_total", ctx);
     }
     else
     {
         for(int i = 0; i < FollowUpHitCount; i++)
         {
-            switch(i)
-            {
-                    case 0: {followUpTrajectry = mTable.Kafka_GiftTrajectoryTable.Get() * 0.15f;  printf("followUpTrajectry0%.3f\n", followUpTrajectry); break;}
-                    case 1: {followUpTrajectry = mTable.Kafka_GiftTrajectoryTable.Get() * 0.15f;  printf("followUpTrajectry1%.3f\n", followUpTrajectry); break;}
-                    case 2: {followUpTrajectry = mTable.Kafka_GiftTrajectoryTable.Get() * 0.15f;  printf("followUpTrajectry2%.3f\n", followUpTrajectry); break;}
-                    case 3: {followUpTrajectry = mTable.Kafka_GiftTrajectoryTable.Get() * 0.15f;  printf("followUpTrajectry3%.3f\n", followUpTrajectry); break;}
-                    case 4: {followUpTrajectry = mTable.Kafka_GiftTrajectoryTable.Get() * 0.15f;  printf("followUpTrajectry4%.3f\n", followUpTrajectry); break;}
-                    case 5: {followUpTrajectry = mTable.Kafka_GiftTrajectoryTable.Get() * 0.25f;  printf("followUpTrajectry5%.3f\n", followUpTrajectry); break;}
-                default: break;
-            }
-
             // 乱数生成の初期化
-            float roll = RandomGen::getRandomFloat();
-            isCrit = false;
-
-            if(roll < status.CritRate)
-            {
-                isCrit = true;    
-                if(isCritOnAttack == false) isCritOnAttack = true;
-            }
+            isCrit = isCritical();
             //ダメージ計算　変更
-            dmg = d.Damage_calc
-            (
-                d.BaseDmg_calc(status.RealAtk, followUpTrajectry, 0),
-                d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-                d.DamageCoefficient_calc(status.Lightning_DMG_Boost, status.Follow_DMG_Boost),
-                d.WeakMultiplier(status.Weaken),
-                d.DamageCalc_defMultiplier(target.status.Level,
-                status.Level, target.status.Def, 0.0f, status.def_Ignore),
-                d.AttributeRes_calc(target.status.Lightning_RES, status.Lightning_RES_PEN),
-                d.DMGTaken_calc(status.Lightning_DMG_Taken, status.Follow_DMG_Taken),
-                d.DMG_Mitigation_Multiplier(target.buffs),
-                d.BreakMulti_calc(target.status.Toughness),
-                &target.getStatus()
-            );
-
+            dmg = mDamageCalc.Damage(*this, target, FollowUp, i , isCrit, ctx);
             dmg_total += dmg;
-
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "follow_up" );
             lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
         }
         //靭性削り 
-        if(!target.isToughnessBreak())
-        {
-            target.reduceToughness(ctx, 10.0f, ELEMENT_LIGHTNING, id);
-        }
+        reductionToughness(target, 10.0f, ELEMENT_LIGHTNING, ctx);
         //ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
-
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "follow_up_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "follow_up_total", ctx);
     }
@@ -679,14 +466,7 @@ void Kafka::applyFollowUp(Enemy& target, BattleContext& ctx, int select)
     lightCone->onLastInspectEnemyLightCone(ctx, &target);
 
     //キャラの処理
-    for(int i = 0; i < party.size(); i++)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttackEnd(targetEnemies, ctx, select);
-            party[i]->onFollowUpAttackEnd(targetEnemies, ctx, select);
-        }
-    }
+    onLastFollowUpAttackCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
@@ -846,27 +626,27 @@ void Kafka::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
 {
 }
 
-void Kafka::onHealStart(Character& target, BattleContext& ctx)
+void Kafka::onHealStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Kafka::onHealEnd(Character& target, BattleContext& ctx)
+void Kafka::onHealEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Kafka::onHealedStart(Character& target, BattleContext& ctx)
+void Kafka::onHealedStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Kafka::onHealedEnd(Character& target, BattleContext& ctx)
+void Kafka::onHealedEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Kafka::onOutSiderHealStart(Character& target, BattleContext& ctx)
+void Kafka::onOutSiderHealStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Kafka::onOutSiderHealEnd(Character& target, BattleContext& ctx)
+void Kafka::onOutSiderHealEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 

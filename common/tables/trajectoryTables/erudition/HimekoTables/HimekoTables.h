@@ -10,7 +10,7 @@ public:
 
 	TrajectoryTable Himeko_BasicTrajectoryTable;
 	TrajectoryTable Himeko_SkillSingleTrajectoryTable;
-	TrajectoryTable Himeko_SkillMultiTrajectoryTable;
+	TrajectoryTable Himeko_SkillAdjacentTrajectoryTable;
 	TrajectoryTable Himeko_UltTrajectoryTable;
 	TrajectoryTable Himeko_GiftTrajectoryTable;
 };

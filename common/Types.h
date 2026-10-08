@@ -336,10 +336,12 @@ typedef enum {
     FollowUp_Adjacent,
     EnhancedFollowUp,
     EnhancedFollowUp_Adjacent,
-    Additional,
-    Additional_Adjacent,
-    EnhancedAdditional,
-    EnhancedAdditional_Adjacent
+    Additional1,
+    Additional2,
+    Additional3,
+    EnhancedAdditional1,
+    EnhancedAdditional2,
+    EnhancedAdditional3
 } AttackType;
 
 typedef enum {
@@ -395,9 +397,6 @@ typedef enum {
     CHARACTER_ID_CLARA = 149,
     CHARACTER_ID_SILVER_WOLF_ENHANCED = 150,
     CHARACTER_ID_UNKNOWN = -1,
-} CharacterID;
-
-typedef enum {
     ENEMY_ID_AUTOMATON_BEETLE = 20,
     ENEMY_ID_AUTOMATON_HOUND = 21,
     ENEMY_ID_AUTOMATON_SPIDER = 22,
@@ -406,8 +405,7 @@ typedef enum {
     ENEMY_ID_SILVERMANE_SOLDIER = 25,
     ENEMY_ID_FURIAE_ARCHER = 26,
     ENEMY_ID_TEST = 2100,
-    ENEMY_ID_UNKNOWN = -1,
-} EnemyID;
+} CharacterID;
 
 typedef enum {
 //Abundance　豊穣光円錐
@@ -594,7 +592,6 @@ typedef enum {
     LIGHTCONE_ID_This_Love_Forever = 249,//     
     // 光円錐固有ID（キャラIDと被らない大きい値にする）
 }LightConeID;
-
 
 
 

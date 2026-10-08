@@ -18,4 +18,6 @@ private:
 	float Ult_DamageCalc(Character& c, Enemy& e, 
 		int HitCount,
 		bool isCrit, BattleContext& ctx) override;
+	
+	float Basic_HitCount(int hitCount);
 };

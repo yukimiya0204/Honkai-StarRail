@@ -34,7 +34,7 @@ void TheGreatCosmicEnterprise::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_THE_GREAT_COSMIC_ENTERPRISE_ATK_UP;
@@ -48,7 +48,7 @@ void TheGreatCosmicEnterprise::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 
     BuffEntry buff2 = {};
-    buff2.sourceId = id;
+    buff2.sourceId = character->id;
     buff2.uniqueId = -1;
     buff2.either = BUFF;
     buff2.buffId = BUFFID_THE_GREAT_COSMIC_ENTERPRISE_ALL_DMG_UP;

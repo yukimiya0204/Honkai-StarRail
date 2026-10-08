@@ -222,8 +222,7 @@ void SilverWolf_Enhanced::applySkillElementResDebuff(Enemy& target, BattleContex
 
 void SilverWolf_Enhanced::applySkillAllElementResDebuff(Enemy& target, BattleContext& ctx)
 {
-    Damage d;
-    if(RandomGen::getRandomFloat() < d.DebuffHitRate_calc(
+    if(RandomGen::getRandomFloat() < mDamageCalc.DebuffHitRate_calc(
         SkillBaseRate, status.EffectHit, target.status.EffectRes, 0.0f)
     )
     {
@@ -250,9 +249,8 @@ void SilverWolf_Enhanced::applySkillAllElementResDebuff(Enemy& target, BattleCon
 
 
 void SilverWolf_Enhanced::applyUltDefDownDebuff(Enemy& target, BattleContext& ctx)
-{
-    Damage d;
-    if(RandomGen::getRandomFloat() < d.DebuffHitRate_calc(
+{   
+    if(RandomGen::getRandomFloat() < mDamageCalc.DebuffHitRate_calc(
         mTable.SilverWolf_Enhanced_UltBaseRateTrajectoryTable.Get(), status.EffectHit, target.status.EffectRes, 0.0f)
     )
     {
@@ -278,8 +276,7 @@ void SilverWolf_Enhanced::applyUltDefDownDebuff(Enemy& target, BattleContext& ct
 //天賦
 void SilverWolf_Enhanced::applyGift(Enemy& target, BattleContext& ctx)
 {
-    Damage d;
-    if(RandomGen::getRandomFloat() < d.DebuffHitRate_calc(
+    if(RandomGen::getRandomFloat() < mDamageCalc.DebuffHitRate_calc(
         mTable.SilverWolf_Enhanced_GiftBaseRateTrajectoryTable.Get(), status.EffectHit, target.status.EffectRes, 0.0f)
     )
     {
@@ -411,7 +408,6 @@ SilverWolf_Enhanced::~SilverWolf_Enhanced()
 
 void SilverWolf_Enhanced::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
-    Damage d;
     printf("[%s] 通常攻撃\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
@@ -427,15 +423,7 @@ void SilverWolf_Enhanced::useBasicAttack(Enemy& target, BattleContext& ctx, int 
     lightCone->onFirstBasicLightCone(ctx, targetEnemies, select);
     lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     //キャラの処理
-
-    for(int i = 0; i < party.size(); ++i)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttack(targetEnemies, ctx, select);
-            party[i]->onBasicAttackStart(targetEnemies, ctx, select);
-        }
-    }
+    onFirstBasicCharacter(targetEnemies, ctx, select);
 
     //EPの追加
     gainEP(20.0f);
@@ -445,7 +433,6 @@ void SilverWolf_Enhanced::useBasicAttack(Enemy& target, BattleContext& ctx, int 
     {
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
-
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
     }
@@ -453,51 +440,19 @@ void SilverWolf_Enhanced::useBasicAttack(Enemy& target, BattleContext& ctx, int 
     {
         for(int i = 0; i < BasicAttackHitCount; i++)
         {
-            switch(i)
-            {
-                case 0: {basicTrajectry = mTable.SilverWolf_Enhanced_BasicTrajectoryTable.Get() * 0.25f;  printf("basicTrajectry0%.3f\n", basicTrajectry); break;}
-                case 1: {basicTrajectry = mTable.SilverWolf_Enhanced_BasicTrajectoryTable.Get() * 0.25f;  printf("basicTrajectry1%.3f\n", basicTrajectry); break;}
-                case 2: {basicTrajectry = mTable.SilverWolf_Enhanced_BasicTrajectoryTable.Get() * 0.50f;  printf("basicTrajectry2%.3f\n", basicTrajectry); break;}
-                default: break;
-            }
             // 乱数生成の初期化
-            float roll = RandomGen::getRandomFloat();
-            isCrit = false;
-
-            if(roll < status.CritRate)
-            {
-                isCrit = true;    
-                if(isCritOnAttack == false) isCritOnAttack = true;
-            }
+            isCrit = isCritical();
             //ダメージ計算　変更
-            dmg = d.Damage_calc
-            (
-                d.BaseDmg_calc(status.RealAtk, basicTrajectry, 0),
-                d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-                d.DamageCoefficient_calc(status.Quantum_DMG_Boost, status.Basic_DMG_Boost),
-                d.WeakMultiplier(status.Weaken),
-                d.DamageCalc_defMultiplier(target.status.Level,
-                status.Level, target.status.Def, 0.0f, status.def_Ignore),
-                d.AttributeRes_calc(target.status.Quantum_RES, status.Quantum_RES_PEN),
-                d.DMGTaken_calc(status.Quantum_DMG_Taken, status.Basic_DMG_Taken),
-                d.DMG_Mitigation_Multiplier(target.buffs),
-                d.BreakMulti_calc(target.status.Toughness),
-                &target.getStatus()
-            );
-
+            dmg = mDamageCalc.Damage(*this, target, Basic, i, isCrit, ctx);
             dmg_total += dmg;
 
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
             lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
         }
         //靭性削り 
-        if(!target.isToughnessBreak())
-        {
-            target.reduceToughness(ctx, 10.0f, ELEMENT_QUANTUM, id);
-        }
+        reductionToughness(target, 10.0f, ELEMENT_QUANTUM, ctx);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
-
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
     }
@@ -507,15 +462,7 @@ void SilverWolf_Enhanced::useBasicAttack(Enemy& target, BattleContext& ctx, int 
     lightCone->onLastBasicLightCone(ctx, targetEnemies, select);
     lightCone->onLastInspectEnemyLightCone(ctx, &target);
     //キャラの処理
-
-    for(int i = 0; i < party.size(); ++i)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttackEnd(targetEnemies, ctx, select);
-            party[i]->onBasicAttackEnd(targetEnemies, ctx, select);
-        }
-    }
+    onLastBasicCharacter(targetEnemies, ctx, select);
 
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
@@ -527,7 +474,6 @@ void SilverWolf_Enhanced::useBasicAttack(Enemy& target, BattleContext& ctx, int 
 
 void SilverWolf_Enhanced::useSkill(Enemy& target, BattleContext& ctx, int select)
 {
-    Damage d;
     printf("[%s] 戦闘スキル\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
@@ -543,14 +489,7 @@ void SilverWolf_Enhanced::useSkill(Enemy& target, BattleContext& ctx, int select
     lightCone->onFirstSkillLightCone(ctx, targetEnemies, select);
     lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     //キャラの処理
-    for(int i = 0; i < party.size(); ++i)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttack(targetEnemies, ctx, select);
-            party[i]->onSkillStart(targetEnemies, ctx, select);
-        }
-    }
+    onFirstSkillCharacter(targetEnemies, ctx, select);
     //EPの追加　変更
     gainEP(30.0f);
 
@@ -567,42 +506,17 @@ void SilverWolf_Enhanced::useSkill(Enemy& target, BattleContext& ctx, int select
     }
     else
     {
-        
         // 乱数生成の初期化
-        float roll = RandomGen::getRandomFloat();
-        isCrit = false;
-
-        if(roll < status.CritRate)
-        {
-            isCrit = true;    
-            if(isCritOnAttack == false) isCritOnAttack = true;
-        }
+        isCrit = isCritical();
         //ダメージ計算 変更
-        dmg = d.Damage_calc
-        (
-            d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
-            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-            d.DamageCoefficient_calc(status.Quantum_DMG_Boost, status.Skill_DMG_Boost),
-            d.WeakMultiplier(status.Weaken),
-            d.DamageCalc_defMultiplier(target.status.Level,
-            status.Level, target.status.Def, 0.0f, status.def_Ignore),
-            d.AttributeRes_calc(target.status.Quantum_RES, status.Quantum_RES_PEN),
-            d.DMGTaken_calc(status.Quantum_DMG_Taken, status.Skill_DMG_Taken),
-            d.DMG_Mitigation_Multiplier(target.buffs),
-            d.BreakMulti_calc(target.status.Toughness),
-            &target.getStatus()
-        );
-
+        dmg = mDamageCalc.Damage(*this, target, Skill, -1, isCrit, ctx);
         dmg_total += dmg;
 
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
         lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
     }
     //靭性削り
-    if(!target.isToughnessBreak())
-    {
-        target.reduceToughness(ctx, 20.0f, ELEMENT_QUANTUM, id); //変更
-    }
+    reductionToughness(target, 20.0f, ELEMENT_QUANTUM, ctx);
     //ログに記録
     BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
         
@@ -615,14 +529,7 @@ void SilverWolf_Enhanced::useSkill(Enemy& target, BattleContext& ctx, int select
     lightCone->onLastSkillLightCone(ctx, targetEnemies, select);
     lightCone->onLastInspectEnemyLightCone(ctx, &target);
     //キャラの処理
-    for(int i = 0; i < party.size(); ++i)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttackEnd(targetEnemies, ctx, select);
-            party[i]->onSkillEnd(targetEnemies, ctx, select);
-        }
-    }
+    onLastSkillCharacter(targetEnemies, ctx, select);
     applySkill(target, ctx);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
@@ -640,7 +547,6 @@ void SilverWolf_Enhanced::useSkillToCharacter(Character& target, BattleContext& 
 
 void SilverWolf_Enhanced::useUltimate(Enemy& target, BattleContext& ctx, int select)
 {
-    Damage d;
     printf("[%s] 奥義：\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     float dmg_total = 0.0f;
@@ -654,14 +560,7 @@ void SilverWolf_Enhanced::useUltimate(Enemy& target, BattleContext& ctx, int sel
     lightCone->onFirstUltimateLightCone(ctx, targetEnemies, select);
     lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     //キャラの処理
-    for(int i = 0; i < party.size(); ++i)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttack(targetEnemies, ctx, select);
-            party[i]->onUltimateStart(targetEnemies, ctx, select);
-        }
-    }
+    onFirstUltimateCharacter(targetEnemies, ctx, select);
 
     //EPの消費と追加
     consumeEP();
@@ -678,39 +577,13 @@ void SilverWolf_Enhanced::useUltimate(Enemy& target, BattleContext& ctx, int sel
     {
 
         //乱数生成の初期化
-        float roll = RandomGen::getRandomFloat();
-        isCrit = false;
-
-        if(roll < status.CritRate)
-        {
-            isCrit = true;    
-            if(isCritOnAttack == false) isCritOnAttack = true;
-        }
-
+        isCrit = isCritical();
         //ダメージ計算 変更
-        dmg = d.Damage_calc
-        (
-            d.BaseDmg_calc(status.RealAtk, mTable.SilverWolf_Enhanced_UltTrajectoryTable.Get(), d.BaseDmg_Additive_calc(this, ctx, &target, "ult")),
-            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-            d.DamageCoefficient_calc(status.Quantum_DMG_Boost, status.Ult_DMG_Boost),
-            d.WeakMultiplier(status.Weaken),
-            d.DamageCalc_defMultiplier(target.status.Level,
-            status.Level,  target.status.Def, 0.0f, status.def_Ignore),
-            d.AttributeRes_calc(target.status.Quantum_RES, status.Quantum_RES_PEN),
-            d.DMGTaken_calc(status.Quantum_DMG_Taken, status.Ult_DMG_Taken),
-            d.DMG_Mitigation_Multiplier(buffs),
-            d.BreakMulti_calc(target.status.Toughness),
-            &target.getStatus()
-        );
-
+        dmg = mDamageCalc.Damage(*this, target, Skill, -1, isCrit, ctx);
         dmg_total += dmg;
         
         //靭性削り
-        if(!target.isToughnessBreak())
-        {
-            target.reduceToughness(ctx, 20.0f, ELEMENT_QUANTUM, id);
-        }
-
+        reductionToughness(target, 20.0f, ELEMENT_QUANTUM, ctx);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "ult_total" );
         lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
@@ -724,15 +597,7 @@ void SilverWolf_Enhanced::useUltimate(Enemy& target, BattleContext& ctx, int sel
     lightCone->onLastUltimateLightCone(ctx, targetEnemies, select);
     lightCone->onLastInspectEnemyLightCone(ctx, &target);
     //キャラの処理
-
-    for(int i = 0; i < party.size(); ++i)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttackEnd(targetEnemies, ctx, select);
-            party[i]->onUltimateEnd(targetEnemies, ctx, select);
-        }
-    }
+    onLastUltimateCharacter(targetEnemies, ctx, select);
     applyUltDefDownDebuff(target, ctx);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
@@ -899,27 +764,27 @@ void SilverWolf_Enhanced::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
 {
 }
 
-void SilverWolf_Enhanced::onHealStart(Character& target, BattleContext& ctx)
+void SilverWolf_Enhanced::onHealStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void SilverWolf_Enhanced::onHealEnd(Character& target, BattleContext& ctx)
+void SilverWolf_Enhanced::onHealEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void SilverWolf_Enhanced::onHealedStart(Character& target, BattleContext& ctx)
+void SilverWolf_Enhanced::onHealedStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void SilverWolf_Enhanced::onHealedEnd(Character& target, BattleContext& ctx)
+void SilverWolf_Enhanced::onHealedEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void SilverWolf_Enhanced::onOutSiderHealStart(Character& target, BattleContext& ctx)
+void SilverWolf_Enhanced::onOutSiderHealStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void SilverWolf_Enhanced::onOutSiderHealEnd(Character& target, BattleContext& ctx)
+void SilverWolf_Enhanced::onOutSiderHealEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
@@ -957,7 +822,6 @@ void SilverWolf_Enhanced::onEnemyKilled(Enemy& target, BattleContext& ctx, int s
     }
 }
 
-void SilverWolf_Enhanced::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
+void SilverWolf_Enhanced::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
 {
 }
-

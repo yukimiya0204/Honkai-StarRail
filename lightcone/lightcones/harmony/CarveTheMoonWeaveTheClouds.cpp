@@ -31,6 +31,7 @@ float CarveTheMoonWeaveTheClouds::getEnergyRegenBoost() const
 
 void CarveTheMoonWeaveTheClouds::onMyTurnStart(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     int effect = RandomGen::getRandomInt(Effect::EFFECT_ATK_UP, Effect::EFFECT_ENERGY_REGEN_UP);
     while (effect == previousEffect) effect = RandomGen::getRandomInt(Effect::EFFECT_ATK_UP, Effect::EFFECT_ENERGY_REGEN_UP);
     previousEffect = effect;
@@ -38,7 +39,7 @@ void CarveTheMoonWeaveTheClouds::onMyTurnStart(BattleContext& ctx)
     for (Character* member : ctx.getParty()) 
     {
         BuffEntry buff = {};
-        buff.sourceId = id;
+        buff.sourceId = character->id;
         buff.uniqueId = -1;
         buff.either = BUFF;
         buff.isOwnBuff = true;

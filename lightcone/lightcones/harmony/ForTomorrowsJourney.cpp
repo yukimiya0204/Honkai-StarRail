@@ -28,7 +28,7 @@ void ForTomorrowsJourney::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_FOR_TOMORROWS_JOURNEY_ATK_UP;
@@ -46,7 +46,7 @@ void ForTomorrowsJourney::onWarmerUltimateEnd(BattleContext& ctx , std::vector<E
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_FOR_TOMORROWS_JOURNEY_DMG_UP;

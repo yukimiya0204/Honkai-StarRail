@@ -31,7 +31,7 @@ void MutualDemise::onTurnStart(BattleContext& ctx)
     if(shouldBeActive && !critRateActive)
     {
         BuffEntry buff;
-        buff.sourceId = this->id;
+        buff.sourceId = character->id;
         buff.uniqueId = -1; 
         buff.either = BUFF;
         buff.buffId = BUFFID_MUTUAL_DEMISE_CRIT_RATE_UP;

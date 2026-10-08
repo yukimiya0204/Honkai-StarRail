@@ -44,7 +44,7 @@ void ResolutionShinesAsPearlsOfSweat::onWarmerInspectEnemy(BattleContext& ctx, E
         if(rate >= RandomGen::getRandomFloat())
         {
             BuffEntry buff = {};
-            buff.sourceId = id;
+            buff.sourceId = character->id;
             buff.uniqueId = -1;
             buff.either = BUFF;
             buff.buffId = BUFFID_RESOLUTION_SHINES_AS_PEARLS_OF_SWEAT_DEF_DOWN;

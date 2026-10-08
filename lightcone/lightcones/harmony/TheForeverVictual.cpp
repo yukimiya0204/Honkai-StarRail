@@ -27,7 +27,7 @@ void TheForeverVictual::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_THE_FOREVER_VICTUAL_ATK_UP;
@@ -50,7 +50,7 @@ void TheForeverVictual::onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>
     if(stackCount == 1)
     {
         BuffEntry buff = {};
-        buff.sourceId = id;
+        buff.sourceId = character->id;
         buff.uniqueId = -1;
         buff.either = BUFF;
         buff.buffId = BUFFID_THE_FOREVER_VICTUAL_DMG_UP;

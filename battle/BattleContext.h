@@ -16,13 +16,13 @@ public:
 
     // 既存のメソッド
     Character* getCharacterById(CharacterID id) const;
-    Character* getCharacterByName(std::string name, int character_id) const;
+    Character* getCharacterByName(std::string name, CharacterID character_id) const;
     Character* getCharacterByLightCone(const LightCone& lightCone) const;
     Character* getCharacterByLightConeId(LightConeID lightConeId) const;
-    Enemy* getEnemyById(EnemyID id, Unit_ID enemy_id) const;
+    Enemy* getEnemyById(CharacterID id, Unit_ID enemy_id) const;
     Enemy* getEnemyByName(std::string name, Unit_ID enemy_id) const;
     Status* getCharStatusById(CharacterID id) const;
-    Status* getEnemyStatusById(EnemyID id, Unit_ID enemy_id) const;
+    Status* getEnemyStatusById(CharacterID id, Unit_ID enemy_id) const;
     int getCharacterIndex(Character* c) const;
     int getEnemyIndex(Enemy* e) const;
 

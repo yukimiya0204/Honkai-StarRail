@@ -27,7 +27,7 @@ void JourneyForeverPeaceful::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_JOURNEY_FOREVER_PEACEFUL_SHIELD_UP;
@@ -53,7 +53,7 @@ void JourneyForeverPeaceful::onTurnStart(BattleContext& ctx)
     if(!character->isBuffActive(BUFFID_JOURNEY_FOREVER_PEACEFUL_DMG_ALL_UP) && HaveShield)
     {
         BuffEntry buff = {};
-        buff.sourceId = id;
+        buff.sourceId = character->id;
         buff.uniqueId = -1;
         buff.either = BUFF;
         buff.buffId = BUFFID_JOURNEY_FOREVER_PEACEFUL_DMG_ALL_UP;

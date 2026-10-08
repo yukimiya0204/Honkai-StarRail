@@ -37,7 +37,7 @@ void TheMolesWelcomeYou::addAttackBoost(BattleContext& ctx, bool& activated)
     else
     {
         BuffEntry buff = {};
-        buff.sourceId = id;
+        buff.sourceId = character->id;
         buff.uniqueId = -1;
         buff.either = BUFF;
         buff.buffId = BUFFID_THE_MOLES_WELCOME_YOU_ATK_UP;

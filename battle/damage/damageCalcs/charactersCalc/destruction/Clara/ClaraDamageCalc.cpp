@@ -61,6 +61,27 @@ float ClaraDamageCalc::Skill_DamageCalc(Character& c, Enemy& e,
 	return dmg;
 }
 
+float ClaraDamageCalc::EnhancedSkill_DamageCalc(Character& c, Enemy& e,
+	int HitCount,
+	bool isCrit, BattleContext& ctx)
+{
+	float dmg = Damage_calc
+                (
+                    BaseDmg_calc(c.status.RealAtk, mTable.Clara_SkillTrajectoryTable.Get() * 0.25f, 0.0f),
+                    DamageCalc_critMultiplier(isCrit, c.status.CritDmg),
+                    DamageCoefficient_calc(c.status.Physical_DMG_Boost, c.status.Skill_DMG_Boost),
+                    WeakMultiplier(c.status.Weaken),
+                    DamageCalc_defMultiplier(e.status.Level,
+                    c.status.Level, e.status.RealDef, 0.0f, c.status.def_Ignore),
+                    AttributeRes_calc(e.status.Physical_RES, c.status.Physical_RES_PEN),
+                    DMGTaken_calc(e.status.Physical_DMG_Taken, c.status.Skill_DMG_Taken),
+                    DMG_Mitigation_Multiplier(c.buffs),
+                    BreakMulti_calc(e.status.Toughness),
+                    &e.getStatus()
+                );
+	return dmg;
+}
+
 float ClaraDamageCalc::FollowUp_DamageCalc(Character& c, Enemy& e,
 	int HitCount,
 	bool isCrit, BattleContext& ctx)

@@ -28,7 +28,7 @@ void AfterTheCharmonyFall::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_AFTER_THE_CHARMONY_FALL_BREAK_EFFECT_UP;
@@ -46,7 +46,7 @@ void AfterTheCharmonyFall::onWarmerUltimateEnd(BattleContext& ctx , std::vector<
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_AFTER_THE_CHARMONY_FALL_SPD_UP;

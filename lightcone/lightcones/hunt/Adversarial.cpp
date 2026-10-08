@@ -24,7 +24,7 @@ void Adversarial::onWarmerKill(BattleContext& ctx)
     character->removeBuffByBuffId(BUFFID_ADVERSARIAL_SPD_UP);
 
     BuffEntry buff;
-    buff.sourceId = this->id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_ADVERSARIAL_SPD_UP;

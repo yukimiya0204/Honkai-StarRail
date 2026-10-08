@@ -27,7 +27,7 @@ void SharedFeeling::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry healingBoostBuff;
-    healingBoostBuff.sourceId = id;
+    healingBoostBuff.sourceId = character->id;
     healingBoostBuff.uniqueId = -1;
     healingBoostBuff.either = BUFF;
     healingBoostBuff.buffId = BUFFID_SHARED_FEELING_HEALING_RATE_UP;
@@ -44,7 +44,7 @@ void SharedFeeling::onEquip(BattleContext& ctx)
     character->addBuff(healingBoostBuff);
 
     BuffEntry epBuff;
-    epBuff.sourceId = id;
+    epBuff.sourceId = character->id;
     epBuff.uniqueId = -1;
     epBuff.either = BUFF;
     epBuff.buffId = BUFFID_SHARED_FEELING_EP_UP;

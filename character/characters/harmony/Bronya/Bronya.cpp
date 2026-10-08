@@ -213,7 +213,6 @@ Bronya::~Bronya()
 void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
     printf("[%s]通常攻撃\n", status.name.c_str());
-    Damage d;
     std::vector<Character*>& party = ctx.getParty();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
@@ -226,19 +225,9 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     lightCone->onFirstBasicLightCone(ctx, targetEnemies, select);
     lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     //キャラの処理
-    for(int i = 0; i < party.size(); i++)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttack(targetEnemies, ctx, select);
-            party[i]->onBasicAttackStart(targetEnemies, ctx, select);
-        }
-    }
+    onFirstBasicCharacter(targetEnemies, ctx, select);
     //EPの追加
     gainEP(20.0f);
-
-
-
     if(!target.isTargetable())
     {
         //ログに記録
@@ -250,40 +239,16 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     else
     {
         //乱数の初期化と会心判定
-        float roll = RandomGen::getRandomFloat();
-        isCrit = false;
-
-        if(roll < status.CritRate)
-        {
-            isCrit = true;    
-            if(isCritOnAttack == false) isCritOnAttack = true;
-        }
+        isCrit = isCritical();
 
         //ダメージ計算
-        dmg = d.Damage_calc
-        (
-            d.BaseDmg_calc(status.RealAtk, mTable.Bronya_BasicTrajectoryTable.Get(), 0.0f),
-            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-            d.DamageCoefficient_calc(status.Wind_DMG_Boost, status.Basic_DMG_Boost),
-            d.WeakMultiplier(status.Weaken),
-            d.DamageCalc_defMultiplier(target.status.Level,
-            status.Level, target.status.RealDef, 0.0f, status.def_Ignore),
-            d.AttributeRes_calc(target.status.Wind_RES, status.Wind_RES_PEN),
-            d.DMGTaken_calc(target.status.Wind_DMG_Taken, status.Basic_DMG_Taken),
-            d.DMG_Mitigation_Multiplier(target.buffs),
-            d.BreakMulti_calc(target.status.Toughness),
-            &target.status
-        );
+        dmg = mDamageCalc.Damage(*this, target, Basic, -1, isCrit, ctx);
         dmg_total += dmg;
 
-        if(!target.isToughnessBreak())
-        {
-            target.reduceToughness(ctx, 10.0f, ELEMENT_WIND, id);
-        }
+        reductionToughness(target, 10.0f, ELEMENT_WIND, ctx);
 
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "basic_total" );
-
         lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
 
         //ダメージを与える
@@ -295,14 +260,7 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     lightCone->onLastBasicLightCone(ctx, targetEnemies, select);
     lightCone->onLastInspectEnemyLightCone(ctx, &target);
     //キャラの処理
-    for(int i = 0; i < party.size(); i++)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttackEnd(targetEnemies, ctx, select);
-            party[i]->onBasicAttackEnd(targetEnemies, ctx, select);
-        }
-    }
+    onLastBasicCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
@@ -323,18 +281,13 @@ void Bronya::useSkillToCharacter(Character& target, BattleContext& ctx, int sele
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Character*> targetCharacters;
     targetCharacters.push_back(&target);
+
     //遺物の処理
     //光円錐の処理
     lightCone->onFirstSkillBuffLightCone(ctx, targetCharacters, select);
     //キャラの処理
+    onFirstSkillBuffCharacter(targetCharacters, ctx, select);
 
-    for(int i = 0; i < party.size(); ++i)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onSkillToCharacterStart(targetCharacters, ctx, select);
-        }
-    }
     applySkillDefuseDebuff(target, ctx);
     applySkillActImmediatelyBuff(target, ctx);
     applySkillBuff(target, ctx);
@@ -348,13 +301,7 @@ void Bronya::useSkillToCharacter(Character& target, BattleContext& ctx, int sele
     //光円錐の処理
     lightCone->onLastSkillBuffLightCone(ctx, targetCharacters, select);
     //キャラの処理
-    for(int i = 0; i < party.size(); ++i)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onSkillToCharacterEnd(targetCharacters, ctx, select);
-        }
-    }
+    onLastSkillBuffCharacter(targetCharacters, ctx, select);
 
 }
 
@@ -373,13 +320,7 @@ void Bronya::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
     //光円錐の処理
     lightCone->onFirstUltimateBuffLightCone(ctx, targetCharacters, select);
     //キャラの処理
-    for(int i = 0; i < party.size(); ++i)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onUltimateToCharacterStart(targetCharacters, ctx, select);
-        }
-    }
+    onFirstUltimateBuffCharacter(targetCharacters, ctx, select);
 
     //EPの追加
     gainEP(5.0f);
@@ -398,14 +339,7 @@ void Bronya::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
     //光円錐の処理
     lightCone->onLastUltimateBuffLightCone(ctx, targetCharacters, select);
     //キャラの処理
-
-    for(int i = 0; i < party.size(); ++i)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onUltimateToCharacterEnd(targetCharacters, ctx, select);
-        }
-    }
+    onLastUltimateBuffCharacter(targetCharacters, ctx, select);
 
 }
 
@@ -576,27 +510,27 @@ void Bronya::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
 {
 }
 
-void Bronya::onHealStart(Character& target, BattleContext& ctx)
+void Bronya::onHealStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Bronya::onHealEnd(Character& target, BattleContext& ctx)
+void Bronya::onHealEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Bronya::onHealedStart(Character& target, BattleContext& ctx)
+void Bronya::onHealedStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Bronya::onHealedEnd(Character& target, BattleContext& ctx)
+void Bronya::onHealedEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Bronya::onOutSiderHealStart(Character& target, BattleContext& ctx)
+void Bronya::onOutSiderHealStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Bronya::onOutSiderHealEnd(Character& target, BattleContext& ctx)
+void Bronya::onOutSiderHealEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
@@ -609,7 +543,7 @@ void Bronya::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Bronya::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
+void Bronya::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
 {
     if(dmg < 0) dmg = 0;
 

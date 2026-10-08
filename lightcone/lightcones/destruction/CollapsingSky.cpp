@@ -22,7 +22,7 @@ void CollapsingSky::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry basicBuff;
-    basicBuff.sourceId = this->id;
+    basicBuff.sourceId = character->id;
     basicBuff.uniqueId = -1; 
     basicBuff.either = BUFF;
     basicBuff.buffId = BUFFID_COLLAPSING_SKY_BASIC_DMG_BOOST;
@@ -40,7 +40,7 @@ void CollapsingSky::onEquip(BattleContext& ctx)
     character->addBuff(basicBuff);
 
     BuffEntry skillBuff;
-    skillBuff.sourceId = this->id;
+    skillBuff.sourceId = character->id;
     skillBuff.uniqueId = -1; 
     skillBuff.either = BUFF;
     skillBuff.buffId = BUFFID_COLLAPSING_SKY_SKILL_DMG_BOOST;

@@ -27,7 +27,7 @@ void OnlySilenceRemains::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_ONLY_SILENCE_REMAINS_ATK_UP;
@@ -48,7 +48,7 @@ void OnlySilenceRemains::applyCritRateBuff(BattleContext& ctx)
 
     isActivated = true;
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_ONLY_SILENCE_REMAINS_CRIT_RATE_UP;

@@ -214,12 +214,6 @@ std::string JsonLoader::BuffDebuffTypeToString(const BuffType type){
     }
 }
 
-// --- マスターデータ構造体 ---
-struct CharInfo {
-    std::string en;
-    std::string jp;
-    CharacterID id;
-};
 
 
 
@@ -318,8 +312,8 @@ const std::vector<EnemyInfo> EnemyLoader::masterList = {
 };
 
 // --- static メンバ変数の実体定義 ---
-std::unordered_map<std::string, EnemyID> EnemyLoader::keyToIdMap;
-std::unordered_map<std::string, EnemyID> EnemyLoader::jpToIdMap;
+std::unordered_map<std::string, CharacterID> EnemyLoader::keyToIdMap;
+std::unordered_map<std::string, CharacterID> EnemyLoader::jpToIdMap;
 std::unordered_map<int, std::string> EnemyLoader::idToJpMap;
 std::unordered_map<int, std::string> EnemyLoader::idToKeyMap;
 bool EnemyLoader::isInitialized = false;
@@ -339,11 +333,11 @@ void EnemyLoader::initNameMaps() {
 }
 
 // --- 検索・変換関数 ---
-EnemyID EnemyLoader::nameToId(const std::string& name) {
+CharacterID EnemyLoader::nameToId(const std::string& name) {
     initNameMaps();
     if (keyToIdMap.count(name)) return keyToIdMap.at(name);
     if (jpToIdMap.count(name)) return jpToIdMap.at(name);
-    return ENEMY_ID_UNKNOWN; // 見つからない場合
+    return CHARACTER_ID_UNKNOWN; // 見つからない場合
 }
 
 std::string EnemyLoader::keyToJp(const std::string& keyName) {
@@ -375,5 +369,4 @@ std::string EnemyLoader::idToNameJp(const int id) {
     if (idToJpMap.count(id)) return idToJpMap.at(id);
     return "不明な敵";
 }
-
 

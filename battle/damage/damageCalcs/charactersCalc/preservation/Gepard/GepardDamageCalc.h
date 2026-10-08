@@ -19,4 +19,11 @@ private:
 	float Skill_DamageCalc(Character& c, Enemy& e, 
 		int HitCount,
 		bool isCrit, BattleContext& ctx) override;
+	float Additional1_DamageCalc(Character& c, Enemy& e, 
+		int HitCount,
+		bool isCrit, BattleContext& ctx) override;
+
+	float Basic_HitCount(int hitCount);
+	float Skill_HitCount(int hitCount);
+	
 };

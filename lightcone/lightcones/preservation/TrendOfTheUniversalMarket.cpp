@@ -39,7 +39,7 @@ void TrendOfTheUniversalMarket::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_TREND_OF_THE_UNIVERSAL_MARKET_DEF_UP;
@@ -74,7 +74,7 @@ void TrendOfTheUniversalMarket::onHit(BattleContext& ctx, Enemy* enemy)
     if(rate >= RandomGen::getRandomFloat())
     {
         BuffEntry burnDebuff = {};
-        burnDebuff.sourceId = id;
+        burnDebuff.sourceId = character->id;
         burnDebuff.uniqueId = -1;
         burnDebuff.either = DEBUFF;
         burnDebuff.buffId = BUFFID_TREND_OF_THE_UNIVERSAL_MARKET_BURN;

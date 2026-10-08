@@ -52,20 +52,26 @@ protected:
     static void initNameMaps();
 };
 
+// --- マスターデータ構造体 ---
+struct CharInfo {
+    std::string en;
+    std::string jp;
+    CharacterID id;
+};
 
 
 struct EnemyInfo {
     std::string key; // 内部識別名（例: "AutomatonBeetle"）
     std::string jp;  // 日本語名（例: "スライム"）
-    EnemyID id;          // 数値ID
+    CharacterID id;      // 数値ID
 };
 
 class EnemyLoader {
 private:
     static const std::vector<EnemyInfo> masterList;
 
-    static std::unordered_map<std::string, EnemyID> keyToIdMap;
-    static std::unordered_map<std::string, EnemyID> jpToIdMap;
+    static std::unordered_map<std::string, CharacterID> keyToIdMap;
+    static std::unordered_map<std::string, CharacterID> jpToIdMap;
     static std::unordered_map<int, std::string> idToJpMap;
     static std::unordered_map<int, std::string> idToKeyMap;
     static bool isInitialized;
@@ -73,7 +79,7 @@ private:
     static void initNameMaps();
 
 public:
-    static EnemyID nameToId(const std::string& name);
+    static CharacterID nameToId(const std::string& name);
     static std::string keyToJp(const std::string& keyName);
     static std::string jpToKey(const std::string& jpName);
     static std::string idToNameKey(const int id);

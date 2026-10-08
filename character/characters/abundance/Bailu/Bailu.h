@@ -13,6 +13,7 @@ public:
 
     Bailu();
     ~Bailu() override;
+    BailuDamageCalc mDamageCalc;
 
 
         
@@ -72,19 +73,19 @@ public:
     void onCriticalHit(Enemy& target, BattleContext& ctx) override;
     void onOwnCriticalHit(Enemy& target, BattleContext& ctx) override;
     //heal to character 
-    void onHealStart(Character& target, BattleContext& ctx) override;
-    void onHealEnd(Character& target, BattleContext& ctx) override;
+    void onHealStart(std::vector<Character*>& targets, BattleContext& ctx, int select) override;
+    void onHealEnd(std::vector<Character*>& targets, BattleContext& ctx, int select) override;
     //healed by character
-    void onHealedStart(Character& target, BattleContext& ctx) override;
-    void onHealedEnd(Character& target, BattleContext& ctx) override;
+    void onHealedStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select) override;
+    void onHealedEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select) override;
     //stare from outsider
-    void onOutSiderHealStart(Character& target, BattleContext& ctx) override;
-    void onOutSiderHealEnd(Character& target, BattleContext& ctx) override;
+    void onOutSiderHealStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select) override;
+    void onOutSiderHealEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select) override;
 
     void onTakeDamaged(Enemy& target, BattleContext& ctx, int select) override;
     //敵のtakeDamageの中に記述する処理
     void onEnemyKilled(Enemy& target, BattleContext& ctx, int select) override;
-    void takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element) override;
+    void takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element) override;
     
     void onUltHeal(Character& target, BuffEntry& buff, BattleContext& ctx);
     void applyGiftForDeath(Character& target, BattleContext& ctx);
@@ -94,7 +95,6 @@ public:
 private:
 
     BailuTables mTable;
-    BailuDamageCalc mDamageCalc;
     
     void applyUltBuff(Character& target, BattleContext& ctx);
 

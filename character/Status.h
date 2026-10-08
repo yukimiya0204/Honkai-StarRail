@@ -145,7 +145,7 @@ typedef struct{
 }Status;
 
 typedef struct{
-    Unit_ID sourceId;
+    CharacterID sourceId;
     Unit_ID uniqueId;
     BuffOrDebuff either;
     BuffId     buffId;

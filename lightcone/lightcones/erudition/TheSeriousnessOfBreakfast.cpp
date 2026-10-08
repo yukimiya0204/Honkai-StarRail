@@ -28,7 +28,7 @@ void TheSeriousnessOfBreakfast::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_THE_SERIOUSNESS_OF_BREAKFAST_DMG_UP;
@@ -49,7 +49,7 @@ void TheSeriousnessOfBreakfast::onWarmerKill(BattleContext& ctx)
     stackCount++;
 
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_THE_SERIOUSNESS_OF_BREAKFAST_ATK_UP;

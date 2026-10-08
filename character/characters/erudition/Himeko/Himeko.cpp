@@ -145,106 +145,66 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
 {
     std::vector<Character*>& party = ctx.getParty();
     float dmg_total = 0.0f;
+    float dmg_personal = 0.0f;
     float dmg = 0.0f;
     float TriggerFollowTrajectry = 0.0f;
     bool isCrit = false;
     isCritOnAttack = false;
-    targetEnemies.push_back(&target);
+    targetEnemies.insert(targetEnemies.begin(), &target);
 
     //遺物の処理
     //光円錐の処理
     lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     lightCone->onFirstFollowUpAttackLightCone(ctx, targetEnemies, select);
     //キャラの処理
-    for(int i = 0; i < party.size(); i++)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttack(targetEnemies, ctx, select);
-        }
-    }
+    onFirstFollowUpAttackCharacter(targetEnemies, ctx, select);
     applyAdditional3Boost();
     //EPの追加
     gainEP(10.0f);
 
-    Damage d;
     printf("[%s] 追撃発動！\n", status.name.c_str());
-
-    if(!target.isTargetable())
+    for(auto& enemy : targetEnemies)
     {
-        //ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "additional_total" );
-        //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "additional_total", ctx);
-    }
-    else
-    {
-        for(int i = 0; i < TriggerFollowHitCount; i++)
+        dmg_personal = 0.0f;
+        lightCone->onFirstInspectEnemyLightCone(ctx, enemy);
+        if(!target.isTargetable())
         {
-            switch(i) //SkillTrajectoryTableを追加攻撃用のテーブルに変更する
+        //ログに記録
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "followup_total" );
+        //ダメージを与える
+        target.takeDamage(static_cast<int>(dmg_total), this, "followup_total", ctx);
+        }
+        else
+        {
+            for(int i = 0; i < TriggerFollowHitCount; i++)
             {
-                case 0: {TriggerFollowTrajectry = mTable.Himeko_GiftTrajectoryTable.Get() * 0.20f;  printf("TriggerFollowTrajectry%.3f\n", TriggerFollowTrajectry); break;}
-                case 1: {TriggerFollowTrajectry = mTable.Himeko_GiftTrajectoryTable.Get() * 0.20f;  printf("TriggerFollowTrajectry%.3f\n", TriggerFollowTrajectry); break;}
-                case 2: {TriggerFollowTrajectry = mTable.Himeko_GiftTrajectoryTable.Get() * 0.20f;  printf("TriggerFollowTrajectry%.3f\n", TriggerFollowTrajectry); break;}
-                case 3: {TriggerFollowTrajectry = mTable.Himeko_GiftTrajectoryTable.Get() * 0.60f;  printf("TriggerFollowTrajectry%.3f\n", TriggerFollowTrajectry); break;}
-                default: break;
-            }
-            // 乱数生成の初期化
-            float roll = RandomGen::getRandomFloat();
-            isCrit = false;
+                // 乱数生成の初期化
+                isCrit = isCritical();
+                //ダメージ計算
+                dmg = mDamageCalc.Damage(*this, target, FollowUp, i, isCrit, ctx);
+                dmg_total += dmg;
 
-            if(roll < status.CritRate)
-            {
-                isCrit = true;  
-                if(isCritOnAttack == false) isCritOnAttack = true;
+                //ログに記録
+                BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "followup" );
+                lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
             }
 
-            //ダメージ計算
-            dmg = d.Damage_calc
-            (
-                d.BaseDmg_calc(status.RealAtk, TriggerFollowTrajectry, 0),
-                d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-                d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Fire_DMG_Boost),
-                d.WeakMultiplier(status.Weaken),
-                d.DamageCalc_defMultiplier(target.status.Level,
-                status.Level, target.status.Def, 0.0f, status.def_Ignore),
-                //次は属性耐性係数から
-                d.AttributeRes_calc(target.status.Fire_RES, status.Fire_RES_PEN),
-                d.DMGTaken_calc(status.Fire_DMG_Taken, status.Follow_DMG_Taken),
-                d.DMG_Mitigation_Multiplier(buffs),
-                d.BreakMulti_calc(target.status.Toughness),
-                &target.getStatus()
-            );
-            dmg_total += dmg;
+            //靭性削り
+            reductionToughness(target, 10.0f, ELEMENT_FIRE, ctx);
 
             //ログに記録
-            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "additional" );
-            lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "followup_total" );
+            //ダメージを与える
+            target.takeDamage(static_cast<int>(dmg_total), this, "followup_total", ctx);
         }
-
-        //靭性削り
-        if(!target.isToughnessBreak())
-        {
-            target.reduceToughness(ctx, 10.0f, ELEMENT_FIRE, id);
-        }
-
-        //ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "additional_total" );
-        //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "additional_total", ctx);
+        lightCone->onLastInspectEnemyLightCone(ctx, enemy);
     }
     //遺物の処理
     //光円錐の処理
     lightCone->onLastInspectEnemyLightCone(ctx, &target);
     lightCone->onLastFollowUpAttackLightCone(ctx, targetEnemies, select);
     //キャラの処理
-    for(int i = 0; i < party.size(); i++)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttackEnd(targetEnemies, ctx, select);
-        }
-    }
+    onLastFollowUpAttackCharacter(targetEnemies, ctx, select);
     applyAdditional3Boost();
     HimekoAdditional1(target);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
@@ -271,7 +231,6 @@ Himeko::~Himeko()
 
 void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
-    Damage d;
     printf("[%s] 通常攻撃\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
@@ -287,20 +246,12 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     lightCone->onFirstBasicLightCone(ctx, targetEnemies, select);
     //キャラの処理
-    for(int i = 0; i < party.size(); i++)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttack(targetEnemies, ctx, select);
-            party[i]->onBasicAttackStart(targetEnemies, ctx, select);
-        }
-    }
+    onFirstBasicCharacter(targetEnemies, ctx, select);
     // ===== 昇格6：HP80%以上なら会心率+15% =====
     applyAdditional3Boost();
     //EPの追加
     gainEP(20.0f);
 
-    
     //敵が攻撃可能でないとき
     if(!target.isTargetable())
     {
@@ -313,59 +264,30 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     {
         for(int i = 0; i < BasicAttackHitCount; i++)
         {
-            switch(i)
-            {
-                case 0: {basicTrajectry = mTable.Himeko_BasicTrajectoryTable.Get() * 0.40f;  printf("basicTrajectry%.3f\n", basicTrajectry); break;}
-                case 1: {basicTrajectry = mTable.Himeko_BasicTrajectoryTable.Get() * 0.60f;  printf("basicTrajectry%.3f\n", basicTrajectry); break;}
-                default: break;
-            }
             // 乱数生成の初期化
-            float roll = RandomGen::getRandomFloat();
-            isCrit = false;
-
-            if(roll < status.CritRate)
-            {
-                isCrit = true;    
-                if(isCritOnAttack == false) isCritOnAttack = true;
-            }
-
+            isCrit = isCritical();
             //ダメージ計算
-            dmg = d.Damage_calc
-            (
-                d.BaseDmg_calc(status.RealAtk, basicTrajectry, 0),
-                d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-                d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Basic_DMG_Boost),
-                d.WeakMultiplier(status.Weaken),
-                d.DamageCalc_defMultiplier(target.status.Level,
-                status.Level, target.status.Def, 0.0f, status.def_Ignore),
-                //次は属性耐性係数から
-                d.AttributeRes_calc(target.status.Fire_RES, status.Fire_RES_PEN),
-                d.DMGTaken_calc(status.Fire_DMG_Taken, status.Basic_DMG_Taken),
-                d.DMG_Mitigation_Multiplier(target.buffs),
-                d.BreakMulti_calc(target.status.Toughness),
-                &target.getStatus()
-            );
-
+            dmg = mDamageCalc.Damage(*this, target, Basic, i, isCrit, ctx);
             dmg_total += dmg;
 
+            //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
-            
             lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
         }
 
         //靭性削り
-        if(!target.isToughnessBreak())
-        {
-            target.reduceToughness(ctx, 10.0f, ELEMENT_FIRE, id);
-        }
+        reductionToughness(target, 10.0f, ELEMENT_FIRE, ctx);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
     }
 
+    //遺物の処理
+    //光円錐の処理
+    lightCone->onLastBasicLightCone(ctx, targetEnemies, select);
+    lightCone->onLastInspectEnemyLightCone(ctx, &target);
     //キャラの処理
-    
     // ===== 昇格6：HP80%以上なら会心率+15% =====
     applyAdditional3Boost();
     if(AdditionalAbility1_isOn)
@@ -385,20 +307,7 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             trailblazingCharges = 0;
         }
     }
-
-    //遺物の処理
-    //光円錐の処理
-    lightCone->onLastBasicLightCone(ctx, targetEnemies, select);
-    lightCone->onLastInspectEnemyLightCone(ctx, &target);
-    //キャラの処理
-    for(int i = 0; i < party.size(); i++)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttackEnd(targetEnemies, ctx, select);
-            party[i]->onBasicAttackEnd(targetEnemies, ctx, select);
-        }
-    }
+    onLastBasicCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
@@ -412,7 +321,6 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
 void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
 {
-    Damage d;
     printf("[%s] スキル:灼熱の波動\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
@@ -434,28 +342,17 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     lightCone->onFirstSkillLightCone(ctx, targetEnemies, select);
     lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     //キャラの処理
-    for(int i = 0; i < party.size(); i++)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttack(targetEnemies, ctx, select);
-            party[i]->onSkillStart(targetEnemies, ctx, select);
-        }
-    }
+    onFirstSkillCharacter(targetEnemies, ctx, select);
     applyAdditional3Boost();
     float dmgBoostAdd = 0.20f;
     if(hasBurnOrHimekoDebuff(target))
     {
             status.Skill_DMG_Boost += dmgBoostAdd;
-            printf("[昇格4] 燃焼/デバフ確認 → スキルダメージ +20%% [%.2f]\n", status.Skill_DMG_Boost);
     }
 
     //EPの追加
     gainEP(30.0f);
 
-
-
-    
     if(!target.isTargetable())
     {
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "skill_total" );
@@ -465,58 +362,21 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     {
 
         for(int i = 0; i < SkillHitCount_Main; i++)
-        {
-            switch(i)
-            {
-                case 0: {skillTrajectory = mTable.Himeko_SkillSingleTrajectoryTable.Get() * 0.20f;  printf("SkillTrajectory%.3f\n", skillTrajectory); break;}
-                case 1: {skillTrajectory= mTable.Himeko_SkillSingleTrajectoryTable.Get() * 0.20f;  printf("SkillTrajectory%.3f\n", skillTrajectory); break;}
-                case 2: {skillTrajectory = mTable.Himeko_SkillSingleTrajectoryTable.Get() * 0.05f;  printf("SkillTrajectory%.3f\n", skillTrajectory); break;}
-                case 3: {skillTrajectory= mTable.Himeko_SkillSingleTrajectoryTable.Get() * 0.05f;  printf("SkillTrajectory%.3f\n", skillTrajectory); break;}
-                case 4: {skillTrajectory = mTable.Himeko_SkillSingleTrajectoryTable.Get() * 0.05f;  printf("SkillTrajectory%.3f\n", skillTrajectory); break;}
-                case 5: {skillTrajectory= mTable.Himeko_SkillSingleTrajectoryTable.Get() * 0.05f;  printf("SkillTrajectory%.3f\n", skillTrajectory); break;}
-                case 6: {skillTrajectory = mTable.Himeko_SkillSingleTrajectoryTable.Get() * 0.40f;  printf("SkillTrajectory%.3f\n", skillTrajectory); break;}
-                default: break;
-            }
+        { 
             // 乱数生成の初期化
-            float roll = RandomGen::getRandomFloat();
-            isCrit = false;
-        
-            if(roll < status.CritRate)
-            {
-                isCrit = true;    
-                if(isCritOnAttack == false) isCritOnAttack = true;
-            }
+            isCrit = isCritical();
             //ダメージ計算
-            dmg = d.Damage_calc
-            (
-                d.BaseDmg_calc(status.RealAtk, skillTrajectory, 0),
-                d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-                d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
-                d.WeakMultiplier(status.Weaken),
-                d.DamageCalc_defMultiplier(target.status.Level,
-                status.Level, target.status.Def, 0.0f, status.def_Ignore),
-                //次は属性耐性係数から
-                d.AttributeRes_calc(target.status.Fire_RES, status.Fire_RES_PEN),
-                d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
-                d.DMG_Mitigation_Multiplier(target.buffs),
-                d.BreakMulti_calc(target.status.Toughness),
-                &target.getStatus()
-            );
-
+            dmg = mDamageCalc.Damage(*this, target, Skill, i, isCrit, ctx);
             //ダメージを合計
             dmg_total += dmg;   
 
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
-            
             lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
         }
 
         //靭性削り
-        if(!target.isToughnessBreak())
-        {
-            target.reduceToughness(ctx, 20.0f, ELEMENT_FIRE, id);
-        }
+        reductionToughness(target, 20.0f, ELEMENT_FIRE, ctx);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "skill_total" );
         //ダメージを与える
@@ -545,10 +405,10 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
             trailblazingCharges = 0;
         }
     }
+    
+    //遺物の処理
     //光円錐の処理
     lightCone->onLastInspectEnemyLightCone(ctx, &target);
-    //遺物の処理
-
     //弱点撃破していたらfirstToughnessをリセット
     if(target.isFirstToughnessBreak())
     {
@@ -559,7 +419,6 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     for(auto t : targets)
     {
         lightCone->onFirstInspectEnemyLightCone(ctx, t);
-
         float dmg_personal = 0.0f;
 
         if(hasBurnOrHimekoDebuff(*t))
@@ -570,7 +429,6 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
 
         if(!t->isTargetable())
         {
-            isCrit = false;
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(t), isCrit, static_cast<int>(dmg_personal), "CtoE", "skill_total" );
             //ダメージを与える
@@ -580,39 +438,11 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
         {
             for(int i = 0; i < SkillHitCount_Sub; i++)
             {
-                switch(i)
-                {
-                    case 0: {skillTrajectory = mTable.Himeko_SkillMultiTrajectoryTable.Get() * 0.20f;  printf("SkillTrajectory%.3f\n", skillTrajectory); break;}
-                    case 1: {skillTrajectory= mTable.Himeko_SkillMultiTrajectoryTable.Get() * 0.20f;  printf("SkillTrajectory%.3f\n", skillTrajectory); break;}
-                    case 2: {skillTrajectory = mTable.Himeko_SkillMultiTrajectoryTable.Get() * 0.60f;  printf("SkillTrajectory%.3f\n", skillTrajectory); break;}
-                    default: break;
-                }
                 // 乱数生成の初期化
-                float roll = RandomGen::getRandomFloat();
-                bool isCrit = false;
-
-                if(roll < status.CritRate)
-                {
-                    isCrit = true;    
-                    if(isCritOnAttack == false) isCritOnAttack = true;
-                }
+                isCrit = isCritical();
 
                 //ダメージ計算
-                dmg = d.Damage_calc
-                (
-                    d.BaseDmg_calc(status.RealAtk, skillTrajectory, 0),
-                    d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-                    d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Skill_DMG_Boost),
-                    d.WeakMultiplier(status.Weaken),
-                    d.DamageCalc_defMultiplier(t->status.Level,
-                    status.Level, t->status.RealDef, 0.0f, status.def_Ignore),
-                    //次は属性耐性係数から
-                    d.AttributeRes_calc(t->status.Fire_RES, status.Fire_RES_PEN),
-                    d.DMGTaken_calc(status.Fire_DMG_Taken, status.Skill_DMG_Taken),
-                    d.DMG_Mitigation_Multiplier(t->buffs),
-                    d.BreakMulti_calc(t->status.Toughness),
-                    &t->getStatus()
-                );
+                dmg = mDamageCalc.Damage(*this, *t, Skill_Adjacent, i, isCrit, ctx);  
                 //ダメージを合計
                 dmg_personal += dmg;
                 //ログに記録
@@ -623,10 +453,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
             }
 
             //靭性削り
-            if(t->isToughnessBreak())
-            {
-                t->reduceToughness(ctx, 10.0f, ELEMENT_FIRE, id);
-            }
+            reductionToughness(*t, 10.0f, ELEMENT_FIRE, ctx);
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(t), false, static_cast<int>(dmg_personal), "CtoE", "skill_total" );
             //ダメージを与える
@@ -639,14 +466,6 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
         //光円錐の処理
         lightCone->onLastInspectEnemyLightCone(ctx, t);
         //キャラの処理
-        for(int i = 0; i < party.size(); i++)
-        {
-            if(party[i] != this)
-            {
-                party[i]->onAttackEnd(targetEnemies, ctx, select);
-                party[i]->onSkillEnd(targetEnemies, ctx, select);
-            }
-        }
         HimekoAdditional1(*t);
         if(hasBurnOrHimekoDebuff(*t))
         {
@@ -659,15 +478,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     lightCone->onLastSkillLightCone(ctx, targetEnemies, select);
     //キャラの処理
-
-    for(int i = 0; i < party.size(); ++i)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttackEnd(targetEnemies, ctx, select);
-            party[i]->onSkillEnd(targetEnemies, ctx, select);
-        }
-    }
+    onLastSkillCharacter(targetEnemies, ctx, select);
     applyAdditional3Boost();
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
@@ -688,7 +499,6 @@ void Himeko::useSkillToCharacter(Character& target, BattleContext& ctx, int sele
 
 void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
 {
-    Damage d;
     printf("[%s] 奥義：終末の業火\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
@@ -702,29 +512,18 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
         targetEnemies.push_back(e);
     }
 
-
    
     //遺物の処理
     //光円錐の処理
     lightCone->onFirstUltimateLightCone(ctx, targetEnemies, select);
     //キャラの処理
-    for(int i = 0; i < party.size(); i++)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttack(targetEnemies, ctx, select);
-            party[i]->onUltimateStart(targetEnemies, ctx, select);
-        }
-    }
+    onFirstUltimateCharacter(targetEnemies, ctx, select);
     applyAdditional3Boost();
 
     //EPの追加と消費
     consumeEP();
     gainEP(5.0f);
    
-
-
-    
     for(auto& e : enemies)
     {
         lightCone->onFirstInspectEnemyLightCone(ctx, e);
@@ -740,44 +539,20 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
         else
         {
             // 乱数生成の初期化
-            float roll = RandomGen::getRandomFloat();
-            isCrit = false;
-
-            if(roll < status.CritRate)
-            {
-                isCrit = true; 
-                if(isCritOnAttack == false) isCritOnAttack = true;
-            }
+            isCrit = isCritical();
 
             //ダメージ計算
-            dmg = d.Damage_calc
-            (
-                d.BaseDmg_calc(status.RealAtk, mTable.Himeko_UltTrajectoryTable.Get(), 0.0f),
-                d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-                d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Ult_DMG_Boost),
-                d.WeakMultiplier(status.Weaken),
-                d.DamageCalc_defMultiplier(e->status.Level,
-                status.Level, e->status.RealDef, 0.0f, status.def_Ignore),
-                d.AttributeRes_calc(e->status.Fire_RES, status.Fire_RES_PEN),
-                d.DMGTaken_calc(status.Fire_DMG_Taken, status.Ult_DMG_Taken),
-                d.DMG_Mitigation_Multiplier(buffs),
-                d.BreakMulti_calc(e->status.Toughness),
-                &e->getStatus()
-            );
+            dmg = mDamageCalc.Damage(*this, *e, Ultimate, -1, isCrit, ctx);
             //ダメージを合計
             dmg_personal += dmg;
 
             //靭性削り
-            if(!e->isToughnessBreak())
-            {
-                e->reduceToughness(ctx, 20.0f, ELEMENT_FIRE, id);
-            }
+            reductionToughness(*e, 20.0f, ELEMENT_FIRE, ctx);
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg_personal), "CtoE", "ult_total" );
             lightCone->onCriticalHitLightCone(ctx, e, isCrit);
             //ダメージを与える
             e->takeDamage(static_cast<int>(dmg_personal), this, "ult_total", ctx);
-            
         }
         dmg_total += dmg_personal;
         //敵１体に対する処理
@@ -795,14 +570,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     lightCone->onLastUltimateLightCone(ctx, targetEnemies, select);
     //キャラの処理
-    for(int i = 0; i < party.size(); i++)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttackEnd(targetEnemies, ctx, select);
-            party[i]->onUltimateEnd(targetEnemies, ctx, select);
-        }
-    }
+    onLastUltimateCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
@@ -980,27 +748,27 @@ void Himeko::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
 {
 }
 
-void Himeko::onHealStart(Character& target, BattleContext& ctx)
+void Himeko::onHealStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Himeko::onHealEnd(Character& target, BattleContext& ctx)
+void Himeko::onHealEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Himeko::onHealedStart(Character& target, BattleContext& ctx)
+void Himeko::onHealedStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Himeko::onHealedEnd(Character& target, BattleContext& ctx)
+void Himeko::onHealedEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Himeko::onOutSiderHealStart(Character& target, BattleContext& ctx)
+void Himeko::onOutSiderHealStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Himeko::onOutSiderHealEnd(Character& target, BattleContext& ctx)
+void Himeko::onOutSiderHealEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
@@ -1012,7 +780,7 @@ void Himeko::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Himeko::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
+void Himeko::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
 {
     if(dmg < 0) dmg = 0;
 

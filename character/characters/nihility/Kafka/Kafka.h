@@ -13,6 +13,7 @@ class Kafka : public Character{
 public:
     Kafka();
     ~Kafka() override;
+    KafkaDamageCalc mDamageCalc;
 
     //純粋仮想関数
     void useBasicAttack(Enemy& target, BattleContext& ctx, int select) override;
@@ -69,14 +70,14 @@ public:
     void onCriticalHit(Enemy& target, BattleContext& ctx) override;
     void onOwnCriticalHit(Enemy& target, BattleContext& ctx) override;
     //heal to character 
-    void onHealStart(Character& target, BattleContext& ctx) override;
-    void onHealEnd(Character& target, BattleContext& ctx) override;
+    void onHealStart(std::vector<Character*>& targets, BattleContext& ctx, int select) override;
+    void onHealEnd(std::vector<Character*>& targets, BattleContext& ctx, int select) override;
     //healed by character
-    void onHealedStart(Character& target, BattleContext& ctx) override;
-    void onHealedEnd(Character& target, BattleContext& ctx) override;
+    void onHealedStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select) override;
+    void onHealedEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select) override;
     //stare from outsider
-    void onOutSiderHealStart(Character& target, BattleContext& ctx) override;
-    void onOutSiderHealEnd(Character& target, BattleContext& ctx) override;
+    void onOutSiderHealStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select) override;
+    void onOutSiderHealEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select) override;
 
     void onTakeDamaged(Enemy& target, BattleContext& ctx, int select) override;
     //敵のtakeDamageの中に記述する処理
@@ -87,7 +88,6 @@ public:
 
 private:
     KafkaTables mTable;
-    KafkaDamageCalc mDamageCalc;
 
     void applySkillDoTDebuff(Enemy& target, BattleContext& ctx, const std::string& type);
     void applySkillDoTFromDoT(Enemy& target, BattleContext& ctx, Character& character, BuffEntry& buff, float trajectory);

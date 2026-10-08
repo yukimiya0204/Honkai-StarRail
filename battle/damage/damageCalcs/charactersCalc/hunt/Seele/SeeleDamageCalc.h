@@ -25,4 +25,7 @@ private:
 	float FollowUp_DamageCalc(Character& c, Enemy& e,
 		int HitCount,
 		bool isCrit, BattleContext& ctx) override;
+
+	float Basic_HitCount(int hitCount);
+	float Skill_HitCount(int hitCount);
 };

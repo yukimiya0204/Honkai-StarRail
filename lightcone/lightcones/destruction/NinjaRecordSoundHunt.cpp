@@ -31,7 +31,7 @@ void NinjaRecordSoundHunt::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_NINJA_RECORD_SOUND_HUNT_HP_UP;
@@ -64,7 +64,7 @@ void NinjaRecordSoundHunt::applyCritDmgBuff(BattleContext& ctx)
     available = false;
 
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_NINJA_RECORD_SOUND_HUNT_CRIT_DMG_UP;

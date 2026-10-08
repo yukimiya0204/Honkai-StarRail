@@ -22,7 +22,7 @@ void TodayIsAnotherPeacefulDay::onBattleStart(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_TODAY_IS_ANOTHER_PEACEFUL_DAY_DMG_UP;

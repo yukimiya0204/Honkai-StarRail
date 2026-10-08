@@ -28,7 +28,7 @@ void ShadowedByNight::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_SHADOWED_BY_NIGHT_BREAK_EFFECT_UP;
@@ -46,7 +46,7 @@ void ShadowedByNight::grantSpdBoost(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_SHADOWED_BY_NIGHT_SPD_UP;

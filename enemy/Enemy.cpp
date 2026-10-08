@@ -6,6 +6,7 @@
 #include "Enemy.h"
 #include "..\character\characters\nihility\Welt\Welt.h"
 #include "..\character\characters\harmony\Tingyun\Tingyun.h"
+#include "..\character\characters\preservation\Gepard\Gepard.h"
 #include "..\loader\JsonLoader.h"
 #include "..\battle\BattleLog.h"
 #include "..\battle\damage\DamageCalc.h"
@@ -43,7 +44,7 @@ Enemy::Enemy()
     }
 
     //靭性を削る
-    void Enemy::reduceToughness(BattleContext& ctx, float amount, Element attackeElem, int id){
+    void Enemy::reduceToughness(BattleContext& ctx, float amount, Element attackeElem,  CharacterID id){
         //弱点属性かチェック
         bool isWeak = false;
         for(int i = 0; i < weakCount; i++){
@@ -1365,23 +1366,9 @@ float Enemy::SkillDoTDmg(BattleContext& ctx, BuffEntry& buff, Character* charact
             break;
         case DEBUFFID_GEPARD_SKILL_FROZEN:
         {
-            Damage d;
-            float roll = RandomGen::getRandomFloat();
-            bool isCrit = roll < character->status.CritRate;
-            dmg = d.Damage_calc
-            (
-                d.BaseDmg_calc(character->status.RealAtk, buff.value, 0),
-                d.DamageCalc_critMultiplier(isCrit, character->status.CritDmg),
-                d.DamageCoefficient_calc(character->status.Imaginary_DMG_Boost, 0.0f),
-                d.WeakMultiplier(character->status.Weaken),
-                d.DamageCalc_defMultiplier(status.Level,
-                character->status.Level, status.Def, 0.0f, character->status.def_Ignore),
-                d.AttributeRes_calc(character->status.Imaginary_RES, status.Imaginary_RES_PEN),
-                d.DMGTaken_calc(character->status.Imaginary_DMG_Taken, 0.0f),
-                d.DMG_Mitigation_Multiplier(buffs),
-                d.BreakMulti_calc(character->status.Toughness),
-                &status
-            );
+            bool isCrit = character->isCritical();
+            Gepard* gepard = dynamic_cast<Gepard*>(character);
+            dmg = gepard->mDamageCalc.Damage(*character, *this, Additional1, -1, isCrit, ctx);
             break;
         }
         case DEBUFFID_YANQING_GIFT_FROZEN:

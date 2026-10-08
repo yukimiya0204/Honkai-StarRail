@@ -28,7 +28,7 @@ void RiverFlowsInSpring::applyBuffs(BattleContext& ctx, bool isTurnEnd)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry spdBuff = {};
-    spdBuff.sourceId = id;
+    spdBuff.sourceId = character->id;
     spdBuff.uniqueId = -1;
     spdBuff.either = BUFF;
     spdBuff.buffId = BUFFID_RIVER_FLOWS_IN_SPRING_SPD_UP;

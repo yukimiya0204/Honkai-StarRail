@@ -33,7 +33,7 @@ void HolidayThermaeEscapade::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry dmgBuff = {};
-    dmgBuff.sourceId = id;
+    dmgBuff.sourceId = character->id;
     dmgBuff.uniqueId = -1;
     dmgBuff.either = BUFF;
     dmgBuff.buffId = BUFFID_HOLIDAY_THERMAE_ESCAPADE_DMG_UP;
@@ -51,7 +51,7 @@ void HolidayThermaeEscapade::applyDebuff(BattleContext& ctx, Enemy* enemy)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry debuff = {};
-    debuff.sourceId = id;
+    debuff.sourceId = character->id;
     debuff.uniqueId = -1;
     debuff.either = DEBUFF;
     debuff.buffId = BUFFID_HOLIDAY_THERMAE_ESCAPADE_DMG_TAKEN_UP;

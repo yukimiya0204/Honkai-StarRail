@@ -19,7 +19,18 @@ private:
 	float Ult_DamageCalc(Character& c, Enemy& e, 
 		int HitCount,
 		bool isCrit, BattleContext& ctx) override;
-	float Additional_DamageCalc(Character& c, Enemy& e, 
+	float Additional1_DamageCalc(Character& c, Enemy& e, 
 		int HitCount,
 		bool isCrit, BattleContext& ctx) override;
+	float Additional2_DamageCalc(Character& c, Enemy& e, 
+		int HitCount,
+		bool isCrit, BattleContext& ctx) override;
+	float Additional3_DamageCalc(Character& c, Enemy& e, 
+		int HitCount,
+		bool isCrit, BattleContext& ctx) override;
+
+	float Ult_HitCount(int hitCount);
+
+	float Additional2MultiplierForBasic = 0.80f;
+    float Additional2MultiplierForSkill = 1.20f;
 };

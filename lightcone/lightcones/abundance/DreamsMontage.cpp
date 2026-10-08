@@ -35,7 +35,7 @@ void DreamsMontage::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
-    buff.sourceId = this->id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1; 
     buff.either = BUFF;
     buff.buffId = BUFFID_DREAMS_MONTAGE_SPD_UP;

@@ -177,13 +177,34 @@ protected:
         int HitCount, 
         bool isCrit, BattleContext& ctx) {};
     //additional attack to targtet 
-    virtual float Additional_DamageCalc(
+    virtual float Additional1_DamageCalc(
         Character& c,
         Enemy& e,
         int HitCount, 
         bool isCrit, BattleContext& ctx) {};
+    virtual float Additional2_DamageCalc(
+        Character& c,
+        Enemy& e,
+        int HitCount, 
+        bool isCrit, BattleContext& ctx) {};
+    virtual float Additional3_DamageCalc(
+        Character& c,
+        Enemy& e,
+        int HitCount, 
+        bool isCrit, BattleContext& ctx) {};
+    
     //enhanced additional attack to target
-    virtual float EnhancedAdditionalDamageCalc(
+    virtual float EnhancedAdditional1_DamageCalc(
+        Character& c,
+        Enemy& e,
+        int HitCount, 
+        bool isCrit, BattleContext& ctx) {};
+    virtual float EnhancedAdditional2_DamageCalc(
+        Character& c,
+        Enemy& e,
+        int HitCount, 
+        bool isCrit, BattleContext& ctx) {};
+    virtual float EnhancedAdditional3_DamageCalc(
         Character& c,
         Enemy& e,
         int HitCount, 

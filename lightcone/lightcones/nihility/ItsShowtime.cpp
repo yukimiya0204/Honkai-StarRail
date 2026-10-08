@@ -31,7 +31,7 @@ void ItsShowtime::onBattleStart(BattleContext& ctx )
     if(character->status.EffectHit >= threshold)
     {
         BuffEntry buff = {};
-        buff.sourceId = id;
+        buff.sourceId = character->id;
         buff.uniqueId = -1;
         buff.either = BUFF;
         buff.buffId = BUFFID_ITS_SHOWTIME_ATK_UP;
@@ -55,7 +55,7 @@ void ItsShowtime::onTurnStart(BattleContext& ctx)
         if(!character->isBuffActive(BUFFID_ITS_SHOWTIME_ATK_UP))
         {
             BuffEntry buff = {};
-            buff.sourceId = id;
+            buff.sourceId = character->id;
             buff.uniqueId = -1;
             buff.either = BUFF;
             buff.buffId = BUFFID_ITS_SHOWTIME_ATK_UP;
@@ -94,7 +94,7 @@ void ItsShowtime::onDebuffApplied(BattleContext& ctx, Enemy* enemy)
     else
     {
         BuffEntry buff = {};
-        buff.sourceId = id;
+        buff.sourceId = character->id;
         buff.uniqueId = -1;
         buff.either = BUFF;
         buff.buffId = BUFFID_ITS_SHOWTIME_DMG_ALL_UP;

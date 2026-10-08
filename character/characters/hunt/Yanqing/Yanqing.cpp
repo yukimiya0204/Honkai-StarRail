@@ -94,7 +94,7 @@ void Yanqing::applyUltCritDmgBuff()
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = UltCritDmgTrajctoryTable();
+    buff.value = mTable.Yanqing_UltCritDmgTrajectoryTable.Get();
     buff.duration = 1; 
     buff.ableCount = -1;
 
@@ -167,11 +167,9 @@ float Yanqing::applyGift(float currentDmg, Enemy& target, BattleContext& ctx)
 
 float Yanqing::applyGiftFollowUpAttack(float currentDmg, Enemy& target, BattleContext& ctx)
 {
-    Damage d;
     std::vector<Character*>& party = ctx.getParty();
     // 乱数生成の初期化
     float roll = RandomGen::getRandomFloat();
-    
     if(!(roll < mTable.Yanqing_GiftFixedRateTrajectoryTable.Get())) return currentDmg;
     int select = ctx.getEnemyIndex(&target);
     float dmg_total = 0.0f;
@@ -185,14 +183,7 @@ float Yanqing::applyGiftFollowUpAttack(float currentDmg, Enemy& target, BattleCo
     lightCone->onFirstFollowUpAttackLightCone(ctx, targetEnemies, select);
     lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     //キャラの処理
-    for(int i = 0; i < party.size(); ++i)
-    {
-        if(party[i]->isSamePath)
-        {
-            party[i]->onAttack(targetEnemies, ctx, select);
-            party[i]->onFollowUpAttack(targetEnemies, ctx, select);
-        }
-    }
+    onFirstFollowUpAttackCharacter(targetEnemies, ctx, select);
 
 
     if(!target.isTargetable())
@@ -206,53 +197,19 @@ float Yanqing::applyGiftFollowUpAttack(float currentDmg, Enemy& target, BattleCo
     else
     {
         for(int i = 0; i < FollowUpHitCount; ++i)
-        {      
-            switch(i)
-            {
-                case 0: {followTrajectory = mTable.Yanqing_GiftFollowUpTrajectoryTable.Get() * 0.70f;  printf("followTrajectory0%.3f\n", followTrajectory); break;}
-                case 1: {followTrajectory = mTable.Yanqing_GiftFollowUpTrajectoryTable.Get() * 0.30f;  printf("followTrajectory1%.3f\n", followTrajectory); break;}
-                default: break;
-            }
-
+        {    
             // 乱数生成の初期化
-            float roll = RandomGen::getRandomFloat();
-            isCrit = false;
-
-            if(roll < status.CritRate)
-            {
-                isCrit = true;    
-                if(isCritOnAttack == false) isCritOnAttack = true;
-            }
+            isCrit = isCritical();
             //ダメージ計算　変更
-            dmg = d.Damage_calc
-            (
-                d.BaseDmg_calc(status.RealAtk, followTrajectory, 0),
-                d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-                d.DamageCoefficient_calc(status.Ice_DMG_Boost, status.Follow_DMG_Boost),
-                d.WeakMultiplier(status.Weaken),
-                d.DamageCalc_defMultiplier(target.status.Level,
-                status.Level, target.status.Def, 0.0f, status.def_Ignore),
-                d.AttributeRes_calc(target.status.Ice_RES, status.Ice_RES_PEN),
-                d.DMGTaken_calc(status.Ice_DMG_Taken, status.Follow_DMG_Taken),
-                d.DMG_Mitigation_Multiplier(target.buffs),
-                d.BreakMulti_calc(target.status.Toughness),
-                &target.getStatus()
-            );
-
+            dmg = mDamageCalc.Damage(*this, target, FollowUp, i, isCrit, ctx);
             dmg_total += dmg;
-
-
+            // ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "followup_total" );
-
             lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
         }
 
         //靭性削り
-        if(!target.isToughnessBreak())
-        {
-            target.reduceToughness(ctx, 10.0f, ELEMENT_ICE, id);
-        }
-
+        reductionToughness(target, 10.0f, ELEMENT_ICE, ctx);
     }
 
     //遺物の処理
@@ -261,14 +218,7 @@ float Yanqing::applyGiftFollowUpAttack(float currentDmg, Enemy& target, BattleCo
     lightCone->onLastFollowUpAttackLightCone(ctx, targetEnemies, select);
     lightCone->onLastInspectEnemyLightCone(ctx, &target);
     //キャラの処理
-    for(int i = 0; i < party.size(); ++i)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttackEnd(targetEnemies, ctx, select);
-            party[i]->onFollowUpAttackEnd(targetEnemies, ctx, select);
-        }
-    }
+    onLastFollowUpAttackCharacter(targetEnemies, ctx, select);
     return dmg_total;
 }
 
@@ -315,50 +265,24 @@ void Yanqing::applyAdditional1(Enemy& target, BattleContext& ctx)
     bool isCrit = false;
     float dmg = 0.0f;
 
-    Damage d;
     if(!target.isTargetable())
     {
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "followup_total" );
-
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg), this, "additiona;_total", ctx);
+        target.takeDamage(static_cast<int>(dmg), this, "additional_total", ctx);
     }
     else
     {
         // 乱数生成の初期化
-        float roll = RandomGen::getRandomFloat();
-        isCrit = false;
-
-        if(roll < status.CritRate)
-        {
-            isCrit = true;    
-            if(isCritOnAttack == false) isCritOnAttack = true;
-        }
+        isCrit = isCritical();
         //ダメージ計算
-        dmg = d.Damage_calc
-        (
-            d.BaseDmg_calc(status.RealAtk, additional1Rate, 0),
-            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-            d.DamageCoefficient_calc(status.Ice_DMG_Boost, status.Additional_DMG_Boost),
-            d.WeakMultiplier(status.Weaken),
-            d.DamageCalc_defMultiplier(target.status.Level,
-            status.Level, target.status.Def, 0.0f, status.def_Ignore),
-            d.AttributeRes_calc(target.status.Ice_RES, status.Ice_RES_PEN),
-            d.DMGTaken_calc(status.Ice_DMG_Taken, status.Additional_DMG_Taken),
-            d.DMG_Mitigation_Multiplier(target.buffs),
-            d.BreakMulti_calc(target.status.Toughness),
-            &target.getStatus()
-        );
-        
-
-
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "followup_total" );
+        dmg = mDamageCalc.Damage(*this, target, Additional, -1, isCrit, ctx);
+        //ログに記録
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "additional_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg), this, "additional_total", ctx);
-    
     }
-
 }
 
 void Yanqing::applyAdditional2()
@@ -410,7 +334,6 @@ Yanqing::~Yanqing()
 
 void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
-    Damage d;
     printf("[%s] 通常攻撃\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
@@ -426,25 +349,15 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     lightCone->onFirstBasicLightCone(ctx, targetEnemies, select);
     lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     //キャラの処理
-
-    for(int i = 0; i < party.size(); ++i)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttack(targetEnemies, ctx, select);
-            party[i]->onBasicAttackStart(targetEnemies, ctx, select);
-        }
-    }
+    onFirstBasicCharacter(targetEnemies, ctx, select);
 
     //EPの追加
     gainEP(20.0f);
-
 
     if(!target.isTargetable())
     {
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
-
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
     }
@@ -452,49 +365,17 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     {
         for(int i = 0; i < BasicAttackHitCount; i++)
         {
-            switch(i)
-            {
-                case 0: {basicTrajectry = mTable.Yanqing_BasicTrajectoryTable.Get() * 0.50f;  printf("basicTrajectry0%.3f\n", basicTrajectry); break;}
-                case 1: {basicTrajectry = mTable.Yanqing_BasicTrajectoryTable.Get() * 0.25f;  printf("basicTrajectry1%.3f\n", basicTrajectry); break;}
-                case 2: {basicTrajectry = mTable.Yanqing_BasicTrajectoryTable.Get() * 0.25f;  printf("basicTrajectry2%.3f\n", basicTrajectry); break;}
-                default: break;
-            }
             // 乱数生成の初期化
-            float roll = RandomGen::getRandomFloat();
-            isCrit = false;
-
-            if(roll < status.CritRate)
-            {
-                isCrit = true;    
-                if(isCritOnAttack == false) isCritOnAttack = true;
-            }
+            isCrit = isCritical();
             //ダメージ計算　変更
-            dmg = d.Damage_calc
-            (
-                d.BaseDmg_calc(status.RealAtk, basicTrajectry, 0),
-                d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-                d.DamageCoefficient_calc(status.Ice_DMG_Boost, status.Basic_DMG_Boost),
-                d.WeakMultiplier(status.Weaken),
-                d.DamageCalc_defMultiplier(target.status.Level,
-                status.Level, target.status.Def, 0.0f, status.def_Ignore),
-                d.AttributeRes_calc(target.status.Ice_RES, status.Ice_RES_PEN),
-                d.DMGTaken_calc(status.Ice_DMG_Taken, status.Basic_DMG_Taken),
-                d.DMG_Mitigation_Multiplier(target.buffs),
-                d.BreakMulti_calc(target.status.Toughness),
-                &target.getStatus()
-            );
-
+            dmg = mDamageCalc.Damage(*this, target, Basic, i, isCrit, ctx);
             dmg_total += dmg;
 
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
-            
             lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
         }
         //靭性削り 
-        if(!target.isToughnessBreak())
-        {
-            target.reduceToughness(ctx, 10.0f, ELEMENT_ICE, id);
-        }
+        reductionToughness(target, 10.0f, ELEMENT_ICE, ctx);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
 
@@ -510,15 +391,7 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     lightCone->onLastBasicLightCone(ctx, targetEnemies, select);
     lightCone->onLastInspectEnemyLightCone(ctx, &target);
     //キャラの処理
-
-    for(int i = 0; i < party.size(); ++i)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttackEnd(targetEnemies, ctx, select);
-            party[i]->onBasicAttackEnd(targetEnemies, ctx, select);
-        }
-    }
+    onLastBasicCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
@@ -534,7 +407,6 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
 void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
 {
-    Damage d;
     printf("[%s] 戦闘スキル\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
@@ -550,77 +422,32 @@ void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
     lightCone->onFirstSkillLightCone(ctx, targetEnemies, select);
     lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     //キャラの処理
-    for(int i = 0; i < party.size(); ++i)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttack(targetEnemies, ctx, select);
-            party[i]->onSkillStart(targetEnemies, ctx, select);
-        }
-    }
-
+    onFirstSkillCharacter(targetEnemies, ctx, select);
     //EPの追加　変更
     gainEP(30.0f);
 
-    
-
-    
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
-
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "skill_total" );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
     }
     else
     {
         for(int i = 0; i < BasicAttackHitCount; i++) 
         {
-            switch(i)
-            {
-                case 0: {skillTrajectry = mTable.Yanqing_BasicTrajectoryTable.Get() * 0.25f;  printf("skillTrajectry0%.3f\n", skillTrajectry); break;}
-                case 1: {skillTrajectry = mTable.Yanqing_BasicTrajectoryTable.Get() * 0.25f;  printf("skillTrajectry1%.3f\n", skillTrajectry); break;}
-                case 2: {skillTrajectry = mTable.Yanqing_BasicTrajectoryTable.Get() * 0.25f;  printf("skillTrajectry2%.3f\n", skillTrajectry); break;}
-                case 3: {skillTrajectry = mTable.Yanqing_BasicTrajectoryTable.Get() * 0.25f;  printf("skillTrajectry3%.3f\n", skillTrajectry); break;}
-                default: break;
-            }
             // 乱数生成の初期化
-            float roll = RandomGen::getRandomFloat();
-            isCrit = false;
-
-            if(roll < status.CritRate)
-            {
-                isCrit = true;    
-                if(isCritOnAttack == false) isCritOnAttack = true;
-            }
+            isCrit = isCritical();
             //ダメージ計算 変更
-            dmg = d.Damage_calc
-            (
-                d.BaseDmg_calc(status.RealAtk, skillTrajectry, 0),
-                d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-                d.DamageCoefficient_calc(status.Ice_DMG_Boost, status.Skill_DMG_Boost),
-                d.WeakMultiplier(status.Weaken),
-                d.DamageCalc_defMultiplier(target.status.Level,
-                status.Level, target.status.Def, 0.0f, status.def_Ignore),
-                d.AttributeRes_calc(target.status.Ice_RES, status.Ice_RES_PEN),
-                d.DMGTaken_calc(status.Ice_DMG_Taken, status.Basic_DMG_Taken),
-                d.DMG_Mitigation_Multiplier(target.buffs),
-                d.BreakMulti_calc(target.status.Toughness),
-                &target.getStatus()
-            );
-
+            dmg = mDamageCalc.Damage(*this, target, Skill, i, isCrit, ctx);
             dmg_total += dmg;
-
-            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
-            
+            //ログに記録
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
             lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
         }
         //靭性削り
-        if(!target.isToughnessBreak())
-        {
-            target.reduceToughness(ctx, 20.0f, ELEMENT_ICE, id); //変更
-        }
+        reductionToughness(target, 20.0f, ELEMENT_ICE, ctx); 
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
 
@@ -636,14 +463,7 @@ void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
     lightCone->onLastSkillLightCone(ctx, targetEnemies, select);
     lightCone->onLastInspectEnemyLightCone(ctx, &target);
     //キャラの処理
-    for(int i = 0; i < party.size(); ++i)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttackEnd(targetEnemies, ctx, select);
-            party[i]->onSkillEnd(targetEnemies, ctx, select);
-        }
-    }
+    onLastSkillCharacter(targetEnemies, ctx, select);
     applyGiftBuffBySkill();
     applyAdditional2();
     
@@ -666,7 +486,6 @@ void Yanqing::useSkillToCharacter(Character& target, BattleContext& ctx, int sel
 
 void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
 {
-    Damage d;
     printf("[%s] 奥義：\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     float dmg_total = 0.0f;
@@ -675,19 +494,13 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
     bool isCrit = false;
     isCritOnAttack = false;
     targetEnemies.push_back(&target);
+
     //遺物の処理
     //光円錐の処理
     lightCone->onFirstUltimateLightCone(ctx, targetEnemies, select);
     lightCone->onFirstInspectEnemyLightCone(ctx, &target);
     //キャラの処理
-    for(int i = 0; i < party.size(); ++i)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttack(targetEnemies, ctx, select);
-            party[i]->onUltimateStart(targetEnemies, ctx, select);
-        }
-    }
+    onFirstUltimateCharacter(targetEnemies, ctx, select);
     applyUltCritRateBuff();
     applyUltCritDmgBuff(); //isBuffActiveの中身を記述
     //EPの消費と追加
@@ -704,40 +517,14 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
     }
     else
     {
-
         //乱数生成の初期化
-        float roll = RandomGen::getRandomFloat();
-        isCrit = false;
-
-        if(roll < status.CritRate)
-        {
-            isCrit = true;    
-            if(isCritOnAttack == false) isCritOnAttack = true;
-        }
-
+        isCrit = isCritical();
         //ダメージ計算 変更
-        dmg = d.Damage_calc
-        (
-            d.BaseDmg_calc(status.RealAtk, mTable.Yanqing_UltTrajectoryTable.Get(), d.BaseDmg_Additive_calc(this, ctx, &target, "ult")),
-            d.DamageCalc_critMultiplier(isCrit, status.CritDmg),
-            d.DamageCoefficient_calc(status.Fire_DMG_Boost, status.Ult_DMG_Boost),
-            d.WeakMultiplier(status.Weaken),
-            d.DamageCalc_defMultiplier(target.status.Level,
-            status.Level,  target.status.Def, 0.0f, status.def_Ignore),
-            d.AttributeRes_calc(target.status.Fire_RES, status.Fire_RES_PEN),
-            d.DMGTaken_calc(status.Fire_DMG_Taken, status.Ult_DMG_Taken),
-            d.DMG_Mitigation_Multiplier(buffs),
-            d.BreakMulti_calc(target.status.Toughness),
-            &target.getStatus()
-        );
-
+        dmg = mDamageCalc.Damage(*this, target, Ultimate, -1, isCrit, ctx);
         dmg_total += dmg;
         
         //靭性削り
-        if(!target.isToughnessBreak())
-        {
-            target.reduceToughness(ctx, 30.0f, ELEMENT_ICE, id);
-        }
+        reductionToughness(target, 30.0f, ELEMENT_ICE, ctx);
 
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "ult_total" );
@@ -752,15 +539,8 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
     lightCone->onLastUltimateLightCone(ctx, targetEnemies, select);
     lightCone->onLastInspectEnemyLightCone(ctx, &target);
     //キャラの処理
+    onLastUltimateCharacter(targetEnemies, ctx, select);
 
-    for(int i = 0; i < party.size(); ++i)
-    {
-        if(party[i] != this)
-        {
-            party[i]->onAttackEnd(targetEnemies, ctx, select);
-            party[i]->onUltimateEnd(targetEnemies, ctx, select);
-        }
-    }
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
@@ -937,27 +717,27 @@ void Yanqing::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
 {
 }
 
-void Yanqing::onHealStart(Character& target, BattleContext& ctx)
+void Yanqing::onHealStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Yanqing::onHealEnd(Character& target, BattleContext& ctx)
+void Yanqing::onHealEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Yanqing::onHealedStart(Character& target, BattleContext& ctx)
+void Yanqing::onHealedStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Yanqing::onHealedEnd(Character& target, BattleContext& ctx)
+void Yanqing::onHealedEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Yanqing::onOutSiderHealStart(Character& target, BattleContext& ctx)
+void Yanqing::onOutSiderHealStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Yanqing::onOutSiderHealEnd(Character& target, BattleContext& ctx)
+void Yanqing::onOutSiderHealEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
@@ -970,7 +750,5 @@ void Yanqing::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Yanqing::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
-{
-}
+
 

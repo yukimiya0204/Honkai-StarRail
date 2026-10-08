@@ -21,7 +21,7 @@ void PlanetaryRendezvous::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_PLANETARY_RENDEZVOUS_DMG_UP_EXPLAIN;
@@ -43,7 +43,7 @@ void PlanetaryRendezvous::onAttackEnd(BattleContext& ctx, std::vector<Enemy*>& t
     isActivated = true;
         
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_PLANETARY_RENDEZVOUS_DMG_UP;

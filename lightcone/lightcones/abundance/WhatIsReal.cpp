@@ -35,7 +35,7 @@ void WhatIsReal::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry breakEffectBuff;
-    breakEffectBuff.sourceId = id;
+    breakEffectBuff.sourceId = character->id;
     breakEffectBuff.uniqueId = -1;
     breakEffectBuff.either = BUFF;
     breakEffectBuff.buffId = BUFFID_WHAT_IS_REAL_BREAK_EFFECT_UP;
@@ -52,7 +52,7 @@ void WhatIsReal::onEquip(BattleContext& ctx)
     character->addBuff(breakEffectBuff);
 
     BuffEntry healValueBuff;
-    healValueBuff.sourceId = id;
+    healValueBuff.sourceId = character->id;
     healValueBuff.uniqueId = -1;
     healValueBuff.either = BUFF;
     healValueBuff.buffId = BUFFID_WHAT_IS_REAL_HEAL;

@@ -90,7 +90,7 @@ void Character::reductionToughness(Enemy& enemy, float amount, Element element, 
 }
 
 
-void Character::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
+void Character::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
 {
 
     if(status.Shield > 0)
@@ -704,7 +704,7 @@ void Character::removeBuffByBuffId(BuffId buffid){
     printf("[Character::removeBuffByBuffId] endSize=%zu\n", buffs.size());
 }
 
-void Character::removeBuffByEnemySourceId(Unit_ID id, Unit_ID enemy_id)
+void Character::removeBuffByEnemySourceId(CharacterID id, Unit_ID enemy_id)
 {
     std::vector<BuffEntry*> buffsToRemove;
     // 同じsourceIdかつenemy_idのバフだけ効果を除去
@@ -1621,4 +1621,3 @@ void Character::onLastFollowUpAttackCharacter(std::vector<Enemy*>& targetEnemies
         }
     }
 }
-

@@ -38,7 +38,7 @@ void PerfectTiming::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry effectResBuff;
-    effectResBuff.sourceId = this->id;
+    effectResBuff.sourceId = character->id;
     effectResBuff.uniqueId = -1; 
     effectResBuff.either = BUFF;
     effectResBuff.buffId = BUFFID_PERFECT_TIMING_EFFECT_RES_UP;
@@ -57,7 +57,7 @@ void PerfectTiming::onEquip(BattleContext& ctx)
     character->addBuff(effectResBuff);
 
     BuffEntry healingBoostBuff;
-    healingBoostBuff.sourceId = this->id;
+    healingBoostBuff.sourceId = character->id;
     healingBoostBuff.uniqueId = -1; 
     healingBoostBuff.either = BUFF;
     healingBoostBuff.buffId = BUFFID_PERFECT_TIMING_HEALING_BOOST_UP;

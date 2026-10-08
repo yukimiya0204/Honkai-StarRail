@@ -13,7 +13,9 @@ private:
 	float Basic_DamageCalc(Character& c, Enemy& e,
 		int HitCount,
 		bool isCrit, BattleContext& ctx) override;
-	float Additional_DamageCalc(Character& c, Enemy& e,
+	float Additional1_DamageCalc(Character& c, Enemy& e,
 		int HitCount,
 		bool isCrit, BattleContext& ctx) override;
+
+	float Basic_HitCount(int hitCount);
 };

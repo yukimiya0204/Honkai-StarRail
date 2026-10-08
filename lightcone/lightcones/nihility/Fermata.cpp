@@ -34,7 +34,7 @@ void Fermata::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry breakEffectBuff = {};
-    breakEffectBuff.sourceId = id;
+    breakEffectBuff.sourceId = character->id;
     breakEffectBuff.uniqueId = -1;
     breakEffectBuff.either = BUFF;
     breakEffectBuff.buffId = BUFFID_FERMATA_BREAK_EFFECT_UP;

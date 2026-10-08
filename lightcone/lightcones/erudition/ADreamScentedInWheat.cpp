@@ -28,7 +28,7 @@ void ADreamScentedInWheat::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry critBuff = {};
-    critBuff.sourceId = id;
+    critBuff.sourceId = character->id;
     critBuff.uniqueId = -1;
     critBuff.either = BUFF;
     critBuff.buffId = BUFFID_A_DREAM_SCENTED_IN_WHEAT_CRIT_RATE_UP;
@@ -42,7 +42,7 @@ void ADreamScentedInWheat::onEquip(BattleContext& ctx)
     character->addBuff(critBuff);
 
     BuffEntry followDmgBuff = {};
-    followDmgBuff.sourceId = id;
+    followDmgBuff.sourceId = character->id;
     followDmgBuff.uniqueId = -1;
     followDmgBuff.either = BUFF;
     followDmgBuff.buffId = BUFFID_A_DREAM_SCENTED_IN_WHEAT_FOLLOW_DMG_UP;
@@ -56,7 +56,7 @@ void ADreamScentedInWheat::onEquip(BattleContext& ctx)
     character->addBuff(followDmgBuff);
 
     BuffEntry ultDmgBuff = {};
-    ultDmgBuff.sourceId = id;
+    ultDmgBuff.sourceId = character->id;
     ultDmgBuff.uniqueId = -1;
     ultDmgBuff.either = BUFF;
     ultDmgBuff.buffId = BUFFID_A_DREAM_SCENTED_IN_WHEAT_ULT_DMG_UP;

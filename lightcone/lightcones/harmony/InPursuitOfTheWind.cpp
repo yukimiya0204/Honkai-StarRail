@@ -19,8 +19,9 @@ float InPursuitOfTheWind::getBreakEffectBoost() const
 
 void InPursuitOfTheWind::onBattleStart(BattleContext& ctx)
 {
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_IN_PURSUIT_OF_THE_WIND_BREAK_EFFECT_UP;

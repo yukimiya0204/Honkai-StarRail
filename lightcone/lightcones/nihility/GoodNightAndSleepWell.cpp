@@ -27,7 +27,7 @@ void GoodNightAndSleepWell::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_GOOD_NIGHT_AND_SLEEP_WELL_DMG_UP_EXPLAIN;

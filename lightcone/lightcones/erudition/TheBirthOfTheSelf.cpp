@@ -26,7 +26,7 @@ void TheBirthOfTheSelf::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_THE_BIRTH_OF_THE_SELF_FOLLOW_DMG_UP;

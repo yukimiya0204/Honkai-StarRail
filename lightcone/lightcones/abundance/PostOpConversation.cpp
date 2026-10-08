@@ -26,7 +26,7 @@ void PostOpConversation::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
-    buff.sourceId = this->id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_POST_OP_CONVERSATION_ENERGY_REGEN_UP;

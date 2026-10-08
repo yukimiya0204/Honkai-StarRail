@@ -30,7 +30,7 @@ void NowhereToRun::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_NOWHERE_TO_RUN_ATK_UP;
@@ -47,7 +47,7 @@ void NowhereToRun::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 
     BuffEntry healBuff;
-    healBuff.sourceId = id;
+    healBuff.sourceId = character->id;
     healBuff.uniqueId = -1;
     healBuff.either = BUFF;
     healBuff.buffId = BUFFID_NOWHERE_TO_RUN_HEAL_UP;

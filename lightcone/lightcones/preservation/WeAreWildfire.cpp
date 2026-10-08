@@ -29,7 +29,7 @@ void WeAreWildfire::onBattleStart(BattleContext& ctx)
     Character* character = ctx.getCharacterByLightCone(*this);
     for(Character* ally : ctx.getParty()) {
         BuffEntry burnDebuff = {};
-        burnDebuff.sourceId = id;
+        burnDebuff.sourceId = character->id;
         burnDebuff.uniqueId = -1;
         burnDebuff.either = DEBUFF;
         burnDebuff.buffId = BUFFID_WE_ARE_WILDFIRE_MIGRATION_UP;
@@ -45,7 +45,7 @@ void WeAreWildfire::onBattleStart(BattleContext& ctx)
     }
 
     BuffEntry healBuff = {};
-    healBuff.sourceId = id;
+    healBuff.sourceId = character->id;
     healBuff.uniqueId = -1;
     healBuff.either = BUFF;
     healBuff.buffId = BUFFID_WE_ARE_WILDFIRE_HEAL_UP_EXPLAIN;

@@ -29,7 +29,7 @@ void WeWillMeetAgain::onEquip(BattleContext& ctx)
     Character* character = ctx.getCharacterByLightCone(*this);
   
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_WE_WILL_MEET_AGAIN_ADDITIONAL_DMG_EXPLAIN;

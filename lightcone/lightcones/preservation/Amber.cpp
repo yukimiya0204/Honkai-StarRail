@@ -22,7 +22,7 @@ void Amber::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
-    buff.sourceId = this->id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1; 
     buff.either = BUFF;
     buff.buffId = BUFFID_AMBER_DEF_UP;
@@ -43,8 +43,8 @@ void Amber::onEquip(BattleContext& ctx)
 void Amber::updateLowHpBoost(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
-    auto it = std::find_if(character->buffs.begin(), character->buffs.end(), [this](const BuffEntry& buff) {
-        return buff.sourceId == this->id && buff.buffId == BUFFID_AMBER_LOW_HP_DEF_UP;
+    auto it = std::find_if(character->buffs.begin(), character->buffs.end(), [character](const BuffEntry& buff) {
+        return buff.sourceId == character->id && buff.buffId == BUFFID_AMBER_LOW_HP_DEF_UP;
     });
 
     const bool lowHp = character->status.CurrentHp * 2 < character->status.MaxHp;
@@ -55,7 +55,7 @@ void Amber::updateLowHpBoost(BattleContext& ctx)
         if (it == character->buffs.end()) 
         {
             BuffEntry buff;
-            buff.sourceId = this->id;
+            buff.sourceId = character->id;
             buff.uniqueId = -1; 
             buff.either = BUFF;
             buff.buffId = BUFFID_AMBER_LOW_HP_DEF_UP;

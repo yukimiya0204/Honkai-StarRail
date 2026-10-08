@@ -28,7 +28,7 @@ void ATrailOfBygoneBlood::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry critBuff = {};
-    critBuff.sourceId = id;
+    critBuff.sourceId = character->id;
     critBuff.uniqueId = -1;
     critBuff.either = BUFF;
     critBuff.buffId = BUFFID_A_TRAIL_OF_BYGONE_BLOOD_CRIT_RATE_UP;

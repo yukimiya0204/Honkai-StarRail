@@ -27,7 +27,7 @@ void HeyOverHere::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
-    buff.sourceId = this->id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1; 
     buff.either = BUFF;
     buff.buffId = BUFFID_HEY_OVER_HERE_HP_RATE_UP;
@@ -49,7 +49,7 @@ void HeyOverHere::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>& targetE
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
-    buff.sourceId = this->id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1; 
     buff.either = BUFF;
     buff.buffId = BUFFID_HEY_OVER_HERE_HEALING_BOOST;

@@ -942,27 +942,27 @@ void Blade::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
 {
 }
 
-void Blade::onHealStart(Character& target, BattleContext& ctx)
+void Blade::onHealStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Blade::onHealEnd(Character& target, BattleContext& ctx)
+void Blade::onHealEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Blade::onHealedStart(Character& target, BattleContext& ctx)
+void Blade::onHealedStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Blade::onHealedEnd(Character& target, BattleContext& ctx)
+void Blade::onHealedEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Blade::onOutSiderHealStart(Character& target, BattleContext& ctx)
+void Blade::onOutSiderHealStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Blade::onOutSiderHealEnd(Character& target, BattleContext& ctx)
+void Blade::onOutSiderHealEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
@@ -981,7 +981,7 @@ void Blade::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Blade::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
+void Blade::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
 {
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     //遺物の処理
@@ -1012,6 +1012,5 @@ void Blade::onHellscapeBasicAttack(Enemy& target, BattleContext& ctx, int select
 {
     useEnhancedBasicAttack(target, ctx, select);
 }
-
 
 

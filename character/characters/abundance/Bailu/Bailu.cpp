@@ -231,14 +231,14 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
     //光円錐の処理
     lightCone->onFirstSkillHealLightCone(ctx, targetCharacters, select);
     //キャラの処理
-    onHealStart(target, ctx);
-    target.onHealedStart(*this, ctx);
+    onHealStart(targetCharacters, ctx, select);
+    target.onHealedStart(*this, targetCharacters, ctx, select);
     for(int i = 0; i < party.size(); i++)
     {
         if(party[i] != this && party[i] != &target)
         {
             party[i]->onSkillToCharacterStart(targetCharacters, ctx, select);
-            party[i]->onOutSiderHealStart(target, ctx);
+            party[i]->onOutSiderHealStart(*this, targetCharacters, ctx, select);
         }
     }
     //EPの追加
@@ -266,15 +266,17 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
         healAmount *= 1.0f - SkillHealMultiplier;
         printf("[%s]回復量: %f\n", status.name.c_str(), healAmount);
         int idx = RandomGen::getRandomInt(0, party.size() - 1);
+        std::vector<Character*> healedTargets;
+        healedTargets.push_back(party[idx]);
         party[idx]->heal(healAmount);
 
         //キャラの処理
-        party[idx]->onHealedStart(*this, ctx);
+        party[idx]->onHealedStart(*this, healedTargets, ctx, select);
         for(int i = 0; i < party.size(); i++)
         {
             if(party[i] != this && party[i] != party[idx])
             {
-                party[i]->onOutSiderHealStart(*party[idx], ctx);
+                party[i]->onOutSiderHealStart(*this, healedTargets, ctx, select);
             }
         }
 
@@ -288,13 +290,13 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
         //遺物の処理
         //光円錐の処理
         //キャラの処理
-        party[idx]->onHealedEnd(*this, ctx);
+        party[idx]->onHealedEnd(*this, healedTargets, ctx, select);
         for(int i = 0; i < party.size(); i++)
         {
             if(party[i] != this && party[i] != party[idx])
             {
                 party[i]->onSkillToCharacterEnd(targetCharacters, ctx, select);
-                party[i]->onOutSiderHealEnd(*party[idx], ctx);
+                party[i]->onOutSiderHealEnd(*this, healedTargets, ctx, select);
             }
         }
     }
@@ -351,13 +353,13 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
     for(auto& member : party)
     {
         //キャラの処理
-        onHealStart(*member, ctx);
-        member->onHealedStart(*this, ctx);
+        onHealStart(targetCharacters, ctx, select);
+        member->onHealedStart(*this, targetCharacters, ctx, select);
         for(auto& other : party)
         {
             if(other != this && other != member)
             {
-                other->onOutSiderHealStart(*member, ctx);
+                other->onOutSiderHealStart(*this, targetCharacters, ctx, select);
             }
         }
         
@@ -367,13 +369,13 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(member), false, static_cast<int>(healAmount), "CtoC", "heal" );
         //遺物の処理
         //キャラの処理
-        onHealEnd(*member, ctx);
-        member->onHealedEnd(*this, ctx);
+        onHealEnd(targetCharacters, ctx, select);
+        member->onHealedEnd(*this, targetCharacters, ctx, select);
         for(auto& other : party)
         {
             if(other != this && other != member)
             {
-                other->onOutSiderHealEnd(*member, ctx);
+                other->onOutSiderHealEnd(*this, targetCharacters, ctx, select);
             }
         }
         applyUltBuff(*member, ctx);
@@ -545,27 +547,27 @@ void Bailu::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
 {
 }
 
-void Bailu::onHealStart(Character& target, BattleContext& ctx)
+void Bailu::onHealStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Bailu::onHealEnd(Character& target, BattleContext& ctx)
+void Bailu::onHealEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Bailu::onHealedStart(Character& target, BattleContext& ctx)
+void Bailu::onHealedStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Bailu::onHealedEnd(Character& target, BattleContext& ctx)
+void Bailu::onHealedEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Bailu::onOutSiderHealStart(Character& target, BattleContext& ctx)
+void Bailu::onOutSiderHealStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Bailu::onOutSiderHealEnd(Character& target, BattleContext& ctx)
+void Bailu::onOutSiderHealEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
 }
 
@@ -577,7 +579,7 @@ void Bailu::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Bailu::takeDamage(int dmg, Unit_ID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
+void Bailu::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
 {
     if(dmg < 0) dmg = 0;
 
@@ -624,7 +626,6 @@ float Bailu::healAmountByUltBuff(float maxHp) const
     printf("healAmountByUltBuff: %f\n", result);
     return result;
 }
-
 
 
 

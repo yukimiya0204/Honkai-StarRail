@@ -87,7 +87,7 @@ public:
     BuffEntry& getBuff(BuffId buffid);
     BuffEntry* searchBuff(BuffId buffid, Enemy* target);
     void removeBuffByBuffId(BuffId buffid);
-    void removeBuffByEnemySourceId(Unit_ID id, Unit_ID enemy_id);
+    void removeBuffByEnemySourceId(CharacterID id, Unit_ID enemy_id);
     //バフ・デバフの中身書き換え
     void extendBuffDuration(BuffId buffid, int duration);
     //アグロ値の取得
@@ -172,7 +172,7 @@ public:
     virtual void onTakeDamaged(Enemy& target, BattleContext& ctx, int select) = 0;
     //敵のtakeDamageの中に記述する処理
     virtual void onEnemyKilled(Enemy& target, BattleContext& ctx, int select) = 0;
-    virtual void takeDamage(int dmg, EnemyID id, Unit_ID enemy_id, BattleContext& ctx, Element element) {};
+    virtual void takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element);
 
     //上記の仮想関数をまとめる
     //１番最初のキャラクターの処理　主に敵全体を引数に持つ

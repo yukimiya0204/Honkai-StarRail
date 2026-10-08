@@ -21,8 +21,9 @@ void DreamvilleAdventure::grantMatchingAbilityBoost(BattleContext& ctx, BuffId b
 {
     std::vector<Character*>& party = ctx.getParty();
 
+    Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = buffId;

@@ -23,7 +23,7 @@ void LandausChoice::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry migrationBuff = {};
-    migrationBuff.sourceId = id;
+    migrationBuff.sourceId = character->id;
     migrationBuff.uniqueId = -1;
     migrationBuff.either = BUFF;
     migrationBuff.buffId = BUFFID_LANDAUS_CHOICE_MIGRATION_UP;

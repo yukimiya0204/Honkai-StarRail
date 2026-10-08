@@ -28,7 +28,7 @@ void SeeYouAtTheEnd::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry critBuff = {};
-    critBuff.sourceId = id;
+    critBuff.sourceId = character->id;
     critBuff.uniqueId = -1;
     critBuff.either = BUFF;
     critBuff.buffId = BUFFID_SEE_YOU_AT_THE_END_CRIT_DMG_UP;

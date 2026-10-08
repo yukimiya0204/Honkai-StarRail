@@ -39,7 +39,7 @@ void TheDayTheCosmosFell::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_THE_DAY_THE_COSMOS_FELL_ATK_UP;
@@ -63,7 +63,7 @@ void TheDayTheCosmosFell::onWarmerAttackEnd(BattleContext& ctx , std::vector<Ene
     if (matchingWeaknessCount < 2) return;
 
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_THE_DAY_THE_COSMOS_FELL_CRIT_DMG_UP;

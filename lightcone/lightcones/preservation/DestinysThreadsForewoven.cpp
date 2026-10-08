@@ -36,7 +36,7 @@ void DestinysThreadsForewoven::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_DESTINYS_THREADS_FOREWOVEN_EFFECT_RES_UP;
@@ -57,7 +57,7 @@ void DestinysThreadsForewoven::onBattleStart(BattleContext& ctx )
     int stack = character->status.RealDef / threshold;
 
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_DESTINYS_THREADS_FOREWOVEN_DMG_ALL_UP;

@@ -28,7 +28,7 @@ void IndeliblePromise::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_INDELIBLE_PROMISE_BREAK_EFFECT_UP;
@@ -49,7 +49,7 @@ void IndeliblePromise::onWarmerUltimate(BattleContext& ctx , std::vector<Enemy*>
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_INDELIBLE_PROMISE_CRIT_RATE_UP;

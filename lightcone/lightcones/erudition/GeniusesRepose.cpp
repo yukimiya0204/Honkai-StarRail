@@ -28,7 +28,7 @@ void GeniusesRepose::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_GENIUSES_REPOSE_ATK_UP;
@@ -46,7 +46,7 @@ void GeniusesRepose::onWarmerKill(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_GENIUSES_REPOSE_CRIT_DMG_UP;

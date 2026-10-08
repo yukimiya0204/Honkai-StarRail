@@ -28,7 +28,7 @@ void WarmthShortensColdNights::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry hpRateBuff;
-    hpRateBuff.sourceId = id;
+    hpRateBuff.sourceId = character->id;
     hpRateBuff.uniqueId = -1;
     hpRateBuff.either = BUFF;
     hpRateBuff.buffId = BUFFID_WARMTH_SHORTENS_COLD_NIGHTS_HP_UP;
@@ -45,7 +45,7 @@ void WarmthShortensColdNights::onEquip(BattleContext& ctx)
     character->addBuff(hpRateBuff);
 
     BuffEntry healRateBuff;
-    healRateBuff.sourceId = id;
+    healRateBuff.sourceId = character->id;
     healRateBuff.uniqueId = -1;
     healRateBuff.either = BUFF;
     healRateBuff.buffId = BUFFID_WARMTH_SHORTENS_COLD_NIGHTS_HEALING_BOOST;

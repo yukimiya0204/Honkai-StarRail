@@ -30,7 +30,7 @@ void FinalVictor::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_FINAL_VICTOR_ATK_UP;
@@ -51,7 +51,7 @@ void FinalVictor::onWarmerCriticalHit(BattleContext& ctx, Enemy* enemy)
     {
         isCritOnAttack = true;
         BuffEntry buff = {};
-        buff.sourceId = id;
+        buff.sourceId = character->id;
         buff.uniqueId = -1;
         buff.either = BUFF;
         buff.buffId = BUFFID_FINAL_VICTOR_CRIT_DMG_UP;

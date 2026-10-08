@@ -32,7 +32,7 @@ void FlamesAfar::onEquip(BattleContext& ctx)
     Character* character = ctx.getCharacterByLightCone(*this);
     currentHp = character->status.CurrentHp;
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_FLAMES_AFAR_DMG_UP_BY_HP_LOSS;
@@ -60,7 +60,7 @@ void FlamesAfar::onWarmerHit(BattleContext& ctx , Enemy*)
     character->heal(static_cast<int>(character->status.MaxHp * healRate));
 
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_FLAMES_AFAR_DMG_UP;

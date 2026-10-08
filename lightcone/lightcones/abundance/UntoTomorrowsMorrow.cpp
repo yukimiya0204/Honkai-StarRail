@@ -27,7 +27,7 @@ void UntoTomorrowsMorrow::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_UNTO_TOMORROWS_MORROW_HEALING_RATE_UP;
@@ -47,7 +47,7 @@ void UntoTomorrowsMorrow::applyDmgBoost(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_UNTO_TOMORROWS_MORROW_DMG_ALL_UP;

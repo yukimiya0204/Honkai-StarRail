@@ -31,7 +31,7 @@ void BoundlessChoreo::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry critRateBuff = {};
-    critRateBuff.sourceId = id;
+    critRateBuff.sourceId = character->id;
     critRateBuff.uniqueId = -1;
     critRateBuff.either = BUFF;
     critRateBuff.buffId = BUFFID_BOUNDLESS_CHOREO_CRIT_RATE_UP;

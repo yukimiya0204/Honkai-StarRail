@@ -42,7 +42,7 @@ void PastAndFuture::onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>&)
     if (nextAlly == nullptr) return;
 
     BuffEntry buff = {};
-    buff.sourceId = id;
+    buff.sourceId = character->id;
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_PAST_AND_FUTURE_DMG_UP;

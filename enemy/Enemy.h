@@ -17,7 +17,7 @@ class Enemy{
 public:
     Enemy();
     virtual ~Enemy();
-    EnemyID id;
+    CharacterID id;
     Unit_ID enemy_id;
     std::string name;
     bool        isTurnSkip;
@@ -36,7 +36,7 @@ public:
     //======靭性======
     bool        isToughnessBreak() const;
     bool        isFirstToughnessBreak() const;
-    void        reduceToughness(BattleContext& ctx, float amount, Element attackElem, int id);
+    void        reduceToughness(BattleContext& ctx, float amount, Element attackElem, CharacterID id);
     void        resetToughness();
     void        resetFirstToughness();
 
@@ -112,4 +112,5 @@ protected:
     bool        firstToughnessBreak;
     bool        canBeTakenDamage;
     int         countId;
+
 };

@@ -30,7 +30,7 @@ void EyesOfThePrey::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry effectHitBuff = {};
-    effectHitBuff.sourceId = id;
+    effectHitBuff.sourceId = character->id;
     effectHitBuff.uniqueId = -1;
     effectHitBuff.either = BUFF;
     effectHitBuff.buffId = BUFFID_EYES_OF_THE_PREY_EFFECT_HIT_UP;

@@ -22,7 +22,7 @@ void SubscribeForMore::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry basicBuff = {};
-    basicBuff.sourceId = id;
+    basicBuff.sourceId = character->id;
     basicBuff.uniqueId = -1;
     basicBuff.either = BUFF;
     basicBuff.buffId = BUFFID_SUBSCRIBE_FOR_MORE_BASIC_DMG_UP;
@@ -47,7 +47,7 @@ void SubscribeForMore::onTurnStart(BattleContext& ctx)
     if(character->canUseUltimate() && !isActivated)
     {
         BuffEntry basicBuff = {};
-        basicBuff.sourceId = id;
+        basicBuff.sourceId = character->id;
         basicBuff.uniqueId = -1;
         basicBuff.either = BUFF;
         basicBuff.buffId = BUFFID_SUBSCRIBE_FOR_MORE_AND_MORE_BASIC_DMG_UP;
