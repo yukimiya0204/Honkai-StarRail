@@ -25,6 +25,7 @@ public:
     bool        isEliteEnemy;
     Status      status;
     Math      math;
+    DoTCalc dotCalc;
 
     std::vector<BuffEntry> buffs;
 
