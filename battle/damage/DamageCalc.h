@@ -22,7 +22,7 @@ public:
         AttackType type,
         int HitCount,
         bool isCrit,
-        BattleContext& ctx) {};
+        BattleContext& ctx) {return 0.0f;};
 
     float CalcToughnessBreak(const float baseToughness, 
         const float additiveToughness, const float toughnessReductionIncrease,
