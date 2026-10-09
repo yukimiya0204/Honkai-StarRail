@@ -1,7 +1,6 @@
 #include "SubscribeForMore.h"
 #include "..\..\..\battle\BattleContext.h"
 #include "..\..\..\character\Character.h"
-#include "..\..\..\battle\BattleContext.h"
 
 SubscribeForMore::SubscribeForMore(int rank)
 {

@@ -3,7 +3,7 @@
 JingliuDamageCalc::JingliuDamageCalc() {}
 JingliuDamageCalc::~JingliuDamageCalc() {}
 
-float JingliuDamageCalc::Damage(const Status&, const Status&, AttackType type, CharacterID, CharacterID, std::vector<BuffEntry>&, int, bool, BattleContext&)
+float JingliuDamageCalc::Damage(Character*, Enemy*, AttackType type, int, bool, BattleContext&)
 {
 	switch(type)
 	{

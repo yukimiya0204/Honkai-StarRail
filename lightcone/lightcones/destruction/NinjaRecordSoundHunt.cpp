@@ -1,7 +1,6 @@
 #include "NinjaRecordSoundHunt.h"
 #include "..\..\..\battle\BattleContext.h"
 #include "..\..\..\character\Character.h"
-#include "..\..\..\battle\BattleContext.h"
 
 NinjaRecordSoundHunt::NinjaRecordSoundHunt(int rank)
 {

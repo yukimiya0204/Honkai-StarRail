@@ -1,0 +1,19 @@
+#pragma once
+
+#include "../../../../DamageCalc.h"
+#include "../../../../../../common/tables/enemyStatusTables/Normal/furiaeArcher/FuriaeArcherTables.h"
+
+class FuriaeArcherDamageCalc : public DamageCalc {
+public:
+	FuriaeArcherDamageCalc();
+	~FuriaeArcherDamageCalc();
+
+	FuriaeArcherTables mTable;
+
+	float EnemyDamage(Character* c, Enemy* e, ActType type, int HitCount,
+		bool isCrit, BattleContext& ctx) override;
+private:
+    float WeepingArrow(Character* c, Enemy* e, 
+        int HitCount, 
+        bool isCrit, BattleContext& ctx);
+};

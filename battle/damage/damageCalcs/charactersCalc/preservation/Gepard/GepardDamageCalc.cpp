@@ -4,7 +4,7 @@ GepardDamageCalc::GepardDamageCalc() {}
 
 GepardDamageCalc::~GepardDamageCalc() {}
 
-float GepardDamageCalc::Damage(Character& c, Enemy& e, AttackType type, 
+float GepardDamageCalc::Damage(Character* c, Enemy* e, AttackType type, 
 	int HitCount, 
 	bool isCrit, BattleContext& ctx)
 {
@@ -18,65 +18,65 @@ float GepardDamageCalc::Damage(Character& c, Enemy& e, AttackType type,
 	}
 }
 
-float GepardDamageCalc::Basic_DamageCalc(Character& c, Enemy& e, 
+float GepardDamageCalc::Basic_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
 	bool isCrit, BattleContext& ctx)
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c.status.RealAtk, Basic_HitCount(HitCount), 0),
-                DamageCalc_critMultiplier(isCrit, c.status.CritDmg),
-                DamageCoefficient_calc(c.status.Ice_DMG_Boost, c.status.Basic_DMG_Boost),
-                WeakMultiplier(c.status.Weaken),
-                DamageCalc_defMultiplier(e.status.Level,
-                c.status.Level, e.status.Def, 0.0f, c.status.def_Ignore),
-                AttributeRes_calc(e.status.Ice_RES, c.status.Ice_RES_PEN),
-                DMGTaken_calc(c.status.Ice_DMG_Taken, c.status.Basic_DMG_Taken),
-                DMG_Mitigation_Multiplier(e.buffs),
-                BreakMulti_calc(e.status.Toughness),
-                &e.getStatus()
+                BaseDmg_calc(c->status.RealAtk, Basic_HitCount(HitCount), 0),
+                DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
+                DamageCoefficient_calc(c->status.Ice_DMG_Boost, c->status.Basic_DMG_Boost),
+                WeakMultiplier(c->status.Weaken),
+                DamageCalc_defMultiplier(e->status.Level,
+                c->status.Level, e->status.Def, 0.0f, c->status.def_Ignore),
+                AttributeRes_calc(e->status.Ice_RES, c->status.Ice_RES_PEN),
+                DMGTaken_calc(c->status.Ice_DMG_Taken, c->status.Basic_DMG_Taken),
+                DMG_Mitigation_Multiplier(e->buffs),
+                BreakMulti_calc(e->status.Toughness),
+                &e->getStatus()
             );
 	return dmg;
 }
 
-float GepardDamageCalc::Skill_DamageCalc(Character& c, Enemy& e, 
+float GepardDamageCalc::Skill_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
 	bool isCrit, BattleContext& ctx)
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c.status.RealAtk, Skill_HitCount(HitCount), 0),
-                DamageCalc_critMultiplier(isCrit, c.status.CritDmg),
-                DamageCoefficient_calc(c.status.Ice_DMG_Boost, c.status.Basic_DMG_Boost),
-                WeakMultiplier(c.status.Weaken),
-                DamageCalc_defMultiplier(e.status.Level,
-                c.status.Level, e.status.Def, 0.0f, c.status.def_Ignore),
-                AttributeRes_calc(e.status.Ice_RES, c.status.Ice_RES_PEN),
-                DMGTaken_calc(c.status.Ice_DMG_Taken, c.status.Basic_DMG_Taken),
-                DMG_Mitigation_Multiplier(e.buffs),
-                BreakMulti_calc(e.status.Toughness),
-                &e.getStatus()
+                BaseDmg_calc(c->status.RealAtk, Skill_HitCount(HitCount), 0),
+                DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
+                DamageCoefficient_calc(c->status.Ice_DMG_Boost, c->status.Basic_DMG_Boost),
+                WeakMultiplier(c->status.Weaken),
+                DamageCalc_defMultiplier(e->status.Level,
+                c->status.Level, e->status.Def, 0.0f, c->status.def_Ignore),
+                AttributeRes_calc(e->status.Ice_RES, c->status.Ice_RES_PEN),
+                DMGTaken_calc(c->status.Ice_DMG_Taken, c->status.Basic_DMG_Taken),
+                DMG_Mitigation_Multiplier(e->buffs),
+                BreakMulti_calc(e->status.Toughness),
+                &e->getStatus()
             );
 	return dmg;
 }
 
-float GepardDamageCalc::Additional1_DamageCalc(Character& c, Enemy& e, 
+float GepardDamageCalc::Additional1_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
 	bool isCrit, BattleContext& ctx)
 {
     float dmg = Damage_calc
             (
-                BaseDmg_calc(c.status.RealAtk, mTable.Gepard_SkillAdditionalDamageTrajectoryTable.Get(), 0),
-                DamageCalc_critMultiplier(isCrit, c.status.CritDmg),
-                DamageCoefficient_calc(c.status.Imaginary_DMG_Boost, 0.0f),
-                WeakMultiplier(c.status.Weaken),
-                DamageCalc_defMultiplier(e.status.Level,
-                c.status.Level, e.status.Def, 0.0f, c.status.def_Ignore),
-                AttributeRes_calc(c.status.Imaginary_RES, e.status.Imaginary_RES_PEN),
-                DMGTaken_calc(c.status.Imaginary_DMG_Taken, 0.0f),
-                DMG_Mitigation_Multiplier(e.buffs),
-                BreakMulti_calc(c.status.Toughness),
-                &e.getStatus()
+                BaseDmg_calc(c->status.RealAtk, mTable.Gepard_SkillAdditionalDamageTrajectoryTable.Get(), 0),
+                DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
+                DamageCoefficient_calc(c->status.Imaginary_DMG_Boost, 0.0f),
+                WeakMultiplier(c->status.Weaken),
+                DamageCalc_defMultiplier(e->status.Level,
+                c->status.Level, e->status.Def, 0.0f, c->status.def_Ignore),
+                AttributeRes_calc(c->status.Imaginary_RES, e->status.Imaginary_RES_PEN),
+                DMGTaken_calc(c->status.Imaginary_DMG_Taken, 0.0f),
+                DMG_Mitigation_Multiplier(e->buffs),
+                BreakMulti_calc(c->status.Toughness),
+                &e->getStatus()
             );
     return dmg;
 }

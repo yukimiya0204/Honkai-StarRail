@@ -11,9 +11,7 @@ public:
     DoTCalc() {}
     ~DoTCalc() {}
 
-    //デバフ付与確率
-    float CalcRealChance(const float basechance, const float effectHit, const float effectRes, const float DebuffRes);
-
+    
     // 各DoTのダメージ計算
     float CalcBleedDmg(const Status* attacker, const Status* defender, bool isElite);
     float CalcBurnDmg(const Status* attacker, Status* defender);

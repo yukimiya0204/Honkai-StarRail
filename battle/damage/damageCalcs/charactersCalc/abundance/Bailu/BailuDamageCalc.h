@@ -9,8 +9,8 @@ public:
     BailuTables mTable;
 
     float Damage(
-        Character& c,
-        Enemy& e,
+        Character* c,
+        Enemy* e,
         AttackType type,
         int HitCount,
         bool isCrit,
@@ -18,8 +18,8 @@ public:
 private:
 
     float Basic_DamageCalc(
-        Character& c,
-        Enemy& e,
+        Character* c,
+        Enemy* e,
         int HitCount, 
         bool isCrit, BattleContext& ctx) override;
 };

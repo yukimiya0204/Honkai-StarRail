@@ -1,8 +1,8 @@
 #pragma once
 
-#include "../../CharacterTrajectoryTable.h"
+#include "../../../CharacterTable.h"
 
-class KafkaTables : public CharacterTrajectoryTable {
+class KafkaTables : public CharacterTable {
 public:
 	KafkaTables();
 	~KafkaTables();

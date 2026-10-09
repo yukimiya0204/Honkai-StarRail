@@ -1,7 +1,6 @@
 #include "MemoriesOfThePast.h"
 #include "..\..\..\battle\BattleContext.h"
 #include "..\..\..\character\Character.h"
-#include "..\..\..\battle\BattleContext.h"
 
 MemoriesOfThePast::MemoriesOfThePast(int rank)
 {

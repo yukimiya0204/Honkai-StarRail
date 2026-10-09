@@ -6,26 +6,26 @@ public:
 	BladeDamageCalc();
 	virtual ~BladeDamageCalc();
 	BladeTables mTable;
-	float Damage(Character& c, Enemy& e, AttackType type,
+    float Damage(Character* c, Enemy* e, AttackType type,
         int HitCount, bool isCrit, BattleContext& ctx) override;
 
 private:
-	float Basic_DamageCalc(Character& c, Enemy& e, int HitCount, 
+    float Basic_DamageCalc(Character* c, Enemy* e, int HitCount,
         bool isCrit, BattleContext& ctx) override;
 
-    float EnhancedBasic_DamageCalc(Character& c, Enemy& e, int HitCount, 
+    float EnhancedBasic_DamageCalc(Character* c, Enemy* e, int HitCount,
         bool isCrit, BattleContext& ctx) override;
 
-    float EnhancedBasicAdjacent_DamageCalc(Character& c, Enemy& e, int HitCount, 
+    float EnhancedBasicAdjacent_DamageCalc(Character* c, Enemy* e, int HitCount,
         bool isCrit, BattleContext& ctx) override;
 
-    float Ult_DamageCalc(Character& c, Enemy& e, int HitCount, 
+    float Ult_DamageCalc(Character* c, Enemy* e, int HitCount,
         bool isCrit, BattleContext& ctx) override;
 
-    float UltAdjacent_DamageCalc(Character& c, Enemy& e, int HitCount, 
+    float UltAdjacent_DamageCalc(Character* c, Enemy* e, int HitCount,
         bool isCrit, BattleContext& ctx) override;
     
-    float FollowUp_DamageCalc(Character& c, Enemy& e, int HitCount, 
+    float FollowUp_DamageCalc(Character* c, Enemy* e, int HitCount,
         bool isCrit, BattleContext& ctx) override;
 
     float Basic_HitCount(int hitCount);

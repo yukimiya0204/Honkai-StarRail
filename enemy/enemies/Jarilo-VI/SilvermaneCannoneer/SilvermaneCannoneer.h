@@ -1,6 +1,8 @@
 #pragma once
 
 #include "..\..\..\Enemy.h"
+#include "..\..\..\..\common\tables\enemyStatusTables\Normal\silvermaneCannoneer\SilvermaneCannoneerTables.h"
+#include "..\..\..\..\battle\damage\damageCalcs\enemiesCalc\Normal\SilvermaneCannoneer\SilvermaneCannoneerDamageCalc.h"
 
 enum{
     BARRAGE,
@@ -12,11 +14,13 @@ class SilvermaneCannoneer : public Enemy {
 public:
     SilvermaneCannoneer();
     ~SilvermaneCannoneer() override;
+    SilvermaneCannoneerDamageCalc mDamageCalc;
 
     void act(BattleContext& ctx) override;
     void followUp(Character& target, BattleContext& ctx, int select) override;
     void Barrage(BattleContext& ctx);
     void CoveringSupport(BattleContext& ctx, int idx);
-
+private:
+    SilvermaneCannoneerTables mTable;
 };
 

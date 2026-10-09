@@ -176,7 +176,7 @@ void Kafka::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             // 乱数生成の初期化
             isCrit = isCritical();
             //ダメージ計算　変更
-            dmg = mDamageCalc.Damage(*this, target, Basic, i, isCrit, ctx);
+            dmg = mDamageCalc.Damage(this, &target, Basic, i, isCrit, ctx);
             dmg_total += dmg;
             // ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
@@ -248,7 +248,7 @@ void Kafka::useSkill(Enemy& target, BattleContext& ctx, int select)
         for(int i = 0; i < SkillHitCount; i++)
         {
             isCrit = isCritical();
-            dmg = mDamageCalc.Damage(*this, target, AttackType::Skill, i, isCrit, ctx);
+            dmg = mDamageCalc.Damage(this, &target, AttackType::Skill, i, isCrit, ctx);
             dmg_total += dmg;
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
             lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
@@ -279,7 +279,7 @@ void Kafka::useSkill(Enemy& target, BattleContext& ctx, int select)
             for(int i = 0; i < SkillHitCount; i++)
             {
                 isCrit = isCritical();
-                dmg = mDamageCalc.Damage(*this, *t, Skill_Adjacent, i, isCrit, ctx);
+                dmg = mDamageCalc.Damage(this, t, Skill_Adjacent, i, isCrit, ctx);
                 dmg_personal += dmg;
                 BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(t), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
                 lightCone->onCriticalHitLightCone(ctx, t, isCrit);
@@ -366,7 +366,7 @@ void Kafka::useUltimate(Enemy& target, BattleContext& ctx, int select)
             isCrit = isCritical();
 
             //ダメージ計算 変更
-            dmg = mDamageCalc.Damage(*this, *enemy, Ultimate, 0, isCrit, ctx);
+            dmg = mDamageCalc.Damage(this, enemy, Ultimate, 0, isCrit, ctx);
             dmg_total += dmg;
             dmg_personal = dmg;
             
@@ -447,7 +447,7 @@ void Kafka::applyFollowUp(Enemy& target, BattleContext& ctx, int select)
             // 乱数生成の初期化
             isCrit = isCritical();
             //ダメージ計算　変更
-            dmg = mDamageCalc.Damage(*this, target, FollowUp, i , isCrit, ctx);
+            dmg = mDamageCalc.Damage(this, &target, FollowUp, i , isCrit, ctx);
             dmg_total += dmg;
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "follow_up" );
             lightCone->onCriticalHitLightCone(ctx, &target, isCrit);

@@ -1,9 +1,7 @@
 #include "NowhereToRun.h"
 #include "..\..\..\battle\BattleContext.h"
 #include "..\..\..\character\Character.h"
-#include "..\..\..\battle\BattleContext.h"
 #include "..\..\..\battle\BattleLog.h"
-#include "..\..\..\battle\BattleContext.h"
 
 NowhereToRun::NowhereToRun(int rank)
 {

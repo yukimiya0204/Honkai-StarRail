@@ -68,7 +68,7 @@ bool Himeko::hasBurnOrHimekoDebuff(const Enemy& target) const
 //追加能力１
 void Himeko::HimekoAdditional1(Enemy& target)
 {
-    float realchance = CalcRealChance(0.50f, status.EffectHit, target.status.EffectRes, target.status.BurnRes);
+    float realchance = mDamageCalc.DebuffHitRate_calc(0.50f, status.EffectHit, target.status.EffectRes, target.status.BurnRes);
     // 乱数生成の初期化
     float roll = RandomGen::getRandomFloat();
     if(roll <= realchance)
@@ -181,7 +181,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
                 // 乱数生成の初期化
                 isCrit = isCritical();
                 //ダメージ計算
-                dmg = mDamageCalc.Damage(*this, target, FollowUp, i, isCrit, ctx);
+                dmg = mDamageCalc.Damage(this, &target, FollowUp, i, isCrit, ctx);
                 dmg_total += dmg;
 
                 //ログに記録
@@ -267,7 +267,7 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             // 乱数生成の初期化
             isCrit = isCritical();
             //ダメージ計算
-            dmg = mDamageCalc.Damage(*this, target, Basic, i, isCrit, ctx);
+            dmg = mDamageCalc.Damage(this, &target, Basic, i, isCrit, ctx);
             dmg_total += dmg;
 
             //ログに記録
@@ -366,7 +366,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
             // 乱数生成の初期化
             isCrit = isCritical();
             //ダメージ計算
-            dmg = mDamageCalc.Damage(*this, target, Skill, i, isCrit, ctx);
+            dmg = mDamageCalc.Damage(this, &target, Skill, i, isCrit, ctx);
             //ダメージを合計
             dmg_total += dmg;   
 
@@ -442,7 +442,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
                 isCrit = isCritical();
 
                 //ダメージ計算
-                dmg = mDamageCalc.Damage(*this, *t, Skill_Adjacent, i, isCrit, ctx);  
+                dmg = mDamageCalc.Damage(this, t, Skill_Adjacent, i, isCrit, ctx);
                 //ダメージを合計
                 dmg_personal += dmg;
                 //ログに記録
@@ -542,7 +542,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
             isCrit = isCritical();
 
             //ダメージ計算
-            dmg = mDamageCalc.Damage(*this, *e, Ultimate, -1, isCrit, ctx);
+            dmg = mDamageCalc.Damage(this, e, Ultimate, -1, isCrit, ctx);
             //ダメージを合計
             dmg_personal += dmg;
 

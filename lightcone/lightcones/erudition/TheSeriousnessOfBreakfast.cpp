@@ -1,7 +1,6 @@
 #include "TheSeriousnessOfBreakfast.h"
 #include "..\..\..\battle\BattleContext.h"
 #include "..\..\..\character\Character.h"
-#include "..\..\..\battle\BattleContext.h"
 
 TheSeriousnessOfBreakfast::TheSeriousnessOfBreakfast(int rank)
 {

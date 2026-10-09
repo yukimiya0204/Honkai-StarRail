@@ -1,0 +1,15 @@
+#pragma once
+
+#include "../../../../DamageCalc.h"
+#include "../../../../../../common/tables/enemyStatusTables/Normal/silvermaneGunner/SilvermaneGunnerTables.h"
+
+class SilvermaneGunnerDamageCalc : public DamageCalc {
+public:
+	SilvermaneGunnerDamageCalc();
+	~SilvermaneGunnerDamageCalc();
+
+	SilvermaneGunnerTables mTable;
+
+	float EnemyDamage(Character* c, Enemy* e, ActType type, int HitCount,
+		bool isCrit, BattleContext& ctx) override;
+};

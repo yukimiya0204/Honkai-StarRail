@@ -249,7 +249,7 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             // 乱数生成の初期化
             isCrit = isCritical();
             //ダメージ計算
-            dmg = mDamageCalc.Damage(*this, target, Basic, i, isCrit, ctx);
+            dmg = mDamageCalc.Damage(this, &target, Basic, i, isCrit, ctx);
             dmg_total += dmg;
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
@@ -343,7 +343,7 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
             // 乱数生成の初期化
             isCrit = isCritical();
             //ダメージ計算
-            dmg = mDamageCalc.Damage(*this, target, Skill, i, isCrit, ctx);
+            dmg = mDamageCalc.Damage(this, &target, Skill, i, isCrit, ctx);
             dmg_total += dmg;   
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
@@ -517,7 +517,7 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
             // 乱数生成の初期化
             isCrit = isCritical();
             //ダメージ計算
-            dmg = mDamageCalc.Damage(*this, target, Skill, i, isCrit, ctx);
+            dmg = mDamageCalc.Damage(this, &target, Skill, i, isCrit, ctx);
             dmg_total += dmg;
             
             //ログに記録
@@ -603,7 +603,7 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
             isCrit = isCritical();
 
             //ダメージ計算
-            dmg = mDamageCalc.Damage(*this, target, Skill, i, isCrit, ctx);
+            dmg = mDamageCalc.Damage(this, &target, Skill, i, isCrit, ctx);
 
             dmg_total += dmg;
 
@@ -691,7 +691,7 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
         //乱数生成の初期化
         isCrit = isCritical();
         //ダメージ計算
-        dmg = mDamageCalc.Damage(*this, target, Ultimate, -1, isCrit, ctx);
+        dmg = mDamageCalc.Damage(this, &target, Ultimate, -1, isCrit, ctx);
         dmg_total += dmg;
         
         //靭性削り

@@ -344,6 +344,13 @@ typedef enum {
     EnhancedAdditional3
 } AttackType;
 
+typedef enum{
+    ActType_1,
+    ActType_2,
+    ActType_3,
+    ActType_4
+}ActType;
+
 typedef enum {
     CHARACTER_ID_TRAILBLAZER = 10,
     CHARACTER_ID_HIMEKO = 11,

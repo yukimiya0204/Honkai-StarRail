@@ -6,11 +6,11 @@ public:
 	BronyaDamageCalc();
 	virtual ~BronyaDamageCalc();
 	BronyaTables mTable;
-	float Damage(Character& c, Enemy& e, AttackType type,
+	float Damage(Character* c, Enemy* e, AttackType type,
 		int HitCount, 
 		bool isCrit, BattleContext& ctx) override;
 private:
-	float Basic_DamageCalc(Character& c, Enemy& e,
+	float Basic_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
 		bool isCrit, BattleContext& ctx) override;
 };

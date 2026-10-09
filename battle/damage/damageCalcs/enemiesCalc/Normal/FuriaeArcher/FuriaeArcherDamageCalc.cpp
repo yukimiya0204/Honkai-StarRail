@@ -1,0 +1,34 @@
+#include "FuriaeArcherDamageCalc.h"
+
+FuriaeArcherDamageCalc::FuriaeArcherDamageCalc() {}
+
+FuriaeArcherDamageCalc::~FuriaeArcherDamageCalc() {}
+
+float FuriaeArcherDamageCalc::EnemyDamage(Character* c, Enemy* e, ActType type, int HitCount,
+    bool isCrit, BattleContext& ctx) {
+    switch(type) {
+        case ActType_1: return WeepingArrow(c, e, HitCount, isCrit, ctx);
+        default: return 0.0f;
+    }
+}
+
+float FuriaeArcherDamageCalc::WeepingArrow(Character* c, Enemy* e, 
+    int HitCount, 
+    bool isCrit, BattleContext& ctx) {
+    float dmg = Damage_calc(
+            BaseDmg_calc(e->status.Atk, 1.0f, 0),
+            DamageCalc_critMultiplier(isCrit, e->status.CritDmg),
+            DamageCoefficient_calc(e->status.Physical_DMG_Boost, 0.0f),
+            WeakMultiplier(e->status.Weaken),
+            DamageCalc_defMultiplier(c->status.Level,
+            e->status.Level, c->status.RealDef, 0.0f, e->status.def_Ignore),
+            //次は属性耐性係数から
+            AttributeRes_calc(c->status.Physical_RES, e->status.Physical_RES_PEN),
+            DMGTaken_calc(e->status.Physical_DMG_Taken, 0.0f),
+            DMG_Mitigation_Multiplier(c->buffs),
+            0.9f,
+            &c->status
+        );
+    return dmg;
+}
+

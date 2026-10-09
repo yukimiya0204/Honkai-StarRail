@@ -1,7 +1,6 @@
 #include "CollapsingSky.h"
 #include "..\..\..\battle\BattleContext.h"
 #include "..\..\..\character\Character.h"
-#include "..\..\..\battle\BattleContext.h"
 
 CollapsingSky::CollapsingSky(int rank)
 {

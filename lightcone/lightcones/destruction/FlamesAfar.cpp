@@ -1,9 +1,7 @@
 #include "FlamesAfar.h"
 #include "..\..\..\battle\BattleContext.h"
 #include "..\..\..\character\Character.h"
-#include "..\..\..\battle\BattleContext.h"
 #include "..\..\..\enemy\Enemy.h"
-#include "..\..\..\battle\BattleContext.h"
 
 FlamesAfar::FlamesAfar(int rank)
  :available(true)

@@ -184,7 +184,7 @@ float Welt::applyGiftWeightlessAdditionalDmg_calc(Enemy& target, BattleContext& 
         // 乱数生成 of 初期化
         isCrit = isCritical();
         // ダメージ計算
-        dmg = mDamageCalc.Damage(*this, target, Additional1, -1, isCrit, ctx);
+        dmg = mDamageCalc.Damage(this, &target, Additional1, -1, isCrit, ctx);
         dmg_total += dmg;
         // ログに追加
         BattleLog::addDamage(
@@ -228,11 +228,11 @@ float Welt::applyAdditional2AdditionalDmg(Enemy& target, BattleContext& ctx, std
         // ダメージ計算
         if(trajectoryType == "basic")
         {
-            dmg = mDamageCalc.Damage(*this, target, Additional2, -1, isCrit, ctx);
+            dmg = mDamageCalc.Damage(this, &target, Additional2, -1, isCrit, ctx);
         }
         else if(trajectoryType == "skill")
         {
-            dmg = mDamageCalc.Damage(*this, target, Additional3, -1, isCrit, ctx);
+            dmg = mDamageCalc.Damage(this, &target, Additional3, -1, isCrit, ctx);
         }
         dmg_total += dmg;
 
@@ -356,7 +356,7 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         isCrit = isCritical();
 
         //ダメージ計算
-        dmg = mDamageCalc.Damage(*this, target, Basic, -1, isCrit, ctx);
+        dmg = mDamageCalc.Damage(this, &target, Basic, -1, isCrit, ctx);
         dmg_total += dmg;
 
         //靭性削り
@@ -430,7 +430,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
         // 乱数生成の初期化
         isCrit = isCritical();
         //ダメージ計算
-        dmg = mDamageCalc.Damage(*this, target, Skill, -1, isCrit, ctx);
+        dmg = mDamageCalc.Damage(this, &target, Skill, -1, isCrit, ctx);
         dmg_total += dmg;
 
         //靭性削り
@@ -491,7 +491,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
             isCrit = isCritical();
 
             //ダメージ計算
-            dmg = mDamageCalc.Damage(*this, *randomTarget, Skill, -1, isCrit, ctx);
+            dmg = mDamageCalc.Damage(this, randomTarget, Skill, -1, isCrit, ctx);
             dmg_personal += dmg;
 
             //靭性削り
@@ -594,7 +594,7 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
                 //乱数生成の初期化
                 isCrit = isCritical();
                 // ダメージ計算
-                dmg = mDamageCalc.Damage(*this, *enemy, Ultimate, i, isCrit, ctx);
+                dmg = mDamageCalc.Damage(this, enemy, Ultimate, i, isCrit, ctx);
                 dmg_personal += dmg;
 
                 //ログに記録

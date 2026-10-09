@@ -6,26 +6,26 @@ public:
 	ClaraDamageCalc();
 	virtual ~ClaraDamageCalc();
 	ClaraTables mTable;
-	float Damage(Character& c, Enemy& e,
+	float Damage(Character* c, Enemy* e,
 		AttackType type, int HitCount, 
 		bool isCrit, BattleContext& ctx) override;
 private:
-	float Basic_DamageCalc(Character& c, Enemy& e,
+	float Basic_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
 		bool isCrit, BattleContext& ctx) override;
-	float Skill_DamageCalc(Character& c, Enemy& e,
+	float Skill_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
 		bool isCrit, BattleContext& ctx) override;
-	float EnhancedSkill_DamageCalc(Character& c, Enemy& e,
+	float EnhancedSkill_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
 		bool isCrit, BattleContext& ctx) override;
-	float FollowUp_DamageCalc(Character& c, Enemy& e,
+	float FollowUp_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
 		bool isCrit, BattleContext& ctx) override;
-	float EnhancedFollowUp_DamageCalc(Character& c, Enemy& e,
+	float EnhancedFollowUp_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
 		bool isCrit, BattleContext& ctx) override;
-	float EnhancedFollowUpAdjacent_DamageCalc(Character& c, Enemy& e,
+	float EnhancedFollowUpAdjacent_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
 		bool isCrit, BattleContext& ctx) override;
 

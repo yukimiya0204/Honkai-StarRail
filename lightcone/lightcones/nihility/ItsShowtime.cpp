@@ -1,7 +1,6 @@
 #include "ItsShowtime.h"
 #include "..\..\..\battle\BattleContext.h"
 #include "..\..\..\character\Character.h"
-#include "..\..\..\battle\BattleContext.h"
 
 ItsShowtime::ItsShowtime(int rank)
 {

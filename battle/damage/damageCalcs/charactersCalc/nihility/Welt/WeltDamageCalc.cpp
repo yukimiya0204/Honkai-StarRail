@@ -3,7 +3,7 @@
 WeltDamageCalc::WeltDamageCalc() {}
 WeltDamageCalc::~WeltDamageCalc() {}
 
-float WeltDamageCalc::Damage(Character& c, Enemy& e, AttackType type, 
+float WeltDamageCalc::Damage(Character* c, Enemy* e, AttackType type, 
 	int HitCount, 
 	bool isCrit, BattleContext& ctx)
 {
@@ -20,128 +20,128 @@ float WeltDamageCalc::Damage(Character& c, Enemy& e, AttackType type,
 	}
 }
 
-float WeltDamageCalc::Basic_DamageCalc(Character& c, Enemy& e, 
+float WeltDamageCalc::Basic_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
 	bool isCrit, BattleContext& ctx)
 {
 	float dmg = Damage_calc
         (
-            BaseDmg_calc(c.status.RealAtk, mTable.Welt_BasicTrajectoryTable.Get(), 0),
-            DamageCalc_critMultiplier(isCrit, c.status.CritDmg),
-            DamageCoefficient_calc(c.status.Imaginary_DMG_Boost, c.status.Basic_DMG_Boost),
-            WeakMultiplier(c.status.Weaken),
-            DamageCalc_defMultiplier(e.status.Level,
-            c.status.Level,  e.status.Def, 0.0f, c.status.def_Ignore),
-            AttributeRes_calc(e.status.Imaginary_RES, c.status.Imaginary_RES_PEN),
-            DMGTaken_calc(c.status.Imaginary_DMG_Taken, c.status.Basic_DMG_Taken),
-            DMG_Mitigation_Multiplier(e.buffs),
-            BreakMulti_calc(e.status.Toughness),
-            &e.getStatus()
+            BaseDmg_calc(c->status.RealAtk, mTable.Welt_BasicTrajectoryTable.Get(), 0),
+            DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
+            DamageCoefficient_calc(c->status.Imaginary_DMG_Boost, c->status.Basic_DMG_Boost),
+            WeakMultiplier(c->status.Weaken),
+            DamageCalc_defMultiplier(e->status.Level,
+            c->status.Level,  e->status.Def, 0.0f, c->status.def_Ignore),
+            AttributeRes_calc(e->status.Imaginary_RES, c->status.Imaginary_RES_PEN),
+            DMGTaken_calc(c->status.Imaginary_DMG_Taken, c->status.Basic_DMG_Taken),
+            DMG_Mitigation_Multiplier(e->buffs),
+            BreakMulti_calc(e->status.Toughness),
+            &e->getStatus()
         );
 		return dmg;
 }
 
-float WeltDamageCalc::Skill_DamageCalc(Character& c, Enemy& e, 
+float WeltDamageCalc::Skill_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
 	bool isCrit, BattleContext& ctx)
 {
 	float dmg = Damage_calc
         (
-            BaseDmg_calc(c.status.RealAtk, mTable.Welt_SkillTrajectoryTable.Get(), 0),
-            DamageCalc_critMultiplier(isCrit, c.status.CritDmg),
-            DamageCoefficient_calc(c.status.Imaginary_DMG_Boost, c.status.Skill_DMG_Boost),
-            WeakMultiplier(c.status.Weaken),
-            DamageCalc_defMultiplier(e.status.Level,
-            c.status.Level,  e.status.Def, 0.0f, c.status.def_Ignore),
-            AttributeRes_calc(e.status.Imaginary_RES, c.status.Imaginary_RES_PEN),
-            DMGTaken_calc(c.status.Imaginary_DMG_Taken, c.status.Skill_DMG_Taken),
-            DMG_Mitigation_Multiplier(e.buffs),
-            BreakMulti_calc(e.status.Toughness),
-            &e.getStatus()
+            BaseDmg_calc(c->status.RealAtk, mTable.Welt_SkillTrajectoryTable.Get(), 0),
+            DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
+            DamageCoefficient_calc(c->status.Imaginary_DMG_Boost, c->status.Skill_DMG_Boost),
+            WeakMultiplier(c->status.Weaken),
+            DamageCalc_defMultiplier(e->status.Level,
+            c->status.Level,  e->status.Def, 0.0f, c->status.def_Ignore),
+            AttributeRes_calc(e->status.Imaginary_RES, c->status.Imaginary_RES_PEN),
+            DMGTaken_calc(c->status.Imaginary_DMG_Taken, c->status.Skill_DMG_Taken),
+            DMG_Mitigation_Multiplier(e->buffs),
+            BreakMulti_calc(e->status.Toughness),
+            &e->getStatus()
         );
 	return dmg;
 }
 
-float WeltDamageCalc::Ult_DamageCalc(Character& c, Enemy& e, 
+float WeltDamageCalc::Ult_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
 	bool isCrit, BattleContext& ctx)
 {
 	float dmg = Damage_calc
                 (
-                    BaseDmg_calc(c.status.RealAtk, Ult_HitCount(HitCount), 0),
-                    DamageCalc_critMultiplier(isCrit, c.status.CritDmg),
-                    DamageCoefficient_calc(c.status.Imaginary_DMG_Boost, c.status.Ult_DMG_Boost),
-                    WeakMultiplier(c.status.Weaken),
-                    DamageCalc_defMultiplier(e.status.Level,
-                    c.status.Level,  e.status.Def, 0.0f, c.status.def_Ignore),
-                    AttributeRes_calc(e.status.Imaginary_RES, c.status.Imaginary_RES_PEN),
-                    DMGTaken_calc(c.status.Imaginary_DMG_Taken, c.status.Ult_DMG_Taken),
-                    DMG_Mitigation_Multiplier(e.buffs),
-                    BreakMulti_calc(e.status.Toughness),
-                    &e.getStatus()
+                    BaseDmg_calc(c->status.RealAtk, Ult_HitCount(HitCount), 0),
+                    DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
+                    DamageCoefficient_calc(c->status.Imaginary_DMG_Boost, c->status.Ult_DMG_Boost),
+                    WeakMultiplier(c->status.Weaken),
+                    DamageCalc_defMultiplier(e->status.Level,
+                    c->status.Level,  e->status.Def, 0.0f, c->status.def_Ignore),
+                    AttributeRes_calc(e->status.Imaginary_RES, c->status.Imaginary_RES_PEN),
+                    DMGTaken_calc(c->status.Imaginary_DMG_Taken, c->status.Ult_DMG_Taken),
+                    DMG_Mitigation_Multiplier(e->buffs),
+                    BreakMulti_calc(e->status.Toughness),
+                    &e->getStatus()
                 );
 	return dmg;
 }
 
-float WeltDamageCalc::Additional1_DamageCalc(Character& c, Enemy& e, 
+float WeltDamageCalc::Additional1_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
 	bool isCrit, BattleContext& ctx)
 {
 	float dmg = Damage_calc
         (
-            BaseDmg_calc(c.status.RealAtk, mTable.Welt_GiftTrajectoryTable.Get(), 0),
-            DamageCalc_critMultiplier(isCrit, c.status.CritDmg),
-            DamageCoefficient_calc(c.status.Imaginary_DMG_Boost, c.status.Additional_DMG_Boost),
-            WeakMultiplier(c.status.Weaken),
-            DamageCalc_defMultiplier(e.status.Level,
-            c.status.Level,  e.status.Def, 0.0f, c.status.def_Ignore),
-            AttributeRes_calc(e.status.Imaginary_RES, c.status.Imaginary_RES_PEN),
-            DMGTaken_calc(c.status.Imaginary_DMG_Taken, c.status.Additional_DMG_Taken),
-            DMG_Mitigation_Multiplier(e.buffs),
-            BreakMulti_calc(e.status.Toughness),
-            &e.getStatus()
+            BaseDmg_calc(c->status.RealAtk, mTable.Welt_GiftTrajectoryTable.Get(), 0),
+            DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
+            DamageCoefficient_calc(c->status.Imaginary_DMG_Boost, c->status.Additional_DMG_Boost),
+            WeakMultiplier(c->status.Weaken),
+            DamageCalc_defMultiplier(e->status.Level,
+            c->status.Level,  e->status.Def, 0.0f, c->status.def_Ignore),
+            AttributeRes_calc(e->status.Imaginary_RES, c->status.Imaginary_RES_PEN),
+            DMGTaken_calc(c->status.Imaginary_DMG_Taken, c->status.Additional_DMG_Taken),
+            DMG_Mitigation_Multiplier(e->buffs),
+            BreakMulti_calc(e->status.Toughness),
+            &e->getStatus()
         );
     return dmg;
 }
 
-float WeltDamageCalc::Additional2_DamageCalc(Character& c, Enemy& e, 
+float WeltDamageCalc::Additional2_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
 	bool isCrit, BattleContext& ctx)
 {
 	float dmg = Damage_calc
         (
-            BaseDmg_calc(c.status.RealAtk, mTable.Welt_BasicTrajectoryTable.Get() * Additional2MultiplierForBasic, 0),
-            DamageCalc_critMultiplier(isCrit, c.status.CritDmg),
-            DamageCoefficient_calc(c.status.Imaginary_DMG_Boost, c.status.Additional_DMG_Boost),
-            WeakMultiplier(c.status.Weaken),
-            DamageCalc_defMultiplier(e.status.Level,
-            c.status.Level,  e.status.Def, 0.0f, c.status.def_Ignore),
-            AttributeRes_calc(e.status.Imaginary_RES, c.status.Imaginary_RES_PEN),
-            DMGTaken_calc(c.status.Imaginary_DMG_Taken, c.status.Additional_DMG_Taken),
-            DMG_Mitigation_Multiplier(e.buffs),
-            BreakMulti_calc(e.status.Toughness),
-            &e.getStatus()
+            BaseDmg_calc(c->status.RealAtk, mTable.Welt_BasicTrajectoryTable.Get() * Additional2MultiplierForBasic, 0),
+            DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
+            DamageCoefficient_calc(c->status.Imaginary_DMG_Boost, c->status.Additional_DMG_Boost),
+            WeakMultiplier(c->status.Weaken),
+            DamageCalc_defMultiplier(e->status.Level,
+            c->status.Level,  e->status.Def, 0.0f, c->status.def_Ignore),
+            AttributeRes_calc(e->status.Imaginary_RES, c->status.Imaginary_RES_PEN),
+            DMGTaken_calc(c->status.Imaginary_DMG_Taken, c->status.Additional_DMG_Taken),
+            DMG_Mitigation_Multiplier(e->buffs),
+            BreakMulti_calc(e->status.Toughness),
+            &e->getStatus()
         );
     return dmg;	
 }
 
-float WeltDamageCalc::Additional3_DamageCalc(Character& c, Enemy& e, 
+float WeltDamageCalc::Additional3_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
 	bool isCrit, BattleContext& ctx)
 {
 	float dmg = Damage_calc
         (
-            BaseDmg_calc(c.status.RealAtk, mTable.Welt_SkillTrajectoryTable.Get() * Additional2MultiplierForSkill, 0),
-            DamageCalc_critMultiplier(isCrit, c.status.CritDmg),
-            DamageCoefficient_calc(c.status.Imaginary_DMG_Boost, c.status.Additional_DMG_Boost),
-            WeakMultiplier(c.status.Weaken),
-            DamageCalc_defMultiplier(e.status.Level,
-            c.status.Level,  e.status.Def, 0.0f, c.status.def_Ignore),
-            AttributeRes_calc(e.status.Imaginary_RES, c.status.Imaginary_RES_PEN),
-            DMGTaken_calc(c.status.Imaginary_DMG_Taken, c.status.Additional_DMG_Taken),
-            DMG_Mitigation_Multiplier(e.buffs),
-            BreakMulti_calc(e.status.Toughness),
-            &e.getStatus()
+            BaseDmg_calc(c->status.RealAtk, mTable.Welt_SkillTrajectoryTable.Get() * Additional2MultiplierForSkill, 0),
+            DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
+            DamageCoefficient_calc(c->status.Imaginary_DMG_Boost, c->status.Additional_DMG_Boost),
+            WeakMultiplier(c->status.Weaken),
+            DamageCalc_defMultiplier(e->status.Level,
+            c->status.Level,  e->status.Def, 0.0f, c->status.def_Ignore),
+            AttributeRes_calc(e->status.Imaginary_RES, c->status.Imaginary_RES_PEN),
+            DMGTaken_calc(c->status.Imaginary_DMG_Taken, c->status.Additional_DMG_Taken),
+            DMG_Mitigation_Multiplier(e->buffs),
+            BreakMulti_calc(e->status.Toughness),
+            &e->getStatus()
         );
     return dmg;	
 }

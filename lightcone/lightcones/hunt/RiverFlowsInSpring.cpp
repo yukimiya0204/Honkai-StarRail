@@ -1,7 +1,6 @@
 #include "RiverFlowsInSpring.h"
 #include "..\..\..\battle\BattleContext.h"
 #include "..\..\..\character\Character.h"
-#include "..\..\..\battle\BattleContext.h"
 
 RiverFlowsInSpring::RiverFlowsInSpring(int rank)
 {

@@ -1,7 +1,6 @@
 #include "SeeYouAtTheEnd.h"
 #include "..\..\..\battle\BattleContext.h"
 #include "..\..\..\character\Character.h"
-#include "..\..\..\battle\BattleContext.h"
 
 SeeYouAtTheEnd::SeeYouAtTheEnd(int rank)
 {

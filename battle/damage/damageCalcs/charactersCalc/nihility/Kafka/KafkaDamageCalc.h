@@ -6,22 +6,22 @@ public:
 	KafkaDamageCalc();
 	virtual ~KafkaDamageCalc();
 	KafkaTables mTable;
-	float Damage(Character& c, Enemy& e, AttackType type, 
+	float Damage(Character* c, Enemy* e, AttackType type,
 		int HitCount, bool isCrit, BattleContext& ctx) override;
 private:
-	float Basic_DamageCalc(Character& c, Enemy& e, 
+	float Basic_DamageCalc(Character* c, Enemy* e,
 		int HitCount, 
 		bool isCrit, BattleContext& ctx) override;
-	float Skill_DamageCalc(Character& c, Enemy& e, 
+	float Skill_DamageCalc(Character* c, Enemy* e,
 		int HitCount, 
 		bool isCrit, BattleContext& ctx) override;
-	float SkillAdjacent_DamageCalc(Character& c, Enemy& e, 
+	float SkillAdjacent_DamageCalc(Character* c, Enemy* e,
 		int HitCount, 
 		bool isCrit, BattleContext& ctx) override;
-	float Ult_DamageCalc(Character& c, Enemy& e, 
+	float Ult_DamageCalc(Character* c, Enemy* e,
 		int HitCount, 
 		bool isCrit, BattleContext& ctx) override;
-	float FollowUp_DamageCalc(Character& c, Enemy& e, 
+	float FollowUp_DamageCalc(Character* c, Enemy* e,
 		int HitCount, 
 		bool isCrit, BattleContext& ctx) override;
 

@@ -1,8 +1,8 @@
 #pragma once
 
-#include "../../CharacterTrajectoryTable.h"
+#include "../../../CharacterTable.h"
 
-class ClaraTables : public CharacterTrajectoryTable {
+class ClaraTables : public CharacterTable {
 public:
 	ClaraTables();
 	~ClaraTables();

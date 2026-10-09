@@ -1,7 +1,6 @@
 #include "HeyOverHere.h"
 #include "..\..\..\battle\BattleContext.h"
 #include "..\..\..\character\Character.h"
-#include "..\..\..\battle\BattleContext.h"
 
 HeyOverHere::HeyOverHere(int rank)
 {

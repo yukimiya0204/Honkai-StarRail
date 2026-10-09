@@ -1,7 +1,6 @@
 #include "Sagacity.h"
 #include "..\..\..\battle\BattleContext.h"
 #include "..\..\..\character\Character.h"
-#include "..\..\..\battle\BattleContext.h"
 
 Sagacity::Sagacity(int rank)
 {

@@ -1,7 +1,6 @@
 #include "ShatteredHome.h"
 #include "..\..\..\battle\BattleContext.h"
 #include "..\..\..\character\Character.h"
-#include "..\..\..\battle\BattleContext.h"
 
 ShatteredHome::ShatteredHome(int rank)
 {

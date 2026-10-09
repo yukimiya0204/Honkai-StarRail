@@ -6,26 +6,26 @@ public:
 	WeltDamageCalc();
 	virtual ~WeltDamageCalc();
 	WeltTables mTable;
-	float Damage(Character& c, Enemy& e, AttackType type, 
+	float Damage(Character* c, Enemy* e, AttackType type,
 		int HitCount, 
 		bool isCrit, BattleContext& ctx) override;
 private:
-	float Basic_DamageCalc(Character& c, Enemy& e, 
+	float Basic_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
 		bool isCrit, BattleContext& ctx) override;
-	float Skill_DamageCalc(Character& c, Enemy& e, 
+	float Skill_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
 		bool isCrit, BattleContext& ctx) override;
-	float Ult_DamageCalc(Character& c, Enemy& e, 
+	float Ult_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
 		bool isCrit, BattleContext& ctx) override;
-	float Additional1_DamageCalc(Character& c, Enemy& e, 
+	float Additional1_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
 		bool isCrit, BattleContext& ctx) override;
-	float Additional2_DamageCalc(Character& c, Enemy& e, 
+	float Additional2_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
 		bool isCrit, BattleContext& ctx) override;
-	float Additional3_DamageCalc(Character& c, Enemy& e, 
+	float Additional3_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
 		bool isCrit, BattleContext& ctx) override;
 

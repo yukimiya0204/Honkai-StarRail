@@ -1,0 +1,22 @@
+#pragma once
+
+#include "../../../../DamageCalc.h"
+#include "../../../../../../common/tables/enemyStatusTables/Normal/automatonBeetle/AutomatonBeetleTables.h"
+
+class AutomatonBeetleDamageCalc : public DamageCalc {
+public:
+    AutomatonBeetleDamageCalc();
+    ~AutomatonBeetleDamageCalc();
+
+    AutomatonBeetleTables mTable;
+
+    float EnemyDamage(Character* c, Enemy* e,
+        ActType type, int HitCount,
+        bool isCrit, BattleContext& ctx);
+private:
+    float UnstableForcefieldDamage(Character* c, Enemy* e,
+        int HitCount,
+        bool isCrit, BattleContext& ctx);
+    
+    
+};

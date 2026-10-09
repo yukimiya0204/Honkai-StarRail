@@ -1,7 +1,6 @@
 #include "Sneering.h"
 #include "..\..\..\battle\BattleContext.h"
 #include "..\..\..\character\Character.h"
-#include "..\..\..\battle\BattleContext.h"
 
 Sneering::Sneering(int rank)
 {

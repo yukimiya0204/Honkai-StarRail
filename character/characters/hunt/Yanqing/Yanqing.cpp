@@ -201,7 +201,7 @@ float Yanqing::applyGiftFollowUpAttack(float currentDmg, Enemy& target, BattleCo
             // 乱数生成の初期化
             isCrit = isCritical();
             //ダメージ計算　変更
-            dmg = mDamageCalc.Damage(*this, target, FollowUp, i, isCrit, ctx);
+            dmg = mDamageCalc.Damage(this, &target, FollowUp, i, isCrit, ctx);
             dmg_total += dmg;
             // ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "followup_total" );
@@ -277,7 +277,7 @@ void Yanqing::applyAdditional1(Enemy& target, BattleContext& ctx)
         // 乱数生成の初期化
         isCrit = isCritical();
         //ダメージ計算
-        dmg = mDamageCalc.Damage(*this, target, Additional, -1, isCrit, ctx);
+        dmg = mDamageCalc.Damage(this, &target, Additional, -1, isCrit, ctx);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "additional_total" );
         //ダメージを与える
@@ -368,7 +368,7 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             // 乱数生成の初期化
             isCrit = isCritical();
             //ダメージ計算　変更
-            dmg = mDamageCalc.Damage(*this, target, Basic, i, isCrit, ctx);
+            dmg = mDamageCalc.Damage(this, &target, Basic, i, isCrit, ctx);
             dmg_total += dmg;
 
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
@@ -440,7 +440,7 @@ void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
             // 乱数生成の初期化
             isCrit = isCritical();
             //ダメージ計算 変更
-            dmg = mDamageCalc.Damage(*this, target, Skill, i, isCrit, ctx);
+            dmg = mDamageCalc.Damage(this, &target, Skill, i, isCrit, ctx);
             dmg_total += dmg;
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
@@ -520,7 +520,7 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
         //乱数生成の初期化
         isCrit = isCritical();
         //ダメージ計算 変更
-        dmg = mDamageCalc.Damage(*this, target, Ultimate, -1, isCrit, ctx);
+        dmg = mDamageCalc.Damage(this, &target, Ultimate, -1, isCrit, ctx);
         dmg_total += dmg;
         
         //靭性削り

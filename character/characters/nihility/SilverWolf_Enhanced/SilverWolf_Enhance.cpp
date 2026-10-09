@@ -443,7 +443,7 @@ void SilverWolf_Enhanced::useBasicAttack(Enemy& target, BattleContext& ctx, int 
             // 乱数生成の初期化
             isCrit = isCritical();
             //ダメージ計算　変更
-            dmg = mDamageCalc.Damage(*this, target, Basic, i, isCrit, ctx);
+            dmg = mDamageCalc.Damage(this, &target, Basic, i, isCrit, ctx);
             dmg_total += dmg;
 
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
@@ -509,7 +509,7 @@ void SilverWolf_Enhanced::useSkill(Enemy& target, BattleContext& ctx, int select
         // 乱数生成の初期化
         isCrit = isCritical();
         //ダメージ計算 変更
-        dmg = mDamageCalc.Damage(*this, target, Skill, -1, isCrit, ctx);
+        dmg = mDamageCalc.Damage(this, &target, Skill, -1, isCrit, ctx);
         dmg_total += dmg;
 
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
@@ -579,7 +579,7 @@ void SilverWolf_Enhanced::useUltimate(Enemy& target, BattleContext& ctx, int sel
         //乱数生成の初期化
         isCrit = isCritical();
         //ダメージ計算 変更
-        dmg = mDamageCalc.Damage(*this, target, Skill, -1, isCrit, ctx);
+        dmg = mDamageCalc.Damage(this, &target, Skill, -1, isCrit, ctx);
         dmg_total += dmg;
         
         //靭性削り

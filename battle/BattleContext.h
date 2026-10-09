@@ -15,10 +15,14 @@ public:
         : party(p), enemies(e), battleSimulator(sim), actionPoints(ap) {}
 
     // 既存のメソッド
+    Character* getRightCharacterByIndex(int index) const;
+    Character* getLeftCharacterByIndex(int index) const;
     Character* getCharacterById(CharacterID id) const;
     Character* getCharacterByName(std::string name, CharacterID character_id) const;
     Character* getCharacterByLightCone(const LightCone& lightCone) const;
     Character* getCharacterByLightConeId(LightConeID lightConeId) const;
+    Enemy* getRightEnemyByIndex(int index) const;
+    Enemy* getLeftEnemyByIndex(int index) const;
     Enemy* getEnemyById(CharacterID id, Unit_ID enemy_id) const;
     Enemy* getEnemyByName(std::string name, Unit_ID enemy_id) const;
     Status* getCharStatusById(CharacterID id) const;

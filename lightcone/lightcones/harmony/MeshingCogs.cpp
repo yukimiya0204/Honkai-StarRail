@@ -1,7 +1,6 @@
 #include "MeshingCogs.h"
 #include "..\..\..\battle\BattleContext.h"
 #include "..\..\..\character\Character.h"
-#include "..\..\..\battle\BattleContext.h"
 
 MeshingCogs::MeshingCogs(int rank)
 {

@@ -1,9 +1,7 @@
 #include "WhatIsReal.h"
 #include "..\..\..\battle\BattleContext.h"
 #include "..\..\..\character\Character.h" 
-#include "..\..\..\battle\BattleContext.h"
 #include "..\..\..\battle\BattleLog.h"
-#include "..\..\..\battle\BattleContext.h"
 
 WhatIsReal::WhatIsReal(int rank)
 {

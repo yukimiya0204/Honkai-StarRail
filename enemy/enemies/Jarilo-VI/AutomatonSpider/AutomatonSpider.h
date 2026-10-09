@@ -1,6 +1,8 @@
 #pragma once
 
 #include "..\..\..\Enemy.h"
+#include "..\..\..\..\common\tables\enemyStatusTables\Normal\automatonSpider\AutomatonSpiderTables.h"
+#include "..\..\..\..\battle\damage\damageCalcs\enemiesCalc\Normal\AutomatonSpider\AutomatonSpiderDamageCalc.h"
 
 enum{
     RAM,
@@ -12,6 +14,7 @@ class AutomatonSpider : public Enemy {
 public:
     AutomatonSpider();
     ~AutomatonSpider() override;
+    AutomatonSpiderDamageCalc mDamageCalc;
 
     void act(BattleContext& ctx) override;
     void IfKilledEnemy(BattleContext& ctx)  override;
@@ -21,6 +24,5 @@ public:
 private:
     float RamPercent;//Ramの攻撃力の何パーセント使うか
     bool isModule;//自己爆発モジュール状態かどうか
-
-    
+    AutomatonSpiderTables mTable;
 };

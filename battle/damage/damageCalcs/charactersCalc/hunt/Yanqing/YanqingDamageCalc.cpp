@@ -3,7 +3,7 @@
 YanqingDamageCalc::YanqingDamageCalc() {}
 YanqingDamageCalc::~YanqingDamageCalc() {}
 
-float YanqingDamageCalc::Damage(Character& c, Enemy& e, AttackType type, 
+float YanqingDamageCalc::Damage(Character* c, Enemy* e, AttackType type, 
 	int HitCount, bool isCrit, BattleContext& ctx)
 {
 
@@ -18,98 +18,98 @@ float YanqingDamageCalc::Damage(Character& c, Enemy& e, AttackType type,
 	}
 }
 
-float YanqingDamageCalc::Basic_DamageCalc(Character& c, Enemy& e, int HitCount, bool isCrit, BattleContext& ctx)
+float YanqingDamageCalc::Basic_DamageCalc(Character* c, Enemy* e, int HitCount, bool isCrit, BattleContext& ctx)
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c.status.RealAtk, Basic_HitCount(HitCount), 0),
-                DamageCalc_critMultiplier(isCrit, c.status.CritDmg),
-                DamageCoefficient_calc(c.status.Ice_DMG_Boost, c.status.Basic_DMG_Boost),
-                WeakMultiplier(c.status.Weaken),
-                DamageCalc_defMultiplier(e.status.Level,
-                c.status.Level, e.status.Def, 0.0f, c.status.def_Ignore),
-                AttributeRes_calc(e.status.Ice_RES, c.status.Ice_RES_PEN),
-                DMGTaken_calc(c.status.Ice_DMG_Taken, c.status.Basic_DMG_Taken),
-                DMG_Mitigation_Multiplier(e.buffs),
-                BreakMulti_calc(e.status.Toughness),
-                &e.getStatus()
+                BaseDmg_calc(c->status.RealAtk, Basic_HitCount(HitCount), 0),
+                DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
+                DamageCoefficient_calc(c->status.Ice_DMG_Boost, c->status.Basic_DMG_Boost),
+                WeakMultiplier(c->status.Weaken),
+                DamageCalc_defMultiplier(e->status.Level,
+                c->status.Level, e->status.Def, 0.0f, c->status.def_Ignore),
+                AttributeRes_calc(e->status.Ice_RES, c->status.Ice_RES_PEN),
+                DMGTaken_calc(c->status.Ice_DMG_Taken, c->status.Basic_DMG_Taken),
+                DMG_Mitigation_Multiplier(e->buffs),
+                BreakMulti_calc(e->status.Toughness),
+                &e->getStatus()
             );
 	return dmg;
 }
 
-float YanqingDamageCalc::Skill_DamageCalc(Character& c, Enemy& e, int HitCount, bool isCrit, BattleContext& ctx)
+float YanqingDamageCalc::Skill_DamageCalc(Character* c, Enemy* e, int HitCount, bool isCrit, BattleContext& ctx)
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c.status.RealAtk, Skill_HitCount(HitCount), 0),
-                DamageCalc_critMultiplier(isCrit, c.status.CritDmg),
-                DamageCoefficient_calc(c.status.Ice_DMG_Boost, c.status.Skill_DMG_Boost),
-                WeakMultiplier(c.status.Weaken),
-                DamageCalc_defMultiplier(e.status.Level,
-                c.status.Level, e.status.Def, 0.0f, c.status.def_Ignore),
-                AttributeRes_calc(e.status.Ice_RES, c.status.Ice_RES_PEN),
-                DMGTaken_calc(c.status.Ice_DMG_Taken, c.status.Skill_DMG_Taken),
-                DMG_Mitigation_Multiplier(e.buffs),
-                BreakMulti_calc(e.status.Toughness),
-                &e.getStatus()
+                BaseDmg_calc(c->status.RealAtk, Skill_HitCount(HitCount), 0),
+                DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
+                DamageCoefficient_calc(c->status.Ice_DMG_Boost, c->status.Skill_DMG_Boost),
+                WeakMultiplier(c->status.Weaken),
+                DamageCalc_defMultiplier(e->status.Level,
+                c->status.Level, e->status.Def, 0.0f, c->status.def_Ignore),
+                AttributeRes_calc(e->status.Ice_RES, c->status.Ice_RES_PEN),
+                DMGTaken_calc(c->status.Ice_DMG_Taken, c->status.Skill_DMG_Taken),
+                DMG_Mitigation_Multiplier(e->buffs),
+                BreakMulti_calc(e->status.Toughness),
+                &e->getStatus()
             );
 	return dmg;
 }
 
-float YanqingDamageCalc::Ult_DamageCalc(Character& c, Enemy& e, int HitCount, bool isCrit, BattleContext& ctx)
+float YanqingDamageCalc::Ult_DamageCalc(Character* c, Enemy* e, int HitCount, bool isCrit, BattleContext& ctx)
 {
-	Yanqing* yanqing = static_cast<Yanqing*>(&c);
+	Yanqing* yanqing = static_cast<Yanqing*>(c);
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c.status.RealAtk, mTable.Yanqing_UltTrajectoryTable.Get(), BaseDmg_Additive_calc(yanqing, ctx, &e, "ult")),
-                DamageCalc_critMultiplier(isCrit, c.status.CritDmg),
-                DamageCoefficient_calc(c.status.Ice_DMG_Boost, c.status.Ult_DMG_Boost),
-                WeakMultiplier(c.status.Weaken),
-                DamageCalc_defMultiplier(e.status.Level,
-                c.status.Level, e.status.Def, 0.0f, c.status.def_Ignore),
-                AttributeRes_calc(e.status.Ice_RES, c.status.Ice_RES_PEN),
-                DMGTaken_calc(c.status.Ice_DMG_Taken, c.status.Ult_DMG_Taken),
-                DMG_Mitigation_Multiplier(e.buffs),
-                BreakMulti_calc(e.status.Toughness),
-                &e.getStatus()
+                BaseDmg_calc(c->status.RealAtk, mTable.Yanqing_UltTrajectoryTable.Get(), BaseDmg_Additive_calc(yanqing, ctx, e, "ult")),
+                DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
+                DamageCoefficient_calc(c->status.Ice_DMG_Boost, c->status.Ult_DMG_Boost),
+                WeakMultiplier(c->status.Weaken),
+                DamageCalc_defMultiplier(e->status.Level,
+                c->status.Level, e->status.Def, 0.0f, c->status.def_Ignore),
+                AttributeRes_calc(e->status.Ice_RES, c->status.Ice_RES_PEN),
+                DMGTaken_calc(c->status.Ice_DMG_Taken, c->status.Ult_DMG_Taken),
+                DMG_Mitigation_Multiplier(e->buffs),
+                BreakMulti_calc(e->status.Toughness),
+                &e->getStatus()
             );
 	return dmg;
 }
 
-float YanqingDamageCalc::FollowUp_DamageCalc(Character& c, Enemy& e, int HitCount, bool isCrit, BattleContext& ctx)
+float YanqingDamageCalc::FollowUp_DamageCalc(Character* c, Enemy* e, int HitCount, bool isCrit, BattleContext& ctx)
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c.status.RealAtk, mTable.Yanqing_GiftFollowUpTrajectoryTable.Get(), 0),
-                DamageCalc_critMultiplier(isCrit, c.status.CritDmg),
-                DamageCoefficient_calc(c.status.Ice_DMG_Boost, c.status.Follow_DMG_Boost),
-                WeakMultiplier(c.status.Weaken),
-                DamageCalc_defMultiplier(e.status.Level,
-                c.status.Level, e.status.Def, 0.0f, c.status.def_Ignore),
-                AttributeRes_calc(e.status.Ice_RES, c.status.Ice_RES_PEN),
-                DMGTaken_calc(c.status.Ice_DMG_Taken, c.status.Follow_DMG_Taken),
-                DMG_Mitigation_Multiplier(e.buffs),
-                BreakMulti_calc(e.status.Toughness),
-                &e.getStatus()
+                BaseDmg_calc(c->status.RealAtk, mTable.Yanqing_GiftFollowUpTrajectoryTable.Get(), 0),
+                DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
+                DamageCoefficient_calc(c->status.Ice_DMG_Boost, c->status.Follow_DMG_Boost),
+                WeakMultiplier(c->status.Weaken),
+                DamageCalc_defMultiplier(e->status.Level,
+                c->status.Level, e->status.Def, 0.0f, c->status.def_Ignore),
+                AttributeRes_calc(e->status.Ice_RES, c->status.Ice_RES_PEN),
+                DMGTaken_calc(c->status.Ice_DMG_Taken, c->status.Follow_DMG_Taken),
+                DMG_Mitigation_Multiplier(e->buffs),
+                BreakMulti_calc(e->status.Toughness),
+                &e->getStatus()
             );
 	return dmg;
 }
 
-float YanqingDamageCalc::Additional1_DamageCalc(Character& c, Enemy& e, int HitCount, bool isCrit, BattleContext& ctx)
+float YanqingDamageCalc::Additional1_DamageCalc(Character* c, Enemy* e, int HitCount, bool isCrit, BattleContext& ctx)
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c.status.RealAtk, mTable.Yanqing_GiftAdditionalTrajectoryTable.Get(), 0),
-                DamageCalc_critMultiplier(isCrit, c.status.CritDmg),
-                DamageCoefficient_calc(c.status.Ice_DMG_Boost, c.status.Additional_DMG_Boost),
-                WeakMultiplier(c.status.Weaken),
-                DamageCalc_defMultiplier(e.status.Level,
-                c.status.Level, e.status.Def, 0.0f, c.status.def_Ignore),
-                AttributeRes_calc(e.status.Ice_RES, c.status.Ice_RES_PEN),
-                DMGTaken_calc(c.status.Ice_DMG_Taken, c.status.Additional_DMG_Taken),
-                DMG_Mitigation_Multiplier(e.buffs),
-                BreakMulti_calc(e.status.Toughness),
-                &e.getStatus()
+                BaseDmg_calc(c->status.RealAtk, mTable.Yanqing_GiftAdditionalTrajectoryTable.Get(), 0),
+                DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
+                DamageCoefficient_calc(c->status.Ice_DMG_Boost, c->status.Additional_DMG_Boost),
+                WeakMultiplier(c->status.Weaken),
+                DamageCalc_defMultiplier(e->status.Level,
+                c->status.Level, e->status.Def, 0.0f, c->status.def_Ignore),
+                AttributeRes_calc(e->status.Ice_RES, c->status.Ice_RES_PEN),
+                DMGTaken_calc(c->status.Ice_DMG_Taken, c->status.Additional_DMG_Taken),
+                DMG_Mitigation_Multiplier(e->buffs),
+                BreakMulti_calc(e->status.Toughness),
+                &e->getStatus()
             );
 	return dmg;
 }

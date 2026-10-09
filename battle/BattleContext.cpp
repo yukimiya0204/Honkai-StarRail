@@ -4,6 +4,34 @@
 #include "..\loader\JsonLoader.h"
 #include "..\character\characters\destruction\Blade\Blade.h"
 
+Character* BattleContext::getRightCharacterByIndex(int index) const {
+    if(index + 1 < (int)party.size()) {
+        return party[index + 1];
+    }
+    return nullptr;
+}
+
+Character* BattleContext::getLeftCharacterByIndex(int index) const {
+    if(index - 1 >= 0) {
+        return party[index - 1];
+    }
+    return nullptr;
+}
+
+Enemy* BattleContext::getRightEnemyByIndex(int index) const {
+    if(index + 1 < (int)enemies.size()) {
+        return enemies[index + 1];
+    }
+    return nullptr;
+}
+
+Enemy* BattleContext::getLeftEnemyByIndex(int index) const {
+    if(index - 1 >= 0) {
+        return enemies[index - 1];
+    }
+    return nullptr;
+}
+
 Character* BattleContext::getCharacterById(CharacterID id) const {
     for(auto* c : party) { // メンバ変数の party を使用
         if(c->id == id) return c;
@@ -33,6 +61,20 @@ Character* BattleContext::getCharacterByLightCone(const LightCone& lightCone) co
 Character* BattleContext::getCharacterByLightConeId(LightConeID lightConeId) const {
     for(auto* c : party) { // メンバ変数の party を使用
         if(c->lightCone->id == lightConeId) return c;
+    }
+    return nullptr;
+}
+
+Enemy* BattleContext::getRightEnemyByIndex(int index) const {
+    if(index + 1 < (int)enemies.size()) {
+        return enemies[index - 1];
+    }
+    return nullptr;
+}
+
+Enemy* BattleContext::getLeftEnemyByIndex(int index) const {
+    if(index - 1 >= 0) {
+        return enemies[index + 1];
     }
     return nullptr;
 }

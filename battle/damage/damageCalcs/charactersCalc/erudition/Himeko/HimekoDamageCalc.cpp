@@ -6,14 +6,14 @@ HimekoDamageCalc::HimekoDamageCalc() {}
 HimekoDamageCalc::~HimekoDamageCalc() {}
 
 float HimekoDamageCalc::Damage(
-	Character& c,
-	Enemy& e,
+	Character* c,
+	Enemy* e,
 	AttackType type,
 	int HitCount,
 	bool isCrit,
 	BattleContext& ctx)
 {
-	Status trajectoryStatus = c.status;
+	Status trajectoryStatus = c->status;
 	mTable.Inititalize(&trajectoryStatus);
 
 	switch(type)
@@ -33,108 +33,108 @@ float HimekoDamageCalc::Damage(
 	}
 }
 
-float HimekoDamageCalc::Basic_DamageCalc(Character& c, Enemy& e,
+float HimekoDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
 	int HitCount,
 	bool isCrit, BattleContext& ctx)
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c.status.RealAtk, mTable.Himeko_BasicTrajectoryTable.Get() * Basic_HitCount(HitCount), 0),
-                DamageCalc_critMultiplier(isCrit, c.status.CritDmg),
-                DamageCoefficient_calc(c.status.Fire_DMG_Boost, c.status.Basic_DMG_Boost),
-                WeakMultiplier(c.status.Weaken),
-                DamageCalc_defMultiplier(e.status.Level,
-                c.status.Level, e.status.Def, 0.0f, c.status.def_Ignore),
-                AttributeRes_calc(e.status.Fire_RES, c.status.Fire_RES_PEN),
-                DMGTaken_calc(c.status.Fire_DMG_Taken, c.status.Basic_DMG_Taken),
-                DMG_Mitigation_Multiplier(c.buffs),
-                BreakMulti_calc(e.status.Toughness),
-                &e.getStatus()
+                BaseDmg_calc(c->status.RealAtk, mTable.Himeko_BasicTrajectoryTable.Get() * Basic_HitCount(HitCount), 0),
+                DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
+                DamageCoefficient_calc(c->status.Fire_DMG_Boost, c->status.Basic_DMG_Boost),
+                WeakMultiplier(c->status.Weaken),
+                DamageCalc_defMultiplier(e->status.Level,
+                c->status.Level, e->status.Def, 0.0f, c->status.def_Ignore),
+                AttributeRes_calc(e->status.Fire_RES, c->status.Fire_RES_PEN),
+                DMGTaken_calc(c->status.Fire_DMG_Taken, c->status.Basic_DMG_Taken),
+                DMG_Mitigation_Multiplier(c->buffs),
+                BreakMulti_calc(e->status.Toughness),
+                &e->getStatus()
             );
 	return dmg;
 }
 
-float HimekoDamageCalc::Skill_DamageCalc(Character& c, Enemy& e,
+float HimekoDamageCalc::Skill_DamageCalc(Character* c, Enemy* e,
 	int HitCount,
 	bool isCrit, BattleContext& ctx)
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c.status.RealAtk, mTable.Himeko_SkillSingleTrajectoryTable.Get() * Skill_HitCount(HitCount), 0),
-                DamageCalc_critMultiplier(isCrit, c.status.CritDmg),
-                DamageCoefficient_calc(c.status.Fire_DMG_Boost, c.status.Skill_DMG_Boost),
-                WeakMultiplier(c.status.Weaken),
-                DamageCalc_defMultiplier(e.status.Level,
-                c.status.Level, e.status.Def, 0.0f, c.status.def_Ignore),
-                AttributeRes_calc(e.status.Fire_RES, c.status.Fire_RES_PEN),
-                DMGTaken_calc(c.status.Fire_DMG_Taken, c.status.Skill_DMG_Taken),
-                DMG_Mitigation_Multiplier(c.buffs),
-                BreakMulti_calc(e.status.Toughness),
-                &e.getStatus()
+                BaseDmg_calc(c->status.RealAtk, mTable.Himeko_SkillSingleTrajectoryTable.Get() * Skill_HitCount(HitCount), 0),
+                DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
+                DamageCoefficient_calc(c->status.Fire_DMG_Boost, c->status.Skill_DMG_Boost),
+                WeakMultiplier(c->status.Weaken),
+                DamageCalc_defMultiplier(e->status.Level,
+                c->status.Level, e->status.Def, 0.0f, c->status.def_Ignore),
+                AttributeRes_calc(e->status.Fire_RES, c->status.Fire_RES_PEN),
+                DMGTaken_calc(c->status.Fire_DMG_Taken, c->status.Skill_DMG_Taken),
+                DMG_Mitigation_Multiplier(c->buffs),
+                BreakMulti_calc(e->status.Toughness),
+                &e->getStatus()
             );
 	return dmg;
 }
 
-float HimekoDamageCalc::SkillAdjacent_DamageCalc(Character& c, Enemy& e,
+float HimekoDamageCalc::SkillAdjacent_DamageCalc(Character* c, Enemy* e,
 	int HitCount,
 	bool isCrit, BattleContext& ctx)
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c.status.RealAtk, mTable.Himeko_SkillSingleTrajectoryTable.Get() * SkillAdjacent_HitCount(HitCount), 0),
-                DamageCalc_critMultiplier(isCrit, c.status.CritDmg),
-                DamageCoefficient_calc(c.status.Fire_DMG_Boost, c.status.Skill_DMG_Boost),
-                WeakMultiplier(c.status.Weaken),
-                DamageCalc_defMultiplier(e.status.Level,
-                c.status.Level, e.status.Def, 0.0f, c.status.def_Ignore),
-                AttributeRes_calc(e.status.Fire_RES, c.status.Fire_RES_PEN),
-                DMGTaken_calc(c.status.Fire_DMG_Taken, c.status.Skill_DMG_Taken),
-                DMG_Mitigation_Multiplier(c.buffs),
-                BreakMulti_calc(e.status.Toughness),
-                &e.getStatus()
+                BaseDmg_calc(c->status.RealAtk, mTable.Himeko_SkillSingleTrajectoryTable.Get() * SkillAdjacent_HitCount(HitCount), 0),
+                DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
+                DamageCoefficient_calc(c->status.Fire_DMG_Boost, c->status.Skill_DMG_Boost),
+                WeakMultiplier(c->status.Weaken),
+                DamageCalc_defMultiplier(e->status.Level,
+                c->status.Level, e->status.Def, 0.0f, c->status.def_Ignore),
+                AttributeRes_calc(e->status.Fire_RES, c->status.Fire_RES_PEN),
+                DMGTaken_calc(c->status.Fire_DMG_Taken, c->status.Skill_DMG_Taken),
+                DMG_Mitigation_Multiplier(c->buffs),
+                BreakMulti_calc(e->status.Toughness),
+                &e->getStatus()
             );
 	return dmg;
 }
 
-float HimekoDamageCalc::Ult_DamageCalc(Character& c, Enemy& e,
+float HimekoDamageCalc::Ult_DamageCalc(Character* c, Enemy* e,
 	int HitCount,
 	bool isCrit, BattleContext& ctx)
 {
-	Himeko* himeko = static_cast<Himeko*>(&c);
+	Himeko* himeko = static_cast<Himeko*>(c);
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c.status.RealAtk, mTable.Himeko_UltTrajectoryTable.Get(), BaseDmg_Additive_calc(himeko, ctx, &e, "ult")),
-                DamageCalc_critMultiplier(isCrit, c.status.CritDmg),
-                DamageCoefficient_calc(c.status.Fire_DMG_Boost, c.status.Ult_DMG_Boost),
-                WeakMultiplier(c.status.Weaken),
-                DamageCalc_defMultiplier(e.status.Level,
-                c.status.Level, e.status.RealDef, 0.0f, c.status.def_Ignore),
-                AttributeRes_calc(e.status.Fire_RES, c.status.Fire_RES_PEN),
-                DMGTaken_calc(c.status.Fire_DMG_Taken, c.status.Ult_DMG_Taken),
-                DMG_Mitigation_Multiplier(c.buffs),
-                BreakMulti_calc(e.status.Toughness),
-                &e.getStatus()
+                BaseDmg_calc(c->status.RealAtk, mTable.Himeko_UltTrajectoryTable.Get(), BaseDmg_Additive_calc(himeko, ctx, e, "ult")),
+                DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
+                DamageCoefficient_calc(c->status.Fire_DMG_Boost, c->status.Ult_DMG_Boost),
+                WeakMultiplier(c->status.Weaken),
+                DamageCalc_defMultiplier(e->status.Level,
+                c->status.Level, e->status.RealDef, 0.0f, c->status.def_Ignore),
+                AttributeRes_calc(e->status.Fire_RES, c->status.Fire_RES_PEN),
+                DMGTaken_calc(c->status.Fire_DMG_Taken, c->status.Ult_DMG_Taken),
+                DMG_Mitigation_Multiplier(c->buffs),
+                BreakMulti_calc(e->status.Toughness),
+                &e->getStatus()
             );
 	return dmg;
 }
 
-float HimekoDamageCalc::FollowUp_DamageCalc(Character& c, Enemy& e,
+float HimekoDamageCalc::FollowUp_DamageCalc(Character* c, Enemy* e,
 	int HitCount,
 	bool isCrit, BattleContext& ctx)
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c.status.RealAtk, mTable.Himeko_GiftTrajectoryTable.Get() * FollowUp_HitCount(HitCount), 0),
-                DamageCalc_critMultiplier(isCrit, c.status.CritDmg),
-                DamageCoefficient_calc(c.status.Fire_DMG_Boost, c.status.Fire_DMG_Boost),
-                WeakMultiplier(c.status.Weaken),
-                DamageCalc_defMultiplier(e.status.Level,
-                c.status.Level, e.status.Def, 0.0f, c.status.def_Ignore),
-                AttributeRes_calc(e.status.Fire_RES, c.status.Fire_RES_PEN),
-                DMGTaken_calc(c.status.Fire_DMG_Taken, c.status.Follow_DMG_Taken),
-                DMG_Mitigation_Multiplier(c.buffs),
-                BreakMulti_calc(e.status.Toughness),
-                &e.getStatus()
+                BaseDmg_calc(c->status.RealAtk, mTable.Himeko_GiftTrajectoryTable.Get() * FollowUp_HitCount(HitCount), 0),
+                DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
+                DamageCoefficient_calc(c->status.Fire_DMG_Boost, c->status.Fire_DMG_Boost),
+                WeakMultiplier(c->status.Weaken),
+                DamageCalc_defMultiplier(e->status.Level,
+                c->status.Level, e->status.Def, 0.0f, c->status.def_Ignore),
+                AttributeRes_calc(e->status.Fire_RES, c->status.Fire_RES_PEN),
+                DMGTaken_calc(c->status.Fire_DMG_Taken, c->status.Follow_DMG_Taken),
+                DMG_Mitigation_Multiplier(c->buffs),
+                BreakMulti_calc(e->status.Toughness),
+                &e->getStatus()
             );
 	return dmg;
 }

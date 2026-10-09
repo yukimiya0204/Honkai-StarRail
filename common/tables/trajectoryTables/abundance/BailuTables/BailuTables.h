@@ -1,7 +1,7 @@
 #pragma once
 
-#include "../../CharacterTrajectoryTable.h"
-class BailuTables : public CharacterTrajectoryTable {
+#include "../../../CharacterTable.h"
+class BailuTables : public CharacterTable {
 public:
     BailuTables();
     ~BailuTables();

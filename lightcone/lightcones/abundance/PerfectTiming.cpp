@@ -1,7 +1,6 @@
 #include "PerfectTiming.h"
 #include "..\..\..\battle\BattleContext.h"
 #include "..\..\..\character\Character.h"
-#include "..\..\..\battle\BattleContext.h"
 PerfectTiming::PerfectTiming(int rank)
 {
     id = LIGHTCONE_ID_Perfect_Timing;

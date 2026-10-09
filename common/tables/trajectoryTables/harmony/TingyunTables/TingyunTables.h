@@ -1,8 +1,8 @@
 #pragma once
 
-#include "../../CharacterTrajectoryTable.h"
+#include "../../../CharacterTable.h"
 
-class TingyunTables : public CharacterTrajectoryTable {
+class TingyunTables : public CharacterTable {
 public:
 	TingyunTables();
 	~TingyunTables();

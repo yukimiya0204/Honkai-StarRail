@@ -1,8 +1,8 @@
 #pragma once
 
-#include "../../CharacterTrajectoryTable.h"
+#include "../../../CharacterTable.h"
 
-class BladeTables : public CharacterTrajectoryTable {
+class BladeTables : public CharacterTable {
 public:
 	BladeTables();
 	~BladeTables();

@@ -1,7 +1,6 @@
 #include "TodayIsAnotherPeacefulDay.h"
 #include "..\..\..\battle\BattleContext.h"
 #include "..\..\..\character\Character.h"
-#include "..\..\..\battle\BattleContext.h"
 
 TodayIsAnotherPeacefulDay::TodayIsAnotherPeacefulDay(int rank)
 {

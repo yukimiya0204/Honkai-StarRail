@@ -242,7 +242,7 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         isCrit = isCritical();
 
         //ダメージ計算
-        dmg = mDamageCalc.Damage(*this, target, Basic, -1, isCrit, ctx);
+        dmg = mDamageCalc.Damage(this, &target, Basic, -1, isCrit, ctx);
         dmg_total += dmg;
 
         reductionToughness(target, 10.0f, ELEMENT_WIND, ctx);
