@@ -11,11 +11,11 @@ Character* BattleContext::getCharacterById(CharacterID id) const {
     return nullptr;
 }
 
-Character* BattleContext::getCharacterByName(std::string name, int character_id) const{
+Character* BattleContext::getCharacterByName(std::string name, CharacterID character_id) const{
     for(auto* c : party)
     {
-        if(c->status.name == name && getCharacterIndex(c) == character_id)
-        return c;
+        if(c->status.name == name && c->id == character_id)
+            return c;
     }
 
     return nullptr;
