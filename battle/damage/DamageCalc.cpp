@@ -7,9 +7,6 @@
 #include "DamageCalc.h"
 #include "..\..\common\Types.h"
 #include "..\..\character\Character.h"
-#include "..\..\character\characters\abundance\Bailu\Bailu.h"
-#include "..\..\character\characters\erudition\Himeko\Himeko.h"
-#include "..\..\character\characters\harmony\Bronya\Bronya.h"
 #include "..\BattleContext.h"
 #include "..\..\lightcone\lightcones\preservation\ThisIsMe.h"
 
