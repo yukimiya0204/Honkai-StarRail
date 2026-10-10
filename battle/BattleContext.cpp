@@ -18,19 +18,6 @@ Character* BattleContext::getLeftCharacterByIndex(int index) const {
     return nullptr;
 }
 
-Enemy* BattleContext::getRightEnemyByIndex(int index) const {
-    if(index + 1 < (int)enemies.size()) {
-        return enemies[index + 1];
-    }
-    return nullptr;
-}
-
-Enemy* BattleContext::getLeftEnemyByIndex(int index) const {
-    if(index - 1 >= 0) {
-        return enemies[index - 1];
-    }
-    return nullptr;
-}
 
 Character* BattleContext::getCharacterById(CharacterID id) const {
     for(auto* c : party) { // メンバ変数の party を使用
@@ -65,15 +52,16 @@ Character* BattleContext::getCharacterByLightConeId(LightConeID lightConeId) con
     return nullptr;
 }
 
+//敵から見た右
 Enemy* BattleContext::getRightEnemyByIndex(int index) const {
-    if(index + 1 < (int)enemies.size()) {
+    if(index - 1 >= 0) {
         return enemies[index - 1];
     }
     return nullptr;
 }
-
+//敵から見た左
 Enemy* BattleContext::getLeftEnemyByIndex(int index) const {
-    if(index - 1 >= 0) {
+    if(index + 1 < (int)enemies.size()) {
         return enemies[index + 1];
     }
     return nullptr;
