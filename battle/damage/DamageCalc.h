@@ -5,7 +5,7 @@
 #include <variant>
 
 #include "..\..\character\Status.h"
-#include "..\..\battle\BattleContext.h"
+#include "..\BattleContext.h"
 
 class Character;
 class Enemy;

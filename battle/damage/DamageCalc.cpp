@@ -7,7 +7,6 @@
 #include "DamageCalc.h"
 #include "..\..\common\Types.h"
 #include "..\..\character\Character.h"
-#include "..\BattleContext.h"
 #include "..\..\lightcone\lightcones\preservation\ThisIsMe.h"
 
 
