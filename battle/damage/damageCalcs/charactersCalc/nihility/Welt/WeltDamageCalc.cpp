@@ -68,7 +68,7 @@ float WeltDamageCalc::Ult_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
                 (
-                    BaseDmg_calc(c->status.RealAtk, Ult_HitCount(HitCount), 0),
+                    BaseDmg_calc(c->status.RealAtk, Ult_HitCount(HitCount), BaseDmg_Additive_calc(c, ctx, e, "ult")),
                     DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                     DamageCoefficient_calc(c->status.Imaginary_DMG_Boost, c->status.Ult_DMG_Boost),
                     WeakMultiplier(c->status.Weaken),

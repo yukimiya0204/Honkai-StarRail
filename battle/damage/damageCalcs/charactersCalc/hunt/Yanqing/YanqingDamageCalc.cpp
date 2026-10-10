@@ -1,5 +1,4 @@
 #include "YanqingDamageCalc.h"
-#include "../../../../../../character/characters/hunt/Yanqing/Yanqing.h"
 YanqingDamageCalc::YanqingDamageCalc() {}
 YanqingDamageCalc::~YanqingDamageCalc() {}
 
@@ -58,10 +57,9 @@ float YanqingDamageCalc::Skill_DamageCalc(Character* c, Enemy* e, int HitCount, 
 
 float YanqingDamageCalc::Ult_DamageCalc(Character* c, Enemy* e, int HitCount, bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
-	Yanqing* yanqing = static_cast<Yanqing*>(c);
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c->status.RealAtk, mTable.Yanqing_UltTrajectoryTable.Get(), BaseDmg_Additive_calc(yanqing, ctx, e, "ult")),
+                BaseDmg_calc(c->status.RealAtk, mTable.Yanqing_UltTrajectoryTable.Get(), BaseDmg_Additive_calc(c, ctx, e, "ult")),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                 DamageCoefficient_calc(c->status.Ice_DMG_Boost, c->status.Ult_DMG_Boost),
                 WeakMultiplier(c->status.Weaken),

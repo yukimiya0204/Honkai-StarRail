@@ -1,5 +1,4 @@
 #include "SeeleDamageCalc.h"
-#include "../../../../../../character/characters/hunt/Seele/Seele.h"
 
 SeeleDamageCalc::SeeleDamageCalc() {}
 SeeleDamageCalc::~SeeleDamageCalc() {}
@@ -60,10 +59,9 @@ float SeeleDamageCalc::Skill_DamageCalc(Character* c, Enemy* e, int HitCount, bo
 float SeeleDamageCalc::Ult_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
-	Seele* seele = static_cast<Seele*>(c);
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c->status.RealAtk, Seele_UltTrajectoryTable.Get(), BaseDmg_Additive_calc(seele, ctx, e, "ult")),
+                BaseDmg_calc(c->status.RealAtk, mTable.Seele_UltTrajectoryTable.Get(), BaseDmg_Additive_calc(c, ctx, e, "ult")),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                 DamageCoefficient_calc(c->status.Quantum_DMG_Boost, c->status.Ult_DMG_Boost),
                 WeakMultiplier(c->status.Weaken),

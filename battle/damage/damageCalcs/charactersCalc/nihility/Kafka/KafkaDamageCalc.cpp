@@ -1,5 +1,4 @@
 #include "KafkaDamageCalc.h"
-#include "../../../../../../character/characters/nihility/Kafka/Kafka.h"
 
 KafkaDamageCalc::KafkaDamageCalc() {}
 KafkaDamageCalc::~KafkaDamageCalc() {}
@@ -86,11 +85,9 @@ float KafkaDamageCalc::Ult_DamageCalc(Character* c, Enemy* e,
 	int HitCount, 
 	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
-	Kafka* kafka = static_cast<Kafka*>(c);
-
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c->status.RealAtk, mTable.Kafka_UltTrajectoryTable.Get(), BaseDmg_Additive_calc(kafka, ctx, e, "ult")),
+                BaseDmg_calc(c->status.RealAtk, mTable.Kafka_UltTrajectoryTable.Get(), BaseDmg_Additive_calc(c, ctx, e, "ult")),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                 DamageCoefficient_calc(c->status.Lightning_DMG_Boost, c->status.Ult_DMG_Boost),
                 WeakMultiplier(c->status.Weaken),
