@@ -5,7 +5,6 @@
 #include <string>
 #include "..\..\..\Character.h"
 #include "..\..\..\..\enemy\Enemy.h"
-#include "..\..\..\..\common\tables\trajectoryTables\erudition\HimekoTables\HimekoTables.h"
 #include "..\..\..\..\battle\damage\damageCalcs\charactersCalc\erudition\Himeko\HimekoDamageCalc.h"
 
 

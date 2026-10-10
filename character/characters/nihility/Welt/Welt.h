@@ -5,7 +5,6 @@
 
 #include "..\..\..\Character.h"
 #include "..\..\..\..\enemy\Enemy.h"
-#include "..\..\..\..\common\tables\trajectoryTables\nihility\WeltTables\WeltTables.h"
 #include "..\..\..\..\battle\damage\damageCalcs\charactersCalc\nihility\Welt\WeltDamageCalc.h"
 
 class Welt : public Character

@@ -5,7 +5,6 @@
 
 #include "..\..\..\Character.h"
 #include "..\..\..\..\enemy\Enemy.h"
-#include "..\..\..\..\common\tables\trajectoryTables\abundance\BailuTables\BailuTables.h"
 #include "..\..\..\..\battle\damage\damageCalcs\charactersCalc\abundance\Bailu\BailuDamageCalc.h"
 class Bailu : public Character
 {

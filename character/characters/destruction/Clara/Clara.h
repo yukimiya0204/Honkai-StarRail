@@ -5,7 +5,6 @@
 
 #include "..\..\..\Character.h"
 #include "..\..\..\..\enemy\Enemy.h"
-#include "..\..\..\..\common\tables\trajectoryTables\destruction\ClaraTables\ClaraTables.h"
 #include "..\..\..\..\battle\damage\damageCalcs\charactersCalc\destruction\Clara\ClaraDamageCalc.h"
 
 class Clara : public Character{

@@ -5,7 +5,6 @@
 #include <string>
 #include "..\..\..\Character.h"
 #include "..\..\..\..\enemy\Enemy.h"
-#include "..\..\..\..\common\tables\trajectoryTables\nihility\KafkaTables\KafkaTables.h"
 #include "..\..\..\..\battle\damage\damageCalcs\charactersCalc\nihility\Kafka\KafkaDamageCalc.h"
 
 

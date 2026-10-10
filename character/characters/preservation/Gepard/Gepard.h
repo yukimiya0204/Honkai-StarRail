@@ -5,7 +5,6 @@
 
 #include "..\..\..\Character.h"
 #include "..\..\..\..\enemy\Enemy.h"
-#include "..\..\..\..\common\tables\trajectoryTables\preservation\GepardTables\GepardTables.h"
 #include "..\..\..\..\battle\damage\damageCalcs\charactersCalc\preservation\Gepard\GepardDamageCalc.h"
 
 

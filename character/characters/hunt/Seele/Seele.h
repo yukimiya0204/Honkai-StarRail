@@ -5,7 +5,6 @@
 #include <string>
 #include "..\..\..\Character.h"
 #include "..\..\..\..\enemy\Enemy.h"
-#include "..\..\..\..\common\tables\trajectoryTables\hunt\SeeleTables\SeeleTables.h"
 #include "..\..\..\..\battle\damage\damageCalcs\charactersCalc\hunt\Seele\SeeleDamageCalc.h"
 
 

@@ -5,7 +5,6 @@
 
 #include "..\..\..\Character.h"
 #include "..\..\..\..\enemy\Enemy.h"
-#include "..\..\..\..\common\tables\trajectoryTables\nihility\SilverWolf_EnhancedTables\SilverWolf_EnhancedTables.h"
 #include "..\..\..\..\battle\damage\damageCalcs\charactersCalc\nihility\SilverWolf_Enhanced\SilverWolfEnhancedDamageCalc.h"
 
 class SilverWolf_Enhanced : public Character
