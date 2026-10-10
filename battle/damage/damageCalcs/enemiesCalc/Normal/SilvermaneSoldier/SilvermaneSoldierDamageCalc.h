@@ -12,4 +12,5 @@ public:
 
 	float EnemyDamage(Character* c, Enemy* e, ActType type, int HitCount,
 		bool isCrit, BattleContext& ctx) override;
+	float act(Character* c, Enemy* e, int HitCount, bool isCrit, BattleContext& ctx);
 };

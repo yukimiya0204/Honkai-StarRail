@@ -12,4 +12,8 @@ public:
 
 	float EnemyDamage(Character* c, Enemy* e, ActType type, int HitCount,
 		bool isCrit, BattleContext& ctx) override;
+private:
+	float Barrage(Character* c, Enemy* e, int HitCount, bool isCrit, BattleContext& ctx);
+	float Barrage_Adjacent(Character* c, Enemy* e, int HitCount, bool isCrit, BattleContext& ctx);
+	float followUp(Character* c, Enemy* e, int HitCount, bool isCrit, BattleContext& ctx);
 };

@@ -12,4 +12,6 @@ public:
 
 	float EnemyDamage(Character* c, Enemy* e, ActType type, int HitCount,
 		bool isCrit, BattleContext& ctx) override;
+private:
+	float Piercing_Grenade(Character* c, Enemy* e, int HitCount, bool isCrit, BattleContext& ctx);
 };

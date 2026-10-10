@@ -135,6 +135,5 @@ void AutomatonSpider::IfKilledEnemy(BattleContext& ctx) {
             rightEnemy->takeDamage(static_cast<int>(dmg), nullptr, "splash", ctx);
         }
     }
-    
-    
+
 }
