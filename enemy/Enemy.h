@@ -5,6 +5,7 @@
 
 
 #include "..\common\Element.h"
+#include "../common/Types.h"
 #include "..\common\Math.h"
 
 
