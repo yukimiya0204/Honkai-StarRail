@@ -30,7 +30,7 @@ void SilvermaneSoldier::act(BattleContext& ctx) {
     printf("[%s] %s に攻撃！\n",
         name.c_str(), target->status.name.c_str());
 
-    float dmg = mDamageCalc.EnemyDamage(target, this, ActType_1, -1, false, ctx);
+    float dmg = mDamageCalc.EnemyDamage(target, this, ActType_1, -1, false, 0.0f, 0.0f, ctx);
     BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(&target), false, static_cast<int>(dmg), "EtoC", "enemy_basic");
     target->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
 

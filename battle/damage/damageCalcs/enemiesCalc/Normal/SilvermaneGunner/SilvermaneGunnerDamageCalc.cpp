@@ -5,7 +5,7 @@ SilvermaneGunnerDamageCalc::SilvermaneGunnerDamageCalc() {}
 SilvermaneGunnerDamageCalc::~SilvermaneGunnerDamageCalc() {}
 
 float SilvermaneGunnerDamageCalc::EnemyDamage(Character* c, Enemy* e, ActType type, int HitCount,
-	bool isCrit, BattleContext& ctx) {
+	bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {
 	switch (type) {
 	case ActType_1: return Piercing_Grenade(c, e, HitCount, isCrit, ctx);
 	default: return 0.0f;

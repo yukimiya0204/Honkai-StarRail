@@ -10,13 +10,13 @@ float BailuDamageCalc::Damage(
     Enemy* e,
     AttackType type,
     int HitCount,
-    bool isCrit,
+    bool isCrit, float parameter1, float parameter2,
     BattleContext& ctx)
 {
     switch(type)
     {
         case Basic: 
-            return Basic_DamageCalc(c, e, HitCount, isCrit, ctx);
+            return Basic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
         default:
             return 0.0f;
     }
@@ -25,7 +25,7 @@ float BailuDamageCalc::Damage(
 
 float BailuDamageCalc::Basic_DamageCalc(
     Character* c, Enemy* e,
-    int HitCount, bool isCrit, BattleContext& ctx)
+    int HitCount, bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
     float dmg = Damage_calc
     (

@@ -5,24 +5,24 @@ WeltDamageCalc::~WeltDamageCalc() {}
 
 float WeltDamageCalc::Damage(Character* c, Enemy* e, AttackType type, 
 	int HitCount, 
-	bool isCrit, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 
 	switch(type)
 	{
-		case Basic: return Basic_DamageCalc(c, e, HitCount, isCrit, ctx);
-		case Skill: return Skill_DamageCalc(c, e, HitCount, isCrit, ctx);
-		case Ultimate: return Ult_DamageCalc(c, e, HitCount, isCrit, ctx);
-		case Additional1: return Additional1_DamageCalc(c, e, HitCount, isCrit, ctx);
-		case Additional2: return Additional2_DamageCalc(c, e, HitCount, isCrit, ctx);
-		case Additional3: return Additional3_DamageCalc(c, e, HitCount, isCrit, ctx);
+		case Basic: return Basic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+		case Skill: return Skill_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+		case Ultimate: return Ult_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+		case Additional1: return Additional1_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+		case Additional2: return Additional2_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+		case Additional3: return Additional3_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
 		default: return 0.0f;
 	}
 }
 
 float WeltDamageCalc::Basic_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
-	bool isCrit, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 	float dmg = Damage_calc
         (
@@ -43,7 +43,7 @@ float WeltDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
 
 float WeltDamageCalc::Skill_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
-	bool isCrit, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 	float dmg = Damage_calc
         (
@@ -64,7 +64,7 @@ float WeltDamageCalc::Skill_DamageCalc(Character* c, Enemy* e,
 
 float WeltDamageCalc::Ult_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
-	bool isCrit, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 	float dmg = Damage_calc
                 (
@@ -85,7 +85,7 @@ float WeltDamageCalc::Ult_DamageCalc(Character* c, Enemy* e,
 
 float WeltDamageCalc::Additional1_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
-	bool isCrit, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 	float dmg = Damage_calc
         (
@@ -106,7 +106,7 @@ float WeltDamageCalc::Additional1_DamageCalc(Character* c, Enemy* e,
 
 float WeltDamageCalc::Additional2_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
-	bool isCrit, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 	float dmg = Damage_calc
         (
@@ -127,7 +127,7 @@ float WeltDamageCalc::Additional2_DamageCalc(Character* c, Enemy* e,
 
 float WeltDamageCalc::Additional3_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
-	bool isCrit, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 	float dmg = Damage_calc
         (

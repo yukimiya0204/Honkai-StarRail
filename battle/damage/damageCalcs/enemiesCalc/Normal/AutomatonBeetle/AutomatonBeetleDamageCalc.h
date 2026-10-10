@@ -12,7 +12,7 @@ public:
 
     float EnemyDamage(Character* c, Enemy* e,
         ActType type, int HitCount,
-        bool isCrit, BattleContext& ctx);
+        bool isCrit, float parameter1, float parameter2, BattleContext& ctx);
 private:
     float UnstableForcefieldDamage(Character* c, Enemy* e,
         int HitCount,

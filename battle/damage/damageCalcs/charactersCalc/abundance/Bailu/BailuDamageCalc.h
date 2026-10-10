@@ -13,7 +13,7 @@ public:
         Enemy* e,
         AttackType type,
         int HitCount,
-        bool isCrit,
+        bool isCrit, float parameter1, float parameter2,
         BattleContext& ctx) override;
 private:
 
@@ -21,5 +21,5 @@ private:
         Character* c,
         Enemy* e,
         int HitCount, 
-        bool isCrit, BattleContext& ctx) override;
+        bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
 };

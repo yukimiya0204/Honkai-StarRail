@@ -8,26 +8,26 @@ public:
 	WeltTables mTable;
 	float Damage(Character* c, Enemy* e, AttackType type,
 		int HitCount, 
-		bool isCrit, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
 private:
 	float Basic_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
-		bool isCrit, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
 	float Skill_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
-		bool isCrit, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
 	float Ult_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
-		bool isCrit, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
 	float Additional1_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
-		bool isCrit, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
 	float Additional2_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
-		bool isCrit, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
 	float Additional3_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
-		bool isCrit, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
 
 	float Ult_HitCount(int hitCount);
 

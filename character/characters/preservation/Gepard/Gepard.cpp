@@ -221,7 +221,7 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
             // 乱数生成の初期化
             isCrit = isCritical();
             //ダメージ計算
-            dmg = mDamageCalc.Damage(this, &target, Skill, i, isCrit, ctx);
+            dmg = mDamageCalc.Damage(this, &target, Skill, i, isCrit, 0.0f, 0.0f, ctx);
             dmg_total += dmg;
             //ログの記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "skill" );

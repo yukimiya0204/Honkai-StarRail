@@ -11,7 +11,7 @@ public:
 	AutomatonSpiderTables mTable;
 
     float EnemyDamage(Character* c, Enemy* e, ActType type, int HitCount,
-		bool isCrit, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
 private:
     float SelfExplodingModule(Character* c, Enemy* e, 
         int HitCount, 

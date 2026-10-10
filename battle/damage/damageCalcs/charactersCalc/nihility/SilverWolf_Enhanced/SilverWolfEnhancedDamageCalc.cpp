@@ -5,21 +5,21 @@ SilverWolfEnhancedDamageCalc::~SilverWolfEnhancedDamageCalc() {}
 
 float SilverWolfEnhancedDamageCalc::Damage(Character* c, Enemy* e, AttackType type, 
 	int HitCount, 
-	bool isCrit, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 
 	switch(type)
 	{
-		case Basic: return Basic_DamageCalc(c, e, HitCount, isCrit, ctx);
-		case Skill: return Skill_DamageCalc(c, e, HitCount, isCrit, ctx);
-		case Ultimate: return Ult_DamageCalc(c, e, HitCount, isCrit, ctx);
+		case Basic: return Basic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+		case Skill: return Skill_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+		case Ultimate: return Ult_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
 		default: return 0.0f;
 	}
 }
 
 float SilverWolfEnhancedDamageCalc::Basic_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
-	bool isCrit, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 	float dmg = Damage_calc
             (
@@ -40,7 +40,7 @@ float SilverWolfEnhancedDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
 
 float SilverWolfEnhancedDamageCalc::Skill_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
-	bool isCrit, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 	float dmg = Damage_calc
         (
@@ -62,7 +62,7 @@ float SilverWolfEnhancedDamageCalc::Skill_DamageCalc(Character* c, Enemy* e,
 
 float SilverWolfEnhancedDamageCalc::Ult_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
-	bool isCrit, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 
 	float dmg = Damage_calc

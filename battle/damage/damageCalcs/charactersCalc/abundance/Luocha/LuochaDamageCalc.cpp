@@ -3,7 +3,7 @@
 LuochaDamageCalc::LuochaDamageCalc() {}
 LuochaDamageCalc::~LuochaDamageCalc() {}
 
-float LuochaDamageCalc::Damage(Character* c, Enemy* e, AttackType type, int HitCount, bool isCrit, BattleContext& ctx)
+float LuochaDamageCalc::Damage(Character* c, Enemy* e, AttackType type, int HitCount, bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 	switch(type)
 	{

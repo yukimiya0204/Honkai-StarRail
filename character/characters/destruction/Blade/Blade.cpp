@@ -152,7 +152,7 @@ void Blade::useNormalBasicAttack(Enemy& target, BattleContext& ctx, int select)
             // 乱数生成の初期化
             isCrit = isCritical();
             //ダメージ計算　
-            dmg = mDamageCalc.Damage(this, &target, Basic, i, isCrit, ctx);
+            dmg = mDamageCalc.Damage(this, &target, Basic, i, isCrit, 0.0f, 0.0f, ctx);
             dmg_total += dmg;
 
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
@@ -221,7 +221,7 @@ void Blade::useEnhancedBasicAttack(Enemy& target, BattleContext& ctx, int select
             //乱数生成の初期化
             isCrit = isCritical();
             //ダメージ計算 変更
-            dmg = mDamageCalc.Damage(this, &target, EnhancedBasic, i, isCrit, ctx);
+            dmg = mDamageCalc.Damage(this, &target, EnhancedBasic, i, isCrit, 0.0f, 0.0f, ctx);
             dmg_total += dmg;
             
             //靭性削り
@@ -258,7 +258,7 @@ void Blade::useEnhancedBasicAttack(Enemy& target, BattleContext& ctx, int select
                 //乱数生成の初期化
                 isCrit = isCritical();
                 //ダメージ計算 変更
-                dmg = mDamageCalc.Damage(this, enemy, EnhancedBasic_Adjacent, i, isCrit, ctx);
+                dmg = mDamageCalc.Damage(this, enemy, EnhancedBasic_Adjacent, i, isCrit, 0.0f, 0.0f, ctx);
                 dmg_total += dmg;
                 dmg_personal += dmg;
 
@@ -329,7 +329,7 @@ void Blade::useFollowUpAttack(BattleContext& ctx)
                 // 乱数生成の初期化
                 isCrit = isCritical();
                 //ダメージ計算　
-                dmg = mDamageCalc.Damage(this, enemy, FollowUp, i, isCrit, ctx);
+                dmg = mDamageCalc.Damage(this, enemy, FollowUp, i, isCrit, 0.0f, 0.0f, ctx);
                 dmg_total += dmg;
                 dmg_personal += dmg;
 
@@ -511,7 +511,7 @@ void Blade::useUltimate(Enemy& target, BattleContext& ctx, int select)
         isCrit = isCritical();
 
         //ダメージ計算 変更
-        dmg = mDamageCalc.Damage(this, &target, Ultimate, -1, isCrit, ctx);
+        dmg = mDamageCalc.Damage(this, &target, Ultimate, -1, isCrit, ultHpAmount, 0.0f, ctx);
         dmg_total += dmg;
         
         //靭性削り
@@ -545,7 +545,7 @@ void Blade::useUltimate(Enemy& target, BattleContext& ctx, int select)
             //乱数生成の初期化
             isCrit = isCritical();
             //ダメージ計算 変更
-            dmg = mDamageCalc.Damage(this, enemy, Ultimate, -1, isCrit, ctx);
+            dmg = mDamageCalc.Damage(this, enemy, Ultimate, -1, isCrit, ultHpAmount, 0.0f, ctx);
             dmg_total += dmg;
             dmg_personal = dmg;
             

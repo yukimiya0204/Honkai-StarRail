@@ -21,6 +21,8 @@ public:
         AttackType type,
         int HitCount,
         bool isCrit,
+        float parameter1,
+        float parameter2,
         BattleContext& ctx) {return 0.0f;};
     
     virtual float EnemyDamage(
@@ -29,6 +31,8 @@ public:
         ActType type,
         int HitCount,
         bool isCrit,
+        float parameter1,
+        float parameter2,
         BattleContext& ctx) {return 0.0f;};
 
     float CalcToughnessBreak(const float baseToughness, 
@@ -103,120 +107,120 @@ protected:
         Character* c,
         Enemy* e,
         int HitCount, 
-        bool isCrit, BattleContext& ctx) {return 0.0f;};
+        bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {return 0.0f;};
     virtual float BasicAdjacent_DamageCalc(
         Character* c,
         Enemy* e,
         int HitCount, 
-        bool isCrit, BattleContext& ctx) {return 0.0f;};
+        bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {return 0.0f;};
     //enhanced basic attack to target (main or adjacent)
     virtual float EnhancedBasic_DamageCalc(
         Character* c,
         Enemy* e,
         int HitCount, 
-        bool isCrit, BattleContext& ctx) {return 0.0f;};
+        bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {return 0.0f;};
     virtual float EnhancedBasicAdjacent_DamageCalc(
         Character* c,
         Enemy* e,
         int HitCount, 
-        bool isCrit, BattleContext& ctx) {return 0.0f;};
+        bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {return 0.0f;};
     //skill attack to target (main or adjacent)
     virtual float Skill_DamageCalc(
         Character* c,
         Enemy* e,
         int HitCount, 
-        bool isCrit, BattleContext& ctx) {return 0.0f;};
+        bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {return 0.0f;};
     virtual float SkillAdjacent_DamageCalc(
         Character* c,
         Enemy* e,
         int HitCount, 
-        bool isCrit, BattleContext& ctx) {return 0.0f;};
+        bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {return 0.0f;};
     //enhanced skill attack to target (main or adjacent)
     virtual float EnhancedSkill_DamageCalc(
         Character* c,
         Enemy* e,
         int HitCount, 
-        bool isCrit, BattleContext& ctx) {return 0.0f;};
+        bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {return 0.0f;};
     virtual float EnhancedSkillAdjacent_DamageCalc(
         Character* c,
         Enemy* e,
         int HitCount, 
-        bool isCrit, BattleContext& ctx) {return 0.0f;};
+        bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {return 0.0f;};
     //ultimate attack to target (main or adjacent)
     virtual float Ult_DamageCalc(
         Character* c,
         Enemy* e,
         int HitCount, 
-        bool isCrit, BattleContext& ctx) {return 0.0f;};
+        bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {return 0.0f;};
     virtual float UltAdjacent_DamageCalc(
         Character* c,
         Enemy* e,
         int HitCount, 
-        bool isCrit, BattleContext& ctx) {return 0.0f;};
+        bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {return 0.0f;};
     //enhanced ultimate attack to target (main or adjacent)
     virtual float EnhancedUlt_DamageCalc(
         Character* c,
         Enemy* e,
         int HitCount, 
-        bool isCrit, BattleContext& ctx) {return 0.0f;};
+        bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {return 0.0f;};
     virtual float EnhancedUltAdjacent_DamageCalc(
         Character* c,
         Enemy* e,
         int HitCount, 
-        bool isCrit, BattleContext& ctx) {return 0.0f;};
+        bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {return 0.0f;};
     //follow up attack to target (main or adjacent)
     virtual float FollowUp_DamageCalc(
         Character* c,
         Enemy* e,
         int HitCount, 
-        bool isCrit, BattleContext& ctx) {return 0.0f;};
+        bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {return 0.0f;};
     virtual float FollowUpAdjacent_DamageCalc(
         Character* c,
         Enemy* e,
         int HitCount, 
-        bool isCrit, BattleContext& ctx) {return 0.0f;};
+        bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {return 0.0f;};
     //enhanced follow up attack to target (main or adjacent)
     virtual float EnhancedFollowUp_DamageCalc(
         Character* c,
         Enemy* e,
         int HitCount, 
-        bool isCrit, BattleContext& ctx) {return 0.0f;};
+        bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {return 0.0f;};
     virtual float EnhancedFollowUpAdjacent_DamageCalc(
         Character* c,
         Enemy* e,
         int HitCount, 
-        bool isCrit, BattleContext& ctx) {return 0.0f;};
+        bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {return 0.0f;};
     //additional attack to targtet 
     virtual float Additional1_DamageCalc(
         Character* c,
         Enemy* e,
         int HitCount, 
-        bool isCrit, BattleContext& ctx) {return 0.0f;};
+        bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {return 0.0f;};
     virtual float Additional2_DamageCalc(
         Character* c,
         Enemy* e,
         int HitCount, 
-        bool isCrit, BattleContext& ctx) {return 0.0f;};
+        bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {return 0.0f;};
     virtual float Additional3_DamageCalc(
         Character* c,
         Enemy* e,
         int HitCount, 
-        bool isCrit, BattleContext& ctx) {return 0.0f;};
+        bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {return 0.0f;};
     
     //enhanced additional attack to target
     virtual float EnhancedAdditional1_DamageCalc(
         Character* c,
         Enemy* e,
         int HitCount, 
-        bool isCrit, BattleContext& ctx) {return 0.0f;};
+        bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {return 0.0f;};
     virtual float EnhancedAdditional2_DamageCalc(
         Character* c,
         Enemy* e,
         int HitCount, 
-        bool isCrit, BattleContext& ctx) {return 0.0f;};
+        bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {return 0.0f;};
     virtual float EnhancedAdditional3_DamageCalc(
         Character* c,
         Enemy* e,
         int HitCount, 
-        bool isCrit, BattleContext& ctx) {return 0.0f;};
+        bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {return 0.0f;};
 };

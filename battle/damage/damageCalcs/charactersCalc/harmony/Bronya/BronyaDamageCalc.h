@@ -8,9 +8,9 @@ public:
 	BronyaTables mTable;
 	float Damage(Character* c, Enemy* e, AttackType type,
 		int HitCount, 
-		bool isCrit, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
 private:
 	float Basic_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
-		bool isCrit, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
 };

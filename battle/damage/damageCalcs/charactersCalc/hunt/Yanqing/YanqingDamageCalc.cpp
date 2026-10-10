@@ -4,21 +4,21 @@ YanqingDamageCalc::YanqingDamageCalc() {}
 YanqingDamageCalc::~YanqingDamageCalc() {}
 
 float YanqingDamageCalc::Damage(Character* c, Enemy* e, AttackType type, 
-	int HitCount, bool isCrit, BattleContext& ctx)
+	int HitCount, bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 
 	switch(type)
 	{
-		case Basic: return Basic_DamageCalc(c, e, HitCount, isCrit, ctx);
-		case Skill: return Skill_DamageCalc(c, e, HitCount, isCrit, ctx);
-		case Ultimate: return Ult_DamageCalc(c, e, HitCount, isCrit, ctx);
-		case FollowUp: return FollowUp_DamageCalc(c, e, HitCount, isCrit, ctx);
-		case Additional1: return Additional1_DamageCalc(c, e, HitCount, isCrit, ctx);
+		case Basic: return Basic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+		case Skill: return Skill_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+		case Ultimate: return Ult_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+		case FollowUp: return FollowUp_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+		case Additional1: return Additional1_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
         default: return 0.0f;
 	}
 }
 
-float YanqingDamageCalc::Basic_DamageCalc(Character* c, Enemy* e, int HitCount, bool isCrit, BattleContext& ctx)
+float YanqingDamageCalc::Basic_DamageCalc(Character* c, Enemy* e, int HitCount, bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 	float dmg = Damage_calc
             (
@@ -37,7 +37,7 @@ float YanqingDamageCalc::Basic_DamageCalc(Character* c, Enemy* e, int HitCount, 
 	return dmg;
 }
 
-float YanqingDamageCalc::Skill_DamageCalc(Character* c, Enemy* e, int HitCount, bool isCrit, BattleContext& ctx)
+float YanqingDamageCalc::Skill_DamageCalc(Character* c, Enemy* e, int HitCount, bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 	float dmg = Damage_calc
             (
@@ -56,7 +56,7 @@ float YanqingDamageCalc::Skill_DamageCalc(Character* c, Enemy* e, int HitCount, 
 	return dmg;
 }
 
-float YanqingDamageCalc::Ult_DamageCalc(Character* c, Enemy* e, int HitCount, bool isCrit, BattleContext& ctx)
+float YanqingDamageCalc::Ult_DamageCalc(Character* c, Enemy* e, int HitCount, bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 	Yanqing* yanqing = static_cast<Yanqing*>(c);
 	float dmg = Damage_calc
@@ -76,7 +76,7 @@ float YanqingDamageCalc::Ult_DamageCalc(Character* c, Enemy* e, int HitCount, bo
 	return dmg;
 }
 
-float YanqingDamageCalc::FollowUp_DamageCalc(Character* c, Enemy* e, int HitCount, bool isCrit, BattleContext& ctx)
+float YanqingDamageCalc::FollowUp_DamageCalc(Character* c, Enemy* e, int HitCount, bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 	float dmg = Damage_calc
             (
@@ -95,7 +95,7 @@ float YanqingDamageCalc::FollowUp_DamageCalc(Character* c, Enemy* e, int HitCoun
 	return dmg;
 }
 
-float YanqingDamageCalc::Additional1_DamageCalc(Character* c, Enemy* e, int HitCount, bool isCrit, BattleContext& ctx)
+float YanqingDamageCalc::Additional1_DamageCalc(Character* c, Enemy* e, int HitCount, bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 	float dmg = Damage_calc
             (

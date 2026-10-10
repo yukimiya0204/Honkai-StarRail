@@ -5,20 +5,20 @@ TingyunDamageCalc::~TingyunDamageCalc() {}
 
 float TingyunDamageCalc::Damage(Character* c, Enemy* e, AttackType type,
 	int HitCount, 
-	bool isCrit, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 
 	switch(type)
 	{
-		case Basic: return Basic_DamageCalc(c, e, HitCount, isCrit, ctx);
-		case Additional1: return Additional1_DamageCalc(c, e, HitCount, isCrit, ctx);
+		case Basic: return Basic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+		case Additional1: return Additional1_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
 		default: return 0.0f;
 	}
 }
 
 float TingyunDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
 	int HitCount,
-	bool isCrit, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 	float dmg = Damage_calc
             (
@@ -40,7 +40,7 @@ float TingyunDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
 
 float TingyunDamageCalc::Additional1_DamageCalc(Character* c, Enemy* e,
 	int HitCount,
-	bool isCrit, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 	float dmg = Damage_calc
             (

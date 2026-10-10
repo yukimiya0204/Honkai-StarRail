@@ -1294,7 +1294,7 @@ float Enemy::SkillDoTDmg(BattleContext& ctx, BuffEntry& buff, Character* charact
         {
             bool isCrit = character->isCritical();
             Gepard* gepard = dynamic_cast<Gepard*>(character);
-            dmg = gepard->mDamageCalc.Damage(character, this, Additional1, -1, isCrit, ctx);
+            dmg = gepard->mDamageCalc.Damage(character, this, Additional1, -1, isCrit, 0.0f, 0.0f, ctx);
             break;
         }
         case DEBUFFID_YANQING_GIFT_FROZEN:

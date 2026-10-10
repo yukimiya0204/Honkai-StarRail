@@ -8,7 +8,7 @@ AutomatonBeetleDamageCalc::~AutomatonBeetleDamageCalc() {
 
 float AutomatonBeetleDamageCalc::EnemyDamage(Character* c, Enemy* e,
     ActType type, int HitCount,
-    bool isCrit, BattleContext& ctx) {
+    bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {
     switch (type) {
     case ActType::ActType_1:
         return UnstableForcefieldDamage(c, e, HitCount, isCrit, ctx);

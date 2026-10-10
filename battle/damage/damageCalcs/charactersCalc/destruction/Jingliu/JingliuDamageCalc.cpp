@@ -3,7 +3,7 @@
 JingliuDamageCalc::JingliuDamageCalc() {}
 JingliuDamageCalc::~JingliuDamageCalc() {}
 
-float JingliuDamageCalc::Damage(Character*, Enemy*, AttackType type, int, bool, BattleContext&)
+float JingliuDamageCalc::Damage(Character*, Enemy*, AttackType type, int, bool, float parameter1, float parameter2, BattleContext&)
 {
 	switch(type)
 	{

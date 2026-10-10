@@ -211,7 +211,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx, int select)
     {
         isCrit = isCritical();
         //ダメージ計算
-        dmg = mDamageCalc.Damage(this, e, FollowUp, -1, isCrit, ctx);
+        dmg = mDamageCalc.Damage(this, e, FollowUp, -1, isCrit, 0.0f, 0.0f, ctx);
         dmg_total += dmg;
 
         //靭性削り
@@ -298,7 +298,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
            isCrit = isCritical();
 
         //ダメージ計算
-        dmg = mDamageCalc.Damage(this, e, EnhancedFollowUp, -1, isCrit, ctx);
+        dmg = mDamageCalc.Damage(this, e, EnhancedFollowUp, -1, isCrit, 0.0f, 0.0f, ctx);
 
         dmg_total += dmg;
 
@@ -343,7 +343,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
             else
             {
                 dmg_personal = mDamageCalc.Damage(this, adjacentEnemy, EnhancedFollowUp_Adjacent,
-                -1, false, ctx);
+                -1, false, 0.0f, 0.0f, ctx);
                 
                 // ログに記録
                 BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(adjacentEnemy), isCrit, static_cast<int>(dmg), "CtoE", "counter" );
@@ -423,7 +423,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         isCrit = isCritical();
 
         //ダメージ計算
-        dmg = mDamageCalc.Damage(this, &target, Basic, -1, isCrit, ctx);
+        dmg = mDamageCalc.Damage(this, &target, Basic, -1, isCrit, 0.0f, 0.0f, ctx);
         dmg_total += dmg;
 
         //靭性削り
@@ -498,7 +498,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
         //敵が攻撃可能なとき
         else
         {
-            dmg = mDamageCalc.Damage(this, e, Skill, -1, isCrit, ctx);
+            dmg = mDamageCalc.Damage(this, e, Skill, -1, isCrit, 0.0f, 0.0f, ctx);
             dmg_personal += dmg;
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
             
@@ -511,7 +511,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
                     isCrit = isCritical();
 
                     //ダメージ計算
-                    dmg = mDamageCalc.Damage(this, e, FollowUp, -1, isCrit, ctx);
+                    dmg = mDamageCalc.Damage(this, e, FollowUp, -1, isCrit, 0.0f, 0.0f, ctx);
                     dmg_personal += dmg;
                     //ログに記録
                     BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg), "CtoE", "skill" );

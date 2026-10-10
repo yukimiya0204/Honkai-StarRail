@@ -61,7 +61,7 @@ void AutomatonSpider::Ram_Act(BattleContext& ctx){
     printf("[%s] %s に攻撃！\n",
     name.c_str(), target->status.name.c_str());
 
-    dmg = mDamageCalc.EnemyDamage(target, this, ActType_2, -1, false, ctx);
+    dmg = mDamageCalc.EnemyDamage(target, this, ActType_2, -1, false, 0.0f, 0.0f, ctx);
     BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(target), static_cast<int>(dmg), false, "EtoC", "enemy_basic");
     target->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
     
@@ -83,7 +83,7 @@ void AutomatonSpider::SelfExplotionModule_Act(BattleContext& ctx){
     printf("[%s] %s に攻撃！\n",
     name.c_str(), target->status.name.c_str());
     
-    dmg = mDamageCalc.EnemyDamage(target, this, ActType_1, -1, false, ctx);
+    dmg = mDamageCalc.EnemyDamage(target, this, ActType_1, -1, false, 0.0f, 0.0f, ctx);
     BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(target), static_cast<int>(dmg), false, "EtoC", "enemy_basic");
     target->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_FIRE);
         printf("爆発モジュール起動\n");
@@ -91,7 +91,7 @@ void AutomatonSpider::SelfExplotionModule_Act(BattleContext& ctx){
 
     for(auto & t : targets){
         printf("[SelfExplotionModule_Act] %s\n", t->status.name.c_str());
-        dmg = mDamageCalc.EnemyDamage(t, this, ActType_1, -1, false, ctx);
+        dmg = mDamageCalc.EnemyDamage(t, this, ActType_1, -1, false, 0.0f, 0.0f, ctx);
         BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(t), static_cast<int>(dmg), false, "EtoC", "enemy_basic");
         t->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_FIRE);
     }
@@ -111,7 +111,7 @@ void AutomatonSpider::IfKilledEnemy(BattleContext& ctx) {
 
     // 2. 隣接する敵（例: 左右のインデックス）にダメージを与える
     if(leftEnemy != nullptr && leftEnemy->isAlive()) {
-        dmg = mDamageCalc.EnemyDamage(nullptr, this, ActType_3, -1, false, ctx);
+        dmg = mDamageCalc.EnemyDamage(nullptr, this, ActType_3, -1, false, 0.0f, 0.0f, ctx);
         if(leftEnemy->isTargetable()) {   
             BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(leftEnemy), static_cast<int>(dmg), false, "EtoE", "enemy_basic");
             leftEnemy->takeDamage(0, nullptr, "splash", ctx);
@@ -124,7 +124,7 @@ void AutomatonSpider::IfKilledEnemy(BattleContext& ctx) {
     }
 
     if(rightEnemy != nullptr && rightEnemy->isAlive()) {
-        dmg = mDamageCalc.EnemyDamage(nullptr, this, ActType_4, -1, false, ctx);
+        dmg = mDamageCalc.EnemyDamage(nullptr, this, ActType_4, -1, false, 0.0f, 0.0f, ctx);
         if(rightEnemy->isTargetable()) {   
             BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(rightEnemy), static_cast<int>(dmg), false, "EtoE", "enemy_basic");
             rightEnemy->takeDamage(0, nullptr, "splash", ctx);

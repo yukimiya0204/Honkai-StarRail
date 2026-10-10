@@ -5,23 +5,23 @@ KafkaDamageCalc::KafkaDamageCalc() {}
 KafkaDamageCalc::~KafkaDamageCalc() {}
 
 float KafkaDamageCalc::Damage(Character* c, Enemy* e, AttackType type, 
-	int HitCount, bool isCrit, BattleContext& ctx)
+	int HitCount, bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 
 	switch(type)
 	{
-		case Basic: return Basic_DamageCalc(c, e, HitCount, isCrit, ctx);
-		case Skill: return Skill_DamageCalc(c, e, HitCount, isCrit, ctx);
-		case Skill_Adjacent: return SkillAdjacent_DamageCalc(c, e, HitCount, isCrit, ctx);
-		case Ultimate: return Ult_DamageCalc(c, e, HitCount, isCrit, ctx);
-		case FollowUp: return FollowUp_DamageCalc(c, e, HitCount, isCrit, ctx);
+		case Basic: return Basic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+		case Skill: return Skill_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+		case Skill_Adjacent: return SkillAdjacent_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+		case Ultimate: return Ult_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+		case FollowUp: return FollowUp_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
 		default: return 0.0f;
 	}
 }
 
 float KafkaDamageCalc::Basic_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
-	bool isCrit, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 	float dmg = Damage_calc
             (
@@ -42,7 +42,7 @@ float KafkaDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
 
 float KafkaDamageCalc::Skill_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
-	bool isCrit, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 	float dmg = Damage_calc
             (
@@ -63,7 +63,7 @@ float KafkaDamageCalc::Skill_DamageCalc(Character* c, Enemy* e,
 
 float KafkaDamageCalc::SkillAdjacent_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
-	bool isCrit, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 	float dmg = Damage_calc
                 (
@@ -84,7 +84,7 @@ float KafkaDamageCalc::SkillAdjacent_DamageCalc(Character* c, Enemy* e,
 
 float KafkaDamageCalc::Ult_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
-	bool isCrit, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 	Kafka* kafka = static_cast<Kafka*>(c);
 
@@ -107,7 +107,7 @@ float KafkaDamageCalc::Ult_DamageCalc(Character* c, Enemy* e,
 
 float KafkaDamageCalc::FollowUp_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
-	bool isCrit, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 	float dmg = Damage_calc
             (

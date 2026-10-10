@@ -121,7 +121,7 @@ float Tingyun::onGiftAdditionalDmg(Enemy& target, BattleContext& ctx, float curr
         {
             isCrit = isCritical();
             // ダメージ計算
-            dmg = mDamageCalc.Damage(c, &target, Additional, -1, isCrit, ctx);
+            dmg = mDamageCalc.Damage(c, &target, Additional, -1, isCrit, 0.0f, 0.0f, ctx);
             dmg_total += dmg;
             // ログに追加
             BattleLog::addDamage(
@@ -246,7 +246,7 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         {
             isCrit = isCritical();
             //ダメージ計算
-            dmg = mDamageCalc.Damage(this, &target, Basic, i, isCrit, ctx);
+            dmg = mDamageCalc.Damage(this, &target, Basic, i, isCrit, 0.0f, 0.0f, ctx);
             dmg_total += dmg;
 
             BattleLog::addDamage
@@ -594,7 +594,7 @@ float Tingyun::onSkillAdditional(Enemy& target, BattleContext& ctx, float curren
         // 乱数生成 of 初期化
         isCrit = isCritical();
         // ダメージ計算
-        dmg = mDamageCalc.Damage(this, &target, Additional, -1, isCrit, ctx);
+        dmg = mDamageCalc.Damage(this, &target, Additional, -1, isCrit, 0.0f, 0.0f, ctx);
         dmg_total += dmg;
         // ログに追加
         BattleLog::addDamage(
