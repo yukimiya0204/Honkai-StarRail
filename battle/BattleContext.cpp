@@ -197,14 +197,6 @@ std::vector<Enemy*>& BattleContext::returnTarget(Character* c, int input, int se
     return targetEnemies;
 }
 
-std::vector<Character*>& BattleContext::returnTargetCharacter(Character* c, int input, int selectCharacter){
-
-    std::vector<Character*>& party = getParty();
-    static std::vector<Character*> targetCharacters;
-    targetCharacters.clear();
-
-    
-}
 
 void BattleContext::debugReturnTarget(std::vector<Enemy*>& targetEnemies, int selectEnemy){
     std::vector<Enemy*>& enemies = getEnemies();

@@ -7,6 +7,7 @@
 #include "..\character\characters\nihility\Welt\Welt.h"
 #include "..\character\characters\harmony\Tingyun\Tingyun.h"
 #include "..\character\characters\preservation\Gepard\Gepard.h"
+#include "..\battle\damage\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\loader\JsonLoader.h"
 #include "..\battle\BattleLog.h"
 #include "..\battle\BattleContext.h"
@@ -896,7 +897,7 @@ float Enemy::BleedDmg(BattleContext& ctx, BuffEntry& buff, Character* character)
     {
     character->lightCone->onDoT(ctx, this);
     }
-    float dmg = dotCalc.CalcBleedDmg(&character->status, &status, isEliteEnemy);
+    float dmg = DoTCalc::CalcBleedDmg(&character->status, &status, isEliteEnemy);
     return dmg;
 } 
 
@@ -906,7 +907,7 @@ float Enemy::BurnDmg(BattleContext& ctx, BuffEntry& buff, Character* character)
     {
         character->lightCone->onDoT(ctx, this);
     }
-    return dotCalc.CalcBurnDmg(&character->status, &status);
+    return DoTCalc::CalcBurnDmg(&character->status, &status);
 }
 
 float Enemy::FrozenDmg(BattleContext& ctx, BuffEntry& buff, Character* character)
@@ -915,7 +916,7 @@ float Enemy::FrozenDmg(BattleContext& ctx, BuffEntry& buff, Character* character
     {
         character->lightCone->onDoT(ctx, this);
     }
-    return dotCalc.CalcFrozenDmg(&character->status, &status);
+    return DoTCalc::CalcFrozenDmg(&character->status, &status);
 }
 
 float Enemy::ShockDmg(BattleContext& ctx, BuffEntry& buff, Character* character)
@@ -924,7 +925,7 @@ float Enemy::ShockDmg(BattleContext& ctx, BuffEntry& buff, Character* character)
     {
         character->lightCone->onDoT(ctx, this);
     }
-    return dotCalc.CalcShockDmg(&character->status, &status);
+    return DoTCalc::CalcShockDmg(&character->status, &status);
 }
 
 float Enemy::WindShearDmg(BattleContext& ctx, BuffEntry& buff, Character* character)
@@ -933,7 +934,7 @@ float Enemy::WindShearDmg(BattleContext& ctx, BuffEntry& buff, Character* charac
     {
         character->lightCone->onDoT(ctx, this);
     }
-    return dotCalc.CalcWindshearDmg(&character->status, &status, buff.stack, isEliteEnemy);
+    return DoTCalc::CalcWindshearDmg(&character->status, &status, buff.stack, isEliteEnemy);
 }
 
 float Enemy::EntanglementDmg(BattleContext& ctx, BuffEntry& buff, Character* character)
@@ -942,7 +943,7 @@ float Enemy::EntanglementDmg(BattleContext& ctx, BuffEntry& buff, Character* cha
     {
         character->lightCone->onDoT(ctx, this);
     }
-    return dotCalc.CalcEntanglementDmg(&character->status, &status, buff.stack);
+    return DoTCalc::CalcEntanglementDmg(&character->status, &status, buff.stack);
 }
 
 float Enemy::DoTDmg(BattleContext& ctx, BuffEntry& buff, Character* character)
@@ -1287,7 +1288,7 @@ float Enemy::SkillDoTDmg(BattleContext& ctx, BuffEntry& buff, Character* charact
     float dmg = 0.0f;
     switch(buff.buffId) {
         case DEBUFFID_HIMEKO_ADDITIONAL1:
-            dmg = dotCalc.HimekoSkillBurnDmg(&character->status, &status, buff.value);
+            dmg = DoTCalc::HimekoSkillBurnDmg(&character->status, &status, buff.value);
             break;
         case DEBUFFID_GEPARD_SKILL_FROZEN:
         {
@@ -1297,13 +1298,13 @@ float Enemy::SkillDoTDmg(BattleContext& ctx, BuffEntry& buff, Character* charact
             break;
         }
         case DEBUFFID_YANQING_GIFT_FROZEN:
-            dmg = dotCalc.YanqingGiftFrozenDmg(&character->status, this, buff.value);
+            dmg = DoTCalc::YanqingGiftFrozenDmg(&character->status, this, buff.value);
             break;
         case DEBUFFID_KAFKA_ULT_SHOCK:
-            dmg = dotCalc.KafkaUltShockDoTDmg(&character->status, &status, buff.value);
+            dmg = DoTCalc::KafkaUltShockDoTDmg(&character->status, &status, buff.value);
             break;
         case BUFFID_TREND_OF_THE_UNIVERSAL_MARKET_BURN:
-            dmg = dotCalc.TrendOfTheUniversalMarketBurnDmg(&character->status, &status, buff.value);
+            dmg = DoTCalc::TrendOfTheUniversalMarketBurnDmg(&character->status, &status, buff.value);
             break;
         default:
             break;

@@ -4,7 +4,6 @@
 #include <functional>
 #include <variant>
 
-#include "..\..\character\Status.h"
 #include "..\BattleContext.h"
 
 class Character;

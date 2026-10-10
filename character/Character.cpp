@@ -754,7 +754,7 @@ void Character::tickDebuffs(BattleContext& ctx) {
                 {
                     // sourceId からアタッカーのステータスを取得
                     Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
-                    float dmg = CalcBleedDmg(&attacker->status, &status, attacker->isEliteEnemy);
+                    float dmg = DoTCalc::CalcBleedDmg(&attacker->status, &status, attacker->isEliteEnemy);
                     BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), false, static_cast<int>(dmg), "EtoC", "dot_bleed");
                     takeDebuff(static_cast<int>(dmg), ELEMENT_PHYSICAL);
                     buff.duration--;
@@ -767,7 +767,7 @@ void Character::tickDebuffs(BattleContext& ctx) {
                 {
                     // sourceId からアタッカーのステータスを取得
                     Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
-                    float dmg = CalcBurnDmg(&attacker->status, &status);
+                    float dmg = DoTCalc::CalcBurnDmg(&attacker->status, &status);
                     BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), false, static_cast<int>(dmg), "EtoC", "dot_burn");
                     takeDebuff(static_cast<int>(dmg), ELEMENT_FIRE);
                     buff.duration--;
@@ -780,7 +780,7 @@ void Character::tickDebuffs(BattleContext& ctx) {
                 case DEBUFF_FROZEN:
                 {
                     Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
-                    float dmg = CalcFrozenDmg(&attacker->status, &status);
+                    float dmg = DoTCalc::CalcFrozenDmg(&attacker->status, &status);
                     BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), false, static_cast<int>(dmg), "EtoC", "dot_frozen");
                     takeDebuff(static_cast<int>(dmg), ELEMENT_ICE);
                     buff.duration--;
@@ -799,7 +799,7 @@ void Character::tickDebuffs(BattleContext& ctx) {
                 {
                     // sourceId からアタッカーのステータスを取得
                     Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
-                    float dmg = CalcShockDmg(&attacker->status, &status);
+                    float dmg = DoTCalc::CalcShockDmg(&attacker->status, &status);
                     BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), false, static_cast<int>(dmg), "EtoC", "dot_shock");
                     takeDebuff(static_cast<int>(dmg), ELEMENT_LIGHTNING);
                     buff.duration--;
@@ -812,7 +812,7 @@ void Character::tickDebuffs(BattleContext& ctx) {
                 {
                     // sourceId からアタッカーのステータスを取得
                     Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
-                    float dmg = CalcWindshearDmg(&attacker->status, &status, buff.stack, buff.stack);
+                    float dmg = DoTCalc::CalcWindshearDmg(&attacker->status, &status, buff.stack, buff.stack);
                     BattleLog::addDamage(static_cast<void*>(attacker), static_cast<void*>(this), false, static_cast<int>(dmg), "EtoC", "dot_windshear");
                     takeDebuff(static_cast<int>(dmg), ELEMENT_WIND);
                     buff.duration--;
@@ -1002,7 +1002,7 @@ void Character::tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff){
         case DEBUFFID_SILVERMANEGUNNER_BLEED:
         {
             Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
-            float dmg = SilvermaneGunnerSkillBleedDmg(&attacker->status, &status, buff.value);
+            float dmg = DoTCalc::SilvermaneGunnerSkillBleedDmg(&attacker->status, &status, buff.value);
             BattleLog::addDamage(static_cast<void*>(attacker), static_cast<void*>(this), false, static_cast<int>(dmg), "EtoC", "dot_bleed");
             takeDebuff(static_cast<int>(dmg), ELEMENT_PHYSICAL); 
             printf("[物理持続] %s に %d ダメージ (残り%dターン)\n",//デバック用

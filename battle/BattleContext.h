@@ -34,7 +34,6 @@ public:
     std::vector<Enemy*>& getAdjacentTargets(Enemy* e, int selectEnemy);
     std::vector<Character*>& getAdjacentCharacters(Character* c, int selectCharacter);
     std::vector<Enemy*>& returnTarget(Character* c, int input, int selectEnemy);
-    std::vector<Character*>& returnTargetCharacter(Character* c, int input, int selectCharacter);
     std::vector<Character*>& getParty() { return party; }
     std::vector<Enemy*>& getEnemies() { return enemies; } 
     BattleSimulator& getBattleSimulator() { return battleSimulator; }
