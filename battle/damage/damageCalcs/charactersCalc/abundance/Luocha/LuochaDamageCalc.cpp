@@ -15,8 +15,8 @@ float LuochaDamageCalc::Damage(Character* c, Enemy* e, AttackType type, int HitC
 		case EnhancedUltimate:
 		case FollowUp:
 		case EnhancedFollowUp:
-		case Additional:
-		case EnhancedAdditional:
+		case Additional1:
+		case Additional2:
 		default:
 			return 0.0f;
 	}
