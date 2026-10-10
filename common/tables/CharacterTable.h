@@ -1,5 +1,6 @@
-#include "trajectoryTables/TrajectoryTable.h"
+#pragma once
 
+#include "trajectoryTables/TrajectoryTable.h"
 #include "../../character/Status.h"
 
 class CharacterTable {

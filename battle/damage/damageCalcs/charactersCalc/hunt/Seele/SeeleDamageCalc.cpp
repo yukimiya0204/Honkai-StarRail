@@ -76,17 +76,6 @@ float SeeleDamageCalc::Ult_DamageCalc(Character* c, Enemy* e,
     return dmg;
 }
 
-float SeeleDamageCalc::EnhancedSkill_DamageCalc(Character* c, Enemy* e,
-	int HitCount, bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
-{
-	
-}
-
-float SeeleDamageCalc::FollowUp_DamageCalc(Character* c, Enemy* e,
-	int HitCount, bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
-{
-
-}
 
 float SeeleDamageCalc::Basic_HitCount(int hitCount)
 {

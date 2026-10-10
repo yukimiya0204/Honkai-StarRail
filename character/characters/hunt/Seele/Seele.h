@@ -102,7 +102,6 @@ private:
     void addSpeedBoostBySkill() ;//25%速度ブーストを発動
     void additionalTurn(); //追加ターン
 
-
     void WhenKillEnemyBuff();//昇格２
     void isZouhukuBuff();//昇格４
     void SpeedUpByBasicAttack();//昇格６
