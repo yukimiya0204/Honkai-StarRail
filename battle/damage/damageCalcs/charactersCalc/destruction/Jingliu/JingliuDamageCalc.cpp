@@ -15,8 +15,8 @@ float JingliuDamageCalc::Damage(Character*, Enemy*, AttackType type, int, bool, 
 		case EnhancedUltimate:
 		case FollowUp:
 		case EnhancedFollowUp:
-		case Additional:
-		case EnhancedAdditional:
+		case Additional1:
+		case Additional2:
 		default:
 			return 0.0f;
 	}
