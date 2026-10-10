@@ -17,7 +17,7 @@ float DartingArrow::getAttackBoost() const
     return table[rank - 1];
 }
 
-void DartingArrow::onWarmerKill(BattleContext& ctx)
+void DartingArrow::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;

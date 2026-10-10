@@ -63,7 +63,7 @@ void HolidayThermaeEscapade::applyDebuff(BattleContext& ctx, Enemy* enemy)
     enemy->addBuff(debuff);
 }
 
-void HolidayThermaeEscapade::onAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
+void HolidayThermaeEscapade::onAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     for(Enemy* enemy : targetEnemies)

@@ -41,7 +41,7 @@ void GeniusesRepose::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void GeniusesRepose::onWarmerKill(BattleContext& ctx)
+void GeniusesRepose::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};

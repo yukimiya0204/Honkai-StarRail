@@ -41,7 +41,7 @@ void ForTomorrowsJourney::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void ForTomorrowsJourney::onWarmerUltimateEnd(BattleContext& ctx , std::vector<Enemy*>&)
+void ForTomorrowsJourney::onWarmerUltimateEnd(BattleContext& ctx , std::vector<Enemy*>&, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};

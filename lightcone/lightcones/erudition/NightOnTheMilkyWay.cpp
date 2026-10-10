@@ -55,7 +55,7 @@ void NightOnTheMilkyWay::onTurnStart(BattleContext& ctx){
 
 }
 
-void NightOnTheMilkyWay::onWarmerBreakEff(BattleContext& ctx, Enemy*){
+void NightOnTheMilkyWay::onWarmerBreakEff(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select){
     Character* character = ctx.getCharacterByLightCone(*this);
 
             printf("[onBreakEff] buff前\n");

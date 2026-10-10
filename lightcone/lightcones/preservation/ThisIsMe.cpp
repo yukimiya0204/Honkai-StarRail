@@ -60,7 +60,7 @@ void ThisIsMe::onEquip(BattleContext& ctx)
     character->addBuff(buff2);
 }
 
-void ThisIsMe::onWarmerUltimateEnd(BattleContext& ctx, std::vector<Enemy*>& enemies)
+void ThisIsMe::onWarmerUltimateEnd(BattleContext& ctx, std::vector<Enemy*>& enemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     activatedEnemies.clear();

@@ -35,7 +35,7 @@ Character* PastAndFuture::getNextAlly(BattleContext& ctx) const
     return nextAlly;
 }
 
-void PastAndFuture::onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>&)
+void PastAndFuture::onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>&, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     Character* nextAlly = getNextAlly(ctx);

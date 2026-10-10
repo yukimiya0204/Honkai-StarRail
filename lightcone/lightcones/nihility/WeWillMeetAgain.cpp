@@ -165,13 +165,13 @@ std::vector<float*> WeWillMeetAgain::elementStatus(BattleContext& ctx, Enemy* en
     return statusList;
 }
 
-void WeWillMeetAgain::onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*>& enemies)
+void WeWillMeetAgain::onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*>& enemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     applyAdditionalDmg(ctx, enemies);
 }
 
-void WeWillMeetAgain::onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>& enemies)
+void WeWillMeetAgain::onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>& enemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     applyAdditionalDmg(ctx, enemies);

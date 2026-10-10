@@ -8,7 +8,7 @@ public:
 
     void onEquip(BattleContext& ctx) override;
     void onWarmerHit(BattleContext& ctx, Enemy* enemy) override;
-    void onHealEnd(Character* target, BattleContext& ctx) override;
+    void onHealEnd(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select) override;
     void onMyTurnStart(BattleContext& ctx) override;
 private:
     void applyCritDmgBuff(BattleContext& ctx);

@@ -62,13 +62,13 @@ void WarmthShortensColdNights::onEquip(BattleContext& ctx)
     character->addBuff(healRateBuff);
 }
 
-void WarmthShortensColdNights::onBasicAttack(BattleContext& ctx, std::vector<Enemy*>&)
+void WarmthShortensColdNights::onBasicAttack(BattleContext& ctx, std::vector<Enemy*>&, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     healMember(ctx);
 }
 
-void WarmthShortensColdNights::onSkill(BattleContext& ctx, std::vector<Enemy*>&)
+void WarmthShortensColdNights::onSkill(BattleContext& ctx, std::vector<Enemy*>&, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     healMember(ctx);

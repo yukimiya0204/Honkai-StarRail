@@ -69,7 +69,7 @@ void ShadowedByNight::onBattleStart(BattleContext& ctx )
     isActivated = true;
 }
 
-void ShadowedByNight::onWarmerBreakEff(BattleContext& ctx , Enemy*)
+void ShadowedByNight::onWarmerBreakEff(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if(isActivated) return;

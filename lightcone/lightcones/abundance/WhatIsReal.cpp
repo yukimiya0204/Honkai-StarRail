@@ -69,7 +69,7 @@ void WhatIsReal::onEquip(BattleContext& ctx)
 
 }
 
-void WhatIsReal::onWarmerBasicAttackEnd(BattleContext& ctx , std::vector<Enemy*>&)
+void WhatIsReal::onWarmerBasicAttackEnd(BattleContext& ctx , std::vector<Enemy*>&, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     character->heal(static_cast<int>(character->status.MaxHp * getHealRate() + getHealValue()));

@@ -6,8 +6,8 @@ class WarmthShortensColdNights : public LightCone {
 public:
     WarmthShortensColdNights(int rank);
     void onEquip(BattleContext& ctx) override;
-    void onBasicAttack(BattleContext& ctx, std::vector<Enemy*>& targetEnemies) override;
-    void onSkill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies) override;
+    void onBasicAttack(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select) override;
+    void onSkill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select) override;
 private:
     float getHpRate() const;
     float getHealRate() const;

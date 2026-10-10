@@ -55,7 +55,7 @@ void ReturnToDarkness::onWarmerCriticalHit(BattleContext& ctx, Enemy* enemy)
     }
 }
 
-void ReturnToDarkness::onAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
+void ReturnToDarkness::onAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     wasActivated = false;

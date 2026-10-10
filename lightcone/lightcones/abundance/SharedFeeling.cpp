@@ -61,7 +61,7 @@ void SharedFeeling::onEquip(BattleContext& ctx)
     character->addBuff(epBuff);
 }
 
-void SharedFeeling::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>&)
+void SharedFeeling::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>&, int select)
 {
     for (Character* member : ctx.getParty()) {
         member->gainEP(getEP());

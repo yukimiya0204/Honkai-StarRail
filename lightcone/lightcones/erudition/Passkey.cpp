@@ -39,7 +39,7 @@ void Passkey::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void Passkey::onWarmerSkillEnd(BattleContext& ctx , std::vector<Enemy*>&)
+void Passkey::onWarmerSkillEnd(BattleContext& ctx , std::vector<Enemy*>&, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if(wasActivated) character->gainEP(getEP());

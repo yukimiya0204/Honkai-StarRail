@@ -50,7 +50,7 @@ void NinjaRecordSoundHunt::onWarmerHit(BattleContext& ctx, Enemy*)
     applyCritDmgBuff(ctx);
 }
 
-void NinjaRecordSoundHunt::onHealEnd(Character* target, BattleContext& ctx)
+void NinjaRecordSoundHunt::onHealEnd(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     applyCritDmgBuff(ctx);

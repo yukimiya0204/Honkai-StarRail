@@ -44,7 +44,7 @@ void UnderTheBlueSky::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void UnderTheBlueSky::onWarmerKill(BattleContext& ctx )
+void UnderTheBlueSky::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;

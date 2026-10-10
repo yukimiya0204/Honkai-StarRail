@@ -18,7 +18,7 @@ float MeshingCogs::getEP() const
     return table[rank - 1];
 }
 
-void MeshingCogs::onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>&)
+void MeshingCogs::onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>&, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if(restoredThisTurn) return;

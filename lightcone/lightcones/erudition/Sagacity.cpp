@@ -17,7 +17,7 @@ float Sagacity::getUltAtkBoost() const
     return table[rank - 1];
 }
 
-void Sagacity::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>&)
+void Sagacity::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>&, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;

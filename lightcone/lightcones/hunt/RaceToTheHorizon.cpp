@@ -41,7 +41,7 @@ void RaceToTheHorizon::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void RaceToTheHorizon::onFollowUpAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
+void RaceToTheHorizon::onFollowUpAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if(character->isBuffActive(BUFFID_RACE_TO_THE_HORIZON_CRIT_DMG_UP))

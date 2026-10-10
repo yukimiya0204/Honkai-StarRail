@@ -6,7 +6,7 @@ class HolidayThermaeEscapade : public LightCone {
 public:
     HolidayThermaeEscapade(int rank);
     void onEquip(BattleContext& ctx) override;
-    void onAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies) override;
+    void onAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select) override;
 private:
     float getDmgBoost() const;
     float getDmgTakenBoost() const;

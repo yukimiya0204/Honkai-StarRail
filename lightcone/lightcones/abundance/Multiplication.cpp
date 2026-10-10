@@ -17,7 +17,7 @@ float Multiplication::getActionPoints() const
     return table[rank - 1];
 }
 
-void Multiplication::onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*>&)
+void Multiplication::onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*>&, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     ActionPoints& ap = ctx.getActionPoints();

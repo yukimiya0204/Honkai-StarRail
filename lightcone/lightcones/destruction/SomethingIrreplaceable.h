@@ -9,7 +9,7 @@ public:
 
     void onEquip(BattleContext& ctx)    override;
     void onTurnStart(BattleContext& ctx) override;
-    void onKill(BattleContext& ctx) override;
+    void onKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select) override;
     void onHit(BattleContext& ctx, Enemy* enemy) override;
 
 private:

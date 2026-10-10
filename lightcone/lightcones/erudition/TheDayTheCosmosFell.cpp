@@ -51,7 +51,7 @@ void TheDayTheCosmosFell::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void TheDayTheCosmosFell::onWarmerAttackEnd(BattleContext& ctx , std::vector<Enemy*>& targetEnemies)
+void TheDayTheCosmosFell::onWarmerAttackEnd(BattleContext& ctx , std::vector<Enemy*>& targetEnemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     int matchingWeaknessCount = 0;

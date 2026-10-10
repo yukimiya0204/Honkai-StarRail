@@ -18,7 +18,7 @@ float Adversarial::getSpeedBoost() const
     return table[rank - 1];
 }
 
-void Adversarial::onWarmerKill(BattleContext& ctx)
+void Adversarial::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     character->removeBuffByBuffId(BUFFID_ADVERSARIAL_SPD_UP);

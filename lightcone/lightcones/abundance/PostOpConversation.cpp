@@ -43,13 +43,13 @@ void PostOpConversation::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void PostOpConversation::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
+void PostOpConversation::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     character->status.HealingBoost += getHealingBoost();
 }
 
-void PostOpConversation::onWarmerUltimateEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
+void PostOpConversation::onWarmerUltimateEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     character->status.HealingBoost -= getHealingBoost();

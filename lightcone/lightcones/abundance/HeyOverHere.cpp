@@ -44,7 +44,7 @@ void HeyOverHere::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void HeyOverHere::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
+void HeyOverHere::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;

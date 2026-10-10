@@ -6,7 +6,7 @@ class TheSeriousnessOfBreakfast : public LightCone {
 public:
     TheSeriousnessOfBreakfast(int rank);
     void onEquip(BattleContext& ctx) override;
-    void onWarmerKill(BattleContext& ctx) override;
+    void onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select) override;
 private:
     float getDmgBoost() const;
     float getAtkBoost() const;

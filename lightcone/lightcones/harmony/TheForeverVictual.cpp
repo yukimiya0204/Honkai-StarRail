@@ -41,7 +41,7 @@ void TheForeverVictual::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void TheForeverVictual::onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>&)
+void TheForeverVictual::onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>&, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if (stackCount >= threshold) return;

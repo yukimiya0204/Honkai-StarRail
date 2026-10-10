@@ -47,7 +47,7 @@ void MemoriesOfThePast::onEquip(BattleContext& ctx)
     character->addBuff(epBuff);
 }
 
-void MemoriesOfThePast::onWarmerAttackEnd(BattleContext& ctx , std::vector<Enemy*>&)
+void MemoriesOfThePast::onWarmerAttackEnd(BattleContext& ctx , std::vector<Enemy*>&, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if (!available) return;

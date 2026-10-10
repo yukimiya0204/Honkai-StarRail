@@ -35,7 +35,7 @@ void PlanetaryRendezvous::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void PlanetaryRendezvous::onAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
+void PlanetaryRendezvous::onAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if(character->element == ctx.getCharacterByLightConeId(id)->element && !isActivated) 

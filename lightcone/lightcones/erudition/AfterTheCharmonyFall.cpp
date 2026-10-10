@@ -41,7 +41,7 @@ void AfterTheCharmonyFall::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void AfterTheCharmonyFall::onWarmerUltimateEnd(BattleContext& ctx , std::vector<Enemy*>&)
+void AfterTheCharmonyFall::onWarmerUltimateEnd(BattleContext& ctx , std::vector<Enemy*>&, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};

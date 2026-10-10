@@ -73,7 +73,7 @@ void SomethingIrreplaceable::onTurnStart(BattleContext& ctx){
     }
 }
 
-void SomethingIrreplaceable::onKill(BattleContext& ctx){
+void SomethingIrreplaceable::onKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select){
     Character* character = ctx.getCharacterByLightCone(*this);
     applyAttackBoostBuff(ctx);
     character->status.CurrentHp += character->status.Atk * HpHeal;

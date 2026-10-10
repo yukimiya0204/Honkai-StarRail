@@ -36,7 +36,7 @@ void Swordplay::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void Swordplay::onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>& enemies)
+void Swordplay::onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>& enemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if(!isActivated)

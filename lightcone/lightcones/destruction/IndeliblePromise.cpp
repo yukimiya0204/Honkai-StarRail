@@ -44,7 +44,7 @@ void IndeliblePromise::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void IndeliblePromise::onWarmerUltimate(BattleContext& ctx , std::vector<Enemy*>&)
+void IndeliblePromise::onWarmerUltimate(BattleContext& ctx , std::vector<Enemy*>&, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;

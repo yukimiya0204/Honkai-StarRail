@@ -5,9 +5,9 @@
 class DreamvilleAdventure : public LightCone {
 public:
     DreamvilleAdventure(int rank);
-    void onWarmerBasicAttack(BattleContext& ctx, std::vector<Enemy*>& targetEnemies) override;
-    void onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies) override;
-    void onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies) override;
+    void onWarmerBasicAttack(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select) override;
+    void onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select) override;
+    void onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select) override;
 private:
     enum Effect {
         BASIC_DMG_UP,

@@ -62,7 +62,7 @@ void NowhereToRun::onEquip(BattleContext& ctx)
     character->addBuff(healBuff);
 }
 
-void NowhereToRun::onWarmerKill(BattleContext& ctx)
+void NowhereToRun::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     float healAmount = character->status.RealAtk * getHealMultiplier();

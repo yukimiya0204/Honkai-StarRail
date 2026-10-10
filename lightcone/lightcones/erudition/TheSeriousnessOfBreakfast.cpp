@@ -41,7 +41,7 @@ void TheSeriousnessOfBreakfast::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void TheSeriousnessOfBreakfast::onWarmerKill(BattleContext& ctx)
+void TheSeriousnessOfBreakfast::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if (stackCount >= 3) return;

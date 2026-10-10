@@ -8,7 +8,7 @@ public:
    
 
     void onTurnStart(BattleContext& ctx) override;
-    void onWarmerBreakEff(BattleContext& ctx, Enemy* enemy) override;
+    void onWarmerBreakEff(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select) override;
     void DebugPrintBefore(BattleContext& ctx) override;
     void DebugPrintAfter(BattleContext& ctx) override;
 private:

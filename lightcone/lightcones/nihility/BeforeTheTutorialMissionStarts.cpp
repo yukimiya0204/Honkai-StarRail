@@ -47,7 +47,7 @@ void BeforeTheTutorialMissionStarts::onEquip(BattleContext& ctx)
     character->addBuff(buffEp);
 }
 
-void BeforeTheTutorialMissionStarts::onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
+void BeforeTheTutorialMissionStarts::onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     for (Enemy* enemy : targetEnemies)
