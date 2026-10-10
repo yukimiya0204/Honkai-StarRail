@@ -1,5 +1,4 @@
 #include "HimekoDamageCalc.h"
-#include "../../../../../../character/characters/erudition/Himeko/Himeko.h"
 
 HimekoDamageCalc::HimekoDamageCalc() {}
 
@@ -100,10 +99,9 @@ float HimekoDamageCalc::Ult_DamageCalc(Character* c, Enemy* e,
 	int HitCount,
 	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
-	Himeko* himeko = static_cast<Himeko*>(c);
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c->status.RealAtk, mTable.Himeko_UltTrajectoryTable.Get(), BaseDmg_Additive_calc(himeko, ctx, e, "ult")),
+                BaseDmg_calc(c->status.RealAtk, mTable.Himeko_UltTrajectoryTable.Get(), BaseDmg_Additive_calc(c, ctx, e, "ult")),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                 DamageCoefficient_calc(c->status.Fire_DMG_Boost, c->status.Ult_DMG_Boost),
                 WeakMultiplier(c->status.Weaken),
