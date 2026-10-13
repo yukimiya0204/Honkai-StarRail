@@ -68,8 +68,7 @@ void HolidayThermaeEscapade::onAttackEnd(BattleContext& ctx, std::vector<Enemy*>
     Character* character = ctx.getCharacterByLightCone(*this);
     for(Enemy* enemy : targetEnemies)
     {
-        Damage d;
-        float rate = d.DebuffHitRate_calc
+        float rate = mDamageCalc.DebuffHitRate_calc
         (
             baseRate,
             character->status.EffectHit, 

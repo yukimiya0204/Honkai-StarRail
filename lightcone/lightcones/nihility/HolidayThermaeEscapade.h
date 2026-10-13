@@ -1,6 +1,7 @@
 #pragma once
 
 #include "..\..\LightCone.h"
+#include "..\..\..\battle\damage\DamageCalc.h"
 
 class HolidayThermaeEscapade : public LightCone {
 public:
@@ -8,6 +9,8 @@ public:
     void onEquip(BattleContext& ctx) override;
     void onAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select) override;
 private:
+    DamageCalc mDamageCalc;
+
     float getDmgBoost() const;
     float getDmgTakenBoost() const;
     void applyDebuff(BattleContext& ctx, Enemy* enemy);
