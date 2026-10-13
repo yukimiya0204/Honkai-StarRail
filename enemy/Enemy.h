@@ -5,8 +5,8 @@
 
 
 #include "..\common\Element.h"
-#include "../common/Types.h"
 #include "..\common\Math.h"
+#include "..\character\Status.h"
 
 
 class BattleContext;
