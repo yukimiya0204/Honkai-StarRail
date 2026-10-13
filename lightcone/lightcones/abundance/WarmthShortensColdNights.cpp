@@ -80,17 +80,11 @@ void WarmthShortensColdNights::healMember(BattleContext& ctx)
     for (Character* member : ctx.getParty()) {
         member->heal(static_cast<int>(member->status.MaxHp * getHealRate()));
         //ログに追加
-        BattleLog::addDamage
-        (
-            character->status.MaxHp, character->status.CurrentHp,
-            character->status.MaxToughness, character->status.Toughness,
-            character->status.MaxEP, character->status.CurrentEP,
-            character->status.MaxShield, character->status.Shield,
-            member->status.MaxHp, member->status.CurrentHp,
-            member->status.MaxToughness, member->status.Toughness,
-            member->status.MaxEP, member->status.CurrentEP,
-            member->status.MaxShield, member->status.Shield,
-            this->name, member->name, static_cast<int>(member->status.MaxHp * getHealRate()), false,
+        BattleLog::addDamage(
+            static_cast<void*>(character),
+            static_cast<void*>(member),
+            false,
+            static_cast<int>(member->status.MaxHp * getHealRate()),
             "CtoC",
             "heal"
         );

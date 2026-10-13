@@ -52,15 +52,10 @@ void WeWillMeetAgain::applyAdditionalDmg(BattleContext& ctx, std::vector<Enemy*>
     {
         //ロブに追加
         BattleLog::addDamage(
-            character->status.MaxHp, character->status.CurrentHp,
-            character->status.MaxToughness, character->status.Toughness,
-            character->status.MaxEP, character->status.CurrentEP,
-            character->status.MaxShield, character->status.Shield,
-            target->status.MaxHp, target->status.CurrentHp,
-            target->status.MaxToughness, target->status.Toughness,
-            target->status.MaxEP, target->status.CurrentEP,
-            target->status.MaxShield, target->status.Shield,
-            this->name, target->name, static_cast<int>(dmg_total), false,
+            static_cast<void*>(character),
+            static_cast<void*>(target),
+            false,
+            static_cast<int>(dmg_total),
             "CtoE",
             "additional_total"
         );
@@ -94,15 +89,10 @@ void WeWillMeetAgain::applyAdditionalDmg(BattleContext& ctx, std::vector<Enemy*>
         dmg_total += dmg;           
         // ログに追加
         BattleLog::addDamage(
-            character->status.MaxHp, character->status.CurrentHp,
-            character->status.MaxToughness, character->status.Toughness,
-            character->status.MaxEP, character->status.CurrentEP,
-            character->status.MaxShield, character->status.Shield,
-            target->status.MaxHp, math.sub(target->status.CurrentHp, static_cast<int>(dmg_total)),
-            target->status.MaxToughness, target->status.Toughness,
-            target->status.MaxEP, target->status.CurrentEP,
-            target->status.MaxShield, target->status.Shield,
-            this->name, target->name, static_cast<int>(dmg_total), isCrit,
+            static_cast<void*>(character),
+            static_cast<void*>(target),
+            isCrit,
+            static_cast<int>(dmg_total),
             "CtoE",
             "additional_total"
         );

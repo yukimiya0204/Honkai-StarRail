@@ -46,17 +46,11 @@ void Defense::onUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies,
     float heal = character->status.MaxHp * getHpHealRate();
     character->heal(static_cast<int>(heal));
     //ロブに追加
-    BattleLog::addDamage
-    (
-        character->status.MaxHp, character->status.CurrentHp,
-        character->status.MaxToughness, character->status.Toughness,
-        character->status.MaxEP, character->status.CurrentEP,
-        character->status.MaxShield, character->status.Shield,
-        character->status.MaxHp, character->status.CurrentHp,
-        character->status.MaxToughness, character->status.Toughness,
-        character->status.MaxEP, character->status.CurrentEP,
-        character->status.MaxShield, character->status.Shield,
-        this->name, character->name, static_cast<int>(heal), false,
+    BattleLog::addDamage(
+        static_cast<void*>(character),
+        static_cast<void*>(character),
+        false,
+        static_cast<int>(heal),
         "CtoC",
         "heal_total"
     );

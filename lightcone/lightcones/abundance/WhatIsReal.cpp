@@ -74,17 +74,11 @@ void WhatIsReal::onWarmerBasicAttackEnd(BattleContext& ctx , std::vector<Enemy*>
     Character* character = ctx.getCharacterByLightCone(*this);
     character->heal(static_cast<int>(character->status.MaxHp * getHealRate() + getHealValue()));
     //ログに追加
-    BattleLog::addDamage
-    (
-        character->status.MaxHp, character->status.CurrentHp,
-        character->status.MaxToughness, character->status.Toughness,
-        character->status.MaxEP, character->status.CurrentEP,
-        character->status.MaxShield, character->status.Shield,
-        character->status.MaxHp, character->status.CurrentHp,
-        character->status.MaxToughness, character->status.Toughness,
-        character->status.MaxEP, character->status.CurrentEP,
-        character->status.MaxShield, character->status.Shield,
-        this->name, character->name, static_cast<int>(character->status.MaxHp * getHealRate()), false,
+    BattleLog::addDamage(
+        static_cast<void*>(character),
+        static_cast<void*>(character),
+        false,
+        static_cast<int>(character->status.MaxHp * getHealRate()),
         "CtoC",
         "heal"
     );

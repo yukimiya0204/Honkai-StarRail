@@ -61,15 +61,10 @@ void HiddenShadow::onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*
         {
             //ロブに追加
             BattleLog::addDamage(
-                character->status.MaxHp, character->status.CurrentHp,
-                character->status.MaxToughness, character->status.Toughness,
-                character->status.MaxEP, character->status.CurrentEP,
-                character->status.MaxShield, character->status.Shield,
-                enemy->status.MaxHp, enemy->status.CurrentHp,
-                enemy->status.MaxToughness, enemy->status.Toughness,
-                enemy->status.MaxEP, enemy->status.CurrentEP,
-                enemy->status.MaxShield, enemy->status.Shield,
-                this->name, enemy->name, static_cast<int>(dmg_total), false,
+                static_cast<void*>(character),
+                static_cast<void*>(enemy),
+                false,
+                static_cast<int>(dmg_total),
                 "CtoE",
                 "additional_total"
             );
@@ -104,15 +99,10 @@ void HiddenShadow::onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*
             dmg_total += dmg;
             // ログに追加
             BattleLog::addDamage(
-                character->status.MaxHp, character->status.CurrentHp,
-                character->status.MaxToughness, character->status.Toughness,
-                character->status.MaxEP, character->status.CurrentEP,
-                character->status.MaxShield, character->status.Shield,
-                enemy->status.MaxHp, math.sub(enemy->status.CurrentHp, static_cast<int>(dmg_total)),
-                enemy->status.MaxToughness, enemy->status.Toughness,
-                enemy->status.MaxEP, enemy->status.CurrentEP,
-                enemy->status.MaxShield, enemy->status.Shield,
-                this->name, enemy->name, static_cast<int>(dmg_total), isCrit,
+                static_cast<void*>(character),
+                static_cast<void*>(enemy),
+                isCrit,
+                static_cast<int>(dmg_total),
                 "CtoE",
                 "additional_total"
             );

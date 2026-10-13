@@ -46,7 +46,7 @@ void InTheNight::onEquip(BattleContext& ctx){
 
 void InTheNight::onBasicAttack(BattleContext& ctx, std::vector<Enemy*>&, int select){
     Character* character = ctx.getCharacterByLightCone(*this);
-    printf("[%s]バフ前通常与ダメージ %.2f\n", character->name.c_str(),character->status.Basic_DMG_Boost);
+    printf("[%s]バフ前通常与ダメージ %.2f\n", character->status.name.c_str(),character->status.Basic_DMG_Boost);
 
     if(CurrentStacks > 0){
         character->status.Basic_DMG_Boost -= basicAttackBoost * CurrentStacks;
@@ -67,13 +67,13 @@ void InTheNight::onBasicAttack(BattleContext& ctx, std::vector<Enemy*>&, int sel
         CurrentStacks = NewStacks;
        }
     }
-    printf("[%s]バフ後通常与ダメージ %.2f\n", character->name.c_str(),character->status.Basic_DMG_Boost);
+    printf("[%s]バフ後通常与ダメージ %.2f\n", character->status.name.c_str(),character->status.Basic_DMG_Boost);
     
 }
 
 void InTheNight::onSkill(BattleContext& ctx, std::vector<Enemy*>&, int select) {
     Character* character = ctx.getCharacterByLightCone(*this);
-     printf("[%s]バフ前スキル与ダメージ %.2f", character->name.c_str(),character->status.Skill_DMG_Boost);
+     printf("[%s]バフ前スキル与ダメージ %.2f", character->status.name.c_str(),character->status.Skill_DMG_Boost);
     if(CurrentStacks > 0){
         character->status.Basic_DMG_Boost -= basicAttackBoost * CurrentStacks;
         character->status.Skill_DMG_Boost -= skillAttackBoost * CurrentStacks;
@@ -92,14 +92,14 @@ void InTheNight::onSkill(BattleContext& ctx, std::vector<Enemy*>&, int select) {
         character->status.Skill_DMG_Boost += skillAttackBoost * NewStacks;
         CurrentStacks = NewStacks;
        }
-    printf("[%s]バフ後スキル与ダメージ %.2f", character->name.c_str(),character->status.Skill_DMG_Boost);
+    printf("[%s]バフ後スキル与ダメージ %.2f", character->status.name.c_str(),character->status.Skill_DMG_Boost);
     }
 }
 
 
 void InTheNight::onUltimate(BattleContext& ctx, std::vector<Enemy*>&, int select) {
     Character* character = ctx.getCharacterByLightCone(*this);
-    printf("[%s]バフ前会心ダメージ %.2f", character->name.c_str(),character->status.CritDmg);
+    printf("[%s]バフ前会心ダメージ %.2f", character->status.name.c_str(),character->status.CritDmg);
     if(character->status.Spd >= 100){
        int NewStacks = (character->status.Spd - 100) / 10;
 
@@ -112,7 +112,7 @@ void InTheNight::onUltimate(BattleContext& ctx, std::vector<Enemy*>&, int select
         CurrentStacks = NewStacks;
        }
     }
-    printf("[%s]バフ後会心ダメージ %.2f", character->name.c_str(),character->status.CritDmg);
+    printf("[%s]バフ後会心ダメージ %.2f", character->status.name.c_str(),character->status.CritDmg);
     
 }
 
