@@ -13,25 +13,6 @@ TrendOfTheUniversalMarket::TrendOfTheUniversalMarket(int rank)
     path = PATH_PRESERVATION;
 }
 
-float TrendOfTheUniversalMarket::getDefBoost() const
-{
-    const float table[] = {0.16f, 0.20f, 0.24f, 0.28f, 0.32f};
-    return table[rank - 1];
-}
-
-float TrendOfTheUniversalMarket::getBurnDamage() const
-{
-    const float table[] = {0.40f, 0.50f, 0.60f, 0.70f, 0.80f};
-    return table[rank - 1];
-}
-
-float TrendOfTheUniversalMarket::getBaseRate() const
-{
-    const float table[] = {1.0f, 1.05f, 1.10f, 1.15f, 1.20f};
-    return table[rank - 1];
-}
-
-
 void TrendOfTheUniversalMarket::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
