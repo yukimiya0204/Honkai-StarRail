@@ -1,5 +1,5 @@
 #include "DoTCalc.h"
-#include "..\..\..\..\common\Table.h"
+#include "..\..\..\..\common\type\Types.h"
 #include "..\..\..\..\enemy\Enemy.h"
 
 

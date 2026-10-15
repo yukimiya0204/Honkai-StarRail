@@ -1,8 +1,8 @@
 #pragma once
 
 #include <string>
-#include "..\common\Types.h"
-#include "..\common\Element.h"
+#include "..\common\type\Types.h"
+#include "..\common\type\Element.h"
 #include "..\character\Status.h"
 
 

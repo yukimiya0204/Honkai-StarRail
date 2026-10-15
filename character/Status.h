@@ -1,8 +1,8 @@
 #pragma once
 
 #include "../common/buff/BuffId.h"
-#include "../common/Types.h"
-#include "../common/Element.h"
+#include "../common/type/Types.h"
+#include "../common/type/Element.h"
 
 
 

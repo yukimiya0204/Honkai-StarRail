@@ -5,7 +5,7 @@
 #include <memory>
 
 #include "DamageCalc.h"
-#include "..\..\common\Types.h"
+#include "..\..\common\type\Types.h"
 #include "..\..\character\Character.h"
 #include "..\..\lightcone\lightcones\preservation\ThisIsMe.h"
 
