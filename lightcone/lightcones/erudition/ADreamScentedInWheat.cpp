@@ -8,20 +8,13 @@ ADreamScentedInWheat::ADreamScentedInWheat(int rank)
     name = "A Dream Scented in Wheat";
     classkey = "ADreamScentedInWheat";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_ERUDITION;
 }
 
-float ADreamScentedInWheat::getCritRateBoost() const
-{
-    const float table[] = {0.12f, 0.14f, 0.16f, 0.18f, 0.20f};
-    return table[rank - 1];
-}
 
-float ADreamScentedInWheat::getUltAndFollowUpBoost() const
-{
-    const float table[] = {0.24f, 0.28f, 0.32f, 0.36f, 0.40f};
-    return table[rank - 1];
-}
+
+
 
 void ADreamScentedInWheat::onEquip(BattleContext& ctx)
 {
@@ -33,7 +26,7 @@ void ADreamScentedInWheat::onEquip(BattleContext& ctx)
     critBuff.buffId = BUFFID_A_DREAM_SCENTED_IN_WHEAT_CRIT_RATE_UP;
     critBuff.type = BUFF_CRIT_RATE_UP;
     critBuff.isChar = true;
-    critBuff.value = getCritRateBoost();
+    critBuff.value = mTable.getCritRateBoostTables();
     critBuff.duration = -1;
     critBuff.stack = -1;
     critBuff.ableCount = -1;
@@ -47,7 +40,7 @@ void ADreamScentedInWheat::onEquip(BattleContext& ctx)
     followDmgBuff.buffId = BUFFID_A_DREAM_SCENTED_IN_WHEAT_FOLLOW_DMG_UP;
     followDmgBuff.type = BUFF_FOLLOW_DMG_UP;
     followDmgBuff.isChar = true;
-    followDmgBuff.value = getUltAndFollowUpBoost();
+    followDmgBuff.value = mTable.getUltAndFollowUpBoostTables();
     followDmgBuff.duration = -1;
     followDmgBuff.stack = -1;
     followDmgBuff.ableCount = -1;
@@ -61,7 +54,7 @@ void ADreamScentedInWheat::onEquip(BattleContext& ctx)
     ultDmgBuff.buffId = BUFFID_A_DREAM_SCENTED_IN_WHEAT_ULT_DMG_UP;
     ultDmgBuff.type = BUFF_ULT_DMG_UP;
     ultDmgBuff.isChar = true;
-    ultDmgBuff.value = getUltAndFollowUpBoost();
+    ultDmgBuff.value = mTable.getUltAndFollowUpBoostTables();
     ultDmgBuff.duration = -1;
     ultDmgBuff.stack = -1;
     ultDmgBuff.ableCount = -1;

@@ -8,14 +8,11 @@ Mediation::Mediation(int rank)
     name = "Mediation";
     classkey = "Mediation";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_HARMONY;
 }
 
-float Mediation::getSpdBoost() const
-{
-    const float table[] = {0.12, 0.14, 0.16, 0.18, 0.20};
-    return table[rank - 1];
-}
+
 
 void Mediation::onBattleStart(BattleContext& ctx)
 {
@@ -31,7 +28,7 @@ void Mediation::onBattleStart(BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = false;
     buff.isDoT = false;
-    buff.value = getSpdBoost();
+    buff.value = mTable.getSpdBoostTables();
     buff.duration = 1;
     buff.stack = -1;
     buff.ableCount = -1;

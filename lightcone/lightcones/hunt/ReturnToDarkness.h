@@ -1,7 +1,8 @@
 #pragma once
 
 #include "..\..\LightCone.h"
-
+
+#include "../../../common/tables/lightConeStatusTables/hunt/returnToDarknessTables/ReturnToDarknessTables.h"
 class ReturnToDarkness : public LightCone {
 public:
     ReturnToDarkness(int rank);
@@ -9,7 +10,6 @@ public:
     void onWarmerCriticalHit(BattleContext& ctx, Enemy* enemy) override;
     void onAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select) override;
 private:
-    float getCritRateBoost() const;
-    float getBaseRate() const;
-    bool wasActivated;
+    
+    ReturnToDarknessTables mTable;bool wasActivated;
 };

@@ -8,20 +8,13 @@ GeniusesRepose::GeniusesRepose(int rank)
     name = "Geniuses' Repose";
     classkey = "GeniusesRepose";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_ERUDITION;
 }
 
-float GeniusesRepose::getAtkBoost() const
-{
-    const float table[] = {0.16f, 0.20f, 0.24f, 0.28f, 0.32f};
-    return table[rank - 1];
-}
 
-float GeniusesRepose::getCritDmgBoost() const
-{
-    const float table[] = {0.24f, 0.30f, 0.36f, 0.42f, 0.48f};
-    return table[rank - 1];
-}
+
+
 
 void GeniusesRepose::onEquip(BattleContext& ctx)
 {
@@ -33,7 +26,7 @@ void GeniusesRepose::onEquip(BattleContext& ctx)
     buff.buffId = BUFFID_GENIUSES_REPOSE_ATK_UP;
     buff.type = BUFF_ATK_UP;
     buff.isChar = true;
-    buff.value = getAtkBoost();
+    buff.value = mTable.getAtkBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -52,7 +45,7 @@ void GeniusesRepose::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targe
     buff.type = BUFF_CRIT_DMG_UP;
     buff.isOwnBuff = true;
     buff.isChar = true;
-    buff.value = getCritDmgBoost();
+    buff.value = mTable.getCritDmgBoostTables();
     buff.duration = 3;
     buff.stack = -1;
     buff.ableCount = -1;

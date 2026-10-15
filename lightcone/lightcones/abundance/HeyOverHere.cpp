@@ -8,18 +8,13 @@ HeyOverHere::HeyOverHere(int rank)
     name = "Hey, Over Here";
     classkey = "HeyOverHere";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_ABUNDANCE;
 }
 
-float HeyOverHere::getHpRate() const {
-    const float table[] = {0.08f, 0.09f, 0.10f, 0.11f, 0.12f};
-    return table[rank - 1];
-}
 
-float HeyOverHere::getHealingBoost() const {
-    const float table[] = {0.16f, 0.19f, 0.22f, 0.25f, 0.28f};
-    return table[rank - 1];
-}
+
+
 
 
 void HeyOverHere::onEquip(BattleContext& ctx) 
@@ -35,7 +30,7 @@ void HeyOverHere::onEquip(BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = getHpRate(); 
+    buff.value = mTable.getHpRateTables(); 
     buff.duration = -1; 
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_FOREVER; 
@@ -57,7 +52,7 @@ void HeyOverHere::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>& targetE
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = getHealingBoost(); 
+    buff.value = mTable.getHealingBoostTables(); 
     buff.duration = 2; 
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_TURN; 

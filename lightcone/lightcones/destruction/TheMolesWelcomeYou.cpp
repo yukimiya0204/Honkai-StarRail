@@ -8,14 +8,11 @@ TheMolesWelcomeYou::TheMolesWelcomeYou(int rank)
     name = "The Moles Welcome You";
     classkey = "TheMolesWelcomeYou";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_DESTRUCTION;
 }
 
-float TheMolesWelcomeYou::getAtkBoost() const
-{
-    const float table[] = {0.12f, 0.15f, 0.18f, 0.21f, 0.24f};
-    return table[rank - 1];
-}
+
 
 void TheMolesWelcomeYou::addAttackBoost(BattleContext& ctx, bool& activated)
 {
@@ -29,7 +26,7 @@ void TheMolesWelcomeYou::addAttackBoost(BattleContext& ctx, bool& activated)
         character->removeBuffEffect(existingBuff);
 
         existingBuff.stack++;
-        existingBuff.value = getAtkBoost() * existingBuff.stack;
+        existingBuff.value = mTable.getAtkBoostTables() * existingBuff.stack;
         character->applyBuffEffect(existingBuff);
         return;
     }
@@ -42,7 +39,7 @@ void TheMolesWelcomeYou::addAttackBoost(BattleContext& ctx, bool& activated)
         buff.buffId = BUFFID_THE_MOLES_WELCOME_YOU_ATK_UP;
         buff.type = BUFF_ATK_UP;
         buff.isChar = true;
-        buff.value = getAtkBoost();
+        buff.value = mTable.getAtkBoostTables();
         buff.duration = -1;
         buff.stack = 1;
         buff.ableCount = -1;

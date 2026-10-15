@@ -9,14 +9,11 @@ PastAndFuture::PastAndFuture(int rank)
     name = "Past and Future";
     classkey = "PastAndFuture";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_HARMONY;
 }
 
-float PastAndFuture::getDmgBoost() const
-{
-    const float table[] = {0.16f, 0.20f, 0.24f, 0.28f, 0.32f};
-    return table[rank - 1];
-}
+
 
 Character* PastAndFuture::getNextAlly(BattleContext& ctx) const
 {
@@ -49,7 +46,7 @@ void PastAndFuture::onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>&, i
     buff.type = BUFF_ALL_DMG_UP;
     buff.isOwnBuff = true;
     buff.isChar = true;
-    buff.value = getDmgBoost();
+    buff.value = mTable.getDmgBoostTables();
     buff.duration = 1;
     buff.stack = -1;
     buff.ableCount = -1;

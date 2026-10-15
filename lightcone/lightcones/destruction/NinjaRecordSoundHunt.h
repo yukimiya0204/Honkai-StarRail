@@ -1,7 +1,8 @@
 #pragma once
 
 #include "..\..\LightCone.h"
-
+
+#include "../../../common/tables/lightConeStatusTables/destruction/ninjaRecordSoundHuntTables/NinjaRecordSoundHuntTables.h"
 class NinjaRecordSoundHunt : public LightCone {
 public:
     NinjaRecordSoundHunt(int rank);
@@ -11,10 +12,7 @@ public:
     void onHealEnd(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select) override;
     void onMyTurnStart(BattleContext& ctx) override;
 private:
-    void applyCritDmgBuff(BattleContext& ctx);
-    float getHpRate() const;
-    float getCritDmgBoost() const;
+    
+    NinjaRecordSoundHuntTables mTable;void applyCritDmgBuff(BattleContext& ctx);
     bool available = true;
-    int currentTurn;
-    int necessaryTurn;
 };

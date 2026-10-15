@@ -8,20 +8,13 @@ TheSeriousnessOfBreakfast::TheSeriousnessOfBreakfast(int rank)
     name = "The Seriousness of Breakfast";
     classkey = "TheSeriousnessOfBreakfast";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_ERUDITION;
 }
 
-float TheSeriousnessOfBreakfast::getDmgBoost() const
-{
-    const float table[] = {0.12f, 0.15f, 0.18f, 0.21f, 0.24f};
-    return table[rank - 1];
-}
 
-float TheSeriousnessOfBreakfast::getAtkBoost() const
-{
-    const float table[] = {0.04f, 0.05f, 0.06f, 0.07f, 0.08f};
-    return table[rank - 1];
-}
+
+
 
 void TheSeriousnessOfBreakfast::onEquip(BattleContext& ctx)
 {
@@ -33,7 +26,7 @@ void TheSeriousnessOfBreakfast::onEquip(BattleContext& ctx)
     buff.buffId = BUFFID_THE_SERIOUSNESS_OF_BREAKFAST_DMG_UP;
     buff.type = BUFF_ALL_DMG_UP;
     buff.isChar = true;
-    buff.value = getDmgBoost();
+    buff.value = mTable.getDmgBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -44,8 +37,8 @@ void TheSeriousnessOfBreakfast::onEquip(BattleContext& ctx)
 void TheSeriousnessOfBreakfast::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
-    if (stackCount >= 3) return;
-    stackCount++;
+    if (mTable.getStackCount() >= 3) return;
+    mTable.getStackCount()++;
 
     BuffEntry buff = {};
     buff.sourceId = character->id;
@@ -54,9 +47,9 @@ void TheSeriousnessOfBreakfast::onWarmerKill(BattleContext& ctx, std::vector<Ene
     buff.buffId = BUFFID_THE_SERIOUSNESS_OF_BREAKFAST_ATK_UP;
     buff.type = BUFF_ATK_UP;
     buff.isChar = true;
-    buff.value = getAtkBoost() * stackCount;
+    buff.value = mTable.getAtkBoostTables() * mTable.getStackCount();
     buff.duration = -1;
-    buff.stack = stackCount;
+    buff.stack = mTable.getStackCount();
     buff.ableCount = -1;
     buff.durationType = DURATION_TYPE_FOREVER;
     character->addBuff(buff);

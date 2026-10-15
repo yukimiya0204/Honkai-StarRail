@@ -1,7 +1,8 @@
 #pragma once
 
 #include "..\..\LightCone.h"
-
+
+#include "../../../common/tables/lightConeStatusTables/nihility/loopTables/LoopTables.h"
 class Loop : public LightCone {
 public:
     Loop(int rank);
@@ -9,7 +10,7 @@ public:
     void onInspectEnemy(BattleContext& ctx, Enemy* target) override;
     void onInspectEnemyEnd(BattleContext& ctx, Enemy* target) override;
 private:
-    bool InspectBoosted;
-    float getDamageBoost() const;
+    
+    LoopTables mTable;bool InspectBoosted;
     BuffEntry buff;
 };

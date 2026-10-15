@@ -9,20 +9,13 @@ ReturnToDarkness::ReturnToDarkness(int rank)
     name = "Return to Darkness";
     classkey = "ReturnToDarkness";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_THEHUNT;
 }
 
-float ReturnToDarkness::getCritRateBoost() const
-{
-    const float table[] = {0.12f, 0.15f, 0.18f, 0.21f, 0.24f};
-    return table[rank - 1];
-}
 
-float ReturnToDarkness::getBaseRate() const
-{
-    const float table[] = {0.16f, 0.20f, 0.24f, 0.28f, 0.32f};
-    return table[rank - 1];
-}
+
+
 
 void ReturnToDarkness::onEquip(BattleContext& ctx)
 {
@@ -34,7 +27,7 @@ void ReturnToDarkness::onEquip(BattleContext& ctx)
     buff.buffId = BUFFID_RETURN_TO_DARKNESS_CRIT_RATE_UP;
     buff.type = BUFF_CRIT_RATE_UP;
     buff.isChar = true;
-    buff.value = getCritRateBoost();
+    buff.value = mTable.getCritRateBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -48,7 +41,7 @@ void ReturnToDarkness::onWarmerCriticalHit(BattleContext& ctx, Enemy* enemy)
     if(wasActivated) return;
 
     float roll = RandomGen::getRandomFloat();
-    if(roll < getBaseRate())
+    if(roll < mTable.getBaseRateTables())
     {
         character->removeBuffByEnemySourceId(enemy->id, enemy->enemy_id);
         wasActivated = true;

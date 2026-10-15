@@ -9,20 +9,13 @@ TheDayTheCosmosFell::TheDayTheCosmosFell(int rank)
     name = "The Day The Cosmos Fell";
     classkey = "TheDayTheCosmosFell";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_ERUDITION;
 }
 
-float TheDayTheCosmosFell::getAtkBoost() const
-{
-    const float table[] = {0.16f, 0.18f, 0.20f, 0.22f, 0.24f};
-    return table[rank - 1];
-}
 
-float TheDayTheCosmosFell::getCritDmgBoost() const
-{
-    const float table[] = {0.20f, 0.25f, 0.30f, 0.35f, 0.40f};
-    return table[rank - 1];
-}
+
+
 
 bool TheDayTheCosmosFell::hasMatchingWeakness(BattleContext& ctx, Enemy* enemy) const
 {
@@ -43,7 +36,7 @@ void TheDayTheCosmosFell::onEquip(BattleContext& ctx)
     buff.buffId = BUFFID_THE_DAY_THE_COSMOS_FELL_ATK_UP;
     buff.type = BUFF_ATK_UP;
     buff.isChar = true;
-    buff.value = getAtkBoost();
+    buff.value = mTable.getAtkBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -68,7 +61,7 @@ void TheDayTheCosmosFell::onWarmerAttackEnd(BattleContext& ctx , std::vector<Ene
     buff.type = BUFF_CRIT_DMG_UP;
     buff.isOwnBuff = true;
     buff.isChar = true;
-    buff.value = getCritDmgBoost();
+    buff.value = mTable.getCritDmgBoostTables();
     buff.duration = 2;
     buff.stack = -1;
     buff.ableCount = -1;

@@ -6,4 +6,5 @@ TodaysGoodLuck::TodaysGoodLuck(int rank)
     name = "Today's Good Luck";
     classkey = "TodaysGoodLuck";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
 }

@@ -9,25 +9,17 @@ DreamsMontage::DreamsMontage(int rank)
     name = "Dream's Montage";
     classkey = "DreamsMontage";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_ABUNDANCE;
 
-    ableCount = getAbleCount();
 }
 
 
-float DreamsMontage::getSpdRate() const {
-    const float table[] = {0.08f, 0.09f, 0.10f, 0.11f, 0.12f};
-    return table[rank - 1];
-}
 
-float DreamsMontage::getEP() const {
-    const float table[] = {3.0f, 3.5f, 4.0f, 4.5f, 5.0f};
-    return table[rank - 1];
-}
 
-int DreamsMontage::getAbleCount() const {
-    return 2;
-}
+
+
+
 
 void DreamsMontage::onEquip(BattleContext& ctx) 
 {
@@ -42,7 +34,7 @@ void DreamsMontage::onEquip(BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = getSpdRate(); 
+    buff.value = mTable.getSpdRateTables(); 
     buff.duration = -1; 
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_FOREVER; 
@@ -53,14 +45,14 @@ void DreamsMontage::onEquip(BattleContext& ctx)
 
 void DreamsMontage::onMyTurnStart(BattleContext& ctx) {
     Character* character = ctx.getCharacterByLightCone(*this);
-    ableCount = getAbleCount();
+    mTable.getAbleCountState() = mTable.getAbleCount();
 }
 
 void DreamsMontage::onWarmerInspectEnemyEnd(BattleContext& ctx, Enemy* enemy) {
     Character* character = ctx.getCharacterByLightCone(*this);
-    if(ableCount <= 0 && enemy->isToughnessBreak()) return;
+    if(mTable.getAbleCountState() <= 0 && enemy->isToughnessBreak()) return;
 
-    character->gainEP(getEP());
-    ableCount--;
+    character->gainEP(mTable.getEPTables());
+    mTable.getAbleCountState()--;
 }
 

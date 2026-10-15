@@ -8,11 +8,11 @@ Sneering::Sneering(int rank)
     name = "Sneering";
     classkey = "Sneering";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
 }
 
 void Sneering::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
-    const float table[] = {0.16f, 0.20f, 0.24f, 0.28f, 0.32f};
-    character->status.CritDmg += table[rank - 1];
+    character->status.CritDmg += mTable.getCritDmgTables();
 }

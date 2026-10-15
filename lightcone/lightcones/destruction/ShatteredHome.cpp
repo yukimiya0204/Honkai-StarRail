@@ -8,17 +8,14 @@ ShatteredHome::ShatteredHome(int rank)
     name = "Shattered Home";
     classkey = "ShatteredHome";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_DESTRUCTION;
 
     buff.type = BUFF_ALL_DMG_UP;
-    buff.value = getDmgBoost();
+    buff.value = mTable.getDmgBoostTables();
 }
 
-float ShatteredHome::getDmgBoost() const
-{
-    const float table[] = {0.20f, 0.25f, 0.30f, 0.35f, 0.40f};
-    return table[rank - 1];
-}
+
 
 void ShatteredHome::onEquip(BattleContext& ctx)
 {

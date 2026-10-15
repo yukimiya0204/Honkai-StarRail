@@ -13,14 +13,11 @@ HiddenShadow::HiddenShadow(int rank)
     name = "Hidden Shadow";
     classkey = "HiddenShadow";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_NIHILITY;
 }
 
-float HiddenShadow::getBasicAttackBoost() const
-{
-    const float table[] = {0.60f, 0.75f, 0.90f, 1.05f, 1.20f};
-    return table[rank - 1];
-}
+
 
 void HiddenShadow::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>&, int select)
 {
@@ -36,7 +33,7 @@ void HiddenShadow::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>&, int s
     buff.isChar = true;
     buff.isSkill = false;
     buff.isDoT = false;
-    buff.value = getBasicAttackBoost();
+    buff.value = mTable.getBasicAttackBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -53,8 +50,9 @@ void HiddenShadow::onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*
     if(!nextBasicBoosted) return;
 
     float dmg_total = 0.0f;
-    Damage d;
-
+    float dmg = 0.0f;
+    bool isCrit = false;
+    
     for(Enemy* enemy : targetEnemies)
     {
         if(!enemy->isTargetable())
@@ -74,28 +72,9 @@ void HiddenShadow::onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*
         {
 
             // 乱数生成 of 初期化
-            float roll = RandomGen::getRandomFloat();
-            bool isCrit = false;
-
-            if(roll < character->status.CritRate)
-            {
-                isCrit = true;    
-            }
+            isCrit = RandomGen::getRandomFloat() < character->status.CritRate;
             // ダメージ計算
-            float dmg = d.Damage_calc
-            (
-                d.BaseDmg_calc(character->status.RealAtk, getBasicAttackBoost(), 0),
-                d.DamageCalc_critMultiplier(isCrit, character->status.CritDmg),
-                d.DamageCoefficient_calc(character->status.Imaginary_DMG_Boost, 0.0f),
-                d.WeakMultiplier(character->status.Weaken),
-                d.DamageCalc_defMultiplier(enemy->status.Level,
-                character->status.Level,  enemy->status.Def, 0.0f, character->status.def_Ignore),
-                d.AttributeRes_calc(enemy->status.Imaginary_RES, character->status.Imaginary_RES_PEN),
-                d.DMGTaken_calc(character->status.Imaginary_DMG_Taken, 0.0f),
-                d.DMG_Mitigation_Multiplier(enemy->buffs),
-                d.BreakMulti_calc(enemy->status.Toughness),
-                &enemy->getStatus()
-            );
+            dmg = mDamageCalc.Damage(character, enemy, Additional1, -1, isCrit, 0.0f, 0.0f, ctx);
             dmg_total += dmg;
             // ログに追加
             BattleLog::addDamage(

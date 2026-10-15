@@ -8,20 +8,13 @@ UntoTomorrowsMorrow::UntoTomorrowsMorrow(int rank)
     name = "Unto Tomorrow's Morrow";
     classkey = "UntoTomorrowsMorrow";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_ABUNDANCE;
 }
 
-float UntoTomorrowsMorrow::getHealingBoost() const
-{
-    const float table[] = {0.12f, 0.15f, 0.18f, 0.21f, 0.24f};
-    return table[rank - 1];
-}
 
-float UntoTomorrowsMorrow::getDmgBoost() const
-{
-    const float table[] = {0.12f, 0.14f, 0.16f, 0.18f, 0.20f};
-    return table[rank - 1];
-}
+
+
 
 void UntoTomorrowsMorrow::onEquip(BattleContext& ctx)
 {
@@ -36,7 +29,7 @@ void UntoTomorrowsMorrow::onEquip(BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = getHealingBoost();
+    buff.value = mTable.getHealingBoostTables();
     buff.duration = -1;
     buff.durationType = DURATION_TYPE_FOREVER;
 
@@ -56,7 +49,7 @@ void UntoTomorrowsMorrow::applyDmgBoost(BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = getDmgBoost();
+    buff.value = mTable.getDmgBoostTables();
     buff.duration = -1;
     buff.durationType = DURATION_TYPE_FOREVER;
 

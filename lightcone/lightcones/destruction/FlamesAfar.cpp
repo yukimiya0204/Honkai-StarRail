@@ -10,25 +10,17 @@ FlamesAfar::FlamesAfar(int rank)
     name = "Flames Afar";
     classkey = "FlamesAfar";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_DESTRUCTION;
 
-    healRate = 0.15f;
-    threshold = 0.25f;
-    currentHp = 0;
-    necessaryTurn = 3;
-    currentTurn = 0;
 }
 
-float FlamesAfar::getDmgBoost() const
-{
-    const float table[] = {0.25f, 0.31f, 0.37f, 0.43f, 0.50f};
-    return table[rank - 1];
-}
+
 
 void FlamesAfar::onEquip(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
-    currentHp = character->status.CurrentHp;
+    mTable.getCurrentHp() = character->status.CurrentHp;
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -37,7 +29,7 @@ void FlamesAfar::onEquip(BattleContext& ctx)
     buff.type = BUFF_DEBUFF_MAX;
     buff.isOwnBuff = false;
     buff.isChar = true;
-    buff.value = getDmgBoost();
+    buff.value = mTable.getDmgBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -49,13 +41,13 @@ void FlamesAfar::onEquip(BattleContext& ctx)
 void FlamesAfar::onWarmerHit(BattleContext& ctx , Enemy*)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
-    if (!available || currentHp - character->status.CurrentHp < character->status.MaxHp * threshold) 
+    if (!available || mTable.getCurrentHp() - character->status.CurrentHp < character->status.MaxHp * mTable.getThreshold()) 
     { 
-        currentHp = character->status.CurrentHp; return; 
+        mTable.getCurrentHp() = character->status.CurrentHp; return; 
     }
     available = false;
-    currentHp = character->status.CurrentHp;
-    character->heal(static_cast<int>(character->status.MaxHp * healRate));
+    mTable.getCurrentHp() = character->status.CurrentHp;
+    character->heal(static_cast<int>(character->status.MaxHp * mTable.getHealRate()));
 
     BuffEntry buff = {};
     buff.sourceId = character->id;
@@ -65,7 +57,7 @@ void FlamesAfar::onWarmerHit(BattleContext& ctx , Enemy*)
     buff.type = BUFF_ALL_DMG_UP;
     buff.isOwnBuff = true;
     buff.isChar = true;
-    buff.value = getDmgBoost();
+    buff.value = mTable.getDmgBoostTables();
     buff.duration = 2;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -78,9 +70,9 @@ void FlamesAfar::onWarmerHit(BattleContext& ctx , Enemy*)
 void FlamesAfar::onMyTurnStart(BattleContext&)
 {
     if (available) return;
-    currentTurn++;
-    if (currentTurn >= necessaryTurn) {
-        currentTurn = 0;
+    mTable.getCurrentTurn()++;
+    if (mTable.getCurrentTurn() >= mTable.getNecessaryTurn()) {
+        mTable.getCurrentTurn() = 0;
         available = true;
     }
 }

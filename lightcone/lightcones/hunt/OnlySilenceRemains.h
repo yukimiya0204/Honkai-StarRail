@@ -1,7 +1,8 @@
 #pragma once
 
 #include "..\..\LightCone.h"
-
+
+#include "../../../common/tables/lightConeStatusTables/hunt/onlySilenceRemainsTables/OnlySilenceRemainsTables.h"
 class OnlySilenceRemains : public LightCone {
 public:
     OnlySilenceRemains(int rank);
@@ -9,9 +10,8 @@ public:
     void onBattleStart(BattleContext& ctx) override;
     void onTurnStart(BattleContext& ctx) override;
 private:
-    void applyCritRateBuff(BattleContext& ctx);
+    
+    OnlySilenceRemainsTables mTable;void applyCritRateBuff(BattleContext& ctx);
     void checkCritRateBuff(BattleContext& ctx);
-    float getAtkBoost() const;
-    float getCritRateBoost() const;
     bool isActivated = false;
 };

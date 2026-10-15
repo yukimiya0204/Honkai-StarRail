@@ -9,20 +9,13 @@ WarmthShortensColdNights::WarmthShortensColdNights(int rank)
     name = "Warmth Shortens Cold Nights";
     classkey = "WarmthShortensColdNights";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_ABUNDANCE;
 }
 
-float WarmthShortensColdNights::getHpRate() const
-{
-    const float table[] = {0.16f, 0.20f, 0.24f, 0.28f, 0.32f};
-    return table[rank - 1];
-}
 
-float WarmthShortensColdNights::getHealRate() const
-{
-    const float table[] = {0.02f, 0.025f, 0.03f, 0.035f, 0.04f};
-    return table[rank - 1];
-}
+
+
 
 void WarmthShortensColdNights::onEquip(BattleContext& ctx)
 {
@@ -37,7 +30,7 @@ void WarmthShortensColdNights::onEquip(BattleContext& ctx)
     hpRateBuff.isChar = true;
     hpRateBuff.isSkill = true;
     hpRateBuff.isDoT = false;
-    hpRateBuff.value = getHpRate();
+    hpRateBuff.value = mTable.getHpRateTables();
     hpRateBuff.duration = -1;
     hpRateBuff.stack = -1;
     hpRateBuff.ableCount = -1;
@@ -54,7 +47,7 @@ void WarmthShortensColdNights::onEquip(BattleContext& ctx)
     healRateBuff.isChar = true;
     healRateBuff.isSkill = true;
     healRateBuff.isDoT = false;
-    healRateBuff.value = getHealRate();
+    healRateBuff.value = mTable.getHealRateTables();
     healRateBuff.duration = -1;
     healRateBuff.stack = -1;
     healRateBuff.ableCount = -1;
@@ -78,13 +71,13 @@ void WarmthShortensColdNights::healMember(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     for (Character* member : ctx.getParty()) {
-        member->heal(static_cast<int>(member->status.MaxHp * getHealRate()));
+        member->heal(static_cast<int>(member->status.MaxHp * mTable.getHealRateTables()));
         //ログに追加
         BattleLog::addDamage(
             static_cast<void*>(character),
             static_cast<void*>(member),
             false,
-            static_cast<int>(member->status.MaxHp * getHealRate()),
+            static_cast<int>(member->status.MaxHp * mTable.getHealRateTables()),
             "CtoC",
             "heal"
         );

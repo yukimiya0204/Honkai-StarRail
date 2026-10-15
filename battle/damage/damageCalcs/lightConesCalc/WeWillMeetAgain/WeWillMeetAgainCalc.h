@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../../../DamageCalc.h"
-#include "../../../../../common/tables/trajectoryTables/abundance/BailuTables/BailuTables.h"
+#include "../../../../../common/tables/lightConeStatusTables/nihility/weWillMeetAgainTables/WeWillMeetAgainTables.h"
 
 class WeWillMeetAgainDamageCalc : public DamageCalc {
 public:
@@ -19,7 +19,7 @@ public:
         BattleContext& ctx) override;
 private:
 
-    float Basic_DamageCalc(
+    float Additional1_DamageCalc(
         Character* c,
         Enemy* e,
         int HitCount, 

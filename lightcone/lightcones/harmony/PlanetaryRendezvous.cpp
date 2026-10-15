@@ -8,14 +8,11 @@ PlanetaryRendezvous::PlanetaryRendezvous(int rank)
     name = "Planetary Rendezvous";
     classkey = "PlanetaryRendezvous";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_HARMONY;
 }
 
-float PlanetaryRendezvous::getDmgBoost() const
-{
-    const float table[] = {0.12f, 0.15f, 0.18f, 0.21f, 0.24f};
-    return table[rank - 1];
-}
+
 
 void PlanetaryRendezvous::onEquip(BattleContext& ctx)
 {
@@ -27,7 +24,7 @@ void PlanetaryRendezvous::onEquip(BattleContext& ctx)
     buff.buffId = BUFFID_PLANETARY_RENDEZVOUS_DMG_UP_EXPLAIN;
     buff.type = BUFF_DEBUFF_MAX;
     buff.isChar = true;
-    buff.value = getDmgBoost();
+    buff.value = mTable.getDmgBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -49,7 +46,7 @@ void PlanetaryRendezvous::onAttackEnd(BattleContext& ctx, std::vector<Enemy*>& t
     buff.buffId = BUFFID_PLANETARY_RENDEZVOUS_DMG_UP;
     buff.type = BUFF_ALL_DMG_UP;
     buff.isChar = true;
-    buff.value = getDmgBoost();
+    buff.value = mTable.getDmgBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;

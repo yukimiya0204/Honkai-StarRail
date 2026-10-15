@@ -8,18 +8,13 @@ PostOpConversation::PostOpConversation(int rank)
     name = "Post-Op Conversation";
     classkey = "PostOpConversation";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_ABUNDANCE;
 }
 
-float PostOpConversation::getEnergyRegenRate() const {
-    const float table[] = {0.08f, 0.10f, 0.12f, 0.14f, 0.16f};
-    return table[rank - 1];
-}
 
-float PostOpConversation::getHealingBoost() const {
-    const float table[] = {0.12f, 0.15f, 0.18f, 0.21f, 0.24f};
-    return table[rank - 1];
-}
+
+
 
 void PostOpConversation::onEquip(BattleContext& ctx)
 {
@@ -34,7 +29,7 @@ void PostOpConversation::onEquip(BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = getEnergyRegenRate();
+    buff.value = mTable.getEnergyRegenRateTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.durationType = DURATION_TYPE_FOREVER;
@@ -46,11 +41,11 @@ void PostOpConversation::onEquip(BattleContext& ctx)
 void PostOpConversation::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
-    character->status.HealingBoost += getHealingBoost();
+    character->status.HealingBoost += mTable.getHealingBoostTables();
 }
 
 void PostOpConversation::onWarmerUltimateEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
-    character->status.HealingBoost -= getHealingBoost();
+    character->status.HealingBoost -= mTable.getHealingBoostTables();
 }

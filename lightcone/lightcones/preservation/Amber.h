@@ -1,7 +1,8 @@
 #pragma once
 
 #include "..\..\LightCone.h"
-
+
+#include "../../../common/tables/lightConeStatusTables/preservation/amberTables/AmberTables.h"
 class Amber : public LightCone {
 public:
     Amber(int rank);
@@ -10,8 +11,8 @@ public:
     void onTurnStart(BattleContext& ctx) override;
 
 private:
-    float getDefBoost() const;
-    void updateLowHpBoost(BattleContext& ctx);
+    
+    AmberTables mTable;void updateLowHpBoost(BattleContext& ctx);
 
     bool lowHpBoostActive;
 };

@@ -8,14 +8,11 @@ SubscribeForMore::SubscribeForMore(int rank)
     name = "Subscribe for More!";
     classkey = "SubscribeForMore";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_THEHUNT;
 }
 
-float SubscribeForMore::getDmgBoost() const
-{
-    const float table[] = {0.24f, 0.30f, 0.36f, 0.42f, 0.48f};
-    return table[rank - 1];
-}
+
 
 void SubscribeForMore::onEquip(BattleContext& ctx)
 {
@@ -27,7 +24,7 @@ void SubscribeForMore::onEquip(BattleContext& ctx)
     basicBuff.buffId = BUFFID_SUBSCRIBE_FOR_MORE_BASIC_DMG_UP;
     basicBuff.type = BUFF_BASIC_DMG_UP;
     basicBuff.isChar = true;
-    basicBuff.value = getDmgBoost();
+    basicBuff.value = mTable.getDmgBoostTables();
     basicBuff.duration = -1;
     basicBuff.stack = -1;
     basicBuff.ableCount = -1;
@@ -52,7 +49,7 @@ void SubscribeForMore::onTurnStart(BattleContext& ctx)
         basicBuff.buffId = BUFFID_SUBSCRIBE_FOR_MORE_AND_MORE_BASIC_DMG_UP;
         basicBuff.type = BUFF_BASIC_DMG_UP;
         basicBuff.isChar = true;
-        basicBuff.value = getDmgBoost();
+        basicBuff.value = mTable.getDmgBoostTables();
         basicBuff.duration = -1;
         basicBuff.stack = -1;
         basicBuff.ableCount = -1;

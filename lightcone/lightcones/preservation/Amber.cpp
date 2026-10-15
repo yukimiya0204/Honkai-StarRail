@@ -9,14 +9,11 @@ Amber::Amber(int rank)
     name = "琥珀";
     classkey = "Amber";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_PRESERVATION;
 }
 
-float Amber::getDefBoost() const
-{
-    const float table[] = {0.16f, 0.20f, 0.24f, 0.28f, 0.32f};
-    return table[rank - 1];
-}
+
 
 void Amber::onEquip(BattleContext& ctx)
 {
@@ -31,7 +28,7 @@ void Amber::onEquip(BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = getDefBoost(); 
+    buff.value = mTable.getDefBoostTables(); 
     buff.duration = -1; 
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_FOREVER; 
@@ -64,7 +61,7 @@ void Amber::updateLowHpBoost(BattleContext& ctx)
             buff.isChar = true;
             buff.isSkill = true;
             buff.isDoT = false;
-            buff.value = getDefBoost(); 
+            buff.value = mTable.getDefBoostTables(); 
             buff.duration = -1; 
             buff.stack = -1; 
             buff.durationType = DURATION_TYPE_FOREVER; 

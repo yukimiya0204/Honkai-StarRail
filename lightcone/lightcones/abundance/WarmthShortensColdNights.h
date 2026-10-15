@@ -1,7 +1,8 @@
 #pragma once
 
 #include "..\..\LightCone.h"
-
+
+#include "../../../common/tables/lightConeStatusTables/abundance/warmthShortensColdNightsTables/WarmthShortensColdNightsTables.h"
 class WarmthShortensColdNights : public LightCone {
 public:
     WarmthShortensColdNights(int rank);
@@ -9,7 +10,6 @@ public:
     void onBasicAttack(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select) override;
     void onSkill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select) override;
 private:
-    float getHpRate() const;
-    float getHealRate() const;
-    void  healMember(BattleContext& ctx);
+    
+    WarmthShortensColdNightsTables mTable;void  healMember(BattleContext& ctx);
 };

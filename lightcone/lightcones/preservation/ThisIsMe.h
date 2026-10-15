@@ -1,7 +1,8 @@
 #pragma once
 
 #include "..\..\LightCone.h"
-
+
+#include "../../../common/tables/lightConeStatusTables/preservation/thisIsMeTables/ThisIsMeTables.h"
 class ThisIsMe : public LightCone {
 public:
     ThisIsMe(int rank);
@@ -10,7 +11,6 @@ public:
     float getAdditiveValue(BattleContext& ctx, Unit_ID enemy_id);
 
 private:
-    float getDefBoost() const;
-    float getMagnification() const;
-    std::vector<Unit_ID> activatedEnemies;
+    
+    ThisIsMeTables mTable;std::vector<Unit_ID> activatedEnemies;
 };

@@ -320,6 +320,62 @@ int Status_isAlive(const Status *s){
 }
 
 
+// ステータスの取得関数
+float* Status_getElementalDMGBoost(Status *s, Element element){ 
+    switch(element){
+        case ELEMENT_FIRE: return &s->Fire_DMG_Boost;
+        case ELEMENT_ICE: return &s->Ice_DMG_Boost;
+        case ELEMENT_LIGHTNING: return &s->Lightning_DMG_Boost;
+        case ELEMENT_WIND: return &s->Wind_DMG_Boost;
+        case ELEMENT_IMAGINARY: return &s->Imaginary_DMG_Boost;
+        case ELEMENT_QUANTUM: return &s->Quantum_DMG_Boost;
+        case ELEMENT_PHYSICAL: return &s->Physical_DMG_Boost;
+        default: return nullptr;
+    }
+}
+
+float* Status_getElementalDMGTaken(Status *s, Element element){ 
+    switch(element){
+        case ELEMENT_FIRE: return &s->Fire_DMG_Taken;
+        case ELEMENT_ICE: return &s->Ice_DMG_Taken;
+        case ELEMENT_LIGHTNING: return &s->Lightning_DMG_Taken;
+        case ELEMENT_WIND: return &s->Wind_DMG_Taken;
+        case ELEMENT_IMAGINARY: return &s->Imaginary_DMG_Taken;
+        case ELEMENT_QUANTUM: return &s->Quantum_DMG_Taken;
+        case ELEMENT_PHYSICAL: return &s->Physical_DMG_Taken;
+        default: return nullptr;
+    }
+}
+
+float* Status_getElementalRES(Status *s, Element element){ 
+    switch(element){
+        case ELEMENT_FIRE: return &s->Fire_RES;
+        case ELEMENT_ICE: return &s->Ice_RES;
+        case ELEMENT_LIGHTNING: return &s->Lightning_RES;
+        case ELEMENT_WIND: return &s->Wind_RES;
+        case ELEMENT_IMAGINARY: return &s->Imaginary_RES;
+        case ELEMENT_QUANTUM: return &s->Quantum_RES;
+        case ELEMENT_PHYSICAL: return &s->Physical_RES;
+        default: return nullptr;
+    }
+}
+
+float* Status_getElementalRESPEN(Status *s, Element element){ 
+    switch(element){
+        case ELEMENT_FIRE: return &s->Fire_RES_PEN;
+        case ELEMENT_ICE: return &s->Ice_RES_PEN;
+        case ELEMENT_LIGHTNING: return &s->Lightning_RES_PEN;
+        case ELEMENT_WIND: return &s->Wind_RES_PEN;
+        case ELEMENT_IMAGINARY: return &s->Imaginary_RES_PEN;
+        case ELEMENT_QUANTUM: return &s->Quantum_RES_PEN;
+        case ELEMENT_PHYSICAL: return &s->Physical_RES_PEN;
+        default: return nullptr;
+    }
+}
+
+
+
+
 
 void Status_print(const Status *s){
     printf("HP  : (%d) / %d + %d\n", s->CurrentHp, s->MaxHp, s->AddedHp);

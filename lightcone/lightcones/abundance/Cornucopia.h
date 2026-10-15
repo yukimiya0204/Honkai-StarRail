@@ -1,7 +1,8 @@
 #pragma once
 
 #include "..\..\LightCone.h"
-
+
+#include "../../../common/tables/lightConeStatusTables/abundance/cornucopiaTables/CornucopiaTables.h"
 class Cornucopia : public LightCone {
 public:
     Cornucopia(int rank);
@@ -12,9 +13,8 @@ public:
     void onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)    override;
     void onWarmerUltimateEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)    override;
 private:
-    float getHealingBoost() const; //重層数に応じた治療量ブースト値
 
-    void applyHealingBoostBuff(BattleContext& ctx);
+    
+    CornucopiaTables mTable;void applyHealingBoostBuff(BattleContext& ctx);
     void removeHealingBoostBuff(BattleContext& ctx);
-    float HealingBoost;
 };

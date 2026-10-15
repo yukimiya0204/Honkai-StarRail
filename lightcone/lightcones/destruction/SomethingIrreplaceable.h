@@ -1,7 +1,8 @@
 #pragma once
 
 #include "..\..\LightCone.h"
-
+
+#include "../../../common/tables/lightConeStatusTables/destruction/somethingIrreplaceableTables/SomethingIrreplaceableTables.h"
 class SomethingIrreplaceable : public LightCone {
 public:
     SomethingIrreplaceable(int rank);
@@ -13,17 +14,11 @@ public:
     void onHit(BattleContext& ctx, Enemy* enemy) override;
 
 private:
-    float getAttackBoost() const; //重層数に応じた攻撃力ブースト値
-    float getHpBoost() const;   // 重層数に応じたHP回復量
-    float getDmgBoost() const; //重層数に応じた与ダメブースト値
 
-    void applyAttackBoostBuff(BattleContext& ctx);
+    
+    SomethingIrreplaceableTables mTable;void applyAttackBoostBuff(BattleContext& ctx);
 
-    float AttackBoost;
-    float DmgBoost;
-    float HpHeal;
 
     bool buffOn;
 
-    int New_CurrentHp;
 };

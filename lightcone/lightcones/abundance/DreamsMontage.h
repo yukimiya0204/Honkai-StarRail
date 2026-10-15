@@ -2,6 +2,8 @@
 
 #include "..\..\LightCone.h"
 
+
+#include "../../../common/tables/lightConeStatusTables/abundance/dreamsMontageTables/DreamsMontageTables.h"
 class DreamsMontage : public LightCone {
 public:
     DreamsMontage(int rank);
@@ -9,8 +11,6 @@ public:
     void onMyTurnStart(BattleContext& ctx) override;
     void onWarmerInspectEnemyEnd(BattleContext& ctx, Enemy* enemy) override;
 private:    
-    float getSpdRate() const;
-    float getEP() const;
-    int getAbleCount() const;
-    int ableCount;
+
+    DreamsMontageTables mTable;
 };

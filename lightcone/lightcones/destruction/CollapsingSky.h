@@ -2,6 +2,8 @@
 
 #include "..\..\LightCone.h"
 
+
+#include "../../../common/tables/lightConeStatusTables/destruction/collapsingSkyTables/CollapsingSkyTables.h"
 class CollapsingSky : public LightCone {
 public:
     CollapsingSky(int rank);
@@ -10,5 +12,6 @@ public:
     void onEquip(BattleContext& ctx)    override;
 
 private:
-    float getDmgBoost() const; //重層数に応じた与ダメブースト値
+
+    CollapsingSkyTables mTable;
 };

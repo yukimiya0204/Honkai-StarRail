@@ -7,29 +7,21 @@ PerfectTiming::PerfectTiming(int rank)
     name = "Perfect Timing";
     classkey = "PerfectTiming";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_ABUNDANCE;
 }
 
-float PerfectTiming::getEffectRes() const {
-    const float table[] = {0.16f, 0.20f, 0.24f, 0.28f, 0.32f};
-    return table[rank - 1];
-}
 
-float PerfectTiming::getHealingBoost() const {
-    const float table[] = {0.33f, 0.36f, 0.39f, 0.42f, 0.45f};
-    return table[rank - 1];
-}
 
-float PerfectTiming::getLimit() const {
-    const float table[] = {0.15f, 0.18f, 0.21f, 0.24f, 0.27f};
-    return table[rank - 1];
-}
+
+
+
 
 float PerfectTiming::calcHealingBoost(BattleContext& ctx) const 
 {
     Character* character = ctx.getCharacterByLightCone(*this);
-    float healingBoost = character->status.EffectRes * getHealingBoost();
-    if(healingBoost > getLimit()) healingBoost = getLimit();
+    float healingBoost = character->status.EffectRes * mTable.getHealingBoostTables();
+    if(healingBoost > mTable.getLimitTables()) healingBoost = mTable.getLimitTables();
     return healingBoost;
 } 
 
@@ -46,7 +38,7 @@ void PerfectTiming::onEquip(BattleContext& ctx)
     effectResBuff.isChar = true;
     effectResBuff.isSkill = true;
     effectResBuff.isDoT = false;
-    effectResBuff.value = getEffectRes(); 
+    effectResBuff.value = mTable.getEffectResTables(); 
     effectResBuff.duration = -1; 
     effectResBuff.stack = -1; 
     effectResBuff.durationType = DURATION_TYPE_FOREVER; 

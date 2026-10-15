@@ -10,17 +10,14 @@ Loop::Loop(int rank)
     name = "Loop";
     classkey = "Loop";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_NIHILITY;
 
     buff.type = BUFF_ALL_ELEMENT_DMG_UP;
-    buff.value = getDamageBoost();
+    buff.value = mTable.getDamageBoostTables();
 }
 
-float Loop::getDamageBoost() const
-{
-    const float table[] = {0.20f, 0.25f, 0.30f, 0.35f, 0.40f};
-    return table[rank - 1];
-}
+
 
 void Loop::onEquip(BattleContext& ctx)
 {
@@ -35,7 +32,7 @@ void Loop::onEquip(BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = false;
     buff.isDoT = false;
-    buff.value = getDamageBoost();
+    buff.value = mTable.getDamageBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;

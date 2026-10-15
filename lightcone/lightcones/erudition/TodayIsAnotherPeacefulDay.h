@@ -2,11 +2,13 @@
 
 #include "..\..\LightCone.h"
 
+
+#include "../../../common/tables/lightConeStatusTables/erudition/todayIsAnotherPeacefulDayTables/TodayIsAnotherPeacefulDayTables.h"
 class TodayIsAnotherPeacefulDay : public LightCone {
 public:
     TodayIsAnotherPeacefulDay(int rank);
     void onBattleStart(BattleContext& ctx) override;
 private:
-    float getDamagePerEnergy() const;
-    int maxStack = 160;
+
+    TodayIsAnotherPeacefulDayTables mTable;
 };

@@ -8,21 +8,14 @@ PoisedToBloom::PoisedToBloom(int rank)
     name = "Poised to Bloom";
     classkey = "PoisedToBloom";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_HARMONY;
 }
 
 
-float PoisedToBloom::getAtkBoost() const
-{
-    const float table[] = {0.16f, 0.20f, 0.24f, 0.28f, 0.32f};
-    return table[rank - 1];
-}
 
-float PoisedToBloom::getCritDmgBoost() const
-{
-    const float table[] = {0.16f, 0.20f, 0.24f, 0.28f, 0.32f};
-    return table[rank - 1];
-}
+
+
 
 void PoisedToBloom::onEquip(BattleContext& ctx)
 {
@@ -34,7 +27,7 @@ void PoisedToBloom::onEquip(BattleContext& ctx)
     buff.buffId = BUFFID_POISED_TO_BLOOM_ATK_UP;
     buff.type = BUFF_ATK_UP;
     buff.isChar = true;
-    buff.value = getAtkBoost();
+    buff.value = mTable.getAtkBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -58,7 +51,7 @@ void PoisedToBloom::onBattleStart(BattleContext& ctx)
         }
     }
 
-    if (samePathCount < threshold) return;
+    if (samePathCount < mTable.getThreshold()) return;
 
     for (Character* member : samePathMembers) {
 
@@ -69,7 +62,7 @@ void PoisedToBloom::onBattleStart(BattleContext& ctx)
         buff.buffId = BUFFID_POISED_TO_BLOOM_CRIT_DMG_UP;
         buff.type = BUFF_CRIT_DMG_UP;
         buff.isChar = true;
-        buff.value = getCritDmgBoost();
+        buff.value = mTable.getCritDmgBoostTables();
         buff.duration = -1;
         buff.stack = -1;
         buff.ableCount = -1;

@@ -9,25 +9,15 @@ WhatIsReal::WhatIsReal(int rank)
     name = "What Is Real?";
     classkey = "WhatIsReal";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_ABUNDANCE;
 }
 
-float WhatIsReal::getBreakEffect() const
-{
-    const float table[] = {0.24f, 0.30f, 0.36f, 0.42f, 0.48f};
-    return table[rank - 1];
-}
 
-float WhatIsReal::getHealRate() const
-{
-    const float table[] = {0.02f, 0.025f, 0.03f, 0.035f, 0.04f};
-    return table[rank - 1];
-}
 
-float WhatIsReal::getHealValue() const
-{
-    return 800.0f;
-}
+
+
+
 
 void WhatIsReal::onEquip(BattleContext& ctx)
 {
@@ -42,7 +32,7 @@ void WhatIsReal::onEquip(BattleContext& ctx)
     breakEffectBuff.isChar = true;
     breakEffectBuff.isSkill = true;
     breakEffectBuff.isDoT = false;
-    breakEffectBuff.value = getBreakEffect();
+    breakEffectBuff.value = mTable.getBreakEffectTables();
     breakEffectBuff.duration = -1;
     breakEffectBuff.stack = -1;
     breakEffectBuff.ableCount = -1;
@@ -59,7 +49,7 @@ void WhatIsReal::onEquip(BattleContext& ctx)
     healValueBuff.isChar = true;
     healValueBuff.isSkill = true;
     healValueBuff.isDoT = false;
-    healValueBuff.value = character->status.MaxHp * getHealRate() + getHealValue();
+    healValueBuff.value = character->status.MaxHp * mTable.getHealRateTables() + mTable.getHealValue();
     healValueBuff.duration = -1;
     healValueBuff.stack = -1;
     healValueBuff.ableCount = -1;
@@ -72,13 +62,13 @@ void WhatIsReal::onEquip(BattleContext& ctx)
 void WhatIsReal::onWarmerBasicAttackEnd(BattleContext& ctx , std::vector<Enemy*>&, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
-    character->heal(static_cast<int>(character->status.MaxHp * getHealRate() + getHealValue()));
+    character->heal(static_cast<int>(character->status.MaxHp * mTable.getHealRateTables() + mTable.getHealValue()));
     //ログに追加
     BattleLog::addDamage(
         static_cast<void*>(character),
         static_cast<void*>(character),
         false,
-        static_cast<int>(character->status.MaxHp * getHealRate()),
+        static_cast<int>(character->status.MaxHp * mTable.getHealRateTables()),
         "CtoC",
         "heal"
     );

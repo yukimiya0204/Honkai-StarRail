@@ -2,6 +2,8 @@
 
 #include "..\..\LightCone.h"
 
+
+#include "../../../common/tables/lightConeStatusTables/abundance/postOpConversationTables/PostOpConversationTables.h"
 class PostOpConversation : public LightCone {
 public:
     PostOpConversation(int rank);
@@ -9,6 +11,6 @@ public:
     void onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select) override;
     void onWarmerUltimateEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select) override;
     private:
-    float getEnergyRegenRate() const;
-    float getHealingBoost() const;
+
+    PostOpConversationTables mTable;
 };

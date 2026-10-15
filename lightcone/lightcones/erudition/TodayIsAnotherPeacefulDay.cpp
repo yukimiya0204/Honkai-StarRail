@@ -8,14 +8,11 @@ TodayIsAnotherPeacefulDay::TodayIsAnotherPeacefulDay(int rank)
     name = "Today Is Another Peaceful Day";
     classkey = "TodayIsAnotherPeacefulDay";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_ERUDITION;
 }
 
-float TodayIsAnotherPeacefulDay::getDamagePerEnergy() const
-{
-    const float table[] = {0.0020f, 0.0025f, 0.0030f, 0.0035f, 0.0040f};
-    return table[rank - 1];
-}
+
 
 void TodayIsAnotherPeacefulDay::onBattleStart(BattleContext& ctx)
 {
@@ -27,7 +24,7 @@ void TodayIsAnotherPeacefulDay::onBattleStart(BattleContext& ctx)
     buff.buffId = BUFFID_TODAY_IS_ANOTHER_PEACEFUL_DAY_DMG_UP;
     buff.type = BUFF_ALL_DMG_UP;
     buff.isChar = true;
-    buff.value = static_cast<float>(std::min(static_cast<int>(character->status.AbleEP), maxStack)) * getDamagePerEnergy();
+    buff.value = static_cast<float>(std::min(static_cast<int>(character->status.AbleEP), mTable.getMaxStack())) * mTable.getDamagePerEnergyTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;

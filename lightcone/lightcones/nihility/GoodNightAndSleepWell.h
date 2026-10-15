@@ -1,7 +1,8 @@
 #pragma once
 
 #include "..\..\LightCone.h"
-
+
+#include "../../../common/tables/lightConeStatusTables/nihility/goodNightAndSleepWellTables/GoodNightAndSleepWellTables.h"
 class GoodNightAndSleepWell : public LightCone {
 public:
     GoodNightAndSleepWell(int rank);
@@ -11,8 +12,8 @@ public:
     void onDoT(BattleContext& ctx, Enemy* enemy) override;
     void onDoTEnd(BattleContext& ctx, Enemy* enemy) override;
 private:
-    float getDmgBoost() const;
-    void checkBuff(BattleContext& ctx, Enemy* enemy);
+    
+    GoodNightAndSleepWellTables mTable;void checkBuff(BattleContext& ctx, Enemy* enemy);
     void checkBuffEnd(BattleContext& ctx, Enemy* enemy);
     const int maxStack = 3;
     BuffEntry buff;

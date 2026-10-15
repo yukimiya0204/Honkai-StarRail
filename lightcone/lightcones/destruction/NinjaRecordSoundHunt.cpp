@@ -8,23 +8,14 @@ NinjaRecordSoundHunt::NinjaRecordSoundHunt(int rank)
     name = "Ninja Record: Sound Hunt";
     classkey = "NinjaRecordSoundHunt";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_DESTRUCTION;
 
-    currentTurn = 0;
-    necessaryTurn = 2;
 }
 
-float NinjaRecordSoundHunt::getHpRate() const
-{
-    const float table[] = {0.12f, 0.15f, 0.18f, 0.21f, 0.24f};
-    return table[rank - 1];
-}
 
-float NinjaRecordSoundHunt::getCritDmgBoost() const
-{
-    const float table[] = {0.18f, 0.21f, 0.24f, 0.27f, 0.36f};
-    return table[rank - 1];
-}
+
+
 
 void NinjaRecordSoundHunt::onEquip(BattleContext& ctx)
 {
@@ -36,7 +27,7 @@ void NinjaRecordSoundHunt::onEquip(BattleContext& ctx)
     buff.buffId = BUFFID_NINJA_RECORD_SOUND_HUNT_HP_UP;
     buff.type = BUFF_HP_UP;
     buff.isChar = true;
-    buff.value = getHpRate();
+    buff.value = mTable.getHpRateTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -70,7 +61,7 @@ void NinjaRecordSoundHunt::applyCritDmgBuff(BattleContext& ctx)
     buff.type = BUFF_CRIT_DMG_UP;
     buff.isOwnBuff = true;
     buff.isChar = true;
-    buff.value = getCritDmgBoost();
+    buff.value = mTable.getCritDmgBoostTables();
     buff.duration = 2;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -82,9 +73,9 @@ void NinjaRecordSoundHunt::applyCritDmgBuff(BattleContext& ctx)
 void NinjaRecordSoundHunt::onMyTurnStart(BattleContext&)
 {
     if (!available) {
-        currentTurn++;
-        if (currentTurn >= necessaryTurn) {
-            currentTurn = 0;
+        mTable.getCurrentTurn()++;
+        if (mTable.getCurrentTurn() >= mTable.getNecessaryTurn()) {
+            mTable.getCurrentTurn() = 0;
             available = true;
         }
     }

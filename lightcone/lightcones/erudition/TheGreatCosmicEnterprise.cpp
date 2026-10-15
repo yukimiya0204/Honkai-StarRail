@@ -9,23 +9,15 @@ TheGreatCosmicEnterprise::TheGreatCosmicEnterprise(int rank)
     name = "The Great Cosmic Enterprise";
     classkey = "TheGreatCosmicEnterprise";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_ERUDITION;
 
     allDmgBuff.type = BUFF_ALL_DMG_UP;
-    maxStack = 7;
 }
 
-float TheGreatCosmicEnterprise::getAtkBoost() const
-{
-    const float table[] = {0.08f, 0.10f, 0.12f, 0.14f, 0.16f};
-    return table[rank - 1];
-}
 
-float TheGreatCosmicEnterprise::getAllDmgBoost() const
-{
-    const float table[] = {0.04f, 0.05f, 0.06f, 0.07f, 0.08f};
-    return table[rank - 1];
-}
+
+
 
 
 void TheGreatCosmicEnterprise::onEquip(BattleContext& ctx)
@@ -38,7 +30,7 @@ void TheGreatCosmicEnterprise::onEquip(BattleContext& ctx)
     buff.buffId = BUFFID_THE_GREAT_COSMIC_ENTERPRISE_ATK_UP;
     buff.type = BUFF_ATK_UP;
     buff.isChar = true;
-    buff.value = getAtkBoost();
+    buff.value = mTable.getAtkBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -52,7 +44,7 @@ void TheGreatCosmicEnterprise::onEquip(BattleContext& ctx)
     buff2.buffId = BUFFID_THE_GREAT_COSMIC_ENTERPRISE_ALL_DMG_UP;
     buff2.type = BUFF_DEBUFF_MAX;
     buff2.isChar = true;
-    buff2.value = getAllDmgBoost();
+    buff2.value = mTable.getAllDmgBoostTables();
     buff2.duration = -1;
     buff2.stack = -1;
     buff2.ableCount = -1;
@@ -64,7 +56,7 @@ void TheGreatCosmicEnterprise::onInspectEnemy(BattleContext& ctx, Enemy* enemy)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     allDmgBuff.stack = enemy->weakCount;
-    allDmgBuff.value = allDmgBuff.stack * getAllDmgBoost();
+    allDmgBuff.value = allDmgBuff.stack * mTable.getAllDmgBoostTables();
     character->applyBuffEffect(allDmgBuff);
 }
 

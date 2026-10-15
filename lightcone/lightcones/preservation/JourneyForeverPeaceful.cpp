@@ -8,20 +8,13 @@ JourneyForeverPeaceful::JourneyForeverPeaceful(int rank)
     name = "Journey, Forever Peaceful";
     classkey = "JourneyForeverPeaceful";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_PRESERVATION;
 }
 
-float JourneyForeverPeaceful::getShieldBoost() const
-{
-    const float table[] = {0.12f, 0.15f, 0.18f, 0.21f, 0.24f};
-    return table[rank - 1];
-}
 
-float JourneyForeverPeaceful::getDmgBoost() const
-{
-    const float table[] = {0.12f, 0.14f, 0.16f, 0.18f, 0.20f};
-    return table[rank - 1];
-}
+
+
 
 void JourneyForeverPeaceful::onEquip(BattleContext& ctx)
 {
@@ -33,7 +26,7 @@ void JourneyForeverPeaceful::onEquip(BattleContext& ctx)
     buff.buffId = BUFFID_JOURNEY_FOREVER_PEACEFUL_SHIELD_UP;
     buff.type = BUFF_SHIELD_BOOST_UP;
     buff.isChar = true;
-    buff.value = getShieldBoost();
+    buff.value = mTable.getShieldBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -59,7 +52,7 @@ void JourneyForeverPeaceful::onTurnStart(BattleContext& ctx)
         buff.buffId = BUFFID_JOURNEY_FOREVER_PEACEFUL_DMG_ALL_UP;
         buff.type = BUFF_ALL_DMG_UP;
         buff.isChar = true;
-        buff.value = getDmgBoost();
+        buff.value = mTable.getDmgBoostTables();
         buff.duration = -1;
         buff.stack = -1;
         buff.ableCount = -1;

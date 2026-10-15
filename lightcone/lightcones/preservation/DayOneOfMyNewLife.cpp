@@ -8,21 +8,14 @@ DayOneOfMyNewLife::DayOneOfMyNewLife(int rank)
     name = "Day One of My New Life";
     classkey = "DayOneOfMyNewLife";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_PRESERVATION;
 
 }
 
-float DayOneOfMyNewLife::getDefBoost() const
-{
-    const float table[] = {0.16f, 0.18f, 0.20f, 0.22f, 0.24f};
-    return table[rank - 1];
-}
 
-float DayOneOfMyNewLife::getElementRes() const
-{
-    const float table[] = {0.08f, 0.09f, 0.10f, 0.11f, 0.12f};
-    return table[rank - 1];
-}
+
+
 
 void DayOneOfMyNewLife::onEquip(BattleContext& ctx)
 {
@@ -34,7 +27,7 @@ void DayOneOfMyNewLife::onEquip(BattleContext& ctx)
     buff.buffId = BUFFID_DAY_ONE_OF_MY_NEW_LIFE_DEF_UP;
     buff.type = BUFF_DEF_UP;
     buff.isChar = true;
-    buff.value = getDefBoost();
+    buff.value = mTable.getDefBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -55,7 +48,7 @@ void DayOneOfMyNewLife::onBattleStart(BattleContext& ctx)
     buff.buffId = BUFFID_DAY_ONE_OF_MY_NEW_LIFE_ELEMENT_RES_UP;
     buff.type = BUFF_ALL_ELEMENT_RES_UP;
     buff.isChar = true;
-    buff.value = getElementRes();
+    buff.value = mTable.getElementResTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;

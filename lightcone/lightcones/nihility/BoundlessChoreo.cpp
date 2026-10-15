@@ -9,21 +9,14 @@ BoundlessChoreo::BoundlessChoreo(int rank)
     name = "Boundless Choreo";
     classkey = "BoundlessChoreo";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_NIHILITY;
 }
 
-float BoundlessChoreo::getCritRateBoost() const
-{
-    const float table[] = {0.08f, 0.10f, 0.12f, 0.14f, 0.16f};
-    return table[rank - 1];
-}
 
 
-float BoundlessChoreo::getCritDmgBoost() const
-{
-    const float table[] = {0.24f, 0.30f, 0.36f, 0.42f, 0.48f};
-    return table[rank - 1];
-}
+
+
 
 void BoundlessChoreo::onEquip(BattleContext& ctx)
 {
@@ -35,7 +28,7 @@ void BoundlessChoreo::onEquip(BattleContext& ctx)
     critRateBuff.buffId = BUFFID_BOUNDLESS_CHOREO_CRIT_RATE_UP;
     critRateBuff.type = BUFF_CRIT_RATE_UP;
     critRateBuff.isChar = true;
-    critRateBuff.value = getCritRateBoost();
+    critRateBuff.value = mTable.getCritRateBoostTables();
     critRateBuff.duration = -1;
     critRateBuff.stack = -1;
     critRateBuff.ableCount = -1;
@@ -44,7 +37,7 @@ void BoundlessChoreo::onEquip(BattleContext& ctx)
 
     BuffEntry critDmgBuff = critRateBuff;
     critDmgBuff.buffId = BUFFID_BOUNDLESS_CHOREO_CRIT_DMG_UP_EXPLAIN;
-    critDmgBuff.value = getCritDmgBoost();
+    critDmgBuff.value = mTable.getCritDmgBoostTables();
     character->addBuff(critDmgBuff);
 }
 
@@ -53,7 +46,7 @@ void BoundlessChoreo::onInspectEnemy(BattleContext& ctx, Enemy* enemy)
     Character* character = ctx.getCharacterByLightCone(*this);
     if(enemy->isDebuffActive(DEBUFF_DEF_DOWN) || enemy->isDebuffActive(DEBUFF_SPD_DOWN))
     {
-        character->status.CritDmg += getCritDmgBoost();
+        character->status.CritDmg += mTable.getCritDmgBoostTables();
         isActivated = true;
     }
 }
@@ -63,7 +56,7 @@ void BoundlessChoreo::onInspectEnemyEnd(BattleContext& ctx, Enemy* enemy)
     Character* character = ctx.getCharacterByLightCone(*this);
     if(isActivated)
     {
-        character->status.CritDmg -= getCritDmgBoost();
+        character->status.CritDmg -= mTable.getCritDmgBoostTables();
         isActivated = false;
     }
 }

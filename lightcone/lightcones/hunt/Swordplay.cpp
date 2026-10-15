@@ -9,14 +9,11 @@ Swordplay::Swordplay(int rank)
     name = "Swordplay";
     classkey = "Swordplay";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_THEHUNT;
 }
 
-float Swordplay::getDmgBoost() const
-{
-    const float table[] = {0.08f, 0.10f, 0.12f, 0.14f, 0.16f};
-    return table[rank - 1];
-}
+
 
 void Swordplay::onEquip(BattleContext& ctx)
 {
@@ -28,7 +25,7 @@ void Swordplay::onEquip(BattleContext& ctx)
     buff.buffId = BUFFID_SWORDPLAY_DMG_UP_EXPLAIN;
     buff.type = BUFF_DEBUFF_MAX;
     buff.isChar = true;
-    buff.value = getDmgBoost();
+    buff.value = mTable.getDmgBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -52,7 +49,7 @@ void Swordplay::onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>& enemi
         buff.buffId = BUFFID_SWORDPLAY_DMG_UP;
         buff.type = BUFF_ALL_DMG_UP;
         buff.isChar = true;
-        buff.value = getDmgBoost();
+        buff.value = mTable.getDmgBoostTables();
         buff.duration = -1;
         buff.stack = 1;
         buff.ableCount = -1;
@@ -71,11 +68,11 @@ void Swordplay::onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>& enemi
         if(!affectedEnemies.empty())
         {
             BuffEntry buff = character->getBuff(BUFFID_SWORDPLAY_DMG_UP);
-            if(buff.stack < maxStack)
+            if(buff.stack < mTable.getMaxStack())
             {
                 character->removeBuffEffect(buff);
                 buff.stack++;
-                buff.value = getDmgBoost() * buff.stack;
+                buff.value = mTable.getDmgBoostTables() * buff.stack;
                 character->applyBuffEffect(buff);
             }
         }

@@ -2,6 +2,8 @@
 
 #include "..\..\LightCone.h"
 
+
+#include "../../../common/tables/lightConeStatusTables/hunt/dartingArrowTables/DartingArrowTables.h"
 class DartingArrow : public LightCone {
 public:
     DartingArrow(int rank);
@@ -10,5 +12,6 @@ public:
     void onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select) override;
 
 private:
-    float getAttackBoost() const; //重層数に応じた攻撃力ブースト値
+
+    DartingArrowTables mTable;
 };

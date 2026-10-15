@@ -2,6 +2,8 @@
 
 #include "..\..\LightCone.h"
 
+
+#include "../../../common/tables/lightConeStatusTables/hunt/arrowsTables/ArrowsTables.h"
 class Arrows : public LightCone {
 public:
     Arrows(int rank);
@@ -10,7 +12,7 @@ public:
     void onEquip(BattleContext& ctx)    override;
 
 private:
-    float getCritRateTable() const; //重層数に応じたCRIT率ブースト値
 
-    float CritRateBoost;
+
+    ArrowsTables mTable;
 };

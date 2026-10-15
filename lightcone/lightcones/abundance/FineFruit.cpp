@@ -8,20 +8,17 @@ FineFruit::FineFruit(int rank)
     name = "Fine Fruit";
     classkey = "FineFruit";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_ABUNDANCE;
 }
 
-float FineFruit::getEP() const
-{
-    const float table[] = {6.0f, 7.5f, 9.0f, 10.5f, 12.0f};
-    return table[rank - 1];
-}
+
 
 void FineFruit::onBattleStart(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     for(Character* member : ctx.getParty())
     {
-        member->gainEP(getEP());
+        member->gainEP(mTable.getEPTables());
     }
 }

@@ -9,20 +9,13 @@ FinalVictor::FinalVictor(int rank)
     name = "Final Victor";
     classkey = "FinalVictor";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_THEHUNT;
 }
 
-float FinalVictor::getAtkBoost() const
-{
-    const float table[] = {0.12f, 0.14f, 0.16f, 0.18f, 0.20f};
-    return table[rank - 1];
-}
 
-float FinalVictor::getCritDmgBoost() const
-{
-    const float table[] = {0.08f, 0.09f, 0.10f, 0.11f, 0.12f};
-    return table[rank - 1];
-}
+
+
 
 void FinalVictor::onEquip(BattleContext& ctx)
 {
@@ -34,7 +27,7 @@ void FinalVictor::onEquip(BattleContext& ctx)
     buff.buffId = BUFFID_FINAL_VICTOR_ATK_UP;
     buff.type = BUFF_ATK_UP;
     buff.isChar = true;
-    buff.value = getAtkBoost();
+    buff.value = mTable.getAtkBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -55,7 +48,7 @@ void FinalVictor::onWarmerCriticalHit(BattleContext& ctx, Enemy* enemy)
         buff.buffId = BUFFID_FINAL_VICTOR_CRIT_DMG_UP;
         buff.type = BUFF_CRIT_DMG_UP;
         buff.isChar = true;
-        buff.value = getCritDmgBoost();
+        buff.value = mTable.getCritDmgBoostTables();
         buff.duration = -1;
         buff.stack = 1;
         buff.ableCount = -1;
@@ -65,7 +58,7 @@ void FinalVictor::onWarmerCriticalHit(BattleContext& ctx, Enemy* enemy)
     else
     {
         BuffEntry& buff = character->getBuff(BUFFID_FINAL_VICTOR_CRIT_DMG_UP);
-        if(buff.stack == maxStackCount)
+        if(buff.stack == mTable.getMaxStackCount())
         {
             return;
         }
@@ -73,7 +66,7 @@ void FinalVictor::onWarmerCriticalHit(BattleContext& ctx, Enemy* enemy)
         {
             character->removeBuffEffect(buff);
             buff.stack ++;
-            buff.value = getCritDmgBoost() * buff.stack;
+            buff.value = mTable.getCritDmgBoostTables() * buff.stack;
             character->applyBuffEffect(buff);
         }
         

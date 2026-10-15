@@ -9,24 +9,17 @@ WoofWalkTime::WoofWalkTime(int rank)
     name = "Woof! Walk Time!";
     classkey = "WoofWalkTime";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_DESTRUCTION;
 
-    dmgAllBuff.value = getDmgBoost();
+    dmgAllBuff.value = mTable.getDmgBoostTables();
     dmgAllBuff.type = BUFF_ALL_DMG_UP;
     isDmgBuffActive = false;
 }
 
-float WoofWalkTime::getAtkBoost() const
-{
-    const float table[] = {0.10f, 0.125f, 0.15f, 0.175f, 0.20f};
-    return table[rank - 1];
-}
 
-float WoofWalkTime::getDmgBoost() const
-{
-    const float table[] = {0.16f, 0.20f, 0.24f, 0.28f, 0.32f};
-    return table[rank - 1];
-}
+
+
 
 void WoofWalkTime::onEquip(BattleContext& ctx)
 {
@@ -38,7 +31,7 @@ void WoofWalkTime::onEquip(BattleContext& ctx)
     buff.buffId = BUFFID_WOOF_WALK_TIME_ATK_UP;
     buff.type = BUFF_ATK_UP;
     buff.isChar = true;
-    buff.value = getAtkBoost();
+    buff.value = mTable.getAtkBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;

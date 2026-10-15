@@ -10,6 +10,7 @@ TrendOfTheUniversalMarket::TrendOfTheUniversalMarket(int rank)
     name = "Trend of the Universal Market";
     classkey = "TrendOfTheUniversalMarket";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_PRESERVATION;
 }
 
@@ -23,7 +24,7 @@ void TrendOfTheUniversalMarket::onEquip(BattleContext& ctx)
     buff.buffId = BUFFID_TREND_OF_THE_UNIVERSAL_MARKET_DEF_UP;
     buff.type = BUFF_DEF_UP;
     buff.isChar = true;
-    buff.value = getDefBoost();
+    buff.value = mTable.getDefBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -33,17 +34,17 @@ void TrendOfTheUniversalMarket::onEquip(BattleContext& ctx)
     BuffEntry buff2 = buff;
     buff2.buffId = BUFFID_TREND_OF_THE_UNIVERSAL_MARKET_BURN_EXPLAIN;
     buff2.type = BUFF_DEBUFF_MAX;
-    buff2.value = getBurnDamage();
+    buff2.value = mTable.getBurnDamageTables();
     character->addBuff(buff2);
 }
 
 void TrendOfTheUniversalMarket::onHit(BattleContext& ctx, Enemy* enemy)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
-    Damage d;
-    float rate = d.DebuffHitRate_calc
+    
+    float rate = mDamageCalc.DebuffHitRate_calc
     (
-        getBaseRate(),
+        mTable.getBaseRateTables(),
         character->status.EffectHit,
         enemy->status.EffectRes,
         0.0f
@@ -60,7 +61,7 @@ void TrendOfTheUniversalMarket::onHit(BattleContext& ctx, Enemy* enemy)
         burnDebuff.isChar = true;
         burnDebuff.isSkill = true;
         burnDebuff.isDoT = true;
-        burnDebuff.value = getBurnDamage();
+        burnDebuff.value = mTable.getBurnDamageTables();
         burnDebuff.duration = 2;
         burnDebuff.stack = -1;
         burnDebuff.ableCount = -1;

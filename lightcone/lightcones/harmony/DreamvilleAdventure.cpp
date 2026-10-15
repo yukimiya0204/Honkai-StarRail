@@ -8,14 +8,11 @@ DreamvilleAdventure::DreamvilleAdventure(int rank)
     name = "Dreamville Adventure";
     classkey = "DreamvilleAdventure";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_HARMONY;
 }
 
-float DreamvilleAdventure::getDmgBoost() const
-{
-    const float table[] = {0.12f, 0.14f, 0.16f, 0.18f, 0.20f};
-    return table[rank - 1];
-}
+
 
 void DreamvilleAdventure::grantMatchingAbilityBoost(BattleContext& ctx, BuffId buffId, BuffType buffType, Effect effect)
 {
@@ -30,7 +27,7 @@ void DreamvilleAdventure::grantMatchingAbilityBoost(BattleContext& ctx, BuffId b
     buff.type = buffType;
     buff.isOwnBuff = true;
     buff.isChar = true;
-    buff.value = getDmgBoost();
+    buff.value = mTable.getDmgBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;

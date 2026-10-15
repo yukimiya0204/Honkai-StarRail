@@ -1,7 +1,8 @@
 #pragma once
 
 #include "..\..\LightCone.h"
-
+
+#include "../../../common/tables/lightConeStatusTables/nihility/itsShowtimeTables/ItsShowtimeTables.h"
 class ItsShowtime : public LightCone {
 public:
     ItsShowtime(int rank);
@@ -9,8 +10,7 @@ public:
     void onTurnStart(BattleContext& ctx) override;
     void onDebuffApplied(BattleContext& ctx, Enemy* enemy) override;
 private:
-    float getAtkBoost() const;
-    float getDmgBoost() const;
-    const int maxStack = 3;
+    
+    ItsShowtimeTables mTable;const int maxStack = 3;
     const float threshold = 0.80f;
 };

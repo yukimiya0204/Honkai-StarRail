@@ -2,6 +2,8 @@
 
 #include "..\..\LightCone.h"
 
+
+#include "../../../common/tables/lightConeStatusTables/harmony/chorusTables/ChorusTables.h"
 class Chorus : public LightCone {
 public:
     Chorus(int rank);
@@ -9,5 +11,6 @@ public:
     void onBattleStart(BattleContext& ctx) override;
 
 private:
-    float getAttackBoost() const;
+
+    ChorusTables mTable;
 };

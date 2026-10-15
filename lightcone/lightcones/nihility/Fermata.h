@@ -1,7 +1,8 @@
 #pragma once
 
 #include "..\..\LightCone.h"
-
+
+#include "../../../common/tables/lightConeStatusTables/nihility/fermataTables/FermataTables.h"
 class Fermata : public LightCone {
 public:
     Fermata(int rank);
@@ -11,9 +12,8 @@ public:
     void onDoT(BattleContext& ctx, Enemy* enemy) override;
     void onDoTEnd(BattleContext& ctx, Enemy* enemy) override;
 private:
-    float getBreakEffectBoost() const;
-    float getDmgBoost() const;
-    void checkBuff(BattleContext& ctx, Enemy* enemy);
+    
+    FermataTables mTable;void checkBuff(BattleContext& ctx, Enemy* enemy);
     void checkBuffEnd(BattleContext& ctx, Enemy* enemy);
     BuffEntry buff;
     bool isActivated = false;

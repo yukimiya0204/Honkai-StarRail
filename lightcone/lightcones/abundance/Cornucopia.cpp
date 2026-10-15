@@ -8,25 +8,22 @@ Cornucopia::Cornucopia(int rank)
     name = "Cornucopia";
     classkey = "Cornucopia";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_ABUNDANCE;
 }
 
-float Cornucopia::getHealingBoost() const
-{
-    const float table[] = {0.12f, 0.15f, 0.18f, 0.21f, 0.24f};
-    return table[rank - 1];
-}
+
 
 void Cornucopia::applyHealingBoostBuff(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
-    character->status.HealingBoost += getHealingBoost();
+    character->status.HealingBoost += mTable.getHealingBoostTables();
 }
 
 void Cornucopia::removeHealingBoostBuff(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
-    character->status.HealingBoost -= getHealingBoost();
+    character->status.HealingBoost -= mTable.getHealingBoostTables();
 }
 void Cornucopia::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
@@ -66,7 +63,7 @@ void Cornucopia::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>&, int 
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = getHealingBoost(); 
+    buff.value = mTable.getHealingBoostTables(); 
     buff.duration = 3; 
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_TURN; 

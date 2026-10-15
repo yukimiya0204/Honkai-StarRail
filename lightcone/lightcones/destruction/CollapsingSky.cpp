@@ -8,14 +8,11 @@ CollapsingSky::CollapsingSky(int rank)
     name = "Collapsing Sky";
     classkey = "CollapsingSky";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_DESTRUCTION;
 }
 
-float CollapsingSky::getDmgBoost() const
-{
-    const float table[] = {0.20f, 0.25f, 0.30f, 0.35f, 0.40f};
-    return table[rank - 1];
-}
+
 
 void CollapsingSky::onEquip(BattleContext& ctx)
 {
@@ -30,7 +27,7 @@ void CollapsingSky::onEquip(BattleContext& ctx)
     basicBuff.isChar = true;
     basicBuff.isSkill = true;
     basicBuff.isDoT = false;
-    basicBuff.value = getDmgBoost(); 
+    basicBuff.value = mTable.getDmgBoostTables(); 
     basicBuff.duration = -1; 
     basicBuff.stack = -1; 
     basicBuff.durationType = DURATION_TYPE_FOREVER; 
@@ -48,7 +45,7 @@ void CollapsingSky::onEquip(BattleContext& ctx)
     skillBuff.isChar = true;
     skillBuff.isSkill = true;
     skillBuff.isDoT = false;
-    skillBuff.value = getDmgBoost(); 
+    skillBuff.value = mTable.getDmgBoostTables(); 
     skillBuff.duration = -1; 
     skillBuff.stack = -1; 
     skillBuff.durationType = DURATION_TYPE_FOREVER; 

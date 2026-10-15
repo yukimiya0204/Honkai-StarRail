@@ -8,14 +8,11 @@ DartingArrow::DartingArrow(int rank)
     name = "Darting Arrow";
     classkey = "DartingArrow";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_THEHUNT;
 }
 
-float DartingArrow::getAttackBoost() const
-{
-    const float table[] = {0.24f, 0.30f, 0.36f, 0.42f, 0.48f};
-    return table[rank - 1];
-}
+
 
 void DartingArrow::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
@@ -30,7 +27,7 @@ void DartingArrow::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetE
     buff.isChar = true;
     buff.isSkill = false;
     buff.isDoT = false;
-    buff.value = getAttackBoost();
+    buff.value = mTable.getAttackBoostTables();
     buff.duration = 3;
     buff.stack = -1;
     buff.ableCount = -1;

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "..\..\LightCone.h"
+#include "../../../common/tables/lightConeStatusTables/preservation/concertForTwoTables/ConcertForTwoTables.h"
 
 class ConcertForTwo : public LightCone {
 public:
@@ -8,7 +9,5 @@ public:
     void onEquip(BattleContext& ctx) override;
     void onTurnStart(BattleContext& ctx) override;
 private:
-    float getDefBoost() const;
-    float getDmgBoost() const;
-    int count = 0;
+    ConcertForTwoTables mTable;
 };

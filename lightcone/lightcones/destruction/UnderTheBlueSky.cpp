@@ -8,20 +8,13 @@ UnderTheBlueSky::UnderTheBlueSky(int rank)
     name = "Under the Blue Sky";
     classkey = "UnderTheBlueSky";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_DESTRUCTION;
 }
 
-float UnderTheBlueSky::getAtkBoost() const
-{
-    const float table[] = {0.16f, 0.20f, 0.24f, 0.28f, 0.32f};
-    return table[rank - 1];
-}
 
-float UnderTheBlueSky::getCritRateBoost() const
-{
-    const float table[] = {0.12f, 0.14f, 0.16f, 0.18f, 0.20f};
-    return table[rank - 1];
-}
+
+
 
 void UnderTheBlueSky::onEquip(BattleContext& ctx)
 {
@@ -36,7 +29,7 @@ void UnderTheBlueSky::onEquip(BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = getAtkBoost();
+    buff.value = mTable.getAtkBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -57,7 +50,7 @@ void UnderTheBlueSky::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targ
     buff.isChar = true;
     buff.isSkill = false;
     buff.isDoT = false;
-    buff.value = getCritRateBoost();
+    buff.value = mTable.getCritRateBoostTables();
     buff.duration = 3;
     buff.stack = -1;
     buff.ableCount = -1;

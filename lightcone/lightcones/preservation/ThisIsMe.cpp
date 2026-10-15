@@ -8,20 +8,13 @@ ThisIsMe::ThisIsMe(int rank)
     name = "This Is Me!";
     classkey = "ThisIsMe";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_PRESERVATION;
 }
 
-float ThisIsMe::getDefBoost() const
-{
-    const float table[] = {0.16f, 0.20f, 0.24f, 0.28f, 0.32f};
-    return table[rank - 1];
-}
 
-float ThisIsMe::getMagnification() const
-{
-    const float table[] = {0.60f, 0.75f, 0.90f, 1.05f, 1.20f};
-    return table[rank - 1];
-}
+
+
 
 float ThisIsMe::getAdditiveValue(BattleContext& ctx, Unit_ID enemy_id) 
 {
@@ -31,7 +24,7 @@ float ThisIsMe::getAdditiveValue(BattleContext& ctx, Unit_ID enemy_id)
         return 0.0f;
     }
     activatedEnemies.push_back(enemy_id);
-    return character->status.RealDef * getMagnification();
+    return character->status.RealDef * mTable.getMagnificationTables();
 }
 
 
@@ -45,7 +38,7 @@ void ThisIsMe::onEquip(BattleContext& ctx)
     buff.buffId = BUFFID_THIS_IS_ME_DEF_UP;
     buff.type = BUFF_DEF_UP;
     buff.isChar = true;
-    buff.value = getDefBoost();
+    buff.value = mTable.getDefBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -56,7 +49,7 @@ void ThisIsMe::onEquip(BattleContext& ctx)
     BuffEntry buff2 = buff;
     buff2.buffId = BUFFID_THIS_IS_ME_BASE_DMG_UP_EXPLAIN;
     buff2.type = BUFF_DEBUFF_MAX;
-    buff2.value = getDefBoost();
+    buff2.value = mTable.getDefBoostTables();
     character->addBuff(buff2);
 }
 

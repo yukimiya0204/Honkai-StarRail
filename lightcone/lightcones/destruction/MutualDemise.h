@@ -1,7 +1,8 @@
 #pragma once
 
 #include "..\..\LightCone.h"
-
+
+#include "../../../common/tables/lightConeStatusTables/destruction/mutualDemiseTables/MutualDemiseTables.h"
 class MutualDemise : public LightCone {
 public:
     MutualDemise(int rank);
@@ -9,7 +10,6 @@ public:
     void onTurnStart(BattleContext& ctx) override;
 
 private:
-    float getCritRate() const;
-    bool critRateActive;
-    float standardHp;
+    
+    MutualDemiseTables mTable;bool critRateActive;
 };

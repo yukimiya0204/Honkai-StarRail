@@ -1,15 +1,14 @@
 #pragma once
 
 #include "..\..\LightCone.h"
-
+
+#include "../../../common/tables/lightConeStatusTables/abundance/perfectTimingTables/PerfectTimingTables.h"
 class PerfectTiming : public LightCone {
 public:
     PerfectTiming(int rank);
     void onEquip(BattleContext& ctx) override;
 private:
-    float getEffectRes() const;
-    float getHealingBoost() const;
-    float getLimit() const;
 
-    float calcHealingBoost(BattleContext& ctx) const;
+    
+    PerfectTimingTables mTable;float calcHealingBoost(BattleContext& ctx) const;
 };

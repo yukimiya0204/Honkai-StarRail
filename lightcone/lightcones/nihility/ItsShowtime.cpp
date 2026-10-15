@@ -8,21 +8,14 @@ ItsShowtime::ItsShowtime(int rank)
     name = "It's Showtime";
     classkey = "ItsShowtime";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_NIHILITY;
 
 }
 
-float ItsShowtime::getAtkBoost() const
-{
-    const float table[] = {0.20f, 0.24f, 0.28f, 0.32f, 0.36f};
-    return table[rank - 1];
-}
 
-float ItsShowtime::getDmgBoost() const
-{
-    const float table[] = {0.06f, 0.07f, 0.08f, 0.09f, 0.10f};
-    return table[rank - 1];
-}
+
+
 
 void ItsShowtime::onBattleStart(BattleContext& ctx )
 {
@@ -36,7 +29,7 @@ void ItsShowtime::onBattleStart(BattleContext& ctx )
         buff.buffId = BUFFID_ITS_SHOWTIME_ATK_UP;
         buff.type = BUFF_ATK_UP;
         buff.isChar = true;
-        buff.value = getAtkBoost();
+        buff.value = mTable.getAtkBoostTables();
         buff.duration = -1;
         buff.stack = 1;
         buff.ableCount = -1;
@@ -60,7 +53,7 @@ void ItsShowtime::onTurnStart(BattleContext& ctx)
             buff.buffId = BUFFID_ITS_SHOWTIME_ATK_UP;
             buff.type = BUFF_ATK_UP;
             buff.isChar = true;
-            buff.value = getAtkBoost();
+            buff.value = mTable.getAtkBoostTables();
             buff.duration = -1;
             buff.stack = 1;
             buff.ableCount = -1;
@@ -86,7 +79,7 @@ void ItsShowtime::onDebuffApplied(BattleContext& ctx, Enemy* enemy)
         character->removeBuffEffect(buff);
         buff.stack++;
         if(buff.stack >= maxStack) buff.stack = maxStack;
-        buff.value = getDmgBoost() * buff.stack;
+        buff.value = mTable.getDmgBoostTables() * buff.stack;
         character->applyBuffEffect(buff);
         
     }
@@ -99,7 +92,7 @@ void ItsShowtime::onDebuffApplied(BattleContext& ctx, Enemy* enemy)
         buff.buffId = BUFFID_ITS_SHOWTIME_DMG_ALL_UP;
         buff.type = BUFF_ALL_DMG_UP;
         buff.isChar = true;
-        buff.value = getDmgBoost();
+        buff.value = mTable.getDmgBoostTables();
         buff.duration = 1;
         buff.stack = 1;
         buff.ableCount = -1;

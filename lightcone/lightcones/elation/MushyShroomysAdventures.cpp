@@ -6,4 +6,5 @@ MushyShroomysAdventures::MushyShroomysAdventures(int rank)
     name = "Mushy Shroomy's Adventures";
     classkey = "MushyShroomysAdventures";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
 }

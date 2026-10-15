@@ -1,7 +1,8 @@
 #pragma once
 
 #include "..\..\LightCone.h"
-
+
+#include "../../../common/tables/lightConeStatusTables/erudition/theGreatCosmicEnterpriseTables/TheGreatCosmicEnterpriseTables.h"
 class TheGreatCosmicEnterprise : public LightCone {
 public:
     TheGreatCosmicEnterprise(int rank);
@@ -9,8 +10,6 @@ public:
     void onInspectEnemy(BattleContext& ctx, Enemy* enemy) override;
     void onInspectEnemyEnd(BattleContext& ctx, Enemy* enemy) override;
 private:    
-    float getAtkBoost() const;
-    float getAllDmgBoost() const;
-    int maxStack;
-    BuffEntry allDmgBuff;
+    
+    TheGreatCosmicEnterpriseTables mTable;BuffEntry allDmgBuff;
 };

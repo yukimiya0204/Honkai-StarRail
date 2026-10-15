@@ -1,7 +1,8 @@
 #pragma once
 
 #include "..\..\LightCone.h"
-
+
+#include "../../../common/tables/lightConeStatusTables/erudition/passkeyTables/PasskeyTables.h"
 class Passkey : public LightCone {
 public:
     Passkey(int rank);
@@ -10,6 +11,6 @@ public:
     void onMyTurnStart(BattleContext& ctx) override;
 
 private:
-    float getEP() const;
-    bool wasActivated;
+    
+    PasskeyTables mTable;bool wasActivated;
 };

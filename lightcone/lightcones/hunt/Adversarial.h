@@ -2,6 +2,8 @@
 
 #include "..\..\LightCone.h"
 
+
+#include "../../../common/tables/lightConeStatusTables/hunt/adversarialTables/AdversarialTables.h"
 class Adversarial : public LightCone {
 public:
     Adversarial(int rank);
@@ -9,5 +11,6 @@ public:
     void onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select) override;
 
 private:
-    float getSpeedBoost() const;
+
+    AdversarialTables mTable;
 };

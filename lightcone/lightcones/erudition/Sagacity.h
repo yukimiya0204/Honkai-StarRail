@@ -2,11 +2,14 @@
 
 #include "..\..\LightCone.h"
 
+
+#include "../../../common/tables/lightConeStatusTables/erudition/sagacityTables/SagacityTables.h"
 class Sagacity : public LightCone {
 public:
     Sagacity(int rank);
     void onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select) override;
 
 private:
-    float getUltAtkBoost() const;
+
+    SagacityTables mTable;
 };

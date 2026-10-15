@@ -2,6 +2,7 @@
 
 #include "../common/buff/BuffId.h"
 #include "../common/Types.h"
+#include "../common/Element.h"
 
 
 
@@ -178,5 +179,11 @@ void Status_ClampCrit(Status *s);
 
 //判定
 int Status_isAlive(const Status *s);
+//ステータスの取得
+float* Status_getElementalDMGBoost(Status *s, Element element);
+float* Status_getElementalDMGTaken(Status *s, Element element);
+float* Status_getElementalRES(Status *s, Element element);
+float* Status_getElementalRESPEN(Status *s, Element element);
+
 //デバック
 void Status_print(const Status *s);

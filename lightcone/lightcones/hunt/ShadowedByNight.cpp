@@ -8,20 +8,13 @@ ShadowedByNight::ShadowedByNight(int rank)
     name = "Shadowed by Night";
     classkey = "ShadowedByNight";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_THEHUNT;
 }
 
-float ShadowedByNight::getBreakEffect() const
-{
-    const float table[] = {0.28f, 0.35f, 0.42f, 0.49f, 0.56f};
-    return table[rank - 1];
-}
 
-float ShadowedByNight::getSpdBoost() const
-{
-    const float table[] = {0.08f, 0.09f, 0.10f, 0.11f, 0.12f};
-    return table[rank - 1];
-}
+
+
 
 void ShadowedByNight::onEquip(BattleContext& ctx)
 {
@@ -33,7 +26,7 @@ void ShadowedByNight::onEquip(BattleContext& ctx)
     buff.buffId = BUFFID_SHADOWED_BY_NIGHT_BREAK_EFFECT_UP;
     buff.type = BUFF_BREAK_EFFECT_UP;
     buff.isChar = true;
-    buff.value = getBreakEffect();
+    buff.value = mTable.getBreakEffectTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -52,7 +45,7 @@ void ShadowedByNight::grantSpdBoost(BattleContext& ctx)
     buff.type = BUFF_SPD_UP;
     buff.isOwnBuff = true;
     buff.isChar = true;
-    buff.value = getSpdBoost();
+    buff.value = mTable.getSpdBoostTables();
     buff.duration = 2;
     buff.stack = -1;
     buff.ableCount = -1;

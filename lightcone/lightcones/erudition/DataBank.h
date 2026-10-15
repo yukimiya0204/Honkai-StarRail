@@ -2,6 +2,8 @@
 
 #include "..\..\LightCone.h"
 
+
+#include "../../../common/tables/lightConeStatusTables/erudition/dataBankTables/DataBankTables.h"
 class DataBank : public LightCone {
 public:
     DataBank(int rank);
@@ -9,6 +11,7 @@ public:
     void onEquip(BattleContext& ctx) override;
 
 private:
-    float getUltDmgBoost() const;
 
+
+    DataBankTables mTable;
 };

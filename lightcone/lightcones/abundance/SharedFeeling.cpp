@@ -8,20 +8,13 @@ SharedFeeling::SharedFeeling(int rank)
     name = "Shared Feeling";
     classkey = "SharedFeeling";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_ABUNDANCE;
 }
 
-float SharedFeeling::getHealingBoost() const
-{
-    const float table[] = {0.10f, 0.125f, 0.15f, 0.175f, 0.20f};
-    return table[rank - 1];
-}
 
-float SharedFeeling::getEP() const
-{
-    const float table[] = {2.0f, 2.5f, 3.0f, 3.5f, 4.0f};
-    return table[rank - 1];
-}
+
+
 
 void SharedFeeling::onEquip(BattleContext& ctx)
 {
@@ -36,7 +29,7 @@ void SharedFeeling::onEquip(BattleContext& ctx)
     healingBoostBuff.isChar = true;
     healingBoostBuff.isSkill = true;
     healingBoostBuff.isDoT = false;
-    healingBoostBuff.value = getHealingBoost();
+    healingBoostBuff.value = mTable.getHealingBoostTables();
     healingBoostBuff.duration = -1;
     healingBoostBuff.stack = -1;
     healingBoostBuff.ableCount = -1;
@@ -53,7 +46,7 @@ void SharedFeeling::onEquip(BattleContext& ctx)
     epBuff.isChar = true;
     epBuff.isSkill = true;
     epBuff.isDoT = false;
-    epBuff.value = getEP();
+    epBuff.value = mTable.getEPTables();
     epBuff.duration = -1;
     epBuff.stack = -1;
     epBuff.ableCount = -1;
@@ -64,6 +57,6 @@ void SharedFeeling::onEquip(BattleContext& ctx)
 void SharedFeeling::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>&, int select)
 {
     for (Character* member : ctx.getParty()) {
-        member->gainEP(getEP());
+        member->gainEP(mTable.getEPTables());
     }
 }

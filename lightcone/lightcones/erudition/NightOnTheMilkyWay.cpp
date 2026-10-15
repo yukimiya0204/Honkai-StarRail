@@ -12,23 +12,15 @@ NightOnTheMilkyWay::NightOnTheMilkyWay(int rank) {
     name       = "銀河鉄道の夜";
     classkey   = "NightOnTheMilkyWay";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path       = PATH_ERUDITION;
 
-    AttackBoost = getAttackBoost();
-    DmgBoost = getDmgBoost();
     
-    CurrentStacks = 0;
 }
 
-float NightOnTheMilkyWay::getAttackBoost() const {
-    const float table[] = {0.09f, 0.105f, 0.12f, 0.135f, 0.15f};
-    return table[rank - 1];
-}
 
-float NightOnTheMilkyWay::getDmgBoost() const {
-    const float table [] = {0.30f, 0.35f, 0.40f, 0.45f, 0.50f};
-    return table[rank - 1];
-}
+
+
 
 void NightOnTheMilkyWay::onTurnStart(BattleContext& ctx){
     Character* character = ctx.getCharacterByLightCone(*this);
@@ -36,18 +28,18 @@ void NightOnTheMilkyWay::onTurnStart(BattleContext& ctx){
 
     DebugPrintBefore(ctx);  
 
-    if(CurrentStacks > 0){
-        character->status.AtkBoost -= getAttackBoost() * CurrentStacks;
+    if(mTable.getCurrentStacks() > 0){
+        character->status.AtkBoost -= mTable.getAttackBoostTables() * mTable.getCurrentStacks();
         character->Status_Atk_calc(true);
-        CurrentStacks = 0;
+        mTable.getCurrentStacks() = 0;
     }
 
     int enemysize = enemies.size();
     for(int i = 0; i < enemysize; i++){
-        character->status.AtkBoost += getAttackBoost();
+        character->status.AtkBoost += mTable.getAttackBoostTables();
         character->Status_Atk_calc(true);
-        CurrentStacks++;
-        if(CurrentStacks >= 5) CurrentStacks = 5;
+        mTable.getCurrentStacks()++;
+        if(mTable.getCurrentStacks() >= 5) mTable.getCurrentStacks() = 5;
     }
 
     DebugPrintAfter(ctx);
@@ -67,7 +59,7 @@ void NightOnTheMilkyWay::onWarmerBreakEff(BattleContext& ctx, std::vector<Enemy*
             buff.type     = BUFF_ALL_DMG_UP;
             buff.isSkill  =false;
             buff.isDoT = false;
-            buff.value    = getDmgBoost();
+            buff.value    = mTable.getDmgBoostTables();
             buff.duration = 1;
             buff.stack = 0;
             buff.durationType = DURATION_TYPE_TURN;

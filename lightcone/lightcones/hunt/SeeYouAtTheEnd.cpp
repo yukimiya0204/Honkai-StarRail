@@ -8,20 +8,13 @@ SeeYouAtTheEnd::SeeYouAtTheEnd(int rank)
     name = "See You at the End";
     classkey = "SeeYouAtTheEnd";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_THEHUNT;
 }
 
-float SeeYouAtTheEnd::getCritDmgBoost() const
-{
-    const float table[] = {0.24f, 0.28f, 0.32f, 0.36f, 0.40f};
-    return table[rank - 1];
-}
 
-float SeeYouAtTheEnd::getDmgBoost() const
-{
-    const float table[] = {0.24f, 0.28f, 0.32f, 0.36f, 0.40f};
-    return table[rank - 1];
-}
+
+
 
 void SeeYouAtTheEnd::onEquip(BattleContext& ctx)
 {
@@ -33,7 +26,7 @@ void SeeYouAtTheEnd::onEquip(BattleContext& ctx)
     critBuff.buffId = BUFFID_SEE_YOU_AT_THE_END_CRIT_DMG_UP;
     critBuff.type = BUFF_CRIT_DMG_UP;
     critBuff.isChar = true;
-    critBuff.value = getCritDmgBoost();
+    critBuff.value = mTable.getCritDmgBoostTables();
     critBuff.duration = -1;
     critBuff.stack = -1;
     critBuff.ableCount = -1;
@@ -43,7 +36,7 @@ void SeeYouAtTheEnd::onEquip(BattleContext& ctx)
     BuffEntry skillBuff = critBuff;
     skillBuff.buffId = BUFFID_SEE_YOU_AT_THE_END_SKILL_DMG_UP;
     skillBuff.type = BUFF_SKILL_DMG_UP;
-    skillBuff.value = getDmgBoost();
+    skillBuff.value = mTable.getDmgBoostTables();
     character->addBuff(skillBuff);
 
     BuffEntry followBuff = skillBuff;

@@ -9,24 +9,17 @@ Fermata::Fermata(int rank)
     name = "Fermata";
     classkey = "Fermata";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_NIHILITY;
 
     buff.type = BUFF_ALL_DMG_UP;
-    buff.value = getDmgBoost();
+    buff.value = mTable.getDmgBoostTables();
 
 }
 
-float Fermata::getBreakEffectBoost() const
-{
-    const float table[] = {0.16f, 0.20f, 0.24f, 0.28f, 0.32f};
-    return table[rank - 1];
-}
 
-float Fermata::getDmgBoost() const
-{
-    const float table[] = {0.16f, 0.20f, 0.24f, 0.28f, 0.32f};
-    return table[rank - 1];
-}
+
+
 
 void Fermata::onEquip(BattleContext& ctx)
 {
@@ -38,7 +31,7 @@ void Fermata::onEquip(BattleContext& ctx)
     breakEffectBuff.buffId = BUFFID_FERMATA_BREAK_EFFECT_UP;
     breakEffectBuff.type = BUFF_BREAK_EFFECT_UP;
     breakEffectBuff.isChar = true;
-    breakEffectBuff.value = getBreakEffectBoost();
+    breakEffectBuff.value = mTable.getBreakEffectBoostTables();
     breakEffectBuff.duration = -1;
     breakEffectBuff.stack = -1;
     breakEffectBuff.ableCount = -1;
@@ -47,7 +40,7 @@ void Fermata::onEquip(BattleContext& ctx)
 
     BuffEntry dmgBuff = breakEffectBuff;
     dmgBuff.buffId = BUFFID_FERMATA_DMG_UP_EXPLAIN;
-    dmgBuff.value = getDmgBoost();
+    dmgBuff.value = mTable.getDmgBoostTables();
     character->addBuff(dmgBuff);
 }
 

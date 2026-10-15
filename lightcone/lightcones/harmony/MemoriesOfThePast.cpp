@@ -8,20 +8,13 @@ MemoriesOfThePast::MemoriesOfThePast(int rank)
     name = "Memories of the Past";
     classkey = "MemoriesOfThePast";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_HARMONY;
 }
 
-float MemoriesOfThePast::getBreakEffect() const
-{
-    const float table[] = {0.28f, 0.35f, 0.42f, 0.49f, 0.56f};
-    return table[rank - 1];
-}
 
-float MemoriesOfThePast::getEP() const
-{
-    const float table[] = {4.0f, 5.0f, 6.0f, 7.0f, 8.0f};
-    return table[rank - 1];
-}
+
+
 
 void MemoriesOfThePast::onEquip(BattleContext& ctx)
 {
@@ -33,7 +26,7 @@ void MemoriesOfThePast::onEquip(BattleContext& ctx)
     buff.buffId = BUFFID_MEMORIES_OF_THE_PAST_BREAK_EFFECT_UP;
     buff.type = BUFF_BREAK_EFFECT_UP;
     buff.isChar = true;
-    buff.value = getBreakEffect();
+    buff.value = mTable.getBreakEffectTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -43,7 +36,7 @@ void MemoriesOfThePast::onEquip(BattleContext& ctx)
     BuffEntry epBuff = buff;
     epBuff.buffId = BUFFID_MEMORIES_OF_THE_PAST_EP_UP;
     epBuff.type = BUFF_DEBUFF_MAX;
-    epBuff.value = getEP();
+    epBuff.value = mTable.getEPTables();
     character->addBuff(epBuff);
 }
 
@@ -52,7 +45,7 @@ void MemoriesOfThePast::onWarmerAttackEnd(BattleContext& ctx , std::vector<Enemy
     Character* character = ctx.getCharacterByLightCone(*this);
     if (!available) return;
     available = false;
-    character->gainEP(getEP());
+    character->gainEP(mTable.getEPTables());
 }
 
 void MemoriesOfThePast::onMyTurnStart(BattleContext&)

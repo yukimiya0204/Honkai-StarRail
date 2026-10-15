@@ -6,5 +6,6 @@ TheStorysNextPage::TheStorysNextPage(int rank)
     name = "The Story's Next Page";
     classkey = "TheStorysNextPage";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_REMEMBRANCE;
 }

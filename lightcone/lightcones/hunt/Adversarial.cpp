@@ -9,14 +9,11 @@ Adversarial::Adversarial(int rank)
     name = "Adversarial";
     classkey = "Adversarial";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_THEHUNT;
 }
 
-float Adversarial::getSpeedBoost() const
-{
-    const float table[] = {0.10f, 0.12f, 0.14f, 0.16f, 0.18f};
-    return table[rank - 1];
-}
+
 
 void Adversarial::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
@@ -33,11 +30,11 @@ void Adversarial::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEn
     buff.isChar = true;
     buff.isSkill = false;
     buff.isDoT = false;
-    buff.value = getSpeedBoost();
+    buff.value = mTable.getSpeedBoostTables();
     buff.duration = 2;
     buff.stack = -1;
     buff.durationType = DURATION_TYPE_TURN;
 
     character->addBuff(buff);
-    printf("[%s] 敵撃破により速度が%.0f%%上昇しました。\n", name.c_str(), getSpeedBoost() * 100.0f);
+    printf("[%s] 敵撃破により速度が%.0f%%上昇しました。\n", name.c_str(), mTable.getSpeedBoostTables() * 100.0f);
 }

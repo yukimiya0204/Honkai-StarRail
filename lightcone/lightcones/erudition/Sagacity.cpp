@@ -8,14 +8,11 @@ Sagacity::Sagacity(int rank)
     name = "Sagacity";
     classkey = "Sagacity";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_ERUDITION;
 }
 
-float Sagacity::getUltAtkBoost() const
-{
-    const float table[] = {0.24f, 0.30f, 0.36f, 0.42f, 0.48f};
-    return table[rank - 1];
-}
+
 
 void Sagacity::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>&, int select)
 {
@@ -30,7 +27,7 @@ void Sagacity::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>&, int se
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = getUltAtkBoost(); 
+    buff.value = mTable.getUltAtkBoostTables(); 
     buff.duration = 2; 
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_TURN; 

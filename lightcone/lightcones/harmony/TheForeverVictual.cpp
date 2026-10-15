@@ -8,20 +8,13 @@ TheForeverVictual::TheForeverVictual(int rank)
     name = "The Forever Victual";
     classkey = "TheForeverVictual";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_HARMONY;
 }
 
-float TheForeverVictual::getAtk1Boost() const
-{
-    const float table[] = {0.16f, 0.20f, 0.24f, 0.28f, 0.32f};
-    return table[rank - 1];
-}
 
-float TheForeverVictual::getAtk2Boost() const
-{
-    const float table[] = {0.08f, 0.10f, 0.12f, 0.14f, 0.16f};
-    return table[rank - 1];
-}
+
+
 
 void TheForeverVictual::onEquip(BattleContext& ctx)
 {
@@ -33,7 +26,7 @@ void TheForeverVictual::onEquip(BattleContext& ctx)
     buff.buffId = BUFFID_THE_FOREVER_VICTUAL_ATK_UP;
     buff.type = BUFF_ATK_UP;
     buff.isChar = true;
-    buff.value = getAtk1Boost();
+    buff.value = mTable.getAtk1BoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -44,10 +37,10 @@ void TheForeverVictual::onEquip(BattleContext& ctx)
 void TheForeverVictual::onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>&, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
-    if (stackCount >= threshold) return;
-    stackCount++;
+    if (mTable.getStackCount() >= mTable.getThreshold()) return;
+    mTable.getStackCount()++;
 
-    if(stackCount == 1)
+    if(mTable.getStackCount() == 1)
     {
         BuffEntry buff = {};
         buff.sourceId = character->id;
@@ -56,9 +49,9 @@ void TheForeverVictual::onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>
         buff.buffId = BUFFID_THE_FOREVER_VICTUAL_DMG_UP;
         buff.type = BUFF_ALL_DMG_UP;
         buff.isChar = true;
-        buff.value = getAtk2Boost();
+        buff.value = mTable.getAtk2BoostTables();
         buff.duration = -1;
-        buff.stack = stackCount;
+        buff.stack = mTable.getStackCount();
         buff.ableCount = -1;
         buff.durationType = DURATION_TYPE_FOREVER;
     
@@ -68,8 +61,8 @@ void TheForeverVictual::onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>
     {
         BuffEntry& buff = character->getBuff(BUFFID_THE_FOREVER_VICTUAL_DMG_UP);
         character->removeBuffEffect(buff);
-        buff.value = static_cast<float>(stackCount) * getAtk2Boost();
-        buff.stack = stackCount;
+        buff.value = static_cast<float>(mTable.getStackCount()) * mTable.getAtk2BoostTables();
+        buff.stack = mTable.getStackCount();
         character->applyBuffEffect(buff);
     }
 

@@ -1,6 +1,8 @@
 #pragma once
 
 #include "..\..\LightCone.h"
+#include "../../../common/tables/lightConeStatusTables/nihility/hiddenShadowTables/HiddenShadowTables.h"
+#include "../../../battle/damage/damageCalcs/lightConesCalc/HiddenShadow/HiddenShadowCalc.h"
 
 class HiddenShadow : public LightCone {
 public:
@@ -9,6 +11,7 @@ public:
     void onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select) override;
 
 private:
-    float getBasicAttackBoost() const;
+    HiddenShadowDamageCalc mDamageCalc;
+    HiddenShadowTables mTable;
     bool nextBasicBoosted;
 };

@@ -10,17 +10,14 @@ ASecretVow::ASecretVow(int rank)
     name = "A Secret Vow";
     classkey = "ASecretVow";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_DESTRUCTION;
 
     dmgAllBuff.type = BUFF_ALL_DMG_UP;
-    dmgAllBuff.value = getDmgBoost();
+    dmgAllBuff.value = mTable.getDmgBoostTables();
 }
 
-float ASecretVow::getDmgBoost() const
-{
-    const float table[] = {0.20f, 0.25f, 0.30f, 0.35f, 0.40f};
-    return table[rank - 1];
-}
+
 
 bool ASecretVow::isTargetHpHigher(BattleContext& ctx, Enemy* enemy) const
 {
@@ -39,7 +36,7 @@ void ASecretVow::onEquip(BattleContext& ctx)
     buff.buffId = BUFFID_A_SECRET_VOW_DMG_UP;
     buff.type = BUFF_ALL_DMG_UP;
     buff.isChar = true;
-    buff.value = getDmgBoost();
+    buff.value = mTable.getDmgBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;

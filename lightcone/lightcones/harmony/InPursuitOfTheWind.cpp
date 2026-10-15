@@ -8,14 +8,11 @@ InPursuitOfTheWind::InPursuitOfTheWind(int rank)
     name = "In Pursuit of the Wind";
     classkey = "InPursuitOfTheWind";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_HARMONY;
 }
 
-float InPursuitOfTheWind::getBreakEffectBoost() const
-{
-    const float table[] = {0.16f, 0.18f, 0.20f, 0.22f, 0.24f};
-    return table[rank - 1];
-}
+
 
 void InPursuitOfTheWind::onBattleStart(BattleContext& ctx)
 {
@@ -27,7 +24,7 @@ void InPursuitOfTheWind::onBattleStart(BattleContext& ctx)
     buff.buffId = BUFFID_IN_PURSUIT_OF_THE_WIND_BREAK_EFFECT_UP;
     buff.type = BUFF_BREAK_EFFECT_UP;
     buff.isChar = true;
-    buff.value = getBreakEffectBoost();
+    buff.value = mTable.getBreakEffectBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;

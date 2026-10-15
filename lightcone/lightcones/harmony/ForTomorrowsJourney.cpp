@@ -8,20 +8,13 @@ ForTomorrowsJourney::ForTomorrowsJourney(int rank)
     name = "For Tomorrow's Journey";
     classkey = "ForTomorrowsJourney";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_HARMONY;
 }
 
-float ForTomorrowsJourney::getAtkBoost() const
-{
-    const float table[] = {0.16f, 0.20f, 0.24f, 0.28f, 0.32f};
-    return table[rank - 1];
-}
 
-float ForTomorrowsJourney::getDmgBoost() const
-{
-    const float table[] = {0.18f, 0.21f, 0.24f, 0.27f, 0.30f};
-    return table[rank - 1];
-}
+
+
 
 void ForTomorrowsJourney::onEquip(BattleContext& ctx)
 {
@@ -33,7 +26,7 @@ void ForTomorrowsJourney::onEquip(BattleContext& ctx)
     buff.buffId = BUFFID_FOR_TOMORROWS_JOURNEY_ATK_UP;
     buff.type = BUFF_ATK_UP;
     buff.isChar = true;
-    buff.value = getAtkBoost();
+    buff.value = mTable.getAtkBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -52,7 +45,7 @@ void ForTomorrowsJourney::onWarmerUltimateEnd(BattleContext& ctx , std::vector<E
     buff.type = BUFF_ALL_DMG_UP;
     buff.isOwnBuff = true;
     buff.isChar = true;
-    buff.value = getDmgBoost();
+    buff.value = mTable.getDmgBoostTables();
     buff.duration = 1;
     buff.stack = -1;
     buff.ableCount = -1;

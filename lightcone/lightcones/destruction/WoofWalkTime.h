@@ -1,7 +1,8 @@
 #pragma once
 
 #include "..\..\LightCone.h"
-
+
+#include "../../../common/tables/lightConeStatusTables/destruction/woofWalkTimeTables/WoofWalkTimeTables.h"
 class WoofWalkTime : public LightCone {
 public:
     WoofWalkTime(int rank);
@@ -11,8 +12,7 @@ public:
     void onDoT(BattleContext& ctx, Enemy* enemy) override;
     void onDoTEnd(BattleContext& ctx, Enemy* enemy) override;
 private:
-    float getAtkBoost() const;
-    float getDmgBoost() const;
-    BuffEntry dmgAllBuff;
+    
+    WoofWalkTimeTables mTable;BuffEntry dmgAllBuff;
     bool isDmgBuffActive;
 };

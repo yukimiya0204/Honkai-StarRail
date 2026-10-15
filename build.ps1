@@ -140,6 +140,9 @@ $sources = @(
     "common\EnemyIdgenerator.cpp"
 )
 
+$sources += Get-ChildItem -Path "common\tables\lightConeStatusTables" -Recurse -Filter "*.cpp" |
+    ForEach-Object { $_.FullName.Substring($PWD.Path.Length + 1) }
+
 $objDir = "obj_wasm"
 if(!(Test-Path $objDir)){ New-Item -ItemType Directory $objDir | Out-Null }
 

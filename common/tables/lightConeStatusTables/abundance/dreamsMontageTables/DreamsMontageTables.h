@@ -1,16 +1,23 @@
 #pragma once
 
 #include "../../../LightConeTable.h"
-class DreamMontageTables : public LightConeTable {
+
+class DreamsMontageTables : public LightConeTable {
 public:
     DreamsMontageTables();
     ~DreamsMontageTables();
 
     void Inititalize(int* level) override;
-    
-    TrajectoryTable DreamMontage_SpdRateTable;
-    TrajectoryTable DreamMontage_EPTable;
+    float getSpdRateTables() const { return DreamsMontage_SpdRateTable.Get(); }
+    float getEPTables() const { return DreamsMontage_EPTable.Get(); }
+    int getAbleCount() const { return maxAbleCount; }
+    int& getAbleCountState() { return ableCount; }
 
-    int AbleCount = 2;
+    int& getAbleCount() { return ableCount; }
+
+private:
+    TrajectoryTable DreamsMontage_SpdRateTable;
+    TrajectoryTable DreamsMontage_EPTable;
+    int maxAbleCount = 2;
+    int ableCount = 2;
 };
-

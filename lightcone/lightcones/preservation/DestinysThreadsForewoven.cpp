@@ -8,28 +8,16 @@ DestinysThreadsForewoven::DestinysThreadsForewoven(int rank)
     name = "Destiny's Threads Forewoven";
     classkey = "DestinysThreadsForewoven";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_PRESERVATION;
 
-    maxStack = static_cast<int>(maxDmgBoost() / getDmgBoost());
 }
 
-float DestinysThreadsForewoven::getEffectRes() const
-{
-    const float table[] = {0.12f, 0.14f, 0.16f, 0.18f, 0.20f};
-    return table[rank - 1];
-}
 
-float DestinysThreadsForewoven::getDmgBoost() const
-{
-    const float table[] = {0.008f, 0.009f, 0.010f, 0.011f, 0.012f};
-    return table[rank - 1];
-}
 
-float DestinysThreadsForewoven::maxDmgBoost() const
-{
-    const float table[] = {0.32f, 0.36f, 0.40f, 0.44f, 0.48f};
-    return table[rank - 1];
-}
+
+
+
 
 void DestinysThreadsForewoven::onEquip(BattleContext& ctx)
 {
@@ -41,7 +29,7 @@ void DestinysThreadsForewoven::onEquip(BattleContext& ctx)
     buff.buffId = BUFFID_DESTINYS_THREADS_FOREWOVEN_EFFECT_RES_UP;
     buff.type = BUFF_EFFECT_RES_UP;
     buff.isChar = true;
-    buff.value = getEffectRes();
+    buff.value = mTable.getEffectResTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -53,7 +41,7 @@ void DestinysThreadsForewoven::onEquip(BattleContext& ctx)
 void DestinysThreadsForewoven::onBattleStart(BattleContext& ctx )
 {
     Character* character = ctx.getCharacterByLightCone(*this);
-    int stack = character->status.RealDef / threshold;
+    int stack = character->status.RealDef / mTable.getThreshold();
 
     BuffEntry buff = {};
     buff.sourceId = character->id;
@@ -62,9 +50,9 @@ void DestinysThreadsForewoven::onBattleStart(BattleContext& ctx )
     buff.buffId = BUFFID_DESTINYS_THREADS_FOREWOVEN_DMG_ALL_UP;
     buff.type = BUFF_ALL_DMG_UP;
     buff.isChar = true;
-    buff.value = std::min(getDmgBoost() * stack, maxDmgBoost());
+    buff.value = std::min(mTable.getDmgBoostTables() * stack, mTable.getMaxDmgBoostTables());
     buff.duration = -1;
-    buff.stack = std::min(stack, maxStack);
+    buff.stack = std::min(stack, mTable.getMaxStack());
     buff.ableCount = -1;
     buff.durationType = DURATION_TYPE_FOREVER;
     
@@ -76,9 +64,9 @@ void DestinysThreadsForewoven::onTurnStart(BattleContext& ctx)
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry& buff = character->getBuff(BUFFID_DESTINYS_THREADS_FOREWOVEN_DMG_ALL_UP);
     character->removeBuffEffect(buff);
-    int stack = character->status.RealDef / threshold;
+    int stack = character->status.RealDef / mTable.getThreshold();
 
-    buff.value = std::min(getDmgBoost() * stack, maxDmgBoost());
-    buff.stack = std::min(stack, maxStack);
+    buff.value = std::min(mTable.getDmgBoostTables() * stack, mTable.getMaxDmgBoostTables());
+    buff.stack = std::min(stack, mTable.getMaxStack());
     character->applyBuffEffect(buff);
 }

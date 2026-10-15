@@ -8,14 +8,11 @@ Passkey::Passkey(int rank)
     name = "Passkey";
     classkey = "Passkey";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_ERUDITION;
 }
 
-float Passkey::getEP() const
-{
-    const float table[] = {8.0f, 9.0f, 10.0f, 11.0f, 12.0f};
-    return table[rank - 1];
-}
+
 
 void Passkey::onEquip(BattleContext& ctx)
 {
@@ -30,7 +27,7 @@ void Passkey::onEquip(BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = getEP(); 
+    buff.value = mTable.getEPTables(); 
     buff.duration = -1; 
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_FOREVER; 
@@ -42,7 +39,7 @@ void Passkey::onEquip(BattleContext& ctx)
 void Passkey::onWarmerSkillEnd(BattleContext& ctx , std::vector<Enemy*>&, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
-    if(wasActivated) character->gainEP(getEP());
+    if(wasActivated) character->gainEP(mTable.getEPTables());
 }
 
 void Passkey::onMyTurnStart(BattleContext& ctx)

@@ -6,5 +6,6 @@ Reminiscence::Reminiscence(int rank)
     name = "Reminiscence";
     classkey = "Reminiscence";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_REMEMBRANCE;
 }

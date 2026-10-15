@@ -2,11 +2,13 @@
 
 #include "..\..\LightCone.h"
 
+
+#include "../../../common/tables/lightConeStatusTables/preservation/weAreWildfireTables/WeAreWildfireTables.h"
 class WeAreWildfire : public LightCone {
 public:
     WeAreWildfire(int rank);
     void onBattleStart(BattleContext& ctx) override;
 private:
-    float getHealRate() const;
-    float getMigrationRate() const;
+
+    WeAreWildfireTables mTable;
 };

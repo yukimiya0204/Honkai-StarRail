@@ -8,21 +8,18 @@ MeshingCogs::MeshingCogs(int rank)
     name = "Meshing Cogs";
     classkey = "MeshingCogs";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_HARMONY;
     restoredThisTurn = false;
 }
 
-float MeshingCogs::getEP() const
-{
-    const float table[] = {4.0f, 5.0f, 6.0f, 7.0f, 8.0f};
-    return table[rank - 1];
-}
+
 
 void MeshingCogs::onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>&, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if(restoredThisTurn) return;
-    character->gainEP(getEP());
+    character->gainEP(mTable.getEPTables());
     restoredThisTurn = true;
 }
 
@@ -30,7 +27,7 @@ void MeshingCogs::onWarmerHit(BattleContext& ctx, Enemy*)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if(restoredThisTurn) return;
-    character->gainEP(getEP());
+    character->gainEP(mTable.getEPTables());
     restoredThisTurn = true;
 }
 

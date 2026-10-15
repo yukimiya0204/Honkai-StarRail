@@ -8,20 +8,13 @@ AfterTheCharmonyFall::AfterTheCharmonyFall(int rank)
     name = "After the Charmony Fall";
     classkey = "AfterTheCharmonyFall";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_ERUDITION;
 }
 
-float AfterTheCharmonyFall::getBreakEffect() const
-{
-    const float table[] = {0.28f, 0.35f, 0.42f, 0.49f, 0.56f};
-    return table[rank - 1];
-}
 
-float AfterTheCharmonyFall::getSpdBoost() const
-{
-    const float table[] = {0.08f, 0.10f, 0.12f, 0.14f, 0.16f};
-    return table[rank - 1];
-}
+
+
 
 void AfterTheCharmonyFall::onEquip(BattleContext& ctx)
 {
@@ -33,7 +26,7 @@ void AfterTheCharmonyFall::onEquip(BattleContext& ctx)
     buff.buffId = BUFFID_AFTER_THE_CHARMONY_FALL_BREAK_EFFECT_UP;
     buff.type = BUFF_BREAK_EFFECT_UP;
     buff.isChar = true;
-    buff.value = getBreakEffect();
+    buff.value = mTable.getBreakEffectTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -52,7 +45,7 @@ void AfterTheCharmonyFall::onWarmerUltimateEnd(BattleContext& ctx , std::vector<
     buff.type = BUFF_SPD_UP;
     buff.isOwnBuff = true;
     buff.isChar = true;
-    buff.value = getSpdBoost();
+    buff.value = mTable.getSpdBoostTables();
     buff.duration = 2;
     buff.stack = -1;
     buff.ableCount = -1;

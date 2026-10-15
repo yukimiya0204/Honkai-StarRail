@@ -8,14 +8,11 @@ DataBank::DataBank(int rank)
     name = "Data Bank";
     classkey = "DataBank";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_ERUDITION;
 }
 
-float DataBank::getUltDmgBoost() const
-{
-    const float table[] = {0.28f, 0.35f, 0.42f, 0.49f, 0.56f};
-    return table[rank - 1];
-}
+
 
 void DataBank::onEquip(BattleContext& ctx)
 {
@@ -30,7 +27,7 @@ void DataBank::onEquip(BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = getUltDmgBoost(); 
+    buff.value = mTable.getUltDmgBoostTables(); 
     buff.duration = -1; 
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_FOREVER; 

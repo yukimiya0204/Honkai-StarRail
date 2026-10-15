@@ -9,16 +9,13 @@ TheBirthOfTheSelf::TheBirthOfTheSelf(int rank)
     name = "The Birth of the Self";
     classkey = "TheBirthOfTheSelf";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_ERUDITION;
 
     isActivated = false;
 }
 
-float TheBirthOfTheSelf::getFollowDmgBoost() const
-{
-    const float table[] = {0.24f, 0.30f, 0.36f, 0.42f, 0.48f};
-    return table[rank - 1];
-}
+
 
 void TheBirthOfTheSelf::onEquip(BattleContext& ctx)
 {
@@ -30,7 +27,7 @@ void TheBirthOfTheSelf::onEquip(BattleContext& ctx)
     buff.buffId = BUFFID_THE_BIRTH_OF_THE_SELF_FOLLOW_DMG_UP;
     buff.type = BUFF_FOLLOW_DMG_UP;
     buff.isChar = true;
-    buff.value = getFollowDmgBoost();
+    buff.value = mTable.getFollowDmgBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -44,7 +41,7 @@ void TheBirthOfTheSelf::onWarmerInspectEnemy(BattleContext& ctx , Enemy* enemy)
     if (enemy->status.CurrentHp * 2 > enemy->status.MaxHp) return;  
 
     if (!isActivated) {
-        character->status.Follow_DMG_Boost += getFollowDmgBoost();
+        character->status.Follow_DMG_Boost += mTable.getFollowDmgBoostTables();
         isActivated = true;
     }
 }
@@ -53,7 +50,7 @@ void TheBirthOfTheSelf::onWarmerInspectEnemyEnd(BattleContext& ctx , Enemy*)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if (isActivated) {
-        character->status.Follow_DMG_Boost -= getFollowDmgBoost();
+        character->status.Follow_DMG_Boost -= mTable.getFollowDmgBoostTables();
         isActivated = false;
     }
 }

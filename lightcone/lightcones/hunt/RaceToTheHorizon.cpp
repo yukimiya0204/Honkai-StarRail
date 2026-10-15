@@ -8,20 +8,13 @@ RaceToTheHorizon::RaceToTheHorizon(int rank)
     name = "Race to the Horizon";
     classkey = "RaceToTheHorizon";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_THEHUNT;
 }
 
-float RaceToTheHorizon::getAtkBoost() const
-{
-    const float table[] = {0.12f, 0.15f, 0.18f, 0.21f, 0.24f};
-    return table[rank - 1];
-}
 
-float RaceToTheHorizon::getCritDmgBoost() const
-{
-    const float table[] = {0.03f, 0.035f, 0.04f, 0.045f, 0.05f};
-    return table[rank - 1];
-}
+
+
 
 void RaceToTheHorizon::onEquip(BattleContext& ctx)
 {
@@ -33,7 +26,7 @@ void RaceToTheHorizon::onEquip(BattleContext& ctx)
     buff.buffId = BUFFID_RACE_TO_THE_HORIZON_ATK_UP;
     buff.type = BUFF_ATK_UP;
     buff.isChar = true;
-    buff.value = getAtkBoost();
+    buff.value = mTable.getAtkBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -47,10 +40,10 @@ void RaceToTheHorizon::onFollowUpAttackEnd(BattleContext& ctx, std::vector<Enemy
     if(character->isBuffActive(BUFFID_RACE_TO_THE_HORIZON_CRIT_DMG_UP))
     {
         BuffEntry& buff = character->getBuff(BUFFID_RACE_TO_THE_HORIZON_CRIT_DMG_UP);
-        if(buff.stack <= threshold) return;
+        if(buff.stack <= mTable.getThreshold()) return;
         character->removeBuffEffect(buff);
         buff.stack++;
-        buff.value = getCritDmgBoost() * buff.stack;
+        buff.value = mTable.getCritDmgBoostTables() * buff.stack;
         character->applyBuffEffect(buff);
     }
     else
@@ -63,7 +56,7 @@ void RaceToTheHorizon::onFollowUpAttackEnd(BattleContext& ctx, std::vector<Enemy
         buff.type = BUFF_CRIT_DMG_UP;
         buff.isOwnBuff = true;
         buff.isChar = true;
-        buff.value = getCritDmgBoost();
+        buff.value = mTable.getCritDmgBoostTables();
         buff.duration = 2;
         buff.stack = 1;
         buff.ableCount = -1;

@@ -8,20 +8,13 @@ IndeliblePromise::IndeliblePromise(int rank)
     name = "Indelible Promise";
     classkey = "IndeliblePromise";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_DESTRUCTION;
 }
 
-float IndeliblePromise::getBreakEffect() const
-{
-    const float table[] = {0.28f, 0.35f, 0.42f, 0.49f, 0.56f};
-    return table[rank - 1];
-}
 
-float IndeliblePromise::getCritRateBoost() const
-{
-    const float table[] = {0.15f, 0.1875f, 0.225f, 0.2625f, 0.30f};
-    return table[rank - 1];
-}
+
+
 
 void IndeliblePromise::onEquip(BattleContext& ctx)
 {
@@ -36,7 +29,7 @@ void IndeliblePromise::onEquip(BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = getBreakEffect();
+    buff.value = mTable.getBreakEffectTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -57,7 +50,7 @@ void IndeliblePromise::onWarmerUltimate(BattleContext& ctx , std::vector<Enemy*>
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = getCritRateBoost();
+    buff.value = mTable.getCritRateBoostTables();
     buff.duration = 2;
     buff.stack = -1;
     buff.ableCount = -1;

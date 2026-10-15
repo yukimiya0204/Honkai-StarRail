@@ -9,14 +9,11 @@ Pioneering::Pioneering(int rank)
     name = "Pioneering";
     classkey = "Pioneering";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_PRESERVATION;
 }
 
-float Pioneering::getHpHealRate() const
-{
-    const float table[] = {0.10f, 0.15f, 0.20f, 0.25f, 0.30f};
-    return table[rank - 1];
-}
+
 
 void Pioneering::onEquip(BattleContext& ctx)
 {
@@ -31,7 +28,7 @@ void Pioneering::onEquip(BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = getHpHealRate(); 
+    buff.value = mTable.getHpHealRateTables(); 
     buff.duration = -1; 
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_FOREVER; 
@@ -43,7 +40,7 @@ void Pioneering::onEquip(BattleContext& ctx)
 void Pioneering::onWarmerBreakEff(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
-    float heal = character->status.MaxHp * getHpHealRate();
+    float heal = character->status.MaxHp * mTable.getHpHealRateTables();
     character->heal(static_cast<int>(heal));
     BattleLog::addDamage(
         static_cast<void*>(character),

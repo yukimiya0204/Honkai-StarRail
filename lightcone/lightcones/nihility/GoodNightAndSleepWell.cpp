@@ -9,17 +9,14 @@ GoodNightAndSleepWell::GoodNightAndSleepWell(int rank)
     name = "Good Night and Sleep Well";
     classkey = "GoodNightAndSleepWell";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_NIHILITY;
 
     buff.type = BUFF_ALL_DMG_UP;
     buff.value = 0.0f;
 }
 
-float GoodNightAndSleepWell::getDmgBoost() const
-{
-    const float table[] = {0.12f, 0.15f, 0.18f, 0.21f, 0.24f};
-    return table[rank - 1];
-}
+
 
 void GoodNightAndSleepWell::onEquip(BattleContext& ctx)
 {
@@ -31,7 +28,7 @@ void GoodNightAndSleepWell::onEquip(BattleContext& ctx)
     buff.buffId = BUFFID_GOOD_NIGHT_AND_SLEEP_WELL_DMG_UP_EXPLAIN;
     buff.type = BUFF_DEBUFF_MAX;
     buff.isChar = true;
-    buff.value = getDmgBoost();
+    buff.value = mTable.getDmgBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -43,7 +40,7 @@ void GoodNightAndSleepWell::checkBuff(BattleContext& ctx, Enemy* enemy)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     buff.stack = std::min(enemy->countDebuffs(ctx), maxStack);
-    buff.value = getDmgBoost() * buff.stack;
+    buff.value = mTable.getDmgBoostTables() * buff.stack;
     character->applyBuffEffect(buff);
 }
 

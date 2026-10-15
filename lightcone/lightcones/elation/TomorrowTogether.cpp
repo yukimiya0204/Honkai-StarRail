@@ -6,4 +6,5 @@ TomorrowTogether::TomorrowTogether(int rank)
     name = "Tomorrow, Together";
     classkey = "TomorrowTogether";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
 }

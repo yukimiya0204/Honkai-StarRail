@@ -9,20 +9,13 @@ NowhereToRun::NowhereToRun(int rank)
     name = "Nowhere to Run";
     classkey = "NowhereToRun";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_DESTRUCTION;
 }
 
-float NowhereToRun::getAtkBoost() const
-{
-    const float table[] = {0.24f, 0.30f, 0.36f, 0.42f, 0.48f};
-    return table[rank - 1];
-}
 
-float NowhereToRun::getHealMultiplier() const
-{
-    const float table[] = {0.12f, 0.15f, 0.18f, 0.21f, 0.24f};
-    return table[rank - 1];
-}
+
+
 
 void NowhereToRun::onEquip(BattleContext& ctx)
 {
@@ -37,7 +30,7 @@ void NowhereToRun::onEquip(BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = getAtkBoost();
+    buff.value = mTable.getAtkBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -54,7 +47,7 @@ void NowhereToRun::onEquip(BattleContext& ctx)
     healBuff.isChar = true;
     healBuff.isSkill = true;
     healBuff.isDoT = false;
-    healBuff.value = getHealMultiplier();
+    healBuff.value = mTable.getHealMultiplierTables();
     healBuff.duration = -1;
     healBuff.stack = -1;
     healBuff.ableCount = -1;
@@ -65,7 +58,7 @@ void NowhereToRun::onEquip(BattleContext& ctx)
 void NowhereToRun::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
-    float healAmount = character->status.RealAtk * getHealMultiplier();
+    float healAmount = character->status.RealAtk * mTable.getHealMultiplierTables();
     character->heal(static_cast<int>(healAmount));
     //ログに記録
     BattleLog::addDamage(

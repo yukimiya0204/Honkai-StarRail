@@ -8,20 +8,13 @@ OnlySilenceRemains::OnlySilenceRemains(int rank)
     name = "Only Silence Remains";
     classkey = "OnlySilenceRemains";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_THEHUNT;
 }
 
-float OnlySilenceRemains::getAtkBoost() const
-{
-    const float table[] = {0.16f, 0.20f, 0.24f, 0.28f, 0.32f};
-    return table[rank - 1];
-}
 
-float OnlySilenceRemains::getCritRateBoost() const
-{
-    const float table[] = {0.12f, 0.15f, 0.18f, 0.21f, 0.24f};
-    return table[rank - 1];
-}
+
+
 
 void OnlySilenceRemains::onEquip(BattleContext& ctx)
 {
@@ -33,7 +26,7 @@ void OnlySilenceRemains::onEquip(BattleContext& ctx)
     buff.buffId = BUFFID_ONLY_SILENCE_REMAINS_ATK_UP;
     buff.type = BUFF_ATK_UP;
     buff.isChar = true;
-    buff.value = getAtkBoost();
+    buff.value = mTable.getAtkBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;
@@ -54,7 +47,7 @@ void OnlySilenceRemains::applyCritRateBuff(BattleContext& ctx)
     buff.buffId = BUFFID_ONLY_SILENCE_REMAINS_CRIT_RATE_UP;
     buff.type = BUFF_CRIT_RATE_UP;
     buff.isChar = true;
-    buff.value = getCritRateBoost();
+    buff.value = mTable.getCritRateBoostTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.ableCount = -1;

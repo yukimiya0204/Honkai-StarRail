@@ -8,14 +8,11 @@ Void::Void(int rank)
     name = "Void";
     classkey = "Void";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_NIHILITY;
 }
 
-float Void::getEffectHitRate() const
-{
-    const float table[] = {0.20f, 0.25f, 0.30f, 0.35f, 0.40f};
-    return table[rank - 1];
-}
+
 
 void Void::onBattleStart(BattleContext& ctx)
 {
@@ -30,7 +27,7 @@ void Void::onBattleStart(BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = false;
     buff.isDoT = false;
-    buff.value = getEffectHitRate();
+    buff.value = mTable.getEffectHitRateTables();
     buff.duration = 3;
     buff.stack = -1;
     buff.ableCount = -1;

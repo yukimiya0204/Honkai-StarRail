@@ -8,14 +8,11 @@ Chorus::Chorus(int rank)
     name = "合唱";
     classkey = "Chorus";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_HARMONY;
 }
 
-float Chorus::getAttackBoost() const
-{
-    const float table[] = {0.08f, 0.09f, 0.10f, 0.11f, 0.12f};
-    return table[rank - 1];
-}
+
 
 void Chorus::onBattleStart(BattleContext& ctx)
 {
@@ -30,7 +27,7 @@ void Chorus::onBattleStart(BattleContext& ctx)
         buff.isChar = true;
         buff.isSkill = false;
         buff.isDoT = false;
-        buff.value = getAttackBoost();
+        buff.value = mTable.getAttackBoostTables();
         buff.duration = -1;
         buff.stack = -1;
         buff.ableCount = -1;

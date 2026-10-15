@@ -9,22 +9,18 @@ MutualDemise::MutualDemise(int rank)
     name = "Mutual Demise";
     classkey = "MutualDemise";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_DESTRUCTION;
 
-    standardHp = 0.80f;
     critRateActive = false;
 }
 
-float MutualDemise::getCritRate() const
-{
-    const float table[] = {0.12f, 0.15f, 0.18f, 0.21f, 0.24f};
-    return table[rank - 1];
-}
+
 
 void MutualDemise::onTurnStart(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
-    const bool shouldBeActive = character->status.CurrentHp < character->status.MaxHp * standardHp;
+    const bool shouldBeActive = character->status.CurrentHp < character->status.MaxHp * mTable.getStandardHp();
     if(shouldBeActive && critRateActive) return;
 
     if(shouldBeActive && !critRateActive)
@@ -39,7 +35,7 @@ void MutualDemise::onTurnStart(BattleContext& ctx)
         buff.isChar = true;
         buff.isSkill = true;
         buff.isDoT = false;
-        buff.value = getCritRate(); 
+        buff.value = mTable.getCritRateTables(); 
         buff.duration = -1; 
         buff.stack = -1; 
         buff.durationType = DURATION_TYPE_FOREVER; 

@@ -8,14 +8,11 @@ QuidProQuo::QuidProQuo(int rank)
     name = "Quid Pro Quo";
     classkey = "QuidProQuo";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_ABUNDANCE;
 }
 
-float QuidProQuo::getEP() const
-{
-    const float table[] = {8.0f, 10.0f, 12.0f, 14.0f, 16.0f};
-    return table[rank - 1];
-}
+
 
 void QuidProQuo::onEquip(BattleContext& ctx)
 {
@@ -30,7 +27,7 @@ void QuidProQuo::onEquip(BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = getEP();
+    buff.value = mTable.getEPTables();
     buff.duration = -1;
     buff.stack = -1;
     buff.durationType = DURATION_TYPE_FOREVER;
@@ -50,6 +47,6 @@ void QuidProQuo::onMyTurnStart(BattleContext& ctx)
     {
         int roll = RandomGen::getRandomInt(0, targetParty.size() - 1);
         Character* target = targetParty[roll];
-        target->gainEP(getEP());
+        target->gainEP(mTable.getEPTables());
     }
 }

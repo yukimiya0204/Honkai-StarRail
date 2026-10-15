@@ -2,6 +2,8 @@
 
 #include "..\..\LightCone.h"
 
+
+#include "../../../common/tables/lightConeStatusTables/preservation/destinysThreadsForewovenTables/DestinysThreadsForewovenTables.h"
 class DestinysThreadsForewoven : public LightCone {
 public:
     DestinysThreadsForewoven(int rank);
@@ -9,9 +11,6 @@ public:
     void onBattleStart(BattleContext& ctx) override;
     void onTurnStart(BattleContext& ctx) override;
 private:
-    float getEffectRes() const;
-    float getDmgBoost() const;
-    float maxDmgBoost() const;
-    int threshold = 100;
-    int maxStack;
+
+    DestinysThreadsForewovenTables mTable;
 };

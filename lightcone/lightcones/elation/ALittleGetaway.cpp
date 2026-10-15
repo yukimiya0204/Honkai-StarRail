@@ -6,4 +6,5 @@ ALittleGetaway::ALittleGetaway(int rank)
     name = "A Little Getaway";
     classkey = "ALittleGetaway";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
 }

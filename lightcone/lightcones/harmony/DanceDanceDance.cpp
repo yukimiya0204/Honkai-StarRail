@@ -8,14 +8,11 @@ DanceDanceDance::DanceDanceDance(int rank)
     name = "Dance! Dance! Dance!";
     classkey = "DanceDanceDance";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_HARMONY;
 }
 
-float DanceDanceDance::getAdvanceRate() const
-{
-    const float table[] = {0.16f, 0.18f, 0.20f, 0.22f, 0.24f};
-    return table[rank - 1];
-}
+
 
 void DanceDanceDance::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>&, int select)
 {
@@ -23,6 +20,6 @@ void DanceDanceDance::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>&,
     ActionPoints& actionPoints = ctx.getActionPoints();
     for (Character* member : ctx.getParty()) {
         if (member == character) continue;
-        actionPoints.ActionPoints_plus_percent(actionPoints.getSearchUnit(member), getAdvanceRate());
+        actionPoints.ActionPoints_plus_percent(actionPoints.getSearchUnit(member), mTable.getAdvanceRateTables());
     }
 }

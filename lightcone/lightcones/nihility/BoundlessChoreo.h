@@ -1,7 +1,8 @@
 #pragma once
 
 #include "..\..\LightCone.h"
-
+
+#include "../../../common/tables/lightConeStatusTables/nihility/boundlessChoreoTables/BoundlessChoreoTables.h"
 class BoundlessChoreo : public LightCone {
 public:
     BoundlessChoreo(int rank);
@@ -9,7 +10,6 @@ public:
     void onInspectEnemy(BattleContext& ctx, Enemy* enemy) override;
     void onInspectEnemyEnd(BattleContext& ctx, Enemy* enemy) override;
 private:
-    float getCritRateBoost() const;
-    float getCritDmgBoost() const;
-    bool isActivated = false;
+    
+    BoundlessChoreoTables mTable;bool isActivated = false;
 };

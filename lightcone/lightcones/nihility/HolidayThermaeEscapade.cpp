@@ -10,20 +10,13 @@ HolidayThermaeEscapade::HolidayThermaeEscapade(int rank)
     name = "Holiday Thermae Escapade";
     classkey = "HolidayThermaeEscapade";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_NIHILITY;
 }
 
-float HolidayThermaeEscapade::getDmgBoost() const
-{
-    const float table[] = {0.16f, 0.20f, 0.24f, 0.28f, 0.32f};
-    return table[rank - 1];
-}
 
-float HolidayThermaeEscapade::getDmgTakenBoost() const
-{
-    const float table[] = {0.10f, 0.115f, 0.13f, 0.145f, 0.16f};
-    return table[rank - 1];
-}
+
+
 
 
 void HolidayThermaeEscapade::onEquip(BattleContext& ctx)
@@ -36,7 +29,7 @@ void HolidayThermaeEscapade::onEquip(BattleContext& ctx)
     dmgBuff.buffId = BUFFID_HOLIDAY_THERMAE_ESCAPADE_DMG_UP;
     dmgBuff.type = BUFF_ALL_DMG_UP;
     dmgBuff.isChar = true;
-    dmgBuff.value = getDmgBoost();
+    dmgBuff.value = mTable.getDmgBoostTables();
     dmgBuff.duration = -1;
     dmgBuff.stack = -1;
     dmgBuff.ableCount = -1;
@@ -54,7 +47,7 @@ void HolidayThermaeEscapade::applyDebuff(BattleContext& ctx, Enemy* enemy)
     debuff.buffId = BUFFID_HOLIDAY_THERMAE_ESCAPADE_DMG_TAKEN_UP;
     debuff.type = BUFF_ALL_DMG_TAKEN_UP;
     debuff.isChar = true;
-    debuff.value = getDmgTakenBoost();
+    debuff.value = mTable.getDmgTakenBoostTables();
     debuff.duration = 2;
     debuff.stack = -1;
     debuff.ableCount = -1;
@@ -70,7 +63,7 @@ void HolidayThermaeEscapade::onAttackEnd(BattleContext& ctx, std::vector<Enemy*>
     {
         float rate = mDamageCalc.DebuffHitRate_calc
         (
-            baseRate,
+            mTable.getBaseRate(),
             character->status.EffectHit, 
             enemy->status.EffectRes,
             0.0f

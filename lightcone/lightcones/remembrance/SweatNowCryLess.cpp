@@ -6,5 +6,6 @@ SweatNowCryLess::SweatNowCryLess(int rank)
     name = "Sweat Now, Cry Less";
     classkey = "SweatNowCryLess";
     this->rank = rank;
+    mTable.Inititalize(&this->rank);
     path = PATH_REMEMBRANCE;
 }

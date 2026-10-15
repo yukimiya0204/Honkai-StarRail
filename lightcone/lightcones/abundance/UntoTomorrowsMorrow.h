@@ -1,7 +1,8 @@
 #pragma once
 
 #include "..\..\LightCone.h"
-
+
+#include "../../../common/tables/lightConeStatusTables/abundance/untoTomorrowsMorrowTables/UntoTomorrowsMorrowTables.h"
 class UntoTomorrowsMorrow : public LightCone {
 public:
     UntoTomorrowsMorrow(int rank);
@@ -9,7 +10,6 @@ public:
     void onBattleStart(BattleContext& ctx) override;
     void onTurnStart(BattleContext& ctx) override;
 private:
-    void applyDmgBoost(BattleContext& ctx);
-    float getHealingBoost() const;
-    float getDmgBoost() const;
+    
+    UntoTomorrowsMorrowTables mTable;void applyDmgBoost(BattleContext& ctx);
 };

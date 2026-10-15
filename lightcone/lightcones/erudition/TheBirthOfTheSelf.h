@@ -1,7 +1,8 @@
 #pragma once
 
 #include "..\..\LightCone.h"
-
+
+#include "../../../common/tables/lightConeStatusTables/erudition/theBirthOfTheSelfTables/TheBirthOfTheSelfTables.h"
 class TheBirthOfTheSelf : public LightCone {
 public:
     TheBirthOfTheSelf(int rank);
@@ -9,6 +10,6 @@ public:
     void onWarmerInspectEnemy(BattleContext& ctx, Enemy* enemy) override;
     void onWarmerInspectEnemyEnd(BattleContext& ctx, Enemy* enemy) override;
 private:
-    float getFollowDmgBoost() const;
-    bool isActivated;
+    
+    TheBirthOfTheSelfTables mTable;bool isActivated;
 };
