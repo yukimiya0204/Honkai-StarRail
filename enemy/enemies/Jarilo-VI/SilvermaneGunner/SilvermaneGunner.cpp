@@ -36,7 +36,7 @@ void SilvermaneGunner::act(BattleContext& ctx) {
 }
 
 void SilvermaneGunner::Piercing_Grenade(Character& c, BattleContext& ctx){
-    float realchance = mDamageCalc.CalcRealChance(mTable.getBaseRate(), status.EffectHit, c.status.EffectRes, c.status.BleedRes);
+    float realchance = mDamageCalc.DebffHitRate_calc(mTable.getBaseRate(), status.EffectHit, c.status.EffectRes, c.status.BleedRes);
     float roll = RandomGen::getRandomFloat();
 
     if(roll <= realchance){
