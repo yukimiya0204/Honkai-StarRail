@@ -471,9 +471,13 @@
         }
 
         :root {
-        --battle-card-width: 200px;
-        --battle-card-padding: 14px;
-        --battle-card-gap: 16px;
+        --battle-column-gap: clamp(12px, 1.25vw, 24px);
+        --battle-left-width: clamp(180px, 14.6vw, 280px);
+        --battle-right-width: clamp(300px, 22.9vw, 440px);
+        --battle-card-width: clamp(132px, 10.4vw, 200px);
+        --battle-card-padding: clamp(10px, 0.73vw, 14px);
+        --battle-card-gap: clamp(10px, 0.83vw, 16px);
+        --battle-button-size: clamp(84px, 6.25vw, 120px);
         }
 
         /* 戦闘画面の敵・味方は1行固定で中央寄せ */
@@ -493,25 +497,25 @@
 
         /* 文字とバーを少しコンパクトに */
         #screen-battle .battle-unit-card b {
-        font-size: 14px;
+        font-size: clamp(12px, 0.73vw, 14px);
         }
         #screen-battle .battle-unit-card .bar-wrap {
-        height: 8px;
+        height: clamp(6px, 0.42vw, 8px);
         }
 
         /* 戦闘画面レイアウト：左（速度表・ログ・リセット）中央（敵・味方）右（ステータス・行動ボタン） */
         .battle-grid {
             display: flex;
-            gap: 24px;
+            gap: var(--battle-column-gap);
             margin-top: 10px;
             height: 78vh;
         }
         .battle-left {
-            width: 280px;
+            width: var(--battle-left-width);
             flex-shrink: 0;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: clamp(10px, 0.73vw, 14px);
         }
         .battle-left .turn-list {
             flex: 1;
@@ -520,8 +524,8 @@
         }
         .battle-left #btn-reset {
             flex: none;
-            padding: 10px;
-            font-size: 14px;
+            padding: clamp(8px, 0.52vw, 10px);
+            font-size: clamp(12px, 0.73vw, 14px);
         }
         .battle-center {
             flex: 1;
@@ -533,15 +537,15 @@
             flex: 1;
             min-height: 0;
             max-height: 90vh;
-            margin-top: 10px;
+            margin-top: clamp(8px, 0.52vw, 10px);
         }
         .battle-right {
-            width: 440px;
+            width: var(--battle-right-width);
             flex-shrink: 0;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 20px;
+            gap: clamp(14px, 1.04vw, 20px);
         }
 
         /* キャラ/敵クリックで表示するステータスパネル（常時表示、縦は縦スクロール、横は底辺にスクロールバー） */
@@ -555,22 +559,22 @@
             background: #111827;
             border: 1px solid #333;
             border-radius: 8px;
-            padding: 12px;
+            padding: clamp(10px, 0.625vw, 12px);
         }
         .unit-status-panel h3 { margin-top: 0; color: #e0b84a; }
 
         /* 右下の丸型アクションボタン */
         .round-btn-row {
             display: flex;
-            gap: 24px;
+            gap: var(--battle-column-gap);
         }
         .round-btn {
-            width: 120px;
-            height: 120px;
+            width: var(--battle-button-size);
+            height: var(--battle-button-size);
             border-radius: 50%;
             border: none;
             font-weight: bold;
-            font-size: 18px;
+            font-size: clamp(14px, 0.94vw, 18px);
             cursor: pointer;
             flex: none;
             color: white;
