@@ -69,7 +69,7 @@ void NightOnTheMilkyWay::onWarmerBreakEff(BattleContext& ctx, std::vector<Enemy*
             character->addBuff(buff);
 }
 
-void NightOnTheMilkyWay::DebugPrintBefore(BattleContext& ctx, CharacterID characterId){
+void NightOnTheMilkyWay::DebugPrintBefore(BattleContext& ctx){
     Character* character = ctx.getCharacterByLightCone(*this);
      //デバック用 最終的に反映される前のステータスを表示する
     printf("[NightOnTheMilkyWay]反映前[%s]: AtkBoost: %.3f\nBasicBoost: %.3f\nSkillBoost: %.3f\nUltBoost: %.3f\n", name.c_str(), character->status.AtkBoost,
@@ -77,7 +77,7 @@ void NightOnTheMilkyWay::DebugPrintBefore(BattleContext& ctx, CharacterID charac
     character->status.Ult_DMG_Boost);
 }
 
-void NightOnTheMilkyWay::DebugPrintAfter(BattleContext& ctx, CharacterID characterId){
+void NightOnTheMilkyWay::DebugPrintAfter(BattleContext& ctx){
     Character* character = ctx.getCharacterByLightCone(*this);
       //デバック用 最終的に反映されるステータスを表示する
      printf("[NightOnTheMilkyWay]反映後[%s]: AtkBoost: %.3f\nBasicBoost: %.3f\nSkillBoost: %.3f\nUltBoost: %.3f\n", name.c_str(), character->status.AtkBoost,

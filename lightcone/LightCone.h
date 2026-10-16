@@ -154,8 +154,8 @@ protected:
     virtual void onDebuffRemoved(BattleContext& ctx, Enemy* enemy, CharacterID characterId) {};
     //デバック表示
 
-    virtual void DebugPrintBefore(BattleContext& ctx, CharacterID characterId) {};
-    virtual void DebugPrintAfter(BattleContext& ctx, CharacterID characterId) {};
+    virtual void DebugPrintBefore(BattleContext& ctx) {};
+    virtual void DebugPrintAfter(BattleContext& ctx) {};
     void print() const;
 
 
