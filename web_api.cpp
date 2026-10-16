@@ -287,7 +287,7 @@ const char* getBattleState(){
             << "\"follow_DMG_Taken\":" << (c->status.Follow_DMG_Taken * 100.0f) << ","
             << "\"dot_DMG_Taken\":" << (c->status.Dot_DMG_Taken * 100.0f) << ","
             << "\"additional_DMG_Taken\":" << (c->status.Additional_DMG_Taken * 100.0f)<< ","
-            << "\"dmg_Reduction\":" << (c->status.Dmg_Reduction * 100.0f) << ","
+            << "\"dmg_Migration\":" << (c->status.Dmg_Migration * 100.0f) << ","
             << "\"weaken\":" << (c->status.Weaken * 100.0f) << ","
             << "\"buffs\": [";
             for (size_t i = 0; i < c->buffs.size(); ++i) {
