@@ -1470,7 +1470,6 @@ function renderStatusPreview(state){
             <div>攻撃力バフ: ${c.atkBoost.toFixed(1)}% | 固定値: ${c.atkValue}</div>
             <div>防御力バフ: ${c.defBoost.toFixed(1)}% | 固定値: ${c.defValue}</div>
             <div>速度バフ: ${c.spdBoost.toFixed(1)}% | 固定値: ${c.spdValue}</div>
-            <div>治癒量バフ: ${c.healingBoost.toFixed(1)}%</div>
             
             <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">アドバンスステータス</div>
             <div>会心率: ${c.critRate.toFixed(1)}%</div>
@@ -1478,11 +1477,12 @@ function renderStatusPreview(state){
             <div>撃破特攻: ${c.breakEff.toFixed(1)}%</div>
             <div>最大EP: ${c.ep} / ${c.maxEp}</div>
             <div>EP回復効率: ${c.energyRegene.toFixed(1)}%</div>
+            <div>治癒量バフ: ${c.healingBoost.toFixed(1)}%</div>
             <div>効果命中: ${c.effectHit.toFixed(1)}%</div>
             <div>効果抵抗: ${c.effectRes.toFixed(1)}%</div>
             <div>愉悦度: ${c.elation.toFixed(1)}%</div>
             
-            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">ダメージステータス</div>
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">与ダメージステータス</div>
             <div>物理属性ダメージ: ${c.physical_Dmg_Boost.toFixed(1)}%</div>
             <div>炎属性ダメージ: ${c.fire_Dmg_Boost.toFixed(1)}%</div>
             <div>氷属性ダメージ: ${c.ice_Dmg_Boost.toFixed(1)}%</div>
@@ -1491,21 +1491,12 @@ function renderStatusPreview(state){
             <div>量子属性ダメージ: ${c.quantum_Dmg_Boost.toFixed(1)}%</div>
             <div>虚数属性ダメージ: ${c.imaginary_Dmg_Boost.toFixed(1)}%</div>
             
-            <div>物理属性耐性貫通: ${c.physical_RES_PEN.toFixed(1)}%</div>
-            <div>炎属性耐性貫通: ${c.fire_RES_PEN.toFixed(1)}%</div>
-            <div>氷属性耐性貫通: ${c.ice_RES_PEN.toFixed(1)}%</div>
-            <div>雷属性耐性貫通: ${c.lightning_RES_PEN.toFixed(1)}%</div>
-            <div>風属性耐性貫通: ${c.wind_RES_PEN.toFixed(1)}%</div>
-            <div>量子属性耐性貫通: ${c.quantum_RES_PEN.toFixed(1)}%</div>
-            <div>虚数属性耐性貫通: ${c.imaginary_RES_PEN.toFixed(1)}%</div>
-
-            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">追加ダメージ関連</div>
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">与ダメージボーナス(隠れ)</div>
             <div>与ダメージバフ(通常): ${c.basic_DMG_Boost.toFixed(1)}%</div>
             <div>与ダメージバフ(スキル): ${c.skill_DMG_Boost.toFixed(1)}%</div>
             <div>与ダメージバフ(奥義): ${c.ult_DMG_Boost.toFixed(1)}%</div>
             <div>与ダメージバフ(追加攻撃): ${c.follow_DMG_Boost.toFixed(1)}%</div>
             <div>与ダメージバフ(持続ダメ): ${c.dot_DMG_Boost.toFixed(1)}%</div>
-            <div>防御無視: ${c.def_Ignore.toFixed(1)}%</div>
 
             <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">属性耐性ボーナス</div>
             <div>物理属性耐性: ${c.physical_RES.toFixed(1)}%</div>
@@ -1515,6 +1506,14 @@ function renderStatusPreview(state){
             <div>風属性耐性: ${c.wind_RES.toFixed(1)}%</div>
             <div>量子属性耐性: ${c.quantum_RES.toFixed(1)}%</div>
             <div>虚数属性耐性: ${c.imaginary_RES.toFixed(1)}%</div>
+
+            <div>物理属性耐性貫通: ${c.physical_RES_PEN.toFixed(1)}%</div>
+            <div>炎属性耐性貫通: ${c.fire_RES_PEN.toFixed(1)}%</div>
+            <div>氷属性耐性貫通: ${c.ice_RES_PEN.toFixed(1)}%</div>
+            <div>雷属性耐性貫通: ${c.lightning_RES_PEN.toFixed(1)}%</div>
+            <div>風属性耐性貫通: ${c.wind_RES_PEN.toFixed(1)}%</div>
+            <div>量子属性耐性貫通: ${c.quantum_RES_PEN.toFixed(1)}%</div>
+            <div>虚数属性耐性貫通: ${c.imaginary_RES_PEN.toFixed(1)}%</div>
 
             <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">被ダメージボーナス</div>
             <div>物理被ダメージ: ${c.physical_DMG_Taken.toFixed(1)}%</div>
@@ -1529,6 +1528,11 @@ function renderStatusPreview(state){
             <div>被ダメージ(奥義): ${c.ult_DMG_Taken.toFixed(1)}%</div>
             <div>被ダメージ(追加攻撃): ${c.follow_DMG_Taken.toFixed(1)}%</div>
             <div>被ダメージ(持続ダメ): ${c.dot_DMG_Taken.toFixed(1)}%</div>
+
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">その他</div>
+            <div>防御無視: ${c.def_Ignore.toFixed(1)}%</div>
+            <div>ダメージ減少率: ${c.dmg_Reduction.toFixed(1)}%</div>
+            <div>弱体化率: ${c.weaken.toFixed(1)}%</div>
         </div>`;
     });
     html += "</div><h3>敵</h3><div class='card-row'>";
@@ -1560,7 +1564,6 @@ function characterStatusHtml(c){
             <div>攻撃力バフ: ${c.atkBoost.toFixed(1)}% | 固定値: ${c.atkValue}</div>
             <div>防御力バフ: ${c.defBoost.toFixed(1)}% | 固定値: ${c.defValue}</div>
             <div>速度バフ: ${c.spdBoost.toFixed(1)}% | 固定値: ${c.spdValue}</div>
-            <div>治癒量バフ: ${c.healingBoost.toFixed(1)}%</div>
             
             <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">アドバンスステータス</div>
             <div>会心率: ${c.critRate.toFixed(1)}%</div>
@@ -1568,11 +1571,12 @@ function characterStatusHtml(c){
             <div>撃破特攻: ${c.breakEff.toFixed(1)}%</div>
             <div>最大EP: ${c.ep} / ${c.maxEp}</div>
             <div>EP回復効率: ${c.energyRegene.toFixed(1)}%</div>
+            <div>治癒量バフ: ${c.healingBoost.toFixed(1)}%</div>
             <div>効果命中: ${c.effectHit.toFixed(1)}%</div>
             <div>効果抵抗: ${c.effectRes.toFixed(1)}%</div>
             <div>愉悦度: ${c.elation.toFixed(1)}%</div>
             
-            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">ダメージステータス</div>
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">与ダメージステータス</div>
             <div>物理属性ダメージ: ${c.physical_Dmg_Boost.toFixed(1)}%</div>
             <div>炎属性ダメージ: ${c.fire_Dmg_Boost.toFixed(1)}%</div>
             <div>氷属性ダメージ: ${c.ice_Dmg_Boost.toFixed(1)}%</div>
@@ -1581,22 +1585,12 @@ function characterStatusHtml(c){
             <div>量子属性ダメージ: ${c.quantum_Dmg_Boost.toFixed(1)}%</div>
             <div>虚数属性ダメージ: ${c.imaginary_Dmg_Boost.toFixed(1)}%</div>
             
-            <div>物理属性耐性貫通: ${c.physical_RES_PEN.toFixed(1)}%</div>
-            <div>炎属性耐性貫通: ${c.fire_RES_PEN.toFixed(1)}%</div>
-            <div>氷属性耐性貫通: ${c.ice_RES_PEN.toFixed(1)}%</div>
-            <div>雷属性耐性貫通: ${c.lightning_RES_PEN.toFixed(1)}%</div>
-            <div>風属性耐性貫通: ${c.wind_RES_PEN.toFixed(1)}%</div>
-            <div>量子属性耐性貫通: ${c.quantum_RES_PEN.toFixed(1)}%</div>
-            <div>虚数属性耐性貫通: ${c.imaginary_RES_PEN.toFixed(1)}%</div>
-
-
-            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">追加ダメージ関連</div>
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">与ダメージボーナス(隠れ)</div>
             <div>与ダメージバフ(通常): ${c.basic_DMG_Boost.toFixed(1)}%</div>
             <div>与ダメージバフ(スキル): ${c.skill_DMG_Boost.toFixed(1)}%</div>
             <div>与ダメージバフ(奥義): ${c.ult_DMG_Boost.toFixed(1)}%</div>
             <div>与ダメージバフ(追加攻撃): ${c.follow_DMG_Boost.toFixed(1)}%</div>
             <div>与ダメージバフ(持続ダメ): ${c.dot_DMG_Boost.toFixed(1)}%</div>
-            <div>防御無視: ${c.def_Ignore.toFixed(1)}%</div>
 
             <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">属性耐性ボーナス</div>
             <div>物理属性耐性: ${c.physical_RES.toFixed(1)}%</div>
@@ -1606,6 +1600,14 @@ function characterStatusHtml(c){
             <div>風属性耐性: ${c.wind_RES.toFixed(1)}%</div>
             <div>量子属性耐性: ${c.quantum_RES.toFixed(1)}%</div>
             <div>虚数属性耐性: ${c.imaginary_RES.toFixed(1)}%</div>
+
+            <div>物理属性耐性貫通: ${c.physical_RES_PEN.toFixed(1)}%</div>
+            <div>炎属性耐性貫通: ${c.fire_RES_PEN.toFixed(1)}%</div>
+            <div>氷属性耐性貫通: ${c.ice_RES_PEN.toFixed(1)}%</div>
+            <div>雷属性耐性貫通: ${c.lightning_RES_PEN.toFixed(1)}%</div>
+            <div>風属性耐性貫通: ${c.wind_RES_PEN.toFixed(1)}%</div>
+            <div>量子属性耐性貫通: ${c.quantum_RES_PEN.toFixed(1)}%</div>
+            <div>虚数属性耐性貫通: ${c.imaginary_RES_PEN.toFixed(1)}%</div>
 
             <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">被ダメージボーナス</div>
             <div>物理被ダメージ: ${c.physical_DMG_Taken.toFixed(1)}%</div>
@@ -1620,6 +1622,11 @@ function characterStatusHtml(c){
             <div>被ダメージ(奥義): ${c.ult_DMG_Taken.toFixed(1)}%</div>
             <div>被ダメージ(追加攻撃): ${c.follow_DMG_Taken.toFixed(1)}%</div>
             <div>被ダメージ(持続ダメ): ${c.dot_DMG_Taken.toFixed(1)}%</div>
+
+            <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">その他</div>
+            <div>防御無視: ${c.def_Ignore.toFixed(1)}%</div>
+            <div>ダメージ減少率: ${c.dmg_Reduction.toFixed(1)}%</div>
+            <div>弱体化率: ${c.weaken.toFixed(1)}%</div>
 
             <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">保有バフ</div>
             <div class="buff-list">
