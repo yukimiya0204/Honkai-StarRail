@@ -16,13 +16,7 @@ private:
 	float Skill_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
 		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
-	float EnhancedSkill_DamageCalc(Character* c, Enemy* e,
-		int HitCount,
-		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
 	float Ult_DamageCalc(Character* c, Enemy* e,
-		int HitCount,
-		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
-	float FollowUp_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
 		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
 
