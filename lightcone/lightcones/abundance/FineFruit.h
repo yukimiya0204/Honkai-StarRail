@@ -7,7 +7,7 @@
 class FineFruit : public LightCone {
 public:
     FineFruit(int rank);
-    void onBattleStart(BattleContext& ctx) override;
+    void onBattleStart(BattleContext& ctx, CharacterID characterId) override;
 private:
 
     FineFruitTables mTable;

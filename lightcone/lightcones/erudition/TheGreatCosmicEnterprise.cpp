@@ -20,7 +20,7 @@ TheGreatCosmicEnterprise::TheGreatCosmicEnterprise(int rank)
 
 
 
-void TheGreatCosmicEnterprise::onEquip(BattleContext& ctx)
+void TheGreatCosmicEnterprise::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
@@ -52,7 +52,7 @@ void TheGreatCosmicEnterprise::onEquip(BattleContext& ctx)
     character->addBuff(buff2);
 }
 
-void TheGreatCosmicEnterprise::onInspectEnemy(BattleContext& ctx, Enemy* enemy)
+void TheGreatCosmicEnterprise::onInspectEnemy(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     allDmgBuff.stack = enemy->weakCount;
@@ -60,7 +60,7 @@ void TheGreatCosmicEnterprise::onInspectEnemy(BattleContext& ctx, Enemy* enemy)
     character->applyBuffEffect(allDmgBuff);
 }
 
-void TheGreatCosmicEnterprise::onInspectEnemyEnd(BattleContext& ctx, Enemy* enemy)
+void TheGreatCosmicEnterprise::onInspectEnemyEnd(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     character->removeBuffEffect(allDmgBuff);

@@ -17,7 +17,7 @@ FlamesAfar::FlamesAfar(int rank)
 
 
 
-void FlamesAfar::onEquip(BattleContext& ctx)
+void FlamesAfar::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     mTable.getCurrentHp() = character->status.CurrentHp;
@@ -38,7 +38,7 @@ void FlamesAfar::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void FlamesAfar::onWarmerHit(BattleContext& ctx , Enemy*)
+void FlamesAfar::onWarmerHit(BattleContext& ctx , Enemy*, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if (!available || mTable.getCurrentHp() - character->status.CurrentHp < character->status.MaxHp * mTable.getThreshold()) 
@@ -67,7 +67,7 @@ void FlamesAfar::onWarmerHit(BattleContext& ctx , Enemy*)
     character->addBuff(buff);
 }
 
-void FlamesAfar::onMyTurnStart(BattleContext&)
+void FlamesAfar::onMyTurnStart(BattleContext&, CharacterID characterId)
 {
     if (available) return;
     mTable.getCurrentTurn()++;

@@ -7,8 +7,8 @@
 class WhatIsReal : public LightCone {
 public:
     WhatIsReal(int rank);
-    void onEquip(BattleContext& ctx) override;
-    void onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select) override;
+    void onEquip(BattleContext& ctx, CharacterID characterId) override;
+    void onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
 private:
 
     WhatIsRealTables mTable;

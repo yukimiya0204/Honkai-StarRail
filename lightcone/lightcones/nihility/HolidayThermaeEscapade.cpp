@@ -19,7 +19,7 @@ HolidayThermaeEscapade::HolidayThermaeEscapade(int rank)
 
 
 
-void HolidayThermaeEscapade::onEquip(BattleContext& ctx)
+void HolidayThermaeEscapade::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry dmgBuff = {};
@@ -56,7 +56,7 @@ void HolidayThermaeEscapade::applyDebuff(BattleContext& ctx, Enemy* enemy)
     enemy->addBuff(debuff);
 }
 
-void HolidayThermaeEscapade::onAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
+void HolidayThermaeEscapade::onAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     for(Enemy* enemy : targetEnemies)

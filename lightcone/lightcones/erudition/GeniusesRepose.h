@@ -7,8 +7,8 @@
 class GeniusesRepose : public LightCone {
 public:
     GeniusesRepose(int rank);
-    void onEquip(BattleContext& ctx) override;
-    void onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select) override;
+    void onEquip(BattleContext& ctx, CharacterID characterId) override;
+    void onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
 private:
 
     GeniusesReposeTables mTable;

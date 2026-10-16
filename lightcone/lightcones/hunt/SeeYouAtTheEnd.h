@@ -7,7 +7,7 @@
 class SeeYouAtTheEnd : public LightCone {
 public:
     SeeYouAtTheEnd(int rank);
-    void onEquip(BattleContext& ctx) override;
+    void onEquip(BattleContext& ctx, CharacterID characterId) override;
 private:
 
     SeeYouAtTheEndTables mTable;

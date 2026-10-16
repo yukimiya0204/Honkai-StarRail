@@ -15,7 +15,7 @@ Swordplay::Swordplay(int rank)
 
 
 
-void Swordplay::onEquip(BattleContext& ctx)
+void Swordplay::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
@@ -33,7 +33,7 @@ void Swordplay::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void Swordplay::onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>& enemies, int select)
+void Swordplay::onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>& enemies, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if(!isActivated)

@@ -8,7 +8,7 @@ class Chorus : public LightCone {
 public:
     Chorus(int rank);
 
-    void onBattleStart(BattleContext& ctx) override;
+    void onBattleStart(BattleContext& ctx, CharacterID characterId) override;
 
 private:
 

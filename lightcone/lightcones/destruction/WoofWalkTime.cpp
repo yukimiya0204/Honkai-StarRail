@@ -21,7 +21,7 @@ WoofWalkTime::WoofWalkTime(int rank)
 
 
 
-void WoofWalkTime::onEquip(BattleContext& ctx)
+void WoofWalkTime::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
@@ -39,7 +39,7 @@ void WoofWalkTime::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void WoofWalkTime::onInspectEnemy(BattleContext& ctx , Enemy* enemy)
+void WoofWalkTime::onInspectEnemy(BattleContext& ctx , Enemy* enemy, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if (!enemy->isDebuffActive(DEBUFF_BURN) && !enemy->isDebuffActive(DEBUFF_BLEED)) return;
@@ -48,7 +48,7 @@ void WoofWalkTime::onInspectEnemy(BattleContext& ctx , Enemy* enemy)
     character->applyBuffEffect(dmgAllBuff);
 }
 
-void WoofWalkTime::onInspectEnemyEnd(BattleContext& ctx , Enemy*)
+void WoofWalkTime::onInspectEnemyEnd(BattleContext& ctx , Enemy*, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if (isDmgBuffActive) {
@@ -57,7 +57,7 @@ void WoofWalkTime::onInspectEnemyEnd(BattleContext& ctx , Enemy*)
     }
 }
 
-void WoofWalkTime::onDoT(BattleContext& ctx , Enemy* enemy)
+void WoofWalkTime::onDoT(BattleContext& ctx , Enemy* enemy, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if (!enemy->isDebuffActive(DEBUFF_BURN) && !enemy->isDebuffActive(DEBUFF_BLEED)) return;
@@ -66,7 +66,7 @@ void WoofWalkTime::onDoT(BattleContext& ctx , Enemy* enemy)
     character->applyBuffEffect(dmgAllBuff);
 }
 
-void WoofWalkTime::onDoTEnd(BattleContext& ctx , Enemy* enemy)
+void WoofWalkTime::onDoTEnd(BattleContext& ctx , Enemy* enemy, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if (isDmgBuffActive) {

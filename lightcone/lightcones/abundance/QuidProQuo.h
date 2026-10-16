@@ -7,8 +7,8 @@
 class QuidProQuo : public LightCone {
 public:
     QuidProQuo(int rank);
-    void onEquip(BattleContext& ctx) override;
-    void onMyTurnStart(BattleContext& ctx) override;
+    void onEquip(BattleContext& ctx, CharacterID characterId) override;
+    void onMyTurnStart(BattleContext& ctx, CharacterID characterId) override;
 private:
 
     QuidProQuoTables mTable;

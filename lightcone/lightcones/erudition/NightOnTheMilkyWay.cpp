@@ -22,7 +22,7 @@ NightOnTheMilkyWay::NightOnTheMilkyWay(int rank) {
 
 
 
-void NightOnTheMilkyWay::onTurnStart(BattleContext& ctx){
+void NightOnTheMilkyWay::onTurnStart(BattleContext& ctx, CharacterID characterId){
     Character* character = ctx.getCharacterByLightCone(*this);
     std::vector<Enemy*>& enemies = ctx.getEnemies();
 
@@ -47,7 +47,7 @@ void NightOnTheMilkyWay::onTurnStart(BattleContext& ctx){
 
 }
 
-void NightOnTheMilkyWay::onWarmerBreakEff(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select){
+void NightOnTheMilkyWay::onWarmerBreakEff(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId){
     Character* character = ctx.getCharacterByLightCone(*this);
 
             printf("[onBreakEff] buff前\n");
@@ -69,7 +69,7 @@ void NightOnTheMilkyWay::onWarmerBreakEff(BattleContext& ctx, std::vector<Enemy*
             character->addBuff(buff);
 }
 
-void NightOnTheMilkyWay::DebugPrintBefore(BattleContext& ctx){
+void NightOnTheMilkyWay::DebugPrintBefore(BattleContext& ctx, CharacterID characterId){
     Character* character = ctx.getCharacterByLightCone(*this);
      //デバック用 最終的に反映される前のステータスを表示する
     printf("[NightOnTheMilkyWay]反映前[%s]: AtkBoost: %.3f\nBasicBoost: %.3f\nSkillBoost: %.3f\nUltBoost: %.3f\n", name.c_str(), character->status.AtkBoost,
@@ -77,7 +77,7 @@ void NightOnTheMilkyWay::DebugPrintBefore(BattleContext& ctx){
     character->status.Ult_DMG_Boost);
 }
 
-void NightOnTheMilkyWay::DebugPrintAfter(BattleContext& ctx){
+void NightOnTheMilkyWay::DebugPrintAfter(BattleContext& ctx, CharacterID characterId){
     Character* character = ctx.getCharacterByLightCone(*this);
       //デバック用 最終的に反映されるステータスを表示する
      printf("[NightOnTheMilkyWay]反映後[%s]: AtkBoost: %.3f\nBasicBoost: %.3f\nSkillBoost: %.3f\nUltBoost: %.3f\n", name.c_str(), character->status.AtkBoost,

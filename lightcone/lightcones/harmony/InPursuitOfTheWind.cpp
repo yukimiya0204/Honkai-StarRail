@@ -14,7 +14,7 @@ InPursuitOfTheWind::InPursuitOfTheWind(int rank)
 
 
 
-void InPursuitOfTheWind::onBattleStart(BattleContext& ctx)
+void InPursuitOfTheWind::onBattleStart(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};

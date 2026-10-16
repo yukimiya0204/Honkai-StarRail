@@ -7,7 +7,7 @@
 class Mediation : public LightCone {
 public:
     Mediation(int rank);
-    void onBattleStart(BattleContext& ctx) override;
+    void onBattleStart(BattleContext& ctx, CharacterID characterId) override;
 private:
 
     MediationTables mTable;

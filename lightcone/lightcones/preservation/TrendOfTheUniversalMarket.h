@@ -7,8 +7,8 @@
 class TrendOfTheUniversalMarket : public LightCone {
 public:
     TrendOfTheUniversalMarket(int rank);
-    void onEquip(BattleContext& ctx) override;
-    void onHit(BattleContext& ctx, Enemy* enemy) override;
+    void onEquip(BattleContext& ctx, CharacterID characterId) override;
+    void onHit(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
 private:
     DamageCalc mDamageCalc;
     TrendOfTheUniversalMarketTables mTable;

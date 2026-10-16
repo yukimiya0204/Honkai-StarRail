@@ -16,7 +16,7 @@ OnlySilenceRemains::OnlySilenceRemains(int rank)
 
 
 
-void OnlySilenceRemains::onEquip(BattleContext& ctx)
+void OnlySilenceRemains::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
@@ -74,13 +74,13 @@ void OnlySilenceRemains::checkCritRateBuff(BattleContext& ctx)
     
 }
 
-void OnlySilenceRemains::onTurnStart(BattleContext& ctx)
+void OnlySilenceRemains::onTurnStart(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     checkCritRateBuff(ctx);
 }
 
-void OnlySilenceRemains::onBattleStart(BattleContext& ctx)
+void OnlySilenceRemains::onBattleStart(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     checkCritRateBuff(ctx);

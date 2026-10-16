@@ -14,7 +14,7 @@ Chorus::Chorus(int rank)
 
 
 
-void Chorus::onBattleStart(BattleContext& ctx)
+void Chorus::onBattleStart(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
         BuffEntry buff;

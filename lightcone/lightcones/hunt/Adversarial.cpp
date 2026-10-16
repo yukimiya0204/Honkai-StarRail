@@ -15,7 +15,7 @@ Adversarial::Adversarial(int rank)
 
 
 
-void Adversarial::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
+void Adversarial::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     character->removeBuffByBuffId(BUFFID_ADVERSARIAL_SPD_UP);

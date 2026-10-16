@@ -6,8 +6,8 @@
 class SubscribeForMore : public LightCone {
 public:
     SubscribeForMore(int rank);
-    void onEquip(BattleContext& ctx) override;
-    void onTurnStart(BattleContext& ctx) override;
+    void onEquip(BattleContext& ctx, CharacterID characterId) override;
+    void onTurnStart(BattleContext& ctx, CharacterID characterId) override;
 private:
     
     SubscribeForMoreTables mTable;bool isActivated = false;

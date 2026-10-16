@@ -17,7 +17,7 @@ ItsShowtime::ItsShowtime(int rank)
 
 
 
-void ItsShowtime::onBattleStart(BattleContext& ctx )
+void ItsShowtime::onBattleStart(BattleContext& ctx , CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if(character->status.EffectHit >= threshold)
@@ -39,7 +39,7 @@ void ItsShowtime::onBattleStart(BattleContext& ctx )
     }
 }
 
-void ItsShowtime::onTurnStart(BattleContext& ctx)
+void ItsShowtime::onTurnStart(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if(character->status.EffectHit >= threshold)
@@ -70,7 +70,7 @@ void ItsShowtime::onTurnStart(BattleContext& ctx)
     }
 }
 
-void ItsShowtime::onDebuffApplied(BattleContext& ctx, Enemy* enemy)
+void ItsShowtime::onDebuffApplied(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if(character->isBuffActive(BUFFID_ITS_SHOWTIME_DMG_ALL_UP))

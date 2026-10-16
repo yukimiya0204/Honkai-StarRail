@@ -16,7 +16,7 @@ TheSeriousnessOfBreakfast::TheSeriousnessOfBreakfast(int rank)
 
 
 
-void TheSeriousnessOfBreakfast::onEquip(BattleContext& ctx)
+void TheSeriousnessOfBreakfast::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
@@ -34,7 +34,7 @@ void TheSeriousnessOfBreakfast::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void TheSeriousnessOfBreakfast::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
+void TheSeriousnessOfBreakfast::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if (mTable.getStackCount() >= 3) return;

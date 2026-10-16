@@ -17,7 +17,7 @@ PoisedToBloom::PoisedToBloom(int rank)
 
 
 
-void PoisedToBloom::onEquip(BattleContext& ctx)
+void PoisedToBloom::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
@@ -35,7 +35,7 @@ void PoisedToBloom::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void PoisedToBloom::onBattleStart(BattleContext& ctx)
+void PoisedToBloom::onBattleStart(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     std::vector<Character*>& party = ctx.getParty();

@@ -140,14 +140,14 @@ void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstBasicLightCone(ctx, targetEnemies, select);
+    lightCone->onFirstBasicLightCone(ctx, targetEnemies, select, id);
     //キャラの処理
     onFirstBasicCharacter(targetEnemies, ctx, select);
     
     //EPの追加
     gainEP(20.0f);
 
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
     if(!target.isTargetable())
     {
         //ログに追加
@@ -169,15 +169,15 @@ void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
         //ログに追加
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "basic_total" );
-        lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
+        lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);   
     }
-    lightCone->onLastInspectEnemyLightCone(ctx, &target);
+    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
     
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastBasicLightCone(ctx, targetEnemies, select);
+    lightCone->onLastBasicLightCone(ctx, targetEnemies, select, id);
     //キャラの処理
     onLastBasicCharacter(targetEnemies, ctx, select);
     //この先固定の処理
@@ -202,7 +202,7 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
     targetCharacters.push_back(&target);
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstSkillHealLightCone(ctx, targetCharacters, select);
+    lightCone->onFirstSkillHealLightCone(ctx, targetCharacters, select, id);
     //キャラの処理
     onFirstSkillHealCharacter(targetCharacters, ctx, select);
     //EPの追加
@@ -249,7 +249,7 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastSkillHealLightCone(ctx, targetCharacters, select);
+    lightCone->onLastSkillHealLightCone(ctx, targetCharacters, select, id);
     //キャラの処理
     onLastSkillHealCharacter(targetCharacters, ctx, select);
 }
@@ -268,7 +268,7 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
     }
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstUltimateHealLightCone(ctx, targetCharacters, select);
+    lightCone->onFirstUltimateHealLightCone(ctx, targetCharacters, select, id);
     //キャラの処理
     onFirstUltimateHealCharacter(targetCharacters, ctx, select);
 
@@ -302,7 +302,7 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
     }
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastUltimateHealLightCone(ctx, targetCharacters, select);
+    lightCone->onLastUltimateHealLightCone(ctx, targetCharacters, select, id);
     //キャラの処理
     onLastUltimateHealCharacter(targetCharacters, ctx, select);
 }

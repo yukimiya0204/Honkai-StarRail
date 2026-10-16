@@ -8,7 +8,7 @@ class DataBank : public LightCone {
 public:
     DataBank(int rank);
 
-    void onEquip(BattleContext& ctx) override;
+    void onEquip(BattleContext& ctx, CharacterID characterId) override;
 
 private:
 

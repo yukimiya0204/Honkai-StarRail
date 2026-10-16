@@ -25,7 +25,7 @@ float PerfectTiming::calcHealingBoost(BattleContext& ctx) const
     return healingBoost;
 } 
 
-void PerfectTiming::onEquip(BattleContext& ctx) 
+void PerfectTiming::onEquip(BattleContext& ctx, CharacterID characterId) 
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry effectResBuff;

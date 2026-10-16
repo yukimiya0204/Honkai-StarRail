@@ -6,9 +6,9 @@
 class FlamesAfar : public LightCone {
 public:
     FlamesAfar(int rank);
-    void onWarmerHit(BattleContext& ctx, Enemy* enemy) override;
-    void onEquip(BattleContext& ctx) override;
-    void onMyTurnStart(BattleContext& ctx) override;
+    void onWarmerHit(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
+    void onEquip(BattleContext& ctx, CharacterID characterId) override;
+    void onMyTurnStart(BattleContext& ctx, CharacterID characterId) override;
 private:
     
     FlamesAfarTables mTable;bool available;

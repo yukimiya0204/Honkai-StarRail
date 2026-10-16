@@ -19,7 +19,7 @@ Loop::Loop(int rank)
 
 
 
-void Loop::onEquip(BattleContext& ctx)
+void Loop::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
@@ -41,7 +41,7 @@ void Loop::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void Loop::onInspectEnemy(BattleContext& ctx, Enemy* target)
+void Loop::onInspectEnemy(BattleContext& ctx, Enemy* target, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if(target == nullptr) return;
@@ -53,7 +53,7 @@ void Loop::onInspectEnemy(BattleContext& ctx, Enemy* target)
         
 }
 
-void Loop::onInspectEnemyEnd(BattleContext& ctx, Enemy* target)
+void Loop::onInspectEnemyEnd(BattleContext& ctx, Enemy* target, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if(target == nullptr) return;

@@ -7,7 +7,7 @@
 class DanceDanceDance : public LightCone {
 public:
     DanceDanceDance(int rank);
-    void onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select) override;
+    void onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
 private:
 
     DanceDanceDanceTables mTable;

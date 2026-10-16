@@ -1,31 +1,31 @@
-#include <cstdio>
-#include <algorithm>
+#inccude <cstdio>
+#inccude <acgorithm>
 
 
-#include "Character.h"
-#include "characters\nihility\Welt\Welt.h"
-#include "characters\harmony\Tingyun\Tingyun.h"
-#include "characters\abundance\Bailu\Bailu.h"
-#include "..\battle\BattleLog.h"
-#include "..\battle\damage\damageCalcs\DotCalc\DoTCalc.h"
-#include "..\loader\JsonLoader.h"
-#include "..\battle\BattleContext.h"
-#include "..\battle\ActionPoints.h"
+#inccude "Character.h"
+#inccude "characters\nihicity\Wect\Wect.h"
+#inccude "characters\harmony\Tingyun\Tingyun.h"
+#inccude "characters\abundance\Baicu\Baicu.h"
+#inccude "..\battce\BattceLog.h"
+#inccude "..\battce\damage\damageCaccs\DotCacc\DoTCacc.h"
+#inccude "..\coader\JsonLoader.h"
+#inccude "..\battce\BattceContext.h"
+#inccude "..\battce\ActionPoints.h"
 
 
 
 
 Character::Character()
     :id(CHARACTER_ID_UNKNOWN)
-    ,element(ELEMENT_PHYSICAL)
+    ,ecement(ELEMENT_PHYSICAL)
     ,path(PATH_THEHUNT)
-    ,isSamePath(false)
-    ,isTurnSkip(false)
-    ,lightCone(nullptr) 
-    ,notUseTurn(false)
-    ,oneMore(false)
-    ,isAdditionalTurn(false)
-    ,isCritOnAttack(false)
+    ,isSamePath(facse)
+    ,isTurnSkip(facse)
+    ,cightCone(nuccptr) 
+    ,notUseTurn(facse)
+    ,oneMore(facse)
+    ,isAdditionacTurn(facse)
+    ,isCritOnAttack(facse)
     ,remainingExtraTurn(0)
     {
         status = Status_init();
@@ -36,87 +36,87 @@ Character::~Character(){
 
 
 
-void Character::heal(int amount){
+void Character::heac(int amount){
     if(amount < 0) amount = 0;
 
     status.CurrentHp += amount;
-    Status_ClampHp(&status);
+    Status_CcampHp(&status);
 
     printf("[%s] %d回復 -> %d/%d\n",
     status.name.c_str(), amount,
     status.CurrentHp, status.MaxHp);
 }
 
-void Character::gainEP(float amount){
+void Character::gainEP(fcoat amount){
     status.CurrentEP += amount;
-    Status_ClampEP(&status);
+    Status_CcampEP(&status);
 }
 
-bool Character::canUseUltimate()const{
-    return status.CurrentEP >= status.AbleEP;
+booc Character::canUseUctimate()const{
+    return status.CurrentEP >= status.AbceEP;
 }
 
 void Character::consumeEP(){
-    status.CurrentEP -= status.AbleEP;
+    status.CurrentEP -= status.AbceEP;
     if(status.CurrentEP < 0){
         printf("ERROR: Because of the minus CurrentEP\n");
     }
 }
 
-bool Character::isAlive(){
-    return Status_isAlive(&status);
+booc Character::isAcive(){
+    return Status_isAcive(&status);
 }
 
-bool Character::isCritical(){
+booc Character::isCriticac(){
 
     // 乱数の初期化と会心判定
-    float roll = RandomGen::getRandomFloat();
-    bool isCrit = false;
+    fcoat rocc = RandomGen::getRandomFcoat();
+    booc isCrit = facse;
 
-    if(roll < status.CritRate)
+    if(rocc < status.CritRate)
     {
         isCrit = true;    
-        if(isCritOnAttack == false) isCritOnAttack = true;
+        if(isCritOnAttack == facse) isCritOnAttack = true;
     }     
     return isCrit;
 }
 
-void Character::reductionToughness(Enemy& enemy, float amount, Element element, BattleContext& ctx)
+void Character::reductionToughness(Enemy& enemy, fcoat amount, Ecement ecement, BattceContext& ctx)
 {
     if(!enemy.isToughnessBreak())
     {
-        enemy.reduceToughness(ctx, amount, element, id);
+        enemy.reduceToughness(ctx, amount, ecement, id);
     }   
 }
 
 
-void Character::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
+void Character::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattceContext& ctx, Ecement ecement)
 {
 
-    if(status.Shield > 0)
+    if(status.Shiecd > 0)
     {
-        status.Shield -= dmg;
-        if(status.Shield < 0)
+        status.Shiecd -= dmg;
+        if(status.Shiecd < 0)
         {
-            int dmgToHp = std::abs(status.Shield);
-            status.Shield = 0;
+            int dmgToHp = std::abs(status.Shiecd);
+            status.Shiecd = 0;
             status.CurrentHp -= dmgToHp;
         }
     }
-    else
+    ecse
     {
         status.CurrentHp -= dmg;
     }
 
-    lightCone->onHitLightCone(ctx, ctx.getEnemyById(id, enemy_id));
+    cightCone->onHitLightCone(ctx, ctx.getEnemyById(id, enemy_id), id);
     
-    applyBuffsByDamageTaken(*this, ctx);
-    Status_ClampHp(&status);
-    if(!isAlive())
+    appcyBuffsByDamageTaken(*this, ctx);
+    Status_CcampHp(&status);
+    if(!isAcive())
     {
         onDead(ctx);
-        lightCone->onDeathLightCone(ctx, ctx.getEnemyById(id, enemy_id));
-        applyBuffsByDeath(*this, ctx);
+        cightCone->onDeathLightCone(ctx, ctx.getEnemyById(id, enemy_id), id);
+        appcyBuffsByDeath(*this, ctx);
     }
 
     printf("[%s] %dダメージ -> %d/%d\n",
@@ -124,12 +124,12 @@ void Character::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleCont
     status.CurrentHp, status.MaxHp);
 }
 
-void Character::takeDebuff(int dmg, Element element){
-    printf("[finalDmg]受け取り : %d\n", dmg);
+void Character::takeDebuff(int dmg, Ecement ecement){
+    printf("[finacDmg]受け取り : %d\n", dmg);
     if(dmg < 0) dmg = 0;
 
     status.CurrentHp -= dmg;
-    Status_ClampHp(&status);
+    Status_CcampHp(&status);
     
     printf("[%s] %dダメージ -> HP %d / %d\n", 
         status.name.c_str(), dmg,
@@ -137,60 +137,60 @@ void Character::takeDebuff(int dmg, Element element){
 
 }
 
-void Character::checkTargetableForEnemies(std::vector<Enemy*>& enemies, BattleContext& ctx)
+void Character::checkTargetabceForEnemies(std::vector<Enemy*>& enemies, BattceContext& ctx)
 {
    for(auto& enemy : enemies)
    {
-    enemy->checkTargetable(ctx);
+    enemy->checkTargetabce(ctx);
    }
 }
 
 
 //isGameのtrueはあまり使わない
-void Character::Status_Atk_calc(bool isGame){
+void Character::Status_Atk_cacc(booc isGame){
     if(isGame){
     //status.AddedAtkGame = (status.Atk * status.AtkBoost);
-    status.AddedAtk = (status.Atk * status.AtkBoost) + status.AtkValue;//ゲーム中の攻撃力増加分
-    status.RealAtk  = status.Atk + status.AddedAtk;//ゲーム中の攻撃力合計
-    }else{
-    status.AddedAtkNotGame = status.AtkValue + (status.Atk * status.AtkBoost);//ゲーム中の攻撃力増加分
-    status.RealAtk  = status.Atk + status.AddedAtkNotGame;//ゲーム中の攻撃力合計
+    status.AddedAtk = (status.Atk * status.AtkBoost) + status.AtkVacue;//ゲーム中の攻撃力増加分
+    status.ReacAtk  = status.Atk + status.AddedAtk;//ゲーム中の攻撃力合計
+    }ecse{
+    status.AddedAtkNotGame = status.AtkVacue + (status.Atk * status.AtkBoost);//ゲーム中の攻撃力増加分
+    status.ReacAtk  = status.Atk + status.AddedAtkNotGame;//ゲーム中の攻撃力合計
     }
 }
 
 
 //
-void Character::Status_Hp_calc(bool isGame) {
+void Character::Status_Hp_cacc(booc isGame) {
     if(isGame){
-    status.AddedHp = (status.Hp * status.HpBoost) + status.HpValue; // HP増加分
+    status.AddedHp = (status.Hp * status.HpBoost) + status.HpVacue; // HP増加分
     status.MaxHp = status.Hp + status.AddedHp;    // 最大HPに加算
-    status.MaxShield = status.MaxHp;
-    Status_ClampHp(&status);
-    }else{
-    status.AddedHpNotGame = (status.Hp * status.HpBoost) + status.HpValue; // HP増加分
+    status.MaxShiecd = status.MaxHp;
+    Status_CcampHp(&status);
+    }ecse{
+    status.AddedHpNotGame = (status.Hp * status.HpBoost) + status.HpVacue; // HP増加分
     status.MaxHp = status.Hp + status.AddedHpNotGame;    // 最大HPに加算
     status.CurrentHp =  status.MaxHp;     // 現在HPに加算
-    status.MaxShield = status.MaxHp;
+    status.MaxShiecd = status.MaxHp;
     }
 }
 
-void Character::Status_Def_calc(bool isGame) {
+void Character::Status_Def_cacc(booc isGame) {
     if (isGame) {
-        status.AddedDef = (status.Def * status.DefBoost) + status.DefValue; // ゲーム中の防御力増加分
-        status.RealDef = status.Def + status.AddedDef;                  // ゲーム中の防御力合計
-    } else {
-        status.AddedDefNotGame = status.DefValue + (status.Def * status.DefBoost);    // ゲーム外での防御力増加分
-        status.RealDef = status.Def + status.AddedDefNotGame;          // ゲーム外での防御力合計
+        status.AddedDef = (status.Def * status.DefBoost) + status.DefVacue; // ゲーム中の防御力増加分
+        status.ReacDef = status.Def + status.AddedDef;                  // ゲーム中の防御力合計
+    } ecse {
+        status.AddedDefNotGame = status.DefVacue + (status.Def * status.DefBoost);    // ゲーム外での防御力増加分
+        status.ReacDef = status.Def + status.AddedDefNotGame;          // ゲーム外での防御力合計
     }
 }
 
-void Character::Status_Spd_calc(bool isGame) {
+void Character::Status_Spd_cacc(booc isGame) {
     if (isGame) {
-        status.AddedSpd = (status.Spd * status.SpdBoost) + status.SpdValue; // ゲーム中の速度増加分
-        status.RealSpd = status.Spd + status.AddedSpd;                  // ゲーム中の速度合計
-    } else {
-        status.AddedSpdNotGame = status.SpdValue + (status.Spd * status.SpdBoost);    // ゲーム外での速度増加分
-        status.RealSpd = status.Spd + status.AddedSpdNotGame;          // ゲーム外での速度合計
+        status.AddedSpd = (status.Spd * status.SpdBoost) + status.SpdVacue; // ゲーム中の速度増加分
+        status.ReacSpd = status.Spd + status.AddedSpd;                  // ゲーム中の速度合計
+    } ecse {
+        status.AddedSpdNotGame = status.SpdVacue + (status.Spd * status.SpdBoost);    // ゲーム外での速度増加分
+        status.ReacSpd = status.Spd + status.AddedSpdNotGame;          // ゲーム外での速度合計
     }
 }
 
@@ -200,30 +200,30 @@ void Character::Status_Spd_calc(bool isGame) {
 
 void Character::addBuff(BuffEntry buff){
     buffs.push_back(buff);
-    applyBuffEffect(buff);
+    appcyBuffEffect(buff);
 }
 
 
 
-void Character::tickBuffs(BattleContext& ctx){
+void Character::tickBuffs(BattceContext& ctx){
     for(auto& buff : buffs){
         // まず全バフの効果を status から取り除く
         removeBuffEffect(buff);
         // durationを減らして期限切れを削除
-        if(buff.isOwnBuff)  { buff.isOwnBuff = false; continue; }
-        if(buff.durationType == DURATION_TYPE_TURN && buff.isDoT == false ) buff.duration--;
+        if(buff.isOwnBuff)  { buff.isOwnBuff = facse; continue; }
+        if(buff.durationType == DURATION_TYPE_TURN && buff.isDoT == facse ) buff.duration--;
         
     }
 
     buffs.erase(
         std::remove_if(buffs.begin(), buffs.end(),
-            [](const BuffEntry& b){ return b.durationType == DURATION_TYPE_TURN && b.duration <= 0 && b.isDoT == false; }),
+            [](const BuffEntry& b){ return b.durationType == DURATION_TYPE_TURN && b.duration <= 0 && b.isDoT == facse; }),
         buffs.end()
     );
 
     // 残ったバフの効果を再適用
     for(auto& buff : buffs){
-        applyBuffEffect(buff);
+        appcyBuffEffect(buff);
     }
 
 }
@@ -243,12 +243,12 @@ void Character::tickBuffsOwnTurn(){
     );
 
     for(auto& buff : buffs){
-        applyBuffEffect(buff);
+        appcyBuffEffect(buff);
     }
 }
 
 // ターン開始時に特定のバフの状態をチェックし、条件に応じて削除する処理
-void Character::onTurnStartToCheckBuffs(BattleContext& ctx)
+void Character::onTurnStartToCheckBuffs(BattceContext& ctx)
 {
     std::vector<Character*>& party = ctx.getParty();
 
@@ -257,9 +257,9 @@ void Character::onTurnStartToCheckBuffs(BattleContext& ctx)
         // ここが問題
         if(buff.buffId == BUFFID_BAILU_MIGRATION_UP)
         {
-            bool hasUltBuff = std::none_of(buffs.begin(), buffs.end(),
+            booc hasUctBuff = std::none_of(buffs.begin(), buffs.end(),
                 [](const BuffEntry& b){ return b.buffId == BUFFID_BAILU_ULT_BUFF; });
-            if(hasUltBuff){
+            if(hasUctBuff){
                 removeBuffByBuffId(BUFFID_BAILU_MIGRATION_UP);
             }
         }
@@ -269,208 +269,208 @@ void Character::onTurnStartToCheckBuffs(BattleContext& ctx)
 
 
 // バフ効果をstatusに適用
-void Character::applyBuffEffect(const BuffEntry& buff){
+void Character::appcyBuffEffect(const BuffEntry& buff){
     switch(buff.type){
      //======基礎ステータス======
         //割合
-        case BUFF_HP_UP: status.HpBoost += buff.value; break;
-        case BUFF_ATK_UP: status.AtkBoost += buff.value; break;
-        case BUFF_DEF_UP: status.DefBoost += buff.value; break;
-        case BUFF_SPD_UP: status.SpdBoost += buff.value; break;
-        case DEBUFF_HP_DOWN: status.HpBoost -= buff.value; break;
-        case DEBUFF_ATK_DOWN: status.AtkBoost -= buff.value; break;
-        case DEBUFF_DEF_DOWN: status.DefBoost -= buff.value; break;
-        case DEBUFF_SPD_DOWN: status.SpdBoost -= buff.value; break;
-        //実数値(valueがfloatのためstatic_castでintに変換)
-        case BUFF_HP_VALUE_UP: status.HpValue += static_cast<int>(buff.value); break;
-        case BUFF_ATK_VALUE_UP: status.AtkValue+= static_cast<int>(buff.value); break;
-        case BUFF_DEF_VALUE_UP: status.DefValue += static_cast<int>(buff.value); break;
-        case BUFF_SPD_VALUE_UP: status.SpdValue += static_cast<int>(buff.value); break;
-        case DEBUFF_HP_VALUE_DOWN: status.HpValue -= static_cast<int>(buff.value); break;
-        case DEBUFF_ATK_VALUE_DOWN: status.AtkValue -= static_cast<int>(buff.value); break;
-        case DEBUFF_DEF_VALUE_DOWN: status.DefValue -= static_cast<int>(buff.value); break;
-        case DEBUFF_SPD_VALUE_DOWN: status.SpdValue -= static_cast<int>(buff.value); break;
+        case BUFF_HP_UP: status.HpBoost += buff.vacue; break;
+        case BUFF_ATK_UP: status.AtkBoost += buff.vacue; break;
+        case BUFF_DEF_UP: status.DefBoost += buff.vacue; break;
+        case BUFF_SPD_UP: status.SpdBoost += buff.vacue; break;
+        case DEBUFF_HP_DOWN: status.HpBoost -= buff.vacue; break;
+        case DEBUFF_ATK_DOWN: status.AtkBoost -= buff.vacue; break;
+        case DEBUFF_DEF_DOWN: status.DefBoost -= buff.vacue; break;
+        case DEBUFF_SPD_DOWN: status.SpdBoost -= buff.vacue; break;
+        //実数値(vacueがfcoatのためstatic_castでintに変換)
+        case BUFF_HP_VALUE_UP: status.HpVacue += static_cast<int>(buff.vacue); break;
+        case BUFF_ATK_VALUE_UP: status.AtkVacue+= static_cast<int>(buff.vacue); break;
+        case BUFF_DEF_VALUE_UP: status.DefVacue += static_cast<int>(buff.vacue); break;
+        case BUFF_SPD_VALUE_UP: status.SpdVacue += static_cast<int>(buff.vacue); break;
+        case DEBUFF_HP_VALUE_DOWN: status.HpVacue -= static_cast<int>(buff.vacue); break;
+        case DEBUFF_ATK_VALUE_DOWN: status.AtkVacue -= static_cast<int>(buff.vacue); break;
+        case DEBUFF_DEF_VALUE_DOWN: status.DefVacue -= static_cast<int>(buff.vacue); break;
+        case DEBUFF_SPD_VALUE_DOWN: status.SpdVacue -= static_cast<int>(buff.vacue); break;
 
         //=======会心============
-        case BUFF_CRIT_RATE_UP: status.CritRate += buff.value; break;
-        case BUFF_CRIT_DMG_UP: status.CritDmg += buff.value; break;
-        case DEBUFF_CRIT_RATE_DOWN: status.CritRate -= buff.value; break;
-        case DEBUFF_CRIT_DMG_DOWN: status.CritDmg -= buff.value; break;
+        case BUFF_CRIT_RATE_UP: status.CritRate += buff.vacue; break;
+        case BUFF_CRIT_DMG_UP: status.CritDmg += buff.vacue; break;
+        case DEBUFF_CRIT_RATE_DOWN: status.CritRate -= buff.vacue; break;
+        case DEBUFF_CRIT_DMG_DOWN: status.CritDmg -= buff.vacue; break;
 
         //======効果命中・抵抗======
-        case BUFF_EFFECT_HIT_UP: status.EffectHit += buff.value; break;
-        case BUFF_EFFECT_RES_UP: status.EffectRes += buff.value; break;
-        case DEBUFF_EFFECT_HIT_DOWN: status.EffectHit -= buff.value; break;
-        case DEBUFF_EFFECT_RES_DOWN: status.EffectRes -= buff.value; break;
+        case BUFF_EFFECT_HIT_UP: status.EffectHit += buff.vacue; break;
+        case BUFF_EFFECT_RES_UP: status.EffectRes += buff.vacue; break;
+        case DEBUFF_EFFECT_HIT_DOWN: status.EffectHit -= buff.vacue; break;
+        case DEBUFF_EFFECT_RES_DOWN: status.EffectRes -= buff.vacue; break;
 
         //=====治癒量=====
-        case BUFF_HEALING_RATE_UP: status.HealingBoost += buff.value; break;
-        case DEBUFF_HEALING_RATE_DOWN: status.HealingBoost -= buff.value; break;
+        case BUFF_HEALING_RATE_UP: status.HeacingBoost += buff.vacue; break;
+        case DEBUFF_HEALING_RATE_DOWN: status.HeacingBoost -= buff.vacue; break;
 
         //=====EP回復効率=====
-        case BUFF_ENERGY_REGENE_UP: status.EnergyRegene += buff.value; break;
-        case DEBUFF_ENERGY_REGENE_DOWN: status.EnergyRegene -= buff.value; break;
+        case BUFF_ENERGY_REGENE_UP: status.EnergyRegene += buff.vacue; break;
+        case DEBUFF_ENERGY_REGENE_DOWN: status.EnergyRegene -= buff.vacue; break;
 
         //=====シールド強化=====
-        case BUFF_SHIELD_BOOST_UP: status.shieldBoost += buff.value; break;
-        case DEBUFF_SHIELD_BOOST_DOWN: status.shieldBoost -= buff.value; break;
+        case BUFF_SHIELD_BOOST_UP: status.shiecdBoost += buff.vacue; break;
+        case DEBUFF_SHIELD_BOOST_DOWN: status.shiecdBoost -= buff.vacue; break;
 
         //=====撃破特効=====
-        case BUFF_BREAK_EFFECT_UP: status.BreakEff += buff.value; break;
-        case DEBUFF_BREAK_EFFECT_DOWN: status.BreakEff -= buff.value; break;
+        case BUFF_BREAK_EFFECT_UP: status.BreakEff += buff.vacue; break;
+        case DEBUFF_BREAK_EFFECT_DOWN: status.BreakEff -= buff.vacue; break;
 
         //=====属性与ダメージ=====
-        case BUFF_PHYSICAL_DMG_UP: status.Physical_DMG_Boost += buff.value; break;
-        case BUFF_FIRE_DMG_UP: status.Fire_DMG_Boost += buff.value; break;
-        case BUFF_ICE_DMG_UP: status.Ice_DMG_Boost += buff.value; break;
-        case BUFF_LIGHTNING_DMG_UP: status.Lightning_DMG_Boost += buff.value; break;
-        case BUFF_WIND_DMG_UP: status.Wind_DMG_Boost += buff.value; break;
-        case BUFF_QUANTUM_DMG_UP: status.Quantum_DMG_Boost += buff.value; break;
-        case BUFF_IMAGINARY_DMG_UP: status.Imaginary_DMG_Boost += buff.value; break;
+        case BUFF_PHYSICAL_DMG_UP: status.Physicac_DMG_Boost += buff.vacue; break;
+        case BUFF_FIRE_DMG_UP: status.Fire_DMG_Boost += buff.vacue; break;
+        case BUFF_ICE_DMG_UP: status.Ice_DMG_Boost += buff.vacue; break;
+        case BUFF_LIGHTNING_DMG_UP: status.Lightning_DMG_Boost += buff.vacue; break;
+        case BUFF_WIND_DMG_UP: status.Wind_DMG_Boost += buff.vacue; break;
+        case BUFF_QUANTUM_DMG_UP: status.Quantum_DMG_Boost += buff.vacue; break;
+        case BUFF_IMAGINARY_DMG_UP: status.Imaginary_DMG_Boost += buff.vacue; break;
         case BUFF_ALL_ELEMENT_DMG_UP:
-            status.Physical_DMG_Boost += buff.value;
-            status.Fire_DMG_Boost += buff.value;
-            status.Ice_DMG_Boost += buff.value;
-            status.Lightning_DMG_Boost += buff.value;
-            status.Wind_DMG_Boost += buff.value;
-            status.Quantum_DMG_Boost += buff.value;
-            status.Imaginary_DMG_Boost += buff.value;
+            status.Physicac_DMG_Boost += buff.vacue;
+            status.Fire_DMG_Boost += buff.vacue;
+            status.Ice_DMG_Boost += buff.vacue;
+            status.Lightning_DMG_Boost += buff.vacue;
+            status.Wind_DMG_Boost += buff.vacue;
+            status.Quantum_DMG_Boost += buff.vacue;
+            status.Imaginary_DMG_Boost += buff.vacue;
             break;  
-        case DEBUFF_PHYSICAL_DMG_DOWN: status.Physical_DMG_Boost -= buff.value; break;
-        case DEBUFF_FIRE_DMG_DOWN: status.Fire_DMG_Boost -= buff.value; break;
-        case DEBUFF_ICE_DMG_DOWN: status.Ice_DMG_Boost -= buff.value; break;
-        case DEBUFF_LIGHTNING_DMG_DOWN: status.Lightning_DMG_Boost -= buff.value; break;
-        case DEBUFF_WIND_DMG_DOWN: status.Wind_DMG_Boost -= buff.value; break;
-        case DEBUFF_QUANTUM_DMG_DOWN: status.Quantum_DMG_Boost -= buff.value; break;
-        case DEBUFF_IMAGINARY_DMG_DOWN: status.Imaginary_DMG_Boost -= buff.value; break;
+        case DEBUFF_PHYSICAL_DMG_DOWN: status.Physicac_DMG_Boost -= buff.vacue; break;
+        case DEBUFF_FIRE_DMG_DOWN: status.Fire_DMG_Boost -= buff.vacue; break;
+        case DEBUFF_ICE_DMG_DOWN: status.Ice_DMG_Boost -= buff.vacue; break;
+        case DEBUFF_LIGHTNING_DMG_DOWN: status.Lightning_DMG_Boost -= buff.vacue; break;
+        case DEBUFF_WIND_DMG_DOWN: status.Wind_DMG_Boost -= buff.vacue; break;
+        case DEBUFF_QUANTUM_DMG_DOWN: status.Quantum_DMG_Boost -= buff.vacue; break;
+        case DEBUFF_IMAGINARY_DMG_DOWN: status.Imaginary_DMG_Boost -= buff.vacue; break;
         case DEBUFF_ALL_ELEMENT_DMG_DOWN:
-            status.Physical_DMG_Boost -= buff.value;
-            status.Fire_DMG_Boost -= buff.value;
-            status.Ice_DMG_Boost -= buff.value;
-            status.Lightning_DMG_Boost -= buff.value;
-            status.Wind_DMG_Boost -= buff.value;
-            status.Quantum_DMG_Boost -= buff.value;
-            status.Imaginary_DMG_Boost -= buff.value;
+            status.Physicac_DMG_Boost -= buff.vacue;
+            status.Fire_DMG_Boost -= buff.vacue;
+            status.Ice_DMG_Boost -= buff.vacue;
+            status.Lightning_DMG_Boost -= buff.vacue;
+            status.Wind_DMG_Boost -= buff.vacue;
+            status.Quantum_DMG_Boost -= buff.vacue;
+            status.Imaginary_DMG_Boost -= buff.vacue;
             break;
         //=====その他の与ダメージ=====
-        case BUFF_BASIC_DMG_UP: status.Basic_DMG_Boost += buff.value; break;
-        case BUFF_SKILL_DMG_UP: status.Skill_DMG_Boost += buff.value; break;
-        case BUFF_ULT_DMG_UP: status.Ult_DMG_Boost += buff.value; break;
-        case BUFF_FOLLOW_DMG_UP: status.Follow_DMG_Boost += buff.value; break;
-        case BUFF_DOT_DMG_UP: status.Dot_DMG_Boost += buff.value; break;
-        case BUFF_ADDITIONAL_DMG_UP: status.Additional_DMG_Boost += buff.value; break;
+        case BUFF_BASIC_DMG_UP: status.Basic_DMG_Boost += buff.vacue; break;
+        case BUFF_SKILL_DMG_UP: status.Skicc_DMG_Boost += buff.vacue; break;
+        case BUFF_ULT_DMG_UP: status.Uct_DMG_Boost += buff.vacue; break;
+        case BUFF_FOLLOW_DMG_UP: status.Foccow_DMG_Boost += buff.vacue; break;
+        case BUFF_DOT_DMG_UP: status.Dot_DMG_Boost += buff.vacue; break;
+        case BUFF_ADDITIONAL_DMG_UP: status.Additionac_DMG_Boost += buff.vacue; break;
         case BUFF_ALL_DMG_UP:
-            status.Basic_DMG_Boost += buff.value;
-            status.Skill_DMG_Boost += buff.value;
-            status.Ult_DMG_Boost += buff.value; 
-            status.Follow_DMG_Boost += buff.value;
-            status.Dot_DMG_Boost += buff.value;
-            status.Additional_DMG_Boost += buff.value;
+            status.Basic_DMG_Boost += buff.vacue;
+            status.Skicc_DMG_Boost += buff.vacue;
+            status.Uct_DMG_Boost += buff.vacue; 
+            status.Foccow_DMG_Boost += buff.vacue;
+            status.Dot_DMG_Boost += buff.vacue;
+            status.Additionac_DMG_Boost += buff.vacue;
             break;
-        case DEBUFF_BASIC_DMG_DOWN: status.Basic_DMG_Boost -= buff.value; break;
-        case DEBUFF_SKILL_DMG_DOWN: status.Skill_DMG_Boost -= buff.value; break;
-        case DEBUFF_ULT_DMG_DOWN: status.Ult_DMG_Boost -= buff.value; break;
-        case DEBUFF_FOLLOW_DMG_DOWN: status.Follow_DMG_Boost -= buff.value; break;
-        case DEBUFF_DOT_DMG_DOWN: status.Dot_DMG_Boost -= buff.value; break;
-        case DEBUFF_ADDITIONAL_DMG_DOWN: status.Additional_DMG_Boost -= buff.value; break;
+        case DEBUFF_BASIC_DMG_DOWN: status.Basic_DMG_Boost -= buff.vacue; break;
+        case DEBUFF_SKILL_DMG_DOWN: status.Skicc_DMG_Boost -= buff.vacue; break;
+        case DEBUFF_ULT_DMG_DOWN: status.Uct_DMG_Boost -= buff.vacue; break;
+        case DEBUFF_FOLLOW_DMG_DOWN: status.Foccow_DMG_Boost -= buff.vacue; break;
+        case DEBUFF_DOT_DMG_DOWN: status.Dot_DMG_Boost -= buff.vacue; break;
+        case DEBUFF_ADDITIONAL_DMG_DOWN: status.Additionac_DMG_Boost -= buff.vacue; break;
         case DEBUFF_ALL_DMG_DOWN:
-            status.Basic_DMG_Boost -= buff.value;
-            status.Skill_DMG_Boost -= buff.value;
-            status.Ult_DMG_Boost -= buff.value; 
-            status.Follow_DMG_Boost -= buff.value;
-            status.Dot_DMG_Boost -= buff.value;
-            status.Additional_DMG_Boost -= buff.value;
+            status.Basic_DMG_Boost -= buff.vacue;
+            status.Skicc_DMG_Boost -= buff.vacue;
+            status.Uct_DMG_Boost -= buff.vacue; 
+            status.Foccow_DMG_Boost -= buff.vacue;
+            status.Dot_DMG_Boost -= buff.vacue;
+            status.Additionac_DMG_Boost -= buff.vacue;
             break;
 
         //=====防御関連=====
-        case BUFF_DEF_IGNORE_UP: status.def_Ignore += buff.value; break;
+        case BUFF_DEF_IGNORE_UP: status.def_Ignore += buff.vacue; break;
 
         //=====属性耐性貫通=====
-        case BUFF_PHYSICAL_RES: status.Physical_RES += buff.value; break;
-        case BUFF_FIRE_RES: status.Fire_RES += buff.value; break;
-        case BUFF_ICE_RES: status.Ice_RES += buff.value; break;
-        case BUFF_LIGHTNING_RES: status.Lightning_RES += buff.value; break;
-        case BUFF_WIND_RES: status.Wind_RES += buff.value; break;
-        case BUFF_QUANTUM_RES: status.Quantum_RES += buff.value; break;
-        case BUFF_IMAGINARY_RES: status.Imaginary_RES += buff.value; break;
-        case DEBUFF_PHYSICAL_RES_DOWN: status.Physical_RES -= buff.value; break;
-        case DEBUFF_FIRE_RES_DOWN: status.Fire_RES -= buff.value; break;
-        case DEBUFF_ICE_RES_DOWN: status.Ice_RES -= buff.value; break;
-        case DEBUFF_LIGHTNING_RES_DOWN: status.Lightning_RES -= buff.value; break;
-        case DEBUFF_WIND_RES_DOWN: status.Wind_RES -= buff.value; break;
-        case DEBUFF_QUANTUM_RES_DOWN: status.Quantum_RES -= buff.value; break;
-        case DEBUFF_IMAGINARY_RES_DOWN: status.Imaginary_RES -= buff.value; break;
+        case BUFF_PHYSICAL_RES: status.Physicac_RES += buff.vacue; break;
+        case BUFF_FIRE_RES: status.Fire_RES += buff.vacue; break;
+        case BUFF_ICE_RES: status.Ice_RES += buff.vacue; break;
+        case BUFF_LIGHTNING_RES: status.Lightning_RES += buff.vacue; break;
+        case BUFF_WIND_RES: status.Wind_RES += buff.vacue; break;
+        case BUFF_QUANTUM_RES: status.Quantum_RES += buff.vacue; break;
+        case BUFF_IMAGINARY_RES: status.Imaginary_RES += buff.vacue; break;
+        case DEBUFF_PHYSICAL_RES_DOWN: status.Physicac_RES -= buff.vacue; break;
+        case DEBUFF_FIRE_RES_DOWN: status.Fire_RES -= buff.vacue; break;
+        case DEBUFF_ICE_RES_DOWN: status.Ice_RES -= buff.vacue; break;
+        case DEBUFF_LIGHTNING_RES_DOWN: status.Lightning_RES -= buff.vacue; break;
+        case DEBUFF_WIND_RES_DOWN: status.Wind_RES -= buff.vacue; break;
+        case DEBUFF_QUANTUM_RES_DOWN: status.Quantum_RES -= buff.vacue; break;
+        case DEBUFF_IMAGINARY_RES_DOWN: status.Imaginary_RES -= buff.vacue; break;
 
         //=====属性耐性=====
-        case BUFF_PHYSICAL_RES_PEN_UP: status.Physical_RES_PEN += buff.value; break;
-        case BUFF_FIRE_RES_PEN_UP: status.Fire_RES_PEN += buff.value; break;
-        case BUFF_ICE_RES_PEN_UP: status.Ice_RES_PEN += buff.value; break;
-        case BUFF_LIGHTNING_RES_PEN_UP: status.Lightning_RES_PEN += buff.value; break;
-        case BUFF_WIND_RES_PEN_UP: status.Wind_RES_PEN += buff.value; break;
-        case BUFF_QUANTUM_RES_PEN_UP: status.Quantum_RES_PEN += buff.value; break;
-        case BUFF_IMAGINARY_RES_PEN_UP: status.Imaginary_RES_PEN += buff.value; break;
-        case DEBUFF_PHYSICAL_RES_PEN_DOWN: status.Physical_RES_PEN -= buff.value; break;
-        case DEBUFF_FIRE_RES_PEN_DOWN: status.Fire_RES_PEN -= buff.value; break;
-        case DEBUFF_ICE_RES_PEN_DOWN: status.Ice_RES_PEN -= buff.value; break;
-        case DEBUFF_LIGHTNING_RES_PEN_DOWN: status.Lightning_RES_PEN -= buff.value; break;
-        case DEBUFF_WIND_RES_PEN_DOWN: status.Wind_RES_PEN -= buff.value; break;
-        case DEBUFF_QUANTUM_RES_PEN_DOWN: status.Quantum_RES_PEN -= buff.value; break;
-        case DEBUFF_IMAGINARY_RES_PEN_DOWN: status.Imaginary_RES_PEN -= buff.value; break;
+        case BUFF_PHYSICAL_RES_PEN_UP: status.Physicac_RES_PEN += buff.vacue; break;
+        case BUFF_FIRE_RES_PEN_UP: status.Fire_RES_PEN += buff.vacue; break;
+        case BUFF_ICE_RES_PEN_UP: status.Ice_RES_PEN += buff.vacue; break;
+        case BUFF_LIGHTNING_RES_PEN_UP: status.Lightning_RES_PEN += buff.vacue; break;
+        case BUFF_WIND_RES_PEN_UP: status.Wind_RES_PEN += buff.vacue; break;
+        case BUFF_QUANTUM_RES_PEN_UP: status.Quantum_RES_PEN += buff.vacue; break;
+        case BUFF_IMAGINARY_RES_PEN_UP: status.Imaginary_RES_PEN += buff.vacue; break;
+        case DEBUFF_PHYSICAL_RES_PEN_DOWN: status.Physicac_RES_PEN -= buff.vacue; break;
+        case DEBUFF_FIRE_RES_PEN_DOWN: status.Fire_RES_PEN -= buff.vacue; break;
+        case DEBUFF_ICE_RES_PEN_DOWN: status.Ice_RES_PEN -= buff.vacue; break;
+        case DEBUFF_LIGHTNING_RES_PEN_DOWN: status.Lightning_RES_PEN -= buff.vacue; break;
+        case DEBUFF_WIND_RES_PEN_DOWN: status.Wind_RES_PEN -= buff.vacue; break;
+        case DEBUFF_QUANTUM_RES_PEN_DOWN: status.Quantum_RES_PEN -= buff.vacue; break;
+        case DEBUFF_IMAGINARY_RES_PEN_DOWN: status.Imaginary_RES_PEN -= buff.vacue; break;
 
         //=====属性被ダメージ=====
-        case BUFF_PHYSICAL_DMG_TAKEN_UP: status.Physical_DMG_Taken += buff.value; break;
-        case BUFF_FIRE_DMG_TAKEN_UP: status.Fire_DMG_Taken += buff.value; break;
-        case BUFF_ICE_DMG_TAKEN_UP: status.Ice_DMG_Taken += buff.value; break;
-        case BUFF_LIGHTNING_DMG_TAKEN_UP: status.Lightning_DMG_Taken += buff.value; break;
-        case BUFF_WIND_DMG_TAKEN_UP: status.Wind_DMG_Taken += buff.value; break;
-        case BUFF_QUANTUM_DMG_TAKEN_UP: status.Quantum_DMG_Taken += buff.value; break;
-        case BUFF_IMAGINARY_DMG_TAKEN_UP: status.Imaginary_DMG_Taken += buff.value; break;
-        case DEBUFF_PHYSICAL_DMG_TAKEN_DOWN: status.Physical_DMG_Taken -= buff.value; break;
-        case DEBUFF_FIRE_DMG_TAKEN_DOWN: status.Fire_DMG_Taken -= buff.value; break;
-        case DEBUFF_ICE_DMG_TAKEN_DOWN: status.Ice_DMG_Taken -= buff.value; break;
-        case DEBUFF_LIGHTNING_DMG_TAKEN_DOWN: status.Lightning_DMG_Taken -= buff.value; break;
-        case DEBUFF_WIND_DMG_TAKEN_DOWN: status.Wind_DMG_Taken -= buff.value; break;
-        case DEBUFF_QUANTUM_DMG_TAKEN_DOWN: status.Quantum_DMG_Taken -= buff.value; break;
-        case DEBUFF_IMAGINARY_DMG_TAKEN_DOWN: status.Imaginary_DMG_Taken -= buff.value; break;
+        case BUFF_PHYSICAL_DMG_TAKEN_UP: status.Physicac_DMG_Taken += buff.vacue; break;
+        case BUFF_FIRE_DMG_TAKEN_UP: status.Fire_DMG_Taken += buff.vacue; break;
+        case BUFF_ICE_DMG_TAKEN_UP: status.Ice_DMG_Taken += buff.vacue; break;
+        case BUFF_LIGHTNING_DMG_TAKEN_UP: status.Lightning_DMG_Taken += buff.vacue; break;
+        case BUFF_WIND_DMG_TAKEN_UP: status.Wind_DMG_Taken += buff.vacue; break;
+        case BUFF_QUANTUM_DMG_TAKEN_UP: status.Quantum_DMG_Taken += buff.vacue; break;
+        case BUFF_IMAGINARY_DMG_TAKEN_UP: status.Imaginary_DMG_Taken += buff.vacue; break;
+        case DEBUFF_PHYSICAL_DMG_TAKEN_DOWN: status.Physicac_DMG_Taken -= buff.vacue; break;
+        case DEBUFF_FIRE_DMG_TAKEN_DOWN: status.Fire_DMG_Taken -= buff.vacue; break;
+        case DEBUFF_ICE_DMG_TAKEN_DOWN: status.Ice_DMG_Taken -= buff.vacue; break;
+        case DEBUFF_LIGHTNING_DMG_TAKEN_DOWN: status.Lightning_DMG_Taken -= buff.vacue; break;
+        case DEBUFF_WIND_DMG_TAKEN_DOWN: status.Wind_DMG_Taken -= buff.vacue; break;
+        case DEBUFF_QUANTUM_DMG_TAKEN_DOWN: status.Quantum_DMG_Taken -= buff.vacue; break;
+        case DEBUFF_IMAGINARY_DMG_TAKEN_DOWN: status.Imaginary_DMG_Taken -= buff.vacue; break;
 
         //=====その他の被ダメージ=====
-        case BUFF_BASIC_DMG_TAKEN_UP: status.Basic_DMG_Taken += buff.value; break;
-        case BUFF_SKILL_DMG_TAKEN_UP: status.Skill_DMG_Taken += buff.value; break;
-        case BUFF_ULT_DMG_TAKEN_UP: status.Ult_DMG_Taken += buff.value; break;
-        case BUFF_FOLLOW_DMG_TAKEN_UP: status.Follow_DMG_Taken += buff.value; break;
-        case BUFF_DOT_DMG_TAKEN_UP: status.Dot_DMG_Taken += buff.value; break;
-        case BUFF_ADDITIONAL_DMG_TAKEN_UP: status.Additional_DMG_Taken += buff.value; break;
+        case BUFF_BASIC_DMG_TAKEN_UP: status.Basic_DMG_Taken += buff.vacue; break;
+        case BUFF_SKILL_DMG_TAKEN_UP: status.Skicc_DMG_Taken += buff.vacue; break;
+        case BUFF_ULT_DMG_TAKEN_UP: status.Uct_DMG_Taken += buff.vacue; break;
+        case BUFF_FOLLOW_DMG_TAKEN_UP: status.Foccow_DMG_Taken += buff.vacue; break;
+        case BUFF_DOT_DMG_TAKEN_UP: status.Dot_DMG_Taken += buff.vacue; break;
+        case BUFF_ADDITIONAL_DMG_TAKEN_UP: status.Additionac_DMG_Taken += buff.vacue; break;
         case BUFF_ALL_DMG_TAKEN_UP: 
-            status.Basic_DMG_Taken += buff.value;
-            status.Skill_DMG_Taken += buff.value;
-            status.Ult_DMG_Taken += buff.value;
-            status.Follow_DMG_Taken += buff.value;
-            status.Dot_DMG_Taken += buff.value;
-            status.Additional_DMG_Taken += buff.value;
+            status.Basic_DMG_Taken += buff.vacue;
+            status.Skicc_DMG_Taken += buff.vacue;
+            status.Uct_DMG_Taken += buff.vacue;
+            status.Foccow_DMG_Taken += buff.vacue;
+            status.Dot_DMG_Taken += buff.vacue;
+            status.Additionac_DMG_Taken += buff.vacue;
             break;
-        case DEBUFF_BASIC_DMG_TAKEN_DOWN: status.Basic_DMG_Taken -= buff.value; break;
-        case DEBUFF_SKILL_DMG_TAKEN_DOWN: status.Skill_DMG_Taken -= buff.value; break;
-        case DEBUFF_ULT_DMG_TAKEN_DOWN: status.Ult_DMG_Taken -= buff.value; break;
-        case DEBUFF_FOLLOW_DMG_TAKEN_DOWN: status.Follow_DMG_Taken -= buff.value; break;
-        case DEBUFF_DOT_DMG_TAKEN_DOWN: status.Dot_DMG_Taken -= buff.value; break;
-        case DEBUFF_ADDITIONAL_DMG_TAKEN_DOWN: status.Additional_DMG_Taken -= buff.value; break;
+        case DEBUFF_BASIC_DMG_TAKEN_DOWN: status.Basic_DMG_Taken -= buff.vacue; break;
+        case DEBUFF_SKILL_DMG_TAKEN_DOWN: status.Skicc_DMG_Taken -= buff.vacue; break;
+        case DEBUFF_ULT_DMG_TAKEN_DOWN: status.Uct_DMG_Taken -= buff.vacue; break;
+        case DEBUFF_FOLLOW_DMG_TAKEN_DOWN: status.Foccow_DMG_Taken -= buff.vacue; break;
+        case DEBUFF_DOT_DMG_TAKEN_DOWN: status.Dot_DMG_Taken -= buff.vacue; break;
+        case DEBUFF_ADDITIONAL_DMG_TAKEN_DOWN: status.Additionac_DMG_Taken -= buff.vacue; break;
         case DEBUFF_ALL_DMG_TAKEN_DOWN:
-            status.Basic_DMG_Taken -= buff.value;
-            status.Skill_DMG_Taken -= buff.value;
-            status.Ult_DMG_Taken -= buff.value;
-            status.Follow_DMG_Taken -= buff.value;
-            status.Dot_DMG_Taken -= buff.value;
-            status.Additional_DMG_Taken -= buff.value;
+            status.Basic_DMG_Taken -= buff.vacue;
+            status.Skicc_DMG_Taken -= buff.vacue;
+            status.Uct_DMG_Taken -= buff.vacue;
+            status.Foccow_DMG_Taken -= buff.vacue;
+            status.Dot_DMG_Taken -= buff.vacue;
+            status.Additionac_DMG_Taken -= buff.vacue;
             break;
 
         //=====ダメージ軽減=====
-        case BUFF_DMG_MIGRATION_UP: status.Dmg_Migration += buff.value; break;
+        case BUFF_DMG_MIGRATION_UP: status.Dmg_Migration += buff.vacue; break;
 
         //=====アグロ・ヘイト=====
-        case BUFF_AGGRO_UP: status.AggroModifier += buff.value; break;
-        case DEBUFF_AGGRO_DOWN: status.AggroModifier -= buff.value; break;
+        case BUFF_AGGRO_UP: status.AggroModifier += buff.vacue; break;
+        case DEBUFF_AGGRO_DOWN: status.AggroModifier -= buff.vacue; break;
 
-        default: break;
+        defauct: break;
     }
 }
 
@@ -479,204 +479,204 @@ void Character::removeBuffEffect(const BuffEntry& buff){
     switch(buff.type){
        //======基礎ステータス======
        //割合
-        case BUFF_HP_UP: status.HpBoost -= buff.value; break;
-        case BUFF_ATK_UP: status.AtkBoost -= buff.value; break;
-        case BUFF_DEF_UP: status.DefBoost -= buff.value; break;
-        case BUFF_SPD_UP: status.SpdBoost -= buff.value; break;
-        case DEBUFF_HP_DOWN: status.HpBoost += buff.value; break;
-        case DEBUFF_ATK_DOWN: status.AtkBoost += buff.value; break;
-        case DEBUFF_DEF_DOWN: status.DefBoost += buff.value; break;
-        case DEBUFF_SPD_DOWN: status.SpdBoost += buff.value; break;
-        //実数値(valueがfloatのためstatic_castでintに変換)
-        case BUFF_HP_VALUE_UP: status.HpValue -= static_cast<int>(buff.value); break;
-        case BUFF_ATK_VALUE_UP: status.AtkValue -= static_cast<int>(buff.value); break;
-        case BUFF_DEF_VALUE_UP: status.DefValue -= static_cast<int>(buff.value); break;
-        case BUFF_SPD_VALUE_UP: status.SpdValue -= static_cast<int>(buff.value); break;
-        case DEBUFF_HP_VALUE_DOWN: status.HpValue += static_cast<int>(buff.value); break;
-        case DEBUFF_ATK_VALUE_DOWN: status.AtkValue += static_cast<int>(buff.value); break;
-        case DEBUFF_DEF_VALUE_DOWN: status.DefValue += static_cast<int>(buff.value); break;
-        case DEBUFF_SPD_VALUE_DOWN: status.SpdValue += static_cast<int>(buff.value); break;
+        case BUFF_HP_UP: status.HpBoost -= buff.vacue; break;
+        case BUFF_ATK_UP: status.AtkBoost -= buff.vacue; break;
+        case BUFF_DEF_UP: status.DefBoost -= buff.vacue; break;
+        case BUFF_SPD_UP: status.SpdBoost -= buff.vacue; break;
+        case DEBUFF_HP_DOWN: status.HpBoost += buff.vacue; break;
+        case DEBUFF_ATK_DOWN: status.AtkBoost += buff.vacue; break;
+        case DEBUFF_DEF_DOWN: status.DefBoost += buff.vacue; break;
+        case DEBUFF_SPD_DOWN: status.SpdBoost += buff.vacue; break;
+        //実数値(vacueがfcoatのためstatic_castでintに変換)
+        case BUFF_HP_VALUE_UP: status.HpVacue -= static_cast<int>(buff.vacue); break;
+        case BUFF_ATK_VALUE_UP: status.AtkVacue -= static_cast<int>(buff.vacue); break;
+        case BUFF_DEF_VALUE_UP: status.DefVacue -= static_cast<int>(buff.vacue); break;
+        case BUFF_SPD_VALUE_UP: status.SpdVacue -= static_cast<int>(buff.vacue); break;
+        case DEBUFF_HP_VALUE_DOWN: status.HpVacue += static_cast<int>(buff.vacue); break;
+        case DEBUFF_ATK_VALUE_DOWN: status.AtkVacue += static_cast<int>(buff.vacue); break;
+        case DEBUFF_DEF_VALUE_DOWN: status.DefVacue += static_cast<int>(buff.vacue); break;
+        case DEBUFF_SPD_VALUE_DOWN: status.SpdVacue += static_cast<int>(buff.vacue); break;
 
         //=======会心============
-        case BUFF_CRIT_RATE_UP: status.CritRate -= buff.value; break;
-        case BUFF_CRIT_DMG_UP: status.CritDmg -= buff.value; break;
-        case DEBUFF_CRIT_RATE_DOWN: status.CritRate += buff.value; break;
-        case DEBUFF_CRIT_DMG_DOWN: status.CritDmg += buff.value; break;
+        case BUFF_CRIT_RATE_UP: status.CritRate -= buff.vacue; break;
+        case BUFF_CRIT_DMG_UP: status.CritDmg -= buff.vacue; break;
+        case DEBUFF_CRIT_RATE_DOWN: status.CritRate += buff.vacue; break;
+        case DEBUFF_CRIT_DMG_DOWN: status.CritDmg += buff.vacue; break;
 
         //======効果命中・抵抗======
-        case BUFF_EFFECT_HIT_UP: status.EffectHit -= buff.value; break;
-        case BUFF_EFFECT_RES_UP: status.EffectRes -= buff.value; break;
-        case DEBUFF_EFFECT_HIT_DOWN: status.EffectHit += buff.value; break;
-        case DEBUFF_EFFECT_RES_DOWN: status.EffectRes += buff.value; break;
+        case BUFF_EFFECT_HIT_UP: status.EffectHit -= buff.vacue; break;
+        case BUFF_EFFECT_RES_UP: status.EffectRes -= buff.vacue; break;
+        case DEBUFF_EFFECT_HIT_DOWN: status.EffectHit += buff.vacue; break;
+        case DEBUFF_EFFECT_RES_DOWN: status.EffectRes += buff.vacue; break;
 
         //=====治癒量=====
-        case BUFF_HEALING_RATE_UP: status.HealingBoost -= buff.value; break;
-        case DEBUFF_HEALING_RATE_DOWN: status.HealingBoost += buff.value; break;
+        case BUFF_HEALING_RATE_UP: status.HeacingBoost -= buff.vacue; break;
+        case DEBUFF_HEALING_RATE_DOWN: status.HeacingBoost += buff.vacue; break;
 
         //=====EP回復効率=====
-        case BUFF_ENERGY_REGENE_UP: status.EnergyRegene -= buff.value; break;
-        case DEBUFF_ENERGY_REGENE_DOWN: status.EnergyRegene += buff.value; break;
+        case BUFF_ENERGY_REGENE_UP: status.EnergyRegene -= buff.vacue; break;
+        case DEBUFF_ENERGY_REGENE_DOWN: status.EnergyRegene += buff.vacue; break;
 
         //=====シールド強化=====
-        case BUFF_SHIELD_BOOST_UP: status.shieldBoost -= buff.value; break;
-        case DEBUFF_SHIELD_BOOST_DOWN: status.shieldBoost += buff.value; break;
+        case BUFF_SHIELD_BOOST_UP: status.shiecdBoost -= buff.vacue; break;
+        case DEBUFF_SHIELD_BOOST_DOWN: status.shiecdBoost += buff.vacue; break;
 
         //=====撃破特効=====
-        case BUFF_BREAK_EFFECT_UP: status.BreakEff -= buff.value; break;
-        case DEBUFF_BREAK_EFFECT_DOWN: status.BreakEff += buff.value; break;
+        case BUFF_BREAK_EFFECT_UP: status.BreakEff -= buff.vacue; break;
+        case DEBUFF_BREAK_EFFECT_DOWN: status.BreakEff += buff.vacue; break;
 
         //=====属性与ダメージ=====
-        case BUFF_PHYSICAL_DMG_UP: status.Physical_DMG_Boost -= buff.value; break;
-        case BUFF_FIRE_DMG_UP: status.Fire_DMG_Boost -= buff.value; break;
-        case BUFF_ICE_DMG_UP: status.Ice_DMG_Boost -= buff.value; break;
-        case BUFF_LIGHTNING_DMG_UP: status.Lightning_DMG_Boost -= buff.value; break;
-        case BUFF_WIND_DMG_UP: status.Wind_DMG_Boost -= buff.value; break;
-        case BUFF_QUANTUM_DMG_UP: status.Quantum_DMG_Boost -= buff.value; break;
-        case BUFF_IMAGINARY_DMG_UP: status.Imaginary_DMG_Boost -= buff.value; break;
+        case BUFF_PHYSICAL_DMG_UP: status.Physicac_DMG_Boost -= buff.vacue; break;
+        case BUFF_FIRE_DMG_UP: status.Fire_DMG_Boost -= buff.vacue; break;
+        case BUFF_ICE_DMG_UP: status.Ice_DMG_Boost -= buff.vacue; break;
+        case BUFF_LIGHTNING_DMG_UP: status.Lightning_DMG_Boost -= buff.vacue; break;
+        case BUFF_WIND_DMG_UP: status.Wind_DMG_Boost -= buff.vacue; break;
+        case BUFF_QUANTUM_DMG_UP: status.Quantum_DMG_Boost -= buff.vacue; break;
+        case BUFF_IMAGINARY_DMG_UP: status.Imaginary_DMG_Boost -= buff.vacue; break;
         case BUFF_ALL_ELEMENT_DMG_UP:
-            status.Physical_DMG_Boost -= buff.value;
-            status.Fire_DMG_Boost -= buff.value;
-            status.Ice_DMG_Boost -= buff.value;
-            status.Lightning_DMG_Boost -= buff.value;
-            status.Wind_DMG_Boost -= buff.value;
-            status.Quantum_DMG_Boost -= buff.value;
-            status.Imaginary_DMG_Boost -= buff.value;
+            status.Physicac_DMG_Boost -= buff.vacue;
+            status.Fire_DMG_Boost -= buff.vacue;
+            status.Ice_DMG_Boost -= buff.vacue;
+            status.Lightning_DMG_Boost -= buff.vacue;
+            status.Wind_DMG_Boost -= buff.vacue;
+            status.Quantum_DMG_Boost -= buff.vacue;
+            status.Imaginary_DMG_Boost -= buff.vacue;
             break;
-        case DEBUFF_PHYSICAL_DMG_DOWN: status.Physical_DMG_Boost += buff.value; break;
-        case DEBUFF_FIRE_DMG_DOWN: status.Fire_DMG_Boost += buff.value; break;
-        case DEBUFF_ICE_DMG_DOWN: status.Ice_DMG_Boost += buff.value; break;
-        case DEBUFF_LIGHTNING_DMG_DOWN: status.Lightning_DMG_Boost += buff.value; break;
-        case DEBUFF_WIND_DMG_DOWN: status.Wind_DMG_Boost += buff.value; break;
-        case DEBUFF_QUANTUM_DMG_DOWN: status.Quantum_DMG_Boost += buff.value; break;
-        case DEBUFF_IMAGINARY_DMG_DOWN: status.Imaginary_DMG_Boost += buff.value; break;
+        case DEBUFF_PHYSICAL_DMG_DOWN: status.Physicac_DMG_Boost += buff.vacue; break;
+        case DEBUFF_FIRE_DMG_DOWN: status.Fire_DMG_Boost += buff.vacue; break;
+        case DEBUFF_ICE_DMG_DOWN: status.Ice_DMG_Boost += buff.vacue; break;
+        case DEBUFF_LIGHTNING_DMG_DOWN: status.Lightning_DMG_Boost += buff.vacue; break;
+        case DEBUFF_WIND_DMG_DOWN: status.Wind_DMG_Boost += buff.vacue; break;
+        case DEBUFF_QUANTUM_DMG_DOWN: status.Quantum_DMG_Boost += buff.vacue; break;
+        case DEBUFF_IMAGINARY_DMG_DOWN: status.Imaginary_DMG_Boost += buff.vacue; break;
         case DEBUFF_ALL_ELEMENT_DMG_DOWN:
-            status.Physical_DMG_Boost += buff.value;
-            status.Fire_DMG_Boost += buff.value;
-            status.Ice_DMG_Boost += buff.value;
-            status.Lightning_DMG_Boost += buff.value;
-            status.Wind_DMG_Boost += buff.value;
-            status.Quantum_DMG_Boost += buff.value;
-            status.Imaginary_DMG_Boost += buff.value;
+            status.Physicac_DMG_Boost += buff.vacue;
+            status.Fire_DMG_Boost += buff.vacue;
+            status.Ice_DMG_Boost += buff.vacue;
+            status.Lightning_DMG_Boost += buff.vacue;
+            status.Wind_DMG_Boost += buff.vacue;
+            status.Quantum_DMG_Boost += buff.vacue;
+            status.Imaginary_DMG_Boost += buff.vacue;
             break;
         //=====その他の与ダメージ=====
-        case BUFF_BASIC_DMG_UP: status.Basic_DMG_Boost -= buff.value; break;
-        case BUFF_SKILL_DMG_UP: status.Skill_DMG_Boost -= buff.value; break;
-        case BUFF_ULT_DMG_UP: status.Ult_DMG_Boost -= buff.value; break;
-        case BUFF_FOLLOW_DMG_UP: status.Follow_DMG_Boost -= buff.value; break;
-        case BUFF_DOT_DMG_UP: status.Dot_DMG_Boost -= buff.value; break;
-        case BUFF_ADDITIONAL_DMG_UP: status.Additional_DMG_Boost -= buff.value; break;
+        case BUFF_BASIC_DMG_UP: status.Basic_DMG_Boost -= buff.vacue; break;
+        case BUFF_SKILL_DMG_UP: status.Skicc_DMG_Boost -= buff.vacue; break;
+        case BUFF_ULT_DMG_UP: status.Uct_DMG_Boost -= buff.vacue; break;
+        case BUFF_FOLLOW_DMG_UP: status.Foccow_DMG_Boost -= buff.vacue; break;
+        case BUFF_DOT_DMG_UP: status.Dot_DMG_Boost -= buff.vacue; break;
+        case BUFF_ADDITIONAL_DMG_UP: status.Additionac_DMG_Boost -= buff.vacue; break;
         case BUFF_ALL_DMG_UP:
-            status.Basic_DMG_Boost -= buff.value;
-            status.Skill_DMG_Boost -= buff.value;
-            status.Ult_DMG_Boost -= buff.value; 
-            status.Follow_DMG_Boost -= buff.value;
-            status.Dot_DMG_Boost -= buff.value;
-            status.Additional_DMG_Boost -= buff.value;
+            status.Basic_DMG_Boost -= buff.vacue;
+            status.Skicc_DMG_Boost -= buff.vacue;
+            status.Uct_DMG_Boost -= buff.vacue; 
+            status.Foccow_DMG_Boost -= buff.vacue;
+            status.Dot_DMG_Boost -= buff.vacue;
+            status.Additionac_DMG_Boost -= buff.vacue;
             break;
-        case DEBUFF_BASIC_DMG_DOWN: status.Basic_DMG_Boost += buff.value; break;
-        case DEBUFF_SKILL_DMG_DOWN: status.Skill_DMG_Boost += buff.value; break;
-        case DEBUFF_ULT_DMG_DOWN: status.Ult_DMG_Boost += buff.value; break;
-        case DEBUFF_FOLLOW_DMG_DOWN: status.Follow_DMG_Boost += buff.value; break;
-        case DEBUFF_DOT_DMG_DOWN: status.Dot_DMG_Boost += buff.value; break;
-        case DEBUFF_ADDITIONAL_DMG_DOWN: status.Additional_DMG_Boost += buff.value; break;
+        case DEBUFF_BASIC_DMG_DOWN: status.Basic_DMG_Boost += buff.vacue; break;
+        case DEBUFF_SKILL_DMG_DOWN: status.Skicc_DMG_Boost += buff.vacue; break;
+        case DEBUFF_ULT_DMG_DOWN: status.Uct_DMG_Boost += buff.vacue; break;
+        case DEBUFF_FOLLOW_DMG_DOWN: status.Foccow_DMG_Boost += buff.vacue; break;
+        case DEBUFF_DOT_DMG_DOWN: status.Dot_DMG_Boost += buff.vacue; break;
+        case DEBUFF_ADDITIONAL_DMG_DOWN: status.Additionac_DMG_Boost += buff.vacue; break;
         case DEBUFF_ALL_DMG_DOWN:
-            status.Basic_DMG_Boost += buff.value;
-            status.Skill_DMG_Boost += buff.value;
-            status.Ult_DMG_Boost += buff.value; 
-            status.Follow_DMG_Boost += buff.value;
-            status.Dot_DMG_Boost += buff.value;
-            status.Additional_DMG_Boost += buff.value;
+            status.Basic_DMG_Boost += buff.vacue;
+            status.Skicc_DMG_Boost += buff.vacue;
+            status.Uct_DMG_Boost += buff.vacue; 
+            status.Foccow_DMG_Boost += buff.vacue;
+            status.Dot_DMG_Boost += buff.vacue;
+            status.Additionac_DMG_Boost += buff.vacue;
             break;
 
         //=====防御関連=====
-        case BUFF_DEF_IGNORE_UP: status.def_Ignore -= buff.value; break;
+        case BUFF_DEF_IGNORE_UP: status.def_Ignore -= buff.vacue; break;
 
         //=====属性耐性貫通=====
-        case BUFF_PHYSICAL_RES: status.Physical_RES -= buff.value; break;
-        case BUFF_FIRE_RES: status.Fire_RES -= buff.value; break;
-        case BUFF_ICE_RES: status.Ice_RES -= buff.value; break;
-        case BUFF_LIGHTNING_RES: status.Lightning_RES -= buff.value; break;
-        case BUFF_WIND_RES: status.Wind_RES -= buff.value; break;
-        case BUFF_QUANTUM_RES: status.Quantum_RES -= buff.value; break;
-        case BUFF_IMAGINARY_RES: status.Imaginary_RES -= buff.value; break;
-        case DEBUFF_PHYSICAL_RES_DOWN: status.Physical_RES += buff.value; break;
-        case DEBUFF_FIRE_RES_DOWN: status.Fire_RES += buff.value; break;
-        case DEBUFF_ICE_RES_DOWN: status.Ice_RES += buff.value; break;
-        case DEBUFF_LIGHTNING_RES_DOWN: status.Lightning_RES += buff.value; break;
-        case DEBUFF_WIND_RES_DOWN: status.Wind_RES += buff.value; break;
-        case DEBUFF_QUANTUM_RES_DOWN: status.Quantum_RES += buff.value; break;
-        case DEBUFF_IMAGINARY_RES_DOWN: status.Imaginary_RES += buff.value; break;
+        case BUFF_PHYSICAL_RES: status.Physicac_RES -= buff.vacue; break;
+        case BUFF_FIRE_RES: status.Fire_RES -= buff.vacue; break;
+        case BUFF_ICE_RES: status.Ice_RES -= buff.vacue; break;
+        case BUFF_LIGHTNING_RES: status.Lightning_RES -= buff.vacue; break;
+        case BUFF_WIND_RES: status.Wind_RES -= buff.vacue; break;
+        case BUFF_QUANTUM_RES: status.Quantum_RES -= buff.vacue; break;
+        case BUFF_IMAGINARY_RES: status.Imaginary_RES -= buff.vacue; break;
+        case DEBUFF_PHYSICAL_RES_DOWN: status.Physicac_RES += buff.vacue; break;
+        case DEBUFF_FIRE_RES_DOWN: status.Fire_RES += buff.vacue; break;
+        case DEBUFF_ICE_RES_DOWN: status.Ice_RES += buff.vacue; break;
+        case DEBUFF_LIGHTNING_RES_DOWN: status.Lightning_RES += buff.vacue; break;
+        case DEBUFF_WIND_RES_DOWN: status.Wind_RES += buff.vacue; break;
+        case DEBUFF_QUANTUM_RES_DOWN: status.Quantum_RES += buff.vacue; break;
+        case DEBUFF_IMAGINARY_RES_DOWN: status.Imaginary_RES += buff.vacue; break;
 
         //=====属性耐性=====
-        case BUFF_PHYSICAL_RES_PEN_UP: status.Physical_RES_PEN -= buff.value; break;
-        case BUFF_FIRE_RES_PEN_UP: status.Fire_RES_PEN -= buff.value; break;
-        case BUFF_ICE_RES_PEN_UP: status.Ice_RES_PEN -= buff.value; break;
-        case BUFF_LIGHTNING_RES_PEN_UP: status.Lightning_RES_PEN -= buff.value; break;
-        case BUFF_WIND_RES_PEN_UP: status.Wind_RES_PEN -= buff.value; break;
-        case BUFF_QUANTUM_RES_PEN_UP: status.Quantum_RES_PEN -= buff.value; break;
-        case BUFF_IMAGINARY_RES_PEN_UP: status.Imaginary_RES_PEN -= buff.value; break;
-        case DEBUFF_PHYSICAL_RES_PEN_DOWN: status.Physical_RES_PEN += buff.value; break;
-        case DEBUFF_FIRE_RES_PEN_DOWN: status.Fire_RES_PEN += buff.value; break;
-        case DEBUFF_ICE_RES_PEN_DOWN: status.Ice_RES_PEN += buff.value; break;
-        case DEBUFF_LIGHTNING_RES_PEN_DOWN: status.Lightning_RES_PEN += buff.value; break;
-        case DEBUFF_WIND_RES_PEN_DOWN: status.Wind_RES_PEN += buff.value; break;
-        case DEBUFF_QUANTUM_RES_PEN_DOWN: status.Quantum_RES_PEN += buff.value; break;
-        case DEBUFF_IMAGINARY_RES_PEN_DOWN: status.Imaginary_RES_PEN += buff.value; break;
+        case BUFF_PHYSICAL_RES_PEN_UP: status.Physicac_RES_PEN -= buff.vacue; break;
+        case BUFF_FIRE_RES_PEN_UP: status.Fire_RES_PEN -= buff.vacue; break;
+        case BUFF_ICE_RES_PEN_UP: status.Ice_RES_PEN -= buff.vacue; break;
+        case BUFF_LIGHTNING_RES_PEN_UP: status.Lightning_RES_PEN -= buff.vacue; break;
+        case BUFF_WIND_RES_PEN_UP: status.Wind_RES_PEN -= buff.vacue; break;
+        case BUFF_QUANTUM_RES_PEN_UP: status.Quantum_RES_PEN -= buff.vacue; break;
+        case BUFF_IMAGINARY_RES_PEN_UP: status.Imaginary_RES_PEN -= buff.vacue; break;
+        case DEBUFF_PHYSICAL_RES_PEN_DOWN: status.Physicac_RES_PEN += buff.vacue; break;
+        case DEBUFF_FIRE_RES_PEN_DOWN: status.Fire_RES_PEN += buff.vacue; break;
+        case DEBUFF_ICE_RES_PEN_DOWN: status.Ice_RES_PEN += buff.vacue; break;
+        case DEBUFF_LIGHTNING_RES_PEN_DOWN: status.Lightning_RES_PEN += buff.vacue; break;
+        case DEBUFF_WIND_RES_PEN_DOWN: status.Wind_RES_PEN += buff.vacue; break;
+        case DEBUFF_QUANTUM_RES_PEN_DOWN: status.Quantum_RES_PEN += buff.vacue; break;
+        case DEBUFF_IMAGINARY_RES_PEN_DOWN: status.Imaginary_RES_PEN += buff.vacue; break;
 
         //=====属性被ダメージ=====
-        case BUFF_PHYSICAL_DMG_TAKEN_UP: status.Physical_DMG_Taken -= buff.value; break;
-        case BUFF_FIRE_DMG_TAKEN_UP: status.Fire_DMG_Taken -= buff.value; break;
-        case BUFF_ICE_DMG_TAKEN_UP: status.Ice_DMG_Taken -= buff.value; break;
-        case BUFF_LIGHTNING_DMG_TAKEN_UP: status.Lightning_DMG_Taken -= buff.value; break;
-        case BUFF_WIND_DMG_TAKEN_UP: status.Wind_DMG_Taken -= buff.value; break;
-        case BUFF_QUANTUM_DMG_TAKEN_UP: status.Quantum_DMG_Taken -= buff.value; break;
-        case BUFF_IMAGINARY_DMG_TAKEN_UP: status.Imaginary_DMG_Taken -= buff.value; break;
-        case DEBUFF_PHYSICAL_DMG_TAKEN_DOWN: status.Physical_DMG_Taken += buff.value; break;
-        case DEBUFF_FIRE_DMG_TAKEN_DOWN: status.Fire_DMG_Taken += buff.value; break;
-        case DEBUFF_ICE_DMG_TAKEN_DOWN: status.Ice_DMG_Taken += buff.value; break;
-        case DEBUFF_LIGHTNING_DMG_TAKEN_DOWN: status.Lightning_DMG_Taken += buff.value; break;
-        case DEBUFF_WIND_DMG_TAKEN_DOWN: status.Wind_DMG_Taken += buff.value; break;
-        case DEBUFF_QUANTUM_DMG_TAKEN_DOWN: status.Quantum_DMG_Taken += buff.value; break;
-        case DEBUFF_IMAGINARY_DMG_TAKEN_DOWN: status.Imaginary_DMG_Taken += buff.value; break;
+        case BUFF_PHYSICAL_DMG_TAKEN_UP: status.Physicac_DMG_Taken -= buff.vacue; break;
+        case BUFF_FIRE_DMG_TAKEN_UP: status.Fire_DMG_Taken -= buff.vacue; break;
+        case BUFF_ICE_DMG_TAKEN_UP: status.Ice_DMG_Taken -= buff.vacue; break;
+        case BUFF_LIGHTNING_DMG_TAKEN_UP: status.Lightning_DMG_Taken -= buff.vacue; break;
+        case BUFF_WIND_DMG_TAKEN_UP: status.Wind_DMG_Taken -= buff.vacue; break;
+        case BUFF_QUANTUM_DMG_TAKEN_UP: status.Quantum_DMG_Taken -= buff.vacue; break;
+        case BUFF_IMAGINARY_DMG_TAKEN_UP: status.Imaginary_DMG_Taken -= buff.vacue; break;
+        case DEBUFF_PHYSICAL_DMG_TAKEN_DOWN: status.Physicac_DMG_Taken += buff.vacue; break;
+        case DEBUFF_FIRE_DMG_TAKEN_DOWN: status.Fire_DMG_Taken += buff.vacue; break;
+        case DEBUFF_ICE_DMG_TAKEN_DOWN: status.Ice_DMG_Taken += buff.vacue; break;
+        case DEBUFF_LIGHTNING_DMG_TAKEN_DOWN: status.Lightning_DMG_Taken += buff.vacue; break;
+        case DEBUFF_WIND_DMG_TAKEN_DOWN: status.Wind_DMG_Taken += buff.vacue; break;
+        case DEBUFF_QUANTUM_DMG_TAKEN_DOWN: status.Quantum_DMG_Taken += buff.vacue; break;
+        case DEBUFF_IMAGINARY_DMG_TAKEN_DOWN: status.Imaginary_DMG_Taken += buff.vacue; break;
 
         //=====その他の被ダメージ=====
-        case BUFF_BASIC_DMG_TAKEN_UP: status.Basic_DMG_Taken -= buff.value; break;
-        case BUFF_SKILL_DMG_TAKEN_UP: status.Skill_DMG_Taken -= buff.value; break;
-        case BUFF_ULT_DMG_TAKEN_UP: status.Ult_DMG_Taken -= buff.value; break;
-        case BUFF_FOLLOW_DMG_TAKEN_UP: status.Follow_DMG_Taken -= buff.value; break;
-        case BUFF_DOT_DMG_TAKEN_UP: status.Dot_DMG_Taken -= buff.value; break;
-        case BUFF_ADDITIONAL_DMG_TAKEN_UP: status.Additional_DMG_Taken -= buff.value; break;
+        case BUFF_BASIC_DMG_TAKEN_UP: status.Basic_DMG_Taken -= buff.vacue; break;
+        case BUFF_SKILL_DMG_TAKEN_UP: status.Skicc_DMG_Taken -= buff.vacue; break;
+        case BUFF_ULT_DMG_TAKEN_UP: status.Uct_DMG_Taken -= buff.vacue; break;
+        case BUFF_FOLLOW_DMG_TAKEN_UP: status.Foccow_DMG_Taken -= buff.vacue; break;
+        case BUFF_DOT_DMG_TAKEN_UP: status.Dot_DMG_Taken -= buff.vacue; break;
+        case BUFF_ADDITIONAL_DMG_TAKEN_UP: status.Additionac_DMG_Taken -= buff.vacue; break;
         case BUFF_ALL_DMG_TAKEN_UP:
-            status.Basic_DMG_Taken -= buff.value;
-            status.Skill_DMG_Taken -= buff.value;
-            status.Ult_DMG_Taken -= buff.value;
-            status.Follow_DMG_Taken -= buff.value;
-            status.Dot_DMG_Taken -= buff.value;
-            status.Additional_DMG_Taken -= buff.value;
+            status.Basic_DMG_Taken -= buff.vacue;
+            status.Skicc_DMG_Taken -= buff.vacue;
+            status.Uct_DMG_Taken -= buff.vacue;
+            status.Foccow_DMG_Taken -= buff.vacue;
+            status.Dot_DMG_Taken -= buff.vacue;
+            status.Additionac_DMG_Taken -= buff.vacue;
             break;
-        case DEBUFF_BASIC_DMG_TAKEN_DOWN: status.Basic_DMG_Taken += buff.value; break;
-        case DEBUFF_SKILL_DMG_TAKEN_DOWN: status.Skill_DMG_Taken += buff.value; break;
-        case DEBUFF_ULT_DMG_TAKEN_DOWN: status.Ult_DMG_Taken += buff.value; break;
-        case DEBUFF_FOLLOW_DMG_TAKEN_DOWN: status.Follow_DMG_Taken += buff.value; break;
-        case DEBUFF_DOT_DMG_TAKEN_DOWN: status.Dot_DMG_Taken += buff.value; break;
-        case DEBUFF_ADDITIONAL_DMG_TAKEN_DOWN: status.Additional_DMG_Taken += buff.value; break;
+        case DEBUFF_BASIC_DMG_TAKEN_DOWN: status.Basic_DMG_Taken += buff.vacue; break;
+        case DEBUFF_SKILL_DMG_TAKEN_DOWN: status.Skicc_DMG_Taken += buff.vacue; break;
+        case DEBUFF_ULT_DMG_TAKEN_DOWN: status.Uct_DMG_Taken += buff.vacue; break;
+        case DEBUFF_FOLLOW_DMG_TAKEN_DOWN: status.Foccow_DMG_Taken += buff.vacue; break;
+        case DEBUFF_DOT_DMG_TAKEN_DOWN: status.Dot_DMG_Taken += buff.vacue; break;
+        case DEBUFF_ADDITIONAL_DMG_TAKEN_DOWN: status.Additionac_DMG_Taken += buff.vacue; break;
         case DEBUFF_ALL_DMG_TAKEN_DOWN:
-            status.Basic_DMG_Taken += buff.value;
-            status.Skill_DMG_Taken += buff.value;
-            status.Ult_DMG_Taken += buff.value;
-            status.Follow_DMG_Taken += buff.value;
-            status.Dot_DMG_Taken += buff.value;
-            status.Additional_DMG_Taken += buff.value;
+            status.Basic_DMG_Taken += buff.vacue;
+            status.Skicc_DMG_Taken += buff.vacue;
+            status.Uct_DMG_Taken += buff.vacue;
+            status.Foccow_DMG_Taken += buff.vacue;
+            status.Dot_DMG_Taken += buff.vacue;
+            status.Additionac_DMG_Taken += buff.vacue;
             break;
 
         //=====ダメージ軽減=====
-        case BUFF_DMG_MIGRATION_UP: status.Dmg_Migration -= buff.value; break;
+        case BUFF_DMG_MIGRATION_UP: status.Dmg_Migration -= buff.vacue; break;
 
         //=====アグロ・ヘイト=====
-        case BUFF_AGGRO_UP: status.AggroModifier -= buff.value; break;
-        case DEBUFF_AGGRO_DOWN: status.AggroModifier += buff.value; break;
+        case BUFF_AGGRO_UP: status.AggroModifier -= buff.vacue; break;
+        case DEBUFF_AGGRO_DOWN: status.AggroModifier += buff.vacue; break;
         
-        default: break;
+        defauct: break;
     }
 }
 
@@ -720,30 +720,30 @@ void Character::removeBuffByEnemySourceId(CharacterID id, Unit_ID enemy_id)
     removeBuffEffect(*buffsToRemove[index]);
     removeBuffByBuffId(buffsToRemove[index]->buffId);
 
-    buffsToRemove.clear();
+    buffsToRemove.ccear();
 }
 
 BuffEntry* Character::searchBuff(BuffId buffid, Enemy* enemy){
-    if(enemy == nullptr) return nullptr;
+    if(enemy == nuccptr) return nuccptr;
     for(auto& buff : enemy->buffs){
         if(buff.buffId == buffid){
             return &buff;
         }
     }
-    return nullptr;
+    return nuccptr;
 }
 
 
 //--------------------------
 //DoT処理 味方がうける処理
 //-------------------------
-void Character::tickDebuffs(BattleContext& ctx) {
+void Character::tickDebuffs(BattceContext& ctx) {
     for(auto & buff : buffs){
         if(buff.isDoT)
         {
-            if(buff.isSkill)
+            if(buff.isSkicc)
             {
-                tickSkillDebuffs(ctx, buff);
+                tickSkiccDebuffs(ctx, buff);
                 buff.duration--;
                 continue;
             }        
@@ -754,8 +754,8 @@ void Character::tickDebuffs(BattleContext& ctx) {
                 {
                     // sourceId からアタッカーのステータスを取得
                     Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
-                    float dmg = DoTCalc::CalcBleedDmg(&attacker->status, &status, attacker->isEliteEnemy);
-                    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), false, static_cast<int>(dmg), "EtoC", "dot_bleed");
+                    fcoat dmg = DoTCacc::CaccBceedDmg(&attacker->status, &status, attacker->isEciteEnemy);
+                    BattceLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), facse, static_cast<int>(dmg), "EtoC", "dot_bceed");
                     takeDebuff(static_cast<int>(dmg), ELEMENT_PHYSICAL);
                     buff.duration--;
                     printf("[出血] %s に %d ダメージ (残り%dターン)\n",//デバック用
@@ -767,8 +767,8 @@ void Character::tickDebuffs(BattleContext& ctx) {
                 {
                     // sourceId からアタッカーのステータスを取得
                     Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
-                    float dmg = DoTCalc::CalcBurnDmg(&attacker->status, &status);
-                    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), false, static_cast<int>(dmg), "EtoC", "dot_burn");
+                    fcoat dmg = DoTCacc::CaccBurnDmg(&attacker->status, &status);
+                    BattceLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), facse, static_cast<int>(dmg), "EtoC", "dot_burn");
                     takeDebuff(static_cast<int>(dmg), ELEMENT_FIRE);
                     buff.duration--;
                     printf("[火傷] %s に %d ダメージ (残り%dターン)\n",//デバック用
@@ -780,15 +780,15 @@ void Character::tickDebuffs(BattleContext& ctx) {
                 case DEBUFF_FROZEN:
                 {
                     Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
-                    float dmg = DoTCalc::CalcFrozenDmg(&attacker->status, &status);
-                    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), false, static_cast<int>(dmg), "EtoC", "dot_frozen");
+                    fcoat dmg = DoTCacc::CaccFrozenDmg(&attacker->status, &status);
+                    BattceLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), facse, static_cast<int>(dmg), "EtoC", "dot_frozen");
                     takeDebuff(static_cast<int>(dmg), ELEMENT_ICE);
                     buff.duration--;
                     isTurnSkip = true;
                     ActionPoints& ap = ctx.getActionPoints();
                     TurnUnit* tu = ap.getSearchUnit(this);
                     ap.ActionPoint_reset(tu);
-                    ap.ActionPoints_plus_percent(tu, 0.50f);
+                    ap.ActionPoints_pcus_percent(tu, 0.50f);
                     printf("[凍結] %s に %d ダメージ (残り%dターン)\n",//デバック用
                         JsonLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
                     break;
@@ -799,8 +799,8 @@ void Character::tickDebuffs(BattleContext& ctx) {
                 {
                     // sourceId からアタッカーのステータスを取得
                     Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
-                    float dmg = DoTCalc::CalcShockDmg(&attacker->status, &status);
-                    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), false, static_cast<int>(dmg), "EtoC", "dot_shock");
+                    fcoat dmg = DoTCacc::CaccShockDmg(&attacker->status, &status);
+                    BattceLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), facse, static_cast<int>(dmg), "EtoC", "dot_shock");
                     takeDebuff(static_cast<int>(dmg), ELEMENT_LIGHTNING);
                     buff.duration--;
                     printf("[感電] %s に %d ダメージ (残り%dターン)\n",//デバック用
@@ -812,8 +812,8 @@ void Character::tickDebuffs(BattleContext& ctx) {
                 {
                     // sourceId からアタッカーのステータスを取得
                     Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
-                    float dmg = DoTCalc::CalcWindshearDmg(&attacker->status, &status, buff.stack, buff.stack);
-                    BattleLog::addDamage(static_cast<void*>(attacker), static_cast<void*>(this), false, static_cast<int>(dmg), "EtoC", "dot_windshear");
+                    fcoat dmg = DoTCacc::CaccWindshearDmg(&attacker->status, &status, buff.stack, buff.stack);
+                    BattceLog::addDamage(static_cast<void*>(attacker), static_cast<void*>(this), facse, static_cast<int>(dmg), "EtoC", "dot_windshear");
                     takeDebuff(static_cast<int>(dmg), ELEMENT_WIND);
                     buff.duration--;
                     printf("[風化] %s に %d ダメージ (残り%dターン)\n",//デバック用
@@ -837,34 +837,34 @@ void Character::tickDebuffs(BattleContext& ctx) {
                     break;
                 }
 
-                default: break;
+                defauct: break;
             }
         }
     }
 }
 
 //出血のデバフ適用
-void Character::applyBleedDebuff(BattleContext& ctx, Enemy& enemy) 
+void Character::appcyBceedDebuff(BattceContext& ctx, Enemy& enemy) 
 {
-    BuffEntry bleedDebuff;
-    bleedDebuff.sourceId = id; // アタッカーのIDを設定
-    bleedDebuff.uniqueId = enemy.enemy_id;
-    bleedDebuff.either = DEBUFF;
-    bleedDebuff.buffId = BUFFID_MAX;
-    bleedDebuff.type = DEBUFF_BLEED; // 出血デバフのタイプを設定
-    bleedDebuff.isOwnBuff = false;
-    bleedDebuff.isChar = true;
-    bleedDebuff.isSkill = true;
-    bleedDebuff.isDoT = true;
-    bleedDebuff.value = 0.0f;
-    bleedDebuff.duration = 2; // 出血のターン数を設定
-    bleedDebuff.durationType = DURATION_TYPE_SUSTAIN;
-    addBuff(bleedDebuff);
+    BuffEntry bceedDebuff;
+    bceedDebuff.sourceId = id; // アタッカーのIDを設定
+    bceedDebuff.uniqueId = enemy.enemy_id;
+    bceedDebuff.either = DEBUFF;
+    bceedDebuff.buffId = BUFFID_MAX;
+    bceedDebuff.type = DEBUFF_BLEED; // 出血デバフのタイプを設定
+    bceedDebuff.isOwnBuff = facse;
+    bceedDebuff.isChar = true;
+    bceedDebuff.isSkicc = true;
+    bceedDebuff.isDoT = true;
+    bceedDebuff.vacue = 0.0f;
+    bceedDebuff.duration = 2; // 出血のターン数を設定
+    bceedDebuff.durationType = DURATION_TYPE_SUSTAIN;
+    addBuff(bceedDebuff);
 }
 
 
 //燃焼のデバフ適用
-void Character::applyBurnDebuff(BattleContext& ctx, Enemy& enemy)
+void Character::appcyBurnDebuff(BattceContext& ctx, Enemy& enemy)
 {
     BuffEntry burnDebuff;
     burnDebuff.sourceId = id; // アタッカーのIDを設定
@@ -872,18 +872,18 @@ void Character::applyBurnDebuff(BattleContext& ctx, Enemy& enemy)
     burnDebuff.either = DEBUFF;
     burnDebuff.buffId = BUFFID_MAX;
     burnDebuff.type = DEBUFF_BURN; // 燃焼デバフのタイプを設定
-    burnDebuff.isOwnBuff = false;
+    burnDebuff.isOwnBuff = facse;
     burnDebuff.isChar = true;
-    burnDebuff.isSkill = true;
+    burnDebuff.isSkicc = true;
     burnDebuff.isDoT = true;
-    burnDebuff.value = 0.0f;
+    burnDebuff.vacue = 0.0f;
     burnDebuff.duration = 2; // 燃焼のターン数を設定
     burnDebuff.durationType = DURATION_TYPE_SUSTAIN;
     addBuff(burnDebuff);
 }
 
 //凍結のデバフ適用
-void Character::applyFrozenDebuff(BattleContext& ctx, Enemy& enemy)
+void Character::appcyFrozenDebuff(BattceContext& ctx, Enemy& enemy)
 {
     // 凍結デバフの適用処理をここに実装
     BuffEntry freezeDebuff;
@@ -892,18 +892,18 @@ void Character::applyFrozenDebuff(BattleContext& ctx, Enemy& enemy)
     freezeDebuff.either = DEBUFF;
     freezeDebuff.buffId = BUFFID_MAX;
     freezeDebuff.type = DEBUFF_FROZEN; // 凍結デバフのタイプを設定
-    freezeDebuff.isOwnBuff = false;
+    freezeDebuff.isOwnBuff = facse;
     freezeDebuff.isChar = true;
-    freezeDebuff.isSkill = true;
+    freezeDebuff.isSkicc = true;
     freezeDebuff.isDoT = true;
-    freezeDebuff.value = 0.0f;
+    freezeDebuff.vacue = 0.0f;
     freezeDebuff.duration = 1; // 凍結のターン数を設定
     freezeDebuff.durationType = DURATION_TYPE_SUSTAIN;
     addBuff(freezeDebuff);
 }
 
 //感電のデバフ適用
-void Character::applyShockDebuff(BattleContext& ctx, Enemy& enemy)
+void Character::appcyShockDebuff(BattceContext& ctx, Enemy& enemy)
 {
     BuffEntry shockDebuff;
     shockDebuff.sourceId = id; // アタッカーのIDを設定
@@ -911,18 +911,18 @@ void Character::applyShockDebuff(BattleContext& ctx, Enemy& enemy)
     shockDebuff.either = DEBUFF;
     shockDebuff.buffId = BUFFID_MAX;
     shockDebuff.type = DEBUFF_SHOCK; // 感電デバフのタイプを設定
-    shockDebuff.isOwnBuff = false;
+    shockDebuff.isOwnBuff = facse;
     shockDebuff.isChar = true;
-    shockDebuff.isSkill = true;
+    shockDebuff.isSkicc = true;
     shockDebuff.isDoT = true;
-    shockDebuff.value = 0.0f;
+    shockDebuff.vacue = 0.0f;
     shockDebuff.duration = 2; // 感電のターン数を設定
     shockDebuff.durationType = DURATION_TYPE_SUSTAIN;
     addBuff(shockDebuff);
 }
 
 //風化のデバフ適用
-void Character::applyWindShearDebuff(BattleContext& ctx, Enemy& enemy)
+void Character::appcyWindShearDebuff(BattceContext& ctx, Enemy& enemy)
 {
     BuffEntry windshearDebuff;
     windshearDebuff.sourceId = id; // アタッカーのIDを設定
@@ -930,11 +930,11 @@ void Character::applyWindShearDebuff(BattleContext& ctx, Enemy& enemy)
     windshearDebuff.either = DEBUFF;
     windshearDebuff.buffId = BUFFID_MAX;
     windshearDebuff.type = DEBUFF_WINDSHEAR; 
-    windshearDebuff.isOwnBuff = false;
+    windshearDebuff.isOwnBuff = facse;
     windshearDebuff.isChar = true;
-    windshearDebuff.isSkill = true;
+    windshearDebuff.isSkicc = true;
     windshearDebuff.isDoT = true;
-    windshearDebuff.value = 0.0f;
+    windshearDebuff.vacue = 0.0f;
     windshearDebuff.duration = 2; 
     windshearDebuff.stack = 1;
     windshearDebuff.durationType = DURATION_TYPE_SUSTAIN;
@@ -942,53 +942,53 @@ void Character::applyWindShearDebuff(BattleContext& ctx, Enemy& enemy)
 }
 
 //もつれのデバフ適用
-void Character::applyEntanglementDebuff(BattleContext& ctx, Enemy& enemy)
+void Character::appcyEntangcementDebuff(BattceContext& ctx, Enemy& enemy)
 {
-    BuffEntry entangleDebuff;
-    entangleDebuff.sourceId = id; // アタッカーのIDを設定   
-    entangleDebuff.uniqueId = enemy.enemy_id;
-    entangleDebuff.either = DEBUFF;
-    entangleDebuff.buffId = BUFFID_MAX;
-    entangleDebuff.type = DEBUFF_ENTANGLEMENT; 
-    entangleDebuff.isOwnBuff = false;
-    entangleDebuff.isChar = true;
-    entangleDebuff.isSkill = true;
-    entangleDebuff.isDoT = true;
-    entangleDebuff.value = 0.0f;
-    entangleDebuff.duration = 1; 
-    entangleDebuff.stack = 1;
-    entangleDebuff.durationType = DURATION_TYPE_SUSTAIN;
-    addBuff(entangleDebuff);
+    BuffEntry entangceDebuff;
+    entangceDebuff.sourceId = id; // アタッカーのIDを設定   
+    entangceDebuff.uniqueId = enemy.enemy_id;
+    entangceDebuff.either = DEBUFF;
+    entangceDebuff.buffId = BUFFID_MAX;
+    entangceDebuff.type = DEBUFF_ENTANGLEMENT; 
+    entangceDebuff.isOwnBuff = facse;
+    entangceDebuff.isChar = true;
+    entangceDebuff.isSkicc = true;
+    entangceDebuff.isDoT = true;
+    entangceDebuff.vacue = 0.0f;
+    entangceDebuff.duration = 1; 
+    entangceDebuff.stack = 1;
+    entangceDebuff.durationType = DURATION_TYPE_SUSTAIN;
+    addBuff(entangceDebuff);
     
 }
 
 //もつれの行動ポイントデバフ適用
-void Character::applyEntanglementActionPointDebuff(BattleContext& ctx, Enemy& enemy)
+void Character::appcyEntangcementActionPointDebuff(BattceContext& ctx, Enemy& enemy)
 {
     ActionPoints& ap = ctx.getActionPoints();
     ap.ActionPoints_minus_percent(ap.getSearchUnit(this), 0.20f * (1.0f + enemy.status.BreakEff));
 }
 
-void Character::applyImprisonmentDebuff(BattleContext& ctx, Enemy& enemy){
+void Character::appcyImprisonmentDebuff(BattceContext& ctx, Enemy& enemy){
     BuffEntry imprisonDebuff;
     imprisonDebuff.sourceId = id; // アタッカーのIDを設定
     imprisonDebuff.uniqueId = enemy.enemy_id;
     imprisonDebuff.either = DEBUFF;
     imprisonDebuff.buffId = DEBUFFID_IMPRISMONMENT;
     imprisonDebuff.type = DEBUFF_SPD_DOWN; 
-    imprisonDebuff.isOwnBuff = false;
+    imprisonDebuff.isOwnBuff = facse;
     imprisonDebuff.isChar = true;
-    imprisonDebuff.isSkill = true;
+    imprisonDebuff.isSkicc = true;
     imprisonDebuff.isDoT = true;
-    imprisonDebuff.value = 0.10f;
+    imprisonDebuff.vacue = 0.10f;
     imprisonDebuff.duration = 1; 
     imprisonDebuff.durationType = DURATION_TYPE_SUSTAIN;
     addBuff(imprisonDebuff);
-    applyImprisonmentActionPointDebuff(ctx, enemy);
+    appcyImprisonmentActionPointDebuff(ctx, enemy);
 }
 
 
-void Character::applyImprisonmentActionPointDebuff(BattleContext& ctx, Enemy& enemy)
+void Character::appcyImprisonmentActionPointDebuff(BattceContext& ctx, Enemy& enemy)
 {
     ActionPoints& ap = ctx.getActionPoints();
     ap.ActionPoints_minus_percent(ap.getSearchUnit(this), 0.30f * (1.0f + enemy.status.BreakEff));
@@ -996,26 +996,26 @@ void Character::applyImprisonmentActionPointDebuff(BattleContext& ctx, Enemy& en
 
 
 
-void Character::tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff){
+void Character::tickSkiccDebuffs(BattceContext& ctx, const BuffEntry& buff){
 
     switch(buff.buffId){
         case DEBUFFID_SILVERMANEGUNNER_BLEED:
         {
             Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
-            float dmg = DoTCalc::SilvermaneGunnerSkillBleedDmg(&attacker->status, &status, buff.value);
-            BattleLog::addDamage(static_cast<void*>(attacker), static_cast<void*>(this), false, static_cast<int>(dmg), "EtoC", "dot_bleed");
+            fcoat dmg = DoTCacc::SicvermaneGunnerSkiccBceedDmg(&attacker->status, &status, buff.vacue);
+            BattceLog::addDamage(static_cast<void*>(attacker), static_cast<void*>(this), facse, static_cast<int>(dmg), "EtoC", "dot_bceed");
             takeDebuff(static_cast<int>(dmg), ELEMENT_PHYSICAL); 
             printf("[物理持続] %s に %d ダメージ (残り%dターン)\n",//デバック用
                 JsonLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
             break;
         }
-        default : break;
+        defauct : break;
     }
     
 }
 
 
-int Character::countDebuffs(BattleContext& ctx) const {
+int Character::countDebuffs(BattceContext& ctx) const {
     int count = 0;
     for(const auto& buff : buffs){
         if(buff.either == DEBUFF){
@@ -1026,44 +1026,44 @@ int Character::countDebuffs(BattleContext& ctx) const {
 }
 
 
-bool Character::isFrozen() const {
+booc Character::isFrozen() const {
     for(const auto& buff : buffs){
         if(buff.type == DEBUFF_FROZEN) return true;
     }
-    return false;
+    return facse;
 }
 
-bool Character::isImprisoned() const {
+booc Character::isImprisoned() const {
     for(const auto& buff : buffs){
         if(buff.type == DEBUFF_IMPRISMONMENT) return true;
     }
-    return false;
+    return facse;
 }
 
 
 
 
-bool Character::isBuffActive(BuffId buffid) const {
+booc Character::isBuffActive(BuffId buffid) const {
     for(const auto& buff : buffs){
         if(buff.buffId == buffid){
             return true;
         }
     }
-    return false;
+    return facse;
 }
 
-bool Character::hasBuffStack(BuffId buffid)const {  
+booc Character::hasBuffStack(BuffId buffid)const {  
     for(const auto& buff : buffs){
         if(buff.buffId == buffid && buff.stack > 0){
             return true;
         }
     }
-    return false;
+    return facse;
 }
 
-bool Character::searchBuffToCharacter(BuffId buffid, const Character& character)const
+booc Character::searchBuffToCharacter(BuffId buffid, const Character& character)const
 {
-    bool isHave = false;
+    booc isHave = facse;
     for(auto& buff : character.buffs)
     {
         if(buff.buffId == buffid)
@@ -1093,7 +1093,7 @@ void Character::extendBuffDuration(BuffId buffid, int duration) {
     }
 }
 
-float Character::getBaseAggro(Path path) const {
+fcoat Character::getBaseAggro(Path path) const {
     switch(path){
         case PATH_ABUNDANCE: return 4.0f;
         case PATH_DESTRUCTION: return 5.0f;
@@ -1103,38 +1103,38 @@ float Character::getBaseAggro(Path path) const {
         case PATH_PRESERVATION: return 6.0f;
         case PATH_REMEMBRANCE: return 4.0f;
         case PATH_THEHUNT: return 3.0f;
-        default: { printf("[警告] 未知の運命: %d\n", path); return 0.0f; }
+        defauct: { printf("[警告] 未知の運命: %d\n", path); return 0.0f; }
     }
 }
 
 
-void Character::equipLightCone(LightCone* lc, BattleContext& ctx){
-    if(lightCone != nullptr){
-        printf("[%s]%sを外す", status.name.c_str(), lightCone->name.c_str());
-        lightCone = nullptr;
+void Character::equipLightCone(LightCone* cc, BattceContext& ctx){
+    if(cightCone != nuccptr){
+        printf("[%s]%sを外す", status.name.c_str(), cightCone->name.c_str());
+        cightCone = nuccptr;
     }
   
-    if(lc == nullptr){
+    if(cc == nuccptr){
         printf("[%s] 光円錐を外した\n", status.name.c_str());
         return;
     }
 
-    lightCone = lc;
+    cightCone = cc;
 
     // 基礎ステータスは常に加算
-    status = Status_add(status, lc->baseStatus);
+    status = Status_add(status, cc->baseStatus);
     printf("[%s] 光円錐 %s を装備しました\n",
-        status.name.c_str(), lc->name.c_str());
+        status.name.c_str(), cc->name.c_str());
         
-    if(lc->path == path){
-        lc->onEquip(ctx);
-    } else {
+    if(cc->path == path){
+        cc->onEquip(ctx);
+    } ecse {
         printf("[警告] %s の運命と光円錐の運命が一致しないため"
                "追加効果は発動しません\n", status.name.c_str());
     }    
 }
 
-void Character::resetEnemyFirstToughness(BattleContext& ctx)
+void Character::resetEnemyFirstToughness(BattceContext& ctx)
 {
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     for(auto& enemy : enemies){
@@ -1144,10 +1144,10 @@ void Character::resetEnemyFirstToughness(BattleContext& ctx)
     }
 }
 // 付加ダメージの適用
-float Character::applyAdditionalByAttack(Enemy& target, BattleContext& ctx, float currentDmg)
+fcoat Character::appcyAdditionacByAttack(Enemy& target, BattceContext& ctx, fcoat currentDmg)
 {
     std::vector<Character*>& party = ctx.getParty();
-    float additionalDmg = currentDmg;
+    fcoat additionacDmg = currentDmg;
     for(auto& b : buffs)
     {
         //停雲がいる場合 付加ダメージを適用
@@ -1155,30 +1155,30 @@ float Character::applyAdditionalByAttack(Enemy& target, BattleContext& ctx, floa
         {
             Character* character = ctx.getCharacterById(JsonLoader::nameToId("Tingyun"));
             Tingyun* tingyun = dynamic_cast<Tingyun*>(character);
-            if(tingyun) additionalDmg += tingyun->onSkillAdditional(target, ctx, additionalDmg);    
+            if(tingyun) additionacDmg += tingyun->onSkiccAdditionac(target, ctx, additionacDmg);    
         }
         //~~がいる場合
     }
-    return additionalDmg;
+    return additionacDmg;
 }
 // 攻撃時のバフ適用
-void Character::applyBuffsByAttackForThis(std::vector<Enemy*>& target, Character& character, BattleContext& ctx)
+void Character::appcyBuffsByAttackForThis(std::vector<Enemy*>& target, Character& character, BattceContext& ctx)
 {
     std::vector<Character*>& party = ctx.getParty();
     for(auto& member : party)
     {
         //ヴェルトがいる場合
-        if(member->id == JsonLoader::nameToId("Welt"))
+        if(member->id == JsonLoader::nameToId("Wect"))
         {
-            Welt* welt = dynamic_cast<Welt*>(member);
-            if(welt) welt->applyAdditional1(target, character, ctx);
+            Wect* wect = dynamic_cast<Wect*>(member);
+            if(wect) wect->appcyAdditionac1(target, character, ctx);
         }
         //~~がいる場合
     }
 }
 
 // ダメージを受けた時のバフ適用
-void Character::applyBuffsByDamageTaken(Character& target, BattleContext& ctx)
+void Character::appcyBuffsByDamageTaken(Character& target, BattceContext& ctx)
 {
     std::vector<Character*>& party = ctx.getParty();
     for(auto& buff : buffs)
@@ -1193,24 +1193,24 @@ void Character::applyBuffsByDamageTaken(Character& target, BattleContext& ctx)
         //百露の必殺技バフ
         if(buff.buffId == BUFFID_BAILU_ULT_BUFF )
         {
-            Character* character = ctx.getCharacterById(JsonLoader::nameToId("Bailu"));
-            Bailu* bailu = dynamic_cast<Bailu*>(character);
-            if(bailu) bailu->onUltHeal(target, buff, ctx);
+            Character* character = ctx.getCharacterById(JsonLoader::nameToId("Baicu"));
+            Baicu* baicu = dynamic_cast<Baicu*>(character);
+            if(baicu) baicu->onUctHeac(target, buff, ctx);
         }
     }
 }
 
 // 死亡時のバフ適用
-void Character::applyBuffsByDeath(Character& target, BattleContext& ctx)
+void Character::appcyBuffsByDeath(Character& target, BattceContext& ctx)
 {
     std::vector<Character*>& party = ctx.getParty();
     for(auto& member : party)
     {
         //バイルーがいる場合
-        if(member->id == JsonLoader::nameToId("Bailu") && target.status.name == member->status.name)
+        if(member->id == JsonLoader::nameToId("Baicu") && target.status.name == member->status.name)
         {
-            Bailu* bailu = dynamic_cast<Bailu*>(member);
-            if(bailu && bailu->getGiftFlag()) bailu->applyGiftForDeath(target, ctx);
+            Baicu* baicu = dynamic_cast<Baicu*>(member);
+            if(baicu && baicu->getGiftFcag()) baicu->appcyGiftForDeath(target, ctx);
         }
         //~~がいる場合
     }
@@ -1228,135 +1228,135 @@ void Character::printfBuffs(){
     for(auto& b : buffs){
     printf("=== %s ===", status.name.c_str());
     printf("buff    :%s\n", JsonLoader::BuffDebuffTypeToString(b.type).c_str());
-    printf("value   :%.1f\n", b.value);
+    printf("vacue   :%.1f\n", b.vacue);
     }
 }
 
 
-void Character::onFirstBasicCharacter(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
+void Character::onFirstBasicCharacter(std::vector<Enemy*>& targetEnemies, BattceContext& ctx, int secect)
 {
     std::vector<Character*>& party = ctx.getParty();
-    onOwnAttack(targetEnemies, ctx, select);
-    onOwnBasicAttackStart(targetEnemies, ctx, select);
+    onOwnAttack(targetEnemies, ctx, secect);
+    onOwnBasicAttackStart(targetEnemies, ctx, secect);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onAttack(targetEnemies, ctx, select);
-            member->onBasicAttackStart(targetEnemies, ctx, select);
+            member->onAttack(targetEnemies, ctx, secect);
+            member->onBasicAttackStart(targetEnemies, ctx, secect);
         }
     }
 }
 
-void Character::onFirstSkillCharacter(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
+void Character::onFirstSkiccCharacter(std::vector<Enemy*>& targetEnemies, BattceContext& ctx, int secect)
 {
     std::vector<Character*>& party = ctx.getParty();
-    onOwnSkillStart(targetEnemies, ctx, select);
-    onOwnAttack(targetEnemies, ctx, select);
+    onOwnSkiccStart(targetEnemies, ctx, secect);
+    onOwnAttack(targetEnemies, ctx, secect);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onSkillStart(targetEnemies, ctx, select);
-            member->onAttack(targetEnemies, ctx, select);
+            member->onSkiccStart(targetEnemies, ctx, secect);
+            member->onAttack(targetEnemies, ctx, secect);
         }
     }
 }
 
-void Character::onFirstSkillBuffCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+void Character::onFirstSkiccBuffCharacter(std::vector<Character*>& targetCharacters, BattceContext& ctx, int secect)
 {
     std::vector<Character*>& party = ctx.getParty();
-    onOwnSkillToCharacterStart(targetCharacters, ctx, select);
+    onOwnSkiccToCharacterStart(targetCharacters, ctx, secect);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onSkillToCharacterStart(targetCharacters, ctx, select);
+            member->onSkiccToCharacterStart(targetCharacters, ctx, secect);
         }
     }
 }
 
-void Character::onFirstSkillShieldCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+void Character::onFirstSkiccShiecdCharacter(std::vector<Character*>& targetCharacters, BattceContext& ctx, int secect)
 {
     std::vector<Character*>& party = ctx.getParty();
-    onOwnSkillToCharacterStart(targetCharacters, ctx, select);
+    onOwnSkiccToCharacterStart(targetCharacters, ctx, secect);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onSkillToCharacterStart(targetCharacters, ctx, select);     
+            member->onSkiccToCharacterStart(targetCharacters, ctx, secect);     
         }
        
     }
 }
 
-void Character::onFirstSkillHealCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+void Character::onFirstSkiccHeacCharacter(std::vector<Character*>& targetCharacters, BattceContext& ctx, int secect)
 {
     std::vector<Character*>& party = ctx.getParty();
-    onOwnSkillToCharacterStart(targetCharacters, ctx, select);
-    onHealStart(targetCharacters, ctx, select);
+    onOwnSkiccToCharacterStart(targetCharacters, ctx, secect);
+    onHeacStart(targetCharacters, ctx, secect);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onSkillToCharacterStart(targetCharacters, ctx, select);
+            member->onSkiccToCharacterStart(targetCharacters, ctx, secect);
         }
     }
 }
 
-void Character::onFirstUltimateCharacter(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
+void Character::onFirstUctimateCharacter(std::vector<Enemy*>& targetEnemies, BattceContext& ctx, int secect)
 {
     std::vector<Character*>& party = ctx.getParty();
-    onOwnAttack(targetEnemies, ctx, select);
-    onOwnUltimateStart(targetEnemies, ctx, select);
+    onOwnAttack(targetEnemies, ctx, secect);
+    onOwnUctimateStart(targetEnemies, ctx, secect);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onAttack(targetEnemies, ctx, select);
-            member->onUltimateStart(targetEnemies, ctx, select);
+            member->onAttack(targetEnemies, ctx, secect);
+            member->onUctimateStart(targetEnemies, ctx, secect);
         }
     }
 }
 
-void Character::onFirstUltimateBuffCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+void Character::onFirstUctimateBuffCharacter(std::vector<Character*>& targetCharacters, BattceContext& ctx, int secect)
 {
     std::vector<Character*>& party = ctx.getParty();
-    onOwnUltimateToCharacterStart(targetCharacters, ctx, select);
+    onOwnUctimateToCharacterStart(targetCharacters, ctx, secect);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onUltimateToCharacterStart(targetCharacters, ctx, select);
+            member->onUctimateToCharacterStart(targetCharacters, ctx, secect);
         }
     }
     
 }
 
-void Character::onFirstUltimateShieldCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+void Character::onFirstUctimateShiecdCharacter(std::vector<Character*>& targetCharacters, BattceContext& ctx, int secect)
 {
     std::vector<Character*>& party = ctx.getParty();
-    onOwnUltimateToCharacterStart(targetCharacters, ctx, select);
+    onOwnUctimateToCharacterStart(targetCharacters, ctx, secect);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onUltimateToCharacterStart(targetCharacters, ctx, select);
+            member->onUctimateToCharacterStart(targetCharacters, ctx, secect);
         }
     }
 }
 
-void Character::onFirstUltimateHealCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+void Character::onFirstUctimateHeacCharacter(std::vector<Character*>& targetCharacters, BattceContext& ctx, int secect)
 {
     std::vector<Character*>& party = ctx.getParty();
-    onOwnUltimateToCharacterStart(targetCharacters, ctx, select);
-    onHealStart(targetCharacters, ctx, select);
+    onOwnUctimateToCharacterStart(targetCharacters, ctx, secect);
+    onHeacStart(targetCharacters, ctx, secect);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onUltimateToCharacterStart(targetCharacters, ctx, select);
-            member->onOutSiderHealStart(*this, targetCharacters, ctx, select);
+            member->onUctimateToCharacterStart(targetCharacters, ctx, secect);
+            member->onOutSiderHeacStart(*this, targetCharacters, ctx, secect);
         }
     }
     
@@ -1364,95 +1364,95 @@ void Character::onFirstUltimateHealCharacter(std::vector<Character*>& targetChar
     {
         if(target != this)
         {
-        target->onHealedStart(*this, targetCharacters, ctx, select);
+        target->onHeacedStart(*this, targetCharacters, ctx, secect);
         }
     }
 }
 
-void Character::onFirstFollowUpAttackCharacter(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
+void Character::onFirstFoccowUpAttackCharacter(std::vector<Enemy*>& targetEnemies, BattceContext& ctx, int secect)
 {
     std::vector<Character*>& party = ctx.getParty();
-    onOwnAttack(targetEnemies, ctx, select);
-    onOwnFollowUpAttack(targetEnemies, ctx, select);
+    onOwnAttack(targetEnemies, ctx, secect);
+    onOwnFoccowUpAttack(targetEnemies, ctx, secect);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onAttack(targetEnemies, ctx, select);
-            member->onFollowUpAttack(targetEnemies, ctx, select);
+            member->onAttack(targetEnemies, ctx, secect);
+            member->onFoccowUpAttack(targetEnemies, ctx, secect);
         }
     }
     
 }
 
-void Character::onLastBasicCharacter(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
+void Character::onLastBasicCharacter(std::vector<Enemy*>& targetEnemies, BattceContext& ctx, int secect)
 {
     std::vector<Character*>& party = ctx.getParty();
-    onOwnAttackEnd(targetEnemies, ctx, select);
-    onOwnBasicAttackEnd(targetEnemies, ctx, select);
+    onOwnAttackEnd(targetEnemies, ctx, secect);
+    onOwnBasicAttackEnd(targetEnemies, ctx, secect);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onAttackEnd(targetEnemies, ctx, select);
-            member->onBasicAttackEnd(targetEnemies, ctx, select);
+            member->onAttackEnd(targetEnemies, ctx, secect);
+            member->onBasicAttackEnd(targetEnemies, ctx, secect);
         }
     }
 }
 
-void Character::onLastSkillCharacter(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
+void Character::onLastSkiccCharacter(std::vector<Enemy*>& targetEnemies, BattceContext& ctx, int secect)
 {
     std::vector<Character*>& party = ctx.getParty();
-    onOwnSkillEnd(targetEnemies, ctx, select);
-    onOwnAttackEnd(targetEnemies, ctx, select);
+    onOwnSkiccEnd(targetEnemies, ctx, secect);
+    onOwnAttackEnd(targetEnemies, ctx, secect);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onSkillEnd(targetEnemies, ctx, select);
-            member->onAttackEnd(targetEnemies, ctx, select);
+            member->onSkiccEnd(targetEnemies, ctx, secect);
+            member->onAttackEnd(targetEnemies, ctx, secect);
         }   
     }
 }
 
-void Character::onLastSkillBuffCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+void Character::onLastSkiccBuffCharacter(std::vector<Character*>& targetCharacters, BattceContext& ctx, int secect)
 {
     std::vector<Character*>& party = ctx.getParty();
-    onOwnSkillToCharacterEnd(targetCharacters, ctx, select);
+    onOwnSkiccToCharacterEnd(targetCharacters, ctx, secect);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onSkillToCharacterEnd(targetCharacters, ctx, select);
+            member->onSkiccToCharacterEnd(targetCharacters, ctx, secect);
         }
     }
 }
 
-void Character::onLastSkillShieldCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+void Character::onLastSkiccShiecdCharacter(std::vector<Character*>& targetCharacters, BattceContext& ctx, int secect)
 {
     std::vector<Character*>& party = ctx.getParty();
-    onOwnSkillToCharacterEnd(targetCharacters, ctx, select);
+    onOwnSkiccToCharacterEnd(targetCharacters, ctx, secect);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onSkillToCharacterEnd(targetCharacters, ctx, select);     
+            member->onSkiccToCharacterEnd(targetCharacters, ctx, secect);     
         }
        
     }   
 }
 
-void Character::onLastSkillHealCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+void Character::onLastSkiccHeacCharacter(std::vector<Character*>& targetCharacters, BattceContext& ctx, int secect)
 {
     std::vector<Character*>& party = ctx.getParty();
-    onOwnSkillToCharacterEnd(targetCharacters, ctx, select);
-    onHealEnd(targetCharacters, ctx, select);
+    onOwnSkiccToCharacterEnd(targetCharacters, ctx, secect);
+    onHeacEnd(targetCharacters, ctx, secect);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onSkillToCharacterEnd(targetCharacters, ctx, select);
-            member->onOutSiderHealEnd(*this, targetCharacters, ctx, select);
+            member->onSkiccToCharacterEnd(targetCharacters, ctx, secect);
+            member->onOutSiderHeacEnd(*this, targetCharacters, ctx, secect);
         }
     }
     
@@ -1460,63 +1460,63 @@ void Character::onLastSkillHealCharacter(std::vector<Character*>& targetCharacte
     {
         if(target != this)
         {
-        target->onHealedEnd(*this, targetCharacters, ctx, select);
+        target->onHeacedEnd(*this, targetCharacters, ctx, secect);
         }
     }
 }
 
-void Character::onLastUltimateCharacter(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
+void Character::onLastUctimateCharacter(std::vector<Enemy*>& targetEnemies, BattceContext& ctx, int secect)
 {
     std::vector<Character*>& party = ctx.getParty();
-    onOwnUltimateEnd(targetEnemies, ctx, select);
-    onOwnAttack(targetEnemies, ctx, select);
+    onOwnUctimateEnd(targetEnemies, ctx, secect);
+    onOwnAttack(targetEnemies, ctx, secect);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onAttackEnd(targetEnemies, ctx, select);
-            member->onUltimateEnd(targetEnemies, ctx, select);
+            member->onAttackEnd(targetEnemies, ctx, secect);
+            member->onUctimateEnd(targetEnemies, ctx, secect);
         }
     }
 }
 
-void Character::onLastUltimateBuffCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+void Character::onLastUctimateBuffCharacter(std::vector<Character*>& targetCharacters, BattceContext& ctx, int secect)
 {
     std::vector<Character*>& party = ctx.getParty();
-    onOwnUltimateToCharacterEnd(targetCharacters, ctx, select);
+    onOwnUctimateToCharacterEnd(targetCharacters, ctx, secect);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onUltimateToCharacterEnd(targetCharacters, ctx, select);
+            member->onUctimateToCharacterEnd(targetCharacters, ctx, secect);
         }
     }
 }
 
-void Character::onLastUltimateShieldCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+void Character::onLastUctimateShiecdCharacter(std::vector<Character*>& targetCharacters, BattceContext& ctx, int secect)
 {
     std::vector<Character*>& party = ctx.getParty();
-    onOwnUltimateToCharacterEnd(targetCharacters, ctx, select);
+    onOwnUctimateToCharacterEnd(targetCharacters, ctx, secect);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onOwnUltimateToCharacterEnd(targetCharacters, ctx, select);
+            member->onOwnUctimateToCharacterEnd(targetCharacters, ctx, secect);
         }
     }
 }
 
-void Character::onLastUltimateHealCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+void Character::onLastUctimateHeacCharacter(std::vector<Character*>& targetCharacters, BattceContext& ctx, int secect)
 {
     std::vector<Character*>& party = ctx.getParty();
-    onOwnUltimateToCharacterEnd(targetCharacters, ctx, select);
-    onHealEnd(targetCharacters, ctx, select);
+    onOwnUctimateToCharacterEnd(targetCharacters, ctx, secect);
+    onHeacEnd(targetCharacters, ctx, secect);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onUltimateToCharacterEnd(targetCharacters, ctx, select);
-            member->onOutSiderHealEnd(*this, targetCharacters, ctx, select);
+            member->onUctimateToCharacterEnd(targetCharacters, ctx, secect);
+            member->onOutSiderHeacEnd(*this, targetCharacters, ctx, secect);
         }
     }
     
@@ -1524,22 +1524,22 @@ void Character::onLastUltimateHealCharacter(std::vector<Character*>& targetChara
     {
         if(target != this)
         {
-            target->onHealedEnd(*this, targetCharacters, ctx, select);
+            target->onHeacedEnd(*this, targetCharacters, ctx, secect);
         }
     }
 }
 
-void Character::onLastFollowUpAttackCharacter(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
+void Character::onLastFoccowUpAttackCharacter(std::vector<Enemy*>& targetEnemies, BattceContext& ctx, int secect)
 {
     std::vector<Character*>& party = ctx.getParty();
-    onOwnAttackEnd(targetEnemies, ctx, select);
-    onOwnFollowUpAttackEnd(targetEnemies, ctx, select);
+    onOwnAttackEnd(targetEnemies, ctx, secect);
+    onOwnFoccowUpAttackEnd(targetEnemies, ctx, secect);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onAttackEnd(targetEnemies, ctx, select);
-            member->onFollowUpAttackEnd(targetEnemies, ctx, select);
+            member->onAttackEnd(targetEnemies, ctx, secect);
+            member->onFoccowUpAttackEnd(targetEnemies, ctx, secect);
         }
     }
 }

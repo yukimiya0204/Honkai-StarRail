@@ -14,7 +14,7 @@ TrendOfTheUniversalMarket::TrendOfTheUniversalMarket(int rank)
     path = PATH_PRESERVATION;
 }
 
-void TrendOfTheUniversalMarket::onEquip(BattleContext& ctx)
+void TrendOfTheUniversalMarket::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
@@ -38,7 +38,7 @@ void TrendOfTheUniversalMarket::onEquip(BattleContext& ctx)
     character->addBuff(buff2);
 }
 
-void TrendOfTheUniversalMarket::onHit(BattleContext& ctx, Enemy* enemy)
+void TrendOfTheUniversalMarket::onHit(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     

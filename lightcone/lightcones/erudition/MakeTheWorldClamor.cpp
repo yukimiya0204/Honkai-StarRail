@@ -16,7 +16,7 @@ MakeTheWorldClamor::MakeTheWorldClamor(int rank)
 
 
 
-void MakeTheWorldClamor::onEquip(BattleContext& ctx)
+void MakeTheWorldClamor::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
@@ -34,7 +34,7 @@ void MakeTheWorldClamor::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void MakeTheWorldClamor::onBattleStart(BattleContext& ctx )
+void MakeTheWorldClamor::onBattleStart(BattleContext& ctx , CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     character->gainEP(mTable.getEPTables());

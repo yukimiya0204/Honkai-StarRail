@@ -17,7 +17,7 @@ TheBirthOfTheSelf::TheBirthOfTheSelf(int rank)
 
 
 
-void TheBirthOfTheSelf::onEquip(BattleContext& ctx)
+void TheBirthOfTheSelf::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
@@ -35,7 +35,7 @@ void TheBirthOfTheSelf::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void TheBirthOfTheSelf::onWarmerInspectEnemy(BattleContext& ctx , Enemy* enemy)
+void TheBirthOfTheSelf::onWarmerInspectEnemy(BattleContext& ctx , Enemy* enemy, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if (enemy->status.CurrentHp * 2 > enemy->status.MaxHp) return;  
@@ -46,7 +46,7 @@ void TheBirthOfTheSelf::onWarmerInspectEnemy(BattleContext& ctx , Enemy* enemy)
     }
 }
 
-void TheBirthOfTheSelf::onWarmerInspectEnemyEnd(BattleContext& ctx , Enemy*)
+void TheBirthOfTheSelf::onWarmerInspectEnemyEnd(BattleContext& ctx , Enemy*, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if (isActivated) {

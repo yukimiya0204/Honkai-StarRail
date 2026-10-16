@@ -7,8 +7,8 @@
 class PoisedToBloom : public LightCone {
 public:
     PoisedToBloom(int rank);
-    void onEquip(BattleContext& ctx) override;    
-    void onBattleStart(BattleContext& ctx) override;
+    void onEquip(BattleContext& ctx, CharacterID characterId) override;    
+    void onBattleStart(BattleContext& ctx, CharacterID characterId) override;
 private:
 
     PoisedToBloomTables mTable;

@@ -16,7 +16,7 @@ IndeliblePromise::IndeliblePromise(int rank)
 
 
 
-void IndeliblePromise::onEquip(BattleContext& ctx)
+void IndeliblePromise::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
@@ -37,7 +37,7 @@ void IndeliblePromise::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void IndeliblePromise::onWarmerUltimate(BattleContext& ctx , std::vector<Enemy*>&, int select)
+void IndeliblePromise::onWarmerUltimate(BattleContext& ctx , std::vector<Enemy*>&, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;

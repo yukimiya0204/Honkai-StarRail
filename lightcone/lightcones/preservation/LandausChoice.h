@@ -7,7 +7,7 @@
 class LandausChoice : public LightCone {
 public:
     LandausChoice(int rank);
-    void onEquip(BattleContext& ctx) override;
+    void onEquip(BattleContext& ctx, CharacterID characterId) override;
 private:
 
     LandausChoiceTables mTable;

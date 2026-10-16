@@ -180,8 +180,8 @@ float Yanqing::applyGiftFollowUpAttack(float currentDmg, Enemy& target, BattleCo
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstFollowUpAttackLightCone(ctx, targetEnemies, select);
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
+    lightCone->onFirstFollowUpAttackLightCone(ctx, targetEnemies, select, id);
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
     //キャラの処理
     onFirstFollowUpAttackCharacter(targetEnemies, ctx, select);
 
@@ -205,7 +205,7 @@ float Yanqing::applyGiftFollowUpAttack(float currentDmg, Enemy& target, BattleCo
             dmg_total += dmg;
             // ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "followup_total" );
-            lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
+            lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
         }
 
         //靭性削り
@@ -215,8 +215,8 @@ float Yanqing::applyGiftFollowUpAttack(float currentDmg, Enemy& target, BattleCo
     //遺物の処理
 
     //光円錐の処理
-    lightCone->onLastFollowUpAttackLightCone(ctx, targetEnemies, select);
-    lightCone->onLastInspectEnemyLightCone(ctx, &target);
+    lightCone->onLastFollowUpAttackLightCone(ctx, targetEnemies, select, id);
+    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
     //キャラの処理
     onLastFollowUpAttackCharacter(targetEnemies, ctx, select);
     return dmg_total;
@@ -346,8 +346,8 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstBasicLightCone(ctx, targetEnemies, select);
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
+    lightCone->onFirstBasicLightCone(ctx, targetEnemies, select, id);
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
     //キャラの処理
     onFirstBasicCharacter(targetEnemies, ctx, select);
 
@@ -372,7 +372,7 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             dmg_total += dmg;
 
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
-            lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
+            lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
         }
         //靭性削り 
         reductionToughness(target, 10.0f, ELEMENT_ICE, ctx);
@@ -388,8 +388,8 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
 
     //光円錐の処理
-    lightCone->onLastBasicLightCone(ctx, targetEnemies, select);
-    lightCone->onLastInspectEnemyLightCone(ctx, &target);
+    lightCone->onLastBasicLightCone(ctx, targetEnemies, select, id);
+    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
     //キャラの処理
     onLastBasicCharacter(targetEnemies, ctx, select);
     //この先固定の処理
@@ -419,8 +419,8 @@ void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstSkillLightCone(ctx, targetEnemies, select);
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
+    lightCone->onFirstSkillLightCone(ctx, targetEnemies, select, id);
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
     //キャラの処理
     onFirstSkillCharacter(targetEnemies, ctx, select);
     //EPの追加　変更
@@ -444,7 +444,7 @@ void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
             dmg_total += dmg;
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
-            lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
+            lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
         }
         //靭性削り
         reductionToughness(target, 20.0f, ELEMENT_ICE, ctx); 
@@ -460,8 +460,8 @@ void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
 
     //光円錐の処理
-    lightCone->onLastSkillLightCone(ctx, targetEnemies, select);
-    lightCone->onLastInspectEnemyLightCone(ctx, &target);
+    lightCone->onLastSkillLightCone(ctx, targetEnemies, select, id);
+    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
     //キャラの処理
     onLastSkillCharacter(targetEnemies, ctx, select);
     applyGiftBuffBySkill();
@@ -497,8 +497,8 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstUltimateLightCone(ctx, targetEnemies, select);
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
+    lightCone->onFirstUltimateLightCone(ctx, targetEnemies, select, id);
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
     //キャラの処理
     onFirstUltimateCharacter(targetEnemies, ctx, select);
     applyUltCritRateBuff();
@@ -528,7 +528,7 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
 
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "ult_total" );
-        lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
+        lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
 
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "ult_total", ctx);
@@ -536,8 +536,8 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理    
 
     //光円錐の処理
-    lightCone->onLastUltimateLightCone(ctx, targetEnemies, select);
-    lightCone->onLastInspectEnemyLightCone(ctx, &target);
+    lightCone->onLastUltimateLightCone(ctx, targetEnemies, select, id);
+    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
     //キャラの処理
     onLastUltimateCharacter(targetEnemies, ctx, select);
 

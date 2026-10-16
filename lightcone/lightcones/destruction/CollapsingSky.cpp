@@ -14,7 +14,7 @@ CollapsingSky::CollapsingSky(int rank)
 
 
 
-void CollapsingSky::onEquip(BattleContext& ctx)
+void CollapsingSky::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry basicBuff;

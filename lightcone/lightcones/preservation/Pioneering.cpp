@@ -15,7 +15,7 @@ Pioneering::Pioneering(int rank)
 
 
 
-void Pioneering::onEquip(BattleContext& ctx)
+void Pioneering::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
@@ -37,7 +37,7 @@ void Pioneering::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void Pioneering::onWarmerBreakEff(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
+void Pioneering::onWarmerBreakEff(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     float heal = character->status.MaxHp * mTable.getHpHealRateTables();

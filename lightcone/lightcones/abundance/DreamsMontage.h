@@ -7,9 +7,9 @@
 class DreamsMontage : public LightCone {
 public:
     DreamsMontage(int rank);
-    void onEquip(BattleContext& ctx) override;
-    void onMyTurnStart(BattleContext& ctx) override;
-    void onWarmerInspectEnemyEnd(BattleContext& ctx, Enemy* enemy) override;
+    void onEquip(BattleContext& ctx, CharacterID characterId) override;
+    void onMyTurnStart(BattleContext& ctx, CharacterID characterId) override;
+    void onWarmerInspectEnemyEnd(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
 private:    
 
     DreamsMontageTables mTable;

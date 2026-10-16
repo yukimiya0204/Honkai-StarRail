@@ -7,7 +7,7 @@
 class LingeringTear : public LightCone {
 public:
     LingeringTear(int rank);
-    void onEquip(BattleContext& ctx) override;
+    void onEquip(BattleContext& ctx, CharacterID characterId) override;
 private:
     
 

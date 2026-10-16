@@ -14,7 +14,7 @@ Multiplication::Multiplication(int rank)
 
 
 
-void Multiplication::onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*>&, int select)
+void Multiplication::onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     ActionPoints& ap = ctx.getActionPoints();

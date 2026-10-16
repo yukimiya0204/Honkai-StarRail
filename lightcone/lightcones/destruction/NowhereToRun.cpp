@@ -17,7 +17,7 @@ NowhereToRun::NowhereToRun(int rank)
 
 
 
-void NowhereToRun::onEquip(BattleContext& ctx)
+void NowhereToRun::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
@@ -55,7 +55,7 @@ void NowhereToRun::onEquip(BattleContext& ctx)
     character->addBuff(healBuff);
 }
 
-void NowhereToRun::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
+void NowhereToRun::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     float healAmount = character->status.RealAtk * mTable.getHealMultiplierTables();

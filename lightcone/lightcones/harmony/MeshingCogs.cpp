@@ -15,7 +15,7 @@ MeshingCogs::MeshingCogs(int rank)
 
 
 
-void MeshingCogs::onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>&, int select)
+void MeshingCogs::onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if(restoredThisTurn) return;
@@ -23,7 +23,7 @@ void MeshingCogs::onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>&, in
     restoredThisTurn = true;
 }
 
-void MeshingCogs::onWarmerHit(BattleContext& ctx, Enemy*)
+void MeshingCogs::onWarmerHit(BattleContext& ctx, Enemy*, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if(restoredThisTurn) return;
@@ -31,7 +31,7 @@ void MeshingCogs::onWarmerHit(BattleContext& ctx, Enemy*)
     restoredThisTurn = true;
 }
 
-void MeshingCogs::onMyTurnStart(BattleContext& ctx)
+void MeshingCogs::onMyTurnStart(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     restoredThisTurn = false;

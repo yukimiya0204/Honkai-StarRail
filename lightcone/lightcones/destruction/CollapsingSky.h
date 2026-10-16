@@ -9,7 +9,7 @@ public:
     CollapsingSky(int rank);
 
     // 通常攻撃・スキルの与ダメージをブースト
-    void onEquip(BattleContext& ctx)    override;
+    void onEquip(BattleContext& ctx, CharacterID characterId)    override;
 
 private:
 

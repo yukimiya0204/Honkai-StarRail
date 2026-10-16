@@ -6,8 +6,8 @@
 class CarveTheMoonWeaveTheClouds : public LightCone {
 public:
     CarveTheMoonWeaveTheClouds(int rank);
-    void onMyTurnStart(BattleContext& ctx) override;
-    void onWarmerDeath(BattleContext& ctx, Enemy* enemy) override;
+    void onMyTurnStart(BattleContext& ctx, CharacterID characterId) override;
+    void onWarmerDeath(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
 private:
     
     CarveTheMoonWeaveTheCloudsTables mTable;enum Effect {

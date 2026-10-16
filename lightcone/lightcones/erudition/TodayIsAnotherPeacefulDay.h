@@ -7,7 +7,7 @@
 class TodayIsAnotherPeacefulDay : public LightCone {
 public:
     TodayIsAnotherPeacefulDay(int rank);
-    void onBattleStart(BattleContext& ctx) override;
+    void onBattleStart(BattleContext& ctx, CharacterID characterId) override;
 private:
 
     TodayIsAnotherPeacefulDayTables mTable;

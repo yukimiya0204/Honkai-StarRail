@@ -7,9 +7,9 @@
 class PostOpConversation : public LightCone {
 public:
     PostOpConversation(int rank);
-    void onEquip(BattleContext& ctx) override;
-    void onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select) override;
-    void onWarmerUltimateEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select) override;
+    void onEquip(BattleContext& ctx, CharacterID characterId) override;
+    void onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+    void onWarmerUltimateEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
     private:
 
     PostOpConversationTables mTable;

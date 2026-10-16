@@ -16,7 +16,7 @@ GeniusesRepose::GeniusesRepose(int rank)
 
 
 
-void GeniusesRepose::onEquip(BattleContext& ctx)
+void GeniusesRepose::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
@@ -34,7 +34,7 @@ void GeniusesRepose::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void GeniusesRepose::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
+void GeniusesRepose::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};

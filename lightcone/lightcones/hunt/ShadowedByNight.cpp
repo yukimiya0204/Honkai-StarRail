@@ -16,7 +16,7 @@ ShadowedByNight::ShadowedByNight(int rank)
 
 
 
-void ShadowedByNight::onEquip(BattleContext& ctx)
+void ShadowedByNight::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
@@ -54,7 +54,7 @@ void ShadowedByNight::grantSpdBoost(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void ShadowedByNight::onBattleStart(BattleContext& ctx )
+void ShadowedByNight::onBattleStart(BattleContext& ctx , CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if(isActivated) return;
@@ -62,7 +62,7 @@ void ShadowedByNight::onBattleStart(BattleContext& ctx )
     isActivated = true;
 }
 
-void ShadowedByNight::onWarmerBreakEff(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
+void ShadowedByNight::onWarmerBreakEff(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if(isActivated) return;
@@ -70,7 +70,7 @@ void ShadowedByNight::onWarmerBreakEff(BattleContext& ctx, std::vector<Enemy*>& 
     isActivated = true;
 }
 
-void ShadowedByNight::onMyTurnStart(BattleContext& ctx)
+void ShadowedByNight::onMyTurnStart(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if(isActivated)

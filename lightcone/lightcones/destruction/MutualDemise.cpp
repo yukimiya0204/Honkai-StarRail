@@ -17,7 +17,7 @@ MutualDemise::MutualDemise(int rank)
 
 
 
-void MutualDemise::onTurnStart(BattleContext& ctx)
+void MutualDemise::onTurnStart(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     const bool shouldBeActive = character->status.CurrentHp < character->status.MaxHp * mTable.getStandardHp();

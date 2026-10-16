@@ -6,9 +6,9 @@
 class UntoTomorrowsMorrow : public LightCone {
 public:
     UntoTomorrowsMorrow(int rank);
-    void onEquip(BattleContext& ctx) override;
-    void onBattleStart(BattleContext& ctx) override;
-    void onTurnStart(BattleContext& ctx) override;
+    void onEquip(BattleContext& ctx, CharacterID characterId) override;
+    void onBattleStart(BattleContext& ctx, CharacterID characterId) override;
+    void onTurnStart(BattleContext& ctx, CharacterID characterId) override;
 private:
     
     UntoTomorrowsMorrowTables mTable;void applyDmgBoost(BattleContext& ctx);

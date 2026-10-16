@@ -18,7 +18,7 @@ CarveTheMoonWeaveTheClouds::CarveTheMoonWeaveTheClouds(int rank)
 
 
 
-void CarveTheMoonWeaveTheClouds::onMyTurnStart(BattleContext& ctx)
+void CarveTheMoonWeaveTheClouds::onMyTurnStart(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     int effect = RandomGen::getRandomInt(Effect::EFFECT_ATK_UP, Effect::EFFECT_ENERGY_REGEN_UP);
@@ -58,7 +58,7 @@ void CarveTheMoonWeaveTheClouds::onMyTurnStart(BattleContext& ctx)
     }
 }
 
-void CarveTheMoonWeaveTheClouds::onWarmerDeath(BattleContext& ctx, Enemy* enemy)
+void CarveTheMoonWeaveTheClouds::onWarmerDeath(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if(mTable.getPreviousEffect() == EFFECT_ATK_UP) 

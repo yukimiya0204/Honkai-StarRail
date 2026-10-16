@@ -7,7 +7,7 @@
 class Sneering : public LightCone {
 public:
     Sneering(int rank);
-    void onEquip(BattleContext& ctx) override;
+    void onEquip(BattleContext& ctx, CharacterID characterId) override;
 private:
     SneeringTables mTable;
 };

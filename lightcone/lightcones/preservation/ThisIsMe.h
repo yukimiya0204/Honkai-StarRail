@@ -6,8 +6,8 @@
 class ThisIsMe : public LightCone {
 public:
     ThisIsMe(int rank);
-    void onEquip(BattleContext& ctx) override;
-    void onWarmerUltimateEnd(BattleContext& ctx, std::vector<Enemy*>& enemies, int select) override;
+    void onEquip(BattleContext& ctx, CharacterID characterId) override;
+    void onWarmerUltimateEnd(BattleContext& ctx, std::vector<Enemy*>& enemies, int select, CharacterID characterId) override;
     float getAdditiveValue(BattleContext& ctx, Unit_ID enemy_id);
 
 private:

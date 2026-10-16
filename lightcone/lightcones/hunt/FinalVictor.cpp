@@ -17,7 +17,7 @@ FinalVictor::FinalVictor(int rank)
 
 
 
-void FinalVictor::onEquip(BattleContext& ctx)
+void FinalVictor::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
@@ -35,7 +35,7 @@ void FinalVictor::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void FinalVictor::onWarmerCriticalHit(BattleContext& ctx, Enemy* enemy)
+void FinalVictor::onWarmerCriticalHit(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if(!isCritOnAttack) 
@@ -73,7 +73,7 @@ void FinalVictor::onWarmerCriticalHit(BattleContext& ctx, Enemy* enemy)
     }
 }
 
-void FinalVictor::onTurnEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies)
+void FinalVictor::onTurnEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry& buff = character->getBuff(BUFFID_FINAL_VICTOR_CRIT_DMG_UP);

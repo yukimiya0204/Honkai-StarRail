@@ -14,7 +14,7 @@ Mediation::Mediation(int rank)
 
 
 
-void Mediation::onBattleStart(BattleContext& ctx)
+void Mediation::onBattleStart(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     std::vector<Character*> party = ctx.getParty();

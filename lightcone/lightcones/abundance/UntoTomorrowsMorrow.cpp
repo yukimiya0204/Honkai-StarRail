@@ -16,7 +16,7 @@ UntoTomorrowsMorrow::UntoTomorrowsMorrow(int rank)
 
 
 
-void UntoTomorrowsMorrow::onEquip(BattleContext& ctx)
+void UntoTomorrowsMorrow::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
@@ -56,13 +56,13 @@ void UntoTomorrowsMorrow::applyDmgBoost(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void UntoTomorrowsMorrow::onBattleStart(BattleContext& ctx)
+void UntoTomorrowsMorrow::onBattleStart(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     applyDmgBoost(ctx);
 }
 
-void UntoTomorrowsMorrow::onTurnStart(BattleContext& ctx)
+void UntoTomorrowsMorrow::onTurnStart(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     for(Character* c : ctx.getParty())

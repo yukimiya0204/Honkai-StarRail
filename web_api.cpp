@@ -93,7 +93,7 @@ void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCou
 
     for(auto& c : party) {
         c->onBattleStart(ctx);
-        if(c->lightCone != nullptr) c->lightCone->onBattleStart(ctx);
+        if(c->lightCone != nullptr) c->lightCone->onBattleStart(ctx, c->id);
     }
     
 }
@@ -382,7 +382,7 @@ static int advanceUntilPlayerTurn(){
         c->onAlive(ctx);
         c->onTurnStart(ctx);
         if(!c->isSamePath) continue;          // ← ガード追加
-        c->lightCone->onTurnStart(ctx);
+        c->lightCone->onTurnStart(ctx, c->id);
         
         status_CalcAgain(true);//ステータス再計算
     }
@@ -400,7 +400,7 @@ static int advanceUntilPlayerTurn(){
             Character* c = (Character*)next->unit;
 
             c->onMyTurnStart(ctx);
-            if(c->isSamePath) c->lightCone->onMyTurnStart(ctx);
+            if(c->isSamePath) c->lightCone->onMyTurnStart(ctx, c->id);
             //バフ・デバフ
             if(!c->isAdditionalTurn){
                 c->tickDebuffs(ctx);
@@ -514,7 +514,7 @@ int doBasicAttack(int charIndex, int enemyIndex)
     if(!c->isAdditionalTurn){
         c->tickBuffs(ctx);
         c->onMyTurnEnd(targetEnemies, ctx, enemyIndex);
-    if(c->isSamePath) c->lightCone->onMyTurnEnd(ctx, targetEnemies);
+    if(c->isSamePath) c->lightCone->onMyTurnEnd(ctx, targetEnemies, c->id);
     }
 
     c->isAdditionalTurn = false;
@@ -573,7 +573,7 @@ int doSkill(int charIndex, int enemyIndex)
             member->onTurnEnd(targetEnemies, ctx, enemyIndex);
         }
         c->onMyTurnEnd(targetEnemies, ctx, enemyIndex);
-        if(c->isSamePath) c->lightCone->onMyTurnEnd(ctx, targetEnemies);
+        if(c->isSamePath) c->lightCone->onMyTurnEnd(ctx, targetEnemies, c->id);
     }
 
     c->isAdditionalTurn = false;
@@ -630,7 +630,7 @@ int doSkillToUs(int charIndex, int targetCharIndex)
     if(!c->isAdditionalTurn){
         c->tickBuffs(ctx);
         c->onMyTurnEnd(c->targetEnemies, ctx, targetCharIndex);
-        if(c->isSamePath) c->lightCone->onMyTurnEnd(ctx, c->targetEnemies);
+        if(c->isSamePath) c->lightCone->onMyTurnEnd(ctx, c->targetEnemies, c->id);
     }
 
     c->isAdditionalTurn = false;

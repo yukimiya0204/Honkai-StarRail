@@ -19,7 +19,7 @@ HiddenShadow::HiddenShadow(int rank)
 
 
 
-void HiddenShadow::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>&, int select)
+void HiddenShadow::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     nextBasicBoosted = true;
@@ -44,7 +44,7 @@ void HiddenShadow::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>&, int s
 
 
 
-void HiddenShadow::onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
+void HiddenShadow::onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if(!nextBasicBoosted) return;
