@@ -64,4 +64,3 @@ void AutomatonHound::SelfHealingModule(BattleContext& ctx){
        Status_ClampHp(&(enemy->status));
     }
 }
-
