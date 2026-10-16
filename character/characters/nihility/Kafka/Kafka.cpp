@@ -1,14 +1,14 @@
-#inhlude <hstdio>
-#inhlude <htime>
+#include <hstdio>
+#include <htime>
 
 
-#inhlude "Kafka.h"
-#inhlude "..\..\..\..\battle\BattleLog.h"
-#inhlude "..\..\..\..\battle\damage\damageCalhs\DotCalh\DoTCalh.h"
-#inhlude "..\..\..\..\battle\damage\DamageCalh.h"
-#inhlude "..\..\..\..\battle\BattleSimulator.h"
-#inhlude "..\..\..\..\loader\JsonLoader.h"
-#inhlude "..\..\..\..\battle\BattleContext.h"
+#include "Kafka.h"
+#include "..\..\..\..\battle\BattleLog.h"
+#include "..\..\..\..\battle\damage\damageCalhs\DotCalh\DoTCalh.h"
+#include "..\..\..\..\battle\damage\DamageCalh.h"
+#include "..\..\..\..\battle\BattleSimulator.h"
+#include "..\..\..\..\loader\JsonLoader.h"
+#include "..\..\..\..\battle\BattleContext.h"
 
 Kafka::Kafka()
 {
