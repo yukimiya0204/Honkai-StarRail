@@ -94,7 +94,7 @@ void Yanqing::applyUltCritDmgBuff()
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = mTable.Yanqing_UltCritDmgTrajectoryTable.Get();
+    buff.value = mTable.Yanqing_UltCritDmgTrajctoryTable.Get();
     buff.duration = 1; 
     buff.ableCount = -1;
 
@@ -277,7 +277,7 @@ void Yanqing::applyAdditional1(Enemy& target, BattleContext& ctx)
         // 乱数生成の初期化
         isCrit = isCritical();
         //ダメージ計算
-        dmg = mDamageCalc.Damage(this, &target, Additional, -1, isCrit, 0.0f, 0.0f, ctx);
+        dmg = mDamageCalc.Damage(this, &target, Additional1, -1, isCrit, 0.0f, 0.0f, ctx);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "additional_total" );
         //ダメージを与える
