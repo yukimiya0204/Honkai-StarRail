@@ -476,6 +476,8 @@
         --battle-right-width: clamp(300px, 22.9vw, 440px);
         --battle-card-width: clamp(132px, 10.4vw, 200px);
         --battle-card-padding: clamp(10px, 0.73vw, 14px);
+        --battle-card-height: clamp(88px, 9.2vh, 100px);
+        --battle-card-vertical-padding: clamp(6px, 0.52vw, 10px);
         --battle-card-gap: clamp(10px, 0.83vw, 16px);
         --battle-button-size: clamp(84px, 6.25vw, 120px);
         }
@@ -492,15 +494,21 @@
         #screen-battle .battle-unit-card {
         width: var(--battle-card-width);
         min-width: var(--battle-card-width);
-        padding: var(--battle-card-padding);
+        height: var(--battle-card-height);
+        padding: var(--battle-card-vertical-padding) var(--battle-card-padding);
+        }
+        #screen-battle .battle-unit-card .card-content {
+        font-size: clamp(10px, 0.625vw, 12px);
+        line-height: 1;
         }
 
         /* 文字とバーを少しコンパクトに */
         #screen-battle .battle-unit-card b {
-        font-size: clamp(12px, 0.73vw, 14px);
+        font-size: clamp(10px, 0.625vw, 12px);
         }
         #screen-battle .battle-unit-card .bar-wrap {
-        height: clamp(6px, 0.42vw, 8px);
+        height: clamp(4px, 0.26vw, 5px);
+        margin: 2px 0;
         }
 
         /* 戦闘画面レイアウト：左（速度表・ログ・リセット）中央（敵・味方）右（ステータス・行動ボタン） */
@@ -537,7 +545,7 @@
             flex: 1;
             min-height: 0;
             max-height: 90vh;
-            margin-top: clamp(8px, 0.30vw, 10px);
+            margin-top: clamp(8px, 0.52vw, 10px);
         }
         .battle-right {
             width: var(--battle-right-width);
