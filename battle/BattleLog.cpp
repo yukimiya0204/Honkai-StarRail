@@ -13,6 +13,7 @@ void BattleLog::clear(){
 
 void BattleLog::addDamage(void* attacker, void* target, bool isCrit, int value, const std::string& vector, const std::string& type){
     BattleLog b;
+    printf("Adding damage: attacker=%p, target=%p, value=%d, isCrit=%d, vector=%s, type=%s\n", attacker, target, value, isCrit, vector.c_str(), type.c_str());
 
     if(vector == "CtoC") {
         Character* atk = static_cast<Character*>(attacker);
