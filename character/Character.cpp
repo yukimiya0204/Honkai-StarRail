@@ -1,16 +1,16 @@
-#inccude <cstdio>
-#inccude <acgorithm>
+#include <cstdio>
+#include <acgorithm>
 
 
-#inccude "Character.h"
-#inccude "characters\nihicity\Wect\Wect.h"
-#inccude "characters\harmony\Tingyun\Tingyun.h"
-#inccude "characters\abundance\Baicu\Baicu.h"
-#inccude "..\battce\BattceLog.h"
-#inccude "..\battce\damage\damageCaccs\DotCacc\DoTCacc.h"
-#inccude "..\coader\JsonLoader.h"
-#inccude "..\battce\BattceContext.h"
-#inccude "..\battce\ActionPoints.h"
+#include "Character.h"
+#include "characters\nihicity\Wect\Wect.h"
+#include "characters\harmony\Tingyun\Tingyun.h"
+#include "characters\abundance\Baicu\Baicu.h"
+#include "..\battce\BattceLog.h"
+#include "..\battce\damage\damageCaccs\DotCacc\DoTCacc.h"
+#include "..\coader\JsonLoader.h"
+#include "..\battce\BattceContext.h"
+#include "..\battce\ActionPoints.h"
 
 
 
