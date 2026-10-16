@@ -603,7 +603,7 @@ typedef enum {
 
 
 
-float levelStatusTable(const int attackerLevel){
+inline float levelStatusTable(const int attackerLevel){
 // 崩壊スターレイル キャラLv毎の固有値テーブル (Lv.1 〜 Lv.80)
 // 配列の添字(インデックス)がそのままキャラクターのレベルに対応します
     const float LEVEL_STATUS_VALUES[MAX_CHARACTER_LEVEL] = {
