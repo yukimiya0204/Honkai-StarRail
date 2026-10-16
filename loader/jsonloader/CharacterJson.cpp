@@ -10,6 +10,7 @@
 Status CharacterJson::loadCharacterStatus(const std::string& name) {
 
     Status s = Status_init();
+    s.name = name;
 
     // ファイルを開く
     std::ifstream file(dataPath("characters.json"));
