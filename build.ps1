@@ -67,7 +67,6 @@ $sources = @(
     "common\parameters\characterParameters\nihility\SilverWolf_EnhancedTables\SilverWolf_EnhancedTables.cpp",
     "common\parameters\characterParameters\nihility\WeltTables\WeltTables.cpp",
     "common\parameters\characterParameters\preservation\GepardTables\GepardTables.cpp",
-    "common\parameters\characterParameters\TrajectoryTable.cpp",
     "enemy\enemies\FuriaeArcher\FuriaeArcher.cpp",
     "enemy\enemies\Jarilo-VI\AutomatonBeetle\AutomatonBeetle.cpp",
     "enemy\enemies\Jarilo-VI\AutomatonHound\AutomatonHound.cpp",

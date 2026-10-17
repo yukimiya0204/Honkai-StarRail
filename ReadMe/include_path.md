@@ -414,9 +414,6 @@
 
 ## `TomorrowTogether.h` (1) 派生
 
-## `TrajectoryTable.cpp` (1)
-- `TrajectoryTable.h` (1)
-
 ## `TrajectoryTable.h` (1)
 - `vector` (対象外)
 
