@@ -342,12 +342,6 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             "CtoE",
             "basic_total"
         );
-        //付加ダメージの処理
-        dmg_total += applyAdditional2AdditionalDmg(target, ctx, "basic", dmg_total);
-        if(target.isDebuffActive(DEBUFF_SPD_DOWN))
-        {
-            dmg_total += applyGiftWeightlessAdditionalDmg_calc(target, ctx, dmg_total);
-        }
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
     }
@@ -417,12 +411,6 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
     {
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "skill_total" );
-        //付加ダメージの処理
-        dmg_total += applyAdditional2AdditionalDmg(target, ctx, "skill", dmg_total);
-        if(target.isDebuffActive(DEBUFF_SPD_DOWN))
-        {
-            dmg_total += applyGiftWeightlessAdditionalDmg_calc(target, ctx, dmg_total);
-        }
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
     }
@@ -474,7 +462,6 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
         lightCone->onFirstInspectEnemyLightCone(ctx, randomTarget, id);
         if(!randomTarget->isTargetable())
         {
-            printf("[%s] 敵が攻撃可能でない\n", status.name.c_str());
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(randomTarget), false, static_cast<int>(dmg_personal), "CtoE", "skill_total" );
             //ダメージを与える
@@ -573,11 +560,6 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
         {
              //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg_personal), "CtoE", "ult_total" );
-            //付加ダメージの処理
-            if(enemy->isDebuffActive(DEBUFF_SPD_DOWN))
-            {
-                dmg_personal += applyGiftWeightlessAdditionalDmg_calc(*enemy, ctx, dmg_personal);
-            }
             //ダメージを与える
             enemy->takeDamage(static_cast<int>(dmg_personal), this, "ult_total", ctx);
         }
