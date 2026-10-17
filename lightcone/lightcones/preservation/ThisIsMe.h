@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../commolightconeers/lightconeParameters/preservation/thisIsMeTables/ThisIsMeTables.h"
-class ThisIsMe : public LightCone {
+#include "../../../common/parameters/lightconeParameters/preservation/thisIsMeTables/ThisIsMeTables.h"
+class ThisIsMe : public Lightcone {
 public:
     ThisIsMe(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

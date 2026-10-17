@@ -174,7 +174,7 @@ $sources = @(
     "web_api.cpp"
 )
 
-$lightconeStatusSources = Get-ChildItem -Path "common\parameters\lightconeStatusTables" -Recurse -Filter "*.cpp" |
+$lightconeStatusSources = Get-ChildItem -Path "common\parameters\lightconeParameters" -Recurse -Filter "*.cpp" |
     Sort-Object FullName |
     ForEach-Object { $_.FullName.Substring($PWD.Path.Length + 1) }
 
