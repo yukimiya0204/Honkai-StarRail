@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../common/parameterlightconeneParameters/abundance/untoTomorrowsMorrowTables/UntoTomorrowsMorrowTables.h"
-class UntoTomorrowsMorrow : public LightCone {
+#include "../../../common/parameters/lightconeParameters/abundance/untoTomorrowsMorrowTables/UntoTomorrowsMorrowTables.h"
+class UntoTomorrowsMorrow : public Lightcone {
 public:
     UntoTomorrowsMorrow(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

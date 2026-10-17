@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../common/lightcones/lightconeParameters/destruction/aSecretVowTables/ASecretVowTables.h"
-class ASecretVow : public LightCone {
+#include "../../../common/parameters/lightconeParameters/destruction/aSecretVowTables/ASecretVowTables.h"
+class ASecretVow : public Lightcone {
 public:
     ASecretVow(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

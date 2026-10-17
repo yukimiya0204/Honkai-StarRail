@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../common/parameterlightconeneParameters/erudition/theDayTheCosmosFellTables/TheDayTheCosmosFellTables.h"
-class TheDayTheCosmosFell : public LightCone {
+#include "../../../common/parameters/lightconeParameters/erudition/theDayTheCosmosFellTables/TheDayTheCosmosFellTables.h"
+class TheDayTheCosmosFell : public Lightcone {
 public:
     TheDayTheCosmosFell(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

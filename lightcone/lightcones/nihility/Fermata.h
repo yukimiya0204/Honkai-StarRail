@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../commlightconeters/lightconeParameters/nihility/fermataTables/FermataTables.h"
-class Fermata : public LightCone {
+#include "../../../common/parameters/lightconeParameters/nihility/fermataTables/FermataTables.h"
+class Fermata : public Lightcone {
 public:
     Fermata(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

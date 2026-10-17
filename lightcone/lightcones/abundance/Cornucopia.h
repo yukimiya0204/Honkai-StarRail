@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../common/lightcones/lightconeParameters/abundance/cornucopiaTables/CornucopiaTables.h"
-class Cornucopia : public LightCone {
+#include "../../../common/parameters/lightconeParameters/abundance/cornucopiaTables/CornucopiaTables.h"
+class Cornucopia : public Lightcone {
 public:
     Cornucopia(int rank);
 

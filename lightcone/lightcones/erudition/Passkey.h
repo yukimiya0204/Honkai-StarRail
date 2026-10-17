@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../commlightconeters/lightconeParameters/erudition/passkeyTables/PasskeyTables.h"
-class Passkey : public LightCone {
+#include "../../../common/parameters/lightconeParameters/erudition/passkeyTables/PasskeyTables.h"
+class Passkey : public Lightcone {
 public:
     Passkey(int rank);
     void onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;

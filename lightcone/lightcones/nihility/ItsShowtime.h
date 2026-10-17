@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../common/plightcone/lightconeParameters/nihility/itsShowtimeTables/ItsShowtimeTables.h"
-class ItsShowtime : public LightCone {
+#include "../../../common/parameters/lightconeParameters/nihility/itsShowtimeTables/ItsShowtimeTables.h"
+class ItsShowtime : public Lightcone {
 public:
     ItsShowtime(int rank);
     void onBattleStart(BattleContext& ctx, CharacterID characterId) override;

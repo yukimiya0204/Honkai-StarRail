@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../common/parametlightconeconeParameters/erudition/theBirthOfTheSelfTables/TheBirthOfTheSelfTables.h"
-class TheBirthOfTheSelf : public LightCone {
+#include "../../../common/parameters/lightconeParameters/erudition/theBirthOfTheSelfTables/TheBirthOfTheSelfTables.h"
+class TheBirthOfTheSelf : public Lightcone {
 public:
     TheBirthOfTheSelf(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../common/parameters/lightlightconeeters/harmony/carveTheMoonWeaveTheCloudsTables/CarveTheMoonWeaveTheCloudsTables.h"
-class CarveTheMoonWeaveTheClouds : public LightCone {
+#include "../../../common/parameters/lightconeParameters/harmony/carveTheMoonWeaveTheCloudsTables/CarveTheMoonWeaveTheCloudsTables.h"
+class CarveTheMoonWeaveTheClouds : public Lightcone {
 public:
     CarveTheMoonWeaveTheClouds(int rank);
     void onMyTurnStart(BattleContext& ctx, CharacterID characterId) override;

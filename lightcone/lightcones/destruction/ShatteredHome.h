@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../common/parlightconeightconeParameters/destruction/shatteredHomeTables/ShatteredHomeTables.h"
-class ShatteredHome : public LightCone {
+#include "../../../common/parameters/lightconeParameters/destruction/shatteredHomeTables/ShatteredHomeTables.h"
+class ShatteredHome : public Lightcone {
 public:
     ShatteredHome(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

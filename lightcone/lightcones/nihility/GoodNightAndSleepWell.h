@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
 #include "../../../common/parameters/lightconeParameters/nihility/goodNightAndSleepWellTables/GoodNightAndSleepWellTables.h"
-class GoodNightAndSleepWell : public LightCone {
+class GoodNightAndSleepWell : public Lightcone {
 public:
     GoodNightAndSleepWell(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

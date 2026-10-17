@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../clightconeameters/lightconeParameters/nihility/loopTables/LoopTables.h"
-class Loop : public LightCone {
+#include "../../../common/parameters/lightconeParameters/nihility/loopTables/LoopTables.h"
+class Loop : public Lightcone {
 public:
     Loop(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

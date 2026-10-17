@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../colightconemeters/lightconeParameters/preservation/amberTables/AmberTables.h"
-class Amber : public LightCone {
+#include "../../../common/parameters/lightconeParameters/preservation/amberTables/AmberTables.h"
+class Amber : public Lightcone {
 public:
     Amber(int rank);
 

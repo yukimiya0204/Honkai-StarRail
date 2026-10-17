@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../common/palightconelightconeParameters/destruction/mutualDemiseTables/MutualDemiseTables.h"
-class MutualDemise : public LightCone {
+#include "../../../common/parameters/lightconeParameters/destruction/mutualDemiseTables/MutualDemiseTables.h"
+class MutualDemise : public Lightcone {
 public:
     MutualDemise(int rank);
     

@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../common/lightcones/lightconeParameters/destruction/flamesAfarTables/FlamesAfarTables.h"
-class FlamesAfar : public LightCone {
+#include "../../../common/parameters/lightconeParameters/destruction/flamesAfarTables/FlamesAfarTables.h"
+class FlamesAfar : public Lightcone {
 public:
     FlamesAfar(int rank);
     void onWarmerHit(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;

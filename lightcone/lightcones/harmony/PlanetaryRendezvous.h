@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../common/parameterlightconeneParameters/harmony/planetaryRendezvousTables/PlanetaryRendezvousTables.h"
-class PlanetaryRendezvous : public LightCone {
+#include "../../../common/parameters/lightconeParameters/harmony/planetaryRendezvousTables/PlanetaryRendezvousTables.h"
+class PlanetaryRendezvous : public Lightcone {
 public:
     PlanetaryRendezvous(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

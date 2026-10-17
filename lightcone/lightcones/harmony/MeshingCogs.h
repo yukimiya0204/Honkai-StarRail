@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../common/plightcone/lightconeParameters/harmony/meshingCogsTables/MeshingCogsTables.h"
-class MeshingCogs : public LightCone {
+#include "../../../common/parameters/lightconeParameters/harmony/meshingCogsTables/MeshingCogsTables.h"
+class MeshingCogs : public Lightcone {
 public:
     MeshingCogs(int rank);
     void onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;

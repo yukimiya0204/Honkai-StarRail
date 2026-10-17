@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../common/parameters/liglightconeameters/erudition/theGreatCosmicEnterpriseTables/TheGreatCosmicEnterpriseTables.h"
-class TheGreatCosmicEnterprise : public LightCone {
+#include "../../../common/parameters/lightconeParameters/erudition/theGreatCosmicEnterpriseTables/TheGreatCosmicEnterpriseTables.h"
+class TheGreatCosmicEnterprise : public Lightcone {
 public:
     TheGreatCosmicEnterprise(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

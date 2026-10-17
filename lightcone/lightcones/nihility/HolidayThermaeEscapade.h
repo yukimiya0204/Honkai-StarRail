@@ -1,11 +1,9 @@
 #pragma once
 
 #include "..\..\Lightcone.h"
-lightcone
 #include "../../../common/parameters/lightconeParameters/nihility/holidayThermaeEscapadeTables/HolidayThermaeEscapadeTables.h"
 #include "..\..\..\battle\damage\DamageCalc.h"
-lightcone
-class HolidayThermaeEscapade : public LightCone {
+class HolidayThermaeEscapade : public Lightcone {
 public:
     HolidayThermaeEscapade(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

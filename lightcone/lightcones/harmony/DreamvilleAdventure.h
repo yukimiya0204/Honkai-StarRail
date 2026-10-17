@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../common/parameterlightconeneParameters/harmony/dreamvilleAdventureTables/DreamvilleAdventureTables.h"
-class DreamvilleAdventure : public LightCone {
+#include "../../../common/parameters/lightconeParameters/harmony/dreamvilleAdventureTables/DreamvilleAdventureTables.h"
+class DreamvilleAdventure : public Lightcone {
 public:
     DreamvilleAdventure(int rank);
     void onWarmerBasicAttack(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;

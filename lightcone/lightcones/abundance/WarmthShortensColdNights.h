@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../common/parameters/liglightconeameters/abundance/warmthShortensColdNightsTables/WarmthShortensColdNightsTables.h"
-class WarmthShortensColdNights : public LightCone {
+#include "../../../common/parameters/lightconeParameters/abundance/warmthShortensColdNightsTables/WarmthShortensColdNightsTables.h"
+class WarmthShortensColdNights : public Lightcone {
 public:
     WarmthShortensColdNights(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

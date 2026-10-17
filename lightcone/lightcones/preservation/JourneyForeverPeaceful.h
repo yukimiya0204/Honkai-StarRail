@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../common/parameters/llightconearameters/preservation/journeyForeverPeacefulTables/JourneyForeverPeacefulTables.h"
-class JourneyForeverPeaceful : public LightCone {
+#include "../../../common/parameters/lightconeParameters/preservation/journeyForeverPeacefulTables/JourneyForeverPeacefulTables.h"
+class JourneyForeverPeaceful : public Lightcone {
 public:
     JourneyForeverPeaceful(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

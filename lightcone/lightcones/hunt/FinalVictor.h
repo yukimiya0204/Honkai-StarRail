@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../common/plightcone/lightconeParameters/hunt/finalVictorTables/FinalVictorTables.h"
-class FinalVictor : public LightCone {
+#include "../../../common/parameters/lightconeParameters/hunt/finalVictorTables/FinalVictorTables.h"
+class FinalVictor : public Lightcone {
 public:
     FinalVictor(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

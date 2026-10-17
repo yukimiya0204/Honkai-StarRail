@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../common/parameters/llightconearameters/destruction/somethingIrreplaceableTables/SomethingIrreplaceableTables.h"
-class SomethingIrreplaceable : public LightCone {
+#include "../../../common/parameters/lightconeParameters/destruction/somethingIrreplaceableTables/SomethingIrreplaceableTables.h"
+class SomethingIrreplaceable : public Lightcone {
 public:
     SomethingIrreplaceable(int rank);
    

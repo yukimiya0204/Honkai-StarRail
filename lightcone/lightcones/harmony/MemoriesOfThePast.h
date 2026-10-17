@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../common/parametlightconeconeParameters/harmony/memoriesOfThePastTables/MemoriesOfThePastTables.h"
-class MemoriesOfThePast : public LightCone {
+#include "../../../common/parameters/lightconeParameters/harmony/memoriesOfThePastTables/MemoriesOfThePastTables.h"
+class MemoriesOfThePast : public Lightcone {
 public:
     MemoriesOfThePast(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

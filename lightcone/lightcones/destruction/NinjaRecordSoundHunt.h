@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../common/parameterslightconeeParameters/destruction/ninjaRecordSoundHuntTables/NinjaRecordSoundHuntTables.h"
-class NinjaRecordSoundHunt : public LightCone {
+#include "../../../common/parameters/lightconeParameters/destruction/ninjaRecordSoundHuntTables/NinjaRecordSoundHuntTables.h"
+class NinjaRecordSoundHunt : public Lightcone {
 public:
     NinjaRecordSoundHunt(int rank);
 

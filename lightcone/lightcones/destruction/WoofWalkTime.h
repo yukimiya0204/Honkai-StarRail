@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../common/palightconelightconeParameters/destruction/woofWalkTimeTables/WoofWalkTimeTables.h"
-class WoofWalkTime : public LightCone {
+#include "../../../common/parameters/lightconeParameters/destruction/woofWalkTimeTables/WoofWalkTimeTables.h"
+class WoofWalkTime : public Lightcone {
 public:
     WoofWalkTime(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;
