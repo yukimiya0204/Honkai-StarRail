@@ -476,9 +476,6 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
         {
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(randomTarget), false, static_cast<int>(dmg_personal), "CtoE", "skill_total" );
-
-            //付加ダメージの処理
-            dmg_personal += applyAdditional2AdditionalDmg(*randomTarget, ctx, "skill", dmg_personal);
             if(randomTarget->isDebuffActive(DEBUFF_SPD_DOWN))
             {
                 dmg_personal += applyGiftWeightlessAdditionalDmg_calc(*randomTarget, ctx, dmg_personal);
