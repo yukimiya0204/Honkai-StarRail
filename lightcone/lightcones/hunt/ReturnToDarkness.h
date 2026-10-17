@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../common/paramelightconetconeParameters/hunt/returnToDarknessTables/ReturnToDarknessTables.h"
-class ReturnToDarkness : public LightCone {
+#include "../../../common/parameters/lightconeParameters/hunt/returnToDarknessTables/ReturnToDarknessTables.h"
+class ReturnToDarkness : public Lightcone {
 public:
     ReturnToDarkness(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

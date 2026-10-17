@@ -1,10 +1,9 @@
 #pragma once
 
 #include "..\..\Lightcone.h"
+#include "../../../common/parameters/lightconeParameters/hunt/subscribeForMoreTables/SubscribeForMoreTables.h"
 
-lightcone
-#include "../../../common/paramelightconetconeParameters/hunt/subscribeForMoreTables/SubscribeForMoreTables.h"
-class SubscribeForMore : public LightCone {
+class SubscribeForMore : public Lightcone {
 public:
     SubscribeForMore(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;
