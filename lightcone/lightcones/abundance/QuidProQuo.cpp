@@ -14,7 +14,7 @@ QuidProQuo::QuidProQuo(int rank)
 
 
 
-void QuidProQuo::onEquip(BattleContext& ctx)
+void QuidProQuo::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
@@ -35,7 +35,7 @@ void QuidProQuo::onEquip(BattleContext& ctx)
 
     character->addBuff(buff);
 }
-void QuidProQuo::onMyTurnStart(BattleContext& ctx)
+void QuidProQuo::onMyTurnStart(BattleContext& ctx, CharacterID characterId)
 {
     std::vector<Character*> targetParty;
     for (Character* member : ctx.getParty()) {

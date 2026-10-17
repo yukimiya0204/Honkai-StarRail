@@ -6,11 +6,11 @@
 class Fermata : public LightCone {
 public:
     Fermata(int rank);
-    void onEquip(BattleContext& ctx) override;
-    void onInspectEnemy(BattleContext& ctx, Enemy* enemy) override;
-    void onInspectEnemyEnd(BattleContext& ctx, Enemy* enemy) override;
-    void onDoT(BattleContext& ctx, Enemy* enemy) override;
-    void onDoTEnd(BattleContext& ctx, Enemy* enemy) override;
+    void onEquip(BattleContext& ctx, CharacterID characterId) override;
+    void onInspectEnemy(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
+    void onInspectEnemyEnd(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
+    void onDoT(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
+    void onDoTEnd(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
 private:
     
     FermataTables mTable;void checkBuff(BattleContext& ctx, Enemy* enemy);

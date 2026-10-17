@@ -76,17 +76,17 @@ void DreamvilleAdventure::grantMatchingAbilityBoost(BattleContext& ctx, BuffId b
     }
 }
 
-void DreamvilleAdventure::onWarmerBasicAttack(BattleContext& ctx, std::vector<Enemy*>&, int select)
+void DreamvilleAdventure::onWarmerBasicAttack(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId)
 {
     grantMatchingAbilityBoost(ctx, BUFFID_DREAMVILLE_ADVENTURE_BASIC_DMG_UP, BUFF_BASIC_DMG_UP, BASIC_DMG_UP);
 }
 
-void DreamvilleAdventure::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>&, int select)
+void DreamvilleAdventure::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId)
 {
     grantMatchingAbilityBoost(ctx, BUFFID_DREAMVILLE_ADVENTURE_SKILL_DMG_UP, BUFF_SKILL_DMG_UP, SKILL_DMG_UP);
 }
 
-void DreamvilleAdventure::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>&, int select)
+void DreamvilleAdventure::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId)
 {
     grantMatchingAbilityBoost(ctx, BUFFID_DREAMVILLE_ADVENTURE_ULT_DMG_UP, BUFF_ULT_DMG_UP, ULT_DMG_UP);
 }

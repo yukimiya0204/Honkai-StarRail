@@ -14,7 +14,7 @@ Sagacity::Sagacity(int rank)
 
 
 
-void Sagacity::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>&, int select)
+void Sagacity::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;

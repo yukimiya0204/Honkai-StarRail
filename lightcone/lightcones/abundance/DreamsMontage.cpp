@@ -21,7 +21,7 @@ DreamsMontage::DreamsMontage(int rank)
 
 
 
-void DreamsMontage::onEquip(BattleContext& ctx) 
+void DreamsMontage::onEquip(BattleContext& ctx, CharacterID characterId) 
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
@@ -43,12 +43,12 @@ void DreamsMontage::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void DreamsMontage::onMyTurnStart(BattleContext& ctx) {
+void DreamsMontage::onMyTurnStart(BattleContext& ctx, CharacterID characterId) {
     Character* character = ctx.getCharacterByLightCone(*this);
     mTable.getAbleCountState() = mTable.getAbleCount();
 }
 
-void DreamsMontage::onWarmerInspectEnemyEnd(BattleContext& ctx, Enemy* enemy) {
+void DreamsMontage::onWarmerInspectEnemyEnd(BattleContext& ctx, Enemy* enemy, CharacterID characterId) {
     Character* character = ctx.getCharacterByLightCone(*this);
     if(mTable.getAbleCountState() <= 0 && enemy->isToughnessBreak()) return;
 

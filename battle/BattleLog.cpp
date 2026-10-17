@@ -13,26 +13,27 @@ void BattleLog::clear(){
 
 void BattleLog::addDamage(void* attacker, void* target, bool isCrit, int value, const std::string& vector, const std::string& type){
     BattleLog b;
+    printf("Adding damage: attacker=%p, target=%p, value=%d, isCrit=%d, vector=%s, type=%s\n", attacker, target, value, isCrit, vector.c_str(), type.c_str());
 
     if(vector == "CtoC") {
         Character* atk = static_cast<Character*>(attacker);
         Character* tgt = static_cast<Character*>(target);
-        b.addDamageCtoC(atk, tgt, value, isCrit, type);
+        b.addDamageCtoC(atk, tgt, value, isCrit, vector, type);
     }
     else if(vector == "CtoE") {
         Character* atk = static_cast<Character*>(attacker);
         Enemy* tgt = static_cast<Enemy*>(target);
-        b.addDamageCtoE(atk, tgt, value, isCrit, type);
+        b.addDamageCtoE(atk, tgt, value, isCrit, vector, type);
     }
     else if(vector == "EtoC") {
         Enemy* atk = static_cast<Enemy*>(attacker);
         Character* tgt = static_cast<Character*>(target);
-        b.addDamageEtoC(atk, tgt, value, isCrit, type);
+        b.addDamageEtoC(atk, tgt, value, isCrit, vector, type);
     }
     else if(vector == "EtoE") {
         Enemy* atk = static_cast<Enemy*>(attacker);
         Enemy* tgt = static_cast<Enemy*>(target);
-        b.addDamageEtoE(atk, tgt, value, isCrit, type);
+        b.addDamageEtoE(atk, tgt, value, isCrit, vector, type);
     }
 }
 
@@ -41,8 +42,10 @@ void BattleLog::addDamageCtoC(
     Character* target,
     int value,
     bool isCrit,
+    const std::string& vector,
     const std::string& type
 ){
+    printf("%s deals %d damage to %s\n", attacker->status.name.c_str(), value, target->status.name.c_str());
     addFinalDamage
     (
         attacker->status.MaxHp,
@@ -65,7 +68,7 @@ void BattleLog::addDamageCtoC(
         target->status.name,
         value,
         isCrit,
-        "CtoC",
+        vector,
         type
     );
 }
@@ -75,8 +78,11 @@ void BattleLog::addDamageCtoE(
     Enemy* target,
     int value,
     bool isCrit,
+    const std::string& vector,
     const std::string& type
-){
+){  
+    printf("%s deals %d damage to %s\n", attacker->status.name.c_str(), value, target->name.c_str());
+    
     addFinalDamage(
         attacker->status.MaxHp,
         attacker->status.CurrentHp,
@@ -98,7 +104,7 @@ void BattleLog::addDamageCtoE(
         target->name,
         value,
         isCrit,
-        "CtoE",
+        vector,
         type
     );
 }
@@ -108,8 +114,10 @@ void BattleLog::addDamageEtoC(
     Character* target,
     int value,
     bool isCrit,
+    const std::string& vector,
     const std::string& type
 ){
+    printf("%s deals %d damage to %s\n", attacker->name.c_str(), value, target->status.name.c_str());
     addFinalDamage(
         attacker->status.MaxHp,
         attacker->status.CurrentHp,
@@ -131,7 +139,7 @@ void BattleLog::addDamageEtoC(
         target->status.name,
         value,
         isCrit,
-        "EtoC",
+        vector,
         type
     );
 }
@@ -141,8 +149,10 @@ void BattleLog::addDamageEtoE(
     Enemy* target,
     int value,
     bool isCrit,
+    const std::string& vector,
     const std::string& type
 ){
+    printf("%s deals %d damage to %s\n", attacker->name.c_str(), value, target->name.c_str());
     addFinalDamage(
         attacker->status.MaxHp,
         attacker->status.CurrentHp,
@@ -164,7 +174,7 @@ void BattleLog::addDamageEtoE(
         target->name,
         value,
         isCrit,
-        "EtoE",
+        vector,
         type
     );
 }

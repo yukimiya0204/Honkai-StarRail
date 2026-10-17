@@ -28,7 +28,7 @@ float ThisIsMe::getAdditiveValue(BattleContext& ctx, Unit_ID enemy_id)
 }
 
 
-void ThisIsMe::onEquip(BattleContext& ctx)
+void ThisIsMe::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
@@ -53,7 +53,7 @@ void ThisIsMe::onEquip(BattleContext& ctx)
     character->addBuff(buff2);
 }
 
-void ThisIsMe::onWarmerUltimateEnd(BattleContext& ctx, std::vector<Enemy*>& enemies, int select)
+void ThisIsMe::onWarmerUltimateEnd(BattleContext& ctx, std::vector<Enemy*>& enemies, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     activatedEnemies.clear();

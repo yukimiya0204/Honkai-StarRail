@@ -16,7 +16,7 @@ JourneyForeverPeaceful::JourneyForeverPeaceful(int rank)
 
 
 
-void JourneyForeverPeaceful::onEquip(BattleContext& ctx)
+void JourneyForeverPeaceful::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
@@ -35,7 +35,7 @@ void JourneyForeverPeaceful::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void JourneyForeverPeaceful::onTurnStart(BattleContext& ctx)
+void JourneyForeverPeaceful::onTurnStart(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     std::vector<Character*> party = ctx.getParty();

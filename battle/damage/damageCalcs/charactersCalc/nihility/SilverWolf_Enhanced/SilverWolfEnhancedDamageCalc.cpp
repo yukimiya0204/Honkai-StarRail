@@ -3,6 +3,11 @@
 SilverWolfEnhancedDamageCalc::SilverWolfEnhancedDamageCalc() {}
 SilverWolfEnhancedDamageCalc::~SilverWolfEnhancedDamageCalc() {}
 
+void SilverWolfEnhancedDamageCalc::SetTable(void* table)
+{
+    mTable = static_cast<SilverWolf_EnhancedTables*>(table);
+}
+
 float SilverWolfEnhancedDamageCalc::Damage(Character* c, Enemy* e, AttackType type, 
 	int HitCount, 
 	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)

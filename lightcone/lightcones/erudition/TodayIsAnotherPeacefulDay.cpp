@@ -14,7 +14,7 @@ TodayIsAnotherPeacefulDay::TodayIsAnotherPeacefulDay(int rank)
 
 
 
-void TodayIsAnotherPeacefulDay::onBattleStart(BattleContext& ctx)
+void TodayIsAnotherPeacefulDay::onBattleStart(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};

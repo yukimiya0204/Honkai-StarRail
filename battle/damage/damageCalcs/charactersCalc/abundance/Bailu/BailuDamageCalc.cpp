@@ -5,6 +5,12 @@ BailuDamageCalc::BailuDamageCalc() {}
 
 BailuDamageCalc::~BailuDamageCalc() {}
 
+void BailuDamageCalc::SetTable(void* table)
+{
+    mTable = static_cast<BailuTables*>(table);
+}
+
+
 float BailuDamageCalc::Damage(
     Character* c,
     Enemy* e,
@@ -29,7 +35,7 @@ float BailuDamageCalc::Basic_DamageCalc(
 {
     float dmg = Damage_calc
     (
-        BaseDmg_calc(c->status.RealAtk, mTable.Bailu_BasicTrajectoryTable.Get(), 0.0f),
+        BaseDmg_calc(c->status.RealAtk, mTable->Bailu_BasicTrajectoryTable.Get(), 0.0f),
         DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
         DamageCoefficient_calc(c->status.Lightning_DMG_Boost, c->status.Basic_DMG_Boost),
         WeakMultiplier(c->status.Weaken),

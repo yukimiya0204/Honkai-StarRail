@@ -11,7 +11,7 @@ Sneering::Sneering(int rank)
     mTable.Inititalize(&this->rank);
 }
 
-void Sneering::onEquip(BattleContext& ctx)
+void Sneering::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     character->status.CritDmg += mTable.getCritDmgTables();

@@ -1,6 +1,6 @@
 #pragma once
 #include <vector>
-#include "..\common\Types.h"
+#include "..\common\type\Types.h"
 #include "..\character\Character.h"
 #include "..\enemy\Enemy.h"
 

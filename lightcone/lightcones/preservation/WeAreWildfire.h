@@ -7,7 +7,7 @@
 class WeAreWildfire : public LightCone {
 public:
     WeAreWildfire(int rank);
-    void onBattleStart(BattleContext& ctx) override;
+    void onBattleStart(BattleContext& ctx, CharacterID characterId) override;
 private:
 
     WeAreWildfireTables mTable;

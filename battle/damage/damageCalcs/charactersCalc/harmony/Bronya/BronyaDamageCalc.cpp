@@ -3,6 +3,11 @@
 BronyaDamageCalc::BronyaDamageCalc() {}
 BronyaDamageCalc::~BronyaDamageCalc() {}
 
+void BronyaDamageCalc::SetTable(void* table)
+{
+    mTable = static_cast<BronyaTables*>(table);
+}
+
 float BronyaDamageCalc::Damage(Character* c, Enemy* e, AttackType type,
 	int HitCount, 
 	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
@@ -38,5 +43,4 @@ float BronyaDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
 	);
 	return dmg;
 }
-
 

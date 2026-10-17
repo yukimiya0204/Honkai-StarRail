@@ -6,7 +6,7 @@
 class PerfectTiming : public LightCone {
 public:
     PerfectTiming(int rank);
-    void onEquip(BattleContext& ctx) override;
+    void onEquip(BattleContext& ctx, CharacterID characterId) override;
 private:
 
     

@@ -3,6 +3,11 @@
 KafkaDamageCalc::KafkaDamageCalc() {}
 KafkaDamageCalc::~KafkaDamageCalc() {}
 
+void KafkaDamageCalc::SetTable(void* table)
+{
+    mTable = static_cast<KafkaTables*>(table);
+}
+
 float KafkaDamageCalc::Damage(Character* c, Enemy* e, AttackType type, 
 	int HitCount, bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
@@ -66,7 +71,7 @@ float KafkaDamageCalc::SkillAdjacent_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
                 (
-                    BaseDmg_calc(c->status.RealAtk, mTable.Kafka_SkillAdjacentTrajectoryTable.Get(), 0),
+                    BaseDmg_calc(c->status.RealAtk, mTable->Kafka_SkillAdjacentTrajectoryTable.Get(), 0),
                     DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                     DamageCoefficient_calc(c->status.Lightning_DMG_Boost, c->status.Skill_DMG_Boost),
                     WeakMultiplier(c->status.Weaken),
@@ -87,7 +92,7 @@ float KafkaDamageCalc::Ult_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c->status.RealAtk, mTable.Kafka_UltTrajectoryTable.Get(), BaseDmg_Additive_calc(c, ctx, e, "ult")),
+                BaseDmg_calc(c->status.RealAtk, mTable->Kafka_UltTrajectoryTable.Get(), BaseDmg_Additive_calc(c, ctx, e, "ult")),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                 DamageCoefficient_calc(c->status.Lightning_DMG_Boost, c->status.Ult_DMG_Boost),
                 WeakMultiplier(c->status.Weaken),
@@ -129,7 +134,7 @@ float KafkaDamageCalc::Basic_HitCount(int hitCount)
 	{
 		case 0:
 		case 1:
-			return mTable.Kafka_BasicTrajectoryTable.Get() * 0.50f;
+			return mTable->Kafka_BasicTrajectoryTable.Get() * 0.50f;
 		default:
 			return 0.0f;
 	}
@@ -140,11 +145,11 @@ float KafkaDamageCalc::Skill_HitCount(int hitCount)
     switch(hitCount)
     {
         case 0:
-            return mTable.Kafka_SkillTrajectoryTable.Get() * 0.20f;
+            return mTable->Kafka_SkillTrajectoryTable.Get() * 0.20f;
         case 1:
-            return mTable.Kafka_SkillTrajectoryTable.Get() * 0.30f;
+            return mTable->Kafka_SkillTrajectoryTable.Get() * 0.30f;
 		case 2:
-			return mTable.Kafka_SkillTrajectoryTable.Get() * 0.50f;
+			return mTable->Kafka_SkillTrajectoryTable.Get() * 0.50f;
         default:
             return 0.0f;
     }
@@ -159,11 +164,10 @@ float KafkaDamageCalc::FollowUp_HitCount(int hitCount)
         case 2:
 		case 3:
 		case 4:
-		 	return mTable.Kafka_GiftTrajectoryTable.Get() * 0.15f;
+			return mTable->Kafka_GiftTrajectoryTable.Get() * 0.15f;
 		case 5:
-			return mTable.Kafka_GiftTrajectoryTable.Get() * 0.25f;
+			return mTable->Kafka_GiftTrajectoryTable.Get() * 0.25f;
         default:
             return 0.0f;
     }
 }
-

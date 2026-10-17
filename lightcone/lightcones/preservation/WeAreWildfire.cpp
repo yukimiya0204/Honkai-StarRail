@@ -17,7 +17,7 @@ WeAreWildfire::WeAreWildfire(int rank)
 
 
 
-void WeAreWildfire::onBattleStart(BattleContext& ctx)
+void WeAreWildfire::onBattleStart(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     for(Character* ally : ctx.getParty()) {

@@ -24,7 +24,7 @@ SilverWolf::SilverWolf()
     path = PATH_NIHILITY;
     status.BaseAggro = getBaseAggro(path); //アグロ値の初期化
     mTable.Inititalize(&status);
-
+    mDamageCalc.SetTable(&mTable);
 
     
     //軌跡レベル　上から通常　スキル　ウルト　天賦　秘技
@@ -376,8 +376,8 @@ void SilverWolf::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstBasicLightCone(ctx, targetEnemies, select);
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
+    lightCone->onFirstBasicLightCone(ctx, targetEnemies, select, id);
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
     //キャラの処理
     onFirstBasicCharacter(targetEnemies, ctx, select);
 
@@ -403,7 +403,7 @@ void SilverWolf::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             dmg_total += dmg;
 
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
-            lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
+            lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
         }
         //靭性削り 
         reductionToughness(target, 10.0f, ELEMENT_QUANTUM, ctx);
@@ -415,8 +415,8 @@ void SilverWolf::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
 
     //光円錐の処理
-    lightCone->onLastBasicLightCone(ctx, targetEnemies, select);
-    lightCone->onLastInspectEnemyLightCone(ctx, &target);
+    lightCone->onLastBasicLightCone(ctx, targetEnemies, select, id);
+    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
     //キャラの処理
     onLastBasicCharacter(targetEnemies, ctx, select);
 
@@ -444,8 +444,8 @@ void SilverWolf::useSkill(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstSkillLightCone(ctx, targetEnemies, select);
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
+    lightCone->onFirstSkillLightCone(ctx, targetEnemies, select, id);
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
     //キャラの処理
     onFirstSkillCharacter(targetEnemies, ctx, select);
     applyAdditional3(target, ctx);
@@ -469,7 +469,7 @@ void SilverWolf::useSkill(Enemy& target, BattleContext& ctx, int select)
         dmg_total += dmg;
 
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
-        lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
+        lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
     }
     //靭性削り
     reductionToughness(target, 20.0f, ELEMENT_QUANTUM, ctx); 
@@ -480,8 +480,8 @@ void SilverWolf::useSkill(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastSkillLightCone(ctx, targetEnemies, select);
-    lightCone->onLastInspectEnemyLightCone(ctx, &target);
+    lightCone->onLastSkillLightCone(ctx, targetEnemies, select, id);
+    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
     //キャラの処理
     onLastSkillCharacter(targetEnemies, ctx, select);
     applySkill(target, ctx);
@@ -511,8 +511,8 @@ void SilverWolf::useUltimate(Enemy& target, BattleContext& ctx, int select)
     targetEnemies.push_back(&target);
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstUltimateLightCone(ctx, targetEnemies, select);
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
+    lightCone->onFirstUltimateLightCone(ctx, targetEnemies, select, id);
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
     //キャラの処理
     onFirstUltimateCharacter(targetEnemies, ctx, select);
 
@@ -540,7 +540,7 @@ void SilverWolf::useUltimate(Enemy& target, BattleContext& ctx, int select)
 
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "ult_total" );
-        lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
+        lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
 
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "ult_total", ctx);
@@ -548,8 +548,8 @@ void SilverWolf::useUltimate(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理    
 
     //光円錐の処理
-    lightCone->onLastUltimateLightCone(ctx, targetEnemies, select);
-    lightCone->onLastInspectEnemyLightCone(ctx, &target);
+    lightCone->onLastUltimateLightCone(ctx, targetEnemies, select, id);
+    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
     //キャラの処理
     onLastUltimateCharacter(targetEnemies, ctx, select);
     applyUltDefDownDebuff(target, ctx);

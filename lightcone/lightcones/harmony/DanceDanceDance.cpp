@@ -14,7 +14,7 @@ DanceDanceDance::DanceDanceDance(int rank)
 
 
 
-void DanceDanceDance::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>&, int select)
+void DanceDanceDance::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     ActionPoints& actionPoints = ctx.getActionPoints();

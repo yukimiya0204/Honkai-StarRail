@@ -5,14 +5,13 @@ class GepardDamageCalc : public DamageCalc {
 public:
 	GepardDamageCalc();
 	virtual ~GepardDamageCalc();
-
-	GepardTables mTable;
-
+	void SetTable(void* table) override;
 	float Damage(Character* c, Enemy* e, AttackType type,
 		int HitCount, 
 		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
 
 private:
+	GepardTables* mTable;
 	float Basic_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
 		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;

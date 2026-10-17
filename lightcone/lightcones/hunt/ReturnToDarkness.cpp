@@ -17,7 +17,7 @@ ReturnToDarkness::ReturnToDarkness(int rank)
 
 
 
-void ReturnToDarkness::onEquip(BattleContext& ctx)
+void ReturnToDarkness::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
@@ -35,7 +35,7 @@ void ReturnToDarkness::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void ReturnToDarkness::onWarmerCriticalHit(BattleContext& ctx, Enemy* enemy)
+void ReturnToDarkness::onWarmerCriticalHit(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if(wasActivated) return;
@@ -48,7 +48,7 @@ void ReturnToDarkness::onWarmerCriticalHit(BattleContext& ctx, Enemy* enemy)
     }
 }
 
-void ReturnToDarkness::onAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
+void ReturnToDarkness::onAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     wasActivated = false;

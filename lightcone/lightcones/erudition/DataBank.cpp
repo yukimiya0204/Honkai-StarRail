@@ -14,7 +14,7 @@ DataBank::DataBank(int rank)
 
 
 
-void DataBank::onEquip(BattleContext& ctx)
+void DataBank::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;

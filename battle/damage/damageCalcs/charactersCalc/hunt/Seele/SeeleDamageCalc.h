@@ -5,24 +5,21 @@ class SeeleDamageCalc : public DamageCalc {
 public:
 	SeeleDamageCalc();
 	virtual ~SeeleDamageCalc();
-	SeeleTables mTable;
+	void SetTable(void* table) override;
+	
+
 	float Damage(Character* c, Enemy* e, AttackType type,
 		int HitCount, 
 		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
 private:
+	SeeleTables* mTable;
 	float Basic_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
 		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
 	float Skill_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
 		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
-	float EnhancedSkill_DamageCalc(Character* c, Enemy* e,
-		int HitCount,
-		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
 	float Ult_DamageCalc(Character* c, Enemy* e,
-		int HitCount,
-		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
-	float FollowUp_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
 		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
 

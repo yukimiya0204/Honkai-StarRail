@@ -26,7 +26,7 @@ bool ASecretVow::isTargetHpHigher(BattleContext& ctx, Enemy* enemy) const
         character->status.CurrentHp * enemy->status.MaxHp;
 }
 
-void ASecretVow::onEquip(BattleContext& ctx)
+void ASecretVow::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
@@ -49,7 +49,7 @@ void ASecretVow::onEquip(BattleContext& ctx)
     
 }
 
-void ASecretVow::onInspectEnemy(BattleContext& ctx , Enemy* enemy)
+void ASecretVow::onInspectEnemy(BattleContext& ctx , Enemy* enemy, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if (!isTargetHpHigher(ctx, enemy)) return;
@@ -58,7 +58,7 @@ void ASecretVow::onInspectEnemy(BattleContext& ctx , Enemy* enemy)
     conditionalDmgApplied = true;
 }
 
-void ASecretVow::onInspectEnemyEnd(BattleContext& ctx , Enemy*)
+void ASecretVow::onInspectEnemyEnd(BattleContext& ctx , Enemy*, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if (conditionalDmgApplied) {

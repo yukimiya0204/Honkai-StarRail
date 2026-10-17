@@ -21,7 +21,7 @@ Arrows::Arrows(int rank) {
 
 
 
-void Arrows::onEquip(BattleContext& ctx)
+void Arrows::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;

@@ -6,9 +6,9 @@
 class RiverFlowsInSpring : public LightCone {
 public:
     RiverFlowsInSpring(int rank);
-    void onBattleStart(BattleContext& ctx) override;
-    void onHit(BattleContext& ctx, Enemy* enemy) override;
-    void onMyTurnEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies) override;
+    void onBattleStart(BattleContext& ctx, CharacterID characterId) override;
+    void onHit(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
+    void onMyTurnEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, CharacterID characterId) override;
 private:
     
     RiverFlowsInSpringTables mTable;bool suspended = false;

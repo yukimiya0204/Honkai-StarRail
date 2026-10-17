@@ -18,7 +18,7 @@ BoundlessChoreo::BoundlessChoreo(int rank)
 
 
 
-void BoundlessChoreo::onEquip(BattleContext& ctx)
+void BoundlessChoreo::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry critRateBuff = {};
@@ -41,7 +41,7 @@ void BoundlessChoreo::onEquip(BattleContext& ctx)
     character->addBuff(critDmgBuff);
 }
 
-void BoundlessChoreo::onInspectEnemy(BattleContext& ctx, Enemy* enemy)
+void BoundlessChoreo::onInspectEnemy(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if(enemy->isDebuffActive(DEBUFF_DEF_DOWN) || enemy->isDebuffActive(DEBUFF_SPD_DOWN))
@@ -51,7 +51,7 @@ void BoundlessChoreo::onInspectEnemy(BattleContext& ctx, Enemy* enemy)
     }
 }
 
-void BoundlessChoreo::onInspectEnemyEnd(BattleContext& ctx, Enemy* enemy)
+void BoundlessChoreo::onInspectEnemyEnd(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if(isActivated)

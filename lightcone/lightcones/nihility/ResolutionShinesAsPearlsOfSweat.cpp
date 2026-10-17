@@ -18,7 +18,7 @@ ResolutionShinesAsPearlsOfSweat::ResolutionShinesAsPearlsOfSweat(int rank)
 
 
 
-void ResolutionShinesAsPearlsOfSweat::onWarmerInspectEnemy(BattleContext& ctx, Enemy* enemy)
+void ResolutionShinesAsPearlsOfSweat::onWarmerInspectEnemy(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     if(!enemy->isBuffActive(BUFFID_RESOLUTION_SHINES_AS_PEARLS_OF_SWEAT_DEF_DOWN))

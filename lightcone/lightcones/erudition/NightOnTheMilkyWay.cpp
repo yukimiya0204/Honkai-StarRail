@@ -22,7 +22,7 @@ NightOnTheMilkyWay::NightOnTheMilkyWay(int rank) {
 
 
 
-void NightOnTheMilkyWay::onTurnStart(BattleContext& ctx){
+void NightOnTheMilkyWay::onTurnStart(BattleContext& ctx, CharacterID characterId){
     Character* character = ctx.getCharacterByLightCone(*this);
     std::vector<Enemy*>& enemies = ctx.getEnemies();
 
@@ -47,7 +47,7 @@ void NightOnTheMilkyWay::onTurnStart(BattleContext& ctx){
 
 }
 
-void NightOnTheMilkyWay::onWarmerBreakEff(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select){
+void NightOnTheMilkyWay::onWarmerBreakEff(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId){
     Character* character = ctx.getCharacterByLightCone(*this);
 
             printf("[onBreakEff] buff前\n");

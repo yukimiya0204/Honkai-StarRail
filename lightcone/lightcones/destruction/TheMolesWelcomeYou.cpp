@@ -48,19 +48,19 @@ void TheMolesWelcomeYou::addAttackBoost(BattleContext& ctx, bool& activated)
     }
 }
 
-void TheMolesWelcomeYou::onWarmerBasicAttackEnd(BattleContext& ctx , std::vector<Enemy*>&, int select)
+void TheMolesWelcomeYou::onWarmerBasicAttackEnd(BattleContext& ctx , std::vector<Enemy*>&, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     addAttackBoost(ctx, basicActivated);
 }
 
-void TheMolesWelcomeYou::onWarmerSkillEnd(BattleContext& ctx , std::vector<Enemy*>&, int select)
+void TheMolesWelcomeYou::onWarmerSkillEnd(BattleContext& ctx , std::vector<Enemy*>&, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     addAttackBoost(ctx, skillActivated);
 }
 
-void TheMolesWelcomeYou::onWarmerUltimateEnd(BattleContext& ctx , std::vector<Enemy*>&, int select)
+void TheMolesWelcomeYou::onWarmerUltimateEnd(BattleContext& ctx , std::vector<Enemy*>&, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     addAttackBoost(ctx, ultimateActivated);

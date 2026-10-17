@@ -45,6 +45,7 @@ public:
         Character* target,
         int value,
         bool isCrit,
+        const std::string& vector,
         const std::string& type
     );
     void addDamageCtoE(
@@ -52,6 +53,7 @@ public:
         Enemy* target,
         int value,
         bool isCrit,
+        const std::string& vector,
         const std::string& type
     );
 
@@ -60,6 +62,7 @@ public:
         Character* target,
         int value,
         bool isCrit,
+        const std::string& vector,
         const std::string& type
     );
 
@@ -68,6 +71,7 @@ public:
         Enemy* target,
         int value,
         bool isCrit,
+        const std::string& vector,
         const std::string& type
     );
 

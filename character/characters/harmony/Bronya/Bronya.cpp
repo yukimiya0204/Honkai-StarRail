@@ -20,6 +20,7 @@ Bronya::Bronya()
     path = PATH_HARMONY;
     status.BaseAggro = getBaseAggro(path); //アグロ値の初期化
     mTable.Inititalize(&status);
+    mDamageCalc.SetTable(&mTable);
 
     //個別で設定する
     //軌跡レベル　上から通常　スキル　ウルト　天賦　秘技
@@ -222,8 +223,8 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstBasicLightCone(ctx, targetEnemies, select);
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
+    lightCone->onFirstBasicLightCone(ctx, targetEnemies, select, id);
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
     //キャラの処理
     onFirstBasicCharacter(targetEnemies, ctx, select);
     //EPの追加
@@ -249,7 +250,7 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "basic_total" );
-        lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
+        lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
 
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
@@ -257,8 +258,8 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     }
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastBasicLightCone(ctx, targetEnemies, select);
-    lightCone->onLastInspectEnemyLightCone(ctx, &target);
+    lightCone->onLastBasicLightCone(ctx, targetEnemies, select, id);
+    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
     //キャラの処理
     onLastBasicCharacter(targetEnemies, ctx, select);
     //この先固定の処理
@@ -284,7 +285,7 @@ void Bronya::useSkillToCharacter(Character& target, BattleContext& ctx, int sele
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstSkillBuffLightCone(ctx, targetCharacters, select);
+    lightCone->onFirstSkillBuffLightCone(ctx, targetCharacters, select, id);
     //キャラの処理
     onFirstSkillBuffCharacter(targetCharacters, ctx, select);
 
@@ -299,7 +300,7 @@ void Bronya::useSkillToCharacter(Character& target, BattleContext& ctx, int sele
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastSkillBuffLightCone(ctx, targetCharacters, select);
+    lightCone->onLastSkillBuffLightCone(ctx, targetCharacters, select, id);
     //キャラの処理
     onLastSkillBuffCharacter(targetCharacters, ctx, select);
 
@@ -318,7 +319,7 @@ void Bronya::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstUltimateBuffLightCone(ctx, targetCharacters, select);
+    lightCone->onFirstUltimateBuffLightCone(ctx, targetCharacters, select, id);
     //キャラの処理
     onFirstUltimateBuffCharacter(targetCharacters, ctx, select);
 
@@ -337,7 +338,7 @@ void Bronya::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastUltimateBuffLightCone(ctx, targetCharacters, select);
+    lightCone->onLastUltimateBuffLightCone(ctx, targetCharacters, select, id);
     //キャラの処理
     onLastUltimateBuffCharacter(targetCharacters, ctx, select);
 

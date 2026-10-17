@@ -28,12 +28,12 @@ float AutomatonBeetleDamageCalc::UnstableForcefieldDamage(Character* c, Enemy* e
         WeakMultiplier(e->status.Weaken),
         DamageCalc_defMultiplier(c->status.Level,
         e->status.Level, c->status.RealDef, 0.0f, e->status.def_Ignore),
-        //次は属性耐性係数から
         AttributeRes_calc(c->status.Physical_RES, e->status.Physical_RES_PEN),
         DMGTaken_calc(e->status.Physical_DMG_Taken, 0.0f),
         DMG_Mitigation_Multiplier(c->buffs),
         0.9f,
         &c->status
     );
+    printf("UnstableForcefieldDamage: dmg = %f\n", dmg);    
     return dmg;
 }

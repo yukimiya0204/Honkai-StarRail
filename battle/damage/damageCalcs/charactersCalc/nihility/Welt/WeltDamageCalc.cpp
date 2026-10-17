@@ -3,6 +3,11 @@
 WeltDamageCalc::WeltDamageCalc() {}
 WeltDamageCalc::~WeltDamageCalc() {}
 
+void WeltDamageCalc::SetTable(void* table)
+{
+    mTable = static_cast<WeltTables*>(table);
+}
+
 float WeltDamageCalc::Damage(Character* c, Enemy* e, AttackType type, 
 	int HitCount, 
 	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)

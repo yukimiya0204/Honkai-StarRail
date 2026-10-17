@@ -7,7 +7,7 @@
 class ADreamScentedInWheat : public LightCone {
 public:
     ADreamScentedInWheat(int rank);
-    void onEquip(BattleContext& ctx) override;
+    void onEquip(BattleContext& ctx, CharacterID characterId) override;
 private:
 
     ADreamScentedInWheatTables mTable;

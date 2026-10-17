@@ -16,7 +16,7 @@ UnderTheBlueSky::UnderTheBlueSky(int rank)
 
 
 
-void UnderTheBlueSky::onEquip(BattleContext& ctx)
+void UnderTheBlueSky::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
@@ -37,7 +37,7 @@ void UnderTheBlueSky::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void UnderTheBlueSky::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
+void UnderTheBlueSky::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;

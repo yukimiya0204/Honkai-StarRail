@@ -5,11 +5,13 @@ class TingyunDamageCalc : public DamageCalc {
 public:
 	TingyunDamageCalc();
 	virtual ~TingyunDamageCalc();
-	TingyunTables mTable;
+	void SetTable(void* table) override;
+	
 	float Damage(Character* c, Enemy* e, AttackType type,
 		int HitCount, 
 		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
 private:
+	TingyunTables* mTable;
 	float Basic_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
 		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;

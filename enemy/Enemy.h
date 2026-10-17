@@ -4,7 +4,7 @@
 #include <vector>
 
 
-#include "..\common\Element.h"
+#include "..\common\type\Element.h"
 #include "..\common\Math.h"
 #include "..\character\Status.h"
 

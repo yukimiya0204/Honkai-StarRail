@@ -5,8 +5,8 @@
 #include <unordered_map>   // ← 追加
 
 #include "json.hpp"
-#include "..\common\Types.h"       // ← 追加（Unit_ID, BuffType など）
-#include "..\common\Element.h"     // Element, Path
+#include "..\common\type\Types.h"       // ← 追加（Unit_ID, BuffType など）
+#include "..\common\type\Element.h"     // Element, Path
 
 using json = nlohmann::json;
 

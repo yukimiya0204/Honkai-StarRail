@@ -14,7 +14,7 @@ FineFruit::FineFruit(int rank)
 
 
 
-void FineFruit::onBattleStart(BattleContext& ctx)
+void FineFruit::onBattleStart(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     for(Character* member : ctx.getParty())

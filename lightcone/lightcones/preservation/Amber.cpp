@@ -15,7 +15,7 @@ Amber::Amber(int rank)
 
 
 
-void Amber::onEquip(BattleContext& ctx)
+void Amber::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
@@ -81,7 +81,7 @@ void Amber::updateLowHpBoost(BattleContext& ctx)
     lowHpBoostActive = lowHp;
 }
 
-void Amber::onTurnStart(BattleContext& ctx)
+void Amber::onTurnStart(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     updateLowHpBoost(ctx);

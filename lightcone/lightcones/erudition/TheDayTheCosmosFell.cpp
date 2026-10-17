@@ -26,7 +26,7 @@ bool TheDayTheCosmosFell::hasMatchingWeakness(BattleContext& ctx, Enemy* enemy) 
     return false;
 }
 
-void TheDayTheCosmosFell::onEquip(BattleContext& ctx)
+void TheDayTheCosmosFell::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
@@ -44,7 +44,7 @@ void TheDayTheCosmosFell::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void TheDayTheCosmosFell::onWarmerAttackEnd(BattleContext& ctx , std::vector<Enemy*>& targetEnemies, int select)
+void TheDayTheCosmosFell::onWarmerAttackEnd(BattleContext& ctx , std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     int matchingWeaknessCount = 0;

@@ -14,7 +14,7 @@ PlanetaryRendezvous::PlanetaryRendezvous(int rank)
 
 
 
-void PlanetaryRendezvous::onEquip(BattleContext& ctx)
+void PlanetaryRendezvous::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
@@ -32,10 +32,10 @@ void PlanetaryRendezvous::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void PlanetaryRendezvous::onAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
+void PlanetaryRendezvous::onAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
-    if(character->element == ctx.getCharacterByLightConeId(id)->element && !isActivated) 
+    Character* character = ctx.getCharacterById(characterId);
+    if(!isActivated) 
     {
     isActivated = true;
         

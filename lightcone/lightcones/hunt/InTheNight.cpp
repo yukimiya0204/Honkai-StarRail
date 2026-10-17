@@ -24,12 +24,12 @@ InTheNight::InTheNight(int rank) {
 
 
 
-void InTheNight::onEquip(BattleContext& ctx){
+void InTheNight::onEquip(BattleContext& ctx, CharacterID characterId){
     Character* character = ctx.getCharacterByLightCone(*this);
     character->status.CritRate += mTable.getCritRateBoostTables();
 }
 
-void InTheNight::onBasicAttack(BattleContext& ctx, std::vector<Enemy*>&, int select){
+void InTheNight::onBasicAttack(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId){
     Character* character = ctx.getCharacterByLightCone(*this);
     printf("[%s]バフ前通常与ダメージ %.2f\n", character->status.name.c_str(),character->status.Basic_DMG_Boost);
 
@@ -56,7 +56,7 @@ void InTheNight::onBasicAttack(BattleContext& ctx, std::vector<Enemy*>&, int sel
     
 }
 
-void InTheNight::onSkill(BattleContext& ctx, std::vector<Enemy*>&, int select) {
+void InTheNight::onSkill(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId) {
     Character* character = ctx.getCharacterByLightCone(*this);
      printf("[%s]バフ前スキル与ダメージ %.2f", character->status.name.c_str(),character->status.Skill_DMG_Boost);
     if(mTable.getCurrentStacks() > 0){
@@ -82,7 +82,7 @@ void InTheNight::onSkill(BattleContext& ctx, std::vector<Enemy*>&, int select) {
 }
 
 
-void InTheNight::onUltimate(BattleContext& ctx, std::vector<Enemy*>&, int select) {
+void InTheNight::onUltimate(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId) {
     Character* character = ctx.getCharacterByLightCone(*this);
     printf("[%s]バフ前会心ダメージ %.2f", character->status.name.c_str(),character->status.CritDmg);
     if(character->status.Spd >= 100){
@@ -101,7 +101,7 @@ void InTheNight::onUltimate(BattleContext& ctx, std::vector<Enemy*>&, int select
     
 }
 
-void InTheNight::onUltimateEnd(BattleContext& ctx, std::vector<Enemy*>&, int select){
+void InTheNight::onUltimateEnd(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId){
     Character* character = ctx.getCharacterByLightCone(*this);
     if(mTable.getCurrentStacks() > 0){
         character->status.CritDmg -= mTable.getUltCritDmgBoost() * mTable.getCurrentStacks();

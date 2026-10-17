@@ -9,7 +9,7 @@ public:
     Arrows(int rank);
 
     // 戦闘開始時にCRIT率をブースト
-    void onEquip(BattleContext& ctx)    override;
+    void onEquip(BattleContext& ctx, CharacterID characterId)    override;
 
 private:
 

@@ -2,6 +2,11 @@
 YanqingDamageCalc::YanqingDamageCalc() {}
 YanqingDamageCalc::~YanqingDamageCalc() {}
 
+void YanqingDamageCalc::SetTable(void* table)
+{
+    mTable = static_cast<YanqingTables*>(table);
+}
+
 float YanqingDamageCalc::Damage(Character* c, Enemy* e, AttackType type, 
 	int HitCount, bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
@@ -140,6 +145,5 @@ float YanqingDamageCalc::Skill_HitCount(int hitCount)
 			return 0.0f;
 	}
 }
-
 
 

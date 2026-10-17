@@ -15,7 +15,7 @@ LandausChoice::LandausChoice(int rank)
 
 
 
-void LandausChoice::onEquip(BattleContext& ctx) 
+void LandausChoice::onEquip(BattleContext& ctx, CharacterID characterId) 
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry migrationBuff = {};

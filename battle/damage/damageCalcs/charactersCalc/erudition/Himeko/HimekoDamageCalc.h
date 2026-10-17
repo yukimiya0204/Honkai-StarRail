@@ -5,8 +5,9 @@ class HimekoDamageCalc : public DamageCalc {
 public:
 	HimekoDamageCalc();
 	virtual ~HimekoDamageCalc();
+	void SetTable(void* table) override;
 
-	HimekoTables mTable;
+	
 
 	float Damage(
 		Character* c,
@@ -17,6 +18,7 @@ public:
 		BattleContext& ctx) override;
 
 private:
+	HimekoTables* mTable;
 	float Basic_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
 		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;

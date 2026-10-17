@@ -7,10 +7,10 @@ class NinjaRecordSoundHunt : public LightCone {
 public:
     NinjaRecordSoundHunt(int rank);
 
-    void onEquip(BattleContext& ctx) override;
-    void onWarmerHit(BattleContext& ctx, Enemy* enemy) override;
-    void onHealEnd(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select) override;
-    void onMyTurnStart(BattleContext& ctx) override;
+    void onEquip(BattleContext& ctx, CharacterID characterId) override;
+    void onWarmerHit(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
+    void onHealEnd(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId) override;
+    void onMyTurnStart(BattleContext& ctx, CharacterID characterId) override;
 private:
     
     NinjaRecordSoundHuntTables mTable;void applyCritDmgBuff(BattleContext& ctx);

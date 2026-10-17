@@ -17,7 +17,7 @@ HeyOverHere::HeyOverHere(int rank)
 
 
 
-void HeyOverHere::onEquip(BattleContext& ctx) 
+void HeyOverHere::onEquip(BattleContext& ctx, CharacterID characterId) 
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
@@ -39,7 +39,7 @@ void HeyOverHere::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void HeyOverHere::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
+void HeyOverHere::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;

@@ -15,7 +15,7 @@ Defense::Defense(int rank)
 
 
 
-void Defense::onEquip(BattleContext& ctx)
+void Defense::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff;
@@ -37,7 +37,7 @@ void Defense::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void Defense::onUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select)
+void Defense::onUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     float heal = character->status.MaxHp * mTable.getHpHealRateTables();

@@ -13,8 +13,9 @@ class DamageCalc{
 public:
     DamageCalc();
     ~DamageCalc();
+    virtual void SetTable(void* table){};
 
-    //キャラクター名によるダメージ計算
+    //キャラクターによるダメージ計算
     virtual float Damage(
         Character* c,
         Enemy* e,
@@ -24,7 +25,7 @@ public:
         float parameter1,
         float parameter2,
         BattleContext& ctx) {return 0.0f;};
-    
+    //敵によるダメージ計算
     virtual float EnemyDamage(
         Character* c,
         Enemy* e,
@@ -34,14 +35,15 @@ public:
         float parameter1,
         float parameter2,
         BattleContext& ctx) {return 0.0f;};
-
+    
+    //靭性値減少量計算
     float CalcToughnessBreak(const float baseToughness, 
         const float additiveToughness, const float toughnessReductionIncrease,
         const float weaknessBreakEfficiency, const float ToughnessVulnerability, const float AbilityMultiplier);
 
     //アグロ値の計算
     float AggroCalc(const float baseAggro, const float aggroModifier);
-    //アグロの確立の計算
+    //アグロの確率の計算
     float AggroChanceCalc(const float characterAggro, const float totalAggro);
     //アグロによるキャラクターの決定関数
     float AggroTargetSelect(std::vector<Character*>& party);
@@ -54,9 +56,6 @@ public:
     float ShieldValue_calc(const float baseShield, const float shieldBonus, 
         const float additiveShield, const float shieldBonusMultiplier);
 
-    //デバフ付与確率
-    float CalcRealChance(const float basechance, const float effectHit, const float effectRes, const float DebuffRes);
-
 
 protected:
     //防御補正を計算                                                         
@@ -68,7 +67,7 @@ protected:
     float BaseDmg_calc(const int referStatus,
         const float trajectoryMagnification, const float AddedDamage);
 
-    //ダメージ基礎値　ダメージ加算
+    //ダメージ基礎値のダメージ加算
     float BaseDmg_Additive_calc(Character* character, BattleContext& ctx, Enemy* enemy, std::string type);
     
     //弱体化
@@ -85,6 +84,7 @@ protected:
 
     //撃破係数                                                                  
     float BreakMulti_calc(const float toughness);
+
     //ダメージ計算(ダメージと付加ダメージ)                                                       
     float Damage_calc( const float baseDmg, const float critMulti,
         const float dmgCoefficient, const float defMulti,
@@ -95,8 +95,7 @@ protected:
     float Sustain_calc(const float baseDmg, 
         const float additive, const float defMulti,
         const float AttributeRes, const float DMGTaken, const float breakMulti);
-     
-
+    
     //靭性係数
     float ToughnessMultiplier_calc(const float maxToughness);
 

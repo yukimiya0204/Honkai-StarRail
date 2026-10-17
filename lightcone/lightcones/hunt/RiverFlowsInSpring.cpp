@@ -41,13 +41,13 @@ void RiverFlowsInSpring::applyBuffs(BattleContext& ctx, bool isTurnEnd)
     character->addBuff(dmgBuff);
 }
 
-void RiverFlowsInSpring::onBattleStart(BattleContext& ctx )
+void RiverFlowsInSpring::onBattleStart(BattleContext& ctx , CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     applyBuffs(ctx, false);
 }
 
-void RiverFlowsInSpring::onHit(BattleContext& ctx , Enemy*)
+void RiverFlowsInSpring::onHit(BattleContext& ctx , Enemy*, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     character->removeBuffByBuffId(BUFFID_RIVER_FLOWS_IN_SPRING_SPD_UP);
@@ -55,7 +55,7 @@ void RiverFlowsInSpring::onHit(BattleContext& ctx , Enemy*)
     suspended = true;
 }
 
-void RiverFlowsInSpring::onMyTurnEnd(BattleContext& ctx , std::vector<Enemy*>&)
+void RiverFlowsInSpring::onMyTurnEnd(BattleContext& ctx , std::vector<Enemy*>&, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     applyBuffs(ctx, true);

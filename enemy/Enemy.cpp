@@ -755,7 +755,7 @@ void Enemy::tickDoTDebuffs(BattleContext& ctx, BuffEntry& buff)
                     buff.duration--;
                     if(character->isSamePath)
                     {
-                        character->lightCone->onDoTEnd(ctx, this);
+                        character->lightCone->onDoTEnd(ctx, this, character->id);
                     }
                     break;
                 }
@@ -774,7 +774,7 @@ void Enemy::tickDoTDebuffs(BattleContext& ctx, BuffEntry& buff)
                     buff.duration--;
                     if(character->isSamePath)
                     {
-                        character->lightCone->onDoTEnd(ctx, this);
+                        character->lightCone->onDoTEnd(ctx, this, character->id);
                     }
                     printf("[火傷] %s に %d ダメージ (残り%dターン)\n",//デバック用
                         EnemyLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
@@ -801,7 +801,7 @@ void Enemy::tickDoTDebuffs(BattleContext& ctx, BuffEntry& buff)
                     ap.ActionPoints_plus_percent(tu, 0.50f);
                     if(character->isSamePath)
                     {
-                        character->lightCone->onDoTEnd(ctx, this);
+                        character->lightCone->onDoTEnd(ctx, this, character->id);
                     }
                     printf("[凍結] %s に %d ダメージ (残り%dターン)\n",//デバック用
                         JsonLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
@@ -822,7 +822,7 @@ void Enemy::tickDoTDebuffs(BattleContext& ctx, BuffEntry& buff)
                     buff.duration--;
                     if(character->isSamePath)
                     {
-                        character->lightCone->onDoTEnd(ctx, this);
+                        character->lightCone->onDoTEnd(ctx, this, character->id);
                     }
                     printf("[感電] %s に %d ダメージ (残り%dターン)\n",//デバック用
                         EnemyLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
@@ -843,7 +843,7 @@ void Enemy::tickDoTDebuffs(BattleContext& ctx, BuffEntry& buff)
                     buff.duration--;
                     if(character->isSamePath)
                     {
-                        character->lightCone->onDoTEnd(ctx, this);
+                        character->lightCone->onDoTEnd(ctx, this, character->id);
                     }
                     printf("[風化] %s に %d ダメージ (残り%dターン)\n",//デバック用
                         EnemyLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
@@ -864,7 +864,7 @@ void Enemy::tickDoTDebuffs(BattleContext& ctx, BuffEntry& buff)
                     buff.duration--;
                     if(character->isSamePath)
                     {
-                        character->lightCone->onDoTEnd(ctx, this);
+                        character->lightCone->onDoTEnd(ctx, this, character->id);
                     }
                     printf("[束縛] %s に %d ダメージ (残り%dターン)\n",//デバック用
                         EnemyLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
@@ -895,7 +895,7 @@ float Enemy::BleedDmg(BattleContext& ctx, BuffEntry& buff, Character* character)
 {                
     if(character->isSamePath)
     {
-    character->lightCone->onDoT(ctx, this);
+    character->lightCone->onDoT(ctx, this, character->id);
     }
     float dmg = DoTCalc::CalcBleedDmg(&character->status, &status, isEliteEnemy);
     return dmg;
@@ -905,7 +905,7 @@ float Enemy::BurnDmg(BattleContext& ctx, BuffEntry& buff, Character* character)
 {
     if(character->isSamePath)
     {
-        character->lightCone->onDoT(ctx, this);
+        character->lightCone->onDoT(ctx, this, character->id);
     }
     return DoTCalc::CalcBurnDmg(&character->status, &status);
 }
@@ -914,7 +914,7 @@ float Enemy::FrozenDmg(BattleContext& ctx, BuffEntry& buff, Character* character
 {
     if(character->isSamePath)
     {
-        character->lightCone->onDoT(ctx, this);
+        character->lightCone->onDoT(ctx, this, character->id);
     }
     return DoTCalc::CalcFrozenDmg(&character->status, &status);
 }
@@ -923,7 +923,7 @@ float Enemy::ShockDmg(BattleContext& ctx, BuffEntry& buff, Character* character)
 {
     if(character->isSamePath)
     {
-        character->lightCone->onDoT(ctx, this);
+        character->lightCone->onDoT(ctx, this, character->id);
     }
     return DoTCalc::CalcShockDmg(&character->status, &status);
 }
@@ -932,7 +932,7 @@ float Enemy::WindShearDmg(BattleContext& ctx, BuffEntry& buff, Character* charac
 {
     if(character->isSamePath)
     {
-        character->lightCone->onDoT(ctx, this);
+        character->lightCone->onDoT(ctx, this, character->id);
     }
     return DoTCalc::CalcWindshearDmg(&character->status, &status, buff.stack, isEliteEnemy);
 }
@@ -941,7 +941,7 @@ float Enemy::EntanglementDmg(BattleContext& ctx, BuffEntry& buff, Character* cha
 {
     if(character->isSamePath)
     {
-        character->lightCone->onDoT(ctx, this);
+        character->lightCone->onDoT(ctx, this, character->id);
     }
     return DoTCalc::CalcEntanglementDmg(&character->status, &status, buff.stack);
 }

@@ -24,6 +24,7 @@
 #include "..\relic\RelicSet.h"
 #include "..\lightcone\lightcones\hunt\InTheNight.h"
 #include "..\lightcone\lightcones\hunt\Adversarial.h"
+#include "..\lightcone\lightcones\hunt\Arrows.h"
 #include "..\lightcone\lightcones\hunt\DartingArrow.h"
 #include "..\lightcone\lightcones\hunt\Swordplay.h"
 #include "..\lightcone\lightcones\hunt\SubscribeForMore.h"
@@ -36,6 +37,8 @@
 #include "..\lightcone\lightcones\hunt\RaceToTheHorizon.h"
 #include "..\lightcone\lightcones\erudition\NightOnTheMilkyWay.h"
 #include "..\lightcone\lightcones\erudition\DataBank.h"
+#include "..\lightcone\lightcones\erudition\Passkey.h"
+#include "..\lightcone\lightcones\erudition\Sagacity.h"
 #include "..\lightcone\lightcones\erudition\ADreamScentedInWheat.h"
 #include "..\lightcone\lightcones\erudition\TheBirthOfTheSelf.h"
 #include "..\lightcone\lightcones\erudition\MakeTheWorldClamor.h"
@@ -47,6 +50,8 @@
 #include "..\lightcone\lightcones\erudition\TheGreatCosmicEnterprise.h"
 #include "..\lightcone\lightcones\destruction\SomethingIrreplaceable.h"
 #include "..\lightcone\lightcones\destruction\CollapsingSky.h"
+#include "..\lightcone\lightcones\destruction\MutualDemise.h"
+#include "..\lightcone\lightcones\destruction\ShatteredHome.h"
 #include "..\lightcone\lightcones\destruction\UnderTheBlueSky.h"
 #include "..\lightcone\lightcones\destruction\NowhereToRun.h"
 #include "..\lightcone\lightcones\destruction\IndeliblePromise.h"
@@ -57,6 +62,8 @@
 #include "..\lightcone\lightcones\destruction\FlamesAfar.h"
 #include "..\lightcone\lightcones\destruction\NinjaRecordSoundHunt.h"
 #include "..\lightcone\lightcones\abundance\Cornucopia.h"
+#include "..\lightcone\lightcones\abundance\FineFruit.h"
+#include "..\lightcone\lightcones\abundance\Multiplication.h"
 #include "..\lightcone\lightcones\abundance\PostOpConversation.h"
 #include "..\lightcone\lightcones\abundance\SharedFeeling.h"
 #include "..\lightcone\lightcones\abundance\PerfectTiming.h"
@@ -65,26 +72,34 @@
 #include "..\lightcone\lightcones\abundance\DreamsMontage.h"
 #include "..\lightcone\lightcones\abundance\HeyOverHere.h"
 #include "..\lightcone\lightcones\abundance\WarmthShortensColdNights.h"
+#include "..\lightcone\lightcones\abundance\UntoTomorrowsMorrow.h"
 #include "..\lightcone\lightcones\nihility\BeforeTheTutorialMissionStarts.h"
 #include "..\lightcone\lightcones\nihility\BoundlessChoreo.h"
 #include "..\lightcone\lightcones\nihility\EyesOfThePrey.h"
 #include "..\lightcone\lightcones\nihility\Fermata.h"
+#include "..\lightcone\lightcones\nihility\HiddenShadow.h"
 #include "..\lightcone\lightcones\nihility\GoodNightAndSleepWell.h"
+#include "..\lightcone\lightcones\nihility\Loop.h"
 #include "..\lightcone\lightcones\nihility\HolidayThermaeEscapade.h"
 #include "..\lightcone\lightcones\nihility\ItsShowtime.h"
 #include "..\lightcone\lightcones\nihility\ResolutionShinesAsPearlsOfSweat.h"
 #include "..\lightcone\lightcones\nihility\WeWillMeetAgain.h"
+#include "..\lightcone\lightcones\nihility\Void.h"
 #include "..\lightcone\lightcones\preservation\Amber.h"
+#include "..\lightcone\lightcones\preservation\Defense.h"
 #include "..\lightcone\lightcones\preservation\ConcertForTwo.h"
 #include "..\lightcone\lightcones\preservation\DayOneOfMyNewLife.h"
 #include "..\lightcone\lightcones\preservation\DestinysThreadsForewoven.h"
 #include "..\lightcone\lightcones\preservation\JourneyForeverPeaceful.h"
 #include "..\lightcone\lightcones\preservation\LandausChoice.h"
+#include "..\lightcone\lightcones\preservation\Pioneering.h"
 #include "..\lightcone\lightcones\preservation\ThisIsMe.h"
 #include "..\lightcone\lightcones\preservation\TrendOfTheUniversalMarket.h"
 #include "..\lightcone\lightcones\preservation\WeAreWildfire.h"
 #include "..\lightcone\lightcones\harmony\Chorus.h"
+#include "..\lightcone\lightcones\harmony\Mediation.h"
 #include "..\lightcone\lightcones\harmony\MemoriesOfThePast.h"
+#include "..\lightcone\lightcones\harmony\MeshingCogs.h"
 #include "..\lightcone\lightcones\harmony\PlanetaryRendezvous.h"
 #include "..\lightcone\lightcones\harmony\DanceDanceDance.h"
 #include "..\lightcone\lightcones\harmony\PastAndFuture.h"
@@ -188,6 +203,7 @@ LightCone* CharacterFactory::createLightCone(
 
     if (data.classkey == "InTheNight") lc = new InTheNight(data.rank);
     else if(data.classkey == "Adversarial") lc = new Adversarial(data.rank);
+    else if(data.classkey == "Arrows") lc = new Arrows(data.rank);
     else if(data.classkey == "DartingArrow") lc = new DartingArrow(data.rank);
     else if(data.classkey == "Swordplay") lc = new Swordplay(data.rank);
     else if(data.classkey == "SubscribeForMore") lc = new SubscribeForMore(data.rank);
@@ -200,6 +216,8 @@ LightCone* CharacterFactory::createLightCone(
     else if(data.classkey == "RaceToTheHorizon") lc = new RaceToTheHorizon(data.rank);
     else if(data.classkey == "NightOnTheMilkyWay") lc = new NightOnTheMilkyWay(data.rank);
     else if(data.classkey == "DataBank") lc = new DataBank(data.rank);
+    else if(data.classkey == "Passkey") lc = new Passkey(data.rank);
+    else if(data.classkey == "Sagacity") lc = new Sagacity(data.rank);
     else if(data.classkey == "ADreamScentedInWheat") lc = new ADreamScentedInWheat(data.rank);
     else if(data.classkey == "TheBirthOfTheSelf") lc = new TheBirthOfTheSelf(data.rank);
     else if(data.classkey == "MakeTheWorldClamor") lc = new MakeTheWorldClamor(data.rank);
@@ -211,6 +229,8 @@ LightCone* CharacterFactory::createLightCone(
     else if(data.classkey == "TheGreatCosmicEnterprise") lc = new TheGreatCosmicEnterprise(data.rank);
     else if(data.classkey == "SomethingIrreplaceable") lc = new SomethingIrreplaceable(data.rank);
     else if(data.classkey == "CollapsingSky") lc = new CollapsingSky(data.rank);
+    else if(data.classkey == "MutualDemise") lc = new MutualDemise(data.rank);
+    else if(data.classkey == "ShatteredHome") lc = new ShatteredHome(data.rank);
     else if(data.classkey == "UnderTheBlueSky") lc = new UnderTheBlueSky(data.rank);
     else if(data.classkey == "NowhereToRun") lc = new NowhereToRun(data.rank);
     else if(data.classkey == "IndeliblePromise") lc = new IndeliblePromise(data.rank);
@@ -221,6 +241,8 @@ LightCone* CharacterFactory::createLightCone(
     else if(data.classkey == "FlamesAfar") lc = new FlamesAfar(data.rank);
     else if(data.classkey == "NinjaRecordSoundHunt") lc = new NinjaRecordSoundHunt(data.rank);
     else if(data.classkey == "Cornucopia") lc = new Cornucopia(data.rank);
+    else if(data.classkey == "FineFruit") lc = new FineFruit(data.rank);
+    else if(data.classkey == "Multiplication") lc = new Multiplication(data.rank);
     else if(data.classkey == "PostOpConversation") lc = new PostOpConversation(data.rank);
     else if(data.classkey == "SharedFeeling") lc = new SharedFeeling(data.rank);
     else if(data.classkey == "PerfectTiming") lc = new PerfectTiming(data.rank);
@@ -229,26 +251,34 @@ LightCone* CharacterFactory::createLightCone(
     else if(data.classkey == "DreamsMontage") lc = new DreamsMontage(data.rank);
     else if(data.classkey == "HeyOverHere") lc = new HeyOverHere(data.rank);
     else if(data.classkey == "WarmthShortensColdNights") lc = new WarmthShortensColdNights(data.rank);
+    else if(data.classkey == "UntoTomorrowsMorrow") lc = new UntoTomorrowsMorrow(data.rank);
     else if(data.classkey == "BeforeTheTutorialMissionStarts") lc = new BeforeTheTutorialMissionStarts(data.rank);
     else if(data.classkey == "BoundlessChoreo") lc = new BoundlessChoreo(data.rank);
     else if(data.classkey == "EyesOfThePrey") lc = new EyesOfThePrey(data.rank);
     else if(data.classkey == "Fermata") lc = new Fermata(data.rank);
+    else if(data.classkey == "HiddenShadow") lc = new HiddenShadow(data.rank);
     else if(data.classkey == "GoodNightAndSleepWell") lc = new GoodNightAndSleepWell(data.rank);
+    else if(data.classkey == "Loop") lc = new Loop(data.rank);
     else if(data.classkey == "HolidayThermaeEscapade") lc = new HolidayThermaeEscapade(data.rank);
     else if(data.classkey == "ItsShowtime") lc = new ItsShowtime(data.rank);
     else if(data.classkey == "ResolutionShinesAsPearlsOfSweat") lc = new ResolutionShinesAsPearlsOfSweat(data.rank);
     else if(data.classkey == "WeWillMeetAgain") lc = new WeWillMeetAgain(data.rank);
+    else if(data.classkey == "Void") lc = new Void(data.rank);
     else if(data.classkey == "Amber") lc = new Amber(data.rank);
+    else if(data.classkey == "Defense") lc = new Defense(data.rank);
     else if(data.classkey == "ConcertForTwo") lc = new ConcertForTwo(data.rank);
     else if(data.classkey == "DayOneOfMyNewLife") lc = new DayOneOfMyNewLife(data.rank);
     else if(data.classkey == "DestinysThreadsForewoven") lc = new DestinysThreadsForewoven(data.rank);
     else if(data.classkey == "JourneyForeverPeaceful") lc = new JourneyForeverPeaceful(data.rank);
     else if(data.classkey == "LandausChoice") lc = new LandausChoice(data.rank);
+    else if(data.classkey == "Pioneering") lc = new Pioneering(data.rank);
     else if(data.classkey == "ThisIsMe") lc = new ThisIsMe(data.rank);
     else if(data.classkey == "TrendOfTheUniversalMarket") lc = new TrendOfTheUniversalMarket(data.rank);
     else if(data.classkey == "WeAreWildfire") lc = new WeAreWildfire(data.rank);
     else if(data.classkey == "Chorus") lc = new Chorus(data.rank);
+    else if(data.classkey == "Mediation") lc = new Mediation(data.rank);
     else if(data.classkey == "MemoriesOfThePast") lc = new MemoriesOfThePast(data.rank);
+    else if(data.classkey == "MeshingCogs") lc = new MeshingCogs(data.rank);
     else if(data.classkey == "PlanetaryRendezvous") lc = new PlanetaryRendezvous(data.rank);
     else if(data.classkey == "DanceDanceDance") lc = new DanceDanceDance(data.rank);
     else if(data.classkey == "PastAndFuture") lc = new PastAndFuture(data.rank);

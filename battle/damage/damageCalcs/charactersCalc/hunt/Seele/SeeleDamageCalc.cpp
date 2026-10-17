@@ -3,6 +3,11 @@
 SeeleDamageCalc::SeeleDamageCalc() {}
 SeeleDamageCalc::~SeeleDamageCalc() {}
 
+void SeeleDamageCalc::SetTable(void* table)
+{
+    mTable = static_cast<SeeleTables*>(table);
+}
+
 float SeeleDamageCalc::Damage(Character* c, Enemy* e, AttackType type, 
 	 int HitCount, bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {

@@ -108,14 +108,14 @@ void Character::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleCont
         status.CurrentHp -= dmg;
     }
 
-    lightCone->onHitLightCone(ctx, ctx.getEnemyById(id, enemy_id));
+    lightCone->onHitLightCone(ctx, ctx.getEnemyById(id, enemy_id), id);
     
     applyBuffsByDamageTaken(*this, ctx);
     Status_ClampHp(&status);
     if(!isAlive())
     {
         onDead(ctx);
-        lightCone->onDeathLightCone(ctx, ctx.getEnemyById(id, enemy_id));
+        lightCone->onDeathLightCone(ctx, ctx.getEnemyById(id, enemy_id), id);
         applyBuffsByDeath(*this, ctx);
     }
 
@@ -1127,7 +1127,7 @@ void Character::equipLightCone(LightCone* lc, BattleContext& ctx){
         status.name.c_str(), lc->name.c_str());
         
     if(lc->path == path){
-        lc->onEquip(ctx);
+        lc->onEquip(ctx, id);
     } else {
         printf("[警告] %s の運命と光円錐の運命が一致しないため"
                "追加効果は発動しません\n", status.name.c_str());

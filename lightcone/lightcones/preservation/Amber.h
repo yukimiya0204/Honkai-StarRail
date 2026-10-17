@@ -7,8 +7,8 @@ class Amber : public LightCone {
 public:
     Amber(int rank);
 
-    void onEquip(BattleContext& ctx) override;
-    void onTurnStart(BattleContext& ctx) override;
+    void onEquip(BattleContext& ctx, CharacterID characterId) override;
+    void onTurnStart(BattleContext& ctx, CharacterID characterId) override;
 
 private:
     

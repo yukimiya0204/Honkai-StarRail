@@ -17,7 +17,7 @@ NinjaRecordSoundHunt::NinjaRecordSoundHunt(int rank)
 
 
 
-void NinjaRecordSoundHunt::onEquip(BattleContext& ctx)
+void NinjaRecordSoundHunt::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     BuffEntry buff = {};
@@ -35,13 +35,13 @@ void NinjaRecordSoundHunt::onEquip(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void NinjaRecordSoundHunt::onWarmerHit(BattleContext& ctx, Enemy*)
+void NinjaRecordSoundHunt::onWarmerHit(BattleContext& ctx, Enemy*, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     applyCritDmgBuff(ctx);
 }
 
-void NinjaRecordSoundHunt::onHealEnd(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select)
+void NinjaRecordSoundHunt::onHealEnd(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterByLightCone(*this);
     applyCritDmgBuff(ctx);
@@ -70,7 +70,7 @@ void NinjaRecordSoundHunt::applyCritDmgBuff(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void NinjaRecordSoundHunt::onMyTurnStart(BattleContext&)
+void NinjaRecordSoundHunt::onMyTurnStart(BattleContext&, CharacterID characterId)
 {
     if (!available) {
         mTable.getCurrentTurn()++;

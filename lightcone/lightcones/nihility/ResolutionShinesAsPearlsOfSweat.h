@@ -6,7 +6,7 @@
 class ResolutionShinesAsPearlsOfSweat : public LightCone {
 public:
     ResolutionShinesAsPearlsOfSweat(int rank);
-    void onWarmerInspectEnemy(BattleContext& ctx, Enemy* enemy) override;
+    void onWarmerInspectEnemy(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
 private:
     DamageCalc mDamageCalc;
     ResolutionShinesAsPearlsOfSweatTables mTable;

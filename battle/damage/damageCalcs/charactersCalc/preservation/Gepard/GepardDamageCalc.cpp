@@ -4,6 +4,11 @@ GepardDamageCalc::GepardDamageCalc() {}
 
 GepardDamageCalc::~GepardDamageCalc() {}
 
+void GepardDamageCalc::SetTable(void* table)
+{
+    mTable = static_cast<GepardTables*>(table);
+}
+
 float GepardDamageCalc::Damage(Character* c, Enemy* e, AttackType type, 
 	int HitCount, 
 	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)

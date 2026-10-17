@@ -4,6 +4,11 @@ HimekoDamageCalc::HimekoDamageCalc() {}
 
 HimekoDamageCalc::~HimekoDamageCalc() {}
 
+void HimekoDamageCalc::SetTable(void* table)
+{
+    mTable = static_cast<HimekoTables*>(table);
+}
+
 float HimekoDamageCalc::Damage(
 	Character* c,
 	Enemy* e,

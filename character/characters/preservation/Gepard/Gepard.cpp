@@ -18,6 +18,7 @@ Gepard::Gepard()
     path = PATH_PRESERVATION;
     status.BaseAggro = getBaseAggro(path); //アグロ値の初期化
     mTable.Inititalize(&status);
+    mDamageCalc.SetTable(&mTable);
 
     additional3AtkBoost = 0.35f;
     //個別で設定する
@@ -136,8 +137,8 @@ void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     // 遺物の処理
     // 光円錐の処理
-    lightCone->onFirstBasicLightCone(ctx, targetEnemies, select);
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
+    lightCone->onFirstBasicLightCone(ctx, targetEnemies, select, id);
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
     // キャラの処理
     onFirstBasicCharacter(targetEnemies, ctx, select);
     //EPの追加
@@ -163,7 +164,7 @@ void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
             //ログの記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
-            lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
+            lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
         }
         //靭性削り
         reductionToughness(target, 20.0f, ELEMENT_ICE, ctx);
@@ -175,8 +176,8 @@ void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastBasicLightCone(ctx, targetEnemies, select);
-    lightCone->onLastInspectEnemyLightCone(ctx, &target);
+    lightCone->onLastBasicLightCone(ctx, targetEnemies, select, id);
+    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
     //キャラの処理
     onLastBasicCharacter(targetEnemies, ctx, select);
     //この先固定の処理
@@ -200,8 +201,8 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
     isCritOnAttack = false;
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstSkillLightCone(ctx, targetEnemies, select);
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
+    lightCone->onFirstSkillLightCone(ctx, targetEnemies, select, id);
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
     //キャラの処理
     onFirstSkillCharacter(targetEnemies, ctx, select);
     //EPの追加
@@ -225,7 +226,7 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
             dmg_total += dmg;
             //ログの記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
-            lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
+            lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
         }
         //靭性削り
         reductionToughness(target, 30.0f, ELEMENT_QUANTUM, ctx );
@@ -237,8 +238,8 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastSkillLightCone(ctx, targetEnemies, select);
-    lightCone->onLastInspectEnemyLightCone(ctx, &target);
+    lightCone->onLastSkillLightCone(ctx, targetEnemies, select, id);
+    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
     //キャラの処理
     onLastSkillCharacter(targetEnemies, ctx, select);
     
@@ -273,7 +274,7 @@ void Gepard::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstUltimateShieldLightCone(ctx, targetCharacters, select);
+    lightCone->onFirstUltimateShieldLightCone(ctx, targetCharacters, select, id);
     //キャラの処理
     onFirstSkillShieldCharacter(targetCharacters, ctx, select);
     
@@ -290,7 +291,7 @@ void Gepard::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastUltimateShieldLightCone(ctx, targetCharacters, select);
+    lightCone->onLastUltimateShieldLightCone(ctx, targetCharacters, select, id);
     //キャラの処理
     onLastUltimateShieldCharacter(targetCharacters, ctx, select);
 }

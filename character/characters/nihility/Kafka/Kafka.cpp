@@ -21,7 +21,7 @@ Kafka::Kafka()
     path = PATH_NIHILITY;
     status.BaseAggro = getBaseAggro(path); //アグロ値の初期化
     mTable.Inititalize(&status);
-
+    mDamageCalc.SetTable(&mTable);
 
     
     //軌跡レベル　上から通常　スキル　ウルト　天賦　秘技
@@ -66,7 +66,7 @@ void Kafka::applySkillDoTDebuff(Enemy& target, BattleContext& ctx, const std::st
                 Character* character = ctx.getCharacterById(buff.sourceId);
                 if(character->isSamePath)
                 {
-                    character->lightCone->onDoT(ctx, &target);
+                    character->lightCone->onDoT(ctx, &target, character->id);
                 }
                 if(buff.isDoT && buff.isSkill) 
                 {
@@ -151,8 +151,8 @@ void Kafka::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstBasicLightCone(ctx, targetEnemies, select);
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
+    lightCone->onFirstBasicLightCone(ctx, targetEnemies, select, id);
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
     //キャラの処理  
     onFirstBasicCharacter(targetEnemies, ctx, select);
     //EPの追加
@@ -180,7 +180,7 @@ void Kafka::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             dmg_total += dmg;
             // ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
-            lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
+            lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
         }
         //靭性削り 
         reductionToughness(target, 10.0f, ELEMENT_LIGHTNING, ctx);
@@ -193,8 +193,8 @@ void Kafka::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
 
     //光円錐の処理
-    lightCone->onLastBasicLightCone(ctx, targetEnemies, select);
-    lightCone->onLastInspectEnemyLightCone(ctx, &target);
+    lightCone->onLastBasicLightCone(ctx, targetEnemies, select, id);
+    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
     //キャラの処理
     onLastBasicCharacter(targetEnemies, ctx, select);
     //この先固定の処理
@@ -229,8 +229,8 @@ void Kafka::useSkill(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstSkillLightCone(ctx, targetEnemies, select);
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
+    lightCone->onFirstSkillLightCone(ctx, targetEnemies, select, id);
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
     //キャラの処理
     onFirstSkillCharacter(targetEnemies, ctx, select);
     //EPの追加　変更
@@ -251,7 +251,7 @@ void Kafka::useSkill(Enemy& target, BattleContext& ctx, int select)
             dmg = mDamageCalc.Damage(this, &target, AttackType::Skill, i, isCrit, 0.0f, 0.0f, ctx);
             dmg_total += dmg;
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
-            lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
+            lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
         }
     }
     //靭性削り
@@ -261,13 +261,13 @@ void Kafka::useSkill(Enemy& target, BattleContext& ctx, int select)
     target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastInspectEnemyLightCone(ctx, &target);
+    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
     //キャラの処理
     applySkillDoTDebuff(target, ctx, "main");
 
     for(Enemy* t : AdjacentTargets)
     {
-        lightCone->onFirstInspectEnemyLightCone(ctx, t);
+        lightCone->onFirstInspectEnemyLightCone(ctx, t, id);
         dmg_personal = 0.0f;
         if(!t->isTargetable())
         {
@@ -282,7 +282,7 @@ void Kafka::useSkill(Enemy& target, BattleContext& ctx, int select)
                 dmg = mDamageCalc.Damage(this, t, Skill_Adjacent, i, isCrit, 0.0f, 0.0f, ctx);
                 dmg_personal += dmg;
                 BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(t), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
-                lightCone->onCriticalHitLightCone(ctx, t, isCrit);
+                lightCone->onCriticalHitLightCone(ctx, t, isCrit, id);
             }
 
             reductionToughness(*t, 20.0f, ELEMENT_LIGHTNING, ctx); 
@@ -293,7 +293,7 @@ void Kafka::useSkill(Enemy& target, BattleContext& ctx, int select)
         //敵1体に対しての処理
         //遺物の処理
         //光円錐の処理
-        lightCone->onLastInspectEnemyLightCone(ctx, t);
+        lightCone->onLastInspectEnemyLightCone(ctx, t, id);
         //キャラの処理
         applySkillDoTDebuff(*t, ctx, "adjacent");
        
@@ -306,7 +306,7 @@ void Kafka::useSkill(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
 
     //光円錐の処理
-    lightCone->onLastSkillLightCone(ctx, targetEnemies, select);
+    lightCone->onLastSkillLightCone(ctx, targetEnemies, select, id);
     //キャラの処理
     onLastSkillCharacter(targetEnemies, ctx, select);
     //この先固定の処理
@@ -341,7 +341,7 @@ void Kafka::useUltimate(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstUltimateLightCone(ctx, targetEnemies, select);
+    lightCone->onFirstUltimateLightCone(ctx, targetEnemies, select, id);
     //キャラの処理
     onFirstUltimateCharacter(targetEnemies, ctx, select);
     //EPの消費と追加
@@ -351,7 +351,7 @@ void Kafka::useUltimate(Enemy& target, BattleContext& ctx, int select)
 
     for(auto& enemy : enemies)
     {
-        lightCone->onFirstInspectEnemyLightCone(ctx, enemy);
+        lightCone->onFirstInspectEnemyLightCone(ctx, enemy, id);
         dmg_personal = 0.0f;
         if(!enemy->isTargetable())
         {
@@ -374,7 +374,7 @@ void Kafka::useUltimate(Enemy& target, BattleContext& ctx, int select)
             reductionToughness(*enemy, 20.0f, ELEMENT_LIGHTNING, ctx);
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), isCrit, static_cast<int>(dmg_personal), "CtoE", "ult_total" );
-            lightCone->onCriticalHitLightCone(ctx, enemy, isCrit);
+            lightCone->onCriticalHitLightCone(ctx, enemy, isCrit, id);
 
             //ダメージを与える
             enemy->takeDamage(static_cast<int>(dmg_personal), this, "ult_total", ctx);
@@ -383,14 +383,14 @@ void Kafka::useUltimate(Enemy& target, BattleContext& ctx, int select)
         //敵１体の処理
         //遺物の処理
         //光円錐の処理
-        lightCone->onLastInspectEnemyLightCone(ctx, enemy);
+        lightCone->onLastInspectEnemyLightCone(ctx, enemy, id);
         //キャラの処理
     }
 
     //遺物の処理    
 
     //光円錐の処理
-    lightCone->onLastUltimateLightCone(ctx, targetEnemies, select);
+    lightCone->onLastUltimateLightCone(ctx, targetEnemies, select, id);
     //キャラの処理
     onLastUltimateCharacter(targetEnemies, ctx, select);
     //この先固定の処理
@@ -422,8 +422,8 @@ void Kafka::applyFollowUp(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstFollowUpAttackLightCone(ctx, targetEnemies, select);
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target);
+    lightCone->onFirstFollowUpAttackLightCone(ctx, targetEnemies, select, id);
+    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
     //キャラの処理
     onFirstFollowUpAttackCharacter(targetEnemies, ctx, select);
     applyUltDoTDebuff(target, ctx);
@@ -450,7 +450,7 @@ void Kafka::applyFollowUp(Enemy& target, BattleContext& ctx, int select)
             dmg = mDamageCalc.Damage(this, &target, FollowUp, i , isCrit, 0.0f, 0.0f, ctx);
             dmg_total += dmg;
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "follow_up" );
-            lightCone->onCriticalHitLightCone(ctx, &target, isCrit);
+            lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
         }
         //靭性削り 
         reductionToughness(target, 10.0f, ELEMENT_LIGHTNING, ctx);
@@ -462,8 +462,8 @@ void Kafka::applyFollowUp(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
 
     //光円錐の処理
-    lightCone->onLastFollowUpAttackLightCone(ctx, targetEnemies, select);
-    lightCone->onLastInspectEnemyLightCone(ctx, &target);
+    lightCone->onLastFollowUpAttackLightCone(ctx, targetEnemies, select, id);
+    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
 
     //キャラの処理
     onLastFollowUpAttackCharacter(targetEnemies, ctx, select);
