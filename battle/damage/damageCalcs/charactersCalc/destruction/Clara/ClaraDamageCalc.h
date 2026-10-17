@@ -30,5 +30,7 @@ private:
 		int HitCount,
 		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
 
+	float Skill_HitCount(int hitCount);
+
 	float counterAdjacent = 0.0f;
 };

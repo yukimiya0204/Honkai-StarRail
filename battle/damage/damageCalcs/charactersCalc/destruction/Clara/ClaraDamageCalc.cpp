@@ -17,6 +17,7 @@ float ClaraDamageCalc::Damage(Character* c, Enemy* e,
 	{
         case Basic: return Basic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
             case Skill: return Skill_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+            case EnhancedSkill: return EnhancedSkill_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
             case FollowUp: return FollowUp_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
             case EnhancedFollowUp: return EnhancedFollowUp_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
             case EnhancedFollowUp_Adjacent: return EnhancedFollowUpAdjacent_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
@@ -72,7 +73,7 @@ float ClaraDamageCalc::EnhancedSkill_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
                 (
-                    BaseDmg_calc(c->status.RealAtk, mTable->Clara_SkillTrajectoryTable.Get() * 0.25f, 0.0f),
+                    BaseDmg_calc(c->status.RealAtk, Skill_HitCount(HitCount), 0.0f),
                     DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                     DamageCoefficient_calc(c->status.Physical_DMG_Boost, c->status.Skill_DMG_Boost),
                     WeakMultiplier(c->status.Weaken),
@@ -135,4 +136,19 @@ float ClaraDamageCalc::EnhancedFollowUpAdjacent_DamageCalc(Character* c, Enemy* 
 	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 	return counterAdjacent;
+}
+
+
+float ClaraDamageCalc::Skill_HitCount(int hitCount)
+{
+    switch(hitCount)
+	{
+		case 0:
+		case 1:
+		case 2:
+		case 3:
+			return mTable->Clara_SkillTrajectoryTable.Get() * 0.25f;
+		default:
+			return 0.0f;
+	}
 }

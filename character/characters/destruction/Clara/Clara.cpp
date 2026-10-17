@@ -319,11 +319,6 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
         //光円錐の処理
         lightCone->onLastInspectEnemyLightCone(ctx, e, id);
         //キャラの処理
-        //弱点撃破していたらfirstToughnessをリセット
-        if(e->isFirstToughnessBreak())
-        {
-            e->resetFirstToughness();
-        }
         
 
         //隣接する敵へのダメージ処理
@@ -343,17 +338,17 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
             }
             else
             {
+                isCrit = isCritical();
                 dmg_personal = mDamageCalc.Damage(this, adjacentEnemy, EnhancedFollowUp_Adjacent,
-                -1, false, 0.0f, 0.0f, ctx);
-                
+                -1, isCrit, 0.0f, 0.0f, ctx);
+                dmg_total += dmg_personal;
+
+                reductionToughness(*adjacentEnemy, 10.0f, ELEMENT_PHYSICAL, ctx);
                 // ログに記録
-                BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(adjacentEnemy), isCrit, static_cast<int>(dmg), "CtoE", "counter" );
+                BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(adjacentEnemy), isCrit, static_cast<int>(dmg_personal), "CtoE", "counter" );
             }
             //ダメージを与える
             adjacentEnemy->takeDamage(static_cast<int>(dmg_personal), this, "counter", ctx);
-
-            //すべての敵に与えたダメージを合計する
-            dmg_total += dmg_personal;
 
             //敵１体に対する処理
             //遺物の処理
@@ -361,13 +356,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
             lightCone->onLastInspectEnemyLightCone(ctx, adjacentEnemy, id);
             //キャラの処理
             //弱点撃破していたらfirstToughnessをリセット
-            for(auto& e : targetEnemies)
-            {
-                if(e->isFirstToughnessBreak())
-                {
-                    e->resetFirstToughness();
-                }
-            }
+            resetEnemyFirstToughness(ctx);
         }
     }
     //すべての隣接する敵の攻撃が終了した
@@ -512,7 +501,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
                     isCrit = isCritical();
 
                     //ダメージ計算
-                    dmg = mDamageCalc.Damage(this, e, FollowUp, -1, isCrit, 0.0f, 0.0f, ctx);
+                    dmg = mDamageCalc.Damage(this, e, EnhancedSkill, i, isCrit, 0.0f, 0.0f, ctx);
                     dmg_personal += dmg;
                     //ログに記録
                     BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
@@ -543,10 +532,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
         lightCone->onLastInspectEnemyLightCone(ctx, e, id);
         //キャラの処理
         //弱点撃破していたらfirstToughnessをリセット
-        if(e->isFirstToughnessBreak())
-        {
-            e->resetFirstToughness();
-        }
+        resetEnemyFirstToughness(ctx);
     }
     //すべての敵の攻撃が終了した
     //遺物の処理
