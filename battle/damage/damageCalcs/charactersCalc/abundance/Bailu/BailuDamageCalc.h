@@ -6,7 +6,10 @@ public:
     BailuDamageCalc();
     virtual ~BailuDamageCalc();
 
-    BailuTables mTable;
+    void SetTable(void* table)
+    {
+        mTable = dynamic_cast<BailuTables*>table;
+    }
 
     float Damage(
         Character* c,
@@ -16,6 +19,7 @@ public:
         bool isCrit, float parameter1, float parameter2,
         BattleContext& ctx) override;
 private:
+    BailuTables* mTable;
 
     float Basic_DamageCalc(
         Character* c,

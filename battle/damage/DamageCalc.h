@@ -13,6 +13,7 @@ class DamageCalc{
 public:
     DamageCalc();
     ~DamageCalc();
+    virtual void SetTable(void* table){};
 
     //キャラクターによるダメージ計算
     virtual float Damage(

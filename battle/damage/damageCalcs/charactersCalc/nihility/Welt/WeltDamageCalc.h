@@ -5,11 +5,12 @@ class WeltDamageCalc : public DamageCalc {
 public:
 	WeltDamageCalc();
 	virtual ~WeltDamageCalc();
-	WeltTables mTable;
+	
 	float Damage(Character* c, Enemy* e, AttackType type,
 		int HitCount, 
 		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
 private:
+	WeltTables* mTable;
 	float Basic_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
 		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
