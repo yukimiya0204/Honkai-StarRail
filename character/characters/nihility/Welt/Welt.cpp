@@ -474,6 +474,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
         lightCone->onFirstInspectEnemyLightCone(ctx, randomTarget, id);
         if(!randomTarget->isTargetable())
         {
+            printf("[%s] 敵が攻撃可能でない\n", status.name.c_str());
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(randomTarget), false, static_cast<int>(dmg_personal), "CtoE", "skill_total" );
             //ダメージを与える
