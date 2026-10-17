@@ -48,7 +48,7 @@ float SilverWolfDamageCalc::Skill_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
         (
-            BaseDmg_calc(c->status.RealAtk, mTable.SilverWolf_SkillTrajectoryTable.Get(), 0),
+            BaseDmg_calc(c->status.RealAtk, mTable->SilverWolf_SkillTrajectoryTable.Get(), 0),
             DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
             DamageCoefficient_calc(c->status.Quantum_DMG_Boost, c->status.Skill_DMG_Boost),
             WeakMultiplier(c->status.Weaken),
@@ -71,7 +71,7 @@ float SilverWolfDamageCalc::Ult_DamageCalc(Character* c, Enemy* e,
 
 	float dmg = Damage_calc
         (
-            BaseDmg_calc(c->status.RealAtk, mTable.SilverWolf_UltTrajectoryTable.Get(), BaseDmg_Additive_calc(c, ctx, e, "ult")),
+            BaseDmg_calc(c->status.RealAtk, mTable->SilverWolf_UltTrajectoryTable.Get(), BaseDmg_Additive_calc(c, ctx, e, "ult")),
             DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
             DamageCoefficient_calc(c->status.Quantum_DMG_Boost, c->status.Ult_DMG_Boost),
             WeakMultiplier(c->status.Weaken),
@@ -91,8 +91,8 @@ float SilverWolfDamageCalc::Basic_HitCount(int hitCount)
 	switch(hitCount)
 	{
 		case 0: 
-		case 1: return mTable.SilverWolf_BasicTrajectoryTable.Get() * 0.25f;
-		case 2: return mTable.SilverWolf_BasicTrajectoryTable.Get() * 0.50f;
+		case 1: return mTable->SilverWolf_BasicTrajectoryTable.Get() * 0.25f;
+		case 2: return mTable->SilverWolf_BasicTrajectoryTable.Get() * 0.50f;
 		default: return 0.0f;
 	}
 }

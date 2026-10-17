@@ -31,7 +31,7 @@ float WeltDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
         (
-            BaseDmg_calc(c->status.RealAtk, mTable.Welt_BasicTrajectoryTable.Get(), 0),
+            BaseDmg_calc(c->status.RealAtk, mTable->Welt_BasicTrajectoryTable.Get(), 0),
             DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
             DamageCoefficient_calc(c->status.Imaginary_DMG_Boost, c->status.Basic_DMG_Boost),
             WeakMultiplier(c->status.Weaken),
@@ -52,7 +52,7 @@ float WeltDamageCalc::Skill_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
         (
-            BaseDmg_calc(c->status.RealAtk, mTable.Welt_SkillTrajectoryTable.Get(), 0),
+            BaseDmg_calc(c->status.RealAtk, mTable->Welt_SkillTrajectoryTable.Get(), 0),
             DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
             DamageCoefficient_calc(c->status.Imaginary_DMG_Boost, c->status.Skill_DMG_Boost),
             WeakMultiplier(c->status.Weaken),
@@ -94,7 +94,7 @@ float WeltDamageCalc::Additional1_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
         (
-            BaseDmg_calc(c->status.RealAtk, mTable.Welt_GiftTrajectoryTable.Get(), 0),
+            BaseDmg_calc(c->status.RealAtk, mTable->Welt_GiftTrajectoryTable.Get(), 0),
             DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
             DamageCoefficient_calc(c->status.Imaginary_DMG_Boost, c->status.Additional_DMG_Boost),
             WeakMultiplier(c->status.Weaken),
@@ -115,7 +115,7 @@ float WeltDamageCalc::Additional2_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
         (
-            BaseDmg_calc(c->status.RealAtk, mTable.Welt_BasicTrajectoryTable.Get() * Additional2MultiplierForBasic, 0),
+            BaseDmg_calc(c->status.RealAtk, mTable->Welt_BasicTrajectoryTable.Get() * Additional2MultiplierForBasic, 0),
             DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
             DamageCoefficient_calc(c->status.Imaginary_DMG_Boost, c->status.Additional_DMG_Boost),
             WeakMultiplier(c->status.Weaken),
@@ -136,7 +136,7 @@ float WeltDamageCalc::Additional3_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
         (
-            BaseDmg_calc(c->status.RealAtk, mTable.Welt_SkillTrajectoryTable.Get() * Additional2MultiplierForSkill, 0),
+            BaseDmg_calc(c->status.RealAtk, mTable->Welt_SkillTrajectoryTable.Get() * Additional2MultiplierForSkill, 0),
             DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
             DamageCoefficient_calc(c->status.Imaginary_DMG_Boost, c->status.Additional_DMG_Boost),
             WeakMultiplier(c->status.Weaken),
@@ -156,9 +156,9 @@ float WeltDamageCalc::Ult_HitCount(int hitCount)
 	switch(hitCount)
 	{
 		case 0:
-			return mTable.Welt_UltTrajectoryTable.Get() * 0.10f;
+			return mTable->Welt_UltTrajectoryTable.Get() * 0.10f;
 		case 1:
-			return mTable.Welt_UltTrajectoryTable.Get() * 0.90f;
+			return mTable->Welt_UltTrajectoryTable.Get() * 0.90f;
 		default:
 			return 0.0f;
 	}

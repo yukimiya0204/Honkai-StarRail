@@ -64,7 +64,7 @@ float YanqingDamageCalc::Ult_DamageCalc(Character* c, Enemy* e, int HitCount, bo
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c->status.RealAtk, mTable.Yanqing_UltTrajectoryTable.Get(), BaseDmg_Additive_calc(c, ctx, e, "ult")),
+                BaseDmg_calc(c->status.RealAtk, mTable->Yanqing_UltTrajectoryTable.Get(), BaseDmg_Additive_calc(c, ctx, e, "ult")),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                 DamageCoefficient_calc(c->status.Ice_DMG_Boost, c->status.Ult_DMG_Boost),
                 WeakMultiplier(c->status.Weaken),
@@ -83,7 +83,7 @@ float YanqingDamageCalc::FollowUp_DamageCalc(Character* c, Enemy* e, int HitCoun
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c->status.RealAtk, mTable.Yanqing_GiftFollowUpTrajectoryTable.Get(), 0),
+                BaseDmg_calc(c->status.RealAtk, mTable->Yanqing_GiftFollowUpTrajectoryTable.Get(), 0),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                 DamageCoefficient_calc(c->status.Ice_DMG_Boost, c->status.Follow_DMG_Boost),
                 WeakMultiplier(c->status.Weaken),
@@ -102,7 +102,7 @@ float YanqingDamageCalc::Additional1_DamageCalc(Character* c, Enemy* e, int HitC
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c->status.RealAtk, mTable.Yanqing_GiftAdditionalTrajectoryTable.Get(), 0),
+                BaseDmg_calc(c->status.RealAtk, mTable->Yanqing_GiftAdditionalTrajectoryTable.Get(), 0),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                 DamageCoefficient_calc(c->status.Ice_DMG_Boost, c->status.Additional_DMG_Boost),
                 WeakMultiplier(c->status.Weaken),
@@ -123,10 +123,10 @@ float YanqingDamageCalc::Basic_HitCount(int hitCount)
 	switch(hitCount)
 	{
 		case 0:
-			return mTable.Yanqing_BasicTrajectoryTable.Get() * 0.50f;
+			return mTable->Yanqing_BasicTrajectoryTable.Get() * 0.50f;
 		case 1:
 		case 2:
-			return mTable.Yanqing_BasicTrajectoryTable.Get() * 0.25f;
+			return mTable->Yanqing_BasicTrajectoryTable.Get() * 0.25f;
 		default:
 			return 0.0f;
 	}
@@ -140,10 +140,9 @@ float YanqingDamageCalc::Skill_HitCount(int hitCount)
 		case 1:
 		case 2:
 		case 3:
-			return mTable.Yanqing_SkillTrajectoryTable.Get() * 0.25f;
+			return mTable->Yanqing_SkillTrajectoryTable.Get() * 0.25f;
 		default:
 			return 0.0f;
 	}
 }
-
 
