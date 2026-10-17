@@ -6,6 +6,7 @@ public:
 	SeeleDamageCalc();
 	virtual ~SeeleDamageCalc();
 	SeeleTables mTable;
+
 	float Damage(Character* c, Enemy* e, AttackType type,
 		int HitCount, 
 		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
