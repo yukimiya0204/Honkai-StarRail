@@ -1,10 +1,9 @@
 #pragma once
 
 #include "..\..\Lightcone.h"
+#include "../../../common/parameters/lightconeParameters/hunt/riverFlowsInSpringTables/RiverFlowsInSpringTables.h"
 
-lightcone
-#include "../../../common/parametelightconeoneParameters/hunt/riverFlowsInSpringTables/RiverFlowsInSpringTables.h"
-class RiverFlowsInSpring : public LightCone {
+class RiverFlowsInSpring : public Lightcone {
 public:
     RiverFlowsInSpring(int rank);
     void onBattleStart(BattleContext& ctx, CharacterID characterId) override;

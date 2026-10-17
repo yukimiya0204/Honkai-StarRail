@@ -1,10 +1,8 @@
 #pragma once
 
 #include "..\..\Lightcone.h"
-
-lightcone
-#include "../../../common/parametelightconeoneParameters/destruction/theMolesWelcomeYouTables/TheMolesWelcomeYouTables.h"
-class TheMolesWelcomeYou : public LightCone {
+#include "../../../common/parameters/lightconeParameters/destruction/theMolesWelcomeYouTables/TheMolesWelcomeYouTables.h"
+class TheMolesWelcomeYou : public Lightcone {
 public:
     TheMolesWelcomeYou(int rank);
     void onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;

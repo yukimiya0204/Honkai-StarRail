@@ -1,10 +1,9 @@
 #pragma once
 
 #include "..\..\Lightcone.h"
+#include "../../../common/parameters/lightconeParameters/hunt/onlySilenceRemainsTables/OnlySilenceRemainsTables.h"
 
-lightcone
-#include "../../../common/parametelightconeoneParameters/hunt/onlySilenceRemainsTables/OnlySilenceRemainsTables.h"
-class OnlySilenceRemains : public LightCone {
+class OnlySilenceRemains : public Lightcone {
 public:
     OnlySilenceRemains(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;
