@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../common/paramlightconehtconeParameters/nihility/boundlessChoreoTables/BoundlessChoreoTables.h"
-class BoundlessChoreo : public LightCone {
+#include "../../../common/parameters/lightconeParameters/nihility/boundlessChoreoTables/BoundlessChoreoTables.h"
+class BoundlessChoreo : public Lightcone {
 public:
     BoundlessChoreo(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

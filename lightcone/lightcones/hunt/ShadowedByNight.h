@@ -2,9 +2,8 @@
 
 #include "..\..\Lightcone.h"
 
-lightcone
-#include "../../../common/paramlightconehtconeParameters/hunt/shadowedByNightTables/ShadowedByNightTables.h"
-class ShadowedByNight : public LightCone {
+#include "../../../common/parameters/lightconeParameters/hunt/shadowedByNightTables/ShadowedByNightTables.h"
+class ShadowedByNight : public Lightcone {
 public:
     ShadowedByNight(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;
