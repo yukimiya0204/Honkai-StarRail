@@ -1,10 +1,9 @@
 #pragma once
 
 #include "..\..\Lightcone.h"
+#include "../../../common/parameters/lightconeParameters/hunt/swordplayTables/SwordplayTables.h"
 
-lightcone
-#include "../../../commonlightconers/lightconeParameters/hunt/swordplayTables/SwordplayTables.h"
-class Swordplay : public LightCone {
+class Swordplay : public Lightcone {
 public:
     Swordplay(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;
