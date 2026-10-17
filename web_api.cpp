@@ -12,6 +12,7 @@
 #include "battle/ActionPoints.h"
 #include "battle/BattleContext.h"
 
+constexpr int CHARACTER_SETTINGS_PER_SLOT = 7;
 
 static std::vector<Character*> party;
 static std::vector<Enemy*>     enemies;
@@ -34,7 +35,7 @@ int getCharacterIndex(Character* c){
 }
 
 EMSCRIPTEN_KEEPALIVE
-void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCount, char** lightconeNames, int lightconeCount, const int* trajectoryLevels){
+void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCount, char** lightconeNames, int lightconeCount, const int* characterSettings){
     ap.units.clear();
     currentActiveIndex = -1;
     CharacterFactory::destroyParty(party);
@@ -54,8 +55,9 @@ void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCou
 
     party = CharacterFactory::createParty(cNames);
     for(int i = 0; i < (int)party.size(); i++){
-        if(trajectoryLevels != nullptr){
-            const int* levels = trajectoryLevels + i * 4;
+        if(characterSettings != nullptr){
+            const int* settings = characterSettings + i * CHARACTER_SETTINGS_PER_SLOT;
+            const int* levels = settings;
             party[i]->status.BasicTrajectory = levels[0];
             party[i]->status.SkillTrajectory = levels[1];
             party[i]->status.UltTrajectory = levels[2];
@@ -67,14 +69,17 @@ void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCou
                 party[i]->status.ClaraUltDmgReduceTrajectory = levels[2];
                 party[i]->status.ClaraUltSvargTrajectory = levels[2];
             }
+            party[i]->status.AdditionalAbility1_isOn = settings[4] != 0;
+            party[i]->status.AdditionalAbility2_isOn = settings[5] != 0;
+            party[i]->status.AdditionalAbility3_isOn = settings[6] != 0;
         }
         if(i < (int)lcKeys.size() && !lcKeys[i].empty()){
-            LightCone* lc = CharacterFactory::createLightConeByKey(lcKeys[i]);
+            lightcone* lc = CharacterFactory::createlightconeByKey(lcKeys[i]);
             if(lc != nullptr) {
                 if(party[i]->path == lc->path)
                 { 
                     party[i]->isSamePath = true;
-                    party[i]->equipLightCone(lc, ctx);
+                    party[i]->equiplightcone(lc, ctx);
                 }
             }
         }
@@ -93,7 +98,7 @@ void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCou
 
     for(auto& c : party) {
         c->onBattleStart(ctx);
-        if(c->lightCone != nullptr) c->lightCone->onBattleStart(ctx, c->id);
+        if(c->lightcone != nullptr) c->lightcone->onBattleStart(ctx, c->id);
     }
     
 }
@@ -384,7 +389,7 @@ static int advanceUntilPlayerTurn(){
         c->onAlive(ctx);
         c->onTurnStart(ctx);
         if(!c->isSamePath) continue;          // ← ガード追加
-        c->lightCone->onTurnStart(ctx, c->id);
+        c->lightcone->onTurnStart(ctx, c->id);
         
         status_CalcAgain(true);//ステータス再計算
     }
@@ -402,7 +407,7 @@ static int advanceUntilPlayerTurn(){
             Character* c = (Character*)next->unit;
 
             c->onMyTurnStart(ctx);
-            if(c->isSamePath) c->lightCone->onMyTurnStart(ctx, c->id);
+            if(c->isSamePath) c->lightcone->onMyTurnStart(ctx, c->id);
             //バフ・デバフ
             if(!c->isAdditionalTurn){
                 c->tickDebuffs(ctx);
@@ -516,7 +521,7 @@ int doBasicAttack(int charIndex, int enemyIndex)
     if(!c->isAdditionalTurn){
         c->tickBuffs(ctx);
         c->onMyTurnEnd(targetEnemies, ctx, enemyIndex);
-    if(c->isSamePath) c->lightCone->onMyTurnEnd(ctx, targetEnemies, c->id);
+    if(c->isSamePath) c->lightcone->onMyTurnEnd(ctx, targetEnemies, c->id);
     }
 
     c->isAdditionalTurn = false;
@@ -575,7 +580,7 @@ int doSkill(int charIndex, int enemyIndex)
             member->onTurnEnd(targetEnemies, ctx, enemyIndex);
         }
         c->onMyTurnEnd(targetEnemies, ctx, enemyIndex);
-        if(c->isSamePath) c->lightCone->onMyTurnEnd(ctx, targetEnemies, c->id);
+        if(c->isSamePath) c->lightcone->onMyTurnEnd(ctx, targetEnemies, c->id);
     }
 
     c->isAdditionalTurn = false;
@@ -632,7 +637,7 @@ int doSkillToUs(int charIndex, int targetCharIndex)
     if(!c->isAdditionalTurn){
         c->tickBuffs(ctx);
         c->onMyTurnEnd(c->targetEnemies, ctx, targetCharIndex);
-        if(c->isSamePath) c->lightCone->onMyTurnEnd(ctx, c->targetEnemies, c->id);
+        if(c->isSamePath) c->lightcone->onMyTurnEnd(ctx, c->targetEnemies, c->id);
     }
 
     c->isAdditionalTurn = false;

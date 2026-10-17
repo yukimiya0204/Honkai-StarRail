@@ -2,7 +2,7 @@
 
 VictoryInABlink::VictoryInABlink(int rank)
 {
-    id = LIGHTCONE_ID_Victory_In_A_Blink;
+    id = lightcone_ID_Victory_In_A_Blink;
     name = "Victory In a Blink";
     classkey = "VictoryInABlink";
     this->rank = rank;

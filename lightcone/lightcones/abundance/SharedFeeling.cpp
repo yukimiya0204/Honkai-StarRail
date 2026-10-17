@@ -4,7 +4,7 @@
 
 SharedFeeling::SharedFeeling(int rank)
 {
-    id = LIGHTCONE_ID_Shared_Feeling;
+    id = lightcone_ID_Shared_Feeling;
     name = "Shared Feeling";
     classkey = "SharedFeeling";
     this->rank = rank;
@@ -18,7 +18,7 @@ SharedFeeling::SharedFeeling(int rank)
 
 void SharedFeeling::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry healingBoostBuff;
     healingBoostBuff.sourceId = character->id;
     healingBoostBuff.uniqueId = -1;

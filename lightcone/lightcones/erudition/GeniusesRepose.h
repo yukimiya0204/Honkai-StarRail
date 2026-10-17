@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/erudition/geniusesReposeTables/GeniusesReposeTables.h"
-class GeniusesRepose : public LightCone {
+#include "../../../common/parameters/lightconeParameters/erudition/geniusesReposeTables/GeniusesReposeTables.h"
+class GeniusesRepose : public lightcone {
 public:
     GeniusesRepose(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

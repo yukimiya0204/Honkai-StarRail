@@ -77,9 +77,9 @@ Blade::Blade()
     SkillHitCount = 3;
     FollowUpHitCount = 3;
 
-    AdditionalAbility1_isOn = true;//昇格2 true or false
-    AdditionalAbility2_isOn = true;//昇格4 true or false
-    AdditionalAbility3_isOn = true;//昇格6 true or false
+    status.AdditionalAbility1_isOn = true;//昇格2 true or false
+    status.AdditionalAbility2_isOn = true;//昇格4 true or false
+    status.AdditionalAbility3_isOn = true;//昇格6 true or false
 
     basicHpConsumeRate = 0.10f;
     skillHpConsumeRate = 0.30f;
@@ -129,8 +129,8 @@ void Blade::useNormalBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstBasicLightCone(ctx, targetEnemies, select, id);
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
+    lightcone->onFirstBasiclightcone(ctx, targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
     onFirstBasicCharacter(targetEnemies, ctx, select);
     gainEP(20.0f);
@@ -157,7 +157,7 @@ void Blade::useNormalBasicAttack(Enemy& target, BattleContext& ctx, int select)
             dmg_total += dmg;
 
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
-            lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
+            lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         }
         //靭性削り 
         reductionToughness(target, 10.0f, ELEMENT_FIRE, ctx);
@@ -170,8 +170,8 @@ void Blade::useNormalBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
 
     //光円錐の処理
-    lightCone->onLastBasicLightCone(ctx, targetEnemies, select, id);
-    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
+    lightcone->onLastBasiclightcone(ctx, targetEnemies, select, id);
+    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
     onLastBasicCharacter(targetEnemies, ctx, select);
     //この先固定の処理
@@ -202,8 +202,8 @@ void Blade::useEnhancedBasicAttack(Enemy& target, BattleContext& ctx, int select
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstBasicLightCone(ctx, targetEnemies, select, id);
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
+    lightcone->onFirstBasiclightcone(ctx, targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
     onFirstBasicCharacter(targetEnemies, ctx, select);
     applyHpConsume(basicHpConsumeRate);
@@ -229,7 +229,7 @@ void Blade::useEnhancedBasicAttack(Enemy& target, BattleContext& ctx, int select
             reductionToughness(target, 20.0f, ELEMENT_FIRE, ctx);
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
-            lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
+            lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         }
         //ログに記録
         BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "basic_total" );
@@ -238,7 +238,7 @@ void Blade::useEnhancedBasicAttack(Enemy& target, BattleContext& ctx, int select
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
+    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
 
     for(Enemy* enemy : adjacentEnemies)
@@ -265,7 +265,7 @@ void Blade::useEnhancedBasicAttack(Enemy& target, BattleContext& ctx, int select
 
                 //ログに記録
                 BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), isCrit, static_cast<int>(dmg), "CtoE", "basic_adjacent" );
-                lightCone->onCriticalHitLightCone(ctx, enemy, isCrit, id);
+                lightcone->onCriticalHitlightcone(ctx, enemy, isCrit, id);
             }
 
             //ログに記録
@@ -279,7 +279,7 @@ void Blade::useEnhancedBasicAttack(Enemy& target, BattleContext& ctx, int select
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastBasicLightCone(ctx, targetEnemies, select, id);
+    lightcone->onLastBasiclightcone(ctx, targetEnemies, select, id);
     //キャラの処理
     onLastBasicCharacter(targetEnemies, ctx, select);
     //この先固定の処理
@@ -305,7 +305,7 @@ void Blade::useFollowUpAttack(BattleContext& ctx)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstFollowUpAttackLightCone(ctx, targetEnemies, -1, id);
+    lightcone->onFirstFollowUpAttacklightcone(ctx, targetEnemies, -1, id);
     //キャラの処理
     onFirstFollowUpAttackCharacter(targetEnemies, ctx, -1);
     gainEP(20.0f);
@@ -314,7 +314,7 @@ void Blade::useFollowUpAttack(BattleContext& ctx)
     
     for(Enemy* enemy : enemies)
     {
-        lightCone->onFirstInspectEnemyLightCone(ctx, enemy, id);
+        lightcone->onFirstInspectEnemylightcone(ctx, enemy, id);
         dmg_personal = 0.0f;
         if(!enemy->isTargetable())
         {
@@ -335,7 +335,7 @@ void Blade::useFollowUpAttack(BattleContext& ctx)
                 dmg_personal += dmg;
 
                 BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
-                lightCone->onCriticalHitLightCone(ctx, enemy, isCrit, id);
+                lightcone->onCriticalHitlightcone(ctx, enemy, isCrit, id);
             }
 
             //靭性削り 
@@ -345,11 +345,11 @@ void Blade::useFollowUpAttack(BattleContext& ctx)
             //ダメージを与える
             enemy->takeDamage(static_cast<int>(dmg_personal), this, "followUp_total", ctx);
         }   
-        lightCone->onLastInspectEnemyLightCone(ctx, enemy, id);
+        lightcone->onLastInspectEnemylightcone(ctx, enemy, id);
     }
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastFollowUpAttackLightCone(ctx, targetEnemies, -1, id);
+    lightcone->onLastFollowUpAttacklightcone(ctx, targetEnemies, -1, id);
     //キャラの処理
     onLastFollowUpAttackCharacter(targetEnemies, ctx, -1);
     giftStack = 0;
@@ -388,7 +388,7 @@ void Blade::applySkillDmgBoostBuff()
 
 void Blade::applyUltHpClear()
 {
-    if(AdditionalAbility1_isOn)
+    if(status.AdditionalAbility1_isOn)
     {
         ultHpAmount *= 0.5f;
     }
@@ -448,7 +448,7 @@ void Blade::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstSkillBuffLightCone(ctx, targetCharacters, select, id);
+    lightcone->onFirstSkillBufflightcone(ctx, targetCharacters, select, id);
     //キャラの処理
     onFirstSkillBuffCharacter(targetCharacters, ctx, select);
     applyHpConsume(skillHpConsumeRate);
@@ -458,7 +458,7 @@ void Blade::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastSkillBuffLightCone(ctx, targetCharacters, select, id);  
+    lightcone->onLastSkillBufflightcone(ctx, targetCharacters, select, id);  
     //キャラの処理
     onLastSkillBuffCharacter(targetCharacters, ctx, select);
 
@@ -489,8 +489,8 @@ void Blade::useUltimate(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstUltimateLightCone(ctx, targetEnemies, select, id);
-    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
+    lightcone->onFirstUltimatelightcone(ctx, targetEnemies, select, id);
+    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
     onFirstUltimateCharacter(targetEnemies, ctx, select);
     applyUltHalfHp();
@@ -520,14 +520,14 @@ void Blade::useUltimate(Enemy& target, BattleContext& ctx, int select)
 
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "ult_total" );
-        lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
+        lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "ult_total", ctx);
     }
 
     //遺物の処理    
     //光円錐の処理
-    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
+    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
 
     for(auto& enemy : adjacentEnemies)
@@ -555,7 +555,7 @@ void Blade::useUltimate(Enemy& target, BattleContext& ctx, int select)
 
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), isCrit, static_cast<int>(dmg_personal), "CtoE", "ult_total" );
-            lightCone->onCriticalHitLightCone(ctx, enemy, isCrit, id);
+            lightcone->onCriticalHitlightcone(ctx, enemy, isCrit, id);
             //ダメージを与える
             enemy->takeDamage(static_cast<int>(dmg_personal), this, "ult_total", ctx);
         }
@@ -563,7 +563,7 @@ void Blade::useUltimate(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastUltimateLightCone(ctx, targetEnemies, select, id);
+    lightcone->onLastUltimatelightcone(ctx, targetEnemies, select, id);
     //キャラの処理
     onLastUltimateCharacter(targetEnemies, ctx, select);
     //この先固定の処理
@@ -800,5 +800,4 @@ void Blade::onHellscapeBasicAttack(Enemy& target, BattleContext& ctx, int select
 {
     useEnhancedBasicAttack(target, ctx, select);
 }
-
 

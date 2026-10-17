@@ -30,8 +30,8 @@ $sources = @(
     "battle\damage\damageCalcs\enemiesCalc\Normal\SilvermaneGunner\SilvermaneGunnerDamageCalc.cpp",
     "battle\damage\damageCalcs\enemiesCalc\Normal\SilvermaneSoldier\SilvermaneSoldierDamageCalc.cpp",
     "battle\damage\damageCalcs\enemiesCalc\Normal\Test\TestDamageCalc.cpp",
-    "battle\damage\damageCalcs\lightConesCalc\HiddenShadow\HiddenShadowCalc.cpp",
-    "battle\damage\damageCalcs\lightConesCalc\WeWillMeetAgain\WeWillMeetAgainCalc.cpp",
+    "battle\damage\damageCalcs\lightconesCalc\HiddenShadow\HiddenShadowCalc.cpp",
+    "battle\damage\damageCalcs\lightconesCalc\WeWillMeetAgain\WeWillMeetAgainCalc.cpp",
     "character\Character.cpp",
     "character\CharacterFactory.cpp",
     "character\characters\abundance\Bailu\Bailu.cpp",
@@ -52,22 +52,22 @@ $sources = @(
     "character\Status.cpp",
     "common\buff\BuffComment.cpp",
     "common\EnemyIdgenerator.cpp",
-    "common\tables\trajectoryTables\abundance\BailuTables\BailuTables.cpp",
-    "common\tables\trajectoryTables\abundance\LuochaTables\LuochaTables.cpp",
-    "common\tables\trajectoryTables\destruction\BladeTables\BladeTables.cpp",
-    "common\tables\trajectoryTables\destruction\ClaraTables\ClaraTables.cpp",
-    "common\tables\trajectoryTables\destruction\JingliuTables\JingliuTables.cpp",
-    "common\tables\trajectoryTables\erudition\HimekoTables\HimekoTables.cpp",
-    "common\tables\trajectoryTables\harmony\BronyaTables\BronyaTables.cpp",
-    "common\tables\trajectoryTables\harmony\TingyunTables\TingyunTables.cpp",
-    "common\tables\trajectoryTables\hunt\SeeleTables\SeeleTables.cpp",
-    "common\tables\trajectoryTables\hunt\YanqingTables\YanqingTables.cpp",
-    "common\tables\trajectoryTables\nihility\KafkaTables\KafkaTables.cpp",
-    "common\tables\trajectoryTables\nihility\SilverWolfTables\SilverWolfTables.cpp",
-    "common\tables\trajectoryTables\nihility\SilverWolf_EnhancedTables\SilverWolf_EnhancedTables.cpp",
-    "common\tables\trajectoryTables\nihility\WeltTables\WeltTables.cpp",
-    "common\tables\trajectoryTables\preservation\GepardTables\GepardTables.cpp",
-    "common\tables\trajectoryTables\TrajectoryTable.cpp",
+    "common\parameters\characterParameters\abundance\BailuTables\BailuTables.cpp",
+    "common\parameters\characterParameters\abundance\LuochaTables\LuochaTables.cpp",
+    "common\parameters\characterParameters\destruction\BladeTables\BladeTables.cpp",
+    "common\parameters\characterParameters\destruction\ClaraTables\ClaraTables.cpp",
+    "common\parameters\characterParameters\destruction\JingliuTables\JingliuTables.cpp",
+    "common\parameters\characterParameters\erudition\HimekoTables\HimekoTables.cpp",
+    "common\parameters\characterParameters\harmony\BronyaTables\BronyaTables.cpp",
+    "common\parameters\characterParameters\harmony\TingyunTables\TingyunTables.cpp",
+    "common\parameters\characterParameters\hunt\SeeleTables\SeeleTables.cpp",
+    "common\parameters\characterParameters\hunt\YanqingTables\YanqingTables.cpp",
+    "common\parameters\characterParameters\nihility\KafkaTables\KafkaTables.cpp",
+    "common\parameters\characterParameters\nihility\SilverWolfTables\SilverWolfTables.cpp",
+    "common\parameters\characterParameters\nihility\SilverWolf_EnhancedTables\SilverWolf_EnhancedTables.cpp",
+    "common\parameters\characterParameters\nihility\WeltTables\WeltTables.cpp",
+    "common\parameters\characterParameters\preservation\GepardTables\GepardTables.cpp",
+    "common\parameters\characterParameters\TrajectoryTable.cpp",
     "enemy\enemies\FuriaeArcher\FuriaeArcher.cpp",
     "enemy\enemies\Jarilo-VI\AutomatonBeetle\AutomatonBeetle.cpp",
     "enemy\enemies\Jarilo-VI\AutomatonHound\AutomatonHound.cpp",
@@ -77,7 +77,7 @@ $sources = @(
     "enemy\enemies\Jarilo-VI\SilvermaneSoldier\SilvermaneSoldier.cpp",
     "enemy\enemies\Test\Test.cpp",
     "enemy\Enemy.cpp",
-    "lightcone\LightCone.cpp",
+    "lightcone\Lightcone.cpp",
     "lightcone\lightcones\abundance\Cornucopia.cpp",
     "lightcone\lightcones\abundance\DreamsMontage.cpp",
     "lightcone\lightcones\abundance\FineFruit.cpp",
@@ -167,25 +167,25 @@ $sources = @(
     "lightcone\lightcones\preservation\WeAreWildfire.cpp",
     "loader\JsonLoader.cpp",
     "loader\jsonloader\CharacterJson.cpp",
-    "loader\jsonloader\LightConeJson.cpp",
+    "loader\jsonloader\LightconeJson.cpp",
     "loader\jsonloader\RelicJson.cpp",
     "relic\Relic.cpp",
     "relic\RelicSet.cpp",
     "web_api.cpp"
 )
 
-$lightConeStatusSources = Get-ChildItem -Path "common\tables\lightConeStatusTables" -Recurse -Filter "*.cpp" |
+$lightconeStatusSources = Get-ChildItem -Path "common\parameters\lightconeStatusTables" -Recurse -Filter "*.cpp" |
     Sort-Object FullName |
     ForEach-Object { $_.FullName.Substring($PWD.Path.Length + 1) }
 
 $sourceList = [System.Collections.Generic.List[string]]::new()
 $sourceList.AddRange([string[]]$sources)
 $tableInsertIndex = 0
-while($tableInsertIndex -lt $sourceList.Count -and -not $sourceList[$tableInsertIndex].StartsWith("common\tables\trajectoryTables\", [System.StringComparison]::OrdinalIgnoreCase)){
+while($tableInsertIndex -lt $sourceList.Count -and -not $sourceList[$tableInsertIndex].StartsWith("common\parameters\characterParameters\", [System.StringComparison]::OrdinalIgnoreCase)){
     $tableInsertIndex++
 }
 if($tableInsertIndex -ge $sourceList.Count){ throw "trajectoryTables source entries were not found" }
-$sourceList.InsertRange($tableInsertIndex, [string[]]$lightConeStatusSources)
+$sourceList.InsertRange($tableInsertIndex, [string[]]$lightconeStatusSources)
 $sources = $sourceList.ToArray()
 
 $objDir = "obj_wasm"

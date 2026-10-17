@@ -4,7 +4,7 @@
 
 ShatteredHome::ShatteredHome(int rank)
 {
-    id = LIGHTCONE_ID_Shattered_Home;
+    id = lightcone_ID_Shattered_Home;
     name = "Shattered Home";
     classkey = "ShatteredHome";
     this->rank = rank;
@@ -19,7 +19,7 @@ ShatteredHome::ShatteredHome(int rank)
 
 void ShatteredHome::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff;
     buff.sourceId = character->id;
     buff.uniqueId = -1; 
@@ -41,12 +41,12 @@ void ShatteredHome::onEquip(BattleContext& ctx, CharacterID characterId)
 
 void ShatteredHome::onAttack(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     character->applyBuffEffect(buff);
 }
 
 void ShatteredHome::onAttackEnd(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     character->removeBuffEffect(buff);
 }

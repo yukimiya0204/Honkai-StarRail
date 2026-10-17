@@ -4,7 +4,7 @@
 
 MemoriesOfThePast::MemoriesOfThePast(int rank)
 {
-    id = LIGHTCONE_ID_Memories_Of_The_Past;
+    id = lightcone_ID_Memories_Of_The_Past;
     name = "Memories of the Past";
     classkey = "MemoriesOfThePast";
     this->rank = rank;
@@ -18,7 +18,7 @@ MemoriesOfThePast::MemoriesOfThePast(int rank)
 
 void MemoriesOfThePast::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -42,7 +42,7 @@ void MemoriesOfThePast::onEquip(BattleContext& ctx, CharacterID characterId)
 
 void MemoriesOfThePast::onWarmerAttackEnd(BattleContext& ctx , std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     if (!available) return;
     available = false;
     character->gainEP(mTable.getEPTables());

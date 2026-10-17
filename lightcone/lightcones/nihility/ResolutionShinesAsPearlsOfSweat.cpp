@@ -6,7 +6,7 @@
 
 ResolutionShinesAsPearlsOfSweat::ResolutionShinesAsPearlsOfSweat(int rank)
 {
-    id = LIGHTCONE_ID_Resolution_Shines_As_Pearls_Of_Sweat;
+    id = lightcone_ID_Resolution_Shines_As_Pearls_Of_Sweat;
     name = "Resolution Shines As Pearls of Sweat";
     classkey = "ResolutionShinesAsPearlsOfSweat";
     this->rank = rank;
@@ -20,7 +20,7 @@ ResolutionShinesAsPearlsOfSweat::ResolutionShinesAsPearlsOfSweat(int rank)
 
 void ResolutionShinesAsPearlsOfSweat::onWarmerInspectEnemy(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     if(!enemy->isBuffActive(BUFFID_RESOLUTION_SHINES_AS_PEARLS_OF_SWEAT_DEF_DOWN))
     {
         float rate = mDamageCalc.DebuffHitRate_calc(

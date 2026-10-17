@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../../../../DamageCalc.h"
-#include "../../../../../../common/tables/enemyStatusTables/Normal/automatonHound/AutomatonHoundTables.h"
+#include "../../../../../../common/parameters/enemyParameters/Normal/automatonHound/AutomatonHoundTables.h"
 
 class AutomatonHoundDamageCalc : public DamageCalc {
 public:

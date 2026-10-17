@@ -38,16 +38,16 @@ Character* BattleContext::getCharacterByName(std::string name, CharacterID chara
 }
 
 
-Character* BattleContext::getCharacterByLightCone(const LightCone& lightCone) const {
+Character* BattleContext::getCharacterBylightcone(const lightcone& lightcone) const {
     for(auto* c : party) {
-        if(c->lightCone == &lightCone) return c;
+        if(c->lightcone == &lightcone) return c;
     }
     return nullptr;
 }
 
-Character* BattleContext::getCharacterByLightConeId(LightConeID lightConeId) const {
+Character* BattleContext::getCharacterBylightconeId(lightconeID lightconeId) const {
     for(auto* c : party) { // メンバ変数の party を使用
-        if(c->lightCone->id == lightConeId) return c;
+        if(c->lightcone->id == lightconeId) return c;
     }
     return nullptr;
 }

@@ -1,8 +1,9 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-
-#include "../../../common/tables/lightConeStatusTables/harmony/memoriesOfThePastTables/MemoriesOfThePastTables.h"
+#include "..\..\Lightcone.h"
+
+lightcone
+#include "../../../common/parametlightconeconeParameters/harmony/memoriesOfThePastTables/MemoriesOfThePastTables.h"
 class MemoriesOfThePast : public LightCone {
 public:
     MemoriesOfThePast(int rank);

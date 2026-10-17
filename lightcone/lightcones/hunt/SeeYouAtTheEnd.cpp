@@ -4,7 +4,7 @@
 
 SeeYouAtTheEnd::SeeYouAtTheEnd(int rank)
 {
-    id = LIGHTCONE_ID_See_You_At_The_End;
+    id = lightcone_ID_See_You_At_The_End;
     name = "See You at the End";
     classkey = "SeeYouAtTheEnd";
     this->rank = rank;
@@ -18,7 +18,7 @@ SeeYouAtTheEnd::SeeYouAtTheEnd(int rank)
 
 void SeeYouAtTheEnd::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry critBuff = {};
     critBuff.sourceId = character->id;
     critBuff.uniqueId = -1;

@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 #include "../../../battle/damage/DamageCalc.h"
 
-#include "../../../common/tables/lightConeStatusTables/preservation/trendOfTheUniversalMarketTables/TrendOfTheUniversalMarketTables.h"
-class TrendOfTheUniversalMarket : public LightCone {
+#include "../../../common/parameters/lightconeParameters/preservation/trendOfTheUniversalMarketTables/TrendOfTheUniversalMarketTables.h"
+class TrendOfTheUniversalMarket : public lightcone {
 public:
     TrendOfTheUniversalMarket(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

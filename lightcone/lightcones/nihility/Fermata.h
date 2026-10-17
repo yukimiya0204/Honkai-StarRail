@@ -1,8 +1,9 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-
-#include "../../../common/tables/lightConeStatusTables/nihility/fermataTables/FermataTables.h"
+#include "..\..\Lightcone.h"
+
+lightcone
+#include "../../../commlightconeters/lightconeParameters/nihility/fermataTables/FermataTables.h"
 class Fermata : public LightCone {
 public:
     Fermata(int rank);

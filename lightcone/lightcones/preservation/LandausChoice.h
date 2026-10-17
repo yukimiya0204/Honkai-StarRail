@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/preservation/landausChoiceTables/LandausChoiceTables.h"
-class LandausChoice : public LightCone {
+#include "../../../common/parameters/lightconeParameters/preservation/landausChoiceTables/LandausChoiceTables.h"
+class LandausChoice : public lightcone {
 public:
     LandausChoice(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

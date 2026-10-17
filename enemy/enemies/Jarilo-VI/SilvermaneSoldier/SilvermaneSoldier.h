@@ -2,7 +2,7 @@
 #pragma once
 
 #include "..\..\..\Enemy.h"
-#include "..\..\..\..\common\tables\enemyStatusTables\Normal\silvermaneSoldier\SilvermaneSoldierTables.h"
+#include "..\..\..\..\common\parameters\enemyParameters\Normal\silvermaneSoldier\SilvermaneSoldierTables.h"
 #include "..\..\..\..\battle\damage\damageCalcs\enemiesCalc\Normal\SilvermaneSoldier\SilvermaneSoldierDamageCalc.h"
 
 class SilvermaneSoldier : public Enemy {

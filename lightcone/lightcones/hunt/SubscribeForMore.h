@@ -1,8 +1,9 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-
-#include "../../../common/tables/lightConeStatusTables/hunt/subscribeForMoreTables/SubscribeForMoreTables.h"
+#include "..\..\Lightcone.h"
+
+lightcone
+#include "../../../common/paramelightconetconeParameters/hunt/subscribeForMoreTables/SubscribeForMoreTables.h"
 class SubscribeForMore : public LightCone {
 public:
     SubscribeForMore(int rank);

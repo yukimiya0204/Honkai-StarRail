@@ -1,5 +1,5 @@
 #include "../../../../DamageCalc.h"
-#include "../../../../../../common/tables/trajectoryTables/nihility/KafkaTables/KafkaTables.h"
+#include "../../../../../../common/parameters/characterParameters/nihility/KafkaTables/KafkaTables.h"
 
 class KafkaDamageCalc : public DamageCalc {
 public:

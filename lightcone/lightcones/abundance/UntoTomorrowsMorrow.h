@@ -1,8 +1,9 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-
-#include "../../../common/tables/lightConeStatusTables/abundance/untoTomorrowsMorrowTables/UntoTomorrowsMorrowTables.h"
+#include "..\..\Lightcone.h"
+
+lightcone
+#include "../../../common/parameterlightconeneParameters/abundance/untoTomorrowsMorrowTables/UntoTomorrowsMorrowTables.h"
 class UntoTomorrowsMorrow : public LightCone {
 public:
     UntoTomorrowsMorrow(int rank);

@@ -1,8 +1,9 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-
-#include "../../../common/tables/lightConeStatusTables/hunt/riverFlowsInSpringTables/RiverFlowsInSpringTables.h"
+#include "..\..\Lightcone.h"
+
+lightcone
+#include "../../../common/parametelightconeoneParameters/hunt/riverFlowsInSpringTables/RiverFlowsInSpringTables.h"
 class RiverFlowsInSpring : public LightCone {
 public:
     RiverFlowsInSpring(int rank);

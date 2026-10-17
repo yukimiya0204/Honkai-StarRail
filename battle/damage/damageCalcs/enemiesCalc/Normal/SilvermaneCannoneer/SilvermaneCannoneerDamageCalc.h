@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../../../../DamageCalc.h"
-#include "../../../../../../common/tables/enemyStatusTables/Normal/silvermaneCannoneer/SilvermaneCannoneerTables.h"
+#include "../../../../../../common/parameters/enemyParameters/Normal/silvermaneCannoneer/SilvermaneCannoneerTables.h"
 
 class SilvermaneCannoneerDamageCalc : public DamageCalc {
 public:

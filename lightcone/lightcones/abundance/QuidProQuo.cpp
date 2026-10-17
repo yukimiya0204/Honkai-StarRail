@@ -4,7 +4,7 @@
 
 QuidProQuo::QuidProQuo(int rank)
 {
-    id = LIGHTCONE_ID_Quid_Pro_Quo;
+    id = lightcone_ID_Quid_Pro_Quo;
     name = "Quid Pro Quo";
     classkey = "QuidProQuo";
     this->rank = rank;
@@ -16,7 +16,7 @@ QuidProQuo::QuidProQuo(int rank)
 
 void QuidProQuo::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff;
     buff.sourceId = character->id;
     buff.uniqueId = -1;

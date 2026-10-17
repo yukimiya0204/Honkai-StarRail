@@ -1,8 +1,9 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-
-#include "../../../common/tables/lightConeStatusTables/hunt/finalVictorTables/FinalVictorTables.h"
+#include "..\..\Lightcone.h"
+
+lightcone
+#include "../../../common/plightcone/lightconeParameters/hunt/finalVictorTables/FinalVictorTables.h"
 class FinalVictor : public LightCone {
 public:
     FinalVictor(int rank);

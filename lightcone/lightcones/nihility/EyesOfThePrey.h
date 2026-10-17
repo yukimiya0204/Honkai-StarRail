@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/nihility/eyesOfThePreyTables/EyesOfThePreyTables.h"
-class EyesOfThePrey : public LightCone {
+#include "../../../common/parameters/lightconeParameters/nihility/eyesOfThePreyTables/EyesOfThePreyTables.h"
+class EyesOfThePrey : public lightcone {
 public:
     EyesOfThePrey(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

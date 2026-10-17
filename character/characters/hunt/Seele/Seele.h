@@ -116,8 +116,6 @@ private:
     int UltHitCount;
 
 
-    bool AdditionalAbility1_isOn;
-    bool AdditionalAbility2_isOn;
-    bool AdditionalAbility3_isOn;
+
     void triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, int select);
 };

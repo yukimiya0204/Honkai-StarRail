@@ -1,5 +1,5 @@
 #include "../../../../DamageCalc.h"
-#include "../../../../../../common/tables/trajectoryTables/harmony/BronyaTables/BronyaTables.h"
+#include "../../../../../../common/parameters/characterParameters/harmony/BronyaTables/BronyaTables.h"
 
 class BronyaDamageCalc : public DamageCalc {
 public:

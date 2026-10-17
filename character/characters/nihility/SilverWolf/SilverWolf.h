@@ -113,9 +113,6 @@ private:
     BuffId AppliedElement;
     float SkillBaseRate = 1.0f;
 
-    bool AdditionalAbility1_isOn;
-    bool AdditionalAbility2_isOn;
-    bool AdditionalAbility3_isOn;
     float AdditionalAbility3_DebuffRate = 0.03f;
        
 };

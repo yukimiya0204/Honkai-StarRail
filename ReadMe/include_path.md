@@ -523,9 +523,9 @@
 - `DamageCalc.h` (5)
 - `KafkaTables.h` (1)
 
-## `LightConeJson.cpp` (2)
+## `LightconeJson.cpp` (2)
 - `fstream` (対象外)
-- `LightConeJson.h` (5)
+- `LightconeJson.h` (5)
 
 ## `RelicJson.cpp` (2)
 - `fstream` (対象外)
@@ -993,7 +993,7 @@
 ## `Character.h` (4) 基底
 - `string` (対象外)
 - `vector` (対象外)
-- `LightCone.h` (6)
+- `Lightcone.h` (6)
 - `Math.h` (0)
 
 ## `Defense.cpp` (4)
@@ -1044,8 +1044,8 @@
 - `Character.h` (4)
 - `Enemy.h` (4)
 
-## `LightCone.cpp` (4)
-- `LightCone.h` (6)
+## `Lightcone.cpp` (4)
+- `Lightcone.h` (6)
 - `Character.h` (4)
 - `Enemy.h` (4)
 - `BattleContext.h` (4)
@@ -1232,12 +1232,12 @@
 - `Enemy.h` (4)
 - `KafkaDamageCalc.h` (2)
 
-## `LightConeJson.h` (5) 派生
+## `LightconeJson.h` (5) 派生
 - `string` (対象外)
 - `vector` (対象外)
 - `unordered_map` (対象外)
 - `JsonLoader.h` (6)
-- `LightCone.h` (6)
+- `Lightcone.h` (6)
 
 ## `ResolutionShinesAsPearlsOfSweat.cpp` (5)
 - `ResolutionShinesAsPearlsOfSweat.h` (1)
@@ -1318,7 +1318,7 @@
 - `Types.h` (3)
 - `Element.h` (0)
 
-## `LightCone.h` (6) 基底
+## `Lightcone.h` (6) 基底
 - `string` (対象外)
 - `vector` (対象外)
 - `Types.h` (3)
@@ -1643,7 +1643,7 @@
 - `Test.h` (3)
 - `JsonLoader.h` (6)
 - `CharacterJson.h` (5)
-- `LightConeJson.h` (5)
+- `LightconeJson.h` (5)
 - `RelicJson.h` (6)
 - `RelicSet.h` (3)
 - `InTheNight.h` (1)

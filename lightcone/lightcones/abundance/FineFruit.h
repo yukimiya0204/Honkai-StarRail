@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/abundance/fineFruitTables/FineFruitTables.h"
-class FineFruit : public LightCone {
+#include "../../../common/parameters/lightconeParameters/abundance/fineFruitTables/FineFruitTables.h"
+class FineFruit : public lightcone {
 public:
     FineFruit(int rank);
     void onBattleStart(BattleContext& ctx, CharacterID characterId) override;

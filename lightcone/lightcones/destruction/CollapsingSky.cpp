@@ -4,7 +4,7 @@
 
 CollapsingSky::CollapsingSky(int rank)
 {
-    id = LIGHTCONE_ID_Collapsing_Sky;
+    id = lightcone_ID_Collapsing_Sky;
     name = "Collapsing Sky";
     classkey = "CollapsingSky";
     this->rank = rank;
@@ -16,7 +16,7 @@ CollapsingSky::CollapsingSky(int rank)
 
 void CollapsingSky::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry basicBuff;
     basicBuff.sourceId = character->id;
     basicBuff.uniqueId = -1; 

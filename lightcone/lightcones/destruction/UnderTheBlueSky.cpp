@@ -4,7 +4,7 @@
 
 UnderTheBlueSky::UnderTheBlueSky(int rank)
 {
-    id = LIGHTCONE_ID_Under_The_Blue_Sky;
+    id = lightcone_ID_Under_The_Blue_Sky;
     name = "Under the Blue Sky";
     classkey = "UnderTheBlueSky";
     this->rank = rank;
@@ -18,7 +18,7 @@ UnderTheBlueSky::UnderTheBlueSky(int rank)
 
 void UnderTheBlueSky::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff;
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -39,7 +39,7 @@ void UnderTheBlueSky::onEquip(BattleContext& ctx, CharacterID characterId)
 
 void UnderTheBlueSky::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff;
     buff.sourceId = character->id;
     buff.uniqueId = -1;

@@ -1,8 +1,9 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-
-#include "../../../common/tables/lightConeStatusTables/destruction/woofWalkTimeTables/WoofWalkTimeTables.h"
+#include "..\..\Lightcone.h"
+
+lightcone
+#include "../../../common/palightconelightconeParameters/destruction/woofWalkTimeTables/WoofWalkTimeTables.h"
 class WoofWalkTime : public LightCone {
 public:
     WoofWalkTime(int rank);

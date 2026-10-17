@@ -39,9 +39,9 @@ Himeko::Himeko()
     UltHitCount         = 1;
     TriggerFollowHitCount = 4;
 
-    AdditionalAbility1_isOn = true;//昇格2 true or false
-    AdditionalAbility2_isOn = true;//昇格4 true or false
-    AdditionalAbility3_isOn = true;//昇格6 true or false
+    status.AdditionalAbility1_isOn = true;//昇格2 true or false
+    status.AdditionalAbility2_isOn = true;//昇格4 true or false
+    status.AdditionalAbility3_isOn = true;//昇格6 true or false
 
     
 }
@@ -101,7 +101,7 @@ void Himeko::HimekoAdditional1(Enemy& target)
 void Himeko::applyAdditional3Boost()
 {
     printf("[昇格６適用前%s 会心率] : %.2f\n", status.name.c_str(), status.CritRate);
-    if(!AdditionalAbility3_isOn || !isHpAbove80()) 
+    if(!status.AdditionalAbility3_isOn || !isHpAbove80())
     {
         for(size_t i = 0; i < this->buffs.size(); i++)
         {
@@ -155,8 +155,8 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
-    lightCone->onFirstFollowUpAttackLightCone(ctx, targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
+    lightcone->onFirstFollowUpAttacklightcone(ctx, targetEnemies, select, id);
     //キャラの処理
     onFirstFollowUpAttackCharacter(targetEnemies, ctx, select);
     applyAdditional3Boost();
@@ -167,7 +167,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
     for(auto& enemy : targetEnemies)
     {
         dmg_personal = 0.0f;
-        lightCone->onFirstInspectEnemyLightCone(ctx, enemy, id);
+        lightcone->onFirstInspectEnemylightcone(ctx, enemy, id);
         if(!target.isTargetable())
         {
         //ログに記録
@@ -187,7 +187,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
 
                 //ログに記録
                 BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "followup" );
-                lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
+                lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
             }
 
             //靭性削り
@@ -198,12 +198,12 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
             //ダメージを与える
             target.takeDamage(static_cast<int>(dmg_total), this, "followup_total", ctx);
         }
-        lightCone->onLastInspectEnemyLightCone(ctx, enemy, id);
+        lightcone->onLastInspectEnemylightcone(ctx, enemy, id);
     }
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
-    lightCone->onLastFollowUpAttackLightCone(ctx, targetEnemies, select, id);
+    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
+    lightcone->onLastFollowUpAttacklightcone(ctx, targetEnemies, select, id);
     //キャラの処理
     onLastFollowUpAttackCharacter(targetEnemies, ctx, select);
     applyAdditional3Boost();
@@ -244,8 +244,8 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
-    lightCone->onFirstBasicLightCone(ctx, targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
+    lightcone->onFirstBasiclightcone(ctx, targetEnemies, select, id);
     //キャラの処理
     onFirstBasicCharacter(targetEnemies, ctx, select);
     // ===== 昇格6：HP80%以上なら会心率+15% =====
@@ -273,7 +273,7 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
-            lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
+            lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         }
 
         //靭性削り
@@ -286,12 +286,12 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastBasicLightCone(ctx, targetEnemies, select, id);
-    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
+    lightcone->onLastBasiclightcone(ctx, targetEnemies, select, id);
+    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
     // ===== 昇格6：HP80%以上なら会心率+15% =====
     applyAdditional3Boost();
-    if(AdditionalAbility1_isOn)
+    if(status.AdditionalAbility1_isOn)
     {
         HimekoAdditional1(target);   
     }
@@ -340,8 +340,8 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstSkillLightCone(ctx, targetEnemies, select, id);
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
+    lightcone->onFirstSkilllightcone(ctx, targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
     onFirstSkillCharacter(targetEnemies, ctx, select);
     applyAdditional3Boost();
@@ -373,7 +373,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
 
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
-            lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
+            lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         }
 
         //靭性削り
@@ -409,7 +409,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
+    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
     //弱点撃破していたらfirstToughnessをリセット
     if(target.isFirstToughnessBreak())
     {
@@ -419,7 +419,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     //隣接する敵
     for(auto t : targets)
     {
-        lightCone->onFirstInspectEnemyLightCone(ctx, t, id);
+        lightcone->onFirstInspectEnemylightcone(ctx, t, id);
         float dmg_personal = 0.0f;
 
         if(hasBurnOrHimekoDebuff(*t))
@@ -449,7 +449,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
                 //ログに記録
                 BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(t), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
 
-                lightCone->onCriticalHitLightCone(ctx, t, isCrit, id);
+                lightcone->onCriticalHitlightcone(ctx, t, isCrit, id);
                 
             }
 
@@ -465,7 +465,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
         //敵１体に対する処理
         //遺物の処理
         //光円錐の処理
-        lightCone->onLastInspectEnemyLightCone(ctx, t, id);
+        lightcone->onLastInspectEnemylightcone(ctx, t, id);
         //キャラの処理
         HimekoAdditional1(*t);
         if(hasBurnOrHimekoDebuff(*t))
@@ -477,7 +477,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastSkillLightCone(ctx, targetEnemies, select, id);
+    lightcone->onLastSkilllightcone(ctx, targetEnemies, select, id);
     //キャラの処理
     onLastSkillCharacter(targetEnemies, ctx, select);
     applyAdditional3Boost();
@@ -516,7 +516,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
    
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstUltimateLightCone(ctx, targetEnemies, select, id);
+    lightcone->onFirstUltimatelightcone(ctx, targetEnemies, select, id);
     //キャラの処理
     onFirstUltimateCharacter(targetEnemies, ctx, select);
     applyAdditional3Boost();
@@ -527,7 +527,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
    
     for(auto& e : enemies)
     {
-        lightCone->onFirstInspectEnemyLightCone(ctx, e, id);
+        lightcone->onFirstInspectEnemylightcone(ctx, e, id);
         float dmg_personal = 0.0f;
         //敵が攻撃可能でないとき
         if(!e->isTargetable())
@@ -551,7 +551,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
             reductionToughness(*e, 20.0f, ELEMENT_FIRE, ctx);
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg_personal), "CtoE", "ult_total" );
-            lightCone->onCriticalHitLightCone(ctx, e, isCrit, id);
+            lightcone->onCriticalHitlightcone(ctx, e, isCrit, id);
             //ダメージを与える
             e->takeDamage(static_cast<int>(dmg_personal), this, "ult_total", ctx);
         }
@@ -559,7 +559,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
         //敵１体に対する処理
         //遺物の処理
         //光円錐の処理
-        lightCone->onLastInspectEnemyLightCone(ctx, e, id);
+        lightcone->onLastInspectEnemylightcone(ctx, e, id);
         //キャラの処理
         HimekoAdditional1(*e);
     }
@@ -569,7 +569,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
     //すべての敵の攻撃が終了した
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastUltimateLightCone(ctx, targetEnemies, select, id);
+    lightcone->onLastUltimatelightcone(ctx, targetEnemies, select, id);
     //キャラの処理
     onLastUltimateCharacter(targetEnemies, ctx, select);
     //この先固定の処理

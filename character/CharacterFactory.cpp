@@ -19,7 +19,7 @@
 #include "..\enemy\enemies\Test\Test.h"
 #include "..\loader\JsonLoader.h"
 #include "..\loader\jsonloader\CharacterJson.h"
-#include "..\loader\jsonloader\LightConeJson.h"
+#include "..\loader\jsonloader\LightconeJson.h"
 #include "..\loader\jsonloader\RelicJson.h"    
 #include "..\relic\RelicSet.h"
 #include "..\lightcone\lightcones\hunt\InTheNight.h"
@@ -137,7 +137,11 @@ Character* CharacterFactory::create(const std::string& name) {
     printf("[create1] id : %d\n", c->id);
 
     // JSONからステータスを注入
-    c->status = CharacterJson::loadCharacterStatus(name);
+    Status loadedStatus = CharacterJson::loadCharacterStatus(name);
+    loadedStatus.AdditionalAbility1_isOn = c->status.AdditionalAbility1_isOn;
+    loadedStatus.AdditionalAbility2_isOn = c->status.AdditionalAbility2_isOn;
+    loadedStatus.AdditionalAbility3_isOn = c->status.AdditionalAbility3_isOn;
+    c->status = loadedStatus;
 
     // ★デバッグ：Statusに代入された後の値を出力 [CharacterFactory.cpp]からの呼び出し
     printf("[DEBUG] 代入後 MaxHp=%d Atk=%d Def=%d Spd=%d EP=%.1f Level=%d\n",
@@ -196,10 +200,10 @@ Enemy* CharacterFactory::createEnemy(const std::string& name){
 
 
 
-LightCone* CharacterFactory::createLightCone(
-    const LightCone& data   
+lightcone* CharacterFactory::createlightcone(
+    const lightcone& data   
 ){
-    LightCone* lc = nullptr;
+    lightcone* lc = nullptr;
 
     if (data.classkey == "InTheNight") lc = new InTheNight(data.rank);
     else if(data.classkey == "Adversarial") lc = new Adversarial(data.rank);
@@ -304,10 +308,10 @@ LightCone* CharacterFactory::createLightCone(
     return lc;
 }
 
-LightCone* CharacterFactory::createLightConeByKey(const std::string& key) {
-    LightCone data = LightConeJson::loadLightConeByKey(key);
+lightcone* CharacterFactory::createlightconeByKey(const std::string& key) {
+    lightcone data = lightconeJson::loadlightconeByKey(key);
     if (data.name.empty() && data.classkey.empty()) return nullptr;
-    return createLightCone(data);
+    return createlightcone(data);
 }
 
 //////////////////////

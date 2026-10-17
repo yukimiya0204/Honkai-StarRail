@@ -4,7 +4,7 @@
 
 ADreamScentedInWheat::ADreamScentedInWheat(int rank)
 {
-    id = LIGHTCONE_ID_A_Dream_Scented_In_Wheat;
+    id = lightcone_ID_A_Dream_Scented_In_Wheat;
     name = "A Dream Scented in Wheat";
     classkey = "ADreamScentedInWheat";
     this->rank = rank;
@@ -18,7 +18,7 @@ ADreamScentedInWheat::ADreamScentedInWheat(int rank)
 
 void ADreamScentedInWheat::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry critBuff = {};
     critBuff.sourceId = character->id;
     critBuff.uniqueId = -1;

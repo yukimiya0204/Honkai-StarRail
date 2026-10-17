@@ -1,5 +1,5 @@
 #include "../../../../DamageCalc.h"
-#include "../../../../../../common/tables/trajectoryTables/erudition/HimekoTables/HimekoTables.h"
+#include "../../../../../../common/parameters/characterParameters/erudition/HimekoTables/HimekoTables.h"
 
 class HimekoDamageCalc : public DamageCalc {
 public:

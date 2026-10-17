@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/nihility/beforeTheTutorialMissionStartsTables/BeforeTheTutorialMissionStartsTables.h"
-class BeforeTheTutorialMissionStarts : public LightCone {
+#include "../../../common/parameters/lightconeParameters/nihility/beforeTheTutorialMissionStartsTables/BeforeTheTutorialMissionStartsTables.h"
+class BeforeTheTutorialMissionStarts : public lightcone {
 public:
     BeforeTheTutorialMissionStarts(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

@@ -2,7 +2,7 @@
 
 SweatNowCryLess::SweatNowCryLess(int rank)
 {
-    id = LIGHTCONE_ID_Sweat_Now_Cry_Less;
+    id = lightcone_ID_Sweat_Now_Cry_Less;
     name = "Sweat Now, Cry Less";
     classkey = "SweatNowCryLess";
     this->rank = rank;

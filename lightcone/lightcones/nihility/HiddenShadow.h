@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-#include "../../../common/tables/lightConeStatusTables/nihility/hiddenShadowTables/HiddenShadowTables.h"
-#include "../../../battle/damage/damageCalcs/lightConesCalc/HiddenShadow/HiddenShadowCalc.h"
+#include "..\..\Lightcone.h"
+#include "../../../common/parameters/lightconeParameters/nihility/hiddenShadowTables/HiddenShadowTables.h"
+#include "../../../battle/damage/damageCalcs/lightconesCalc/HiddenShadow/HiddenShadowCalc.h"
 
-class HiddenShadow : public LightCone {
+class HiddenShadow : public lightcone {
 public:
     HiddenShadow(int rank);
     void onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;

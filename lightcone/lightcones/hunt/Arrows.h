@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/hunt/arrowsTables/ArrowsTables.h"
-class Arrows : public LightCone {
+#include "../../../common/parameters/lightconeParameters/hunt/arrowsTables/ArrowsTables.h"
+class Arrows : public lightcone {
 public:
     Arrows(int rank);
 

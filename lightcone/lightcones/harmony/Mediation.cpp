@@ -4,7 +4,7 @@
 
 Mediation::Mediation(int rank)
 {
-    id = LIGHTCONE_ID_Mediation;
+    id = lightcone_ID_Mediation;
     name = "Mediation";
     classkey = "Mediation";
     this->rank = rank;
@@ -16,7 +16,7 @@ Mediation::Mediation(int rank)
 
 void Mediation::onBattleStart(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     std::vector<Character*> party = ctx.getParty();
     BuffEntry buff;
     buff.sourceId = character->id;

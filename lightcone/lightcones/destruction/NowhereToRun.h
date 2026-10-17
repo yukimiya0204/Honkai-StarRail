@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/destruction/nowhereToRunTables/NowhereToRunTables.h"
-class NowhereToRun : public LightCone {
+#include "../../../common/parameters/lightconeParameters/destruction/nowhereToRunTables/NowhereToRunTables.h"
+class NowhereToRun : public lightcone {
 public:
     NowhereToRun(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

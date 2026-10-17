@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/hunt/raceToTheHorizonTables/RaceToTheHorizonTables.h"
-class RaceToTheHorizon : public LightCone {
+#include "../../../common/parameters/lightconeParameters/hunt/raceToTheHorizonTables/RaceToTheHorizonTables.h"
+class RaceToTheHorizon : public lightcone {
 public:
     RaceToTheHorizon(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

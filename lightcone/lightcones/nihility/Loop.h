@@ -1,8 +1,9 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-
-#include "../../../common/tables/lightConeStatusTables/nihility/loopTables/LoopTables.h"
+#include "..\..\Lightcone.h"
+
+lightcone
+#include "../../../clightconeameters/lightconeParameters/nihility/loopTables/LoopTables.h"
 class Loop : public LightCone {
 public:
     Loop(int rank);

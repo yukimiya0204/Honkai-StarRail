@@ -6,7 +6,7 @@
 FlamesAfar::FlamesAfar(int rank)
  :available(true)
 {
-    id = LIGHTCONE_ID_Flames_Afar;
+    id = lightcone_ID_Flames_Afar;
     name = "Flames Afar";
     classkey = "FlamesAfar";
     this->rank = rank;
@@ -19,7 +19,7 @@ FlamesAfar::FlamesAfar(int rank)
 
 void FlamesAfar::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     mTable.getCurrentHp() = character->status.CurrentHp;
     BuffEntry buff = {};
     buff.sourceId = character->id;
@@ -40,7 +40,7 @@ void FlamesAfar::onEquip(BattleContext& ctx, CharacterID characterId)
 
 void FlamesAfar::onWarmerHit(BattleContext& ctx , Enemy*, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     if (!available || mTable.getCurrentHp() - character->status.CurrentHp < character->status.MaxHp * mTable.getThreshold()) 
     { 
         mTable.getCurrentHp() = character->status.CurrentHp; return; 

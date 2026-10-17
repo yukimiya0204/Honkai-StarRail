@@ -5,7 +5,7 @@
 #include <cstdio>
 
 SomethingIrreplaceable::SomethingIrreplaceable(int rank) {
-    id = LIGHTCONE_ID_Something_Irreplaceable;
+    id = lightcone_ID_Something_Irreplaceable;
     classkey   = "SomethingIrreplaceable";
     name       = "かけがえのないもの";
     this->rank = rank;
@@ -24,7 +24,7 @@ SomethingIrreplaceable::SomethingIrreplaceable(int rank) {
 
 
 void SomethingIrreplaceable::applyAttackBoostBuff(BattleContext& ctx) {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     if(!buffOn){
         buffOn = true;
         character->status.CurrentHp += character->status.Atk * mTable.getHpHeal();
@@ -50,26 +50,26 @@ void SomethingIrreplaceable::applyAttackBoostBuff(BattleContext& ctx) {
 }
 
 void SomethingIrreplaceable::onEquip(BattleContext& ctx, CharacterID characterId){
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     character->status.AtkBoost += mTable.getAttackBoost();
 }
 
 void SomethingIrreplaceable::onTurnStart(BattleContext& ctx, CharacterID characterId){
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     if(buffOn){
         buffOn = false;
     }
 }
 
 void SomethingIrreplaceable::onKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId){
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     applyAttackBoostBuff(ctx);
     character->status.CurrentHp += character->status.Atk * mTable.getHpHeal();
     Status_ClampHp(&(character->status));
     
 };
 void SomethingIrreplaceable::onHit(BattleContext& ctx, Enemy*, CharacterID characterId){
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     applyAttackBoostBuff(ctx);
     character->status.CurrentHp += character->status.Atk * mTable.getHpHeal();
     Status_ClampHp(&(character->status));

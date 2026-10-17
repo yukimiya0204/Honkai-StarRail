@@ -4,7 +4,7 @@
 
 ThisIsMe::ThisIsMe(int rank)
 {
-    id = LIGHTCONE_ID_This_Is_Me;
+    id = lightcone_ID_This_Is_Me;
     name = "This Is Me!";
     classkey = "ThisIsMe";
     this->rank = rank;
@@ -18,7 +18,7 @@ ThisIsMe::ThisIsMe(int rank)
 
 float ThisIsMe::getAdditiveValue(BattleContext& ctx, Unit_ID enemy_id) 
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     if(std::find(activatedEnemies.begin(), activatedEnemies.end(), enemy_id) != activatedEnemies.end())
     {
         return 0.0f;
@@ -30,7 +30,7 @@ float ThisIsMe::getAdditiveValue(BattleContext& ctx, Unit_ID enemy_id)
 
 void ThisIsMe::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -55,6 +55,6 @@ void ThisIsMe::onEquip(BattleContext& ctx, CharacterID characterId)
 
 void ThisIsMe::onWarmerUltimateEnd(BattleContext& ctx, std::vector<Enemy*>& enemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     activatedEnemies.clear();
 }

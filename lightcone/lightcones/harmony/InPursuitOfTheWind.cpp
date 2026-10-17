@@ -4,7 +4,7 @@
 
 InPursuitOfTheWind::InPursuitOfTheWind(int rank)
 {
-    id = LIGHTCONE_ID_In_Pursuit_Of_The_Wind;
+    id = lightcone_ID_In_Pursuit_Of_The_Wind;
     name = "In Pursuit of the Wind";
     classkey = "InPursuitOfTheWind";
     this->rank = rank;
@@ -16,7 +16,7 @@ InPursuitOfTheWind::InPursuitOfTheWind(int rank)
 
 void InPursuitOfTheWind::onBattleStart(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;

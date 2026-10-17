@@ -34,8 +34,8 @@ std::string commentedBuff(BuffEntry& buff, BattleContext& ctx){
     case BUFFID_HIMEKO_ADDITIONAL3:
         oss << "道標: 会心率 + " << buff.value * 100 << "%。";
         break;
-    case BUFFID_HIMEKOLIGHTCONE_DMG_ALL_UP:
-        oss << "BUFFID_HIMEKOLIGHTCONE_DMG_ALL_UP  value: " << buff.value * 100 << "duration" << buff.duration;
+    case BUFFID_HIMEKOlightcone_DMG_ALL_UP:
+        oss << "BUFFID_HIMEKOlightcone_DMG_ALL_UP  value: " << buff.value * 100 << "duration" << buff.duration;
         break;
         //ゼーレ
     case BUFFID_SEELE_ADDITIONAL1:

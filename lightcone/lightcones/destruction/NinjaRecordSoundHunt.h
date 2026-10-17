@@ -1,8 +1,9 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-
-#include "../../../common/tables/lightConeStatusTables/destruction/ninjaRecordSoundHuntTables/NinjaRecordSoundHuntTables.h"
+#include "..\..\Lightcone.h"
+
+lightcone
+#include "../../../common/parameterslightconeeParameters/destruction/ninjaRecordSoundHuntTables/NinjaRecordSoundHuntTables.h"
 class NinjaRecordSoundHunt : public LightCone {
 public:
     NinjaRecordSoundHunt(int rank);

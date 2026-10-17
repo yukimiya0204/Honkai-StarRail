@@ -114,9 +114,6 @@ private:
     BuffId AppliedElement;
     float SkillBaseRate = 1.0f;
 
-    bool AdditionalAbility1_isOn;
-    bool AdditionalAbility2_isOn;
-    bool AdditionalAbility3_isOn;
     float AddtionalAbility3_threshold = 10.0f;
     float AdditionalAbility3_AtkBoostRate = 0.10f;
        

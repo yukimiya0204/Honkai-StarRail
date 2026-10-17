@@ -1,5 +1,5 @@
 #include "../../../../DamageCalc.h"
-#include "../../../../../../common/tables/trajectoryTables/destruction/ClaraTables/ClaraTables.h"
+#include "../../../../../../common/parameters/characterParameters/destruction/ClaraTables/ClaraTables.h"
 
 class ClaraDamageCalc : public DamageCalc {
 public:

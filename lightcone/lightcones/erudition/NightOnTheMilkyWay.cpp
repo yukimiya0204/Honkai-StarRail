@@ -8,7 +8,7 @@
 
 
 NightOnTheMilkyWay::NightOnTheMilkyWay(int rank) {
-    id         = LIGHTCONE_ID_Night_On_The_Milky_Way; 
+    id         = lightcone_ID_Night_On_The_Milky_Way; 
     name       = "銀河鉄道の夜";
     classkey   = "NightOnTheMilkyWay";
     this->rank = rank;
@@ -23,7 +23,7 @@ NightOnTheMilkyWay::NightOnTheMilkyWay(int rank) {
 
 
 void NightOnTheMilkyWay::onTurnStart(BattleContext& ctx, CharacterID characterId){
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     std::vector<Enemy*>& enemies = ctx.getEnemies();
 
     DebugPrintBefore(ctx);  
@@ -48,14 +48,14 @@ void NightOnTheMilkyWay::onTurnStart(BattleContext& ctx, CharacterID characterId
 }
 
 void NightOnTheMilkyWay::onWarmerBreakEff(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId){
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
 
             printf("[onBreakEff] buff前\n");
 
             BuffEntry buff;
             buff.sourceId = character->id;
             buff.either   = BUFF;
-            buff.buffId   = BUFFID_HIMEKOLIGHTCONE_DMG_ALL_UP;   
+            buff.buffId   = BUFFID_HIMEKOlightcone_DMG_ALL_UP;   
             buff.type     = BUFF_ALL_DMG_UP;
             buff.isSkill  =false;
             buff.isDoT = false;
@@ -70,7 +70,7 @@ void NightOnTheMilkyWay::onWarmerBreakEff(BattleContext& ctx, std::vector<Enemy*
 }
 
 void NightOnTheMilkyWay::DebugPrintBefore(BattleContext& ctx){
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
      //デバック用 最終的に反映される前のステータスを表示する
     printf("[NightOnTheMilkyWay]反映前[%s]: AtkBoost: %.3f\nBasicBoost: %.3f\nSkillBoost: %.3f\nUltBoost: %.3f\n", name.c_str(), character->status.AtkBoost,
     character->status.Basic_DMG_Boost, character->status.Skill_DMG_Boost,
@@ -78,7 +78,7 @@ void NightOnTheMilkyWay::DebugPrintBefore(BattleContext& ctx){
 }
 
 void NightOnTheMilkyWay::DebugPrintAfter(BattleContext& ctx){
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
       //デバック用 最終的に反映されるステータスを表示する
      printf("[NightOnTheMilkyWay]反映後[%s]: AtkBoost: %.3f\nBasicBoost: %.3f\nSkillBoost: %.3f\nUltBoost: %.3f\n", name.c_str(), character->status.AtkBoost,
     character->status.Basic_DMG_Boost, character->status.Skill_DMG_Boost,

@@ -1,5 +1,5 @@
 #include "../../../../DamageCalc.h"
-#include "../../../../../../common/tables/trajectoryTables/nihility/WeltTables/WeltTables.h"
+#include "../../../../../../common/parameters/characterParameters/nihility/WeltTables/WeltTables.h"
 
 class WeltDamageCalc : public DamageCalc {
 public:

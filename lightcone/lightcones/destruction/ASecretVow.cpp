@@ -6,7 +6,7 @@
 ASecretVow::ASecretVow(int rank)
 : conditionalDmgApplied(false)
 {
-    id = LIGHTCONE_ID_A_Secret_Vow;
+    id = lightcone_ID_A_Secret_Vow;
     name = "A Secret Vow";
     classkey = "ASecretVow";
     this->rank = rank;
@@ -21,14 +21,14 @@ ASecretVow::ASecretVow(int rank)
 
 bool ASecretVow::isTargetHpHigher(BattleContext& ctx, Enemy* enemy) const
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     return enemy->status.CurrentHp * character->status.MaxHp >=
         character->status.CurrentHp * enemy->status.MaxHp;
 }
 
 void ASecretVow::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff;
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -51,7 +51,7 @@ void ASecretVow::onEquip(BattleContext& ctx, CharacterID characterId)
 
 void ASecretVow::onInspectEnemy(BattleContext& ctx , Enemy* enemy, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     if (!isTargetHpHigher(ctx, enemy)) return;
 
     character->applyBuffEffect(dmgAllBuff);
@@ -60,7 +60,7 @@ void ASecretVow::onInspectEnemy(BattleContext& ctx , Enemy* enemy, CharacterID c
 
 void ASecretVow::onInspectEnemyEnd(BattleContext& ctx , Enemy*, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     if (conditionalDmgApplied) {
         character->removeBuffEffect(dmgAllBuff);
         conditionalDmgApplied = false;

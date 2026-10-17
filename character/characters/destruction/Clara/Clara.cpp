@@ -191,8 +191,8 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx, int select)
     // 遺物の処理
 
     // 光円錐の処理
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
-    lightCone->onFirstFollowUpAttackLightCone(ctx, targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
+    lightcone->onFirstFollowUpAttacklightcone(ctx, targetEnemies, select, id);
     // キャラの処理
     onFirstFollowUpAttackCharacter(targetEnemies, ctx, select);
     // EPの追加
@@ -221,7 +221,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx, int select)
         // ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg_total), "CtoE", "counter" );
 
-        lightCone->onCriticalHitLightCone(ctx, e, isCrit, id);
+        lightcone->onCriticalHitlightcone(ctx, e, isCrit, id);
         //ダメージを与える
         e->takeDamage(static_cast<int>(dmg_total), this, "counter", ctx);
        
@@ -229,8 +229,8 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx, int select)
     
     // 遺物の処理
     // 光円錐の処理
-    lightCone->onLastInspectEnemyLightCone(ctx, e, id);
-    lightCone->onLastFollowUpAttackLightCone(ctx, targetEnemies, select, id);
+    lightcone->onLastInspectEnemylightcone(ctx, e, id);
+    lightcone->onLastFollowUpAttacklightcone(ctx, targetEnemies, select, id);
     // キャラの処理
     onLastFollowUpAttackCharacter(targetEnemies, ctx, select);
     // 弱点撃破していたらfirstToughnessをリセット
@@ -265,8 +265,8 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
     // 遺物の処理
 
     // 光円錐の処理
-    lightCone->onFirstInspectEnemyLightCone(ctx, e, id);
-    lightCone->onFirstFollowUpAttackLightCone(ctx, targetEnemies, ctx.getEnemyIndex(e), id);
+    lightcone->onFirstInspectEnemylightcone(ctx, e, id);
+    lightcone->onFirstFollowUpAttacklightcone(ctx, targetEnemies, ctx.getEnemyIndex(e), id);
     //キャラの処理
     onFirstFollowUpAttackCharacter(targetEnemies, ctx, select);
 
@@ -309,7 +309,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
         // ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg_total), "CtoE", "counter" );
 
-        lightCone->onCriticalHitLightCone(ctx, e, isCrit, id);
+        lightcone->onCriticalHitlightcone(ctx, e, isCrit, id);
         //ダメージを与える
         e->takeDamage(static_cast<int>(dmg_total), this, "counter", ctx);
         
@@ -317,14 +317,14 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
         //敵１体に対する処理
         //遺物の処理
         //光円錐の処理
-        lightCone->onLastInspectEnemyLightCone(ctx, e, id);
+        lightcone->onLastInspectEnemylightcone(ctx, e, id);
         //キャラの処理
         
 
         //隣接する敵へのダメージ処理
         for(auto adjacentEnemy : adjacentEnemies)
         {   
-            lightCone->onFirstInspectEnemyLightCone(ctx, adjacentEnemy, id);
+            lightcone->onFirstInspectEnemylightcone(ctx, adjacentEnemy, id);
             
             float dmg_personal = 0.0f;
             isCritOnAttack = false;
@@ -353,7 +353,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
             //敵１体に対する処理
             //遺物の処理
             //光円錐の処理
-            lightCone->onLastInspectEnemyLightCone(ctx, adjacentEnemy, id);
+            lightcone->onLastInspectEnemylightcone(ctx, adjacentEnemy, id);
             //キャラの処理
             //弱点撃破していたらfirstToughnessをリセット
             resetEnemyFirstToughness(ctx);
@@ -362,7 +362,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
     //すべての隣接する敵の攻撃が終了した
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastFollowUpAttackLightCone(ctx, targetEnemies, select, id);
+    lightcone->onLastFollowUpAttacklightcone(ctx, targetEnemies, select, id);
     //キャラの処理
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 }
@@ -388,8 +388,8 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
 
     //光円錐の処理
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
-    lightCone->onFirstBasicLightCone(ctx, targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
+    lightcone->onFirstBasiclightcone(ctx, targetEnemies, select, id);
     //キャラの処理
     onFirstBasicCharacter(targetEnemies, ctx, select);
     //EPの追加
@@ -421,15 +421,15 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "basic_total" );
 
-        lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
+        lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
     }
     //遺物の処理
        
     //光円錐の処理
-    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
-    lightCone->onLastBasicLightCone(ctx, targetEnemies, select, id);
+    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
+    lightcone->onLastBasiclightcone(ctx, targetEnemies, select, id);
     //キャラの処理
     onLastBasicCharacter(targetEnemies, ctx, select);
     //この先固定の処理
@@ -463,7 +463,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
 
     //光円錐の処理
-    lightCone->onFirstSkillLightCone(ctx, targetEnemies, select, id);
+    lightcone->onFirstSkilllightcone(ctx, targetEnemies, select, id);
     //キャラの処理
     onFirstSkillCharacter(targetEnemies, ctx, select);
     //EPの追加
@@ -474,7 +474,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
 
     for(auto e : enemies)
     {
-        lightCone->onFirstInspectEnemyLightCone(ctx, e, id);
+        lightcone->onFirstInspectEnemylightcone(ctx, e, id);
 
         float dmg_personal = 0.0f;
         //敵が攻撃可能でないとき
@@ -506,7 +506,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
                     //ログに記録
                     BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
 
-                    lightCone->onCriticalHitLightCone(ctx, e, isCrit, id);
+                    lightcone->onCriticalHitlightcone(ctx, e, isCrit, id);
                 }    
                 //MARKを削除する
                 if(buff->buffId == DEBUFFID_CLARA_COUNTER_MARK)
@@ -529,7 +529,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
         //敵１体に対する処理
         //遺物の処理
         //光円錐の処理
-        lightCone->onLastInspectEnemyLightCone(ctx, e, id);
+        lightcone->onLastInspectEnemylightcone(ctx, e, id);
         //キャラの処理
         //弱点撃破していたらfirstToughnessをリセット
         resetEnemyFirstToughness(ctx);
@@ -537,7 +537,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
     //すべての敵の攻撃が終了した
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastSkillLightCone(ctx, targetEnemies, select, id);
+    lightcone->onLastSkilllightcone(ctx, targetEnemies, select, id);
     //キャラの処理
     //この先固定の処理
     onLastSkillCharacter(targetEnemies, ctx, select);
@@ -562,7 +562,7 @@ void Clara::useUltimate(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
     
     //光円錐の処理
-    lightCone->onFirstUltimateBuffLightCone(ctx, targetCharacters, select, id);
+    lightcone->onFirstUltimateBufflightcone(ctx, targetCharacters, select, id);
     //キャラの処理
     onFirstUltimateBuffCharacter(targetCharacters, ctx, select);
 
@@ -577,7 +577,7 @@ void Clara::useUltimate(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastUltimateBuffLightCone(ctx, targetCharacters, select, id);
+    lightcone->onLastUltimateBufflightcone(ctx, targetCharacters, select, id);
     //キャラの処理
     onLastUltimateBuffCharacter(targetCharacters, ctx, select);
 }

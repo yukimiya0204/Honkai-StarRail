@@ -194,7 +194,7 @@ float Welt::applyGiftWeightlessAdditionalDmg_calc(Enemy& target, BattleContext& 
             "CtoE",
             "additional_total"
         );
-        lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
+        lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         return dmg_total;
     }
 }
@@ -244,7 +244,7 @@ float Welt::applyAdditional2AdditionalDmg(Enemy& target, BattleContext& ctx, std
             "CtoE",
             "additional_total"
         );
-        lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
+        lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         return dmg_total;
     }
 }
@@ -324,8 +324,8 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstBasicLightCone(ctx, targetEnemies, select, id);
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
+    lightcone->onFirstBasiclightcone(ctx, targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
     onFirstBasicCharacter(targetEnemies, ctx, select);
     //EPの追加
@@ -358,7 +358,7 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         reductionToughness(target, 10.0f, ELEMENT_IMAGINARY, ctx);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "basic_total" );
-        lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
+        lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
 
         //付加ダメージの処理
         dmg_total += applyAdditional2AdditionalDmg(target, ctx, "basic", dmg_total);
@@ -372,8 +372,8 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastBasicLightCone(ctx, targetEnemies, select, id);
-    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
+    lightcone->onLastBasiclightcone(ctx, targetEnemies, select, id);
+    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
     onLastBasicCharacter(targetEnemies, ctx, select);
     //この先固定の処理
@@ -399,8 +399,8 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstSkillLightCone(ctx, targetEnemies, select, id);
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
+    lightcone->onFirstSkilllightcone(ctx, targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
     onFirstSkillCharacter(targetEnemies, ctx, select);
     //EPの追加
@@ -428,7 +428,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "skill_total" );
 
-        lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
+        lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         //付加ダメージの処理
         dmg_total += applyAdditional2AdditionalDmg(target, ctx, "skill", dmg_total);
         if(target.isDebuffActive(DEBUFF_SPD_DOWN))
@@ -441,7 +441,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
     //最初に狙った敵だけに対しての処理
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
+    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
     float roll = RandomGen::getRandomFloat();
     bool isDebuffHit = (roll < mDamageCalc.DebuffHitRate_calc(mTable.Welt_SkillSpdDownTrajectoryTable.Get(), status.EffectHit, target.status.EffectRes, 0.0f));
@@ -459,7 +459,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
         Enemy* randomTarget = enemies[idx];
         targetEnemies.push_back(randomTarget);
 
-        lightCone->onFirstInspectEnemyLightCone(ctx, randomTarget, id);
+        lightcone->onFirstInspectEnemylightcone(ctx, randomTarget, id);
         if(!randomTarget->isTargetable())
         {
             //ログに記録
@@ -480,7 +480,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
             reductionToughness(*randomTarget, 10.0f, ELEMENT_IMAGINARY, ctx);
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(randomTarget), false, static_cast<int>(dmg_personal), "CtoE", "skill_total" );
-            lightCone->onCriticalHitLightCone(ctx, randomTarget, isCrit, id);
+            lightcone->onCriticalHitlightcone(ctx, randomTarget, isCrit, id);
 
             //付加ダメージの処理
             dmg_personal += applyAdditional2AdditionalDmg(*randomTarget, ctx, "skill", dmg_personal);
@@ -495,7 +495,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
         //敵１体に対しての処理
         //遺物の処理
         //光円錐の処理
-        lightCone->onLastInspectEnemyLightCone(ctx, randomTarget, id);
+        lightcone->onLastInspectEnemylightcone(ctx, randomTarget, id);
          //キャラの処理 
         float roll = RandomGen::getRandomFloat();
         bool isDebuffHit = (roll < mDamageCalc.DebuffHitRate_calc(mTable.Welt_SkillSpdDownTrajectoryTable.Get(), status.EffectHit, randomTarget->status.EffectRes, 0.0f));
@@ -508,7 +508,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
     //すべての敵の攻撃が終了した
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastSkillLightCone(ctx, targetEnemies, select, id);
+    lightcone->onLastSkilllightcone(ctx, targetEnemies, select, id);
     //キャラの処理
     onLastSkillCharacter(targetEnemies, ctx, select);
     //この先固定の処理
@@ -542,7 +542,7 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstUltimateLightCone(ctx, targetEnemies, select, id);
+    lightcone->onFirstUltimatelightcone(ctx, targetEnemies, select, id);
     //キャラの処理
     onFirstUltimateCharacter(targetEnemies, ctx, select);
     //EPの消費と追加
@@ -554,7 +554,7 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
     for(auto& enemy : enemies)
     {
         dmg_personal = 0.0f;
-        lightCone->onFirstInspectEnemyLightCone(ctx, enemy, id);   
+        lightcone->onFirstInspectEnemylightcone(ctx, enemy, id);   
 
         if(!enemy->isTargetable())
         {
@@ -577,7 +577,7 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
                 //ログに記録
                 BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg), "CtoE", "ult_hit" );
 
-                lightCone->onCriticalHitLightCone(ctx, enemy, isCrit, id);
+                lightcone->onCriticalHitlightcone(ctx, enemy, isCrit, id);
             }
 
             //ログに記録
@@ -594,7 +594,7 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
             //敵1体に対しての処理
             //遺物の処理
             //光遺物の処理
-            lightCone->onLastInspectEnemyLightCone(ctx, enemy, id);
+            lightcone->onLastInspectEnemylightcone(ctx, enemy, id);
             //キャラの処理
             
             float roll = RandomGen::getRandomFloat();
@@ -613,7 +613,7 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
     //すべての敵の処理が終了した
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastUltimateLightCone(ctx, targetEnemies, select, id);
+    lightcone->onLastUltimatelightcone(ctx, targetEnemies, select, id);
     //キャラの処理  
     onLastUltimateCharacter(targetEnemies, ctx, select);
     //この先固定の処理

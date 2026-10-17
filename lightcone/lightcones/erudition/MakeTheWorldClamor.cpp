@@ -4,7 +4,7 @@
 
 MakeTheWorldClamor::MakeTheWorldClamor(int rank)
 {
-    id = LIGHTCONE_ID_Make_The_World_Clamor;
+    id = lightcone_ID_Make_The_World_Clamor;
     name = "Make the World Clamor";
     classkey = "MakeTheWorldClamor";
     this->rank = rank;
@@ -18,7 +18,7 @@ MakeTheWorldClamor::MakeTheWorldClamor(int rank)
 
 void MakeTheWorldClamor::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -36,6 +36,6 @@ void MakeTheWorldClamor::onEquip(BattleContext& ctx, CharacterID characterId)
 
 void MakeTheWorldClamor::onBattleStart(BattleContext& ctx , CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     character->gainEP(mTable.getEPTables());
 }

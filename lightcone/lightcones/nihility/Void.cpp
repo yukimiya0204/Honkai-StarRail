@@ -4,7 +4,7 @@
 
 Void::Void(int rank)
 {
-    id = LIGHTCONE_ID_Void;
+    id = lightcone_ID_Void;
     name = "Void";
     classkey = "Void";
     this->rank = rank;
@@ -16,7 +16,7 @@ Void::Void(int rank)
 
 void Void::onBattleStart(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff;
     buff.sourceId = character->id;
     buff.uniqueId = -1;

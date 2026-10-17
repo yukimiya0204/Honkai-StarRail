@@ -4,7 +4,7 @@
 
 FineFruit::FineFruit(int rank)
 {
-    id = LIGHTCONE_ID_Fine_Fruit;
+    id = lightcone_ID_Fine_Fruit;
     name = "Fine Fruit";
     classkey = "FineFruit";
     this->rank = rank;
@@ -16,7 +16,7 @@ FineFruit::FineFruit(int rank)
 
 void FineFruit::onBattleStart(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     for(Character* member : ctx.getParty())
     {
         member->gainEP(mTable.getEPTables());

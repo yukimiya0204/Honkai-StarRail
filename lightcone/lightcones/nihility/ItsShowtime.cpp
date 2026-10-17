@@ -4,7 +4,7 @@
 
 ItsShowtime::ItsShowtime(int rank)
 {
-    id = LIGHTCONE_ID_Its_Showtime;
+    id = lightcone_ID_Its_Showtime;
     name = "It's Showtime";
     classkey = "ItsShowtime";
     this->rank = rank;
@@ -19,7 +19,7 @@ ItsShowtime::ItsShowtime(int rank)
 
 void ItsShowtime::onBattleStart(BattleContext& ctx , CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     if(character->status.EffectHit >= threshold)
     {
         BuffEntry buff = {};
@@ -41,7 +41,7 @@ void ItsShowtime::onBattleStart(BattleContext& ctx , CharacterID characterId)
 
 void ItsShowtime::onTurnStart(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     if(character->status.EffectHit >= threshold)
     {
         if(!character->isBuffActive(BUFFID_ITS_SHOWTIME_ATK_UP))
@@ -72,7 +72,7 @@ void ItsShowtime::onTurnStart(BattleContext& ctx, CharacterID characterId)
 
 void ItsShowtime::onDebuffApplied(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     if(character->isBuffActive(BUFFID_ITS_SHOWTIME_DMG_ALL_UP))
     {
         BuffEntry buff = character->getBuff(BUFFID_ITS_SHOWTIME_DMG_ALL_UP);

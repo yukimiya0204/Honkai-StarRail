@@ -4,7 +4,7 @@
 
 DataBank::DataBank(int rank)
 {
-    id = LIGHTCONE_ID_Data_Bank;
+    id = lightcone_ID_Data_Bank;
     name = "Data Bank";
     classkey = "DataBank";
     this->rank = rank;
@@ -16,7 +16,7 @@ DataBank::DataBank(int rank)
 
 void DataBank::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff;
     buff.sourceId = character->id;
     buff.uniqueId = -1; 

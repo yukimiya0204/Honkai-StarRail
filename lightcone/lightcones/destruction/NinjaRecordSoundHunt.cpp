@@ -4,7 +4,7 @@
 
 NinjaRecordSoundHunt::NinjaRecordSoundHunt(int rank)
 {
-    id = LIGHTCONE_ID_Ninja_Record_Sound_Hunt;
+    id = lightcone_ID_Ninja_Record_Sound_Hunt;
     name = "Ninja Record: Sound Hunt";
     classkey = "NinjaRecordSoundHunt";
     this->rank = rank;
@@ -19,7 +19,7 @@ NinjaRecordSoundHunt::NinjaRecordSoundHunt(int rank)
 
 void NinjaRecordSoundHunt::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -37,19 +37,19 @@ void NinjaRecordSoundHunt::onEquip(BattleContext& ctx, CharacterID characterId)
 
 void NinjaRecordSoundHunt::onWarmerHit(BattleContext& ctx, Enemy*, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     applyCritDmgBuff(ctx);
 }
 
 void NinjaRecordSoundHunt::onHealEnd(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     applyCritDmgBuff(ctx);
 }
 
 void NinjaRecordSoundHunt::applyCritDmgBuff(BattleContext& ctx)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     if (!available) return;
     available = false;
 

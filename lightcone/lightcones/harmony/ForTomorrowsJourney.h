@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/harmony/forTomorrowsJourneyTables/ForTomorrowsJourneyTables.h"
-class ForTomorrowsJourney : public LightCone {
+#include "../../../common/parameters/lightconeParameters/harmony/forTomorrowsJourneyTables/ForTomorrowsJourneyTables.h"
+class ForTomorrowsJourney : public lightcone {
 public:
     ForTomorrowsJourney(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

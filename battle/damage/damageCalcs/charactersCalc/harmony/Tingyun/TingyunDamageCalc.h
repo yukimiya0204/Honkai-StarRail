@@ -1,5 +1,5 @@
 #include "../../../../DamageCalc.h"
-#include "../../../../../../common/tables/trajectoryTables/harmony/TingyunTables/TingyunTables.h"
+#include "../../../../../../common/parameters/characterParameters/harmony/TingyunTables/TingyunTables.h"
 
 class TingyunDamageCalc : public DamageCalc {
 public:

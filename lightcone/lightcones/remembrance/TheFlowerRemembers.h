@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/remembrance/theFlowerRemembersTables/TheFlowerRemembersTables.h"
-class TheFlowerRemembers : public LightCone {
+#include "../../../common/parameters/lightconeParameters/remembrance/theFlowerRemembersTables/TheFlowerRemembersTables.h"
+class TheFlowerRemembers : public lightcone {
 public:
     TheFlowerRemembers(int rank);
 private:

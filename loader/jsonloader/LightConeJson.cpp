@@ -1,11 +1,11 @@
 #include <fstream>
 
-#include "LightConeJson.h"
+#include "LightconeJson.h"
 
-LightCone LightConeJson::loadLightCone(
+lightcone lightconeJson::loadlightcone(
     const std::string& character
 ){
-    LightCone data;
+    lightcone data;
     data.name        = "";
     data.classkey    = "";
     data.rank        = 1;
@@ -46,8 +46,8 @@ LightCone LightConeJson::loadLightCone(
     return data;
 }
 
-LightCone LightConeJson::loadLightConeByKey(const std::string& key) {
-    LightCone data;
+lightcone lightconeJson::loadlightconeByKey(const std::string& key) {
+    lightcone data;
     data.name        = "";
     data.classkey    = "";
     data.rank        = 1;

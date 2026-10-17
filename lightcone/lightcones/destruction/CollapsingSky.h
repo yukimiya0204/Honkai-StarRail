@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/destruction/collapsingSkyTables/CollapsingSkyTables.h"
-class CollapsingSky : public LightCone {
+#include "../../../common/parameters/lightconeParameters/destruction/collapsingSkyTables/CollapsingSkyTables.h"
+class CollapsingSky : public lightcone {
 public:
     CollapsingSky(int rank);
 

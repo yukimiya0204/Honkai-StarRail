@@ -1,8 +1,9 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-
-#include "../../../common/tables/lightConeStatusTables/harmony/meshingCogsTables/MeshingCogsTables.h"
+#include "..\..\Lightcone.h"
+
+lightcone
+#include "../../../common/plightcone/lightconeParameters/harmony/meshingCogsTables/MeshingCogsTables.h"
 class MeshingCogs : public LightCone {
 public:
     MeshingCogs(int rank);

@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/harmony/mediationTables/MediationTables.h"
-class Mediation : public LightCone {
+#include "../../../common/parameters/lightconeParameters/harmony/mediationTables/MediationTables.h"
+class Mediation : public lightcone {
 public:
     Mediation(int rank);
     void onBattleStart(BattleContext& ctx, CharacterID characterId) override;

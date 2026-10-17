@@ -1,11 +1,11 @@
 // include/lightcone/lightcones/InTheNight.h
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/hunt/inTheNightTables/InTheNightTables.h"
-class InTheNight : public LightCone {
+#include "../../../common/parameters/lightconeParameters/hunt/inTheNightTables/InTheNightTables.h"
+class InTheNight : public lightcone {
 public:
     InTheNight(int rank);
    

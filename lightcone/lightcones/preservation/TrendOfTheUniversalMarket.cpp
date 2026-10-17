@@ -6,7 +6,7 @@
 
 TrendOfTheUniversalMarket::TrendOfTheUniversalMarket(int rank)
 {
-    id = LIGHTCONE_ID_Trend_Of_The_Universal_Market;
+    id = lightcone_ID_Trend_Of_The_Universal_Market;
     name = "Trend of the Universal Market";
     classkey = "TrendOfTheUniversalMarket";
     this->rank = rank;
@@ -16,7 +16,7 @@ TrendOfTheUniversalMarket::TrendOfTheUniversalMarket(int rank)
 
 void TrendOfTheUniversalMarket::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -40,7 +40,7 @@ void TrendOfTheUniversalMarket::onEquip(BattleContext& ctx, CharacterID characte
 
 void TrendOfTheUniversalMarket::onHit(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     
     float rate = mDamageCalc.DebuffHitRate_calc
     (

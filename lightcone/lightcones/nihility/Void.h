@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/nihility/voidTables/VoidTables.h"
-class Void : public LightCone {
+#include "../../../common/parameters/lightconeParameters/nihility/voidTables/VoidTables.h"
+class Void : public lightcone {
 public:
     Void(int rank);
     void onBattleStart(BattleContext& ctx, CharacterID characterId) override;

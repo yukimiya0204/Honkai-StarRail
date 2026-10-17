@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/destruction/underTheBlueSkyTables/UnderTheBlueSkyTables.h"
-class UnderTheBlueSky : public LightCone {
+#include "../../../common/parameters/lightconeParameters/destruction/underTheBlueSkyTables/UnderTheBlueSkyTables.h"
+class UnderTheBlueSky : public lightcone {
 public:
     UnderTheBlueSky(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

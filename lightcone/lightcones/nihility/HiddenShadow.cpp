@@ -9,7 +9,7 @@
 HiddenShadow::HiddenShadow(int rank)
     : nextBasicBoosted(false)
 {
-    id = LIGHTCONE_ID_Hidden_Shadow;
+    id = lightcone_ID_Hidden_Shadow;
     name = "Hidden Shadow";
     classkey = "HiddenShadow";
     this->rank = rank;
@@ -21,7 +21,7 @@ HiddenShadow::HiddenShadow(int rank)
 
 void HiddenShadow::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     nextBasicBoosted = true;
     BuffEntry buff;
     buff.sourceId = character->id;
@@ -46,7 +46,7 @@ void HiddenShadow::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>&, int s
 
 void HiddenShadow::onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     if(!nextBasicBoosted) return;
 
     float dmg_total = 0.0f;

@@ -5,7 +5,7 @@
 
 Pioneering::Pioneering(int rank)
 {
-    id = LIGHTCONE_ID_Pioneering;
+    id = lightcone_ID_Pioneering;
     name = "Pioneering";
     classkey = "Pioneering";
     this->rank = rank;
@@ -17,7 +17,7 @@ Pioneering::Pioneering(int rank)
 
 void Pioneering::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff;
     buff.sourceId = character->id;
     buff.uniqueId = -1; 
@@ -39,7 +39,7 @@ void Pioneering::onEquip(BattleContext& ctx, CharacterID characterId)
 
 void Pioneering::onWarmerBreakEff(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     float heal = character->status.MaxHp * mTable.getHpHealRateTables();
     character->heal(static_cast<int>(heal));
     BattleLog::addDamage(

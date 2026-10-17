@@ -3,7 +3,7 @@
 
 
 #include "..\..\..\Enemy.h"
-#include "..\..\..\..\common\tables\enemyStatusTables\Normal\automatonBeetle\AutomatonBeetleTables.h"
+#include "..\..\..\..\common\parameters\enemyParameters\Normal\automatonBeetle\AutomatonBeetleTables.h"
 #include "..\..\..\..\battle\damage\damageCalcs\enemiesCalc\Normal\AutomatonBeetle\AutomatonBeetleDamageCalc.h"
 
 

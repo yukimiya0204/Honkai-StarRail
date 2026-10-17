@@ -19,8 +19,8 @@ public:
     Character* getLeftCharacterByIndex(int index) const;
     Character* getCharacterById(CharacterID id) const;
     Character* getCharacterByName(std::string name, CharacterID character_id) const;
-    Character* getCharacterByLightCone(const LightCone& lightCone) const;
-    Character* getCharacterByLightConeId(LightConeID lightConeId) const;
+    Character* getCharacterBylightcone(const lightcone& lightcone) const;
+    Character* getCharacterBylightconeId(lightconeID lightconeId) const;
     Enemy* getRightEnemyByIndex(int index) const;
     Enemy* getLeftEnemyByIndex(int index) const;
     Enemy* getEnemyById(CharacterID id, Unit_ID enemy_id) const;

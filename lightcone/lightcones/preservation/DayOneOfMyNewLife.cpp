@@ -4,7 +4,7 @@
 
 DayOneOfMyNewLife::DayOneOfMyNewLife(int rank)
 {
-    id = LIGHTCONE_ID_Day_One_Of_My_New_Life;
+    id = lightcone_ID_Day_One_Of_My_New_Life;
     name = "Day One of My New Life";
     classkey = "DayOneOfMyNewLife";
     this->rank = rank;
@@ -19,7 +19,7 @@ DayOneOfMyNewLife::DayOneOfMyNewLife(int rank)
 
 void DayOneOfMyNewLife::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -38,7 +38,7 @@ void DayOneOfMyNewLife::onEquip(BattleContext& ctx, CharacterID characterId)
 
 void DayOneOfMyNewLife::onBattleStart(BattleContext& ctx, CharacterID characterId) 
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     std::vector<Character*>& party = ctx.getParty();
     
     BuffEntry buff = {};

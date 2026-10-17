@@ -1,8 +1,9 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-
-#include "../../../common/tables/lightConeStatusTables/harmony/planetaryRendezvousTables/PlanetaryRendezvousTables.h"
+#include "..\..\Lightcone.h"
+
+lightcone
+#include "../../../common/parameterlightconeneParameters/harmony/planetaryRendezvousTables/PlanetaryRendezvousTables.h"
 class PlanetaryRendezvous : public LightCone {
 public:
     PlanetaryRendezvous(int rank);

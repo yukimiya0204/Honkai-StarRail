@@ -5,7 +5,7 @@
 
 NowhereToRun::NowhereToRun(int rank)
 {
-    id = LIGHTCONE_ID_Nowhere_To_Run;
+    id = lightcone_ID_Nowhere_To_Run;
     name = "Nowhere to Run";
     classkey = "NowhereToRun";
     this->rank = rank;
@@ -19,7 +19,7 @@ NowhereToRun::NowhereToRun(int rank)
 
 void NowhereToRun::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff;
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -57,7 +57,7 @@ void NowhereToRun::onEquip(BattleContext& ctx, CharacterID characterId)
 
 void NowhereToRun::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     float healAmount = character->status.RealAtk * mTable.getHealMultiplierTables();
     character->heal(static_cast<int>(healAmount));
     //ログに記録

@@ -27,15 +27,15 @@ Bronya::Bronya()
 
     BasicAttackHitCount = 1;
 
-    AdditionalAbility1_isOn = true;
-    AdditionalAbility2_isOn = true;
-    AdditionalAbility3_isOn = true;
+    status.AdditionalAbility1_isOn = true;
+    status.AdditionalAbility2_isOn = true;
+    status.AdditionalAbility3_isOn = true;
 
 }
 
 void Bronya::applyBronyaAdditional1(Character& target, BattleContext& ctx)
 {
-    if(!AdditionalAbility1_isOn) return;
+    if(!status.AdditionalAbility1_isOn) return;
     if(searchBuffToCharacter(BUFFID_BRONYA_ADDITIONAL1, target)) return;
 
     BuffEntry buff;
@@ -62,14 +62,14 @@ void Bronya::applyBronyaAdditional1(Character& target, BattleContext& ctx)
 //追加能力2 通常攻撃のときは強制的に会心率100%
 float Bronya::applyBronyaAdditional2() const
 {
-    if(AdditionalAbility2_isOn)    return 1.0f;                //必ず1.0f(会心率100%)
+    if(status.AdditionalAbility2_isOn)    return 1.0f;                //必ず1.0f(会心率100%)
     else                    return status.CritRate;     //現在の会心率を返す
 }
 
 
 void Bronya::applyBronyaAdditional3(Character& target, BattleContext& ctx) 
 {
-    if(!AdditionalAbility3_isOn) return;
+    if(!status.AdditionalAbility3_isOn) return;
 
     BuffEntry buff;
     buff.sourceId = this->id;
@@ -223,8 +223,8 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstBasicLightCone(ctx, targetEnemies, select, id);
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
+    lightcone->onFirstBasiclightcone(ctx, targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
     onFirstBasicCharacter(targetEnemies, ctx, select);
     //EPの追加
@@ -250,7 +250,7 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "basic_total" );
-        lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
+        lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
 
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
@@ -258,8 +258,8 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     }
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastBasicLightCone(ctx, targetEnemies, select, id);
-    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
+    lightcone->onLastBasiclightcone(ctx, targetEnemies, select, id);
+    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
     onLastBasicCharacter(targetEnemies, ctx, select);
     //この先固定の処理
@@ -285,7 +285,7 @@ void Bronya::useSkillToCharacter(Character& target, BattleContext& ctx, int sele
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstSkillBuffLightCone(ctx, targetCharacters, select, id);
+    lightcone->onFirstSkillBufflightcone(ctx, targetCharacters, select, id);
     //キャラの処理
     onFirstSkillBuffCharacter(targetCharacters, ctx, select);
 
@@ -300,7 +300,7 @@ void Bronya::useSkillToCharacter(Character& target, BattleContext& ctx, int sele
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastSkillBuffLightCone(ctx, targetCharacters, select, id);
+    lightcone->onLastSkillBufflightcone(ctx, targetCharacters, select, id);
     //キャラの処理
     onLastSkillBuffCharacter(targetCharacters, ctx, select);
 
@@ -319,7 +319,7 @@ void Bronya::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstUltimateBuffLightCone(ctx, targetCharacters, select, id);
+    lightcone->onFirstUltimateBufflightcone(ctx, targetCharacters, select, id);
     //キャラの処理
     onFirstUltimateBuffCharacter(targetCharacters, ctx, select);
 
@@ -338,7 +338,7 @@ void Bronya::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastUltimateBuffLightCone(ctx, targetCharacters, select, id);
+    lightcone->onLastUltimateBufflightcone(ctx, targetCharacters, select, id);
     //キャラの処理
     onLastUltimateBuffCharacter(targetCharacters, ctx, select);
 

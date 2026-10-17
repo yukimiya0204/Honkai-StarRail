@@ -1,8 +1,9 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-
-#include "../../../common/tables/lightConeStatusTables/nihility/boundlessChoreoTables/BoundlessChoreoTables.h"
+#include "..\..\Lightcone.h"
+
+lightcone
+#include "../../../common/paramlightconehtconeParameters/nihility/boundlessChoreoTables/BoundlessChoreoTables.h"
 class BoundlessChoreo : public LightCone {
 public:
     BoundlessChoreo(int rank);

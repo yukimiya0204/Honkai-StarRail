@@ -1,8 +1,9 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-
-#include "../../../common/tables/lightConeStatusTables/hunt/returnToDarknessTables/ReturnToDarknessTables.h"
+#include "..\..\Lightcone.h"
+
+lightcone
+#include "../../../common/paramelightconetconeParameters/hunt/returnToDarknessTables/ReturnToDarknessTables.h"
 class ReturnToDarkness : public LightCone {
 public:
     ReturnToDarkness(int rank);

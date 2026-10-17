@@ -21,7 +21,7 @@ Character::Character()
     ,path(PATH_THEHUNT)
     ,isSamePath(false)
     ,isTurnSkip(false)
-    ,lightCone(nullptr) 
+    ,lightcone(nullptr) 
     ,notUseTurn(false)
     ,oneMore(false)
     ,isAdditionalTurn(false)
@@ -108,14 +108,14 @@ void Character::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleCont
         status.CurrentHp -= dmg;
     }
 
-    lightCone->onHitLightCone(ctx, ctx.getEnemyById(id, enemy_id), id);
+    lightcone->onHitlightcone(ctx, ctx.getEnemyById(id, enemy_id), id);
     
     applyBuffsByDamageTaken(*this, ctx);
     Status_ClampHp(&status);
     if(!isAlive())
     {
         onDead(ctx);
-        lightCone->onDeathLightCone(ctx, ctx.getEnemyById(id, enemy_id), id);
+        lightcone->onDeathlightcone(ctx, ctx.getEnemyById(id, enemy_id), id);
         applyBuffsByDeath(*this, ctx);
     }
 
@@ -1108,10 +1108,10 @@ float Character::getBaseAggro(Path path) const {
 }
 
 
-void Character::equipLightCone(LightCone* lc, BattleContext& ctx){
-    if(lightCone != nullptr){
-        printf("[%s]%sを外す", status.name.c_str(), lightCone->name.c_str());
-        lightCone = nullptr;
+void Character::equiplightcone(lightcone* lc, BattleContext& ctx){
+    if(lightcone != nullptr){
+        printf("[%s]%sを外す", status.name.c_str(), lightcone->name.c_str());
+        lightcone = nullptr;
     }
   
     if(lc == nullptr){
@@ -1119,7 +1119,7 @@ void Character::equipLightCone(LightCone* lc, BattleContext& ctx){
         return;
     }
 
-    lightCone = lc;
+    lightcone = lc;
 
     // 基礎ステータスは常に加算
     status = Status_add(status, lc->baseStatus);

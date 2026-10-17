@@ -4,7 +4,7 @@
 
 DanceDanceDance::DanceDanceDance(int rank)
 {
-    id = LIGHTCONE_ID_Dance_Dance_Dance;
+    id = lightcone_ID_Dance_Dance_Dance;
     name = "Dance! Dance! Dance!";
     classkey = "DanceDanceDance";
     this->rank = rank;
@@ -16,7 +16,7 @@ DanceDanceDance::DanceDanceDance(int rank)
 
 void DanceDanceDance::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     ActionPoints& actionPoints = ctx.getActionPoints();
     for (Character* member : ctx.getParty()) {
         if (member == character) continue;

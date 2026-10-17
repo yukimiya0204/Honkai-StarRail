@@ -4,7 +4,7 @@
 
 ConcertForTwo::ConcertForTwo(int rank)
 {
-    id = LIGHTCONE_ID_Concert_For_Two;
+    id = lightcone_ID_Concert_For_Two;
     name = "Concert for Two";
     classkey = "ConcertForTwo";
     this->rank = rank;
@@ -16,7 +16,7 @@ ConcertForTwo::ConcertForTwo(int rank)
 
 void ConcertForTwo::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -35,7 +35,7 @@ void ConcertForTwo::onEquip(BattleContext& ctx, CharacterID characterId)
 
 void ConcertForTwo::onTurnStart(BattleContext& ctx, CharacterID characterId) 
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     std::vector<Character*>& party = ctx.getParty();
     mTable.getCount() = 0;
     

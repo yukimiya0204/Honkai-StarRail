@@ -4,7 +4,7 @@
 
 GeniusesRepose::GeniusesRepose(int rank)
 {
-    id = LIGHTCONE_ID_Geniuses_Repose;
+    id = lightcone_ID_Geniuses_Repose;
     name = "Geniuses' Repose";
     classkey = "GeniusesRepose";
     this->rank = rank;
@@ -18,7 +18,7 @@ GeniusesRepose::GeniusesRepose(int rank)
 
 void GeniusesRepose::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -36,7 +36,7 @@ void GeniusesRepose::onEquip(BattleContext& ctx, CharacterID characterId)
 
 void GeniusesRepose::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;

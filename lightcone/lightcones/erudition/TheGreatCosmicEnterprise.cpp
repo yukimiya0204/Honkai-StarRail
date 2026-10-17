@@ -5,7 +5,7 @@
 
 TheGreatCosmicEnterprise::TheGreatCosmicEnterprise(int rank)
 {
-    id = LIGHTCONE_ID_The_Great_Cosmic_Enterprise;
+    id = lightcone_ID_The_Great_Cosmic_Enterprise;
     name = "The Great Cosmic Enterprise";
     classkey = "TheGreatCosmicEnterprise";
     this->rank = rank;
@@ -22,7 +22,7 @@ TheGreatCosmicEnterprise::TheGreatCosmicEnterprise(int rank)
 
 void TheGreatCosmicEnterprise::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -54,7 +54,7 @@ void TheGreatCosmicEnterprise::onEquip(BattleContext& ctx, CharacterID character
 
 void TheGreatCosmicEnterprise::onInspectEnemy(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     allDmgBuff.stack = enemy->weakCount;
     allDmgBuff.value = allDmgBuff.stack * mTable.getAllDmgBoostTables();
     character->applyBuffEffect(allDmgBuff);
@@ -62,6 +62,6 @@ void TheGreatCosmicEnterprise::onInspectEnemy(BattleContext& ctx, Enemy* enemy, 
 
 void TheGreatCosmicEnterprise::onInspectEnemyEnd(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     character->removeBuffEffect(allDmgBuff);
 }   

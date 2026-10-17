@@ -1,5 +1,5 @@
 #include "../../../../DamageCalc.h"
-#include "../../../../../../common/tables/trajectoryTables/nihility/SilverWolfTables/SilverWolfTables.h"
+#include "../../../../../../common/parameters/characterParameters/nihility/SilverWolfTables/SilverWolfTables.h"
 
 class SilverWolfDamageCalc : public DamageCalc {
 public:

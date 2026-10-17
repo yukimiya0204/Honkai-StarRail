@@ -1,5 +1,5 @@
 #include "../../../../DamageCalc.h"
-#include "../../../../../../common/tables/trajectoryTables/hunt/SeeleTables/SeeleTables.h"
+#include "../../../../../../common/parameters/characterParameters/hunt/SeeleTables/SeeleTables.h"
 
 class SeeleDamageCalc : public DamageCalc {
 public:

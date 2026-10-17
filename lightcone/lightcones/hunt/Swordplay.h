@@ -1,8 +1,9 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-
-#include "../../../common/tables/lightConeStatusTables/hunt/swordplayTables/SwordplayTables.h"
+#include "..\..\Lightcone.h"
+
+lightcone
+#include "../../../commonlightconers/lightconeParameters/hunt/swordplayTables/SwordplayTables.h"
 class Swordplay : public LightCone {
 public:
     Swordplay(int rank);

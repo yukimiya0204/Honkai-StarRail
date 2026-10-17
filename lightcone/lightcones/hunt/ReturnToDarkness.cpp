@@ -5,7 +5,7 @@
 
 ReturnToDarkness::ReturnToDarkness(int rank)
 {
-    id = LIGHTCONE_ID_Return_To_Darkness;
+    id = lightcone_ID_Return_To_Darkness;
     name = "Return to Darkness";
     classkey = "ReturnToDarkness";
     this->rank = rank;
@@ -19,7 +19,7 @@ ReturnToDarkness::ReturnToDarkness(int rank)
 
 void ReturnToDarkness::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -37,7 +37,7 @@ void ReturnToDarkness::onEquip(BattleContext& ctx, CharacterID characterId)
 
 void ReturnToDarkness::onWarmerCriticalHit(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     if(wasActivated) return;
 
     float roll = RandomGen::getRandomFloat();
@@ -50,6 +50,6 @@ void ReturnToDarkness::onWarmerCriticalHit(BattleContext& ctx, Enemy* enemy, Cha
 
 void ReturnToDarkness::onAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     wasActivated = false;
 }

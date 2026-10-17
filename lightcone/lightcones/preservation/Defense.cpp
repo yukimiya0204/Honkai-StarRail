@@ -5,7 +5,7 @@
 
 Defense::Defense(int rank)
 {
-    id = LIGHTCONE_ID_Defense;
+    id = lightcone_ID_Defense;
     name = "Defense";
     classkey = "Defense";
     this->rank = rank;
@@ -17,7 +17,7 @@ Defense::Defense(int rank)
 
 void Defense::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff;
     buff.sourceId = character->id;
     buff.uniqueId = -1; 
@@ -39,7 +39,7 @@ void Defense::onEquip(BattleContext& ctx, CharacterID characterId)
 
 void Defense::onUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     float heal = character->status.MaxHp * mTable.getHpHealRateTables();
     character->heal(static_cast<int>(heal));
     //ロブに追加

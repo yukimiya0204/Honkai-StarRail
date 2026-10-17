@@ -4,7 +4,7 @@
 
 PlanetaryRendezvous::PlanetaryRendezvous(int rank)
 {
-    id = LIGHTCONE_ID_Planetary_Rendezvous;
+    id = lightcone_ID_Planetary_Rendezvous;
     name = "Planetary Rendezvous";
     classkey = "PlanetaryRendezvous";
     this->rank = rank;
@@ -16,7 +16,7 @@ PlanetaryRendezvous::PlanetaryRendezvous(int rank)
 
 void PlanetaryRendezvous::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;

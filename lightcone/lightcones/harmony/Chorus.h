@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/harmony/chorusTables/ChorusTables.h"
-class Chorus : public LightCone {
+#include "../../../common/parameters/lightconeParameters/harmony/chorusTables/ChorusTables.h"
+class Chorus : public lightcone {
 public:
     Chorus(int rank);
 

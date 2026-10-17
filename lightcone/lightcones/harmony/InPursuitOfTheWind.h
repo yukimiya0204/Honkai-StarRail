@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/harmony/inPursuitOfTheWindTables/InPursuitOfTheWindTables.h"
-class InPursuitOfTheWind : public LightCone {
+#include "../../../common/parameters/lightconeParameters/harmony/inPursuitOfTheWindTables/InPursuitOfTheWindTables.h"
+class InPursuitOfTheWind : public lightcone {
 public:
     InPursuitOfTheWind(int rank);
     void onBattleStart(BattleContext& ctx, CharacterID characterId) override;

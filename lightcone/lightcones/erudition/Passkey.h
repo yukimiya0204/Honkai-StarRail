@@ -1,8 +1,9 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-
-#include "../../../common/tables/lightConeStatusTables/erudition/passkeyTables/PasskeyTables.h"
+#include "..\..\Lightcone.h"
+
+lightcone
+#include "../../../commlightconeters/lightconeParameters/erudition/passkeyTables/PasskeyTables.h"
 class Passkey : public LightCone {
 public:
     Passkey(int rank);

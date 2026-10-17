@@ -5,7 +5,7 @@
 Amber::Amber(int rank)
     : lowHpBoostActive(false)
 {
-    id = LIGHTCONE_ID_Amber;
+    id = lightcone_ID_Amber;
     name = "琥珀";
     classkey = "Amber";
     this->rank = rank;
@@ -17,7 +17,7 @@ Amber::Amber(int rank)
 
 void Amber::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff;
     buff.sourceId = character->id;
     buff.uniqueId = -1; 
@@ -39,7 +39,7 @@ void Amber::onEquip(BattleContext& ctx, CharacterID characterId)
 
 void Amber::updateLowHpBoost(BattleContext& ctx)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     auto it = std::find_if(character->buffs.begin(), character->buffs.end(), [character](const BuffEntry& buff) {
         return buff.sourceId == character->id && buff.buffId == BUFFID_AMBER_LOW_HP_DEF_UP;
     });
@@ -83,6 +83,6 @@ void Amber::updateLowHpBoost(BattleContext& ctx)
 
 void Amber::onTurnStart(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     updateLowHpBoost(ctx);
 }

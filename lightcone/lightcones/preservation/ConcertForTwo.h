@@ -1,9 +1,9 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-#include "../../../common/tables/lightConeStatusTables/preservation/concertForTwoTables/ConcertForTwoTables.h"
+#include "..\..\Lightcone.h"
+#include "../../../common/parameters/lightconeParameters/preservation/concertForTwoTables/ConcertForTwoTables.h"
 
-class ConcertForTwo : public LightCone {
+class ConcertForTwo : public lightcone {
 public:
     ConcertForTwo(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

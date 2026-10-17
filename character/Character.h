@@ -4,7 +4,7 @@
 #include <vector>
 
 
-#include "..\lightcone\LightCone.h"
+#include "..\lightcone\Lightcone.h"
 #include "..\common\Math.h"
 
 class BattleContext;
@@ -23,7 +23,7 @@ public:
     Math        math;
     
 
-    LightCone* lightCone;
+    lightcone* lightcone;
     std::vector<BuffEntry> buffs;
     std::vector<Enemy*> targetEnemies;
     //コンストラクタ・デストラクタ
@@ -96,7 +96,7 @@ public:
     void printStatus();
     void printfBuffs();
     //光円錐装備 
-    void equipLightCone(LightCone* lc, BattleContext& ctx);
+    void equiplightcone(lightcone* lc, BattleContext& ctx);
     //敵の靭性をfirsttoughnessフラグをリセット
     void resetEnemyFirstToughness(BattleContext& ctx);
     //各キャラの動きをすべてのキャラクターに適応できるようにまとめた

@@ -4,7 +4,7 @@
 
 LandausChoice::LandausChoice(int rank)
 {
-    id = LIGHTCONE_ID_Landau_s_Choice;
+    id = lightcone_ID_Landau_s_Choice;
     name = "Landau's Choice";
     classkey = "LandausChoice";
     this->rank = rank;
@@ -17,7 +17,7 @@ LandausChoice::LandausChoice(int rank)
 
 void LandausChoice::onEquip(BattleContext& ctx, CharacterID characterId) 
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry migrationBuff = {};
     migrationBuff.sourceId = character->id;
     migrationBuff.uniqueId = -1;

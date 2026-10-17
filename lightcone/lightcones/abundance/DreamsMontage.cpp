@@ -5,7 +5,7 @@
 
 DreamsMontage::DreamsMontage(int rank)
 {
-    id = LIGHTCONE_ID_Dreams_Montage;
+    id = lightcone_ID_Dreams_Montage;
     name = "Dream's Montage";
     classkey = "DreamsMontage";
     this->rank = rank;
@@ -23,7 +23,7 @@ DreamsMontage::DreamsMontage(int rank)
 
 void DreamsMontage::onEquip(BattleContext& ctx, CharacterID characterId) 
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff;
     buff.sourceId = character->id;
     buff.uniqueId = -1; 
@@ -44,12 +44,12 @@ void DreamsMontage::onEquip(BattleContext& ctx, CharacterID characterId)
 }
 
 void DreamsMontage::onMyTurnStart(BattleContext& ctx, CharacterID characterId) {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     mTable.getAbleCountState() = mTable.getAbleCount();
 }
 
 void DreamsMontage::onWarmerInspectEnemyEnd(BattleContext& ctx, Enemy* enemy, CharacterID characterId) {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     if(mTable.getAbleCountState() <= 0 && enemy->isToughnessBreak()) return;
 
     character->gainEP(mTable.getEPTables());

@@ -5,7 +5,7 @@
 
 Swordplay::Swordplay(int rank)
 {
-    id = LIGHTCONE_ID_Swordplay;
+    id = lightcone_ID_Swordplay;
     name = "Swordplay";
     classkey = "Swordplay";
     this->rank = rank;
@@ -17,7 +17,7 @@ Swordplay::Swordplay(int rank)
 
 void Swordplay::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -35,7 +35,7 @@ void Swordplay::onEquip(BattleContext& ctx, CharacterID characterId)
 
 void Swordplay::onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>& enemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     if(!isActivated)
     {
         isActivated = true;

@@ -1,5 +1,5 @@
 #include "../../../../DamageCalc.h"
-#include "../../../../../../common/tables/trajectoryTables/preservation/GepardTables/GepardTables.h"
+#include "../../../../../../common/parameters/characterParameters/preservation/GepardTables/GepardTables.h"
 
 class GepardDamageCalc : public DamageCalc {
 public:

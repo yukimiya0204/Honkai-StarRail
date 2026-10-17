@@ -42,9 +42,9 @@ Seele::Seele()
     SkillHitCount      = 4;
     UltHitCount         = 1;
 
-    AdditionalAbility1_isOn = true;//昇格2 true or false
-    AdditionalAbility2_isOn = true;//昇格4 true or false
-    AdditionalAbility3_isOn = true;//昇格6 true or false
+    status.AdditionalAbility1_isOn = true;//昇格2 true or false
+    status.AdditionalAbility2_isOn = true;//昇格4 true or false
+    status.AdditionalAbility3_isOn = true;//昇格6 true or false
 }
 
 
@@ -124,7 +124,7 @@ void Seele::additionalTurn()
 //昇格２  ========完成=========
 void Seele::WhenKillEnemyBuff()
 {
-    if (!AdditionalAbility1_isOn) return;
+    if (!status.AdditionalAbility1_isOn) return;
     BuffEntry buff;
         buff.sourceId   = this->id;
         buff.uniqueId   = -1; // 固有IDは-1に設定
@@ -223,8 +223,8 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
     
     //光円錐の処理
-    lightCone->onFirstBasicLightCone(ctx, targetEnemies, select, id);
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
+    lightcone->onFirstBasiclightcone(ctx, targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
     onFirstBasicCharacter(targetEnemies, ctx, select);
     if(canFollowUp && !isAdditionalTurn) 
@@ -255,7 +255,7 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
 
-            lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
+            lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         }
         //靭性削り
         reductionToughness(target, 10.0f, ELEMENT_QUANTUM, ctx);
@@ -268,8 +268,8 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
 
     //光円錐の処理
-    lightCone->onLastBasicLightCone(ctx, targetEnemies, select, id);
-    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
+    lightcone->onLastBasiclightcone(ctx, targetEnemies, select, id);
+    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
     onLastBasicCharacter(targetEnemies, ctx, select);
     
@@ -316,8 +316,8 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
     
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstSkillLightCone(ctx, targetEnemies, select, id);
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
+    lightcone->onFirstSkilllightcone(ctx, targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
     onFirstSkillCharacter(targetEnemies, ctx, select);
     if(canFollowUp && !isAdditionalTurn) 
@@ -348,7 +348,7 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
             dmg_total += dmg;   
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
-            lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
+            lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         }
 
         //靭性削り
@@ -362,8 +362,8 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
     
     //光円錐の処理
-    lightCone->onLastSkillLightCone(ctx, targetEnemies, select, id);
-    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
+    lightcone->onLastSkilllightcone(ctx, targetEnemies, select, id);
+    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
     //キャラの処理  
     onLastSkillCharacter(targetEnemies, ctx, select);
     //この先固定の処理
@@ -494,8 +494,8 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstSkillLightCone(ctx, targetEnemies, select, id);
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
+    lightcone->onFirstSkilllightcone(ctx, targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
     onFirstSkillCharacter(targetEnemies, ctx, select);
     if(!canFollowUp) {printf("[useSkillByAttackZero] return"); return;}
@@ -523,7 +523,7 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
             
             //ログに記録
             BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
-            lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
+            lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         }
 
         //靭性削り
@@ -537,8 +537,8 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理    
 
     //光円錐の処理
-    lightCone->onLastSkillLightCone(ctx, targetEnemies, select, id);
-    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
+    lightcone->onLastSkilllightcone(ctx, targetEnemies, select, id);
+    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
     onLastSkillCharacter(targetEnemies, ctx, select);   
     //この先固定の処理
@@ -579,8 +579,8 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstSkillLightCone(ctx, targetEnemies, select, id);
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
+    lightcone->onFirstSkilllightcone(ctx, targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
     onFirstSkillCharacter(targetEnemies, ctx, select);
     if(!canFollowUp) {printf("[useSkillByAttackMin] return"); return;}
@@ -610,7 +610,7 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
 
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
-            lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
+            lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
 
         }
         //靭性削り
@@ -624,8 +624,8 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
 
     //光円錐の処理
-    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
-    lightCone->onLastSkillLightCone(ctx, targetEnemies, select, id);
+    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
+    lightcone->onLastSkilllightcone(ctx, targetEnemies, select, id);
     //キャラの処理
     onLastSkillCharacter(targetEnemies, ctx, select);
     checkTargetableForEnemies(targetEnemies, ctx);
@@ -664,8 +664,8 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
     targetEnemies.push_back(&target);
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstUltimateLightCone(ctx, targetEnemies, select, id);
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
+    lightcone->onFirstUltimatelightcone(ctx, targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
     onFirstUltimateCharacter(targetEnemies, ctx, select);
     //-----確定で増幅状態になる------
@@ -700,7 +700,7 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
 
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "ult_total" );
-        lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
+        lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
 
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "ult_total", ctx);
@@ -708,8 +708,8 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理    
 
     //光円錐の処理
-    lightCone->onLastUltimateLightCone(ctx, targetEnemies, select, id);
-    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
+    lightcone->onLastUltimatelightcone(ctx, targetEnemies, select, id);
+    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
     onLastUltimateCharacter(targetEnemies, ctx, select);
     //この先固定の処理

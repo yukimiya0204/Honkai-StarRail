@@ -4,7 +4,7 @@
 
 DreamvilleAdventure::DreamvilleAdventure(int rank)
 {
-    id = LIGHTCONE_ID_Dreamville_Adventure;
+    id = lightcone_ID_Dreamville_Adventure;
     name = "Dreamville Adventure";
     classkey = "DreamvilleAdventure";
     this->rank = rank;
@@ -18,7 +18,7 @@ void DreamvilleAdventure::grantMatchingAbilityBoost(BattleContext& ctx, BuffId b
 {
     std::vector<Character*>& party = ctx.getParty();
 
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;

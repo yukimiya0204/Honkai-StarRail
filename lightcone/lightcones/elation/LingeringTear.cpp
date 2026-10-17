@@ -13,6 +13,6 @@ LingeringTear::LingeringTear(int rank)
 
 void LingeringTear::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     character->status.CritDmg += mTable.getCritDmgTables();
 }

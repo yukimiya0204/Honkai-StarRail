@@ -2,7 +2,7 @@
 
 TheFlowerRemembers::TheFlowerRemembers(int rank)
 {
-    id = LIGHTCONE_ID_The_Flower_Remembers;
+    id = lightcone_ID_The_Flower_Remembers;
     name = "The Flower Remembers";
     classkey = "TheFlowerRemembers";
     this->rank = rank;

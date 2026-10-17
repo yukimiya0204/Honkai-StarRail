@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/elation/aLittleGetawayTables/ALittleGetawayTables.h"
-class ALittleGetaway : public LightCone {
+#include "../../../common/parameters/lightconeParameters/elation/aLittleGetawayTables/ALittleGetawayTables.h"
+class ALittleGetaway : public lightcone {
 public:
     ALittleGetaway(int rank);
 private:

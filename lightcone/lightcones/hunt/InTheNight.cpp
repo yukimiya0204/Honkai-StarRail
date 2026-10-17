@@ -7,7 +7,7 @@
 
 
 InTheNight::InTheNight(int rank) {
-    id = LIGHTCONE_ID_In_The_Night;
+    id = lightcone_ID_In_The_Night;
     name       = "夜の帳の中で";
     classkey   = "InTheNight";
     this->rank = rank;
@@ -25,12 +25,12 @@ InTheNight::InTheNight(int rank) {
 
 
 void InTheNight::onEquip(BattleContext& ctx, CharacterID characterId){
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     character->status.CritRate += mTable.getCritRateBoostTables();
 }
 
 void InTheNight::onBasicAttack(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId){
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     printf("[%s]バフ前通常与ダメージ %.2f\n", character->status.name.c_str(),character->status.Basic_DMG_Boost);
 
     if(mTable.getCurrentStacks() > 0){
@@ -57,7 +57,7 @@ void InTheNight::onBasicAttack(BattleContext& ctx, std::vector<Enemy*>&, int sel
 }
 
 void InTheNight::onSkill(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId) {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
      printf("[%s]バフ前スキル与ダメージ %.2f", character->status.name.c_str(),character->status.Skill_DMG_Boost);
     if(mTable.getCurrentStacks() > 0){
         character->status.Basic_DMG_Boost -= mTable.getBasicAttackBoost() * mTable.getCurrentStacks();
@@ -83,7 +83,7 @@ void InTheNight::onSkill(BattleContext& ctx, std::vector<Enemy*>&, int select, C
 
 
 void InTheNight::onUltimate(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId) {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     printf("[%s]バフ前会心ダメージ %.2f", character->status.name.c_str(),character->status.CritDmg);
     if(character->status.Spd >= 100){
        int NewStacks = (character->status.Spd - 100) / 10;
@@ -102,7 +102,7 @@ void InTheNight::onUltimate(BattleContext& ctx, std::vector<Enemy*>&, int select
 }
 
 void InTheNight::onUltimateEnd(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId){
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     if(mTable.getCurrentStacks() > 0){
         character->status.CritDmg -= mTable.getUltCritDmgBoost() * mTable.getCurrentStacks();
         mTable.getCurrentStacks() = 0;  

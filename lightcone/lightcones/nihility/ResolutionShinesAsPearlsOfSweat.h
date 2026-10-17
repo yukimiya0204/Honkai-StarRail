@@ -1,9 +1,9 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 #include "../../../battle/damage/DamageCalc.h"
-#include "../../../common/tables/lightConeStatusTables/nihility/resolutionShinesAsPearlsOfSweatTables/ResolutionShinesAsPearlsOfSweatTables.h"
-class ResolutionShinesAsPearlsOfSweat : public LightCone {
+#include "../../../common/parameters/lightconeParameters/nihility/resolutionShinesAsPearlsOfSweatTables/ResolutionShinesAsPearlsOfSweatTables.h"
+class ResolutionShinesAsPearlsOfSweat : public lightcone {
 public:
     ResolutionShinesAsPearlsOfSweat(int rank);
     void onWarmerInspectEnemy(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;

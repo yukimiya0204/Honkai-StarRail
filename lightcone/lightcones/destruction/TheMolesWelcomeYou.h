@@ -1,8 +1,9 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-
-#include "../../../common/tables/lightConeStatusTables/destruction/theMolesWelcomeYouTables/TheMolesWelcomeYouTables.h"
+#include "..\..\Lightcone.h"
+
+lightcone
+#include "../../../common/parametelightconeoneParameters/destruction/theMolesWelcomeYouTables/TheMolesWelcomeYouTables.h"
 class TheMolesWelcomeYou : public LightCone {
 public:
     TheMolesWelcomeYou(int rank);

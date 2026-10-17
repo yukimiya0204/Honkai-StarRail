@@ -18,7 +18,7 @@ RaceToTheHorizon::RaceToTheHorizon(int rank)
 
 void RaceToTheHorizon::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -36,7 +36,7 @@ void RaceToTheHorizon::onEquip(BattleContext& ctx, CharacterID characterId)
 
 void RaceToTheHorizon::onFollowUpAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     if(character->isBuffActive(BUFFID_RACE_TO_THE_HORIZON_CRIT_DMG_UP))
     {
         BuffEntry& buff = character->getBuff(BUFFID_RACE_TO_THE_HORIZON_CRIT_DMG_UP);

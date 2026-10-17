@@ -4,7 +4,7 @@
 
 DartingArrow::DartingArrow(int rank)
 {
-    id = LIGHTCONE_ID_Darting_Arrow;
+    id = lightcone_ID_Darting_Arrow;
     name = "Darting Arrow";
     classkey = "DartingArrow";
     this->rank = rank;
@@ -16,7 +16,7 @@ DartingArrow::DartingArrow(int rank)
 
 void DartingArrow::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff;
     buff.sourceId = character->id;
     buff.uniqueId = -1;

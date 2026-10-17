@@ -1,9 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-#include "../../../common/tables/lightConeStatusTables/nihility/holidayThermaeEscapadeTables/HolidayThermaeEscapadeTables.h"
+#include "..\..\Lightcone.h"
+lightcone
+#include "../../../common/parameters/lightconeParameters/nihility/holidayThermaeEscapadeTables/HolidayThermaeEscapadeTables.h"
 #include "..\..\..\battle\damage\DamageCalc.h"
-
+lightcone
 class HolidayThermaeEscapade : public LightCone {
 public:
     HolidayThermaeEscapade(int rank);

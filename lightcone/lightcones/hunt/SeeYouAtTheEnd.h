@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/hunt/seeYouAtTheEndTables/SeeYouAtTheEndTables.h"
-class SeeYouAtTheEnd : public LightCone {
+#include "../../../common/parameters/lightconeParameters/hunt/seeYouAtTheEndTables/SeeYouAtTheEndTables.h"
+class SeeYouAtTheEnd : public lightcone {
 public:
     SeeYouAtTheEnd(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

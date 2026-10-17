@@ -7,7 +7,7 @@
 
 WeWillMeetAgain::WeWillMeetAgain(int rank)
 {
-    id = LIGHTCONE_ID_We_Will_Meet_Again;
+    id = lightcone_ID_We_Will_Meet_Again;
     name = "We Will Meet Again";
     classkey = "WeWillMeetAgain";
     this->rank = rank;
@@ -19,7 +19,7 @@ WeWillMeetAgain::WeWillMeetAgain(int rank)
 
 void WeWillMeetAgain::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
   
     BuffEntry buff = {};
     buff.sourceId = character->id;
@@ -80,12 +80,12 @@ void WeWillMeetAgain::applyAdditionalDmg(Character* character, BattleContext& ct
 
 void WeWillMeetAgain::onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*>& enemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     applyAdditionalDmg(character, ctx, enemies);
 }
 
 void WeWillMeetAgain::onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>& enemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     applyAdditionalDmg(character, ctx, enemies);
 }

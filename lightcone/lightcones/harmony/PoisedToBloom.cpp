@@ -4,7 +4,7 @@
 
 PoisedToBloom::PoisedToBloom(int rank)
 {
-    id = LIGHTCONE_ID_Poised_To_Bloom;
+    id = lightcone_ID_Poised_To_Bloom;
     name = "Poised to Bloom";
     classkey = "PoisedToBloom";
     this->rank = rank;
@@ -19,7 +19,7 @@ PoisedToBloom::PoisedToBloom(int rank)
 
 void PoisedToBloom::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -37,13 +37,13 @@ void PoisedToBloom::onEquip(BattleContext& ctx, CharacterID characterId)
 
 void PoisedToBloom::onBattleStart(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Character*> samePathMembers;
     int samePathCount = 0;
 
     for (Character* member : party) {
-        if(member->lightCone->id == id) return;
+        if(member->lightcone->id == id) return;
         if (member->path == character->path) 
         {
             samePathCount++;

@@ -30,9 +30,9 @@ Tingyun::Tingyun()
 
     BasicAttackHitCount = 2;
 
-    AdditionalAbility1_isOn = true;//昇格2 true or false
-    AdditionalAbility2_isOn = true;//昇格4 true or false
-    AdditionalAbility3_isOn = true;//昇格6 true or false
+    status.AdditionalAbility1_isOn = true;//昇格2 true or false
+    status.AdditionalAbility2_isOn = true;//昇格4 true or false
+    status.AdditionalAbility3_isOn = true;//昇格6 true or false
 
     wasBasicAttack = false;
     isSkillActive = false;
@@ -129,7 +129,7 @@ float Tingyun::onGiftAdditionalDmg(Enemy& target, BattleContext& ctx, float curr
                 "CtoE",
                 "additional_total"
             );
-            lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
+            lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
             return dmg_total;
         }
     }
@@ -217,8 +217,8 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstBasicLightCone(ctx, targetEnemies, select, id);
-    lightCone->onFirstInspectEnemyLightCone(ctx, &target, id);
+    lightcone->onFirstBasiclightcone(ctx, targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
     onFirstBasicCharacter(targetEnemies, ctx, select);
     //EPの追加
@@ -255,7 +255,7 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
                 "CtoE",
                 "basic"
             );
-            lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
+            lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         }
         //靭性削り
         reductionToughness(target, 10.0f, ELEMENT_LIGHTNING, ctx);
@@ -274,8 +274,8 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
 
     //光円錐の処理
-    lightCone->onLastBasicLightCone(ctx, targetEnemies, select, id);
-    lightCone->onLastInspectEnemyLightCone(ctx, &target, id);
+    lightcone->onLastBasiclightcone(ctx, targetEnemies, select, id);
+    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
     onLastBasicCharacter(targetEnemies, ctx, select);
     wasBasicAttack = true;
@@ -302,7 +302,7 @@ void Tingyun::useSkillToCharacter(Character& target, BattleContext& ctx, int sel
     targetCharacters.push_back(&target);
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstSkillBuffLightCone(ctx, targetCharacters, select, id);
+    lightcone->onFirstSkillBufflightcone(ctx, targetCharacters, select, id);
     //キャラの処理
     onFirstSkillBuffCharacter(targetCharacters, ctx, select);
 
@@ -325,7 +325,7 @@ void Tingyun::useSkillToCharacter(Character& target, BattleContext& ctx, int sel
     
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastSkillBuffLightCone(ctx, targetCharacters, select, id);
+    lightcone->onLastSkillBufflightcone(ctx, targetCharacters, select, id);
     //キャラの処理
     onLastSkillBuffCharacter(targetCharacters, ctx, select);
 }
@@ -341,7 +341,7 @@ void Tingyun::useUltimateToCharacter(Character& target, BattleContext& ctx, int 
     targetCharacters.push_back(&target);
     //遺物の処理
     //光円錐の処理
-    lightCone->onFirstUltimateBuffLightCone(ctx, targetCharacters, select, id);
+    lightcone->onFirstUltimateBufflightcone(ctx, targetCharacters, select, id);
     //キャラの処理
     onFirstUltimateBuffCharacter(targetCharacters, ctx, select);
 
@@ -355,7 +355,7 @@ void Tingyun::useUltimateToCharacter(Character& target, BattleContext& ctx, int 
 
     //遺物の処理
     //光円錐の処理
-    lightCone->onLastUltimateBuffLightCone(ctx, targetCharacters, select, id);
+    lightcone->onLastUltimateBufflightcone(ctx, targetCharacters, select, id);
     //キャラの処理
     onLastUltimateBuffCharacter(targetCharacters, ctx, select);
 }
@@ -602,11 +602,10 @@ float Tingyun::onSkillAdditional(Enemy& target, BattleContext& ctx, float curren
             "CtoE",
             "additional_total"
         );
-        lightCone->onCriticalHitLightCone(ctx, &target, isCrit, id);
+        lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         return dmg_total + currentDmg;
     }
 }
-
 
 
 

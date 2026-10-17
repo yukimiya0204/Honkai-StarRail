@@ -4,7 +4,7 @@
 
 ATrailOfBygoneBlood::ATrailOfBygoneBlood(int rank)
 {
-    id = LIGHTCONE_ID_A_Trail_Of_Bygone_Blood;
+    id = lightcone_ID_A_Trail_Of_Bygone_Blood;
     name = "A Trail of Bygone Blood";
     classkey = "ATrailOfBygoneBlood";
     this->rank = rank;
@@ -18,7 +18,7 @@ ATrailOfBygoneBlood::ATrailOfBygoneBlood(int rank)
 
 void ATrailOfBygoneBlood::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry critBuff = {};
     critBuff.sourceId = character->id;
     critBuff.uniqueId = -1;

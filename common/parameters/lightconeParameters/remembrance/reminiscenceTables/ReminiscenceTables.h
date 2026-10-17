@@ -1,0 +1,13 @@
+#pragma once
+
+#include "../../../LightconeTable.h"
+
+class ReminiscenceTables : public lightconeTable {
+public:
+    ReminiscenceTables();
+    ~ReminiscenceTables();
+
+    void Inititalize(int* level) override;
+
+private:
+};

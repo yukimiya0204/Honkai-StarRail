@@ -5,7 +5,7 @@
 
 class Character;
 class Enemy;
-class LightCone;
+class lightcone;
 
 class CharacterFactory{
 public:
@@ -16,8 +16,8 @@ public:
     static std::vector<Character*> createParty(
         const std::vector<std::string>& names
     );
-    //LightCone generator
-    static LightCone* createLightConeByKey(const std::string& key);
+    //lightcone generator
+    static lightcone* createlightconeByKey(const std::string& key);
     //Enemy generator 
     static Enemy* createEnemy(const std::string& name);
     //Enemy party generator
@@ -31,6 +31,6 @@ public:
 
 private:
     CharacterFactory() = delete;
-    static LightCone* createLightCone(
-        const LightCone& data);
+    static lightcone* createlightcone(
+        const lightcone& data);
 };

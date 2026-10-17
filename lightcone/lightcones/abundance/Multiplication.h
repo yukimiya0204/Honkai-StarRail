@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/abundance/multiplicationTables/MultiplicationTables.h"
-class Multiplication : public LightCone {
+#include "../../../common/parameters/lightconeParameters/abundance/multiplicationTables/MultiplicationTables.h"
+class Multiplication : public lightcone {
 public:
     Multiplication(int rank);
     void onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;

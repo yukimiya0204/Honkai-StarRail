@@ -1,8 +1,9 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-
-#include "../../../common/tables/lightConeStatusTables/abundance/perfectTimingTables/PerfectTimingTables.h"
+#include "..\..\Lightcone.h"
+
+lightcone
+#include "../../../common/parlightconeightconeParameters/abundance/perfectTimingTables/PerfectTimingTables.h"
 class PerfectTiming : public LightCone {
 public:
     PerfectTiming(int rank);

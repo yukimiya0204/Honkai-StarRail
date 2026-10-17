@@ -4,7 +4,7 @@
 
 Cornucopia::Cornucopia(int rank)
 {
-    id = LIGHTCONE_ID_Cornucopia;
+    id = lightcone_ID_Cornucopia;
     name = "Cornucopia";
     classkey = "Cornucopia";
     this->rank = rank;
@@ -16,43 +16,43 @@ Cornucopia::Cornucopia(int rank)
 
 void Cornucopia::applyHealingBoostBuff(BattleContext& ctx)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     character->status.HealingBoost += mTable.getHealingBoostTables();
 }
 
 void Cornucopia::removeHealingBoostBuff(BattleContext& ctx)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     character->status.HealingBoost -= mTable.getHealingBoostTables();
 }
 void Cornucopia::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     applyHealingBoostBuff(ctx);
 }
 
 void Cornucopia::onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     removeHealingBoostBuff(ctx);
 }
 
 void Cornucopia::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     applyHealingBoostBuff(ctx);
 }
 
 void Cornucopia::onWarmerUltimateEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     removeHealingBoostBuff(ctx);
 }
 
 /*
 void Cornucopia::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff;
     buff.sourceId = character->id;
     buff.uniqueId = -1; 

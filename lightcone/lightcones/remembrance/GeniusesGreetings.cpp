@@ -2,7 +2,7 @@
 
 GeniusesGreetings::GeniusesGreetings(int rank)
 {
-    id = LIGHTCONE_ID_Geniuses_Greetings;
+    id = lightcone_ID_Geniuses_Greetings;
     name = "Geniuses' Greetings";
     classkey = "GeniusesGreetings";
     this->rank = rank;

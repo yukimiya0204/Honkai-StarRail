@@ -1,9 +1,9 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-#include "../../../common/tables/lightConeStatusTables/nihility/weWillMeetAgainTables/WeWillMeetAgainTables.h"
+#include "..\..\Lightcone.h"
+#include "../../../common/parameters/lightconeParameters/nihility/weWillMeetAgainTables/WeWillMeetAgainTables.h"
 
-class WeWillMeetAgain : public LightCone {
+class WeWillMeetAgain : public lightcone {
 public:
     WeWillMeetAgain(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

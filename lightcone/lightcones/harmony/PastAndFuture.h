@@ -1,8 +1,9 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-
-#include "../../../common/tables/lightConeStatusTables/harmony/pastAndFutureTables/PastAndFutureTables.h"
+#include "..\..\Lightcone.h"
+
+lightcone
+#include "../../../common/parlightconeightconeParameters/harmony/pastAndFutureTables/PastAndFutureTables.h"
 class PastAndFuture : public LightCone {
 public:
     PastAndFuture(int rank);

@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/preservation/destinysThreadsForewovenTables/DestinysThreadsForewovenTables.h"
-class DestinysThreadsForewoven : public LightCone {
+#include "../../../common/parameters/lightconeParameters/preservation/destinysThreadsForewovenTables/DestinysThreadsForewovenTables.h"
+class DestinysThreadsForewoven : public lightcone {
 public:
     DestinysThreadsForewoven(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

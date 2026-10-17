@@ -4,7 +4,7 @@
 
 CarveTheMoonWeaveTheClouds::CarveTheMoonWeaveTheClouds(int rank)
 {
-    id = LIGHTCONE_ID_Carve_The_Moon_Weave_The_Clouds;
+    id = lightcone_ID_Carve_The_Moon_Weave_The_Clouds;
     name = "Carve the Moon, Weave the Clouds";
     classkey = "CarveTheMoonWeaveTheClouds";
     this->rank = rank;
@@ -20,7 +20,7 @@ CarveTheMoonWeaveTheClouds::CarveTheMoonWeaveTheClouds(int rank)
 
 void CarveTheMoonWeaveTheClouds::onMyTurnStart(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     int effect = RandomGen::getRandomInt(Effect::EFFECT_ATK_UP, Effect::EFFECT_ENERGY_REGEN_UP);
     while (effect == mTable.getPreviousEffect()) effect = RandomGen::getRandomInt(Effect::EFFECT_ATK_UP, Effect::EFFECT_ENERGY_REGEN_UP);
     mTable.getPreviousEffect() = effect;
@@ -60,7 +60,7 @@ void CarveTheMoonWeaveTheClouds::onMyTurnStart(BattleContext& ctx, CharacterID c
 
 void CarveTheMoonWeaveTheClouds::onWarmerDeath(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     if(mTable.getPreviousEffect() == EFFECT_ATK_UP) 
     {
         character->removeBuffByBuffId(BUFFID_CARVE_THE_MOON_ATK_UP);

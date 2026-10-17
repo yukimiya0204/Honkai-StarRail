@@ -86,6 +86,10 @@ Status Status_init(){
     s.ClaraUltDmgReduceTrajectory = 10;
     s.ClaraUltSvargTrajectory = 10;
 
+    s.AdditionalAbility1_isOn = false;
+    s.AdditionalAbility2_isOn = false;
+    s.AdditionalAbility3_isOn = false;
+
     s.CurrentEP = 0.0f;
     s.AbleEP = 0.0f;
     s.MaxEP = 0.0f;
@@ -169,6 +173,10 @@ Status Status_zero(void){
 //レベルの加算は行わない。キャラのステータスは必ず左に置く。
 Status Status_add(Status a, Status b){
     Status result;
+    result.AdditionalAbility1_isOn = a.AdditionalAbility1_isOn;
+    result.AdditionalAbility2_isOn = a.AdditionalAbility2_isOn;
+    result.AdditionalAbility3_isOn = a.AdditionalAbility3_isOn;
+
     result.MaxHp = a.MaxHp + b.MaxHp;
     result.CurrentHp = a.CurrentHp + b.CurrentHp;
     result.Atk = a.Atk + b.Atk;

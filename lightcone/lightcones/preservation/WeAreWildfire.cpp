@@ -4,7 +4,7 @@
 
 WeAreWildfire::WeAreWildfire(int rank)
 {
-    id = LIGHTCONE_ID_We_Are_Wildfire;
+    id = lightcone_ID_We_Are_Wildfire;
     name = "We Are Wildfire";
     classkey = "WeAreWildfire";
     this->rank = rank;
@@ -19,7 +19,7 @@ WeAreWildfire::WeAreWildfire(int rank)
 
 void WeAreWildfire::onBattleStart(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     for(Character* ally : ctx.getParty()) {
         BuffEntry burnDebuff = {};
         burnDebuff.sourceId = character->id;

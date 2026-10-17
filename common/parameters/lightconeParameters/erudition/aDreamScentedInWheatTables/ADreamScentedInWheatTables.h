@@ -1,0 +1,17 @@
+#pragma once
+
+#include "../../../LightconeTable.h"
+
+class ADreamScentedInWheatTables : public lightconeTable {
+public:
+    ADreamScentedInWheatTables();
+    ~ADreamScentedInWheatTables();
+
+    void Inititalize(int* level) override;
+    float getCritRateBoostTables() const { return ADreamScentedInWheat_CritRateBoostTable.Get(); }
+    float getUltAndFollowUpBoostTables() const { return ADreamScentedInWheat_UltAndFollowUpBoostTable.Get(); }
+
+private:
+    TrajectoryTable ADreamScentedInWheat_CritRateBoostTable;
+    TrajectoryTable ADreamScentedInWheat_UltAndFollowUpBoostTable;
+};

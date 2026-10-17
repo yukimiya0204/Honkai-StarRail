@@ -4,7 +4,7 @@
 
 ForTomorrowsJourney::ForTomorrowsJourney(int rank)
 {
-    id = LIGHTCONE_ID_For_Tomorrows_Journey;
+    id = lightcone_ID_For_Tomorrows_Journey;
     name = "For Tomorrow's Journey";
     classkey = "ForTomorrowsJourney";
     this->rank = rank;
@@ -18,7 +18,7 @@ ForTomorrowsJourney::ForTomorrowsJourney(int rank)
 
 void ForTomorrowsJourney::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -36,7 +36,7 @@ void ForTomorrowsJourney::onEquip(BattleContext& ctx, CharacterID characterId)
 
 void ForTomorrowsJourney::onWarmerUltimateEnd(BattleContext& ctx , std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;

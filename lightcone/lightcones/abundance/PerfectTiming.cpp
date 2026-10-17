@@ -3,7 +3,7 @@
 #include "..\..\..\character\Character.h"
 PerfectTiming::PerfectTiming(int rank)
 {
-    id = LIGHTCONE_ID_Perfect_Timing;
+    id = lightcone_ID_Perfect_Timing;
     name = "Perfect Timing";
     classkey = "PerfectTiming";
     this->rank = rank;
@@ -19,7 +19,7 @@ PerfectTiming::PerfectTiming(int rank)
 
 float PerfectTiming::calcHealingBoost(BattleContext& ctx) const 
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     float healingBoost = character->status.EffectRes * mTable.getHealingBoostTables();
     if(healingBoost > mTable.getLimitTables()) healingBoost = mTable.getLimitTables();
     return healingBoost;
@@ -27,7 +27,7 @@ float PerfectTiming::calcHealingBoost(BattleContext& ctx) const
 
 void PerfectTiming::onEquip(BattleContext& ctx, CharacterID characterId) 
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry effectResBuff;
     effectResBuff.sourceId = character->id;
     effectResBuff.uniqueId = -1; 

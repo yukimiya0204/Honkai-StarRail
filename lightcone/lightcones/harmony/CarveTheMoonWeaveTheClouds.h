@@ -1,8 +1,9 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-
-#include "../../../common/tables/lightConeStatusTables/harmony/carveTheMoonWeaveTheCloudsTables/CarveTheMoonWeaveTheCloudsTables.h"
+#include "..\..\Lightcone.h"
+
+lightcone
+#include "../../../common/parameters/lightlightconeeters/harmony/carveTheMoonWeaveTheCloudsTables/CarveTheMoonWeaveTheCloudsTables.h"
 class CarveTheMoonWeaveTheClouds : public LightCone {
 public:
     CarveTheMoonWeaveTheClouds(int rank);

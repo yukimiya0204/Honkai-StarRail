@@ -4,7 +4,7 @@
 
 TheSeriousnessOfBreakfast::TheSeriousnessOfBreakfast(int rank)
 {
-    id = LIGHTCONE_ID_The_Seriousness_Of_Breakfast;
+    id = lightcone_ID_The_Seriousness_Of_Breakfast;
     name = "The Seriousness of Breakfast";
     classkey = "TheSeriousnessOfBreakfast";
     this->rank = rank;
@@ -18,7 +18,7 @@ TheSeriousnessOfBreakfast::TheSeriousnessOfBreakfast(int rank)
 
 void TheSeriousnessOfBreakfast::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -36,7 +36,7 @@ void TheSeriousnessOfBreakfast::onEquip(BattleContext& ctx, CharacterID characte
 
 void TheSeriousnessOfBreakfast::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     if (mTable.getStackCount() >= 3) return;
     mTable.getStackCount()++;
 

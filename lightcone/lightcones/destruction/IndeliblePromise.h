@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/destruction/indeliblePromiseTables/IndeliblePromiseTables.h"
-class IndeliblePromise : public LightCone {
+#include "../../../common/parameters/lightconeParameters/destruction/indeliblePromiseTables/IndeliblePromiseTables.h"
+class IndeliblePromise : public lightcone {
 public:
     IndeliblePromise(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

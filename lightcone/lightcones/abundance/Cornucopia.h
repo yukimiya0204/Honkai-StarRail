@@ -1,8 +1,9 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-
-#include "../../../common/tables/lightConeStatusTables/abundance/cornucopiaTables/CornucopiaTables.h"
+#include "..\..\Lightcone.h"
+
+lightcone
+#include "../../../common/lightcones/lightconeParameters/abundance/cornucopiaTables/CornucopiaTables.h"
 class Cornucopia : public LightCone {
 public:
     Cornucopia(int rank);

@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/erudition/dataBankTables/DataBankTables.h"
-class DataBank : public LightCone {
+#include "../../../common/parameters/lightconeParameters/erudition/dataBankTables/DataBankTables.h"
+class DataBank : public lightcone {
 public:
     DataBank(int rank);
 

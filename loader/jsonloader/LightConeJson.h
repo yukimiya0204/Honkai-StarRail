@@ -5,11 +5,11 @@
 #include <unordered_map>   // ← 追加
 
 #include "..\JsonLoader.h"
-#include "..\..\lightcone\LightCone.h"
+#include "..\..\lightcone\Lightcone.h"
 
-class LightConeJson : public JsonLoader{
+class lightconeJson : public JsonLoader{
 public:
     //光円錐を読み込む
-    static LightCone loadLightCone(const std::string& Character);
-    static LightCone loadLightConeByKey(const std::string& key);
+    static lightcone loadlightcone(const std::string& Character);
+    static lightcone loadlightconeByKey(const std::string& key);
 };

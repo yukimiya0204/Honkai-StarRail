@@ -1,7 +1,7 @@
 #pragma once
 
 #include "..\..\..\Enemy.h"
-#include "..\..\..\..\common\tables\enemyStatusTables\Normal\automatonSpider\AutomatonSpiderTables.h"
+#include "..\..\..\..\common\parameters\enemyParameters\Normal\automatonSpider\AutomatonSpiderTables.h"
 #include "..\..\..\..\battle\damage\damageCalcs\enemiesCalc\Normal\AutomatonSpider\AutomatonSpiderDamageCalc.h"
 
 enum{

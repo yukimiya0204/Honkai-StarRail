@@ -1,8 +1,9 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-
-#include "../../../common/tables/lightConeStatusTables/destruction/somethingIrreplaceableTables/SomethingIrreplaceableTables.h"
+#include "..\..\Lightcone.h"
+
+lightcone
+#include "../../../common/parameters/llightconearameters/destruction/somethingIrreplaceableTables/SomethingIrreplaceableTables.h"
 class SomethingIrreplaceable : public LightCone {
 public:
     SomethingIrreplaceable(int rank);

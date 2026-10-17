@@ -155,9 +155,9 @@ float DamageCalc::BaseDmg_Additive_calc(Character* character, BattleContext& ctx
     //ナターシャ	星魂6「医者仁心」	自己	最大HP40%
     //開拓者-存護	星魂1「大地芯髄の鳴動」	自己	防御力×倍率
     //これがウチだよ！	光円錐効果「新たな章」	自己	防御力60~120%
-    if(character->lightCone->id == LIGHTCONE_ID_This_Is_Me && character->isSamePath && type == "Ult")
+    if(character->lightcone->id == lightcone_ID_This_Is_Me && character->isSamePath && type == "Ult")
     {
-        ThisIsMe* thisIsMe = dynamic_cast<ThisIsMe*>(character->lightCone);
+        ThisIsMe* thisIsMe = dynamic_cast<ThisIsMe*>(character->lightcone);
         additive += thisIsMe->getAdditiveValue(ctx, enemy->enemy_id);
     }
     return additive;

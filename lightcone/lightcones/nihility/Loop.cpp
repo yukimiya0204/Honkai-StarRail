@@ -6,7 +6,7 @@
 Loop::Loop(int rank)
     : InspectBoosted(false)
 {
-    id = LIGHTCONE_ID_Loop;
+    id = lightcone_ID_Loop;
     name = "Loop";
     classkey = "Loop";
     this->rank = rank;
@@ -21,7 +21,7 @@ Loop::Loop(int rank)
 
 void Loop::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff;
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -43,7 +43,7 @@ void Loop::onEquip(BattleContext& ctx, CharacterID characterId)
 
 void Loop::onInspectEnemy(BattleContext& ctx, Enemy* target, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     if(target == nullptr) return;
     if(target->isDebuffActive(DEBUFF_SPD_DOWN))
     {
@@ -55,7 +55,7 @@ void Loop::onInspectEnemy(BattleContext& ctx, Enemy* target, CharacterID charact
 
 void Loop::onInspectEnemyEnd(BattleContext& ctx, Enemy* target, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     if(target == nullptr) return;
     if(InspectBoosted)
     {

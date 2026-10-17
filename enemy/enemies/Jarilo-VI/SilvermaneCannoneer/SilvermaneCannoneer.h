@@ -1,7 +1,7 @@
 #pragma once
 
 #include "..\..\..\Enemy.h"
-#include "..\..\..\..\common\tables\enemyStatusTables\Normal\silvermaneCannoneer\SilvermaneCannoneerTables.h"
+#include "..\..\..\..\common\parameters\enemyParameters\Normal\silvermaneCannoneer\SilvermaneCannoneerTables.h"
 #include "..\..\..\..\battle\damage\damageCalcs\enemiesCalc\Normal\SilvermaneCannoneer\SilvermaneCannoneerDamageCalc.h"
 
 enum{

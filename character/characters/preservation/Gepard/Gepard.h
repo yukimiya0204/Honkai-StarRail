@@ -109,9 +109,4 @@ private:
     int BasicAttackHitCount;
     int SkillHitCount;
 
-    bool AdditionalAbility1_isOn;
-    bool AdditionalAbility2_isOn;
-    bool AdditionalAbility3_isOn;
-
-
 };

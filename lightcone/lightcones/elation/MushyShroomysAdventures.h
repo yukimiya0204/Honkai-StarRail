@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/elation/mushyShroomysAdventuresTables/MushyShroomysAdventuresTables.h"
-class MushyShroomysAdventures : public LightCone {
+#include "../../../common/parameters/lightconeParameters/elation/mushyShroomysAdventuresTables/MushyShroomysAdventuresTables.h"
+class MushyShroomysAdventures : public lightcone {
 public:
     MushyShroomysAdventures(int rank);
 private:

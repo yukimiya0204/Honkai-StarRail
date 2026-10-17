@@ -4,7 +4,7 @@
 
 Chorus::Chorus(int rank)
 {
-    id = LIGHTCONE_ID_Chorus;
+    id = lightcone_ID_Chorus;
     name = "合唱";
     classkey = "Chorus";
     this->rank = rank;
@@ -16,7 +16,7 @@ Chorus::Chorus(int rank)
 
 void Chorus::onBattleStart(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
         BuffEntry buff;
         buff.sourceId = character->id;
         buff.uniqueId = -1;

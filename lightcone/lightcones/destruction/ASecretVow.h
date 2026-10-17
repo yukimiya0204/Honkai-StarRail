@@ -1,8 +1,9 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-
-#include "../../../common/tables/lightConeStatusTables/destruction/aSecretVowTables/ASecretVowTables.h"
+#include "..\..\Lightcone.h"
+
+lightcone
+#include "../../../common/lightcones/lightconeParameters/destruction/aSecretVowTables/ASecretVowTables.h"
 class ASecretVow : public LightCone {
 public:
     ASecretVow(int rank);

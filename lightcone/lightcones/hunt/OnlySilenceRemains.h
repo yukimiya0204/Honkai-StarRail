@@ -1,8 +1,9 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-
-#include "../../../common/tables/lightConeStatusTables/hunt/onlySilenceRemainsTables/OnlySilenceRemainsTables.h"
+#include "..\..\Lightcone.h"
+
+lightcone
+#include "../../../common/parametelightconeoneParameters/hunt/onlySilenceRemainsTables/OnlySilenceRemainsTables.h"
 class OnlySilenceRemains : public LightCone {
 public:
     OnlySilenceRemains(int rank);

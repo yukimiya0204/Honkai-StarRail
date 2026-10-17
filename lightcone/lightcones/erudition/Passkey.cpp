@@ -4,7 +4,7 @@
 
 Passkey::Passkey(int rank)
 {
-    id = LIGHTCONE_ID_Passkey;
+    id = lightcone_ID_Passkey;
     name = "Passkey";
     classkey = "Passkey";
     this->rank = rank;
@@ -16,7 +16,7 @@ Passkey::Passkey(int rank)
 
 void Passkey::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff;
     buff.sourceId = character->id;
     buff.uniqueId = -1; 
@@ -38,13 +38,13 @@ void Passkey::onEquip(BattleContext& ctx, CharacterID characterId)
 
 void Passkey::onWarmerSkillEnd(BattleContext& ctx , std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     if(wasActivated) character->gainEP(mTable.getEPTables());
 }
 
 void Passkey::onMyTurnStart(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     wasActivated = false;
 }
 

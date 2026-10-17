@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/erudition/makeTheWorldClamorTables/MakeTheWorldClamorTables.h"
-class MakeTheWorldClamor : public LightCone {
+#include "../../../common/parameters/lightconeParameters/erudition/makeTheWorldClamorTables/MakeTheWorldClamorTables.h"
+class MakeTheWorldClamor : public lightcone {
 public:
     MakeTheWorldClamor(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

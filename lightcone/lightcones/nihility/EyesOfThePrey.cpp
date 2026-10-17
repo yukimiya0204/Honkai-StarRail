@@ -5,7 +5,7 @@
 
 EyesOfThePrey::EyesOfThePrey(int rank)
 {
-    id = LIGHTCONE_ID_Eyes_Of_The_Prey;
+    id = lightcone_ID_Eyes_Of_The_Prey;
     name = "Eyes of the Prey";
     classkey = "EyesOfThePrey";
     this->rank = rank;
@@ -19,7 +19,7 @@ EyesOfThePrey::EyesOfThePrey(int rank)
 
 void EyesOfThePrey::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry effectHitBuff = {};
     effectHitBuff.sourceId = character->id;
     effectHitBuff.uniqueId = -1;

@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/abundance/quidProQuoTables/QuidProQuoTables.h"
-class QuidProQuo : public LightCone {
+#include "../../../common/parameters/lightconeParameters/abundance/quidProQuoTables/QuidProQuoTables.h"
+class QuidProQuo : public lightcone {
 public:
     QuidProQuo(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

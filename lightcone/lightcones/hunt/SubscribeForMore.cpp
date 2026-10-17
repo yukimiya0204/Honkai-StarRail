@@ -4,7 +4,7 @@
 
 SubscribeForMore::SubscribeForMore(int rank)
 {
-    id = LIGHTCONE_ID_Subscribe_For_More;
+    id = lightcone_ID_Subscribe_For_More;
     name = "Subscribe for More!";
     classkey = "SubscribeForMore";
     this->rank = rank;
@@ -16,7 +16,7 @@ SubscribeForMore::SubscribeForMore(int rank)
 
 void SubscribeForMore::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry basicBuff = {};
     basicBuff.sourceId = character->id;
     basicBuff.uniqueId = -1;
@@ -39,7 +39,7 @@ void SubscribeForMore::onEquip(BattleContext& ctx, CharacterID characterId)
 
 void SubscribeForMore::onTurnStart(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     if(character->canUseUltimate() && !isActivated)
     {
         BuffEntry basicBuff = {};

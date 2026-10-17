@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/remembrance/shadowburnTables/ShadowburnTables.h"
-class Shadowburn : public LightCone {
+#include "../../../common/parameters/lightconeParameters/remembrance/shadowburnTables/ShadowburnTables.h"
+class Shadowburn : public lightcone {
 public:
     Shadowburn(int rank);
 private:

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../../../../DamageCalc.h"
-#include "../../../../../../common/tables/enemyStatusTables/Normal/furiaeArcher/FuriaeArcherTables.h"
+#include "../../../../../../common/parameters/enemyParameters/Normal/furiaeArcher/FuriaeArcherTables.h"
 
 class FuriaeArcherDamageCalc : public DamageCalc {
 public:

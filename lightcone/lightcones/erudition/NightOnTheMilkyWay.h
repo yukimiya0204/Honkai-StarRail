@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/erudition/nightOnTheMilkyWayTables/NightOnTheMilkyWayTables.h"
-class NightOnTheMilkyWay : public LightCone {
+#include "../../../common/parameters/lightconeParameters/erudition/nightOnTheMilkyWayTables/NightOnTheMilkyWayTables.h"
+class NightOnTheMilkyWay : public lightcone {
 public:
     NightOnTheMilkyWay(int rank);
    

@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/abundance/sharedFeelingTables/SharedFeelingTables.h"
-class SharedFeeling : public LightCone {
+#include "../../../common/parameters/lightconeParameters/abundance/sharedFeelingTables/SharedFeelingTables.h"
+class SharedFeeling : public lightcone {
 public:
     SharedFeeling(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

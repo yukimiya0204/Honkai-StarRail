@@ -4,7 +4,7 @@
 
 TodayIsAnotherPeacefulDay::TodayIsAnotherPeacefulDay(int rank)
 {
-    id = LIGHTCONE_ID_Today_Is_Another_Peaceful_Day;
+    id = lightcone_ID_Today_Is_Another_Peaceful_Day;
     name = "Today Is Another Peaceful Day";
     classkey = "TodayIsAnotherPeacefulDay";
     this->rank = rank;
@@ -16,7 +16,7 @@ TodayIsAnotherPeacefulDay::TodayIsAnotherPeacefulDay(int rank)
 
 void TodayIsAnotherPeacefulDay::onBattleStart(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;

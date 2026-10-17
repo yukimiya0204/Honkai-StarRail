@@ -5,7 +5,7 @@
 
 Adversarial::Adversarial(int rank)
 {
-    id = LIGHTCONE_ID_Adversarial;
+    id = lightcone_ID_Adversarial;
     name = "Adversarial";
     classkey = "Adversarial";
     this->rank = rank;
@@ -17,7 +17,7 @@ Adversarial::Adversarial(int rank)
 
 void Adversarial::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     character->removeBuffByBuffId(BUFFID_ADVERSARIAL_SPD_UP);
 
     BuffEntry buff;

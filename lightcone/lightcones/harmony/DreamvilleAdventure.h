@@ -1,8 +1,9 @@
 #pragma once
 
-#include "..\..\LightCone.h"
-
-#include "../../../common/tables/lightConeStatusTables/harmony/dreamvilleAdventureTables/DreamvilleAdventureTables.h"
+#include "..\..\Lightcone.h"
+
+lightcone
+#include "../../../common/parameterlightconeneParameters/harmony/dreamvilleAdventureTables/DreamvilleAdventureTables.h"
 class DreamvilleAdventure : public LightCone {
 public:
     DreamvilleAdventure(int rank);

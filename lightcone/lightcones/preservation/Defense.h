@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/preservation/defenseTables/DefenseTables.h"
-class Defense : public LightCone {
+#include "../../../common/parameters/lightconeParameters/preservation/defenseTables/DefenseTables.h"
+class Defense : public lightcone {
 public:
     Defense(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

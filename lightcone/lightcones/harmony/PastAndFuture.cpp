@@ -5,7 +5,7 @@
 
 PastAndFuture::PastAndFuture(int rank)
 {
-    id = LIGHTCONE_ID_Past_And_Future;
+    id = lightcone_ID_Past_And_Future;
     name = "Past and Future";
     classkey = "PastAndFuture";
     this->rank = rank;
@@ -17,7 +17,7 @@ PastAndFuture::PastAndFuture(int rank)
 
 Character* PastAndFuture::getNextAlly(BattleContext& ctx) const
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     ActionPoints& actionPoints = ctx.getActionPoints();
     actionPoints.ActionValue_calc();
 
@@ -34,7 +34,7 @@ Character* PastAndFuture::getNextAlly(BattleContext& ctx) const
 
 void PastAndFuture::onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     Character* nextAlly = getNextAlly(ctx);
     if (nextAlly == nullptr) return;
 

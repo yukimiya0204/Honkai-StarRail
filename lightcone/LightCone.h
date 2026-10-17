@@ -12,10 +12,10 @@ class Character;
 class Enemy;
 class BattleContext;
 
-class LightCone{
+class lightcone{
 public:
-    LightCone();
-    virtual ~LightCone();
+    lightcone();
+    virtual ~lightcone();
 
     Unit_ID         id;
     std::string     name;
@@ -37,36 +37,36 @@ public:
     virtual void onMyTurnEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, CharacterID characterId) {};
 
     //１番最初のキャラクターの処理　主に敵全体を引数に持つ
-    void onFirstBasicLightCone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId);
-    void onFirstSkillLightCone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId);
-    void onFirstSkillBuffLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId);
-    void onFirstSkillShieldLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId);
-    void onFirstSkillHealLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId);
-    void onFirstUltimateLightCone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId);
-    void onFirstUltimateBuffLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId);
-    void onFirstUltimateShieldLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId);
-    void onFirstUltimateHealLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId);
-    void onFirstFollowUpAttackLightCone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId);
+    void onFirstBasiclightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId);
+    void onFirstSkilllightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId);
+    void onFirstSkillBufflightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId);
+    void onFirstSkillShieldlightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId);
+    void onFirstSkillHeallightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId);
+    void onFirstUltimatelightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId);
+    void onFirstUltimateBufflightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId);
+    void onFirstUltimateShieldlightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId);
+    void onFirstUltimateHeallightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId);
+    void onFirstFollowUpAttacklightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId);
     //１番最後のキャラクターの処理　主に敵全体を引数に持ち、確認する
-    void onLastBasicLightCone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId);
-    void onLastSkillLightCone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId);
-    void onLastSkillBuffLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId);
-    void onLastSkillShieldLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId);
-    void onLastSkillHealLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId);
-    void onLastUltimateLightCone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId);
-    void onLastUltimateBuffLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId);
-    void onLastUltimateShieldLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId);
-    void onLastUltimateHealLightCone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId);
-    void onLastFollowUpAttackLightCone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId);
+    void onLastBasiclightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId);
+    void onLastSkilllightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId);
+    void onLastSkillBufflightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId);
+    void onLastSkillShieldlightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId);
+    void onLastSkillHeallightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId);
+    void onLastUltimatelightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId);
+    void onLastUltimateBufflightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId);
+    void onLastUltimateShieldlightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId);
+    void onLastUltimateHeallightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId);
+    void onLastFollowUpAttacklightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId);
     //critが発生したとき(１回)
-    void onCriticalHitLightCone(BattleContext& ctx, Enemy* enemy, bool isCrit, CharacterID characterId);
+    void onCriticalHitlightcone(BattleContext& ctx, Enemy* enemy, bool isCrit, CharacterID characterId);
     //onInspectEnemyのみ
-    void onFirstInspectEnemyLightCone(BattleContext& ctx, Enemy* enemy, CharacterID characterId);
-    void onLastInspectEnemyLightCone(BattleContext& ctx, Enemy* enemy, CharacterID characterId);
+    void onFirstInspectEnemylightcone(BattleContext& ctx, Enemy* enemy, CharacterID characterId);
+    void onLastInspectEnemylightcone(BattleContext& ctx, Enemy* enemy, CharacterID characterId);
     //敵から攻撃を受けたときに
-    void onHitLightCone(BattleContext& ctx, Enemy* enemy, CharacterID characterId);
+    void onHitlightcone(BattleContext& ctx, Enemy* enemy, CharacterID characterId);
     //死亡したとき
-    void onDeathLightCone(BattleContext& ctx, Enemy* enemy, CharacterID characterId);
+    void onDeathlightcone(BattleContext& ctx, Enemy* enemy, CharacterID characterId);
 
     //CからEへ持続ダメージを与えるとき
     virtual void onDoT(BattleContext& ctx, Enemy* enemy, CharacterID characterId) {};

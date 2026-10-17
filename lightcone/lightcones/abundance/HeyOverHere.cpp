@@ -4,7 +4,7 @@
 
 HeyOverHere::HeyOverHere(int rank)
 {
-    id = LIGHTCONE_ID_Hey_Over_Here;
+    id = lightcone_ID_Hey_Over_Here;
     name = "Hey, Over Here";
     classkey = "HeyOverHere";
     this->rank = rank;
@@ -19,7 +19,7 @@ HeyOverHere::HeyOverHere(int rank)
 
 void HeyOverHere::onEquip(BattleContext& ctx, CharacterID characterId) 
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff;
     buff.sourceId = character->id;
     buff.uniqueId = -1; 
@@ -41,7 +41,7 @@ void HeyOverHere::onEquip(BattleContext& ctx, CharacterID characterId)
 
 void HeyOverHere::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff;
     buff.sourceId = character->id;
     buff.uniqueId = -1; 

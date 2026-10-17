@@ -1,5 +1,5 @@
 #include "../../../../DamageCalc.h"
-#include "../../../../../../common/tables/trajectoryTables/destruction/BladeTables/BladeTables.h"
+#include "../../../../../../common/parameters/characterParameters/destruction/BladeTables/BladeTables.h"
 
 class BladeDamageCalc : public DamageCalc {
 public:

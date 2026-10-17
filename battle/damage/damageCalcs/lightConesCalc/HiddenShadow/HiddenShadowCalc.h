@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../../../DamageCalc.h"
-#include "../../../../../common/tables/lightConeStatusTables/nihility/hiddenShadowTables/HiddenShadowTables.h"
+#include "../../../../../common/parameters/lightconeParameters/nihility/hiddenShadowTables/HiddenShadowTables.h"
 
 class HiddenShadowDamageCalc : public DamageCalc {
 public:

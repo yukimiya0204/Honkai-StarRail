@@ -84,6 +84,10 @@ typedef struct{
     int ClaraUltDmgReduceTrajectory;
     int ClaraUltSvargTrajectory;
 
+    bool AdditionalAbility1_isOn;
+    bool AdditionalAbility2_isOn;
+    bool AdditionalAbility3_isOn;
+
     float CurrentEP;
     float AbleEP;
     float MaxEP;

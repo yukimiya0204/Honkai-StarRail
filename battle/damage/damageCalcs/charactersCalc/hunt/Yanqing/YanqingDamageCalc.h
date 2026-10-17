@@ -1,5 +1,5 @@
 #include "../../../../DamageCalc.h"
-#include "../../../../../../common/tables/trajectoryTables/hunt/YanqingTables/YanqingTables.h"
+#include "../../../../../../common/parameters/characterParameters/hunt/YanqingTables/YanqingTables.h"
 
 class YanqingDamageCalc : public DamageCalc {
 public:

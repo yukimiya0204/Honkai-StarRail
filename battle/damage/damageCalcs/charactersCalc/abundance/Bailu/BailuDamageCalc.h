@@ -1,5 +1,5 @@
 #include "../../../../DamageCalc.h"
-#include "../../../../../../common/tables/trajectoryTables/abundance/BailuTables/BailuTables.h"
+#include "../../../../../../common/parameters/characterParameters/abundance/BailuTables/BailuTables.h"
 
 class BailuDamageCalc : public DamageCalc {
 public:

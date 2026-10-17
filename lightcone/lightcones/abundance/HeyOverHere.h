@@ -1,10 +1,10 @@
 #pragma once
 
-#include "..\..\LightCone.h"
+#include "..\..\Lightcone.h"
 
 
-#include "../../../common/tables/lightConeStatusTables/abundance/heyOverHereTables/HeyOverHereTables.h"
-class HeyOverHere : public LightCone {
+#include "../../../common/parameters/lightconeParameters/abundance/heyOverHereTables/HeyOverHereTables.h"
+class HeyOverHere : public lightcone {
 public:
     HeyOverHere(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

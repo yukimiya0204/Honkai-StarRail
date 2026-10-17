@@ -5,7 +5,7 @@
 
 BeforeTheTutorialMissionStarts::BeforeTheTutorialMissionStarts(int rank)
 {
-    id = LIGHTCONE_ID_Before_The_Tutorial_Mission_Starts;
+    id = lightcone_ID_Before_The_Tutorial_Mission_Starts;
     name = "Before the Tutorial Mission Starts";
     classkey = "BeforeTheTutorialMissionStarts";
     this->rank = rank;
@@ -19,7 +19,7 @@ BeforeTheTutorialMissionStarts::BeforeTheTutorialMissionStarts(int rank)
 
 void BeforeTheTutorialMissionStarts::onEquip(BattleContext& ctx, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -42,7 +42,7 @@ void BeforeTheTutorialMissionStarts::onEquip(BattleContext& ctx, CharacterID cha
 
 void BeforeTheTutorialMissionStarts::onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     for (Enemy* enemy : targetEnemies)
     {
         if(enemy->isDebuffActive(DEBUFF_DEF_DOWN))

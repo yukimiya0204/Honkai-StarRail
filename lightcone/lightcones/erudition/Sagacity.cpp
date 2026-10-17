@@ -4,7 +4,7 @@
 
 Sagacity::Sagacity(int rank)
 {
-    id = LIGHTCONE_ID_Sagacity;
+    id = lightcone_ID_Sagacity;
     name = "Sagacity";
     classkey = "Sagacity";
     this->rank = rank;
@@ -16,7 +16,7 @@ Sagacity::Sagacity(int rank)
 
 void Sagacity::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterByLightCone(*this);
+    Character* character = ctx.getCharacterBylightcone(*this);
     BuffEntry buff;
     buff.sourceId = character->id;
     buff.uniqueId = -1; 
