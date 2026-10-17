@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/nihility/beforeTheTutorialMissionStartsTables/BeforeTheTutorialMissionStartsTables.h"
-class BeforeTheTutorialMissionStarts : public lightcone {
+class BeforeTheTutorialMissionStarts : public Lightcone {
 public:
     BeforeTheTutorialMissionStarts(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

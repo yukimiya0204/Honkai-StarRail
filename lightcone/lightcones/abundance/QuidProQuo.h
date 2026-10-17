@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/abundance/quidProQuoTables/QuidProQuoTables.h"
-class QuidProQuo : public lightcone {
+class QuidProQuo : public Lightcone {
 public:
     QuidProQuo(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/harmony/mediationTables/MediationTables.h"
-class Mediation : public lightcone {
+class Mediation : public Lightcone {
 public:
     Mediation(int rank);
     void onBattleStart(BattleContext& ctx, CharacterID characterId) override;

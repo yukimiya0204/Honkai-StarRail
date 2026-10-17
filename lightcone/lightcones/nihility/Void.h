@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/nihility/voidTables/VoidTables.h"
-class Void : public lightcone {
+class Void : public Lightcone {
 public:
     Void(int rank);
     void onBattleStart(BattleContext& ctx, CharacterID characterId) override;

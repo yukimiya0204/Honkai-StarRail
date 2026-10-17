@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/erudition/afterTheCharmonyFallTables/AfterTheCharmonyFallTables.h"
-class AfterTheCharmonyFall : public lightcone {
+class AfterTheCharmonyFall : public Lightcone {
 public:
     AfterTheCharmonyFall(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/hunt/arrowsTables/ArrowsTables.h"
-class Arrows : public lightcone {
+class Arrows : public Lightcone {
 public:
     Arrows(int rank);
 

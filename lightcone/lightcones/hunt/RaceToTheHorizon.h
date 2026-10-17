@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/hunt/raceToTheHorizonTables/RaceToTheHorizonTables.h"
-class RaceToTheHorizon : public lightcone {
+class RaceToTheHorizon : public Lightcone {
 public:
     RaceToTheHorizon(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

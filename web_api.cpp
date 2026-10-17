@@ -74,7 +74,7 @@ void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCou
             party[i]->status.AdditionalAbility3_isOn = settings[6] != 0;
         }
         if(i < (int)lcKeys.size() && !lcKeys[i].empty()){
-            lightcone* lc = CharacterFactory::createlightconeByKey(lcKeys[i]);
+            Lightcone* lc = CharacterFactory::createlightconeByKey(lcKeys[i]);
             if(lc != nullptr) {
                 if(party[i]->path == lc->path)
                 { 

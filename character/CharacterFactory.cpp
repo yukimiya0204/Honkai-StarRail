@@ -200,10 +200,10 @@ Enemy* CharacterFactory::createEnemy(const std::string& name){
 
 
 
-lightcone* CharacterFactory::createlightcone(
-    const lightcone& data   
+Lightcone* CharacterFactory::createlightcone(
+    const Lightcone& data
 ){
-    lightcone* lc = nullptr;
+    Lightcone* lc = nullptr;
 
     if (data.classkey == "InTheNight") lc = new InTheNight(data.rank);
     else if(data.classkey == "Adversarial") lc = new Adversarial(data.rank);
@@ -308,8 +308,8 @@ lightcone* CharacterFactory::createlightcone(
     return lc;
 }
 
-lightcone* CharacterFactory::createlightconeByKey(const std::string& key) {
-    lightcone data = lightconeJson::loadlightconeByKey(key);
+Lightcone* CharacterFactory::createlightconeByKey(const std::string& key) {
+    Lightcone data = lightconeJson::loadlightconeByKey(key);
     if (data.name.empty() && data.classkey.empty()) return nullptr;
     return createlightcone(data);
 }

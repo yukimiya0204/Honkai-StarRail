@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/preservation/pioneeringTables/PioneeringTables.h"
-class Pioneering : public lightcone {
+class Pioneering : public Lightcone {
 public:
     Pioneering(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

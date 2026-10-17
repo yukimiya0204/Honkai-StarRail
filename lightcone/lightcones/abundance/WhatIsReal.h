@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/abundance/whatIsRealTables/WhatIsRealTables.h"
-class WhatIsReal : public lightcone {
+class WhatIsReal : public Lightcone {
 public:
     WhatIsReal(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

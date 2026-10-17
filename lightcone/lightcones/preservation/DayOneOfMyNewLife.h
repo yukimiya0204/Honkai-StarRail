@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/preservation/dayOneOfMyNewLifeTables/DayOneOfMyNewLifeTables.h"
-class DayOneOfMyNewLife : public lightcone {
+class DayOneOfMyNewLife : public Lightcone {
 public:
     DayOneOfMyNewLife(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

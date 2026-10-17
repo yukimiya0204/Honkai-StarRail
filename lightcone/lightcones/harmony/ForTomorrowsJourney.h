@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/harmony/forTomorrowsJourneyTables/ForTomorrowsJourneyTables.h"
-class ForTomorrowsJourney : public lightcone {
+class ForTomorrowsJourney : public Lightcone {
 public:
     ForTomorrowsJourney(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

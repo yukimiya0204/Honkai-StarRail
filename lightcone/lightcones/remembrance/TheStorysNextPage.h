@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/remembrance/theStorysNextPageTables/TheStorysNextPageTables.h"
-class TheStorysNextPage : public lightcone {
+class TheStorysNextPage : public Lightcone {
 public:
     TheStorysNextPage(int rank);
 private:

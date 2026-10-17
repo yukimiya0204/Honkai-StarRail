@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/remembrance/sweatNowCryLessTables/SweatNowCryLessTables.h"
-class SweatNowCryLess : public lightcone {
+class SweatNowCryLess : public Lightcone {
 public:
     SweatNowCryLess(int rank);
 private:

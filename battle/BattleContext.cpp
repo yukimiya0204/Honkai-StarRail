@@ -38,7 +38,7 @@ Character* BattleContext::getCharacterByName(std::string name, CharacterID chara
 }
 
 
-Character* BattleContext::getCharacterBylightcone(const lightcone& lightcone) const {
+Character* BattleContext::getCharacterBylightcone(const Lightcone& lightcone) const {
     for(auto* c : party) {
         if(c->lightcone == &lightcone) return c;
     }

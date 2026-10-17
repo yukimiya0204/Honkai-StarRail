@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/hunt/dartingArrowTables/DartingArrowTables.h"
-class DartingArrow : public lightcone {
+class DartingArrow : public Lightcone {
 public:
     DartingArrow(int rank);
 

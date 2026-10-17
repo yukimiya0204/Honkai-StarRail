@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/erudition/theSeriousnessOfBreakfastTables/TheSeriousnessOfBreakfastTables.h"
-class TheSeriousnessOfBreakfast : public lightcone {
+class TheSeriousnessOfBreakfast : public Lightcone {
 public:
     TheSeriousnessOfBreakfast(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

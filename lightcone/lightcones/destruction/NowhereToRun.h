@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/destruction/nowhereToRunTables/NowhereToRunTables.h"
-class NowhereToRun : public lightcone {
+class NowhereToRun : public Lightcone {
 public:
     NowhereToRun(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

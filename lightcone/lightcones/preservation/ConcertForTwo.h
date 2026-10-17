@@ -3,7 +3,7 @@
 #include "..\..\Lightcone.h"
 #include "../../../common/parameters/lightconeParameters/preservation/concertForTwoTables/ConcertForTwoTables.h"
 
-class ConcertForTwo : public lightcone {
+class ConcertForTwo : public Lightcone {
 public:
     ConcertForTwo(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

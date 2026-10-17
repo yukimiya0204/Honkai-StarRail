@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/destruction/underTheBlueSkyTables/UnderTheBlueSkyTables.h"
-class UnderTheBlueSky : public lightcone {
+class UnderTheBlueSky : public Lightcone {
 public:
     UnderTheBlueSky(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

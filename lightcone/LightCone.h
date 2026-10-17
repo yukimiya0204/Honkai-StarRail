@@ -12,10 +12,10 @@ class Character;
 class Enemy;
 class BattleContext;
 
-class lightcone{
+class Lightcone{
 public:
-    lightcone();
-    virtual ~lightcone();
+    Lightcone();
+    virtual ~Lightcone();
 
     Unit_ID         id;
     std::string     name;

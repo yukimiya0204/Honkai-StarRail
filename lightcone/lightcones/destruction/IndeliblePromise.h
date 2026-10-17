@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/destruction/indeliblePromiseTables/IndeliblePromiseTables.h"
-class IndeliblePromise : public lightcone {
+class IndeliblePromise : public Lightcone {
 public:
     IndeliblePromise(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

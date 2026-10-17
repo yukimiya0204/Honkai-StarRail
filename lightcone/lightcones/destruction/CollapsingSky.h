@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/destruction/collapsingSkyTables/CollapsingSkyTables.h"
-class CollapsingSky : public lightcone {
+class CollapsingSky : public Lightcone {
 public:
     CollapsingSky(int rank);
 

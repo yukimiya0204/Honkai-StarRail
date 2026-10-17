@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/harmony/theForeverVictualTables/TheForeverVictualTables.h"
-class TheForeverVictual : public lightcone {
+class TheForeverVictual : public Lightcone {
 public:
     TheForeverVictual(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

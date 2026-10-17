@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/remembrance/geniusesGreetingsTables/GeniusesGreetingsTables.h"
-class GeniusesGreetings : public lightcone {
+class GeniusesGreetings : public Lightcone {
 public:
     GeniusesGreetings(int rank);
 private:

@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/harmony/chorusTables/ChorusTables.h"
-class Chorus : public lightcone {
+class Chorus : public Lightcone {
 public:
     Chorus(int rank);
 

@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/preservation/landausChoiceTables/LandausChoiceTables.h"
-class LandausChoice : public lightcone {
+class LandausChoice : public Lightcone {
 public:
     LandausChoice(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

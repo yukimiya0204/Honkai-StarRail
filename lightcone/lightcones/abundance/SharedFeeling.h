@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/abundance/sharedFeelingTables/SharedFeelingTables.h"
-class SharedFeeling : public lightcone {
+class SharedFeeling : public Lightcone {
 public:
     SharedFeeling(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

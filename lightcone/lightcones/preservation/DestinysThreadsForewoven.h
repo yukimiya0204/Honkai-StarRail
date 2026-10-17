@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/preservation/destinysThreadsForewovenTables/DestinysThreadsForewovenTables.h"
-class DestinysThreadsForewoven : public lightcone {
+class DestinysThreadsForewoven : public Lightcone {
 public:
     DestinysThreadsForewoven(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

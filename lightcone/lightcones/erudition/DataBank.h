@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/erudition/dataBankTables/DataBankTables.h"
-class DataBank : public lightcone {
+class DataBank : public Lightcone {
 public:
     DataBank(int rank);
 

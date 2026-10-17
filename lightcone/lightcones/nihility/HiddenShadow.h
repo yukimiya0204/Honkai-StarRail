@@ -4,7 +4,7 @@
 #include "../../../common/parameters/lightconeParameters/nihility/hiddenShadowTables/HiddenShadowTables.h"
 #include "../../../battle/damage/damageCalcs/lightconesCalc/HiddenShadow/HiddenShadowCalc.h"
 
-class HiddenShadow : public lightcone {
+class HiddenShadow : public Lightcone {
 public:
     HiddenShadow(int rank);
     void onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;

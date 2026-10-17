@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/erudition/aDreamScentedInWheatTables/ADreamScentedInWheatTables.h"
-class ADreamScentedInWheat : public lightcone {
+class ADreamScentedInWheat : public Lightcone {
 public:
     ADreamScentedInWheat(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

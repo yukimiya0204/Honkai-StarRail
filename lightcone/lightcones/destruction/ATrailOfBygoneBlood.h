@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/destruction/aTrailOfBygoneBloodTables/ATrailOfBygoneBloodTables.h"
-class ATrailOfBygoneBlood : public lightcone {
+class ATrailOfBygoneBlood : public Lightcone {
 public:
     ATrailOfBygoneBlood(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

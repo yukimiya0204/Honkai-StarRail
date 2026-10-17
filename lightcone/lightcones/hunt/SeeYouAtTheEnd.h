@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/hunt/seeYouAtTheEndTables/SeeYouAtTheEndTables.h"
-class SeeYouAtTheEnd : public lightcone {
+class SeeYouAtTheEnd : public Lightcone {
 public:
     SeeYouAtTheEnd(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

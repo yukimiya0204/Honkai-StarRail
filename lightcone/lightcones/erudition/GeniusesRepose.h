@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/erudition/geniusesReposeTables/GeniusesReposeTables.h"
-class GeniusesRepose : public lightcone {
+class GeniusesRepose : public Lightcone {
 public:
     GeniusesRepose(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

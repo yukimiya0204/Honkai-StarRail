@@ -3,7 +3,7 @@
 #include "..\..\Lightcone.h"
 #include "../../../common/parameters/lightconeParameters/nihility/weWillMeetAgainTables/WeWillMeetAgainTables.h"
 
-class WeWillMeetAgain : public lightcone {
+class WeWillMeetAgain : public Lightcone {
 public:
     WeWillMeetAgain(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

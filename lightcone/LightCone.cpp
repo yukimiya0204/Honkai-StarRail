@@ -6,7 +6,7 @@
 
 
 
-lightcone::lightcone()
+Lightcone::Lightcone()
     :id(0)
     ,name("")
     ,classkey("")
@@ -17,10 +17,10 @@ lightcone::lightcone()
     baseStatus = Status_zero();
 }
 
-lightcone::~lightcone(){}
+Lightcone::~Lightcone(){}
 
 
-void lightcone::print() const{
+void Lightcone::print() const{
      printf("=== 光円錐: %s ===\n", name.c_str());
     printf("重畳数  : %d\n", rank);
     printf("レベル  : %d\n", level);
@@ -30,7 +30,7 @@ void lightcone::print() const{
 //-------------------------------
 //first basic attack 
 //-------------------------------
-void lightcone::onFirstBasiclightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
+void Lightcone::onFirstBasiclightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     std::vector<Character*>& party = ctx.getParty();
@@ -54,7 +54,7 @@ void lightcone::onFirstBasiclightcone(BattleContext& ctx, std::vector<Enemy*>& t
 //-------------------------------
 //first skill attack  
 //-------------------------------
-void lightcone::onFirstSkilllightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
+void Lightcone::onFirstSkilllightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     std::vector<Character*>& party = ctx.getParty();
@@ -79,7 +79,7 @@ void lightcone::onFirstSkilllightcone(BattleContext& ctx, std::vector<Enemy*>& t
 //-------------------------------
 //first skill buff
 //-------------------------------
-void lightcone::onFirstSkillBufflightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
+void Lightcone::onFirstSkillBufflightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     std::vector<Character*>& party = ctx.getParty();
@@ -99,7 +99,7 @@ void lightcone::onFirstSkillBufflightcone(BattleContext& ctx, std::vector<Charac
 //-------------------------------
 //first skill shield
 //-------------------------------
-void lightcone::onFirstSkillShieldlightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
+void Lightcone::onFirstSkillShieldlightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     std::vector<Character*>& party = ctx.getParty();
@@ -121,7 +121,7 @@ void lightcone::onFirstSkillShieldlightcone(BattleContext& ctx, std::vector<Char
 //-------------------------------
 //first skill heal
 //-------------------------------
-void lightcone::onFirstSkillHeallightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
+void Lightcone::onFirstSkillHeallightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     std::vector<Character*>& party = ctx.getParty();
@@ -143,7 +143,7 @@ void lightcone::onFirstSkillHeallightcone(BattleContext& ctx, std::vector<Charac
 //-------------------------------
 //first ultimate attack
 //-------------------------------
-void lightcone::onFirstUltimatelightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
+void Lightcone::onFirstUltimatelightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     std::vector<Character*>& party = ctx.getParty();
@@ -167,7 +167,7 @@ void lightcone::onFirstUltimatelightcone(BattleContext& ctx, std::vector<Enemy*>
 //-------------------------------
 //first ultimate buff
 //-------------------------------
-void lightcone::onFirstUltimateBufflightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
+void Lightcone::onFirstUltimateBufflightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     std::vector<Character*>& party = ctx.getParty();
@@ -187,7 +187,7 @@ void lightcone::onFirstUltimateBufflightcone(BattleContext& ctx, std::vector<Cha
 //-------------------------------
 //fisrt ultimate shield 
 //-------------------------------
-void lightcone::onFirstUltimateShieldlightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
+void Lightcone::onFirstUltimateShieldlightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     std::vector<Character*>& party = ctx.getParty();
@@ -209,7 +209,7 @@ void lightcone::onFirstUltimateShieldlightcone(BattleContext& ctx, std::vector<C
 //-------------------------------
 //first ultimate heal
 //-------------------------------
-void lightcone::onFirstUltimateHeallightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
+void Lightcone::onFirstUltimateHeallightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     std::vector<Character*>& party = ctx.getParty();
@@ -233,7 +233,7 @@ void lightcone::onFirstUltimateHeallightcone(BattleContext& ctx, std::vector<Cha
 //-------------------------------
 //first follow up attack
 //-------------------------------
-void lightcone::onFirstFollowUpAttacklightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
+void Lightcone::onFirstFollowUpAttacklightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     std::vector<Character*>& party = ctx.getParty();
@@ -257,7 +257,7 @@ void lightcone::onFirstFollowUpAttacklightcone(BattleContext& ctx, std::vector<E
 //-------------------------------
 //あとはai
 //-------------------------------
-void lightcone::onLastBasiclightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
+void Lightcone::onLastBasiclightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     std::vector<Character*>& party = ctx.getParty();
@@ -290,7 +290,7 @@ void lightcone::onLastBasiclightcone(BattleContext& ctx, std::vector<Enemy*>& ta
     }
 }
 
-void lightcone::onLastSkilllightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
+void Lightcone::onLastSkilllightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     std::vector<Character*>& party = ctx.getParty();
@@ -323,7 +323,7 @@ void lightcone::onLastSkilllightcone(BattleContext& ctx, std::vector<Enemy*>& ta
     }
 }
 
-void lightcone::onLastSkillBufflightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
+void Lightcone::onLastSkillBufflightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     std::vector<Character*>& party = ctx.getParty();
@@ -342,7 +342,7 @@ void lightcone::onLastSkillBufflightcone(BattleContext& ctx, std::vector<Charact
     }
 }
 
-void lightcone::onLastSkillShieldlightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
+void Lightcone::onLastSkillShieldlightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     std::vector<Character*>& party = ctx.getParty();
@@ -363,7 +363,7 @@ void lightcone::onLastSkillShieldlightcone(BattleContext& ctx, std::vector<Chara
     }
 }
 
-void lightcone::onLastSkillHeallightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)  
+void Lightcone::onLastSkillHeallightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     std::vector<Character*>& party = ctx.getParty();
@@ -385,7 +385,7 @@ void lightcone::onLastSkillHeallightcone(BattleContext& ctx, std::vector<Charact
 
 }
 
-void lightcone::onLastUltimatelightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
+void Lightcone::onLastUltimatelightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     std::vector<Character*>& party = ctx.getParty();
@@ -416,7 +416,7 @@ void lightcone::onLastUltimatelightcone(BattleContext& ctx, std::vector<Enemy*>&
     }
 }
 
-void lightcone::onLastUltimateBufflightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
+void Lightcone::onLastUltimateBufflightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     std::vector<Character*>& party = ctx.getParty();
@@ -434,7 +434,7 @@ void lightcone::onLastUltimateBufflightcone(BattleContext& ctx, std::vector<Char
     }
 }
 
-void lightcone::onLastUltimateShieldlightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
+void Lightcone::onLastUltimateShieldlightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     std::vector<Character*>& party = ctx.getParty();
@@ -454,7 +454,7 @@ void lightcone::onLastUltimateShieldlightcone(BattleContext& ctx, std::vector<Ch
     }
 }
 
-void lightcone::onLastUltimateHeallightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
+void Lightcone::onLastUltimateHeallightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     std::vector<Character*>& party = ctx.getParty();
@@ -475,7 +475,7 @@ void lightcone::onLastUltimateHeallightcone(BattleContext& ctx, std::vector<Char
 
 }
 
-void lightcone::onLastFollowUpAttacklightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
+void Lightcone::onLastFollowUpAttacklightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);  
     std::vector<Character*>& party = ctx.getParty();
@@ -507,7 +507,7 @@ void lightcone::onLastFollowUpAttacklightcone(BattleContext& ctx, std::vector<En
     }
 }
 
-void lightcone::onCriticalHitlightcone(BattleContext& ctx, Enemy* enemy, bool isCrit, CharacterID characterId)
+void Lightcone::onCriticalHitlightcone(BattleContext& ctx, Enemy* enemy, bool isCrit, CharacterID characterId)
 {
     if(!isCrit) return;
     Character* character = ctx.getCharacterBylightcone(*this);
@@ -525,7 +525,7 @@ void lightcone::onCriticalHitlightcone(BattleContext& ctx, Enemy* enemy, bool is
     }
 }
 
-void lightcone::onFirstInspectEnemylightcone(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
+void Lightcone::onFirstInspectEnemylightcone(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     if(character->isSamePath)
@@ -534,7 +534,7 @@ void lightcone::onFirstInspectEnemylightcone(BattleContext& ctx, Enemy* enemy, C
     }
 }
 
-void lightcone::onLastInspectEnemylightcone(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
+void Lightcone::onLastInspectEnemylightcone(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     if(character->isSamePath)
@@ -543,7 +543,7 @@ void lightcone::onLastInspectEnemylightcone(BattleContext& ctx, Enemy* enemy, Ch
     }
 }
 
-void lightcone::onHitlightcone(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
+void Lightcone::onHitlightcone(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     std::vector<Character*>& party = ctx.getParty();
@@ -561,7 +561,7 @@ void lightcone::onHitlightcone(BattleContext& ctx, Enemy* enemy, CharacterID cha
     }
 }
 
-void lightcone::onDeathlightcone(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
+void Lightcone::onDeathlightcone(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     std::vector<Character*>& party = ctx.getParty();
@@ -578,5 +578,4 @@ void lightcone::onDeathlightcone(BattleContext& ctx, Enemy* enemy, CharacterID c
         }
     }
 }
-
 

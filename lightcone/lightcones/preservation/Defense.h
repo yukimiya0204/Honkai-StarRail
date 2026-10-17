@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/preservation/defenseTables/DefenseTables.h"
-class Defense : public lightcone {
+class Defense : public Lightcone {
 public:
     Defense(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

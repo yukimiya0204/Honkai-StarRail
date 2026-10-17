@@ -2,10 +2,10 @@
 
 #include "LightconeJson.h"
 
-lightcone lightconeJson::loadlightcone(
+Lightcone lightconeJson::loadlightcone(
     const std::string& character
 ){
-    lightcone data;
+    Lightcone data;
     data.name        = "";
     data.classkey    = "";
     data.rank        = 1;
@@ -46,8 +46,8 @@ lightcone lightconeJson::loadlightcone(
     return data;
 }
 
-lightcone lightconeJson::loadlightconeByKey(const std::string& key) {
-    lightcone data;
+Lightcone lightconeJson::loadlightconeByKey(const std::string& key) {
+    Lightcone data;
     data.name        = "";
     data.classkey    = "";
     data.rank        = 1;

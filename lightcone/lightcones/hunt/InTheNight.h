@@ -5,7 +5,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/hunt/inTheNightTables/InTheNightTables.h"
-class InTheNight : public lightcone {
+class InTheNight : public Lightcone {
 public:
     InTheNight(int rank);
    

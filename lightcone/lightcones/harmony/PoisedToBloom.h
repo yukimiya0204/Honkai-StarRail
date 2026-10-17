@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/harmony/poisedToBloomTables/PoisedToBloomTables.h"
-class PoisedToBloom : public lightcone {
+class PoisedToBloom : public Lightcone {
 public:
     PoisedToBloom(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;    

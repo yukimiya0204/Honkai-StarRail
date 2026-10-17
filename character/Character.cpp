@@ -1108,7 +1108,7 @@ float Character::getBaseAggro(Path path) const {
 }
 
 
-void Character::equiplightcone(lightcone* lc, BattleContext& ctx){
+void Character::equiplightcone(Lightcone* lc, BattleContext& ctx){
     if(lightcone != nullptr){
         printf("[%s]%sを外す", status.name.c_str(), lightcone->name.c_str());
         lightcone = nullptr;

@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/abundance/dreamsMontageTables/DreamsMontageTables.h"
-class DreamsMontage : public lightcone {
+class DreamsMontage : public Lightcone {
 public:
     DreamsMontage(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

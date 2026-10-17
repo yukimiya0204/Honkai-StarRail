@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/erudition/makeTheWorldClamorTables/MakeTheWorldClamorTables.h"
-class MakeTheWorldClamor : public lightcone {
+class MakeTheWorldClamor : public Lightcone {
 public:
     MakeTheWorldClamor(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

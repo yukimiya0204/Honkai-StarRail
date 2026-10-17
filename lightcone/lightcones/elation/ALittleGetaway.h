@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/elation/aLittleGetawayTables/ALittleGetawayTables.h"
-class ALittleGetaway : public lightcone {
+class ALittleGetaway : public Lightcone {
 public:
     ALittleGetaway(int rank);
 private:

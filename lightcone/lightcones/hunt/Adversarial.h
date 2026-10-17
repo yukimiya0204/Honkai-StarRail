@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/hunt/adversarialTables/AdversarialTables.h"
-class Adversarial : public lightcone {
+class Adversarial : public Lightcone {
 public:
     Adversarial(int rank);
 

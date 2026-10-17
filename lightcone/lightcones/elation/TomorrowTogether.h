@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/elation/tomorrowTogetherTables/TomorrowTogetherTables.h"
-class TomorrowTogether : public lightcone {
+class TomorrowTogether : public Lightcone {
 public:
     TomorrowTogether(int rank);
 private:

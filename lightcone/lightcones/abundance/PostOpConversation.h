@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/abundance/postOpConversationTables/PostOpConversationTables.h"
-class PostOpConversation : public lightcone {
+class PostOpConversation : public Lightcone {
 public:
     PostOpConversation(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/abundance/heyOverHereTables/HeyOverHereTables.h"
-class HeyOverHere : public lightcone {
+class HeyOverHere : public Lightcone {
 public:
     HeyOverHere(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

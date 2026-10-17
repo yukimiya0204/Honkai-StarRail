@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/remembrance/reminiscenceTables/ReminiscenceTables.h"
-class Reminiscence : public lightcone {
+class Reminiscence : public Lightcone {
 public:
     Reminiscence(int rank);
 private:

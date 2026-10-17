@@ -4,7 +4,7 @@
 
 
 #include "../../../common/parameters/lightconeParameters/erudition/nightOnTheMilkyWayTables/NightOnTheMilkyWayTables.h"
-class NightOnTheMilkyWay : public lightcone {
+class NightOnTheMilkyWay : public Lightcone {
 public:
     NightOnTheMilkyWay(int rank);
    
