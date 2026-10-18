@@ -461,27 +461,27 @@
 - `ActionPoints.h` (3)
 
 ## `AutomatonBeetleDamageCalc.h` (2) 派生
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `AutomatonBeetleTables.h` (1)
 
 ## `AutomatonHoundDamageCalc.h` (2) 派生
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `AutomatonHoundTables.h` (1)
 
 ## `AutomatonSpiderDamageCalc.h` (2) 派生
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `AutomatonSpiderTables.h` (1)
 
 ## `BailuDamageCalc.h` (2) 派生
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `BailuTables.h` (1)
 
 ## `BladeDamageCalc.h` (2) 派生
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `BladeTables.h` (1)
 
 ## `BronyaDamageCalc.h` (2) 派生
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `BronyaTables.h` (1)
 
 ## `CharacterFactory.h` (2)
@@ -497,27 +497,27 @@
 - `Status.h` (2)
 
 ## `ClaraDamageCalc.h` (2) 派生
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `ClaraTables.h` (1)
 
 ## `DoTCalc.h` (2) 派生
 - `Status.h` (2)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 
 ## `FuriaeArcherDamageCalc.h` (2) 派生
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `FuriaeArcherTables.h` (1)
 
 ## `GepardDamageCalc.h` (2) 派生
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `GepardTables.h` (1)
 
 ## `HimekoDamageCalc.h` (2) 派生
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `HimekoTables.h` (1)
 
 ## `KafkaDamageCalc.h` (2) 派生
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `KafkaTables.h` (1)
 
 ## `LightconeJson.cpp` (2)
@@ -529,27 +529,27 @@
 - `RelicJson.h` (6)
 
 ## `SeeleDamageCalc.h` (2) 派生
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `SeeleTables.h` (1)
 
 ## `SilvermaneCannoneerDamageCalc.h` (2) 派生
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `SilvermaneCannoneerTables.h` (1)
 
 ## `SilvermaneGunnerDamageCalc.h` (2) 派生
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `SilvermaneGunnerTables.h` (1)
 
 ## `SilvermaneSoldierDamageCalc.h` (2) 派生
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `SilvermaneSoldierTables.h` (1)
 
 ## `SilverWolfDamageCalc.h` (2) 派生
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `SilverWolfTables.h` (1)
 
 ## `SilverWolfEnhancedDamageCalc.h` (2) 派生
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `SilverWolf_EnhancedTables.h` (1)
 
 ## `Status.h` (2)
@@ -557,19 +557,19 @@
 - `Types.h` (3)
 
 ## `TestDamageCalc.h` (2) 派生
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `TestTables.h` (1)
 
 ## `TingyunDamageCalc.h` (2) 派生
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `TingyunTables.h` (1)
 
 ## `WeltDamageCalc.h` (2) 派生
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `WeltTables.h` (1)
 
 ## `YanqingDamageCalc.h` (2) 派生
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `YanqingTables.h` (1)
 
 ## `ActionPoints.h` (3)
@@ -1187,7 +1187,7 @@
 - `Enemy.h` (4)
 - `ClaraDamageCalc.h` (2)
 
-## `DamageCalc.h` (5) 基底
+## `Calc.h` (5) 基底
 - `vector` (対象外)
 - `string` (対象外)
 - `functional` (対象外)
@@ -1213,7 +1213,7 @@
 - `BattleContext.h` (4)
 - `Character.h` (4)
 - `Enemy.h` (4)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 
 ## `InTheNight.cpp` (5)
 - `cstdio` (対象外)
@@ -1241,7 +1241,7 @@
 - `BattleContext.h` (4)
 - `Character.h` (4)
 - `Enemy.h` (4)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 
 ## `Seele.h` (5) 派生
 - `vector` (対象外)
@@ -1283,7 +1283,7 @@
 - `BattleContext.h` (4)
 - `Character.h` (4)
 - `Enemy.h` (4)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 
 ## `Welt.h` (5) 派生
 - `vector` (対象外)
@@ -1304,7 +1304,7 @@
 - `BattleContext.h` (4)
 - `Character.h` (4)
 - `Enemy.h` (4)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `BattleLog.h` (3)
 
 ## `JsonLoader.h` (6) 基底
@@ -1344,7 +1344,7 @@
 - `BattleContext.h` (4)
 - `Character.h` (4)
 - `Enemy.h` (4)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `BattleLog.h` (3)
 
 ## `FuriaeArcher.cpp` (7)
@@ -1352,7 +1352,7 @@
 - `EnemyIdGenerator.h` (1)
 - `Character.h` (4)
 - `BattleLog.h` (3)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `CharacterJson.h` (5)
 - `BattleContext.h` (4)
 
@@ -1361,7 +1361,7 @@
 - `EnemyIdGenerator.h` (1)
 - `Character.h` (4)
 - `BattleLog.h` (3)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `CharacterJson.h` (5)
 - `BattleContext.h` (4)
 
@@ -1370,7 +1370,7 @@
 - `EnemyIdGenerator.h` (1)
 - `Character.h` (4)
 - `BattleLog.h` (3)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `CharacterJson.h` (5)
 - `BattleContext.h` (4)
 
@@ -1379,7 +1379,7 @@
 - `EnemyIdGenerator.h` (1)
 - `Character.h` (4)
 - `BattleLog.h` (3)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `CharacterJson.h` (5)
 - `BattleContext.h` (4)
 
@@ -1387,7 +1387,7 @@
 - `Test.h` (3)
 - `Character.h` (4)
 - `BattleLog.h` (3)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `CharacterJson.h` (5)
 - `BattleContext.h` (4)
 - `EnemyIdGenerator.h` (1)
@@ -1398,7 +1398,7 @@
 - `EnemyIdGenerator.h` (1)
 - `Character.h` (4)
 - `BattleLog.h` (3)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `CharacterJson.h` (5)
 - `BattleContext.h` (4)
 
@@ -1408,7 +1408,7 @@
 - `Character.h` (4)
 - `BattleLog.h` (3)
 - `BattleSimulator.h` (3)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `CharacterJson.h` (5)
 - `BattleContext.h` (4)
 
@@ -1418,7 +1418,7 @@
 - `Character.h` (4)
 - `BattleLog.h` (3)
 - `BattleSimulator.h` (3)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `CharacterJson.h` (5)
 - `BattleContext.h` (4)
 
@@ -1427,7 +1427,7 @@
 - `ctime` (対象外)
 - `Tingyun.h` (5)
 - `BattleLog.h` (3)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `BattleSimulator.h` (3)
 - `JsonLoader.h` (6)
 - `BattleContext.h` (4)
@@ -1438,7 +1438,7 @@
 - `Bailu.h` (5)
 - `BattleLog.h` (3)
 - `DoTCalc.h` (2)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `BattleSimulator.h` (3)
 - `JsonLoader.h` (6)
 - `BattleContext.h` (4)
@@ -1449,18 +1449,18 @@
 - `Blade.h` (5)
 - `BattleLog.h` (3)
 - `DoTCalc.h` (2)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `BattleSimulator.h` (3)
 - `JsonLoader.h` (6)
 - `BattleContext.h` (4)
 
-## `DamageCalc.cpp` (9)
+## `Calc.cpp` (9)
 - `cstdio` (対象外)
 - `stdlib.h` (対象外)
 - `random` (対象外)
 - `algorithm` (対象外)
 - `memory` (対象外)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `Types.h` (3)
 - `Character.h` (4)
 - `ThisIsMe.h` (1)
@@ -1471,7 +1471,7 @@
 - `Gepard.h` (5)
 - `BattleLog.h` (3)
 - `DoTCalc.h` (2)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `BattleSimulator.h` (3)
 - `JsonLoader.h` (6)
 - `BattleContext.h` (4)
@@ -1482,7 +1482,7 @@
 - `Kafka.h` (5)
 - `BattleLog.h` (3)
 - `DoTCalc.h` (2)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `BattleSimulator.h` (3)
 - `JsonLoader.h` (6)
 - `BattleContext.h` (4)
@@ -1493,7 +1493,7 @@
 - `Seele.h` (5)
 - `BattleLog.h` (3)
 - `DoTCalc.h` (2)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `BattleSimulator.h` (3)
 - `JsonLoader.h` (6)
 - `BattleContext.h` (4)
@@ -1504,7 +1504,7 @@
 - `SilverWolf.h` (5)
 - `BattleLog.h` (3)
 - `DoTCalc.h` (2)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `BattleSimulator.h` (3)
 - `JsonLoader.h` (6)
 - `BattleContext.h` (4)
@@ -1515,7 +1515,7 @@
 - `SilverWolf_Enhanced.h` (5)
 - `BattleLog.h` (3)
 - `DoTCalc.h` (2)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `BattleSimulator.h` (3)
 - `JsonLoader.h` (6)
 - `BattleContext.h` (4)
@@ -1526,7 +1526,7 @@
 - `Yanqing.h` (5)
 - `BattleLog.h` (3)
 - `DoTCalc.h` (2)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `BattleSimulator.h` (3)
 - `JsonLoader.h` (6)
 - `BattleContext.h` (4)
@@ -1538,7 +1538,7 @@
 - `Clara.h` (5)
 - `BattleLog.h` (3)
 - `DoTCalc.h` (2)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `BattleSimulator.h` (3)
 - `JsonLoader.h` (6)
 - `BattleContext.h` (4)
@@ -1550,7 +1550,7 @@
 - `Himeko.h` (5)
 - `BattleLog.h` (3)
 - `DoTCalc.h` (2)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `BattleSimulator.h` (3)
 - `JsonLoader.h` (6)
 - `BattleContext.h` (4)
@@ -1562,7 +1562,7 @@
 - `BattleLog.h` (3)
 - `DoTCalc.h` (2)
 - `ActionPoints.h` (3)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `BattleSimulator.h` (3)
 - `JsonLoader.h` (6)
 - `BattleContext.h` (4)
@@ -1574,7 +1574,7 @@
 - `Bronya.h` (5)
 - `BattleLog.h` (3)
 - `DoTCalc.h` (2)
-- `DamageCalc.h` (5)
+- `Calc.h` (5)
 - `BattleSimulator.h` (3)
 - `ActionPoints.h` (3)
 - `JsonLoader.h` (6)

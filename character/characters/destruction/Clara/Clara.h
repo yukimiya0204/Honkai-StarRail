@@ -5,7 +5,7 @@
 
 #include "..\..\..\Character.h"
 #include "..\..\..\..\enemy\Enemy.h"
-#include "..\..\..\..\battle\damage\damageCalcs\charactersCalc\destruction\Clara\ClaraDamageCalc.h"
+#include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\destruction\Clara\ClaraDamageCalc.h"
 
 class Clara : public Character{
 public: 

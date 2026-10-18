@@ -3,7 +3,7 @@
 
 #include "..\..\..\character\Character.h"
 #include "..\..\..\enemy\Enemy.h"
-#include "..\..\..\battle\damage\DamageCalc.h"
+#include "..\..\..\battle\calcs\Calc.h"
 #include "..\..\..\battle\BattleLog.h"
 
 HiddenShadow::HiddenShadow(int rank)

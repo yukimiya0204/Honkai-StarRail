@@ -5,7 +5,7 @@
 #include <string>
 #include "..\..\..\Character.h"
 #include "..\..\..\..\enemy\Enemy.h"
-#include "..\..\..\..\battle\damage\damageCalcs\charactersCalc\hunt\Seele\SeeleDamageCalc.h"
+#include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\hunt\Seele\SeeleDamageCalc.h"
 
 
 class Seele : public Character{

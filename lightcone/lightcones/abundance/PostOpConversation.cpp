@@ -41,11 +41,11 @@ void PostOpConversation::onEquip(BattleContext& ctx, CharacterID characterId)
 void PostOpConversation::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
-    character->status.HealingBoost += mTable.getHealingBoostTables();
+    character->status.outGoingHealingBoost += mTable.getHealingBoostTables();
 }
 
 void PostOpConversation::onWarmerUltimateEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
-    character->status.HealingBoost -= mTable.getHealingBoostTables();
+    character->status.outGoingHealingBoost -= mTable.getHealingBoostTables();
 }

@@ -3,8 +3,8 @@
 
 #include "Bailu.h"
 #include "..\..\..\..\battle\BattleLog.h"
-#include "..\..\..\..\battle\damage\damageCalcs\DotCalc\DoTCalc.h"
-#include "..\..\..\..\battle\damage\DamageCalc.h"
+#include "..\..\..\..\battle\calcs\damageCalcs\DotCalc\DoTCalc.h"
+#include "..\..\..\..\battle\calcs\Calc.h"
 #include "..\..\..\..\battle\BattleSimulator.h"
 #include "..\..\..\..\loader\JsonLoader.h"
 #include "..\..\..\..\battle\BattleContext.h"
@@ -21,8 +21,6 @@ Bailu::Bailu()
     mTable.Inititalize(&status);
     mDamageCalc.SetTable(&mTable);
 
-    SkillHitCount = 2;
-    SkillHealMultiplier = 0.15f;
 
     canApplyGiftForDeath = true;
 
@@ -55,7 +53,7 @@ void Bailu::applyUltBuff(Character& target, BattleContext& ctx)
     buff.isSkill = true;
     buff.isDoT = false;
     buff.value = healAmountByUltBuff(status.MaxHp); 
-    buff.duration = 2; 
+    buff.duration = mTable.getUltBuffDuration(); 
     buff.stack = -1;
     buff.ableCount = getAdditional2();
     buff.durationType = DURATION_TYPE_TURN;
@@ -80,8 +78,8 @@ void Bailu::applyAdditional1(Character& target, BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = 0.10f; 
-    buff.duration = 2; 
+    buff.value = mTable.getAdditional1BuffValue(); 
+    buff.duration = mTable.getAdditional1BuffDuration(); 
     buff.stack = -1;
     buff.ableCount = -1;
     buff.durationType = DURATION_TYPE_TURN;
@@ -91,9 +89,9 @@ void Bailu::applyAdditional1(Character& target, BattleContext& ctx)
     target.addBuff(buff);
 }
 
-int Bailu::getAdditional2() const
+int Bailu::getAdditional2() 
 {
-    return status.AdditionalAbility2_isOn ? 3 : 2;
+    return status.AdditionalAbility2_isOn ? mTable.getUltAbleCount_On() : mTable.getUltBuffAbleCount_Off();
 }
 
 void Bailu::applyAdditional3(Character& target, BattleContext& ctx)
@@ -109,7 +107,7 @@ void Bailu::applyAdditional3(Character& target, BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = 0.10f; 
+    buff.value = mTable.getAdditional3BuffValue(); 
     buff.duration = -1; 
     buff.stack = -1;
     buff.ableCount = -1;
@@ -143,7 +141,7 @@ void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     onFirstBasicCharacter(targetEnemies, ctx, select);
     
     //EPの追加
-    gainEP(20.0f);
+    gainEP(mTable.getBasicAttackEP());
 
     lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
     if(!target.isTargetable())
@@ -163,7 +161,7 @@ void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         dmg = mDamageCalc.Damage(this, &target, Basic, -1, isCrit, 0.0f, 0.0f, ctx);
         dmg_total += dmg;
 
-        reductionToughness(target, 10.0f, ELEMENT_LIGHTNING, ctx);
+        reductionToughness(target, mTable.getBasicAttackReduction(), ELEMENT_LIGHTNING, ctx);
 
         //ログに追加
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "basic_total" );
@@ -204,11 +202,11 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
     //キャラの処理
     onFirstSkillHealCharacter(targetCharacters, ctx, select);
     //EPの追加
-    gainEP(30.0f); 
+    gainEP(mTable.getSkillEP()); 
 
     
     //回復量の計算
-    float healAmount = status.MaxHp * mTable.Bailu_SkillTrajectoryTable.Get() + mTable.Bailu_SkillValueTrajectoryTable.Get();
+    float healAmount = mDamageCalc.Heal(status, target.status, Skill, 0.0f, 0.0f);
     printf("[%s]回復量: %f\n", status.name.c_str(), healAmount);
     target.heal(healAmount);
     //キャラの処理
@@ -222,12 +220,12 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
     //光円錐の処理
     //キャラの処理
 
-    for(int i = 0; i < SkillHitCount; ++i)
+    for(int i = 0; i < mTable.getSkillHitCount(); ++i)
     {
-        //回復量を計算
-        healAmount *= 1.0f - SkillHealMultiplier;
-        printf("[%s]回復量: %f\n", status.name.c_str(), healAmount);
         int idx = RandomGen::getRandomInt(0, party.size() - 1);
+        //回復量を計算
+        healAmount *= 1.0f - mTable.getSkillHealMultiplier();
+        printf("[%s]回復量: %f\n", status.name.c_str(), healAmount);
         std::vector<Character*> healedTargets;
         healedTargets.push_back(party[idx]);
         party[idx]->heal(healAmount);
@@ -272,17 +270,14 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
 
     //EPの追加と消費
     consumeEP();
-    gainEP(5.0f); 
+    gainEP(mTable.getUltEP()); 
 
     
     printf("[%s]必殺技使用\n", status.name.c_str());
 
-    //回復量の計算
-    float healAmount = (status.MaxHp * mTable.Bailu_UltTrajectoryTable.Get() + mTable.Bailu_UltValueTrajectoryTable.Get())
-        * (1.0f + status.HealingBoost);
-
     for(auto& member : party)
     {
+        float healAmount = mDamageCalc.Heal(status, member->status, Ultimate, 0.0f, 0.0f);
         //キャラの処理
         onHealStart(targetCharacters, ctx, select);
         member->onHealedStart(*this, targetCharacters, ctx, select);
@@ -509,9 +504,9 @@ void Bailu::onUltHeal(Character& target, BuffEntry& buff, BattleContext& ctx)
 {
     if(buff.ableCount <= 0) return;
     buff.ableCount--;
-    float healAmount = buff.value;
+    float healAmount = mDamageCalc.Heal(status, target.status, Gift1, 0.0f, 0.0f);
     target.heal(healAmount);
-    BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&target), false, static_cast<int>(healAmount), "CtoC", "ult_heal" );
+    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(&target), false, static_cast<int>(healAmount), "CtoC", "ult_heal" );
 
     if(target.status.CurrentHp >= target.status.MaxHp)
     {
@@ -522,9 +517,9 @@ void Bailu::onUltHeal(Character& target, BuffEntry& buff, BattleContext& ctx)
 // 自身以外味方が死亡したときに１度だけ復活させる
 void Bailu::applyGiftForDeath(Character& target, BattleContext& ctx)
 {
-        float healAmount = status.MaxHp * mTable.Bailu_GiftForDeathTrajectoryTable.Get() + mTable.Bailu_GiftForDeathValueTrajectoryTable.Get();
-        target.heal(healAmount);
-        canApplyGiftForDeath = false;
+    float healAmount = mDamageCalc.Heal(status, target.status, Gift2, 0.0f, 0.0f);
+    target.heal(healAmount);
+    canApplyGiftForDeath = false;
 }
 
 float Bailu::healAmountByUltBuff(float maxHp) const
@@ -533,5 +528,3 @@ float Bailu::healAmountByUltBuff(float maxHp) const
     printf("healAmountByUltBuff: %f\n", result);
     return result;
 }
-
-

@@ -5,7 +5,7 @@
 #include <string>
 #include "..\..\..\Character.h"
 #include "..\..\..\..\enemy\Enemy.h"
-#include "..\..\..\..\battle\damage\damageCalcs\charactersCalc\destruction\Blade\BladeDamageCalc.h"
+#include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\destruction\Blade\BladeDamageCalc.h"
 
 
 class Blade : public Character{
@@ -104,29 +104,13 @@ private:
     void applyUltHalfHp();
 
     void applyAdditional2();
-    float applyEpAdditional3();
-    void applyGiftDmgBoostAdditional3();
-    
+    void applyEpAdditional3();
 
-    int BasicAttackHitCount;
-    int BasicAttackMultiHitCount;
-    int SkillHitCount;
-    int FollowUpHitCount;
+    int giftStack = 0;
+    bool canStack = false;
+    bool isHellscape = false; //地獄変状態かどうか
 
-
-    float basicHpConsumeRate;
-    float skillHpConsumeRate;
-    float ultHpConsumeRate;
-
-
-    float ultHpMaxRate;
-
-    int giftStack;
-    int giftMaxStack;
-    bool canStack;
-        
-
-    bool isHellscape; //地獄変状態かどうか
+    float additional2CurrentHp = 0.0f;
 };
 
 

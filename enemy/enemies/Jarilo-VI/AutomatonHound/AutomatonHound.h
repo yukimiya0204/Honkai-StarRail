@@ -2,7 +2,7 @@
 
 #include "..\..\..\Enemy.h"
 #include "..\..\..\..\common\parameters\enemyParameters\Normal\automatonHound\AutomatonHoundTables.h"
-#include "..\..\..\..\battle\damage\damageCalcs\enemiesCalc\Normal\AutomatonHound\AutomatonHoundDamageCalc.h"
+#include "..\..\..\..\battle\calcs\damageCalcs\enemiesCalc\Normal\AutomatonHound\AutomatonHoundDamageCalc.h"
 
 enum{
     VERTICALSTRIKE,

@@ -7,7 +7,7 @@
 #include "..\character\characters\nihility\Welt\Welt.h"
 #include "..\character\characters\harmony\Tingyun\Tingyun.h"
 #include "..\character\characters\preservation\Gepard\Gepard.h"
-#include "..\battle\damage\damageCalcs\DotCalc\DoTCalc.h"
+#include "..\battle\calcs\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\loader\JsonLoader.h"
 #include "..\battle\BattleLog.h"
 #include "..\battle\BattleContext.h"
@@ -55,7 +55,7 @@ Enemy::Enemy()
         }
 
         if(isWeak){
-            DamageCalc d;
+            Calc d;
             float abilitymultiplier = 1.0f;//この中にはアビリティの属性値が入る。(指定されているとき)
             float finaltoughness = d.CalcToughnessBreak(amount, 
                 0.0f, 0.0f, 0.0f, 0.0f, abilitymultiplier);
@@ -337,8 +337,10 @@ void Enemy::applyBuffEffect(const BuffEntry& buff){
         case DEBUFF_EFFECT_RES_DOWN: status.EffectRes -= buff.value; break;
 
         //=====治癒量=====
-        case BUFF_HEALING_RATE_UP: status.HealingBoost += buff.value; break;
-        case DEBUFF_HEALING_RATE_DOWN: status.HealingBoost -= buff.value; break;
+        case BUFF_HEALING_RATE_UP: status.outGoingHealingBoost += buff.value; break;
+        case DEBUFF_HEALING_RATE_DOWN: status.outGoingHealingBoost -= buff.value; break;
+        case BUFF_INCOMING_HEALING_UP: status.inComingHealingBoost += buff.value; break;
+        case DEBUFF_INCOMING_HEALING_DOWN: status.inComingHealingReduction += buff.value; break;
 
         //=====EP回復効率=====
         case BUFF_ENERGY_REGENE_UP: status.EnergyRegene += buff.value; break;
@@ -536,8 +538,10 @@ void Enemy::removeBuffEffect(const BuffEntry& buff){
         case DEBUFF_EFFECT_RES_DOWN: status.EffectRes += buff.value; break;
 
         //=====治癒量=====
-        case BUFF_HEALING_RATE_UP: status.HealingBoost -= buff.value; break;
-        case DEBUFF_HEALING_RATE_DOWN: status.HealingBoost += buff.value; break;
+        case BUFF_HEALING_RATE_UP: status.outGoingHealingBoost -= buff.value; break;
+        case DEBUFF_HEALING_RATE_DOWN: status.outGoingHealingBoost += buff.value; break;
+        case BUFF_INCOMING_HEALING_UP: status.inComingHealingBoost -= buff.value; break;
+        case DEBUFF_INCOMING_HEALING_DOWN: status.inComingHealingReduction -= buff.value; break;
 
         //=====EP回復効率=====
         case BUFF_ENERGY_REGENE_UP: status.EnergyRegene -= buff.value; break;
@@ -1381,4 +1385,3 @@ void Enemy::onTurnStartToCheckBuffs(BattleContext& ctx)
         }
         printf("\n");
     } ;
-

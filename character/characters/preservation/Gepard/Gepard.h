@@ -5,7 +5,7 @@
 
 #include "..\..\..\Character.h"
 #include "..\..\..\..\enemy\Enemy.h"
-#include "..\..\..\..\battle\damage\damageCalcs\charactersCalc\preservation\Gepard\GepardDamageCalc.h"
+#include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\preservation\Gepard\GepardDamageCalc.h"
 
 
 class Gepard : public Character{

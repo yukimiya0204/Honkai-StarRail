@@ -5,7 +5,7 @@
 
 #include "..\..\..\Character.h"
 #include "..\..\..\..\enemy\Enemy.h"
-#include "..\..\..\..\battle\damage\damageCalcs\charactersCalc\harmony\Tingyun\TingyunDamageCalc.h"
+#include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\harmony\Tingyun\TingyunDamageCalc.h"
 
 
 class Tingyun : public Character{

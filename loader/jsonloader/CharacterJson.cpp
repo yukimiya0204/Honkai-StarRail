@@ -50,7 +50,9 @@ Status CharacterJson::loadCharacterStatus(const std::string& name) {
 
         // 基本ステータス・アドバンス系
     s.BreakEff      = data.value("BreakEff", 0.0f);
-    s.HealingBoost  = data.value("HealingBoost", 0.0f);
+    s.outGoingHealingBoost = data.value("OutGoingHealingBoost", data.value("HealingBoost", 0.0f));
+    s.inComingHealingBoost = data.value("InComingHealingBoost", 0.0f);
+    s.inComingHealingReduction = data.value("InComingHealingReduction", 0.0f);
     s.EnergyRegene  = data.value("EnergyRegene", 1.0f); // 初期値1.0fのためそのまま維持
     s.EffectHit     = data.value("EffectHit", 0.0f);
     s.EffectRes     = data.value("EffectRes", 0.0f);

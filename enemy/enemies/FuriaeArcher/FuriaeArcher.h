@@ -2,7 +2,7 @@
 
 #include "..\..\Enemy.h"
 #include "..\..\..\common\parameters\enemyParameters\Normal\furiaeArcher\FuriaeArcherTables.h"
-#include "..\..\..\battle\damage\damageCalcs\enemiesCalc\Normal\FuriaeArcher\FuriaeArcherDamageCalc.h"
+#include "..\..\..\battle\calcs\damageCalcs\enemiesCalc\Normal\FuriaeArcher\FuriaeArcherDamageCalc.h"
 
 class FuriaeArcher : public Enemy {
 public:

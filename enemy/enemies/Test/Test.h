@@ -2,7 +2,7 @@
 
 #include "..\..\Enemy.h"
 #include "..\..\..\common\parameters\enemyParameters\Normal\test\TestTables.h"
-#include "..\..\..\battle\damage\damageCalcs\enemiesCalc\Normal\Test\TestDamageCalc.h"
+#include "..\..\..\battle\calcs\damageCalcs\enemiesCalc\Normal\Test\TestDamageCalc.h"
 
 class Test : public Enemy {
 public:

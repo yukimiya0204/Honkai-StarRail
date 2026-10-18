@@ -2,7 +2,7 @@
 #include "..\..\..\battle\BattleContext.h"
 #include "..\..\..\character\Character.h"
 #include "..\..\..\enemy\Enemy.h"
-#include "..\..\..\battle\damage\DamageCalc.h"
+#include "..\..\..\battle\calcs\Calc.h"
 #include "..\..\..\battle\BattleLog.h"
 
 WeWillMeetAgain::WeWillMeetAgain(int rank)

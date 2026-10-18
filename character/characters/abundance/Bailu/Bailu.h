@@ -5,7 +5,7 @@
 
 #include "..\..\..\Character.h"
 #include "..\..\..\..\enemy\Enemy.h"
-#include "..\..\..\..\battle\damage\damageCalcs\charactersCalc\abundance\Bailu\BailuDamageCalc.h"
+#include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\abundance\Bailu\BailuDamageCalc.h"
 class Bailu : public Character
 {
 public: 
@@ -98,7 +98,7 @@ private:
     void applyUltBuff(Character& target, BattleContext& ctx);
 
     void applyAdditional1(Character& target, BattleContext& ctx);
-    int  getAdditional2() const;
+    int  getAdditional2() ;
     void applyAdditional3(Character& target, BattleContext& ctx);
 
 

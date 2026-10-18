@@ -43,8 +43,10 @@ Status Status_init(){
     s.CritDmg    = 0.50f;
 
     s.BreakEff = 0.0f;
-    s.HealingBoost = 0.0f;
-    
+    s.outGoingHealingBoost = 0.0f;
+    s.inComingHealingBoost = 0.0f;
+    s.inComingHealingReduction = 0.0f;
+
     s.EnergyRegene = 1.0f;
     s.EffectHit = 0.0f;
     s.EffectRes = 0.0f;
@@ -195,7 +197,9 @@ Status Status_add(Status a, Status b){
     result.CritRate = a.CritRate + b.CritRate;
 
     result.BreakEff = a.BreakEff + b.BreakEff;
-    result.HealingBoost = a.HealingBoost + b.HealingBoost;
+    result.outGoingHealingBoost = a.outGoingHealingBoost + b.outGoingHealingBoost;
+    result.inComingHealingBoost = a.inComingHealingBoost + b.inComingHealingBoost;
+    result.inComingHealingReduction = a.inComingHealingReduction + b.inComingHealingReduction;
     result.EnergyRegene = a.EnergyRegene + b.EnergyRegene;
     result.EffectHit = a.EffectHit + b.EffectHit;
     result.EffectRes = a.EffectRes + b.EffectRes;
@@ -395,7 +399,9 @@ void Status_print(const Status *s){
         s->CritRate * 100.0f,
         s->CritDmg * 100.0f);
     printf("BreakEff: %.1f%%\n", s->BreakEff * 100.0f);
-    printf("HealingBoost: %.1f%%\n", s->HealingBoost * 100.0f);
+    printf("OutgoingHealingBoost: %.1f%%\n", s->outGoingHealingBoost * 100.0f);
+    printf("IncomingHealingBoost: %.1f%%\n", s->inComingHealingBoost * 100.0f);
+    printf("IncomingHealingReduction: %.1f%%\n", s->inComingHealingReduction * 100.0f);
     printf("AtkBoost: %.1f%%\n", s->AtkBoost * 100.0f);
     printf("EnergyRegene: %.1f%%\n",   s->EnergyRegene   * 100.0f);
     printf("EffectHit: %.1f%%\n", s->EffectHit * 100.0f);

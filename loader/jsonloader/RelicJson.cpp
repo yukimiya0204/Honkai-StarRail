@@ -88,7 +88,9 @@ Status RelicJson::getSetDef(const json& setdata, const std::string& effectKey){
     effect.CritRate     = e.value("CritRate", 0.0f);
     effect.CritDmg       = e.value("CritDmg", 0.0f);
     effect.BreakEff      = e.value("BreakEff", 0.0f);
-    effect.HealingBoost  = e.value("HealingBoost", 0.0f);
+    effect.outGoingHealingBoost = e.value("OutGoingHealingBoost", e.value("HealingBoost", 0.0f));
+    effect.inComingHealingBoost = e.value("InComingHealingBoost", 0.0f);
+    effect.inComingHealingReduction = e.value("InComingHealingReduction", 0.0f);
     effect.AtkBoost       = e.value("AtkBoost", 0.0f);
     effect.EnergyRegene = e.value("EnergyRegene", 0.0f);
     effect.EffectHit      = e.value("EffectHit", 0.0f);

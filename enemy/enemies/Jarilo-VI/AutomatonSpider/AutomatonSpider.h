@@ -2,7 +2,7 @@
 
 #include "..\..\..\Enemy.h"
 #include "..\..\..\..\common\parameters\enemyParameters\Normal\automatonSpider\AutomatonSpiderTables.h"
-#include "..\..\..\..\battle\damage\damageCalcs\enemiesCalc\Normal\AutomatonSpider\AutomatonSpiderDamageCalc.h"
+#include "..\..\..\..\battle\calcs\damageCalcs\enemiesCalc\Normal\AutomatonSpider\AutomatonSpiderDamageCalc.h"
 
 enum{
     RAM,

@@ -17,13 +17,13 @@ Cornucopia::Cornucopia(int rank)
 void Cornucopia::applyHealingBoostBuff(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
-    character->status.HealingBoost += mTable.getHealingBoostTables();
+    character->status.outGoingHealingBoost += mTable.getHealingBoostTables();
 }
 
 void Cornucopia::removeHealingBoostBuff(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
-    character->status.HealingBoost -= mTable.getHealingBoostTables();
+    character->status.outGoingHealingBoost -= mTable.getHealingBoostTables();
 }
 void Cornucopia::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
@@ -72,6 +72,5 @@ void Cornucopia::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>&, int 
     character->addBuff(buff);
 }
 */
-
 
 

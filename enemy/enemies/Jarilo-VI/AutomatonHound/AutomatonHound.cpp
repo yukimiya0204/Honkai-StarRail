@@ -3,7 +3,7 @@
 #include "..\..\..\..\character\Character.h"
 #include "..\..\..\..\battle\BattleLog.h"
 #include "..\..\..\..\battle\BattleSimulator.h"
-#include "..\..\..\..\battle\damage\DamageCalc.h"
+#include "..\..\..\..\battle\calcs\Calc.h"
 #include "..\..\..\..\loader\jsonloader\CharacterJson.h"
 #include "..\..\..\..\battle\BattleContext.h"
 

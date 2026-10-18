@@ -5,7 +5,7 @@
 
 #include "..\..\..\Character.h"
 #include "..\..\..\..\enemy\Enemy.h"
-#include "..\..\..\..\battle\damage\damageCalcs\charactersCalc\harmony\Bronya\BronyaDamageCalc.h"
+#include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\harmony\Bronya\BronyaDamageCalc.h"
 
 class Bronya : public Character
 {

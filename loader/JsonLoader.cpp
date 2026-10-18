@@ -89,6 +89,8 @@ std::string JsonLoader::BuffDebuffTypeToString(const BuffType type){
     //=====治癒量=====
     case BUFF_HEALING_RATE_UP: return "HEALING_RATE_UP";
     case DEBUFF_HEALING_RATE_DOWN: return "HEALING_RATE_DOWN";
+    case BUFF_INCOMING_HEALING_UP: return "INCOMING_HEALING_UP";
+    case DEBUFF_INCOMING_HEALING_DOWN: return "INCOMING_HEALING_DOWN";
 
     //=====EP回復効率=====
     case BUFF_ENERGY_REGENE_UP: return "ENERGY_REGENE_UP";
@@ -369,4 +371,3 @@ std::string EnemyLoader::idToNameJp(const int id) {
     if (idToJpMap.count(id)) return idToJpMap.at(id);
     return "不明な敵";
 }
-

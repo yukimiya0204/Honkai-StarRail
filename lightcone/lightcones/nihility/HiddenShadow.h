@@ -2,7 +2,7 @@
 
 #include "..\..\Lightcone.h"
 #include "../../../common/parameters/lightconeParameters/nihility/hiddenShadowTables/HiddenShadowTables.h"
-#include "../../../battle/damage/damageCalcs/lightconesCalc/HiddenShadow/HiddenShadowCalc.h"
+#include "../../../battle/calcs/damageCalcs/lightconesCalc/HiddenShadow/HiddenShadowCalc.h"
 
 class HiddenShadow : public Lightcone {
 public:

@@ -7,7 +7,7 @@
 #include "characters\harmony\Tingyun\Tingyun.h"
 #include "characters\abundance\Bailu\Bailu.h"
 #include "..\battle\BattleLog.h"
-#include "..\battle\damage\damageCalcs\DotCalc\DoTCalc.h"
+#include "..\battle\calcs\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\loader\JsonLoader.h"
 #include "..\battle\BattleContext.h"
 #include "..\battle\ActionPoints.h"
@@ -304,8 +304,10 @@ void Character::applyBuffEffect(const BuffEntry& buff){
         case DEBUFF_EFFECT_RES_DOWN: status.EffectRes -= buff.value; break;
 
         //=====治癒量=====
-        case BUFF_HEALING_RATE_UP: status.HealingBoost += buff.value; break;
-        case DEBUFF_HEALING_RATE_DOWN: status.HealingBoost -= buff.value; break;
+        case BUFF_HEALING_RATE_UP: status.outGoingHealingBoost += buff.value; break;
+        case DEBUFF_HEALING_RATE_DOWN: status.outGoingHealingBoost -= buff.value; break;
+        case BUFF_INCOMING_HEALING_UP: status.inComingHealingBoost += buff.value; break;
+        case DEBUFF_INCOMING_HEALING_DOWN: status.inComingHealingReduction += buff.value; break;
 
         //=====EP回復効率=====
         case BUFF_ENERGY_REGENE_UP: status.EnergyRegene += buff.value; break;
@@ -510,8 +512,10 @@ void Character::removeBuffEffect(const BuffEntry& buff){
         case DEBUFF_EFFECT_RES_DOWN: status.EffectRes += buff.value; break;
 
         //=====治癒量=====
-        case BUFF_HEALING_RATE_UP: status.HealingBoost -= buff.value; break;
-        case DEBUFF_HEALING_RATE_DOWN: status.HealingBoost += buff.value; break;
+        case BUFF_HEALING_RATE_UP: status.outGoingHealingBoost -= buff.value; break;
+        case DEBUFF_HEALING_RATE_DOWN: status.outGoingHealingBoost += buff.value; break;
+        case BUFF_INCOMING_HEALING_UP: status.inComingHealingBoost -= buff.value; break;
+        case DEBUFF_INCOMING_HEALING_DOWN: status.inComingHealingReduction -= buff.value; break;
 
         //=====EP回復効率=====
         case BUFF_ENERGY_REGENE_UP: status.EnergyRegene -= buff.value; break;

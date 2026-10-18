@@ -5,7 +5,7 @@
 #include <string>
 #include "..\..\..\Character.h"
 #include "..\..\..\..\enemy\Enemy.h"
-#include "..\..\..\..\battle\damage\damageCalcs\charactersCalc\erudition\Himeko\HimekoDamageCalc.h"
+#include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\erudition\Himeko\HimekoDamageCalc.h"
 
 
 class Himeko : public Character{

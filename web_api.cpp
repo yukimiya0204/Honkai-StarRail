@@ -256,7 +256,10 @@ const char* getBattleState(){
             << "\"atkBoost\":" << (c->status.AtkBoost * 100.0f) << ","
             << "\"defBoost\":" << (c->status.DefBoost * 100.0f) << ","
             << "\"spdBoost\":" << (c->status.SpdBoost * 100.0f) << ","
-            << "\"healingBoost\":" << (c->status.HealingBoost * 100.0f) << ","
+            << "\"healingBoost\":" << (c->status.outGoingHealingBoost * 100.0f) << ","
+            << "\"outGoingHealingBoost\":" << (c->status.outGoingHealingBoost * 100.0f) << ","
+            << "\"inComingHealingBoost\":" << (c->status.inComingHealingBoost * 100.0f) << ","
+            << "\"inComingHealingReduction\":" << (c->status.inComingHealingReduction * 100.0f) << ","
 
             // 与ダメージバフ％
             << "\"basic_DMG_Boost\":" << (c->status.Basic_DMG_Boost * 100.0f) << ","

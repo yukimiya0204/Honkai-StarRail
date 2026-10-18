@@ -5,7 +5,7 @@
 
 #include "..\..\..\Character.h"
 #include "..\..\..\..\enemy\Enemy.h"
-#include "..\..\..\..\battle\damage\damageCalcs\charactersCalc\nihility\Welt\WeltDamageCalc.h"
+#include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\nihility\Welt\WeltDamageCalc.h"
 
 class Welt : public Character
 {

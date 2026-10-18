@@ -39,7 +39,9 @@ typedef struct{
     Rate CritRate;
 
     Rate BreakEff;//撃破特攻
-    Rate HealingBoost;//治療上昇率
+    Rate outGoingHealingBoost;//治療上昇率
+    Rate inComingHealingBoost;//被治療上昇率
+    Rate inComingHealingReduction;//被治療減少率
     Rate EnergyRegene;//EP回復効率
     Rate EffectHit;//バフ・デバフヒット確率
     Rate EffectRes;//属性抵抗無視
@@ -145,7 +147,7 @@ typedef struct{
     Rate Weaken;
 
     //アグロ値（ヘイト値）
-    float BaseAggro;
+    Rate BaseAggro;
     Rate  AggroModifier; 
 }Status;
 

@@ -5,7 +5,7 @@
 
 #include "..\..\..\Character.h"
 #include "..\..\..\..\enemy\Enemy.h"
-#include "..\..\..\..\battle\damage\damageCalcs\charactersCalc\nihility\SilverWolf_Enhanced\SilverWolfEnhancedDamageCalc.h"
+#include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\nihility\SilverWolf_Enhanced\SilverWolfEnhancedDamageCalc.h"
 
 class SilverWolf_Enhanced : public Character
 {

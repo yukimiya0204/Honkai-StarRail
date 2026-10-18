@@ -2,7 +2,7 @@
 
 #include "..\..\Lightcone.h"
 #include "../../../common/parameters/lightconeParameters/nihility/holidayThermaeEscapadeTables/HolidayThermaeEscapadeTables.h"
-#include "..\..\..\battle\damage\DamageCalc.h"
+#include "..\..\..\battle\calcs\Calc.h"
 class HolidayThermaeEscapade : public Lightcone {
 public:
     HolidayThermaeEscapade(int rank);
@@ -10,7 +10,7 @@ public:
     void onAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
 private:
     
-    HolidayThermaeEscapadeTables mTable;DamageCalc mDamageCalc;
+    HolidayThermaeEscapadeTables mTable;Calc mDamageCalc;
 
     void applyDebuff(BattleContext& ctx, Enemy* enemy);
     bool isActivated = false;

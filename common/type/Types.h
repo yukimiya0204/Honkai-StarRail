@@ -135,6 +135,8 @@ typedef enum{
 
     //--- DEBUFF ---
     DEBUFF_HEALING_RATE_DOWN,
+    BUFF_INCOMING_HEALING_UP,
+    DEBUFF_INCOMING_HEALING_DOWN,
 //==================
 
 //=====シールド強化=====
@@ -344,6 +346,21 @@ typedef enum {
     EnhancedAdditional2,
     EnhancedAdditional3
 } AttackType;
+
+typedef enum {
+    Skill_Heal,
+    Skill_Adjacent_Heal,
+    EnhancedSkill_Heal,
+    EnhancedSkill_Adjacent_Heal,
+    Ultimate_Heal,
+    Ultimate_Adjacent_Heal,  
+    EnhancedUltimate_Heal,
+    EnhancedUltimate_Adjacent_Heal,
+    Gift1_Heal,
+    Gift1_Adjacent_Heal,
+    Gift2_Heal,
+    Gift2_Adjacent_Heal,
+} HealType;
 
 typedef enum{
     ActType_1,
@@ -691,4 +708,3 @@ inline float levelStatusTable(const int attackerLevel){
 
     return LEVEL_STATUS_VALUES[attackerLevel - 1];
 }
-

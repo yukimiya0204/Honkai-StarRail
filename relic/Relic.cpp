@@ -61,7 +61,7 @@ static void applyStatusValue(Status* s, SubStatusType type, float value, const S
             s->BreakEff += value;
             break;
         case SUBSTAT_HEALINGBOOST:
-            s->HealingBoost += value;
+            s->outGoingHealingBoost += value;
             break;
         case SUBSTAT_ENERGYREGENE:
             s->EnergyRegene += value;
@@ -111,4 +111,3 @@ void Relic_PrintStatusDebug(const char* label, const Status& s) {
     printf("%s AddedHpNotGame=%d, AddedAtkNotGame=%d, AddedDefNotGame=%d, AddedSpdNotGame=%d\n", 
            label, s.AddedHpNotGame, s.AddedAtkNotGame, s.AddedDefNotGame, s.AddedSpdNotGame);
 }
-

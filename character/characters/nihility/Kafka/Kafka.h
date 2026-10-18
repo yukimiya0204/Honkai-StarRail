@@ -5,7 +5,7 @@
 #include <string>
 #include "..\..\..\Character.h"
 #include "..\..\..\..\enemy\Enemy.h"
-#include "..\..\..\..\battle\damage\damageCalcs\charactersCalc\nihility\Kafka\KafkaDamageCalc.h"
+#include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\nihility\Kafka\KafkaDamageCalc.h"
 
 
 class Kafka : public Character{

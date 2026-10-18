@@ -3,7 +3,7 @@
 
 #include "..\..\..\Enemy.h"
 #include "..\..\..\..\common\parameters\enemyParameters\Normal\silvermaneSoldier\SilvermaneSoldierTables.h"
-#include "..\..\..\..\battle\damage\damageCalcs\enemiesCalc\Normal\SilvermaneSoldier\SilvermaneSoldierDamageCalc.h"
+#include "..\..\..\..\battle\calcs\damageCalcs\enemiesCalc\Normal\SilvermaneSoldier\SilvermaneSoldierDamageCalc.h"
 
 class SilvermaneSoldier : public Enemy {
 public:

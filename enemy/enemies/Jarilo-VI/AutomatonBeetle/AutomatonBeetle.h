@@ -4,7 +4,7 @@
 
 #include "..\..\..\Enemy.h"
 #include "..\..\..\..\common\parameters\enemyParameters\Normal\automatonBeetle\AutomatonBeetleTables.h"
-#include "..\..\..\..\battle\damage\damageCalcs\enemiesCalc\Normal\AutomatonBeetle\AutomatonBeetleDamageCalc.h"
+#include "..\..\..\..\battle\calcs\damageCalcs\enemiesCalc\Normal\AutomatonBeetle\AutomatonBeetleDamageCalc.h"
 
 
 class AutomatonBeetle : public Enemy {

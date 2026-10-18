@@ -5,7 +5,7 @@
 
 #include "..\..\..\Character.h"
 #include "..\..\..\..\enemy\Enemy.h"
-#include "..\..\..\..\battle\damage\damageCalcs\charactersCalc\hunt\Yanqing\YanqingDamageCalc.h"
+#include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\hunt\Yanqing\YanqingDamageCalc.h"
 
 class Yanqing : public Character
 {

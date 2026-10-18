@@ -15,4 +15,6 @@ void BailuTables::Inititalize(Status* status) {
     Bailu_GiftValueTrajectoryTable.Initialize({ 36.0f, 57.6f, 73.8f, 90.0f, 100.8f, 111.6f, 119.7f, 127.8f, 135.9f, 144.0f, 152.1f, 160.2f }, status->GiftTrajectory);
     Bailu_GiftForDeathTrajectoryTable.Initialize({ 0.12f, 0.1275f, 0.135f, 0.1425f, 0.15f, 0.156f, 0.162f, 0.168f, 0.174f, 0.18f, 0.186f, 0.192f }, status->GiftTrajectory);
     Bailu_GiftForDeathValueTrajectoryTable.Initialize({ 120.0f, 192.0f, 246.0f, 300.0f, 336.0f, 372.0f, 399.0f, 426.0f, 453.0f, 480.0f, 507.0f, 534.0f }, status->GiftTrajectory);
+
+    
 }
