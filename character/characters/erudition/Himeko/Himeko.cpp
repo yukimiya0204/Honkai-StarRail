@@ -41,14 +41,10 @@ Himeko::Himeko()
 
     status.AdditionalAbility1_isOn = true;//昇格2 true or false
     status.AdditionalAbility2_isOn = true;//昇格4 true or false
-    status.AdditionalAbility3_isOn = true;//昇格6 true or false
-
-    
+    status.AdditionalAbility3_isOn = true;//昇格6 true or false    
 }
 
-//----------------------------------------------------------
-//ダメージ倍率テーブル
-//---------------------------------------------------------
+
 //追加能力２    
 bool Himeko::hasBurnOrHimekoDebuff(const Enemy& target) const 
 {

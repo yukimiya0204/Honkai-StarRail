@@ -75,8 +75,8 @@ private:
     float enhancedBasicAttackReduction_Main = 30.0f;
     float enhancedBasicAttackReduction_Adjacent = 10.0f;
     // hit count parameters
-    float BasicAttackHitCount = 2;
-    float EnhancedBasicHitCount = 2;
+    int BasicAttackHitCount = 2;
+    int EnhancedBasicHitCount = 2;
     // others parameters
     float basicHpConsumeRate = 0.10f;
 
@@ -113,7 +113,7 @@ private:
     float followUpHpHealRate = 0.25f;
 
 
-    // additional ability parameters
+// additional ability parameters
     // additional1
     float ultHpClearRate_On = 0.5f;
     // additional2

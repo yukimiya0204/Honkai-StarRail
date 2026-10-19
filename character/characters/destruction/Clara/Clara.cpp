@@ -21,18 +21,10 @@ Clara::Clara()
     mTable.Inititalize(&status);
     mDamageCalc.SetTable(&mTable);
 
-    //ステータスはCharacterFactory::create()で注入されるので
-    //設定しない
-    //軌跡レベル　上から通常　スキル　ウルト　天賦　秘技
-    SecretTrajectory = false;//bool型
-
     CounterAttackDamageMultiplier = 0.0f; 
 
-    BasicAttackHitCount = 1;
-    SkillHitCount       = 4;
-
-    applyTalentDmgMigrationBuff();//天賦のダメージ軽減を常時適用する
-    applyAdditional3Buff();//追加能力３を常時適用する
+    applyTalentDmgMigrationBuff(); //天賦のダメージ軽減を常時適用する
+    applyAdditional3Buff(); //追加能力３を常時適用する
 
     if(isBuffActive(BUFFID_CLARA_ADDITIONAL3))
     {
@@ -122,8 +114,9 @@ void Clara::applyCounterAttackStackBuff()
     buff.isDoT = false;
     buff.value = 0.0f; 
     buff.duration = 2; 
-    buff.stack = 2; // スタック数を1に設定
-    buff.durationType = DURATION_TYPE_TURN; // ターン終了時に消える
+    buff.stack = 2; 
+    buff.durationType = DURATION_TYPE_TURN; 
+
     printf("[%s] 反撃スタックバフが適用されました。\n", status.name.c_str());
 
     removeBuffByBuffId(BUFFID_CLARA_COUNTER_STACK);
@@ -308,7 +301,6 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
 
         // ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg_total), "CtoE", "counter" );
-
         lightcone->onCriticalHitlightcone(ctx, e, isCrit, id);
         //ダメージを与える
         e->takeDamage(static_cast<int>(dmg_total), this, "counter", ctx);

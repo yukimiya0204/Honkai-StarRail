@@ -98,11 +98,5 @@ public:
         
 
     float CounterAttackDamageMultiplier; // 反撃ダメージ倍率 この倍率は一定であり、追加能力の3である。
-    //秘技
-    bool SecretTrajectory;
 
-
-    int BasicAttackHitCount;
-    int SkillHitCount;
-       
 };
