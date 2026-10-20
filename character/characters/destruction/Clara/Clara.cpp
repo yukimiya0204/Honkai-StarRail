@@ -131,8 +131,8 @@ void Clara::applyCounterAttackStackBuff()
     buff.isSkill = true;
     buff.isDoT = false;
     buff.value = 0.0f; 
-    buff.duration = couinter; 
-    buff.stack = 2; 
+    buff.duration = ultCounterAttackStackBuffDuration; 
+    buff.stack = ultCounterAttackStackBuffStack; 
     buff.durationType = DURATION_TYPE_TURN; 
 
     printf("[%s] 反撃スタックバフが適用されました。\n", status.name.c_str());
@@ -176,7 +176,7 @@ void Clara::applyAdditional3Buff()
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = 0.30f; 
+    buff.value = additional3BuffValue; 
     buff.duration = -1; 
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_FOREVER; // 永続
@@ -207,7 +207,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx, int select)
     // キャラの処理
     onFirstFollowUpAttackCharacter(targetEnemies, ctx, select);
     // EPの追加
-    gainEP(5.0f);
+    gainEP(followUpEP);
 
     
     // 敵が攻撃可能でないとき
@@ -227,7 +227,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx, int select)
         dmg_total += dmg;
 
         //靭性削り
-        reductionToughness(*e, 10.0f, ELEMENT_PHYSICAL, ctx);
+        reductionToughness(*e, followUpReduction, ELEMENT_PHYSICAL, ctx);
 
         // ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg_total), "CtoE", "counter" );
@@ -287,7 +287,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
     buff.stack -= 1; // スタックを1減らす
 
     // EPの追加
-    gainEP(5.0f);
+    gainEP(enhancedFollowUpEP);
 
     printf("[%s] 反撃（スタック）\n", status.name.c_str());
 
@@ -310,8 +310,8 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
         dmg_total += dmg;
 
         //靭性削り
-        reductionToughness(*e, 10.0f, ELEMENT_PHYSICAL, ctx);
-
+        reductionToughness(*e, enhancedFollowUpReduction, ELEMENT_PHYSICAL, ctx);
+        
         // ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg_total), "CtoE", "counter" );
         lightcone->onCriticalHitlightcone(ctx, e, isCrit, id);
@@ -348,7 +348,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
                 -1, isCrit, 0.0f, 0.0f, ctx);
                 dmg_total += dmg_personal;
 
-                reductionToughness(*adjacentEnemy, 10.0f, ELEMENT_PHYSICAL, ctx);
+                reductionToughness(*adjacentEnemy, enhancedFollowUpReduction, ELEMENT_PHYSICAL, ctx);
                 // ログに記録
                 BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(adjacentEnemy), isCrit, static_cast<int>(dmg_personal), "CtoE", "counter" );
             }
@@ -398,7 +398,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //キャラの処理
     onFirstBasicCharacter(targetEnemies, ctx, select);
     //EPの追加
-    gainEP(10.0f);
+    gainEP(basicAttackEP);
     //通常攻撃の処理
 
 
@@ -422,7 +422,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         dmg_total += dmg;
 
         //靭性削り
-        reductionToughness(target, 10.0f, ELEMENT_PHYSICAL, ctx);
+        reductionToughness(target, basicAttackReduction, ELEMENT_PHYSICAL, ctx);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "basic_total" );
 
@@ -469,7 +469,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
     //キャラの処理
     onFirstSkillCharacter(targetEnemies, ctx, select);
     //EPの追加
-    gainEP(30.0f);
+    gainEP(skillEP);
     //スキルの処理
     
     printf("[%s] スキル\n", status.name.c_str());
@@ -498,7 +498,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
             if(BuffEntry* buff = searchBuff(DEBUFFID_CLARA_COUNTER_MARK, e); buff != nullptr)
             {  
                 //SkillHitCount回攻撃する  
-                for(int i = 0; i < SkillHitCount; i++)
+                for(int i = 0; i < skillHitCount; i++)
                 {
                     isCrit = isCritical();
 
@@ -518,7 +518,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
             }
                 
             //靭性削り
-            reductionToughness(*e, 10.0f, ELEMENT_PHYSICAL, ctx);
+            reductionToughness(*e, skillReduction, ELEMENT_PHYSICAL, ctx);
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), false, static_cast<int>(dmg_personal), "CtoE", "skill_total" );
             //ダメージを与える
