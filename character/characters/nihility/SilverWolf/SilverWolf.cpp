@@ -594,6 +594,22 @@ void SilverWolf::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int
 {
 }
 
+void SilverWolf::onInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void SilverWolf::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
 void SilverWolf::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
 }

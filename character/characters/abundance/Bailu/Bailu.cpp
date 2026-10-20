@@ -20,16 +20,30 @@ Bailu::Bailu()
 
     mTable.Inititalize(&status);
     mDamageCalc.SetTable(&mTable);
-
+    loadPrameters();
 
     canApplyGiftForDeath = true;
-
-    status.AdditionalAbility1_isOn = true;
-    status.AdditionalAbility2_isOn = true;
-    status.AdditionalAbility3_isOn = true;
-
 }
 
+int Bailu::getUltBuffAbleCount() 
+{
+    return status.AdditionalAbility2_isOn ? mTable.getUltAbleCount_On() : mTable.getUltBuffAbleCount_Off();
+}
+
+void Bailu::loadPrameters()
+{
+    basicAttackEP = mTable.getBasicAttackEP();
+    basicAttackReduction = mTable.getBasicAttackReduction();
+    skillEP = mTable.getSkillEP();
+    skillHitCount = mTable.getSkillHitCount();
+    skillHealMultiplier = mTable.getSkillHealMultiplier();
+    ultEP = mTable.getUltEP();
+    ultBuffDuration = mTable.getUltBuffDuration();
+    ultBuffAbleCount = getUltBuffAbleCount();
+    additional1BuffValue = mTable.getAdditional1BuffValue();
+    additional1BuffDuration = mTable.getAdditional1BuffDuration();
+    additional3BuffValue = mTable.getAdditional3BuffValue();
+}
 
 
 //生生バフを適用する。すでに持っていた時は継続ターン+1
@@ -53,9 +67,9 @@ void Bailu::applyUltBuff(Character& target, BattleContext& ctx)
     buff.isSkill = true;
     buff.isDoT = false;
     buff.value = healAmountByUltBuff(status.MaxHp); 
-    buff.duration = mTable.getUltBuffDuration(); 
+    buff.duration = ultBuffDuration; 
     buff.stack = -1;
-    buff.ableCount = getAdditional2();
+    buff.ableCount = ultBuffAbleCount;
     buff.durationType = DURATION_TYPE_TURN;
 
     printf("[%s] 反撃バフが適用されました。\n", status.name.c_str());
@@ -89,10 +103,6 @@ void Bailu::applyAdditional1(Character& target, BattleContext& ctx)
     target.addBuff(buff);
 }
 
-int Bailu::getAdditional2() 
-{
-    return status.AdditionalAbility2_isOn ? mTable.getUltAbleCount_On() : mTable.getUltBuffAbleCount_Off();
-}
 
 void Bailu::applyAdditional3(Character& target, BattleContext& ctx)
 {
@@ -324,6 +334,22 @@ void Bailu::onMyTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int se
 
 void Bailu::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {   
+}
+
+void Bailu::onInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Bailu::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Bailu::onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Bailu::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+{
 }
 
 void Bailu::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)

@@ -774,6 +774,22 @@ void Seele::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int sele
     }
 }
 
+void Seele::onInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Seele::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
 void Seele::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
 }

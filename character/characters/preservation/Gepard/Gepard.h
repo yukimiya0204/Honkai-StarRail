@@ -33,6 +33,11 @@ public:
     void onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
     //characters　cppに記述する処理  
     //whatever this character attack to enemies
+	void onInspectEnemy(Enemy& target, BattleContext& ctx, int select) override;
+	void onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select) override;
+	void onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select) override;
+	void onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select) override;
+
     void onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
     void onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
     void onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;

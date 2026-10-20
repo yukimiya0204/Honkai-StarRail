@@ -14,9 +14,9 @@ public:
     ~Bailu() override;
     BailuDamageCalc mDamageCalc;
 
-
-        
-        
+    //テーブルロード
+    void loadPrameters() override;
+    
     //純粋仮想関数
     void useBasicAttack(Enemy& target, BattleContext& ctx, int select) override;
     void useSkill(Enemy& target, BattleContext& ctx, int select) override;
@@ -34,6 +34,11 @@ public:
     void onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
     //characters　cppに記述する処理  
     //whatever this character attack to enemies
+	void onInspectEnemy(Enemy& target, BattleContext& ctx, int select) override;
+	void onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select) override;
+	void onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select) override;
+	void onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select) override;
+
     void onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
     void onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
     void onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
@@ -96,11 +101,24 @@ private:
     BailuTables mTable;
     
     void applyUltBuff(Character& target, BattleContext& ctx);
+    int  getUltBuffAbleCount();
 
     void applyAdditional1(Character& target, BattleContext& ctx);
-    int  getAdditional2() ;
     void applyAdditional3(Character& target, BattleContext& ctx);
 
     bool canApplyGiftForDeath;
-       
+
+    // mTableから取得するパラメータのキャッシュなどをここに記述
+    
+    float basicAttackEP;
+    float basicAttackReduction;
+    float skillEP;
+    float skillHitCount;
+    float skillHealMultiplier;
+    float ultEP;
+    int ultBuffDuration;
+    int ultBuffAbleCount;
+    float additional1BuffValue;
+    int additional1BuffDuration;
+    float additional3BuffValue;
 };

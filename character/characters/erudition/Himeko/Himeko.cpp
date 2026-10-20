@@ -11,9 +11,6 @@
 #include "..\..\..\..\battle\BattleContext.h"
 
 
-
-
-
 Himeko::Himeko()
 {
     //Character基底クラスのメンバを設定
@@ -24,24 +21,35 @@ Himeko::Himeko()
     status.BaseAggro = getBaseAggro(path); //アグロ値の初期化
     mTable.Inititalize(&status);
     mDamageCalc.SetTable(&mTable);
+    loadPrameters();
 
     //固有ステート初期化
-        trailblazingCharges = 0;
-        canFollowUp         = false;
-    //ステータスはCharacterFactory::create()で注入されるので
-    //設定しない
-    //軌跡レベル　上から通常　スキル　ウルト　天賦　秘技
-    SecretTrajectory = false;//bool型
+    trailblazingCharges = 0;
+    canFollowUp         = false;
+}
 
-    BasicAttackHitCount = 2;
-    SkillHitCount_Main = 7;
-    SkillHitCount_Sub  = 3;
-    UltHitCount         = 1;
-    TriggerFollowHitCount = 4;
-
-    status.AdditionalAbility1_isOn = true;//昇格2 true or false
-    status.AdditionalAbility2_isOn = true;//昇格4 true or false
-    status.AdditionalAbility3_isOn = true;//昇格6 true or false    
+void Himeko::loadPrameters()
+{
+    basicAttackEP = mTable.getBasicAttackEP();
+    basicAttackHitCount = mTable.getBasicAttackHitCount();
+    basicAttackReduction = mTable.getBasicAttackReduction();
+    skillEP = mTable.getSkillEP();
+    SkillHitCount_Main = mTable.getSkillHitCount_Main();
+    SkillHitCount_Adj = mTable.getSkillHitCount_Adj();
+    skillReduction_Main = mTable.getSkillReduction_Main();
+    skillReduction_Adj = mTable.getSkillReduction_Adj();
+    ultEP = mTable.getUltEP();
+    ultReduction = mTable.getUltReduction();
+    followUpMaxStack = mTable.getFollowUpMaxStack();
+    followUpEP = mTable.getFollowUpEP();
+    followHitCount = mTable.getFollowHitCount();
+    followUpReduction = mTable.getFollowUpReduction();
+    additional1BaseRate = mTable.getAdditional1BaseRate();
+    additional1DebuffDuration = mTable.getAdditional1DebuffDuration();
+    additional1DebuffValue = mTable.getAdditional1DebuffValue();
+    additional3BoostValue = mTable.getAdditional3BoostValue();
+    additional2DmgBoost = mTable.getAdditional2DmgBoost();
+    additional3HpAboveRate = mTable.getAdditional3HpAboveRate();
 }
 
 
@@ -65,6 +73,7 @@ bool Himeko::hasBurnOrHimekoDebuff(const Enemy& target) const
 //追加能力１
 void Himeko::HimekoAdditional1(Enemy& target)
 {
+    if(!status.AdditionalAbility1_isOn) return;
     float realchance = mDamageCalc.DebuffHitRate_calc(0.50f, status.EffectHit, target.status.EffectRes, target.status.BurnRes);
     // 乱数生成の初期化
     float roll = RandomGen::getRandomFloat();
@@ -81,8 +90,8 @@ void Himeko::HimekoAdditional1(Enemy& target)
             buff.isChar     = true;
             buff.isSkill   = true;
             buff.isDoT = true;
-            buff.value    = 0.30f;
-            buff.duration = 2;
+            buff.value    = additional1DebuffValue;
+            buff.duration = additional1DebuffDuration;
             buff.stack   = 0;
             buff.durationType = DURATION_TYPE_TURN;
         
@@ -97,16 +106,14 @@ void Himeko::HimekoAdditional1(Enemy& target)
 void Himeko::applyAdditional3Boost()
 {
     printf("[昇格６適用前%s 会心率] : %.2f\n", status.name.c_str(), status.CritRate);
-    if(!status.AdditionalAbility3_isOn || !isHpAbove80())
-    {
-        for(size_t i = 0; i < this->buffs.size(); i++)
-        {
-            if(buffs[i].buffId == BUFFID_HIMEKO_ADDITIONAL3)
-            {
-                removeBuffByBuffId(BUFFID_HIMEKO_ADDITIONAL3);
-            }
-        }
+    if(!status.AdditionalAbility3_isOn || !isHpAbove())
         return;
+    for(size_t i = 0; i < this->buffs.size(); i++)
+    {
+        if(buffs[i].buffId == BUFFID_HIMEKO_ADDITIONAL3)
+        {
+            removeBuffByBuffId(BUFFID_HIMEKO_ADDITIONAL3);
+        }
     }
 
     BuffEntry buff;
@@ -119,7 +126,7 @@ void Himeko::applyAdditional3Boost()
         buff.isChar      = true;
         buff.isSkill    = true;
         buff.isDoT = false;
-        buff.value      = 0.15f;
+        buff.value      = additional3BoostValue;
         buff.duration   = -1;
         buff.stack      = 0;
         buff.durationType = DURATION_TYPE_FOREVER;
@@ -131,11 +138,11 @@ void Himeko::applyAdditional3Boost()
 }
 
 
-bool Himeko::isHpAbove80() const 
+bool Himeko::isHpAbove() const 
 {
     if(status.MaxHp <= 0) return false;
     float hpRate = (float)status.CurrentHp / (float)status.MaxHp;
-    return hpRate >= 0.80f;
+    return hpRate >= additional3HpAboveRate;
 }
 
 void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
@@ -157,7 +164,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
     onFirstFollowUpAttackCharacter(targetEnemies, ctx, select);
     applyAdditional3Boost();
     //EPの追加
-    gainEP(10.0f);
+    gainEP(followUpEP);
 
     printf("[%s] 追撃発動！\n", status.name.c_str());
     for(auto& enemy : targetEnemies)
@@ -173,7 +180,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
         }
         else
         {
-            for(int i = 0; i < TriggerFollowHitCount; i++)
+            for(int i = 0; i < followHitCount; i++)
             {
                 // 乱数生成の初期化
                 isCrit = isCritical();
@@ -187,7 +194,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
             }
 
             //靭性削り
-            reductionToughness(target, 10.0f, ELEMENT_FIRE, ctx);
+            reductionToughness(target, followUpReduction, ELEMENT_FIRE, ctx);
 
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "followup_total" );
@@ -243,7 +250,7 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     // ===== 昇格6：HP80%以上なら会心率+15% =====
     applyAdditional3Boost();
     //EPの追加
-    gainEP(20.0f);
+    gainEP(basicAttackEP);
 
     //敵が攻撃可能でないとき
     if(!target.isTargetable())
@@ -255,7 +262,7 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     }
     else
     {
-        for(int i = 0; i < BasicAttackHitCount; i++)
+        for(int i = 0; i < basicAttackHitCount; i++)
         {
             // 乱数生成の初期化
             isCrit = isCritical();
@@ -267,9 +274,8 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
             lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         }
-
         //靭性削り
-        reductionToughness(target, 10.0f, ELEMENT_FIRE, ctx);
+        reductionToughness(target, basicAttackReduction, ELEMENT_FIRE, ctx);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
         //ダメージを与える
@@ -283,10 +289,7 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //キャラの処理
     // ===== 昇格6：HP80%以上なら会心率+15% =====
     applyAdditional3Boost();
-    if(status.AdditionalAbility1_isOn)
-    {
-        HimekoAdditional1(target);   
-    }
+    HimekoAdditional1(target);   
     //敵が弱点撃破されていたら炎核スタックを積む
     if(target.isFirstToughnessBreak())
     {
@@ -337,14 +340,9 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     //キャラの処理
     onFirstSkillCharacter(targetEnemies, ctx, select);
     applyAdditional3Boost();
-    float dmgBoostAdd = 0.20f;
-    if(hasBurnOrHimekoDebuff(target))
-    {
-            status.Skill_DMG_Boost += dmgBoostAdd;
-    }
 
     //EPの追加
-    gainEP(30.0f);
+    gainEP(skillEP);
 
     if(!target.isTargetable())
     {
@@ -369,17 +367,14 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
         }
 
         //靭性削り
-        reductionToughness(target, 20.0f, ELEMENT_FIRE, ctx);
+        reductionToughness(target, skillReduction_Main, ELEMENT_FIRE, ctx);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "skill_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
 
         //キャラの処理
-        if(hasBurnOrHimekoDebuff(target))
-        {
-            status.Skill_DMG_Boost -= dmgBoostAdd;
-        }
+        
     }
 
     //キャラの処理
@@ -410,12 +405,6 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
         lightcone->onFirstInspectEnemylightcone(ctx, t, id);
         float dmg_personal = 0.0f;
 
-        if(hasBurnOrHimekoDebuff(*t))
-        {
-            status.Skill_DMG_Boost += dmgBoostAdd;
-            printf("[昇格4] 燃焼/デバフ確認 → スキルダメージ +20%% [%.2f]\n", status.Skill_DMG_Boost);
-        }
-
         if(!t->isTargetable())
         {
             //ログに記録
@@ -425,7 +414,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
         }
         else
         {
-            for(int i = 0; i < SkillHitCount_Sub; i++)
+            for(int i = 0; i < SkillHitCount_Adj; i++)
             {
                 // 乱数生成の初期化
                 isCrit = isCritical();
@@ -442,7 +431,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
             }
 
             //靭性削り
-            reductionToughness(*t, 10.0f, ELEMENT_FIRE, ctx);
+            reductionToughness(*t, skillReduction_Adj, ELEMENT_FIRE, ctx);
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(t), false, static_cast<int>(dmg_personal), "CtoE", "skill_total" );
             //ダメージを与える
@@ -456,11 +445,6 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
         lightcone->onLastInspectEnemylightcone(ctx, t, id);
         //キャラの処理
         HimekoAdditional1(*t);
-        if(hasBurnOrHimekoDebuff(*t))
-        {
-            status.Skill_DMG_Boost -= dmgBoostAdd;
-            printf("[昇格4] 燃焼/デバフ確認 → スキルダメージ +20%% [%.2f]\n", status.Skill_DMG_Boost);
-        }
     }
 
     //遺物の処理
@@ -472,7 +456,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
-
+    resetEnemyFirstToughness(ctx);
     //[特別処理](攻撃の処理がすべて終了したとき)追撃が発動できるなら発動
     if(canFollowUp)
     {
@@ -511,7 +495,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
 
     //EPの追加と消費
     consumeEP();
-    gainEP(5.0f);
+    gainEP(ultEP);
    
     for(auto& e : enemies)
     {
@@ -536,7 +520,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
             dmg_personal += dmg;
 
             //靭性削り
-            reductionToughness(*e, 20.0f, ELEMENT_FIRE, ctx);
+            reductionToughness(*e, ultReduction, ELEMENT_FIRE, ctx);
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg_personal), "CtoE", "ult_total" );
             lightcone->onCriticalHitlightcone(ctx, e, isCrit, id);
@@ -573,13 +557,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
     applyAdditional3Boost();
 
     //弱点撃破していたらfirstToughnessをリセット
-    for(auto& e : enemies)
-    {
-        if(e->isFirstToughnessBreak())
-        {
-            e->resetFirstToughness();
-        }
-    }
+    resetEnemyFirstToughness(ctx);
 
     //[特別処理](攻撃の処理がすべて終了したとき)追撃が発動できるなら発動
     if(canFollowUp)
@@ -617,16 +595,42 @@ void Himeko::onMyTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int s
 void Himeko::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) {
     // ターン終了時の処理（なければ空でOK）
 }
+void Himeko::onInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+{
+    if(hasBurnOrHimekoDebuff(target))
+    {
+        status.Skill_DMG_Boost += additional2DmgBoost; 
+    }
+}
+
+void Himeko::onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Himeko::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+{
+    if(hasBurnOrHimekoDebuff(target))
+    {
+        status.Skill_DMG_Boost -= additional2DmgBoost; 
+    }
+}
+
 void Himeko::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
 }
 
 void Himeko::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
+    
 }
 
 void Himeko::onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
+    
 }
 
 void Himeko::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)

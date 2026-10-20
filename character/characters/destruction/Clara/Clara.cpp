@@ -22,11 +22,34 @@ Clara::Clara()
     mDamageCalc.SetTable(&mTable);
 
 
-    applyTalentDmgMigrationBuff(); //天賦のダメージ軽減を常時適用する
+    applyGiftDmgMigrationBuff(); //天賦のダメージ軽減を常時適用する
     applyAdditional3Buff(); //追加能力３を常時適用する
 
 }
 
+void Clara::loadPrameters()
+{
+    basicAttackEP = mTable.getBasicAttackEP();
+    BasicAttackHitCount = mTable.getBasicAttackHitCount();
+    basicAttackReduction = mTable.getBasicAttackReduction();
+    skillEP = mTable.getSkillEP();
+    skillHitCount = mTable.getSkillHitCount();
+    skillReduction = mTable.getSkillReduction();
+    ultDmgMitigrationBuffDuration = mTable.getUltDmgMitigrationBuffDuration();
+    ultAggroUpBuffValue = mTable.getUltAggroUpBuffValue();
+    ultAggroUpBuffDuration = mTable.getUltAggroUpBuffDuration();
+    ultCounterAttackStackBuffDuration = mTable.getUltCounterAttackStackBuffDuration();
+    ultCounterAttackStackBuffStack = mTable.getUltCounterAttackStackBuffStack();
+    ultEP = mTable.getUltEP();
+    giftDmgMitigrationBuffValue = mTable.getGiftDmgMitigrationBuffValue();
+    followUpEP = mTable.getFollowUpEP();
+    enhancedFollowUpEP = mTable.getEnhancedFollowUpEP();
+    followUpReduction = mTable.getFollowUpReduction();
+    enhancedFollowUpReduction = mTable.getEnhancedFollowUpReduction();
+    additional1BaseRate = mTable.getAdditional1BaseRate();
+    additional2Res = mTable.getAdditional2Res();
+    additional3BuffValue = mTable.getAdditional3BuffValue();
+}
 
 
 void Clara::applyUltDmgMigrationBuff() 
@@ -42,7 +65,7 @@ void Clara::applyUltDmgMigrationBuff()
     buff.isSkill = true;
     buff.isDoT = false;
     buff.value = mTable.Clara_UltDmgReduceTrajectoryTable.Get(); 
-    buff.duration = 2; 
+    buff.duration = ultDmgMitigrationBuffDuration; 
     buff.stack = -1;
     buff.durationType = DURATION_TYPE_TURN; 
     printf("[%s] ダメージ移行バフが適用されました。\n", status.name.c_str());
@@ -63,8 +86,8 @@ void Clara::applyUltAggroUpBuff()
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = 0.20f; // アグロ +20%
-    buff.duration = 2; 
+    buff.value = ultAggroUpBuffValue; 
+    buff.duration = ultAggroUpBuffDuration; 
     buff.stack = -1;
     buff.durationType = DURATION_TYPE_TURN; 
     printf("[%s] アグロ上昇バフが適用されました。\n", status.name.c_str());
@@ -73,7 +96,7 @@ void Clara::applyUltAggroUpBuff()
     addBuff(buff);
 }
 
-void Clara::applyTalentDmgMigrationBuff() 
+void Clara::applyGiftDmgMigrationBuff() 
 {
     BuffEntry buff;
     buff.sourceId = this->id;
@@ -85,7 +108,7 @@ void Clara::applyTalentDmgMigrationBuff()
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = 0.10f; 
+    buff.value = giftDmgMitigrationBuffValue; 
     buff.duration = -1; // 永続
     buff.stack = -1;
     buff.durationType = DURATION_TYPE_FOREVER; // 永続
@@ -108,7 +131,7 @@ void Clara::applyCounterAttackStackBuff()
     buff.isSkill = true;
     buff.isDoT = false;
     buff.value = 0.0f; 
-    buff.duration = 2; 
+    buff.duration = couinter; 
     buff.stack = 2; 
     buff.durationType = DURATION_TYPE_TURN; 
 
@@ -596,6 +619,22 @@ void Clara::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int sele
 }
     
 
+
+void Clara::onInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Clara::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+{
+}
 
 void Clara::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {

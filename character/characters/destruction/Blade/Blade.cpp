@@ -67,8 +67,45 @@ Blade::Blade()
     status.BaseAggro = getBaseAggro(path); //アグロ値の初期化
     mTable.Inititalize(&status);
     mDamageCalc.SetTable(&mTable);
+    loadPrameters();
 
     isHellscape = false;
+}
+
+float Blade::getUltHpClearRate()
+{
+    return status.AdditionalAbility1_isOn ? mTable.getUltHpClearRate_On() : mTable.getUltHpClearRate_Off();
+}
+
+void Blade::loadPrameters()
+{
+    basicAttackEP = mTable.getBasicAttackEP();
+    enhancedBasicAttackEP = mTable.getEnhancedBasicAttackEP();
+    basicAttackHitCount = mTable.getBasicAttackHitCount();
+    enhancedBasicHitCount = mTable.getEnhancedBasicHitCount();
+    basicAttackReduction = mTable.getBasicAttackReduction();
+    enhancedBasicAttackReduction_Main = mTable.getEnhancedBasicAttackReduction_Main();
+    enhancedBasicAttackReduction_Adjacent = mTable.getEnhancedBasicAttackReduction_Adjacent();
+    basicHpConsumeRate = mTable.getBasicHpConsumeRate();
+    skillDmgBoostBuffDuration = mTable.getSkillDmgBoostBuffDuration();
+    skillEP = mTable.getSkillEP();
+    skillHitCount = mTable.getSkillHitCount();
+    skillHpConsumeRate = mTable.getSkillHpConsumeRate();
+    ultEP = mTable.getUltEP();
+    ultReduction = mTable.getUltReduction();
+    giftMaxStack = mTable.getGiftMaxStack();
+    giftResetStack = mTable.getGiftResetStack();
+    followUpEP = mTable.getFollowUpEP();
+    followUpHitCount = mTable.getFollowUpHitCount();
+    followUpReduction = mTable.getFollowUpReduction();
+    ultHpMaxRate = mTable.getUltHpMaxRate();
+    ultHpConsumeRate = mTable.getUltHpConsumeRate();
+    ultHpClearRate = getUltHpClearRate();
+    followUpHpHealRate = mTable.getFollowUpHpHealRate();
+    additional2HpBoost = mTable.getAdditional2HpBoost();
+    additional2HealedHp = mTable.getAdditional2HealedHp();
+    additional3FollowUpBoost = mTable.getAdditional3FollowUpBoost();
+    additional3Ep = mTable.getAdditional3Ep();
 }
 
 Blade::~Blade()
@@ -114,7 +151,7 @@ void Blade::useNormalBasicAttack(Enemy& target, BattleContext& ctx, int select)
     lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
     onFirstBasicCharacter(targetEnemies, ctx, select);
-    gainEP(mTable.getBasicAttackEP());
+    gainEP(basicAttackEP);
 
 
     printf("[%s] 通常攻撃\n", status.name.c_str());
@@ -129,7 +166,7 @@ void Blade::useNormalBasicAttack(Enemy& target, BattleContext& ctx, int select)
     }
     else
     {
-        for(int i = 0; i < mTable.getBasicAttackHitCount(); i++)
+        for(int i = 0; i < basicAttackHitCount; i++)
         {
             // 乱数生成の初期化
             isCrit = isCritical();
@@ -141,7 +178,7 @@ void Blade::useNormalBasicAttack(Enemy& target, BattleContext& ctx, int select)
             lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         }
         //靭性削り 
-        reductionToughness(target, mTable.getBasicAttackReduction(), ELEMENT_FIRE, ctx);
+        reductionToughness(target, basicAttackReduction, ELEMENT_FIRE, ctx);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
 
@@ -179,7 +216,7 @@ void Blade::useEnhancedBasicAttack(Enemy& target, BattleContext& ctx, int select
     targetEnemies.push_back(&target);
     targetEnemies.insert(targetEnemies.end(), adjacentEnemies.begin(), adjacentEnemies.end());
 
-    gainEP(mTable.getEnhancedBasicAttackEP());
+    gainEP(enhancedBasicAttackEP);
 
     //遺物の処理
     //光円錐の処理
@@ -187,7 +224,7 @@ void Blade::useEnhancedBasicAttack(Enemy& target, BattleContext& ctx, int select
     lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
     onFirstBasicCharacter(targetEnemies, ctx, select);
-    applyHpConsume(mTable.getBasicHpConsumeRate());
+    applyHpConsume(basicHpConsumeRate);
     
     if(!target.isTargetable())
     {
@@ -198,7 +235,7 @@ void Blade::useEnhancedBasicAttack(Enemy& target, BattleContext& ctx, int select
     }
     else
     {
-        for(int i = 0; i < mTable.getBasicAttackHitCount(); i++)
+        for(int i = 0; i < enhancedBasicHitCount; i++)
         {
             //乱数生成の初期化
             isCrit = isCritical();
@@ -211,7 +248,7 @@ void Blade::useEnhancedBasicAttack(Enemy& target, BattleContext& ctx, int select
             lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         }
         //靭性削り
-        reductionToughness(target, mTable.getEnhancedBasicAttackReduction_Main(), ELEMENT_FIRE, ctx);
+        reductionToughness(target, enhancedBasicAttackReduction_Main, ELEMENT_FIRE, ctx);
         //ログに記録
         BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "basic_total" );
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
@@ -234,7 +271,7 @@ void Blade::useEnhancedBasicAttack(Enemy& target, BattleContext& ctx, int select
         }
         else
         {
-            for(int i = 0; i < mTable.getBasicAttackHitCount(); i++)
+            for(int i = 0; i < enhancedBasicHitCount; i++)
             {
                
                 //乱数生成の初期化
@@ -253,7 +290,7 @@ void Blade::useEnhancedBasicAttack(Enemy& target, BattleContext& ctx, int select
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), isCrit, static_cast<int>(dmg_personal), "CtoE", "basic_adjacent_personal" );
             
             //靭性削り
-            reductionToughness(*enemy, mTable.getEnhancedBasicAttackReduction_Adjacent(), ELEMENT_FIRE, ctx);
+            reductionToughness(*enemy, enhancedBasicAttackReduction_Adjacent, ELEMENT_FIRE, ctx);
             enemy->takeDamage(static_cast<int>(dmg_personal), this, "basic_personal", ctx);
         }
     }
@@ -284,7 +321,7 @@ void Blade::useFollowUpAttack(BattleContext& ctx)
     isCritOnAttack = false;
     targetEnemies.insert(targetEnemies.end(), enemies.begin(), enemies.end());
 
-    gainEP(mTable.getFollowUpEP());
+    gainEP(followUpEP);
 
     //遺物の処理
     //光円錐の処理
@@ -308,7 +345,7 @@ void Blade::useFollowUpAttack(BattleContext& ctx)
         }
         else
         {
-            for(int i = 0; i < mTable.getFollowUpHitCount(); i++)
+            for(int i = 0; i < followUpHitCount; i++)
             {
                 // 乱数生成の初期化
                 isCrit = isCritical();
@@ -322,7 +359,7 @@ void Blade::useFollowUpAttack(BattleContext& ctx)
             }
 
             //靭性削り 
-            reductionToughness(*enemy, mTable.getFollowUpReduction(), ELEMENT_FIRE, ctx);
+            reductionToughness(*enemy, followUpReduction, ELEMENT_FIRE, ctx);
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg_personal), "CtoE", "followUp_total" );
             //ダメージを与える
@@ -358,7 +395,7 @@ void Blade::applySkillDmgBoostBuff()
     buff.isSkill = true;
     buff.isDoT = false;
     buff.value = mTable.Blade_SkillTrajectoryTable.Get();
-    buff.duration = mTable.getSkillDmgBoostBuffDuration(); 
+    buff.duration = skillDmgBoostBuffDuration; 
     buff.durationType = DURATION_TYPE_TURN;
 
     addBuff(buff);
@@ -371,21 +408,14 @@ void Blade::applySkillDmgBoostBuff()
 
 void Blade::applyUltHpClear()
 {
-    if(status.AdditionalAbility1_isOn)
-    {
-        ultHpAmount *= mTable.getUltHpClearRate_On();
-    }
-    else
-    {
-        ultHpAmount *= mTable.getUltHpClearRate_Off();
-    }
+    ultHpAmount *= ultHpClearRate;
 }
 
 void Blade::applyUltHalfHp()
 {
-    if(status.CurrentHp > status.MaxHp * mTable.getUltHpConsumeRate())
+    if(status.CurrentHp > status.MaxHp * ultHpConsumeRate)
     {
-        float excessHp = status.CurrentHp - (status.MaxHp * mTable.getUltHpConsumeRate());
+        float excessHp = status.CurrentHp - (status.MaxHp * ultHpConsumeRate);
         status.CurrentHp -= excessHp;
         applyHpPlus(excessHp);
     }
@@ -396,7 +426,7 @@ void Blade::applyAdditional2()
 {
     if(status.AdditionalAbility2_isOn)
     {
-        status.inComingHealingBoost += mTable.getAdditional2HpBoost();
+        status.inComingHealingBoost += additional2HpBoost;
     }
 }
 
@@ -404,7 +434,7 @@ void Blade::applyEpAdditional3()
 {
     if(status.AdditionalAbility3_isOn)
     {
-        gainEP(mTable.getAdditional3Ep());
+        gainEP(additional3Ep);
     }
 }
 
@@ -434,14 +464,14 @@ void Blade::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
     std::vector<Character*> targetCharacters;
     targetCharacters.push_back(this);
 
-    gainEP(mTable.getSkillEP());
+    gainEP(skillEP);
 
     //遺物の処理
     //光円錐の処理
     lightcone->onFirstSkillBufflightcone(ctx, targetCharacters, select, id);
     //キャラの処理
     onFirstSkillBuffCharacter(targetCharacters, ctx, select);
-    applyHpConsume(mTable.getSkillHpConsumeRate());
+    applyHpConsume(skillHpConsumeRate);
     applySkillDmgBoostBuff();
     //アグロ上げる
     
@@ -487,7 +517,7 @@ void Blade::useUltimate(Enemy& target, BattleContext& ctx, int select)
 
     //EPの消費と追加
     consumeEP();
-    gainEP(mTable.getUltEP());
+    gainEP(ultEP);
 
     if(!target.isTargetable())
     {
@@ -506,7 +536,7 @@ void Blade::useUltimate(Enemy& target, BattleContext& ctx, int select)
         dmg_total += dmg;
         
         //靭性削り
-        reductionToughness(target, mTable.getUltReduction(), ELEMENT_FIRE, ctx);
+        reductionToughness(target, ultReduction, ELEMENT_FIRE, ctx);
 
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "ult_total" );
@@ -541,7 +571,7 @@ void Blade::useUltimate(Enemy& target, BattleContext& ctx, int select)
             dmg_personal = dmg;
             
             //靭性削り
-            reductionToughness(*enemy, mTable.getUltReduction(), ELEMENT_FIRE, ctx);
+            reductionToughness(*enemy, ultReduction, ELEMENT_FIRE, ctx);
 
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), isCrit, static_cast<int>(dmg_personal), "CtoE", "ult_total" );
@@ -597,6 +627,22 @@ void Blade::onMyTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int se
 }
 
 void Blade::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+{
+}
+
+void Blade::onInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Blade::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Blade::onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Blade::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
@@ -703,7 +749,7 @@ void Blade::onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, i
 
 void Blade::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
-     int heal = status.MaxHp * mTable.getFollowUpHpHealRate();
+     int heal = status.MaxHp * followUpHpHealRate;
     status.CurrentHp += heal;
     Status_ClampHp(&status);
 
@@ -743,7 +789,7 @@ void Blade::onHealedStart(Character& source, std::vector<Character*>& targets, B
 
 void Blade::onHealedEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
 {
-    float ultHpAmount = (additional2CurrentHp - status.CurrentHp) * mTable.getUltHpClearRate_On();
+    float ultHpAmount = (additional2CurrentHp - status.CurrentHp) * ultHpClearRate;
     applyHpPlus(ultHpAmount);
 }
 
@@ -760,7 +806,7 @@ void Blade::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
     giftStack++;
     canStack = true;
 
-    if(giftStack > mTable.getGiftMaxStack()) 
+    if(giftStack > giftMaxStack) 
     {
         useFollowUpAttack(ctx);
     }

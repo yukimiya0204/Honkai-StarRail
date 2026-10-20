@@ -388,6 +388,22 @@ void Bronya::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int sel
 {
 }
 
+void Bronya::onInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Bronya::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
 void Bronya::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
 }

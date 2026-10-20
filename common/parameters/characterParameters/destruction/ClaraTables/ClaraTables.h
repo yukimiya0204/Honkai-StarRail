@@ -42,10 +42,10 @@ public:
 
     // Additional ability parameters
     // Additional ability 1
-    inline float getUltHpClearRate_On() { return ultHpClearRate_On; }
+    inline float getAdditional1BaseRate() { return additional1BaseRate; }
+
     // Additional ability 2
-    inline float getAdditional2HpBoost() { return additional2HpBoost; }
-    inline float getAdditional2HealedHp() { return additional2HealedHp; }
+    inline float getAdditional2Res() { return additional2Res; }
     // Additional ability 3
     inline float getAdditional3BuffValue() { return additional3BuffValue; }
 
@@ -54,13 +54,13 @@ private:
     // buff parameters
 
     // gained EP parameters
-    float basicAttackEP = 10.0f;
+    const float basicAttackEP = 10.0f;
 
     // hit count parameters
-    float BasicAttackHitCount = 2;
+    const float BasicAttackHitCount = 2;
 
     // reduced toughness parameters
-    float basicAttackReduction = 10.0f;
+    const float basicAttackReduction = 10.0f;
 
     // others parameters
 
@@ -70,28 +70,28 @@ private:
     //character charge stack
 
     // gained EP parameters
-    float skillEP = 30.0f;
+    const float skillEP = 30.0f;
 
     // hit count parameters
-    float skillHitCount = 4;
+    const float skillHitCount = 4;
 
     // reduced toughness parameters
-    float skillReduction = 10.0f;
+    const float skillReduction = 10.0f;
 
     // others parameters
 
 //Ult parameters
     // buff parameters
-    int ultDmgMitigrationBuffDuration = 2;
-    float ultAggroUpBuffValue = 5.0f;
-    int ultAggroUpBuffDuration = 2;
-    int ultCounterAttackStackBuffDuration = 2;
-    int ultCounterAttackStackBuffStack = 2;
+    const int ultDmgMitigrationBuffDuration = 2;
+    const float ultAggroUpBuffValue = 5.0f;
+    const int ultAggroUpBuffDuration = 2;
+    const int ultCounterAttackStackBuffDuration = 2;
+    const int ultCounterAttackStackBuffStack = 2;
 
     // character charge stack
 
     // gained EP parameters
-    float ultEP = 5.0f;
+    const float ultEP = 5.0f;
 
     // hit count parameters
 
@@ -101,32 +101,32 @@ private:
 
 //Gift parameters
     // buff parameters
-    float giftDmgMitigrationBuffValue = 0.10f;
+    const float giftDmgMitigrationBuffValue = 0.10f;
 
     // character charge stack
 
     // gained EP parameters
-    float followUpEP = 5.0f;
-    float enhancedFollowUpEP = 5.0f;
+    const float followUpEP = 5.0f;
+    const float enhancedFollowUpEP = 5.0f;
 
     // hit count parameters
 
     // reduced toughness parameters
-    float followUpReduction = 10.0f;
-    float enhancedFollowUpReduction = 10.0f;
+    const float followUpReduction = 10.0f;
+    const float enhancedFollowUpReduction = 10.0f;
 
     // others parameters
 
 
 // additional ability parameters
     // additional1
-    float ultHpClearRate_On = 0.5f;
+    const float additional1BaseRate = 0.20f;
 
     // additional2
-    float additional2Res
+    const float additional2Res = 0.35f;
 
     // additional3
-    float additional3BuffValue = 0.30f;
+    const float additional3BuffValue = 0.30f;
 
     // others parameters
 };
@@ -134,74 +134,77 @@ private:
 /*
 ClaraTables contains all the trajectory tables related to the character Clara's parameter.
 Tables: 
-    Clara_BasicTrajectoryTable                    軌跡: 通常攻撃　攻撃力参照％
-    Clara_SkillTrajectoryTable                    軌跡: 強化通常攻撃　攻撃力参照％
-    Clara_SkillSvargTrajectoryTable               軌跡: 強化通常攻撃　隣接攻撃力参照％
-    Clara_UltDmgReduceTrajectoryTable             軌跡: スキルバフ   与ダメージ割合％
-    Clara_UltSvargTrajectoryTable                 軌跡: 必殺技回復　最大HP参照％_メイン
-    Clara_GiftTrajectoryTable                     軌跡: 追加攻撃　　最大HP参照％
+    Clara_BasicTrajectoryTable                      軌跡: 通常攻撃　攻撃力参照％
+    Clara_SkillTrajectoryTable                      軌跡: 強化通常攻撃　攻撃力参照％
+    Clara_SkillSvargTrajectoryTable                 軌跡: 強化通常攻撃　隣接攻撃力参照％
+    Clara_UltDmgReduceTrajectoryTable               軌跡: スキルバフ   与ダメージ割合％
+    Clara_UltSvargTrajectoryTable                   軌跡: 必殺技回復　最大HP参照％_メイン
+    Clara_GiftTrajectoryTable                       軌跡: 追加攻撃　　最大HP参照％
 
 通常攻撃パラメータ:
+    -----バフパラメータ-----
+
     -----EP獲得量-----
-    float basicAttackEP                           通常攻撃獲得EP
-    -----靭性削り量-----
-    float basicAttackReduction                    通常攻撃靭性削り
+    float basicAttackEP                             通常攻撃 獲得EP
     -----命中回数-----
-    float BasicAttackHitCount                     通常攻撃命中回数
+    float BasicAttackHitCount                       通常攻撃 命中回数
+    -----靭性削り量-----
+    float basicAttackReduction                      通常攻撃 靭性削り
     -----その他-----
-    通常攻撃HP消費率
 
 スキルパラメータ:
-    -----EP獲得量-----
-    float skillEP                                 スキル獲得EP
-    -----命中回数-----
-    float skillHitCount                           スキル命中回数
     -----バフパラメータ-----
-    スキルダメージ増加バフ持続時間
+
+    -----EP獲得量-----
+    float skillEP                                   スキル 獲得EP
+    -----命中回数-----
+    float skillHitCount                             スキル 命中回数
     -----靭性削り量-----
-    float skillReduction
+    float skillReduction                            スキル 靭性削り      
     -----その他-----
-    スキルHP消費率
 
 必殺技パラメータ:
-    -----EP獲得量-----
-    float ultEP                                   必殺技獲得EP
-    -----靭性削り量-----
-    必殺技靭性削り
+
     -----バフパラメータ-----
-    int ultDmgMitigrationBuffDuration
-    float ultAggroUpBuffValue
-    int ultAggroUpBuffDuration
-    int ultCounterAttackStackBuffDuration
-    int ultCounterAttackStackBuffStack
+    int ultDmgMitigrationBuffDuration               必殺技 バフ ダメージ軽減継続ターン
+    float ultAggroUpBuffValue                       必殺技 バフ アグロ増加率
+    int ultAggroUpBuffDuration                      必殺技 バフ アグロ増加継続ターン
+    int ultCounterAttackStackBuffDuration           必殺技 バフ カウンタースタック継続ターン
+    int ultCounterAttackStackBuffStack              必殺技 バフ カウンタースタック数
+
+    -----EP獲得量-----
+    float ultEP                                     必殺技 獲得EP
+    -----命中回数-----
+    
+    -----靭性削り量-----
+
 
 天賦パラメータ:
-    -----EP獲得量-----
-    float followUpEP                              追加攻撃獲得EP
-    float enhancedFollowUpEP
-    -----靭性削り量-----
-    float followUpReduction                       追加攻撃靭性削り
-    float enhancedFollowUpReduction
-    -----命中回数-----
-    追加攻撃命中回数
-    -----チャージスタック-----
-    追加攻撃チャージスタック最大数
-    追加攻撃チャージスタックリセット値
     -----バフパラメータ-----
-    float giftDmgMitigrationBuffValue
+    float giftDmgMitigrationBuffValue               天賦 バフ ダメージ軽減率  
+    -----チャージスタック-----
+
+    -----命中回数-----
+
+    -----EP獲得量-----
+    float followUpEP                                天賦 追加攻撃 獲得EP
+    float enhancedFollowUpEP                        天賦 強化追加攻撃 獲得EP
+    -----靭性削り量-----
+    float followUpReduction                         天賦 追加攻撃 靭性削り
+    float enhancedFollowUpReduction                 天賦 強化追加攻撃 靭性削り
+
+    
+
     -----その他-----
-    必殺技戦闘中に失ったHP最大率
-    必殺技HP消費率
-    必殺技HP消費率オフ時のクリア率
-    追加攻撃HP回復率
 
 追加能力1:
-    float ultHpClearRate_On                       必殺技HP消費率オン時のクリア率
+    float additional1BaseRate                       追加能力1 基礎確率 
 追加能力2:
-    float additional2HpBoost                      追加能力2のHP増加率
-    float additional2HealedHp                     追加能力2治療量参照 -> 必殺技の累計値に加算される割合
+    float additional2Res                            追加能力2 バフ 行動制限系デバフ抵抗%
 追加能力3:
-    float additional3BuffValue                    追加攻撃ダメージ増加率
-    追加能力3のEP回復量
+    float additional3BuffValue                      追加能力3 バフ 
+そのほか:
+
+
 */
 

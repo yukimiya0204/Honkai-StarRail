@@ -500,6 +500,22 @@ void Kafka::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int sele
 {
 }
 
+void Kafka::onInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Kafka::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Kafka::onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Kafka::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
 void Kafka::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
 }

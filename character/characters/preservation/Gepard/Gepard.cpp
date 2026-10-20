@@ -332,6 +332,22 @@ void Gepard::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int sel
 {
 }
 
+void Gepard::onInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Gepard::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
 void Gepard::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
 }

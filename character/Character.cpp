@@ -1271,6 +1271,19 @@ void Character::printfBuffs(){
 }
 
 
+void Character::onFirstInspectEnemyCharacter(Enemy& target, BattleContext& ctx, int select)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    onOwnInspectEnemy(target, ctx, select);
+    for(auto& member : party)
+    {
+        if(member != this)
+        {
+            member->onInspectEnemy(target, ctx, select);
+        }
+    }
+}
+
 void Character::onFirstBasicCharacter(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
 {
     std::vector<Character*>& party = ctx.getParty();
@@ -1421,6 +1434,19 @@ void Character::onFirstFollowUpAttackCharacter(std::vector<Enemy*>& targetEnemie
         }
     }
     
+}
+
+void Character::onFirstInspectEnemyCharacter(Enemy& target, BattleContext& ctx, int select)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    onOwnInspectEnemyEnd(target, ctx, select);
+    for(auto& member : party)
+    {
+        if(member != this)
+        {
+            member->onInspectEnemyEnd(target, ctx, select);
+        }
+    }
 }
 
 void Character::onLastBasicCharacter(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)

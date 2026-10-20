@@ -12,6 +12,7 @@ class Himeko : public Character{
 public:
     Himeko();
     ~Himeko() override;
+    void loadPrameters() override;
     HimekoDamageCalc mDamageCalc;
 
     //純粋仮想関数
@@ -29,6 +30,13 @@ public:
     void onMyTurnStart(BattleContext& ctx) override;
     void onMyTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
     void onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
+    
+    //敵の中身を見て判断する
+    void onInspectEnemy(Enemy& target, BattleContext& ctx, int select) override;
+    void onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select) override;
+    void onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select) override;
+    void onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select) override;
+
     //characters　cppに記述する処理  
     //whatever this character attack to enemies
     void onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
@@ -94,19 +102,27 @@ private:
     bool hasBurnOrHimekoDebuff(const Enemy& target) const;//追加能力２
     void HimekoAdditional1(Enemy& target);
     void applyAdditional3Boost();    // 追加能力３
-    void removeAdditional3Boost(float added);  // 追加能力３
-    bool isHpAbove80() const; // 追加能力３
-
-    bool SecretTrajectory;
-
-    int BasicAttackHitCount;
-    int SkillHitCount_Main;
-    int SkillHitCount_Sub;
-    int UltHitCount;
-    int TriggerFollowHitCount;
-
-
-    
-    
+    bool isHpAbove() const; // 追加能力３
     void triggerFollowUp(Enemy& target, BattleContext& ctx, int select) ;
+
+    float basicAttackEP;
+    int basicAttackHitCount;
+    float basicAttackReduction;
+    float skillEP;
+    int SkillHitCount_Main;
+    int SkillHitCount_Adj;
+    float skillReduction_Main;
+    float skillReduction_Adj;
+    float ultEP;
+    float ultReduction;
+    int followUpMaxStack;
+    float followUpEP;
+    int followHitCount;
+    float followUpReduction;
+    float additional1BaseRate;
+    int additional1DebuffDuration;
+    float additional1DebuffValue;
+    float additional2DmgBoost;
+    float additional3BoostValue;
+    float additional3HpAboveRate;
 };

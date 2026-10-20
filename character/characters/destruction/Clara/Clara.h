@@ -12,6 +12,7 @@ public:
     
         Clara();
         ~Clara() override;
+    void loadPrameters() override;
     ClaraDamageCalc mDamageCalc;
             
     //純粋仮想関数
@@ -31,6 +32,11 @@ public:
     void onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
     //characters　cppに記述する処理  
     //whatever this character attack to enemies
+	void onInspectEnemy(Enemy& target, BattleContext& ctx, int select) override;
+	void onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select) override;
+	void onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select) override;
+	void onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select) override;
+
     void onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
     void onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
     void onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
@@ -86,10 +92,9 @@ public:
 private:
     ClaraTables mTable;
 
-public:
     void applyUltDmgMigrationBuff();
     void applyUltAggroUpBuff();
-    void applyTalentDmgMigrationBuff();
+    void applyGiftDmgMigrationBuff();
     void applyCounterAttackStackBuff();
     void applyCounterAttackBuff(Enemy& target);
     void applyAdditional3Buff();
@@ -97,5 +102,26 @@ public:
     void useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry& buff, int select);
     
     float CounterAttackDamageMultiplier; // 反撃ダメージ倍率 この倍率は一定であり、追加能力の3である。
+
+    float basicAttackEP;
+    float BasicAttackHitCount;
+    float basicAttackReduction;
+    float skillEP;
+    float skillHitCount;
+    float skillReduction;
+    int ultDmgMitigrationBuffDuration;
+    float ultAggroUpBuffValue;
+    int ultAggroUpBuffDuration;
+    int ultCounterAttackStackBuffDuration;
+    int ultCounterAttackStackBuffStack;
+    float ultEP;
+    float giftDmgMitigrationBuffValue;
+    float followUpEP;
+    float enhancedFollowUpEP;
+    float followUpReduction;
+    float enhancedFollowUpReduction;
+    float additional1BaseRate;
+    float additional2Res;
+    float additional3BuffValue;
 
 };

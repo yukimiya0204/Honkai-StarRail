@@ -588,6 +588,22 @@ void Yanqing::onTurnEnd(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, 
     }
 }
 
+void Yanqing::onInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Yanqing::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
 void Yanqing::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
 }

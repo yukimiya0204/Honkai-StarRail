@@ -20,13 +20,13 @@ private:
 	// buff parameters
 
 	// gained EP parameters
-	float basicAttackEP = 20.0f;
+	const float basicAttackEP = 20.0f;
 
 	// hit count parameters
-	int BasicAttackHitCount = 2;
+	const int BasicAttackHitCount = 2;
 
 	// reduced toughness parameters
-	float basicAttackReduction = 10.0f;
+	const float basicAttackReduction = 10.0f;
 
 	// others parameters
 
@@ -36,7 +36,7 @@ private:
 	//character charge stack
 
 	// gained EP parameters
-	float skillEP = 30.0f;
+	const float skillEP = 30.0f;
 
 	// hit count parameters
 
@@ -50,8 +50,8 @@ private:
 	// character charge stack
 
 	// gained EP parameters
-	float ultEP = 5.0f;
-	float ultTargetEP = 50.0f;
+	const float ultEP = 5.0f;
+	const float ultTargetEP = 50.0f;
 
 	// hit count parameters
 
@@ -78,7 +78,7 @@ private:
 	// additional2
 
 	// additional3
-	float additional3EP = 5.0f;
+	const float additional3EP = 5.0f;
 
 	// others parameters
 };

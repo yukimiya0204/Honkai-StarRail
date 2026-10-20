@@ -20,14 +20,14 @@ private:
 	// buff parameters
 
 	// gained EP parameters
-	float basicAttackEP = 20.0f;
+	const float basicAttackEP = 20.0f;
 
 	// hit count parameters
-	int BasicAttackHitCount = 1;
+	const int BasicAttackHitCount = 1;
 
 	// reduced toughness parameters
-	float basicAttackReduction = 10.0f;
-
+	const float basicAttackReduction = 10.0f;
+	
 	// others parameters
 
 //Skill parameters
@@ -36,7 +36,7 @@ private:
 	//character charge stack
 
 	// gained EP parameters
-	float skillEP = 30.0f;
+	const float skillEP = 30.0f;
 
 	// hit count parameters
 
@@ -50,7 +50,7 @@ private:
 	// character charge stack
 
 	// gained EP parameters
-	float ultEP = 5.0f;
+	const float ultEP = 5.0f;
 
 	// hit count parameters
 
@@ -84,8 +84,12 @@ private:
 /*
 BronyaTables contains all the trajectory tables related to the character Bronya's parameter.
 Tables: 
-					軌跡: 
-					軌跡: 
+	Bronya_BasicTrajectoryTable						軌跡:
+	Bronya_SkillTrajectoryTable
+	Bronya_UltAtttackBoostTrajectoryTable
+	Bronya_UltCritDmgTrajectoryTable
+	Bronya_UltConstantCritDmgTrajectoryTable
+	Bronya_GiftTrajectoryTable
 
 
 通常攻撃パラメータ:

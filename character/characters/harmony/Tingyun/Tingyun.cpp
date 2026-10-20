@@ -390,6 +390,22 @@ void Tingyun::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int se
 {
 }
 
+void Tingyun::onInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Tingyun::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
 void Tingyun::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
 }

@@ -12,6 +12,7 @@ class Blade : public Character{
 public:
     Blade();
     ~Blade() override;
+    void loadPrameters() override;
 
     BladeDamageCalc mDamageCalc;
 
@@ -32,6 +33,11 @@ public:
     void onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
     //characters　cppに記述する処理  
     //whatever this character attack to enemies
+	void onInspectEnemy(Enemy& target, BattleContext& ctx, int select) override;
+	void onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select) override;
+	void onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select) override;
+	void onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select) override;
+
     void onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
     void onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
     void onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
@@ -92,6 +98,7 @@ public:
     float ultHpAmount;
 private:
     BladeTables mTable;
+    float getUltHpClearRate();
 
     void applyHpConsume(float rate);
     void applyHpPlus(float amount);
@@ -111,6 +118,34 @@ private:
     bool isHellscape = false; //地獄変状態かどうか
 
     float additional2CurrentHp = 0.0f;
+
+    float basicAttackEP;
+    float enhancedBasicAttackEP;
+    int basicAttackHitCount;
+    int enhancedBasicHitCount;
+    float basicAttackReduction;
+    float enhancedBasicAttackReduction_Main;
+    float enhancedBasicAttackReduction_Adjacent;
+    float basicHpConsumeRate;
+    int skillDmgBoostBuffDuration;
+    float skillEP;
+    int skillHitCount;
+    float skillHpConsumeRate;
+    float ultEP;
+    float ultReduction;
+    int giftMaxStack;
+    int giftResetStack;
+    float followUpEP;
+    int followUpHitCount;
+    float followUpReduction;
+    float ultHpMaxRate;
+    float ultHpConsumeRate;
+    float ultHpClearRate;
+    float followUpHpHealRate;
+    float additional2HpBoost;
+    float additional2HealedHp;
+    float additional3FollowUpBoost;
+    float additional3Ep;
 };
 
 

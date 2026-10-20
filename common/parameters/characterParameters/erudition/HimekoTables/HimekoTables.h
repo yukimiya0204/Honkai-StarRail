@@ -14,19 +14,53 @@ public:
 	TrajectoryTable Himeko_UltTrajectoryTable;
 	TrajectoryTable Himeko_GiftTrajectoryTable;
 
+	//以下にget関数記述
+	// Basic attack parameters
+	inline float getBasicAttackEP() { return basicAttackEP; }
+	inline int getBasicAttackHitCount() { return basicAttackHitCount; }
+	inline float getBasicAttackReduction() { return basicAttackReduction; }
+
+	// Skill parameters
+	inline float getSkillEP() { return skillEP; }
+	inline int getSkillHitCount_Main() { return SkillHitCount_Main; }
+	inline int getSkillHitCount_Adj() { return SkillHitCount_Adj; }
+	inline float getSkillReduction_Main() { return skillReduction_Main; }
+	inline float getSkillReduction_Adj() { return skillReduction_Adj; }
+
+	// Ult parameters
+	inline float getUltEP() { return ultEP; }
+	inline float getUltReduction() { return ultReduction; }
+
+	// Gift parameters
+	inline int getFollowUpMaxStack() { return followUpMaxStack; }
+	inline float getFollowUpEP() { return followUpEP; }
+	inline int getFollowHitCount() { return followHitCount; }
+	inline float getFollowUpReduction() { return followUpReduction; }
+
+	// Additional ability parameters
+	// Additional ability 1
+	inline float getAdditional1BaseRate() { return additional1BaseRate; }
+	inline int getAdditional1DebuffDuration() { return additional1DebuffDuration; }
+	inline float getAdditional1DebuffValue() { return additional1DebuffValue; }
+	// Additional ability 2
+	inline float getAdditional2DmgBoost() { return additional2DmgBoost; }
+	// Additional ability 3
+	inline float getAdditional3BoostValue() { return additional3BoostValue; }
+	inline float getAdditional3HpAboveRate() { return additional3HpAboveRate; }
+
 
 private: 
 //Basic attack parameters
 	// buff parameters
 
 	// gained EP parameters
-	float basicAttackEP = 20.0f;
+	const float basicAttackEP = 20.0f;
 
 	// hit count parameters
-	int basicAttackHitCount = 2;
+	const int basicAttackHitCount = 2;
 
 	// reduced toughness parameters
-	float basicAttackReduction = 10.0f;
+	const float basicAttackReduction = 10.0f;
 
 	// others parameters
 
@@ -36,15 +70,15 @@ private:
 	//character charge stack
 
 	// gained EP parameters
-	float skillEP = 30.0f;
+	const float skillEP = 30.0f;
 
 	// hit count parameters
-	int SkillHitCount_Main = 7;
-	int SkillHitCount_Sub = 3;
+	const int SkillHitCount_Main = 7;
+	const int SkillHitCount_Adj = 3;
 
 	// reduced toughness parameters
-	float skillReduction_Main = 20.0f;
-	float skillReduction_Adj = 10.0f;
+	const float skillReduction_Main = 20.0f;
+	const float skillReduction_Adj = 10.0f;
 
 //Ult parameters
 	// buff parameters
@@ -52,38 +86,40 @@ private:
 	// character charge stack
 
 	// gained EP parameters
-	float ultEP = 5.0f;
+	const float ultEP = 5.0f;
 
 	// hit count parameters
-	int UltHitCount = 1;
 
 	// reduced toughness parameters
-	float ultReduction = 20.0f;
+	const float ultReduction = 20.0f;
 
 //Gift parameters
 	// buff parameters
 
 	// character charge stack
-
+	const int followUpMaxStack = 3;
 	// gained EP parameters
-	float followUpEP = 10.0f;
+	const float followUpEP = 10.0f;
 
 	// hit count parameters
-	int TriggerFollowHitCount = 4;
+	const int followHitCount = 4;
 
 	// reduced toughness parameters
-	float followUpReduction = 10.0f;
+	const float followUpReduction = 10.0f;
 
 	// others parameters
 
 // additional ability parameters
 	// additional1
-	float additionalBaseRate = 0.50f;
-
+	const float additional1BaseRate = 0.50f;
+	const int additional1DebuffDuration = 2;
+	const float additional1DebuffValue = 0.30f;
 	// additional2
+	const float additional2DmgBoost = 0.20f;
 
 	// additional3
-
+	const float additional3BoostValue = 0.15f;
+	const float additional3HpAboveRate = 0.80f;
 	// others parameters
 
 };
@@ -91,8 +127,11 @@ private:
 /*
 HimekoTables contains all the trajectory tables related to the character Himeko's parameter.
 Tables: 
-                    軌跡: 
-                    軌跡: 
+    Himeko_BasicTrajectoryTable					軌跡: 通常攻撃 攻撃力参照％
+	Himeko_SkillSingleTrajectoryTable			軌跡: 戦闘スキル 攻撃力参照％＿メイン
+	Himeko_SkillAdjacentTrajectoryTable			軌跡: 戦闘スキル 攻撃力参照％＿隣接
+	Himeko_UltTrajectoryTable					軌跡: 必殺技 攻撃力参照％
+	Himeko_GiftTrajectoryTable                	軌跡: 天賦 追加攻撃 攻撃力参照％
 
 
 通常攻撃パラメータ:
@@ -101,10 +140,13 @@ Tables:
     -----チャージスタック-----
     
     -----EP獲得量-----
-
+	float basicAttackEP							通常攻撃 獲得EP
+	
     -----命中回数-----
+	int basicAttackHitCount						通常攻撃 命中回数
     
     -----靭性削り量-----
+	float basicAttackReduction					通常攻撃 靭性削り
     
     -----その他-----
 
@@ -114,10 +156,15 @@ Tables:
     -----チャージスタック-----
     
     -----EP獲得量-----
+	float skillEP								スキル 獲得EP
 
     -----命中回数-----
+	int SkillHitCount_Main						スキル 命中回数
+	int SkillHitCount_Adj						スキル 隣接命中回数
     
     -----靭性削り量-----
+	float skillReduction_Main					スキル 靭性削り
+	float skillReduction_Adj					スキル 隣接靭性削り
     
     -----その他-----
 
@@ -127,10 +174,12 @@ Tables:
     -----チャージスタック-----
     
     -----EP獲得量-----
+	float ultEP									必殺技 獲得EP
 
     -----命中回数-----
     
     -----靭性削り量-----
+	float ultReduction							必殺技 靭性削り
     
     -----その他-----
 
@@ -138,20 +187,29 @@ Tables:
     -----バフパラメータ-----
 
     -----チャージスタック-----
+	int followUpMaxStack						天賦 追加攻撃 最大チャージスタック数
     
     -----EP獲得量-----
+	float followUpEP							天賦 追加攻撃 獲得EP
 
     -----命中回数-----
+	int followHitCount							天賦 追加攻撃 命中回数
     
     -----靭性削り量-----
+	float followUpReduction						天賦 追加攻撃 靭性削り
     
     -----その他-----
   
 
 追加能力1:
+	float additional1BaseRate					追加能力1 デバフDOT基礎確率
+	int additional1DebuffDuration				追加能力1 デバフDOT継続ターン
+	float additional1DebuffValue				追加能力1 デバフDOT攻撃力参照％　
     
 追加能力2:
+	float additional2DmgBoost					追加能力2 バフ 戦闘スキルダメージ上昇％
     
 追加能力3:
+	float additional3BoostValue					追加能力3 バフ 会心率上昇%
     
 */

@@ -45,12 +45,12 @@ private:
     // buff parameters
 
     // gained EP parameters
-    float basicAttackEP = 20.0f;
+    const float basicAttackEP = 20.0f;
 
     // hit count parameters
 
     // reduced toughness parameters
-    float basicAttackReduction = 10.0f;
+    const float basicAttackReduction = 10.0f;
 
     // others parameters
 
@@ -60,30 +60,30 @@ private:
     //character charge stack
 
     // gained EP parameters
-    float skillEP = 30.0f;
+    const float skillEP = 30.0f;
 
     // hit count parameters
-    float skillHitCount = 2;
+    const float skillHitCount = 2;
 
     // reduced toughness parameters
 
     // others parameters
-    float skillHealMultiplier = 0.15f;
+    const float skillHealMultiplier = 0.15f;
 
 //Ult parameters
     // buff parameters
-
+    const int ultBuffAbleCount_Off = 2;               
     // character charge stack
 
     // gained EP parameters
-    float ultEP = 5.0f;
+    const float ultEP = 5.0f;
 
     // hit count parameters
 
     // reduced toughness parameters
 
     // others parameters
-    int ultBuffDuration = 2;
+    const int ultBuffDuration = 2;
 
 //Gift parameters
     // buff parameters
@@ -100,15 +100,15 @@ private:
 
 // additional ability parameters
     // additional1
-    float additional1BuffValue = 0.10f;
-    int additional1BuffDuration = 2;
+    const float additional1BuffValue = 0.10f;
+    const int additional1BuffDuration = 2;
 
     // additional2
-    int ultBuffAbleCount_Off = 2;
-    int ultAbleCount_On = 3;
+    const int ultBuffAbleCount_Off = 2;
+    const int ultAbleCount_On = 3;
 
     // additional3
-    float additional3BuffValue = 0.10f;
+    const float additional3BuffValue = 0.10f;
 
     // others parameters
 
@@ -118,18 +118,15 @@ private:
 BailuTables contains all the trajectory tables related to the character Bailu's parameter.
 Tables: 
 
-    Bailu_BasicTrajectoryTable                軌跡: 通常攻撃　攻撃力参照％
-
-    Bailu_SkillTrajectoryTable                軌跡: スキル回復　最大HP参照％
-    Bailu_SkillValueTrajectoryTable           軌跡: スキル回復　定数
-
-    Bailu_UltTrajectoryTable                  軌跡: 必殺技回復　最大HP参照％
-    Bailu_UltValueTrajectoryTable             軌跡: 必殺技回復　定数
-
-    Bailu_GiftTrajectoryTable                 軌跡: 天賦回復　最大HP参照％
-    Bailu_GiftValueTrajectoryTable            軌跡: 天賦回復　定数
-    Bailu_GiftForDeathTrajectoryTable         軌跡: 死亡時復活回復　最大HP参照％
-    Bailu_GiftForDeathValueTrajectoryTable    軌跡: 死亡時復活回復　定数
+    Bailu_BasicTrajectoryTable                  軌跡: 通常攻撃　攻撃力参照％
+    Bailu_SkillTrajectoryTable                  軌跡: スキル回復　最大HP参照％
+    Bailu_SkillValueTrajectoryTable             軌跡: スキル回復　定数
+    Bailu_UltTrajectoryTable                    軌跡: 必殺技回復　最大HP参照％
+    Bailu_UltValueTrajectoryTable               軌跡: 必殺技回復　定数
+    Bailu_GiftTrajectoryTable                   軌跡: 天賦回復　最大HP参照％
+    Bailu_GiftValueTrajectoryTable              軌跡: 天賦回復　定数
+    Bailu_GiftForDeathTrajectoryTable           軌跡: 死亡時復活回復　最大HP参照％
+    Bailu_GiftForDeathValueTrajectoryTable      軌跡: 死亡時復活回復　定数
 
 通常攻撃パラメータ:
 
@@ -138,12 +135,12 @@ Tables:
     -----チャージスタック-----
 
     -----EP獲得量-----
-    float basicAttackEP                       通常攻撃獲得EP
+    float basicAttackEP                         通常攻撃 獲得EP
 
     -----命中回数-----
 
     -----靭性削り量-----
-    float basicAttackReduction                通常攻撃靭性削り
+    float basicAttackReduction                  通常攻撃 靭性削り
 
     -----その他-----
 
@@ -154,25 +151,25 @@ Tables:
     -----チャージスタック-----
 
     -----EP獲得量-----
-    float skillEP                             スキル獲得EP
+    float skillEP                               スキル 獲得EP
 
     -----命中回数-----
-    float skillHitCount                       スキル命中回数
+    float skillHitCount                         スキル 命中回数
 
     -----靭性削り量-----
 
     -----その他-----
-    float skillHealMultiplier                 スキル回復減衰率
+    float skillHealMultiplier                   スキル 回復減衰率
 
 必殺技パラメータ:
 
     -----バフパラメータ-----
-    int ultBuffDuration                       必殺技バフ持続時間
+    int ultBuffDuration_isOff                   必殺技 バフ 適用回数(追加能力2オフ時)
 
     -----チャージスタック-----
 
     -----EP獲得量-----
-    float ultEP                               必殺技獲得EP
+    float ultEP                                 必殺技 獲得EP
 
     -----命中回数-----
 
@@ -195,15 +192,14 @@ Tables:
     -----その他-----
 
 追加能力1:
-    float additional1BuffValue                追加1バフ値
-    int additional1BuffDuration               追加1バフ持続時間
+    float additional1BuffValue                  追加能力1 バフ なんの値
+    int additional1BuffDuration                 追加能力1 バフ なんの持続時間
 
 追加能力2:
-    int ultBuffAbleCount_Off                  必殺技バフ適用回数（追加能力2オフ時）
-    int ultAbleCount_On                       必殺技バフ適用回数（追加能力2オン時）
+    int ultAbleCount_On                         追加能力2 必殺技 バフ適用回数（追加能力2オン時）
 
 追加能力3:
-    float additional3BuffValue                追加3バフ値
+    float additional3BuffValue                  追加能力3 バフ値
 
 そのほか:
     （該当する個別パラメータなし）

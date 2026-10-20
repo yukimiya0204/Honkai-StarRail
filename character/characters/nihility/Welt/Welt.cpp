@@ -660,6 +660,22 @@ void Welt::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int selec
 {
 }
 
+void Welt::onInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
+void Welt::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+{
+}
+
 void Welt::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
 }
