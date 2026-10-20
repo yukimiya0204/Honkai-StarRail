@@ -41,7 +41,7 @@ public:
         HealType type,
         float parameter1,
         float parameter2
-    ){};
+    ){ return 0.0f; };
 
     //回復量計算
     float Heal_calc(const float baseHeal, const float healingBoost, const float additive);
