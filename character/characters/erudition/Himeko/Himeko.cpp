@@ -208,11 +208,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
     //フラグをリセット
     canFollowUp = false;
 
-    //弱点撃破していたらfirstToughnessをリセット
-    if(target.isFirstToughnessBreak())
-    {
-        target.resetFirstToughness();
-    }
+    resetEnemyFirstToughness(ctx);
 
 }
 
@@ -406,11 +402,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
     //光円錐の処理
     lightcone->onLastInspectEnemylightcone(ctx, &target, id);
-    //弱点撃破していたらfirstToughnessをリセット
-    if(target.isFirstToughnessBreak())
-    {
-        target.resetFirstToughness();
-    }
+    resetEnemyFirstToughness(ctx);
 
     //隣接する敵
     for(auto t : targets)

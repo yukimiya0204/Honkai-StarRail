@@ -285,10 +285,7 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     //敵を倒したときにバフを追加する処理
     //弱点撃破していたらfirstToughnessをリセット
-    if(target.isFirstToughnessBreak())
-    {
-        target.resetFirstToughness();
-    }    
+    resetEnemyFirstToughness(ctx);
 }
 
 void Tingyun::useSkill(Enemy& target, BattleContext& ctx, int select)

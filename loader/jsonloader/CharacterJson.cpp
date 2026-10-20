@@ -56,6 +56,14 @@ Status CharacterJson::loadCharacterStatus(const std::string& name) {
     s.EnergyRegene  = data.value("EnergyRegene", 1.0f); // 初期値1.0fのためそのまま維持
     s.EffectHit     = data.value("EffectHit", 0.0f);
     s.EffectRes     = data.value("EffectRes", 0.0f);
+    s.BleedRes      = data.value("BleedRes", 0.0f);
+    s.BurnRes       = data.value("BurnRes", 0.0f);
+    s.FrozenRes     = data.value("FrozenRes", 0.0f);
+    s.ShockRes      = data.value("ShockRes", 0.0f);
+    s.WindSheerRes  = data.value("WindSheerRes", 0.0f);
+    s.EntanglementRes = data.value("EntanglementRes", 0.0f);
+    s.ImprisonmentRes = data.value("ImprisonmentRes", 0.0f);
+    s.ControlEffectsRes = data.value("ControlEffectsRes", 0.0f);
     s.Elation       = data.value("Elation", 0.0f);
 
     s.Shield        = data.value("Shield", 0.0f);

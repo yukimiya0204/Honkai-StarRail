@@ -293,10 +293,7 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //弱点撃破していたらfirstToughnessをリセット
-    if(target.isFirstToughnessBreak())
-    {
-        target.resetFirstToughness();
-    }
+    resetEnemyFirstToughness(ctx);
 
 }
 
@@ -385,10 +382,7 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
     }
 
     //弱点撃破していたらfirstToughnessをリセット
-    if(target.isFirstToughnessBreak())
-    {
-        target.resetFirstToughness();
-    }   
+    resetEnemyFirstToughness(ctx);
 
 }
 
@@ -557,10 +551,7 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
         zouhuku = false;
     }
     //弱点撃破していたらfirstToughnessをリセット
-    if(target.isFirstToughnessBreak())
-    {
-        target.resetFirstToughness();
-    }
+    resetEnemyFirstToughness(ctx);
 }
 
 
@@ -644,10 +635,7 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
         zouhuku = false;
     }
     //弱点撃破していたらfirstToughnessをリセット
-    if(target.isFirstToughnessBreak())
-    {
-        target.resetFirstToughness();
-    }
+    resetEnemyFirstToughness(ctx);
 } 
 
 
@@ -722,10 +710,7 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
     }
 
     //弱点撃破していたらfirstToughnessをリセット
-    if(target.isFirstToughnessBreak())
-    {
-        target.resetFirstToughness();
-    }
+    resetEnemyFirstToughness(ctx);
     
 }
 

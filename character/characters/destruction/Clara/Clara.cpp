@@ -21,15 +21,10 @@ Clara::Clara()
     mTable.Inititalize(&status);
     mDamageCalc.SetTable(&mTable);
 
-    CounterAttackDamageMultiplier = 0.0f; 
 
     applyTalentDmgMigrationBuff(); //天賦のダメージ軽減を常時適用する
     applyAdditional3Buff(); //追加能力３を常時適用する
 
-    if(isBuffActive(BUFFID_CLARA_ADDITIONAL3))
-    {
-        CounterAttackDamageMultiplier = 0.30f; // 反撃ダメージ倍率　追加能力の3である。
-    }
 }
 
 
@@ -227,10 +222,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx, int select)
     // キャラの処理
     onLastFollowUpAttackCharacter(targetEnemies, ctx, select);
     // 弱点撃破していたらfirstToughnessをリセット
-    if(e->isFirstToughnessBreak())
-    {
-        e->resetFirstToughness();
-    }
+    resetEnemyFirstToughness(ctx);
 }
         
         
@@ -274,9 +266,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
     // EPの追加
     gainEP(5.0f);
 
-    
     printf("[%s] 反撃（スタック）\n", status.name.c_str());
-
 
     // 敵が攻撃可能でないとき
     if(!e->isTargetable())
@@ -347,8 +337,6 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
             //光円錐の処理
             lightcone->onLastInspectEnemylightcone(ctx, adjacentEnemy, id);
             //キャラの処理
-            //弱点撃破していたらfirstToughnessをリセット
-            resetEnemyFirstToughness(ctx);
         }
     }
     //すべての隣接する敵の攻撃が終了した
@@ -357,6 +345,8 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
     lightcone->onLastFollowUpAttacklightcone(ctx, targetEnemies, select, id);
     //キャラの処理
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
+    //弱点撃破していたらfirstToughnessをリセット
+    resetEnemyFirstToughness(ctx);
 }
 
 Clara::~Clara()
@@ -429,10 +419,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //弱点撃破していたらfirstToughnessをリセット
-    if(target.isFirstToughnessBreak())
-    {
-        target.resetFirstToughness();
-    }
+    resetEnemyFirstToughness(ctx);
 
 }
 
@@ -523,8 +510,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
         //光円錐の処理
         lightcone->onLastInspectEnemylightcone(ctx, e, id);
         //キャラの処理
-        //弱点撃破していたらfirstToughnessをリセット
-        resetEnemyFirstToughness(ctx);
+
     }
     //すべての敵の攻撃が終了した
     //遺物の処理
@@ -536,6 +522,8 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
+    //弱点撃破していたらfirstToughnessをリセット
+    resetEnemyFirstToughness(ctx);
 
 }
 

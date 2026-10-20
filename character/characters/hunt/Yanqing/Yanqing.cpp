@@ -398,10 +398,7 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     //敵を倒したときにバフを追加する処理
     //弱点撃破していたらfirstToughnessをリセット
-    if(target.isFirstToughnessBreak())
-    {
-        target.resetFirstToughness();
-    }    
+    resetEnemyFirstToughness(ctx);
 }
 
 
@@ -473,10 +470,7 @@ void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
 
     //敵を倒したときにバフを追加する処理
     //弱点撃破していたらfirstToughnessをリセット
-    if(target.isFirstToughnessBreak())
-    {
-        target.resetFirstToughness();
-    }    
+    resetEnemyFirstToughness(ctx);
 
 }
 
@@ -546,10 +540,7 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //弱点撃破していたらfirstToughnessをリセット
-    if(target.isFirstToughnessBreak())
-    {
-        target.resetFirstToughness();
-    }
+    resetEnemyFirstToughness(ctx);
     
 }
 

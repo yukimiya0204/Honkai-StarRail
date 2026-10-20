@@ -60,6 +60,7 @@ public:
     float AggroTargetSelect(std::vector<Character*>& party);
 
     //基礎確率計算(命中率計算)
+    float HitRate_calc(const Character* character, const Enemy* enemy);
     float DebuffHitRate_calc(const float baseHitRate,
         const float effectHit, const float effectResTarget, const float debuffResTarget);
 

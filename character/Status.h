@@ -141,6 +141,16 @@ typedef struct{
     Rate Follow_DMG_Taken;
     Rate Dot_DMG_Taken;
     Rate Additional_DMG_Taken;
+    //デバフ付与耐性
+    Rate Bleed_RES;
+    Rate Burn_RES;
+    Rate Frozen_RES;
+    Rate Shock_RES;
+    Rate WindShear_RES;
+    Rate Entanglement_RES;
+    Rate Imprisonment_RES;
+    Rate ControlEffects_RES;
+    
     //ダメージ減少
     Rate Dmg_Migration;
     //弱体化

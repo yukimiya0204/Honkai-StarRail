@@ -18,94 +18,115 @@ public:
     TrajectoryTable Blade_UltAdjacentHpTotalTrajectoryTable;
     TrajectoryTable Blade_FollowUpTrajectoryTable;
 
-    // gained EP parameters
+    // Basic attack parameters
     inline float getBasicAttackEP() { return basicAttackEP; }
     inline float getEnhancedBasicAttackEP() { return enhancedBasicAttackEP; }
-    inline float getSkillEP() { return skillEP; }
-    inline float getUltEP() { return ultEP; }
-    inline float getFollowUpEP() { return followUpEP; }
-
-    //reduced toughness parameters
     inline float getBasicAttackReduction() { return basicAttackReduction; }
     inline float getEnhancedBasicAttackReduction_Main() { return enhancedBasicAttackReduction_Main; }
     inline float getEnhancedBasicAttackReduction_Adjacent() { return enhancedBasicAttackReduction_Adjacent; }
-    inline float getUltReduction() { return ultReduction; }
-    inline float getFollowUpReduction() { return followUpReduction; }
-
-    // hit count parameters
     inline float getBasicAttackHitCount() { return BasicAttackHitCount; }
     inline float getEnhancedBasicHitCount() { return EnhancedBasicHitCount; }
+    inline float getBasicHpConsumeRate() { return basicHpConsumeRate; }
+
+    // Skill parameters
+    inline float getSkillEP() { return skillEP; }
     inline float getSkillHitCount() { return skillHitCount; }
-    inline float getFollowUpHitCount() { return FollowUpHitCount; }
-
-    // buff parameters
     inline int getSkillDmgBoostBuffDuration() { return skillDmgBoostBuffDuration; }
+    inline float getSkillHpConsumeRate() { return skillHpConsumeRate; }
 
-    // character charge stack
+    // Ult parameters
+    inline float getUltEP() { return ultEP; }
+    inline float getUltReduction() { return ultReduction; }
+
+    // Gift parameters
     inline int getGiftMaxStack() { return giftMaxStack; }
     inline int getGiftResetStack() { return giftResetStack; }
+    inline float getFollowUpEP() { return followUpEP; }
+    inline float getFollowUpHitCount() { return FollowUpHitCount; }
+    inline float getFollowUpReduction() { return followUpReduction; }
+    inline float getUltHpMaxRate() { return ultHpMaxRate; }
+    inline float getUltHpConsumeRate() { return ultHpConsumeRate; }
+    inline float getUltHpClearRate_Off() { return ultHpClearRate_Off; }
+    inline float getFollowUpHpHealRate() { return followUpHpHealRate; }
 
-    // additional ability parameters
-    // additional1
+    // Additional ability parameters
+    // Additional ability 1
     inline float getUltHpClearRate_On() { return ultHpClearRate_On; }
-
-    // additional2
+    // Additional ability 2
     inline float getAdditional2HpBoost() { return additional2HpBoost; }
     inline float getAdditional2HealedHp() { return additional2HealedHp; }
-
-    // additional3
+    // Additional ability 3
     inline float getAdditional3FollowUpBoost() { return additional3FollowUpBoost; }
     inline float getAdditional3Ep() { return additional3Ep; }
 
-    // others parameters
-    inline float getBasicHpConsumeRate() { return basicHpConsumeRate; }
-    inline float getSkillHpConsumeRate() { return skillHpConsumeRate; }
-    inline float getUltHpConsumeRate() { return ultHpConsumeRate; }
-    inline float getUltHpClearRate_Off() { return ultHpClearRate_Off; }
-    inline float getUltHpMaxRate() { return ultHpMaxRate; }
-    inline float getFollowUpHpHealRate() { return followUpHpHealRate; }
-
 private:
 //Basic attack parameters
+    // buff parameters
+
     // gained EP parameters
     float basicAttackEP = 20.0f;
     float enhancedBasicAttackEP = 30.0f;
-    //reduced toughness parameters
-    float basicAttackReduction = 10.0f;
-    float enhancedBasicAttackReduction_Main = 30.0f;
-    float enhancedBasicAttackReduction_Adjacent = 10.0f;
+
     // hit count parameters
     int BasicAttackHitCount = 2;
     int EnhancedBasicHitCount = 2;
+
+    // reduced toughness parameters
+    float basicAttackReduction = 10.0f;
+    float enhancedBasicAttackReduction_Main = 30.0f;
+    float enhancedBasicAttackReduction_Adjacent = 10.0f;
+
     // others parameters
     float basicHpConsumeRate = 0.10f;
 
 //Skill parameters
-    // gained EP parameters
-    float skillEP = 30.0f;
-    float skillHitCount = 3;
     // buff parameters
     int skillDmgBoostBuffDuration = 3;
+
+    //character charge stack
+
+    // gained EP parameters
+    float skillEP = 30.0f;
+
+    // hit count parameters
+    int skillHitCount = 3;
+
+    // reduced toughness parameters
+
     // others parameters
     float skillHpConsumeRate = 0.30f;
 
 //Ult parameters
+    // buff parameters
+
+    // character charge stack
+
     // gained EP parameters
     float ultEP = 5.0f;
+
+    // hit count parameters
+
     // reduced toughness parameters
     float ultReduction = 10.0f;
 
+    // others parameters
 
 //Gift parameters
-    // gained EP parameters
-    float followUpEP = 10.0f;
-    // reduced toughness parameters
-    float followUpReduction = 10.0f;
-    // hit count parameters
-    float FollowUpHitCount = 3;
+    // buff parameters
+
     // character charge stack
     int giftMaxStack = 5;
     int giftResetStack = 0;
+
+    // gained EP parameters
+    float followUpEP = 10.0f;
+
+    // hit count parameters
+    int FollowUpHitCount = 3;
+
+    // reduced toughness parameters
+    float followUpReduction = 10.0f;
+
     // others parameters
     float ultHpMaxRate = 0.90f;
     float ultHpConsumeRate = 0.50f;
@@ -124,7 +145,6 @@ private:
     float additional3Ep = 15.0f;
 
     // others parameters
-    
 
 };
 

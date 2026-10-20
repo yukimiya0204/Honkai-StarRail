@@ -180,10 +180,7 @@ void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //弱点撃破していたらfirstToughnessをリセット
-    if(target.isFirstToughnessBreak())
-    {
-        target.resetFirstToughness();
-    }
+    resetEnemyFirstToughness(ctx);
 }
 
 void Bailu::useSkill(Enemy& target, BattleContext& ctx, int select)
@@ -206,7 +203,7 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
 
     
     //回復量の計算
-    float healAmount = mDamageCalc.Heal(status, target.status, Skill, 0.0f, 0.0f);
+    float healAmount = mDamageCalc.Heal(status, target.status, Skill_Heal, 0.0f, 0.0f);
     printf("[%s]回復量: %f\n", status.name.c_str(), healAmount);
     target.heal(healAmount);
     //キャラの処理
@@ -277,7 +274,7 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
 
     for(auto& member : party)
     {
-        float healAmount = mDamageCalc.Heal(status, member->status, Ultimate, 0.0f, 0.0f);
+        float healAmount = mDamageCalc.Heal(status, member->status, Ultimate_Heal, 0.0f, 0.0f);
         //キャラの処理
         onHealStart(targetCharacters, ctx, select);
         member->onHealedStart(*this, targetCharacters, ctx, select);
@@ -504,7 +501,7 @@ void Bailu::onUltHeal(Character& target, BuffEntry& buff, BattleContext& ctx)
 {
     if(buff.ableCount <= 0) return;
     buff.ableCount--;
-    float healAmount = mDamageCalc.Heal(status, target.status, Gift1, 0.0f, 0.0f);
+    float healAmount = mDamageCalc.Heal(status, target.status, Gift1_Heal, 0.0f, 0.0f);
     target.heal(healAmount);
     BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(&target), false, static_cast<int>(healAmount), "CtoC", "ult_heal" );
 
@@ -517,7 +514,7 @@ void Bailu::onUltHeal(Character& target, BuffEntry& buff, BattleContext& ctx)
 // 自身以外味方が死亡したときに１度だけ復活させる
 void Bailu::applyGiftForDeath(Character& target, BattleContext& ctx)
 {
-    float healAmount = mDamageCalc.Heal(status, target.status, Gift2, 0.0f, 0.0f);
+    float healAmount = mDamageCalc.Heal(status, target.status, Gift2_Heal, 0.0f, 0.0f);
     target.heal(healAmount);
     canApplyGiftForDeath = false;
 }

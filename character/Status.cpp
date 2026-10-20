@@ -406,5 +406,13 @@ void Status_print(const Status *s){
     printf("EnergyRegene: %.1f%%\n",   s->EnergyRegene   * 100.0f);
     printf("EffectHit: %.1f%%\n", s->EffectHit * 100.0f);
     printf("EffectRes: %.1f%%\n", s->EffectRes * 100.0f);
+    printf("BleedRes: %.1f%%\n", s->BleedRes * 100.0f);
+    printf("BurnRes: %.1f%%\n", s->BurnRes * 100.0f);
+    printf("FrozenRes: %.1f%%\n", s->FrozenRes * 100.0f);
+    printf("ShockRes: %.1f%%\n", s->ShockRes * 100.0f);
+    printf("WindSheerRes: %.1f%%\n", s->WindSheerRes * 100.0f);
+    printf("EntanglementRes: %.1f%%\n", s->EntanglementRes * 100.0f);
+    printf("ImprisonmentRes: %.1f%%\n", s->ImprisonmentRes * 100.0f);
+    printf("ControlEffectsRes: %.1f%%\n", s->ControlEffectsRes * 100.0f);
     printf("EP      : %.1f / %.1f\n", s->CurrentEP, s->MaxEP);
 }

@@ -101,12 +101,6 @@ private:
     int  getAdditional2() ;
     void applyAdditional3(Character& target, BattleContext& ctx);
 
-
-
-
-    int SkillHitCount;
-    float SkillHealMultiplier;
-
     bool canApplyGiftForDeath;
        
 };
