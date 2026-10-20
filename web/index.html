@@ -800,7 +800,7 @@ let islightconeSelectionOpen = false;
 let isEnemySelectionOpen = false;
 
 //======画像の差し込み=====
-const CHARS  = ["Himeko", "Seele", "Clara", "Bronya", "Welt", "Bailu", "Tingyun", "Gepard", "a", "a", "a", "a", "a"];//ゲームで使えるキャラクター
+const CHARS  = ["Himeko", "Seele", "Clara", "Bronya", "Welt", "Bailu", "Tingyun", "Gepard", "Kafka", "SilverWolf", "SilverWolf_Enhanced", "Blade", "a"];//ゲームで使えるキャラクター
 const ENEMIES = ["AutomatonBeetle", "AutomatonSpider", "AutomatonHound", "SilvermaneSoldier",
  "SilvermaneGunner", "SilvermaneCannoneer", "Test"];//ゲームで使える敵
 const CHARACTER_IMAGES = {
@@ -810,7 +810,11 @@ const CHARACTER_IMAGES = {
     Bronya: "images/characterimages/Bronya.png",
     Welt:   "images/characterimages/welt.png",
     Bailu:  "images/characterimages/bailu.png",
-    Tingyun: "images/characterimages/tingyun.png"
+    Tingyun: "images/characterimages/tingyun.png",
+    Kafka: "images/characterimages/kafka.png",
+    SilverWolf: "images/characterimages/silverwolf.png",
+    SilverWolf_Enhanced: "images/characterimages/silverwolf_enhanced.png",
+    Blade: "images/characterimages/blade.png"
 };
 const ENEMY_IMAGES = {
     AutomatonBeetle: "images/enemyImages/automaton_beetle.png",
@@ -830,7 +834,11 @@ const CHARACTER_ULTIMATE_OPTIONS = {
     Welt:   [{ label: "必殺技", requiresTarget: true, targetType: "enemy" }],
     Bailu:  [{ label: "必殺技", requiresTarget: false, targetType: "ally" }],
     Tingyun: [{ label: "必殺技", requiresTarget: true, targetType: "ally" }],
-    Gepard: [{ label: "必殺技", requiresTarget: true, targetType: "ally" }]
+    Gepard: [{ label: "必殺技", requiresTarget: true, targetType: "ally" }],
+    Kafka: [{ label: "必殺技", requiresTarget: true, targetType: "enemy" }],
+    SilverWolf: [{ label: "必殺技", requiresTarget: true, targetType: "enemy" }],
+    SilverWolf_Enhanced: [{ label: "必殺技", requiresTarget: true, targetType: "enemy" }],
+    Blade: [{ label: "必殺技", requiresTarget: true, targetType: "enemy" }]
 };
 const DEFAULT_ULTIMATE_OPTIONS = [{ label: "必殺技", requiresTarget: true, targetType: "enemy" }];
 
@@ -850,7 +858,11 @@ const CHARACTER_ACTION_OPTIONS = {
     Welt:   ["basic", "skill"],
     Bailu:  ["basic", "skill"],
     Tingyun: ["basic", "skill"],
-    Gepard: ["basic", "skill"]
+    Gepard: ["basic", "skill"],
+    Kafka: ["basic", "skill"],
+    SilverWolf: ["basic", "skill"],
+    SilverWolf_Enhanced: ["basic", "skill"],
+    Blade: ["basic", "skill"]
 };
 
 const DEFAULT_ACTION_OPTIONS = ["basic", "skill"];
