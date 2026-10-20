@@ -13,6 +13,7 @@ public:
 
     Welt();
     ~Welt() override;
+    void loadPrameters() override;
     WeltDamageCalc mDamageCalc;
         
     //純粋仮想関数

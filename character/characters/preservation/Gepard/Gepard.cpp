@@ -38,6 +38,10 @@ Gepard::Gepard()
 
 }
 
+void Gepard::loadPrameters()
+{
+}
+
 void Gepard::applySkillDebuffs(BattleContext& ctx, Enemy& target)
 {
     BuffEntry buff;

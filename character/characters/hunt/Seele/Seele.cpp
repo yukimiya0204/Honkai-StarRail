@@ -11,8 +11,6 @@
 #include "..\..\..\..\battle\BattleContext.h"
 
 
-
-
 Seele::Seele()
 {
     //Character基底クラスのメンバを設定
@@ -45,6 +43,10 @@ Seele::Seele()
     status.AdditionalAbility1_isOn = true;//昇格2 true or false
     status.AdditionalAbility2_isOn = true;//昇格4 true or false
     status.AdditionalAbility3_isOn = true;//昇格6 true or false
+}
+
+void Seele::loadPrameters()
+{
 }
 
 
@@ -731,11 +733,10 @@ void Seele::onAlive(BattleContext& ctx)
 void Seele::onDead(BattleContext& ctx)
 {
 }
+
 void Seele::onTurnStart(BattleContext& ctx)
 {
 }
-
-
 
 void Seele::onMyTurnStart(BattleContext& ctx)
 {

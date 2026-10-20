@@ -13,6 +13,7 @@ public:
 
     Bronya();
     ~Bronya() override;
+    void loadPrameters() override;
     BronyaDamageCalc mDamageCalc;
         
         

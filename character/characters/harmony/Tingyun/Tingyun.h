@@ -12,6 +12,7 @@ class Tingyun : public Character{
 public:
     Tingyun();
     ~Tingyun() override;
+    void loadPrameters() override;
     TingyunDamageCalc mDamageCalc;
 
     //純粋仮想関数

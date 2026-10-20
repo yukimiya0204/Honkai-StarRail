@@ -33,6 +33,10 @@ Bronya::Bronya()
 
 }
 
+void Bronya::loadPrameters()
+{
+}
+
 void Bronya::applyBronyaAdditional1(Character& target, BattleContext& ctx)
 {
     if(!status.AdditionalAbility1_isOn) return;

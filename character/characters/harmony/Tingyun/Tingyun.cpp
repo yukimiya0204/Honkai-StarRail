@@ -38,6 +38,10 @@ Tingyun::Tingyun()
     isSkillActive = false;
 }
 
+void Tingyun::loadPrameters()
+{
+}
+
 float Tingyun::clampSkillAttack(Character& target, BattleContext& ctx)
 {
     float value = mTable.Tingyun_SkillAttackTrajectoryTable.Get();

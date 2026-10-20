@@ -12,6 +12,7 @@ class Seele : public Character{
 public:
     Seele();
     ~Seele() override;
+    void loadPrameters() override;
     SeeleDamageCalc mDamageCalc;
 
     //純粋仮想関数

@@ -12,6 +12,7 @@ class Gepard : public Character{
 public:
     Gepard();
     ~Gepard() override;
+    void loadPrameters() override;
     
     GepardTables mTable;
     GepardDamageCalc mDamageCalc;

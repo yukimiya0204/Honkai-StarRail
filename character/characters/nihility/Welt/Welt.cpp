@@ -43,6 +43,10 @@ Welt::Welt()
 
 }
 
+void Welt::loadPrameters()
+{
+}
+
 void Welt::applySkillSpdDownDebuff(Enemy& target, BattleContext& ctx)
 {
     BuffEntry buff;

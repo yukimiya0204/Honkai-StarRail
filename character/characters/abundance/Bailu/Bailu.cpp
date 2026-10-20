@@ -27,7 +27,7 @@ Bailu::Bailu()
 
 int Bailu::getUltBuffAbleCount() 
 {
-    return status.AdditionalAbility2_isOn ? mTable.getUltAbleCount_On() : mTable.getUltBuffAbleCount_Off();
+    return status.AdditionalAbility2_isOn ? mTable.getUltBuffAbleCount_On() : mTable.getUltBuffAbleCount_Off();
 }
 
 void Bailu::loadPrameters()
