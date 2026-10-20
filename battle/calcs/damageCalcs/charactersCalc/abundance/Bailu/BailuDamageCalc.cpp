@@ -36,9 +36,9 @@ float BailuDamageCalc::Heal(Status& healer, Status& target, HealType type, float
             return Skill_HealCalc(healer, target, parameter1, parameter2);
         case Ultimate:
             return Ultimate_HealCalc(healer, target, parameter1, parameter2);
-        case Gift1:
+        case Gift1_Heal:
             return Gift1_HealCalc(healer, target, parameter1, parameter2);
-        case Gift2:
+        case Gift2_Heal:
             return Gift2_HealCalc(healer, target, parameter1, parameter2);
         default:
             return 0.0f;
