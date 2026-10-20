@@ -36,7 +36,7 @@ public:
     inline int getAdditional1BuffDuration() { return additional1BuffDuration; }
     // Additional ability 2
     inline int getUltBuffAbleCount_Off() { return ultBuffAbleCount_Off; }
-    inline int getUltAbleCount_On() { return ultAbleCount_On; }
+    inline int getUltBuffAbleCount_On() { return ultBuffAbleCount_On; }
     // Additional ability 3
     inline float getAdditional3BuffValue() { return additional3BuffValue; }
 
@@ -104,8 +104,7 @@ private:
     const int additional1BuffDuration = 2;
 
     // additional2
-    const int ultBuffAbleCount_Off = 2;
-    const int ultAbleCount_On = 3;
+    const int ultBuffAbleCount_On = 3;
 
     // additional3
     const float additional3BuffValue = 0.10f;
@@ -196,7 +195,7 @@ Tables:
     int additional1BuffDuration                 追加能力1 バフ なんの持続時間
 
 追加能力2:
-    int ultAbleCount_On                         追加能力2 必殺技 バフ適用回数（追加能力2オン時）
+    int ultBuffAbleCount_On                         追加能力2 必殺技 バフ適用回数（追加能力2オン時）
 
 追加能力3:
     float additional3BuffValue                  追加能力3 バフ値
