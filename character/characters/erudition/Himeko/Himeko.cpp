@@ -211,6 +211,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
     onLastFollowUpAttackCharacter(targetEnemies, ctx, select);
     applyAdditional3Boost();
     HimekoAdditional1(target);
+    checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //フラグをリセット
     canFollowUp = false;

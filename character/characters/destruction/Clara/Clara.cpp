@@ -245,6 +245,8 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx, int select)
     lightcone->onLastFollowUpAttacklightcone(ctx, targetEnemies, select, id);
     // キャラの処理
     onLastFollowUpAttackCharacter(targetEnemies, ctx, select);
+    checkTargetableForEnemies(targetEnemies, ctx);
+    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     // 弱点撃破していたらfirstToughnessをリセット
     resetEnemyFirstToughness(ctx);
 }
@@ -368,6 +370,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
     //光円錐の処理
     lightcone->onLastFollowUpAttacklightcone(ctx, targetEnemies, select, id);
     //キャラの処理
+    checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //弱点撃破していたらfirstToughnessをリセット
     resetEnemyFirstToughness(ctx);
@@ -541,7 +544,6 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     lightcone->onLastSkilllightcone(ctx, targetEnemies, select, id);
     //キャラの処理
-    //この先固定の処理
     onLastSkillCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
