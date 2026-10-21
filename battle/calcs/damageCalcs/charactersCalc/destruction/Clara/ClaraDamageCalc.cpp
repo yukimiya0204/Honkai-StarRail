@@ -16,11 +16,11 @@ float ClaraDamageCalc::Damage(Character* c, Enemy* e,
 	switch(type)
 	{
         case Basic: return Basic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
-            case Skill: return Skill_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
-            case EnhancedSkill: return EnhancedSkill_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
-            case FollowUp: return FollowUp_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
-            case EnhancedFollowUp: return EnhancedFollowUp_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
-            case EnhancedFollowUp_Adjacent: return EnhancedFollowUpAdjacent_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+        case Skill: return Skill_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+        case EnhancedSkill: return EnhancedSkill_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+        case FollowUp: return FollowUp_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+        case EnhancedFollowUp: return EnhancedFollowUp_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+        case EnhancedFollowUp_Adjacent: return EnhancedFollowUpAdjacent_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
 		default: return 0.0f;
 	}
 }
@@ -43,6 +43,7 @@ float ClaraDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
             BreakMulti_calc(e->status.Toughness),
             &e->getStatus()
         );
+        printf("dmg in damage calc[%.2f]\n", dmg);
 	return dmg;
 }
 
