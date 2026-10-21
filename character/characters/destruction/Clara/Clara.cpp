@@ -112,7 +112,7 @@ void Clara::applyGiftDmgMigrationBuff()
     buff.duration = -1; // 永続
     buff.stack = -1;
     buff.durationType = DURATION_TYPE_FOREVER; // 永続
-    printf("[%s] ダメージ移行バフが適用されました。\n", status.name.c_str());
+    printf("[%s] ダメージ移行バフが適用されました。[%.2f]\n", status.name.c_str(), buff.value);
 
     removeBuffByBuffId(BUFFID_CLARA_DMG_MIGRATION_TALENT);
     addBuff(buff);
