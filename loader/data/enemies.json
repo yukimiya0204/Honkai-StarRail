@@ -110,7 +110,7 @@
         "weakElements" : ["ICE", "LIGHTNING", "QUANTUM"]
     },
         "SilvermaneSoldier" : {
-        "Hp"       : 1152,
+        "Hp"       : 11520,
         "level"    : 40,
         "Atk"      : 155,
         "Spd"      : 83,
