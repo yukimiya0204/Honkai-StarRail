@@ -569,7 +569,7 @@ void SilverWolf_Enhanced::useUltimate(Enemy& target, BattleContext& ctx, int sel
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "ult_total" );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "ultimate_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "ult_total", ctx);
     }
@@ -585,7 +585,7 @@ void SilverWolf_Enhanced::useUltimate(Enemy& target, BattleContext& ctx, int sel
         //靭性削り
         reductionToughness(target, 20.0f, ELEMENT_QUANTUM, ctx);
         //ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "ult_total" );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "ultimate_total" );
         lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
 
         //ダメージを与える

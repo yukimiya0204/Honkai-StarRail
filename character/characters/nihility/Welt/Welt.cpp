@@ -566,7 +566,7 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
         if(!enemy->isTargetable())
         {
              //ログに記録
-            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg_personal), "CtoE", "ult_total" );
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg_personal), "CtoE", "ultimate_total" );
             //ダメージを与える
             enemy->takeDamage(static_cast<int>(dmg_personal), this, "ult_total", ctx);
         }
@@ -582,13 +582,13 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
                 dmg_personal += dmg;
 
                 //ログに記録
-                BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg), "CtoE", "ult_hit" );
+                BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg), "CtoE", "ultimate" );
 
                 lightcone->onCriticalHitlightcone(ctx, enemy, isCrit, id);
             }
 
             //ログに記録
-            BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg_personal), "CtoE", "ult_total" );
+            BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg_personal), "CtoE", "ultimate_total" );
             //付加ダメージの処理
             if(enemy->isDebuffActive(DEBUFF_SPD_DOWN))
             {

@@ -189,7 +189,7 @@ float Yanqing::applyGiftFollowUpAttack(float currentDmg, Enemy& target, BattleCo
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "followup_total" );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "follow-up_total" );
 
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "followup_total", ctx);
@@ -204,7 +204,7 @@ float Yanqing::applyGiftFollowUpAttack(float currentDmg, Enemy& target, BattleCo
             dmg = mDamageCalc.Damage(this, &target, FollowUp, i, isCrit, 0.0f, 0.0f, ctx);
             dmg_total += dmg;
             // ログに記録
-            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "followup_total" );
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "follow-up_total" );
             lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         }
 
@@ -268,7 +268,7 @@ void Yanqing::applyAdditional1(Enemy& target, BattleContext& ctx)
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "followup_total" );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "follow-up_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg), this, "additional_total", ctx);
     }
@@ -505,7 +505,7 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "ult_total" );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "ultimate_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "ult_total", ctx);
     }
@@ -521,7 +521,7 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
         reductionToughness(target, 30.0f, ELEMENT_ICE, ctx);
 
         //ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "ult_total" );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "ultimate_total" );
         lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
 
         //ダメージを与える

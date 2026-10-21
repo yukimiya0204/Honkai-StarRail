@@ -174,7 +174,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
         if(!target.isTargetable())
         {
         //ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "followup_total" );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "follow-up_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "followup_total", ctx);
         }
@@ -189,7 +189,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
                 dmg_total += dmg;
 
                 //ログに記録
-                BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "followup" );
+                BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "follow-up" );
                 lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
             }
 
@@ -197,7 +197,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
             reductionToughness(target, followUpReduction, ELEMENT_FIRE, ctx);
 
             //ログに記録
-            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "followup_total" );
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "follow-up_total" );
             //ダメージを与える
             target.takeDamage(static_cast<int>(dmg_total), this, "followup_total", ctx);
         }
@@ -506,7 +506,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
         if(!e->isTargetable())
         {
             //ログに記録
-            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), false, static_cast<int>(dmg_personal), "CtoE", "ult_total" );
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), false, static_cast<int>(dmg_personal), "CtoE", "ultimate_total" );
             //ダメージを与える
             e->takeDamage(static_cast<int>(dmg_personal), this, "ult_total", ctx);
         }
@@ -523,7 +523,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
             //靭性削り
             reductionToughness(*e, ultReduction, ELEMENT_FIRE, ctx);
             //ログに記録
-            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg_personal), "CtoE", "ult_total" );
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg_personal), "CtoE", "ultimate_total" );
             lightcone->onCriticalHitlightcone(ctx, e, isCrit, id);
             //ダメージを与える
             e->takeDamage(static_cast<int>(dmg_personal), this, "ult_total", ctx);

@@ -788,7 +788,7 @@ void Enemy::tickDoTDebuffs(BattleContext& ctx, BuffEntry& buff)
                         static_cast<void*>(character), 
                         static_cast<void*>(this), 
                         false, 
-                        static_cast<int>(dmg), "CtoE", "dot_bleed" 
+                        static_cast<int>(dmg), "CtoE", "dot" 
                     );
                     takeDebuff(static_cast<int>(dmg), ELEMENT_PHYSICAL);
                     buff.duration--;
@@ -807,7 +807,7 @@ void Enemy::tickDoTDebuffs(BattleContext& ctx, BuffEntry& buff)
                         static_cast<void*>(character), 
                         static_cast<void*>(this), 
                         false, 
-                        static_cast<int>(dmg), "CtoE", "dot_burn" 
+                        static_cast<int>(dmg), "CtoE", "dot" 
                     );
                     takeDebuff(static_cast<int>(dmg), ELEMENT_FIRE);
                     buff.duration--;
@@ -828,7 +828,7 @@ void Enemy::tickDoTDebuffs(BattleContext& ctx, BuffEntry& buff)
                         static_cast<void*>(character), 
                         static_cast<void*>(this), 
                         false, 
-                        static_cast<int>(dmg), "CtoE", "dot_frozen"
+                        static_cast<int>(dmg), "CtoE", "dot"
                     );
 
                     takeDebuff(static_cast<int>(dmg), ELEMENT_ICE);
@@ -855,7 +855,7 @@ void Enemy::tickDoTDebuffs(BattleContext& ctx, BuffEntry& buff)
                         static_cast<void*>(character), 
                         static_cast<void*>(this), 
                         false, 
-                        static_cast<int>(dmg), "CtoE", "dot_shock"
+                        static_cast<int>(dmg), "CtoE", "dot"
                     );
                     takeDebuff(static_cast<int>(dmg), ELEMENT_LIGHTNING);
                     buff.duration--;
@@ -876,7 +876,7 @@ void Enemy::tickDoTDebuffs(BattleContext& ctx, BuffEntry& buff)
                         static_cast<void*>(character), 
                         static_cast<void*>(this), 
                         false, 
-                        static_cast<int>(dmg), "CtoE", "dot_windshear"
+                        static_cast<int>(dmg), "CtoE", "dot"
                     );
                     takeDebuff(static_cast<int>(dmg), ELEMENT_WIND);  
                     buff.duration--;
@@ -897,7 +897,7 @@ void Enemy::tickDoTDebuffs(BattleContext& ctx, BuffEntry& buff)
                         static_cast<void*>(character), 
                         static_cast<void*>(this), 
                         false, 
-                        static_cast<int>(dmg), "CtoE", "dot_entanglement"
+                        static_cast<int>(dmg), "CtoE", "dot"
                     );
                     takeDebuff(static_cast<int>(dmg), ELEMENT_QUANTUM);  
                     buff.duration--;
@@ -1264,7 +1264,7 @@ void Enemy::tickSkillDebuffs(BattleContext& ctx, BuffEntry& buff){
                 static_cast<void*>(character), 
                 static_cast<void*>(this), 
                 false, 
-                static_cast<int>(dmg), "CtoE", "dot_burn"
+                static_cast<int>(dmg), "CtoE", "dot"
             );
             takeDebuff(static_cast<int>(dmg), ELEMENT_FIRE);
             printf("[スキル持続] %s に %d ダメージ (残り%dターン)\n",//デバック用
@@ -1280,7 +1280,7 @@ void Enemy::tickSkillDebuffs(BattleContext& ctx, BuffEntry& buff){
                 static_cast<void*>(character), 
                 static_cast<void*>(this), 
                 false, 
-                static_cast<int>(dmg), "CtoE", "dot_frozen"
+                static_cast<int>(dmg), "CtoE", "dot"
             );
             takeDebuff(static_cast<int>(dmg), ELEMENT_ICE);
             printf("[スキル持続] %s に %d ダメージ (残り%dターン)\n",//デバック用
@@ -1296,7 +1296,7 @@ void Enemy::tickSkillDebuffs(BattleContext& ctx, BuffEntry& buff){
                 static_cast<void*>(character), 
                 static_cast<void*>(this), 
                 false, 
-                static_cast<int>(dmg), "CtoE", "dot_frozen"
+                static_cast<int>(dmg), "CtoE", "dot"
             );
             takeDebuff(static_cast<int>(dmg), ELEMENT_ICE);
             printf("[スキル持続] %s に %d ダメージ (残り%dターン)\n",//デバック用
@@ -1312,7 +1312,7 @@ void Enemy::tickSkillDebuffs(BattleContext& ctx, BuffEntry& buff){
                 static_cast<void*>(character), 
                 static_cast<void*>(this), 
                 false, 
-                static_cast<int>(dmg), "CtoE", "dot_burn"
+                static_cast<int>(dmg), "CtoE", "dot"
             );
             takeDebuff(static_cast<int>(dmg), ELEMENT_FIRE);
             printf("[スキル持続] %s に %d ダメージ (残り%dターン)\n",//デバック用

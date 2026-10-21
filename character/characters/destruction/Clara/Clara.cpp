@@ -215,7 +215,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx, int select)
     if(!e->isTargetable())
     {   
         // ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), false, static_cast<int>(dmg_total), "CtoE", "counter" );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), false, static_cast<int>(dmg_total), "CtoE", "follow-up_total" );
         //ダメージを与える
         e->takeDamage(static_cast<int>(dmg_total), this, "counter", ctx);
     }
@@ -231,7 +231,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx, int select)
         reductionToughness(*e, followUpReduction, ELEMENT_PHYSICAL, ctx);
 
         // ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg_total), "CtoE", "counter" );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg_total), "CtoE", "follow-up_total" );
 
         lightcone->onCriticalHitlightcone(ctx, e, isCrit, id);
         //ダメージを与える
@@ -298,7 +298,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
     if(!e->isTargetable())
     {
         // ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), false, static_cast<int>(dmg_total), "CtoE", "counter" );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), false, static_cast<int>(dmg_total), "CtoE", "follow-up_total" );
         //ダメージを与える
         e->takeDamage(static_cast<int>(dmg_total), this, "counter", ctx);
     }
@@ -316,7 +316,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
         reductionToughness(*e, enhancedFollowUpReduction, ELEMENT_PHYSICAL, ctx);
         
         // ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg_total), "CtoE", "counter" );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg_total), "CtoE", "follow-up_total" );
         lightcone->onCriticalHitlightcone(ctx, e, isCrit, id);
         //ダメージを与える
         e->takeDamage(static_cast<int>(dmg_total), this, "counter", ctx);
@@ -340,7 +340,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
             if(!adjacentEnemy->isTargetable())
             {
                 // ログに記録
-                BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(adjacentEnemy), false, static_cast<int>(dmg_personal), "CtoE", "counter" );
+                BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(adjacentEnemy), false, static_cast<int>(dmg_personal), "CtoE", "follow-up_total" );
                 //ダメージを与える
                 adjacentEnemy->takeDamage(static_cast<int>(dmg_personal), this, "counter", ctx);
             }
@@ -353,7 +353,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
 
                 reductionToughness(*adjacentEnemy, enhancedFollowUpReduction, ELEMENT_PHYSICAL, ctx);
                 // ログに記録
-                BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(adjacentEnemy), isCrit, static_cast<int>(dmg_personal), "CtoE", "counter" );
+                BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(adjacentEnemy), isCrit, static_cast<int>(dmg_personal), "CtoE", "follow-up_total" );
             }
             //ダメージを与える
             adjacentEnemy->takeDamage(static_cast<int>(dmg_personal), this, "counter", ctx);

@@ -793,7 +793,7 @@ void Character::tickDebuffs(BattleContext& ctx) {
                     // sourceId からアタッカーのステータスを取得
                     Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
                     float dmg = DoTCalc::CalcBleedDmg(&attacker->status, &status, attacker->isEliteEnemy);
-                    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), false, static_cast<int>(dmg), "EtoC", "dot_bleed");
+                    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), false, static_cast<int>(dmg), "EtoC", "dot");
                     takeDebuff(static_cast<int>(dmg), ELEMENT_PHYSICAL);
                     buff.duration--;
                     printf("[出血] %s に %d ダメージ (残り%dターン)\n",//デバック用
@@ -806,7 +806,7 @@ void Character::tickDebuffs(BattleContext& ctx) {
                     // sourceId からアタッカーのステータスを取得
                     Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
                     float dmg = DoTCalc::CalcBurnDmg(&attacker->status, &status);
-                    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), false, static_cast<int>(dmg), "EtoC", "dot_burn");
+                    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), false, static_cast<int>(dmg), "EtoC", "dot");
                     takeDebuff(static_cast<int>(dmg), ELEMENT_FIRE);
                     buff.duration--;
                     printf("[火傷] %s に %d ダメージ (残り%dターン)\n",//デバック用
@@ -819,7 +819,7 @@ void Character::tickDebuffs(BattleContext& ctx) {
                 {
                     Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
                     float dmg = DoTCalc::CalcFrozenDmg(&attacker->status, &status);
-                    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), false, static_cast<int>(dmg), "EtoC", "dot_frozen");
+                    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), false, static_cast<int>(dmg), "EtoC", "dot");
                     takeDebuff(static_cast<int>(dmg), ELEMENT_ICE);
                     buff.duration--;
                     isTurnSkip = true;
@@ -838,7 +838,7 @@ void Character::tickDebuffs(BattleContext& ctx) {
                     // sourceId からアタッカーのステータスを取得
                     Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
                     float dmg = DoTCalc::CalcShockDmg(&attacker->status, &status);
-                    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), false, static_cast<int>(dmg), "EtoC", "dot_shock");
+                    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), false, static_cast<int>(dmg), "EtoC", "dot");
                     takeDebuff(static_cast<int>(dmg), ELEMENT_LIGHTNING);
                     buff.duration--;
                     printf("[感電] %s に %d ダメージ (残り%dターン)\n",//デバック用
@@ -851,7 +851,7 @@ void Character::tickDebuffs(BattleContext& ctx) {
                     // sourceId からアタッカーのステータスを取得
                     Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
                     float dmg = DoTCalc::CalcWindshearDmg(&attacker->status, &status, buff.stack, buff.stack);
-                    BattleLog::addDamage(static_cast<void*>(attacker), static_cast<void*>(this), false, static_cast<int>(dmg), "EtoC", "dot_windshear");
+                    BattleLog::addDamage(static_cast<void*>(attacker), static_cast<void*>(this), false, static_cast<int>(dmg), "EtoC", "dot");
                     takeDebuff(static_cast<int>(dmg), ELEMENT_WIND);
                     buff.duration--;
                     printf("[風化] %s に %d ダメージ (残り%dターン)\n",//デバック用
@@ -1041,7 +1041,7 @@ void Character::tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff){
         {
             Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
             float dmg = DoTCalc::SilvermaneGunnerSkillBleedDmg(&attacker->status, &status, buff.value);
-            BattleLog::addDamage(static_cast<void*>(attacker), static_cast<void*>(this), false, static_cast<int>(dmg), "EtoC", "dot_bleed");
+            BattleLog::addDamage(static_cast<void*>(attacker), static_cast<void*>(this), false, static_cast<int>(dmg), "EtoC", "dot");
             takeDebuff(static_cast<int>(dmg), ELEMENT_PHYSICAL); 
             printf("[物理持続] %s に %d ダメージ (残り%dターン)\n",//デバック用
                 JsonLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);

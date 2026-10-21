@@ -49,17 +49,17 @@ void SilvermaneCannoneer::Barrage(BattleContext& ctx) {
         name.c_str(), target->status.name.c_str());
 ;
     dmg = mDamageCalc.EnemyDamage(target, this, ActType_1, -1, false, 0.0f, 0.0f, ctx);
-    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(target), 0, false, "EtoC", "enemy_basic");
+    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(target), 0, false, "EtoC", "enemy");
     target->takeDamage(dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
     
     if(leftCharacter != nullptr) {
         dmg = mDamageCalc.EnemyDamage(leftCharacter, this, ActType_2, -1, false, 0.0f, 0.0f, ctx);
-        BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(leftCharacter), 0, false, "EtoC", "enemy_basic");
+        BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(leftCharacter), 0, false, "EtoC", "enemy");
         leftCharacter->takeDamage(dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
     }
     if(rightCharacter != nullptr) {
         dmg = mDamageCalc.EnemyDamage(rightCharacter, this, ActType_2, -1, false, 0.0f, 0.0f, ctx);
-        BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(rightCharacter), 0, false, "EtoC", "enemy_basic");
+        BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(rightCharacter), 0, false, "EtoC", "enemy");
         rightCharacter->takeDamage(dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
     }
 }
@@ -100,18 +100,18 @@ void SilvermaneCannoneer::followUp(Character& target, BattleContext& ctx, int se
     float dmg = 0.0f;
 
     dmg = mDamageCalc.EnemyDamage(&target, this, ActType_3,-1, false, 0.0f, 0.0f, ctx);
-    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(&target), 0, false, "EtoC", "enemy_basic");
+    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(&target), 0, false, "EtoC", "enemy");
     target.takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
 
 
     if(leftCharacter != nullptr) {
         dmg = mDamageCalc.EnemyDamage(leftCharacter, this, ActType_3, -1, false, 0.0f, 0.0f, ctx);
-        BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(leftCharacter), 0, false, "EtoC", "enemy_basic");
+        BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(leftCharacter), 0, false, "EtoC", "enemy");
         leftCharacter->takeDamage(dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
     }
     if(rightCharacter != nullptr) {
         dmg = mDamageCalc.EnemyDamage(rightCharacter, this, ActType_3, -1, false, 0.0f, 0.0f, ctx);
-        BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(rightCharacter), 0, false, "EtoC", "enemy_basic");
+        BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(rightCharacter), 0, false, "EtoC", "enemy");
         rightCharacter->takeDamage(dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
     }
     

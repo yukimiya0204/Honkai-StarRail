@@ -53,7 +53,7 @@ void FuriaeArcher::act(BattleContext& ctx) {
 
         dmg = mDamageCalc.EnemyDamage(party[i], this, ActType_1, skillHit, false, 0.0f, 0.0f, ctx);
         count++;
-        BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(party[i]), false, static_cast<int>(dmg), "EtoC", "enemy_basic");
+        BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(party[i]), false, static_cast<int>(dmg), "EtoC", "enemy");
         party[i]->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
     }
 
@@ -70,7 +70,7 @@ void FuriaeArcher::act(BattleContext& ctx) {
         bool check = false;
 
         float dmg = mDamageCalc.EnemyDamage(target, this, ActType_1, skillHit, false, 0.0f, 0.0f, ctx);
-        BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(target), false, static_cast<int>(dmg), "EtoC", "enemy_basic");
+        BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(target), false, static_cast<int>(dmg), "EtoC", "enemy");
         target->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
         onAttack(*target, ctx, idx);
 
