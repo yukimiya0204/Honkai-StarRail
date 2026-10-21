@@ -2215,7 +2215,7 @@ const sleep = (msec) => new Promise(resolve => setTimeout(resolve, msec));
 async function displayBattleLog(){
     const ptr  = Module._getBattleLog();
     const json = Module.UTF8ToString(ptr);
-
+//EPはピンク　totalは明度高め再度高めの黄色
     let events;
     try { events = JSON.parse(json); }
     catch(e){ console.error("log parse error:", e); return; }
