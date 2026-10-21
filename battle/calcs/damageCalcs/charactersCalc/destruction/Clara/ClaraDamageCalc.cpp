@@ -15,7 +15,7 @@ float ClaraDamageCalc::Damage(Character* c, Enemy* e,
 
 	switch(type)
 	{
-        case Basic: return Basic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+        case Basic: { printf("Basic\n"); return Basic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);}
         case Skill: return Skill_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
         case EnhancedSkill: return EnhancedSkill_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
         case FollowUp: return FollowUp_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
