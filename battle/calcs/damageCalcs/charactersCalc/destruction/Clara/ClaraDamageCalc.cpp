@@ -21,7 +21,7 @@ float ClaraDamageCalc::Damage(Character* c, Enemy* e,
         case FollowUp: return FollowUp_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
         case EnhancedFollowUp: return EnhancedFollowUp_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
         case EnhancedFollowUp_Adjacent: return EnhancedFollowUpAdjacent_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
-		default: { printf("default\n"); return 0.0f};
+		default: { printf("default\n"); return 0.0f; }
 	}
 }
 
