@@ -461,7 +461,10 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
         // 乱数生成の初期化
         int idx = RandomGen::getRandomInt(0, enemies.size() - 1);
         Enemy* randomTarget = enemies[idx];
-        targetEnemies.push_back(randomTarget);
+        if(std::find(targetEnemies.begin(), targetEnemies.end(), randomTarget) == targetEnemies.end())
+        {
+            targetEnemies.push_back(randomTarget);
+        }
 
         lightcone->onFirstInspectEnemylightcone(ctx, randomTarget, id);
         if(!randomTarget->isTargetable())
