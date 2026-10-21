@@ -20,6 +20,7 @@ Clara::Clara()
     status.BaseAggro = getBaseAggro(path); //アグロ値の初期化
     mTable.Inititalize(&status);
     mDamageCalc.SetTable(&mTable);
+    loadPrameters();
 
 
     applyGiftDmgMigrationBuff(); //天賦のダメージ軽減を常時適用する
