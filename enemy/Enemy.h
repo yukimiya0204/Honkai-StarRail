@@ -4,16 +4,15 @@
 #include <vector>
 
 
-#include "..\common\type\Element.h"
 #include "..\common\Math.h"
-#include "..\character\Status.h"
+#include "..\common\Base.h"
 
 
 class BattleContext;
 class Character;
 
 
-class Enemy{
+class Enemy : public Base{
 public:
     Enemy();
     virtual ~Enemy();
@@ -23,11 +22,9 @@ public:
     bool        isTurnSkip;
     bool        isNormalEnemy;
     bool        isEliteEnemy;
-    Status      status;
     Math      math;
 
 
-    std::vector<BuffEntry> buffs;
 
     //==== 弱点 ====
     std::vector<Element> weakList;
@@ -49,12 +46,6 @@ public:
     void        takeDebuff(int dmg, Element element);
     bool        isAlive()  const;
 
-    //===========ステータス取得============
-    const Status& getStatus() const;
-    void Status_Atk_calc(bool isGame); // ステータス管理：攻撃力（バフ）計算
-    void Status_Def_calc(bool isGame); // ステータス管理：防御力（バフ）計算
-    void Status_Hp_calc(bool isGame);  // ステータス管理：HP（バフ/増加）計算
-    void Status_Spd_calc(bool isGame); // ステータス管理：速度（バフ）計算
 
     //==============行動==============
     virtual void act(BattleContext& ctx) {};
@@ -66,12 +57,6 @@ public:
     virtual void checkTargetable(BattleContext& ctx) {};
     bool isTargetable() const {return canBeTakenDamage;} // ターゲット可能かどうかを返す
     //=============バフ・デバフ処理==========
-    void addBuff(BuffEntry buff);
-    void tickBuffs(BattleContext& ctx);
-    void tickBuffsOwnTurn();
-    void applyBuffEffect(const BuffEntry& buff);
-    void removeBuffEffect(const BuffEntry& buff);
-    void removeBuffByBuffId(BuffId buffid);
     void tickDebuffs(BattleContext& ctx);
     void tickDoTDebuffs(BattleContext& ctx, BuffEntry& buff);
     void tickImmobileDebuffs(BattleContext& ctx, BuffEntry& buff);
