@@ -125,7 +125,63 @@
         "AtkBoost" : 0.28,
         "Ice_DMG_Boost" : 0.144,
         "HpBoost": 0.10
+    },
+    "Kafka": {
+        "Hp"    : 1086,
+        "level"    : 80,
+        "Atk"      : 679,
+        "Def"      : 485,
+        "Spd"      : 100,
+        "CritRate" : 0.05,
+        "CritDmg"  : 0.50,
+        "MaxEP"    : 120.0,
+        "AbleEP"   : 120.0,
+        "EffectHit": 0.18,
+        "AtkBoost" : 0.28,
+        "HpBoost": 0.10
+    }, 
+    "SilverWolf": {
+        "Hp"    : 10470,
+        "level"    : 80,
+        "Atk"      : 640,
+        "Def"      : 460,
+        "Spd"      : 107,
+        "CritRate" : 0.05,
+        "CritDmg"  : 0.50,
+        "MaxEP"    : 110.0,
+        "AbleEP"   : 110.0,
+        "AtkBoost": 0.28,
+        "EffectHit" : 0.18,
+        "Quantum_DMG_Boost": 0.08
+    },
+    "SilverWolf_Enhanced": {
+        "Hp"    : 10470,
+        "level"    : 80,
+        "Atk"      : 640,
+        "Def"      : 460,
+        "Spd"      : 107,
+        "CritRate" : 0.05,
+        "CritDmg"  : 0.50,
+        "MaxEP"    : 110.0,
+        "AbleEP"   : 110.0,
+        "AtkBoost": 0.28,
+        "EffectHit" : 0.18,
+        "Quantum_DMG_Boost": 0.08
+    },
+    "Blade": {
+        "Hp"    : 13580,
+        "level"    : 80,
+        "Atk"      : 543,
+        "Def"      : 485,
+        "Spd"      : 97,
+        "CritRate" : 0.17,
+        "CritDmg"  : 0.50,
+        "MaxEP"    : 130.0,
+        "AbleEP"   : 130.0,
+        "HpBoost": 0.28,
+        "EffectRes": 0.10
     }
+    
 
 }{
     "AutomatonBeetle": {
