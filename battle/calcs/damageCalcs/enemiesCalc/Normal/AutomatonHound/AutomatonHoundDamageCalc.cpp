@@ -22,7 +22,6 @@ float AutomatonHoundDamageCalc::VerticalStrike(Character* c, Enemy* e, int HitCo
         WeakMultiplier(c->status.Weaken),
         DamageCalc_defMultiplier(c->status.Level,
         e->status.Level, c->status.RealDef, 0.0f, c->status.def_Ignore),
-        //次は属性耐性係数から
         AttributeRes_calc(c->status.Physical_RES, c->status.Physical_RES_PEN),
         DMGTaken_calc(c->status.Physical_DMG_Taken, 0.0f),
         DMG_Mitigation_Multiplier(c->buffs),
