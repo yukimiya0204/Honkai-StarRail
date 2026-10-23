@@ -51,7 +51,6 @@ public:
     void reductionToughness(Enemy& enemy, float amount, Element element, BattleContext& ctx);
     //バフ管理
     void onTurnStartToCheckBuffs(BattleContext& ctx);
-    bool searchBuffToCharacter(BuffId buffid, const Character& character) const;  //キャラにバフがあるか
     //デバフ管理
     void tickDebuffs(BattleContext& ctx) ;   // DoT処理
     void tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff) ;

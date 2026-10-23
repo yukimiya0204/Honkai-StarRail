@@ -41,7 +41,7 @@ float WeWillMeetAgainDamageCalc::Additional1_DamageCalc(
             DMGTaken_calc(*Status_getElementalDMGTaken(&e->status, c->element), c->status.Additional_DMG_Taken),
             DMG_Mitigation_Multiplier(c->buffs),
             BreakMulti_calc(e->status.Toughness),
-            &e->getStatus()
+            &e->status
         );
     return dmg;
 }

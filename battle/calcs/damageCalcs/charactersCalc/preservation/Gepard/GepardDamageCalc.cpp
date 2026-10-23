@@ -40,7 +40,7 @@ float GepardDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
                 DMGTaken_calc(c->status.Ice_DMG_Taken, c->status.Basic_DMG_Taken),
                 DMG_Mitigation_Multiplier(e->buffs),
                 BreakMulti_calc(e->status.Toughness),
-                &e->getStatus()
+                &e->status
             );
 	return dmg;
 }
@@ -61,7 +61,7 @@ float GepardDamageCalc::Skill_DamageCalc(Character* c, Enemy* e,
                 DMGTaken_calc(c->status.Ice_DMG_Taken, c->status.Basic_DMG_Taken),
                 DMG_Mitigation_Multiplier(e->buffs),
                 BreakMulti_calc(e->status.Toughness),
-                &e->getStatus()
+                &e->status
             );
 	return dmg;
 }
@@ -82,7 +82,7 @@ float GepardDamageCalc::Additional1_DamageCalc(Character* c, Enemy* e,
                 DMGTaken_calc(c->status.Imaginary_DMG_Taken, 0.0f),
                 DMG_Mitigation_Multiplier(e->buffs),
                 BreakMulti_calc(c->status.Toughness),
-                &e->getStatus()
+                &e->status
             );
     return dmg;
 }

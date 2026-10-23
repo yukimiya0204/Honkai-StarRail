@@ -37,7 +37,7 @@ float TingyunDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
                 DMGTaken_calc(c->status.Lightning_DMG_Taken, c->status.Basic_DMG_Taken),
                 DMG_Mitigation_Multiplier(e->buffs),
                 BreakMulti_calc(e->status.Toughness),
-                &e->getStatus()
+                &e->status
             );
     return dmg;
 }
@@ -59,7 +59,7 @@ float TingyunDamageCalc::Additional1_DamageCalc(Character* c, Enemy* e,
                 DMGTaken_calc(c->status.Lightning_DMG_Taken, c->status.Additional_DMG_Taken),
                 DMG_Mitigation_Multiplier(e->buffs),
                 BreakMulti_calc(e->status.Toughness),
-                &e->getStatus()
+                &e->status
             );
     return dmg;
 }

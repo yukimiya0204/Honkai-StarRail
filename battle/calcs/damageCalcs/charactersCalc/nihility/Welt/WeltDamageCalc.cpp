@@ -41,7 +41,7 @@ float WeltDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
             DMGTaken_calc(c->status.Imaginary_DMG_Taken, c->status.Basic_DMG_Taken),
             DMG_Mitigation_Multiplier(e->buffs),
             BreakMulti_calc(e->status.Toughness),
-            &e->getStatus()
+            &e->status
         );
 		return dmg;
 }
@@ -62,7 +62,7 @@ float WeltDamageCalc::Skill_DamageCalc(Character* c, Enemy* e,
             DMGTaken_calc(c->status.Imaginary_DMG_Taken, c->status.Skill_DMG_Taken),
             DMG_Mitigation_Multiplier(e->buffs),
             BreakMulti_calc(e->status.Toughness),
-            &e->getStatus()
+            &e->status
         );
 	return dmg;
 }
@@ -83,7 +83,7 @@ float WeltDamageCalc::Ult_DamageCalc(Character* c, Enemy* e,
                     DMGTaken_calc(c->status.Imaginary_DMG_Taken, c->status.Ult_DMG_Taken),
                     DMG_Mitigation_Multiplier(e->buffs),
                     BreakMulti_calc(e->status.Toughness),
-                    &e->getStatus()
+                    &e->status
                 );
 	return dmg;
 }
@@ -104,7 +104,7 @@ float WeltDamageCalc::Additional1_DamageCalc(Character* c, Enemy* e,
             DMGTaken_calc(c->status.Imaginary_DMG_Taken, c->status.Additional_DMG_Taken),
             DMG_Mitigation_Multiplier(e->buffs),
             BreakMulti_calc(e->status.Toughness),
-            &e->getStatus()
+            &e->status
         );
     return dmg;
 }
@@ -125,7 +125,7 @@ float WeltDamageCalc::Additional2_DamageCalc(Character* c, Enemy* e,
             DMGTaken_calc(c->status.Imaginary_DMG_Taken, c->status.Additional_DMG_Taken),
             DMG_Mitigation_Multiplier(e->buffs),
             BreakMulti_calc(e->status.Toughness),
-            &e->getStatus()
+            &e->status
         );
     return dmg;	
 }
@@ -146,7 +146,7 @@ float WeltDamageCalc::Additional3_DamageCalc(Character* c, Enemy* e,
             DMGTaken_calc(c->status.Imaginary_DMG_Taken, c->status.Additional_DMG_Taken),
             DMG_Mitigation_Multiplier(e->buffs),
             BreakMulti_calc(e->status.Toughness),
-            &e->getStatus()
+            &e->status
         );
     return dmg;	
 }

@@ -47,7 +47,7 @@ float BladeDamageCalc::Basic_DamageCalc(
         DMGTaken_calc(c->status.Fire_DMG_Taken, c->status.Basic_DMG_Taken),
         DMG_Mitigation_Multiplier(e->buffs),
         BreakMulti_calc(e->status.Toughness),
-        &e->getStatus()
+        &e->status
     );
     return dmg;
 }
@@ -68,7 +68,7 @@ float BladeDamageCalc::EnhancedBasic_DamageCalc(
         DMGTaken_calc(c->status.Fire_DMG_Taken, c->status.Ult_DMG_Taken),
         DMG_Mitigation_Multiplier(e->buffs),
         BreakMulti_calc(e->status.Toughness),
-        &e->getStatus()
+        &e->status
     );
     return dmg;
 }
@@ -89,7 +89,7 @@ float BladeDamageCalc::EnhancedBasicAdjacent_DamageCalc(
                     DMGTaken_calc(c->status.Fire_DMG_Taken, c->status.Ult_DMG_Taken),
                     DMG_Mitigation_Multiplier(e->buffs),
                     BreakMulti_calc(e->status.Toughness),
-                    &e->getStatus()
+                    &e->status
                 );
     return dmg;
 }
@@ -111,7 +111,7 @@ float BladeDamageCalc::Ult_DamageCalc(
             DMGTaken_calc(c->status.Fire_DMG_Taken, c->status.Ult_DMG_Taken),
             DMG_Mitigation_Multiplier(e->buffs),
             BreakMulti_calc(e->status.Toughness),
-            &e->getStatus()
+            &e->status
         );
     return dmg;
 }
@@ -134,7 +134,7 @@ float BladeDamageCalc::UltAdjacent_DamageCalc(
                 DMGTaken_calc(c->status.Fire_DMG_Taken, c->status.Ult_DMG_Taken),
                 DMG_Mitigation_Multiplier(e->buffs),
                 BreakMulti_calc(e->status.Toughness),
-                &e->getStatus()
+                &e->status
             );
     return dmg;
 }
@@ -157,7 +157,7 @@ float BladeDamageCalc::FollowUp_DamageCalc(
                     DMGTaken_calc(c->status.Fire_DMG_Taken, c->status.Follow_DMG_Taken),
                     DMG_Mitigation_Multiplier(e->buffs),
                     BreakMulti_calc(e->status.Toughness),
-                    &e->getStatus()
+                    &e->status
                 );
     return dmg;
 }

@@ -39,7 +39,7 @@ float KafkaDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
                 DMGTaken_calc(c->status.Lightning_DMG_Taken, c->status.Basic_DMG_Taken),
                 DMG_Mitigation_Multiplier(e->buffs),
                 BreakMulti_calc(e->status.Toughness),
-                &e->getStatus()
+                &e->status
             );
     return dmg;
 }
@@ -60,7 +60,7 @@ float KafkaDamageCalc::Skill_DamageCalc(Character* c, Enemy* e,
                 DMGTaken_calc(c->status.Lightning_DMG_Taken, c->status.Skill_DMG_Taken),
                 DMG_Mitigation_Multiplier(e->buffs),
                 BreakMulti_calc(e->status.Toughness),
-                &e->getStatus()
+                &e->status
             );
     return dmg;
 }
@@ -81,7 +81,7 @@ float KafkaDamageCalc::SkillAdjacent_DamageCalc(Character* c, Enemy* e,
                     DMGTaken_calc(c->status.Lightning_DMG_Taken, c->status.Skill_DMG_Taken),
                     DMG_Mitigation_Multiplier(e->buffs),
                     BreakMulti_calc(e->status.Toughness),
-                    &e->getStatus()
+                    &e->status
                 );
     return dmg;
 }
@@ -102,7 +102,7 @@ float KafkaDamageCalc::Ult_DamageCalc(Character* c, Enemy* e,
                 DMGTaken_calc(c->status.Lightning_DMG_Taken, c->status.Ult_DMG_Taken),
                 DMG_Mitigation_Multiplier(e->buffs),
                 BreakMulti_calc(e->status.Toughness),
-                &e->getStatus()
+                &e->status
             );
     return dmg;
 }
@@ -123,7 +123,7 @@ float KafkaDamageCalc::FollowUp_DamageCalc(Character* c, Enemy* e,
                 DMGTaken_calc(c->status.Lightning_DMG_Taken, c->status.Follow_DMG_Taken),
                 DMG_Mitigation_Multiplier(e->buffs),
                 BreakMulti_calc(e->status.Toughness),
-                &e->getStatus()
+                &e->status
             );
     return dmg;
 }

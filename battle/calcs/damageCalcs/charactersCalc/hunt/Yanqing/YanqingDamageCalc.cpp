@@ -36,7 +36,7 @@ float YanqingDamageCalc::Basic_DamageCalc(Character* c, Enemy* e, int HitCount, 
                 DMGTaken_calc(c->status.Ice_DMG_Taken, c->status.Basic_DMG_Taken),
                 DMG_Mitigation_Multiplier(e->buffs),
                 BreakMulti_calc(e->status.Toughness),
-                &e->getStatus()
+                &e->status
             );
 	return dmg;
 }
@@ -55,7 +55,7 @@ float YanqingDamageCalc::Skill_DamageCalc(Character* c, Enemy* e, int HitCount, 
                 DMGTaken_calc(c->status.Ice_DMG_Taken, c->status.Skill_DMG_Taken),
                 DMG_Mitigation_Multiplier(e->buffs),
                 BreakMulti_calc(e->status.Toughness),
-                &e->getStatus()
+                &e->status
             );
 	return dmg;
 }
@@ -74,7 +74,7 @@ float YanqingDamageCalc::Ult_DamageCalc(Character* c, Enemy* e, int HitCount, bo
                 DMGTaken_calc(c->status.Ice_DMG_Taken, c->status.Ult_DMG_Taken),
                 DMG_Mitigation_Multiplier(e->buffs),
                 BreakMulti_calc(e->status.Toughness),
-                &e->getStatus()
+                &e->status
             );
 	return dmg;
 }
@@ -93,7 +93,7 @@ float YanqingDamageCalc::FollowUp_DamageCalc(Character* c, Enemy* e, int HitCoun
                 DMGTaken_calc(c->status.Ice_DMG_Taken, c->status.Follow_DMG_Taken),
                 DMG_Mitigation_Multiplier(e->buffs),
                 BreakMulti_calc(e->status.Toughness),
-                &e->getStatus()
+                &e->status
             );
 	return dmg;
 }
@@ -112,7 +112,7 @@ float YanqingDamageCalc::Additional1_DamageCalc(Character* c, Enemy* e, int HitC
                 DMGTaken_calc(c->status.Ice_DMG_Taken, c->status.Additional_DMG_Taken),
                 DMG_Mitigation_Multiplier(e->buffs),
                 BreakMulti_calc(e->status.Toughness),
-                &e->getStatus()
+                &e->status
             );
 	return dmg;
 }

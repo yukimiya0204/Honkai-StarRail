@@ -41,7 +41,7 @@ float ClaraDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
             DMGTaken_calc(e->status.Physical_DMG_Taken, c->status.Basic_DMG_Taken),
             DMG_Mitigation_Multiplier(c->buffs),
             BreakMulti_calc(e->status.Toughness),
-            &e->getStatus()
+            &e->status
         );
         printf("dmg in damage calc[%.2f]\n", dmg);
 	return dmg;
@@ -63,7 +63,7 @@ float ClaraDamageCalc::Skill_DamageCalc(Character* c, Enemy* e,
                     DMGTaken_calc(e->status.Physical_DMG_Taken, c->status.Skill_DMG_Taken),
                     DMG_Mitigation_Multiplier(c->buffs),
                     BreakMulti_calc(e->status.Toughness),
-                    &e->getStatus()
+                    &e->status
                 );
 	return dmg;
 }
@@ -84,7 +84,7 @@ float ClaraDamageCalc::EnhancedSkill_DamageCalc(Character* c, Enemy* e,
                     DMGTaken_calc(e->status.Physical_DMG_Taken, c->status.Skill_DMG_Taken),
                     DMG_Mitigation_Multiplier(c->buffs),
                     BreakMulti_calc(e->status.Toughness),
-                    &e->getStatus()
+                    &e->status
                 );
 	return dmg;
 }
@@ -105,7 +105,7 @@ float ClaraDamageCalc::FollowUp_DamageCalc(Character* c, Enemy* e,
             DMGTaken_calc(e->status.Physical_DMG_Taken, c->status.Follow_DMG_Taken),
             DMG_Mitigation_Multiplier(c->buffs),
             BreakMulti_calc(e->status.Toughness),
-            &e->getStatus()
+            &e->status
         );
 	return dmg;
 }
@@ -126,7 +126,7 @@ float ClaraDamageCalc::EnhancedFollowUp_DamageCalc(Character* c, Enemy* e,
             DMGTaken_calc(e->status.Physical_DMG_Taken, c->status.Follow_DMG_Taken),
             DMG_Mitigation_Multiplier(c->buffs),
             BreakMulti_calc(e->status.Toughness),
-            &e->getStatus()
+            &e->status
         );
 	counterAdjacent = dmg * 0.5f;
 	return dmg;

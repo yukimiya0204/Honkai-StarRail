@@ -53,7 +53,7 @@ float HimekoDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
                 DMGTaken_calc(c->status.Fire_DMG_Taken, c->status.Basic_DMG_Taken),
                 DMG_Mitigation_Multiplier(c->buffs),
                 BreakMulti_calc(e->status.Toughness),
-                &e->getStatus()
+                &e->status
             );
 	return dmg;
 }
@@ -74,7 +74,7 @@ float HimekoDamageCalc::Skill_DamageCalc(Character* c, Enemy* e,
                 DMGTaken_calc(c->status.Fire_DMG_Taken, c->status.Skill_DMG_Taken),
                 DMG_Mitigation_Multiplier(c->buffs),
                 BreakMulti_calc(e->status.Toughness),
-                &e->getStatus()
+                &e->status
             );
 	return dmg;
 }
@@ -95,7 +95,7 @@ float HimekoDamageCalc::SkillAdjacent_DamageCalc(Character* c, Enemy* e,
                 DMGTaken_calc(c->status.Fire_DMG_Taken, c->status.Skill_DMG_Taken),
                 DMG_Mitigation_Multiplier(c->buffs),
                 BreakMulti_calc(e->status.Toughness),
-                &e->getStatus()
+                &e->status
             );
 	return dmg;
 }
@@ -116,7 +116,7 @@ float HimekoDamageCalc::Ult_DamageCalc(Character* c, Enemy* e,
                 DMGTaken_calc(c->status.Fire_DMG_Taken, c->status.Ult_DMG_Taken),
                 DMG_Mitigation_Multiplier(c->buffs),
                 BreakMulti_calc(e->status.Toughness),
-                &e->getStatus()
+                &e->status
             );
 	return dmg;
 }
@@ -137,7 +137,7 @@ float HimekoDamageCalc::FollowUp_DamageCalc(Character* c, Enemy* e,
                 DMGTaken_calc(c->status.Fire_DMG_Taken, c->status.Follow_DMG_Taken),
                 DMG_Mitigation_Multiplier(c->buffs),
                 BreakMulti_calc(e->status.Toughness),
-                &e->getStatus()
+                &e->status
             );
 	return dmg;
 }

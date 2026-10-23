@@ -39,7 +39,7 @@ float BronyaDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
                 DMGTaken_calc(c->status.Fire_DMG_Taken, c->status.Follow_DMG_Taken),
                 DMG_Mitigation_Multiplier(c->buffs),
                 BreakMulti_calc(e->status.Toughness),
-                &e->getStatus()
+                &e->status
 	);
 	return dmg;
 }

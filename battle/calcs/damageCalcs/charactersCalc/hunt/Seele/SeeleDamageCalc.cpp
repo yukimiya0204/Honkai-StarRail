@@ -37,7 +37,7 @@ float SeeleDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
                 DMGTaken_calc(c->status.Quantum_DMG_Taken, c->status.Basic_DMG_Taken),
                 DMG_Mitigation_Multiplier(e->buffs),
                 BreakMulti_calc(e->status.Toughness),
-                &e->getStatus()
+                &e->status
             );
     return dmg;
 }
@@ -56,7 +56,7 @@ float SeeleDamageCalc::Skill_DamageCalc(Character* c, Enemy* e, int HitCount, bo
                 DMGTaken_calc(c->status.Quantum_DMG_Taken, c->status.Skill_DMG_Taken),
                 DMG_Mitigation_Multiplier(e->buffs),
                 BreakMulti_calc(e->status.Toughness),
-                &e->getStatus()
+                &e->status
             );
     return dmg;
 }
@@ -76,7 +76,7 @@ float SeeleDamageCalc::Ult_DamageCalc(Character* c, Enemy* e,
                 DMGTaken_calc(c->status.Quantum_DMG_Taken, c->status.Ult_DMG_Taken),
                 DMG_Mitigation_Multiplier(e->buffs),
                 BreakMulti_calc(e->status.Toughness),
-                &e->getStatus()
+                &e->status
             );
     return dmg;
 }

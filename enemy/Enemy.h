@@ -57,7 +57,6 @@ public:
     virtual void checkTargetable(BattleContext& ctx) {};
     bool isTargetable() const {return canBeTakenDamage;} // ターゲット可能かどうかを返す
     //=============バフ・デバフ処理==========
-    bool searchBuffToEnemy(BuffId buffid, const Enemy& enemy) const;              //敵にバフがあるか
     void tickDebuffs(BattleContext& ctx);
     void tickDoTDebuffs(BattleContext& ctx, BuffEntry& buff);
     void tickImmobileDebuffs(BattleContext& ctx, BuffEntry& buff);

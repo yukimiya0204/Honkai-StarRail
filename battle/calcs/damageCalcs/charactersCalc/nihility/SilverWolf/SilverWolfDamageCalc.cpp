@@ -37,7 +37,7 @@ float SilverWolfDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
                 DMGTaken_calc(c->status.Quantum_DMG_Taken, c->status.Basic_DMG_Taken),
                 DMG_Mitigation_Multiplier(e->buffs),
                 BreakMulti_calc(e->status.Toughness),
-                &e->getStatus()
+                &e->status
             );
     return dmg;
 }
@@ -58,7 +58,7 @@ float SilverWolfDamageCalc::Skill_DamageCalc(Character* c, Enemy* e,
             DMGTaken_calc(c->status.Quantum_DMG_Taken, c->status.Skill_DMG_Taken),
             DMG_Mitigation_Multiplier(e->buffs),
             BreakMulti_calc(e->status.Toughness),
-            &e->getStatus()
+            &e->status
         );
     return dmg;
 }
@@ -81,7 +81,7 @@ float SilverWolfDamageCalc::Ult_DamageCalc(Character* c, Enemy* e,
             DMGTaken_calc(c->status.Quantum_DMG_Taken, c->status.Ult_DMG_Taken),
             DMG_Mitigation_Multiplier(e->buffs),
             BreakMulti_calc(e->status.Toughness),
-            &e->getStatus()
+            &e->status
         );
     return dmg;
 }

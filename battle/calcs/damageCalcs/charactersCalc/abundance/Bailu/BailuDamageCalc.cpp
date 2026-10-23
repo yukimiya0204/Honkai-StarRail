@@ -62,7 +62,7 @@ float BailuDamageCalc::Basic_DamageCalc(
         DMGTaken_calc(e->status.Lightning_DMG_Taken, c->status.Basic_DMG_Taken),
         DMG_Mitigation_Multiplier(e->buffs),
         BreakMulti_calc(e->status.Toughness),
-        &e->getStatus()
+        &e->status
     );
     return dmg;
 }
