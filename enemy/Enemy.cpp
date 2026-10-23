@@ -26,7 +26,6 @@ Enemy::Enemy()
     ,isEliteEnemy(false)
     ,canBeTakenDamage(true)
     {
-        status = Status_init();
 
     }
 

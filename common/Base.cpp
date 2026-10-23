@@ -3,6 +3,12 @@
 #include "../character/Character.h"
 #include "../enemy/Enemy.h"
 
+Base::Base(){
+    status = Status_init();
+}
+
+Base::~Base(){
+}
 
 
 void Base::heal(int amount){

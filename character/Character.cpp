@@ -28,7 +28,7 @@ Character::Character()
     ,isCritOnAttack(false)
     ,remainingExtraTurn(0)
     {
-        status = Status_init();
+        
     }
 Character::~Character(){
 
