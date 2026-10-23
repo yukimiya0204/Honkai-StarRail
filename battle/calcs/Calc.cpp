@@ -6,8 +6,6 @@
 
 #include "Calc.h"
 #include "..\..\common\type\Types.h"
-#include "..\..\character\Character.h"
-#include "..\..\enemy\Enemy.h"
 #include "..\..\lightcone\lightcones\preservation\ThisIsMe.h"
 
 
