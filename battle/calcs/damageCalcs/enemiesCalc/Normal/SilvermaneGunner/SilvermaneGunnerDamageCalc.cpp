@@ -1,4 +1,6 @@
 #include "SilvermaneGunnerDamageCalc.h"
+#include "..\..\..\..\..\..\enemy\Enemy.h"
+#include "..\..\..\..\..\..\character\Character.h"
 
 SilvermaneGunnerDamageCalc::SilvermaneGunnerDamageCalc() {}
 
@@ -29,4 +31,3 @@ float SilvermaneGunnerDamageCalc::Piercing_Grenade(Character* c, Enemy* e, int H
     );
     return dmg;
 }   
-

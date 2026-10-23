@@ -1,4 +1,6 @@
 #include "SilvermaneCannoneerDamageCalc.h"
+#include "..\..\..\..\..\..\enemy\Enemy.h"
+#include "..\..\..\..\..\..\character\Character.h"
 
 SilvermaneCannoneerDamageCalc::SilvermaneCannoneerDamageCalc() {}
 
@@ -66,6 +68,5 @@ float SilvermaneCannoneerDamageCalc::followUp(Character* c, Enemy* e, int HitCou
     );
     return dmg;
 }
-
 
 

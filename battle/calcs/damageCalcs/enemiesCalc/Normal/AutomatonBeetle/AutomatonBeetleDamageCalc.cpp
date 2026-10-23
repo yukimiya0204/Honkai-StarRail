@@ -1,4 +1,6 @@
 #include "AutomatonBeetleDamageCalc.h"
+#include "..\..\..\..\..\..\enemy\Enemy.h"
+#include "..\..\..\..\..\..\character\Character.h"
 
 AutomatonBeetleDamageCalc::AutomatonBeetleDamageCalc() {
 }

@@ -1,4 +1,6 @@
 #include "SilvermaneSoldierDamageCalc.h"
+#include "..\..\..\..\..\..\enemy\Enemy.h"
+#include "..\..\..\..\..\..\character\Character.h"
 
 SilvermaneSoldierDamageCalc::SilvermaneSoldierDamageCalc() {}
 

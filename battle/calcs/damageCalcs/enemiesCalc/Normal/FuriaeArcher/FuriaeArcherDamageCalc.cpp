@@ -1,4 +1,6 @@
 #include "FuriaeArcherDamageCalc.h"
+#include "..\..\..\..\..\..\enemy\Enemy.h"
+#include "..\..\..\..\..\..\character\Character.h"
 
 FuriaeArcherDamageCalc::FuriaeArcherDamageCalc() {}
 
@@ -31,4 +33,3 @@ float FuriaeArcherDamageCalc::WeepingArrow(Character* c, Enemy* e,
         );
     return dmg;
 }
-
