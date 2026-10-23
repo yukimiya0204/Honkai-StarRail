@@ -3,10 +3,7 @@
 #include "type/Types.h"
 #include "type/Element.h"
 #include "../character/Status.h"
-
-class Character;
-class Enemy;
-class BattleContext;
+#include "../battle/BattleContext.h"
 
 class Base{
 public:

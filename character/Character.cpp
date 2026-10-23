@@ -6,6 +6,7 @@
 #include "characters\nihility\Welt\Welt.h"
 #include "characters\harmony\Tingyun\Tingyun.h"
 #include "characters\abundance\Bailu\Bailu.h"
+#include "..\enemy\Enemy.h"
 #include "..\battle\BattleLog.h"
 #include "..\battle\calcs\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\loader\JsonLoader.h"

@@ -3,6 +3,7 @@
 
 #include <vector>
 #include <string>
+#include "..\..\..\Character.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\hunt\Seele\SeeleDamageCalc.h"
 
 class Enemy;
