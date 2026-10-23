@@ -5,7 +5,6 @@
 #include <string>
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\hunt\Seele\SeeleDamageCalc.h"
 
-class Character;
 class Enemy;
 class BattleContext;
 
