@@ -6,6 +6,7 @@
 
 class BattleContext;
 class Enemy;
+class Character;
 
 class Base{
 public:

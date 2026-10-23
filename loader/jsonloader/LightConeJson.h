@@ -7,7 +7,7 @@
 #include "..\JsonLoader.h"
 #include "..\..\lightcone\Lightcone.h"
 
-class lightconeJson : public JsonLoader{
+class LightconeJson : public JsonLoader{
 public:
     //光円錐を読み込む
     static Lightcone loadlightcone(const std::string& Character);

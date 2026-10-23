@@ -309,7 +309,7 @@ Lightcone* CharacterFactory::createlightcone(
 }
 
 Lightcone* CharacterFactory::createlightconeByKey(const std::string& key) {
-    Lightcone data = lightconeJson::loadlightconeByKey(key);
+    Lightcone data = LightconeJson::loadlightconeByKey(key);
     if (data.name.empty() && data.classkey.empty()) return nullptr;
     return createlightcone(data);
 }
