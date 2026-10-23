@@ -1,7 +1,9 @@
 #pragma once
 #include <vector>
 #include "..\common\type\Types.h"
+#include "..\character\Status.h"
 
+class Lightcone;
 class Character;
 class Enemy;
 class BattleSimulator;
