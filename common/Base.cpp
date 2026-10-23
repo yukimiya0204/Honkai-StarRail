@@ -1,6 +1,7 @@
 #include "Base.h"
 #include "../character/Character.h"
 #include "../enemy/Enemy.h"
+#include "../battle/BattleContext.h"
 
 Base::Base(){
     status = Status_init();

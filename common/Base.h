@@ -3,7 +3,9 @@
 #include "type/Types.h"
 #include "type/Element.h"
 #include "../character/Status.h"
-#include "../battle/BattleContext.h"
+
+class BattleContext;
+class Enemy;
 
 class Base{
 public:
@@ -53,7 +55,6 @@ public:
     //数える
     int countBuffs() const;                       //バフの数を数える
     int countDebuffs() const;                     //デバフの数を数える
-    
 
 };
 
