@@ -39,7 +39,7 @@ void GoodNightAndSleepWell::onEquip(BattleContext& ctx, CharacterID characterId)
 void GoodNightAndSleepWell::checkBuff(BattleContext& ctx, Enemy* enemy)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
-    buff.stack = std::min(enemy->countDebuffs(ctx), maxStack);
+    buff.stack = std::min(enemy->countDebuffs(), maxStack);
     buff.value = mTable.getDmgBoostTables() * buff.stack;
     character->applyBuffEffect(buff);
 }
