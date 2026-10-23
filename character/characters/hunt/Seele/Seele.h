@@ -3,10 +3,11 @@
 
 #include <vector>
 #include <string>
-#include "..\..\..\Character.h"
-#include "..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\hunt\Seele\SeeleDamageCalc.h"
 
+class Character;
+class Enemy;
+class BattleContext;
 
 class Seele : public Character{
 public:
