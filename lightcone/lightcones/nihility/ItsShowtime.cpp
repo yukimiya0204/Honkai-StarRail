@@ -44,7 +44,7 @@ void ItsShowtime::onTurnStart(BattleContext& ctx, CharacterID characterId)
     Character* character = ctx.getCharacterBylightcone(*this);
     if(character->status.EffectHit >= threshold)
     {
-        if(!character->isBuffActive(BUFFID_ITS_SHOWTIME_ATK_UP))
+        if(!character->isBuffIdActive(BUFFID_ITS_SHOWTIME_ATK_UP))
         {
             BuffEntry buff = {};
             buff.sourceId = character->id;
@@ -63,7 +63,7 @@ void ItsShowtime::onTurnStart(BattleContext& ctx, CharacterID characterId)
     }
     else
     {
-        if(character->isBuffActive(BUFFID_ITS_SHOWTIME_ATK_UP))
+        if(character->isBuffIdActive(BUFFID_ITS_SHOWTIME_ATK_UP))
         {
             character->removeBuffByBuffId(BUFFID_ITS_SHOWTIME_ATK_UP);
         }
@@ -73,14 +73,14 @@ void ItsShowtime::onTurnStart(BattleContext& ctx, CharacterID characterId)
 void ItsShowtime::onDebuffApplied(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
-    if(character->isBuffActive(BUFFID_ITS_SHOWTIME_DMG_ALL_UP))
+    if(character->isBuffIdActive(BUFFID_ITS_SHOWTIME_DMG_ALL_UP))
     {
-        BuffEntry buff = character->getBuff(BUFFID_ITS_SHOWTIME_DMG_ALL_UP);
-        character->removeBuffEffect(buff);
-        buff.stack++;
-        if(buff.stack >= maxStack) buff.stack = maxStack;
-        buff.value = mTable.getDmgBoostTables() * buff.stack;
-        character->applyBuffEffect(buff);
+        BuffEntry* buff = character->getBuff(BUFFID_ITS_SHOWTIME_DMG_ALL_UP);
+        character->removeBuffEffect(*buff);
+        buff->stack++;
+        if(buff->stack >= maxStack) buff->stack = maxStack;
+        buff->value = mTable.getDmgBoostTables() * buff->stack;
+        character->applyBuffEffect(*buff);
         
     }
     else

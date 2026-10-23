@@ -46,10 +46,14 @@ void MutualDemise::onTurnStart(BattleContext& ctx, CharacterID characterId)
     }
     else if(!shouldBeActive && critRateActive)
     {
-        BuffEntry& buff = character->getBuff(BUFFID_MUTUAL_DEMISE_CRIT_RATE_UP);
-        character->removeBuffEffect(buff);
+        BuffEntry* buff = character->getBuff(BUFFID_MUTUAL_DEMISE_CRIT_RATE_UP);
+        if(buff == nullptr)
+        {
+            printf("[MutualDemise::onTurnStart] Buff not found.\n");
+            return;
+        }
+        character->removeBuffEffect(*buff);
         character->removeBuffByBuffId(BUFFID_MUTUAL_DEMISE_CRIT_RATE_UP);
         critRateActive = false;
     }
 }
-

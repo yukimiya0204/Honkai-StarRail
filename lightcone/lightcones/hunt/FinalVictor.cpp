@@ -57,17 +57,22 @@ void FinalVictor::onWarmerCriticalHit(BattleContext& ctx, Enemy* enemy, Characte
     }
     else
     {
-        BuffEntry& buff = character->getBuff(BUFFID_FINAL_VICTOR_CRIT_DMG_UP);
-        if(buff.stack == mTable.getMaxStackCount())
+        BuffEntry* buff = character->getBuff(BUFFID_FINAL_VICTOR_CRIT_DMG_UP);
+        if(buff == nullptr)
+        {
+            printf("[FinalVictor::onWarmerCriticalHit] Buff not found.\n");
+            return;
+        }
+        if(buff->stack == mTable.getMaxStackCount())
         {
             return;
         }
         else
         {
-            character->removeBuffEffect(buff);
-            buff.stack ++;
-            buff.value = mTable.getCritDmgBoostTables() * buff.stack;
-            character->applyBuffEffect(buff);
+            character->removeBuffEffect(*buff);
+            buff->stack ++;
+            buff->value = mTable.getCritDmgBoostTables() * buff->stack;
+            character->applyBuffEffect(*buff);
         }
         
     }
@@ -76,6 +81,5 @@ void FinalVictor::onWarmerCriticalHit(BattleContext& ctx, Enemy* enemy, Characte
 void FinalVictor::onTurnEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
-    BuffEntry& buff = character->getBuff(BUFFID_FINAL_VICTOR_CRIT_DMG_UP);
     character->removeBuffByBuffId(BUFFID_FINAL_VICTOR_CRIT_DMG_UP);
 }

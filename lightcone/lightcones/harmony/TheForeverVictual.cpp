@@ -59,11 +59,16 @@ void TheForeverVictual::onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>
     }
     else
     {
-        BuffEntry& buff = character->getBuff(BUFFID_THE_FOREVER_VICTUAL_DMG_UP);
-        character->removeBuffEffect(buff);
-        buff.value = static_cast<float>(mTable.getStackCount()) * mTable.getAtk2BoostTables();
-        buff.stack = mTable.getStackCount();
-        character->applyBuffEffect(buff);
+        BuffEntry* buff = character->getBuff(BUFFID_THE_FOREVER_VICTUAL_DMG_UP);
+        if(buff == nullptr)
+        {
+            printf("[TheForeverVictual::onWarmerSkillEnd] Buff not found.\n");
+            return;
+        }
+        character->removeBuffEffect(*buff);
+        buff->value = static_cast<float>(mTable.getStackCount()) * mTable.getAtk2BoostTables();
+        buff->stack = mTable.getStackCount();
+        character->applyBuffEffect(*buff);
     }
 
 }

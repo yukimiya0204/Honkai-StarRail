@@ -37,14 +37,14 @@ void RaceToTheHorizon::onEquip(BattleContext& ctx, CharacterID characterId)
 void RaceToTheHorizon::onFollowUpAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
-    if(character->isBuffActive(BUFFID_RACE_TO_THE_HORIZON_CRIT_DMG_UP))
+    if(character->isBuffIdActive(BUFFID_RACE_TO_THE_HORIZON_CRIT_DMG_UP))
     {
-        BuffEntry& buff = character->getBuff(BUFFID_RACE_TO_THE_HORIZON_CRIT_DMG_UP);
-        if(buff.stack <= mTable.getThreshold()) return;
-        character->removeBuffEffect(buff);
-        buff.stack++;
-        buff.value = mTable.getCritDmgBoostTables() * buff.stack;
-        character->applyBuffEffect(buff);
+        BuffEntry* buff = character->getBuff(BUFFID_RACE_TO_THE_HORIZON_CRIT_DMG_UP);
+        if(buff->stack <= mTable.getThreshold()) return;
+        character->removeBuffEffect(*buff);
+        buff->stack++;
+        buff->value = mTable.getCritDmgBoostTables() * buff->stack;
+        character->applyBuffEffect(*buff);
     }
     else
     {

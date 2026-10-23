@@ -82,7 +82,7 @@ void Yanqing::applyUltCritRateBuff()
 
 void Yanqing::applyUltCritDmgBuff()
 {
-    if(this->isBuffActive(BUFFID_YANQING_ULT_CRIT_DMG_UP))
+    if(this->isBuffIdActive(BUFFID_YANQING_ULT_CRIT_DMG_UP))
     {
         BuffEntry buff = {};
     buff.sourceId = id; 
@@ -189,7 +189,7 @@ float Yanqing::applyGiftFollowUpAttack(float currentDmg, Enemy& target, BattleCo
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "followup_total" );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "follow-up_total" );
 
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "followup_total", ctx);
@@ -204,7 +204,7 @@ float Yanqing::applyGiftFollowUpAttack(float currentDmg, Enemy& target, BattleCo
             dmg = mDamageCalc.Damage(this, &target, FollowUp, i, isCrit, 0.0f, 0.0f, ctx);
             dmg_total += dmg;
             // ログに記録
-            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "followup_total" );
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "follow-up_total" );
             lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         }
 
@@ -268,7 +268,7 @@ void Yanqing::applyAdditional1(Enemy& target, BattleContext& ctx)
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "followup_total" );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "follow-up_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg), this, "additional_total", ctx);
     }
@@ -496,7 +496,7 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
     //キャラの処理
     onFirstUltimateCharacter(targetEnemies, ctx, select);
     applyUltCritRateBuff();
-    applyUltCritDmgBuff(); //isBuffActiveの中身を記述
+    applyUltCritDmgBuff(); //isBuffIdActiveの中身を記述
     //EPの消費と追加
     consumeEP();
     gainEP(5.0f);
@@ -505,7 +505,7 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "ult_total" );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "ultimate_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "ult_total", ctx);
     }
@@ -521,7 +521,7 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
         reductionToughness(target, 30.0f, ELEMENT_ICE, ctx);
 
         //ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "ult_total" );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "ultimate_total" );
         lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
 
         //ダメージを与える
@@ -562,7 +562,7 @@ void Yanqing::onDead(BattleContext& ctx)
 
 void Yanqing::onTurnStart(BattleContext& ctx)
 {
-    if(!isBuffActive(BUFFID_YANQING_SOULSTEEL_SYNC))
+    if(!isBuffIdActive(BUFFID_YANQING_SOULSTEEL_SYNC))
     {
         removeBuffByBuffId(BUFFID_YANQING_GIFT_CRIT_RATE_UP); // 会心率
         removeBuffByBuffId(BUFFID_YANQING_GIFT_CRIT_DMG_UP); // 会心ダメージ
@@ -580,7 +580,7 @@ void Yanqing::onMyTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int 
 
 void Yanqing::onTurnEnd(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
 {
-    if(!isBuffActive(BUFFID_YANQING_SOULSTEEL_SYNC))
+    if(!isBuffIdActive(BUFFID_YANQING_SOULSTEEL_SYNC))
     {
         removeBuffByBuffId(BUFFID_YANQING_GIFT_CRIT_RATE_UP); // 会心率
         removeBuffByBuffId(BUFFID_YANQING_GIFT_CRIT_DMG_UP); // 会心ダメージ

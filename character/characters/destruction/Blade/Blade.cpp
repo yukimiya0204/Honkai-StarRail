@@ -282,12 +282,12 @@ void Blade::useEnhancedBasicAttack(Enemy& target, BattleContext& ctx, int select
                 dmg_personal += dmg;
 
                 //ログに記録
-                BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), isCrit, static_cast<int>(dmg), "CtoE", "basic_adjacent" );
+                BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
                 lightcone->onCriticalHitlightcone(ctx, enemy, isCrit, id);
             }
 
             //ログに記録
-            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), isCrit, static_cast<int>(dmg_personal), "CtoE", "basic_adjacent_personal" );
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), isCrit, static_cast<int>(dmg_personal), "CtoE", "basic_total" );
             
             //靭性削り
             reductionToughness(*enemy, enhancedBasicAttackReduction_Adjacent, ELEMENT_FIRE, ctx);
@@ -339,7 +339,7 @@ void Blade::useFollowUpAttack(BattleContext& ctx)
         if(!enemy->isTargetable())
         {
             //ログに記録
-            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg_personal), "CtoE", "followUp_total" );
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg_personal), "CtoE", "follow-up_total" );
             //ダメージを与える
             enemy->takeDamage(static_cast<int>(dmg_personal), this, "followUp_total", ctx);
         }
@@ -361,7 +361,7 @@ void Blade::useFollowUpAttack(BattleContext& ctx)
             //靭性削り 
             reductionToughness(*enemy, followUpReduction, ELEMENT_FIRE, ctx);
             //ログに記録
-            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg_personal), "CtoE", "followUp_total" );
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg_personal), "CtoE", "follow-up_total" );
             //ダメージを与える
             enemy->takeDamage(static_cast<int>(dmg_personal), this, "followUp_total", ctx);
         }   
@@ -522,7 +522,7 @@ void Blade::useUltimate(Enemy& target, BattleContext& ctx, int select)
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_personal), "CtoE", "ult_total" );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_personal), "CtoE", "ultimate_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_personal), this, "ult_total", ctx);
     }
@@ -539,7 +539,7 @@ void Blade::useUltimate(Enemy& target, BattleContext& ctx, int select)
         reductionToughness(target, ultReduction, ELEMENT_FIRE, ctx);
 
         //ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "ult_total" );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "ultimate_total" );
         lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "ult_total", ctx);
@@ -556,7 +556,7 @@ void Blade::useUltimate(Enemy& target, BattleContext& ctx, int select)
         if(!enemy->isTargetable())
         {
             //ログに記録
-            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg_personal), "CtoE", "ult_total" );
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg_personal), "CtoE", "ultimate_total" );
             //ダメージを与える
             enemy->takeDamage(static_cast<int>(dmg_personal), this, "ult_total", ctx);
         }
@@ -574,7 +574,7 @@ void Blade::useUltimate(Enemy& target, BattleContext& ctx, int select)
             reductionToughness(*enemy, ultReduction, ELEMENT_FIRE, ctx);
 
             //ログに記録
-            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), isCrit, static_cast<int>(dmg_personal), "CtoE", "ult_total" );
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), isCrit, static_cast<int>(dmg_personal), "CtoE", "ultimate_total" );
             lightcone->onCriticalHitlightcone(ctx, enemy, isCrit, id);
             //ダメージを与える
             enemy->takeDamage(static_cast<int>(dmg_personal), this, "ult_total", ctx);
@@ -615,7 +615,7 @@ void Blade::onDead(BattleContext& ctx)
 
 void Blade::onTurnStart(BattleContext& ctx)
 {
-    if(!isBuffActive(BUFFID_BLADE_HELLSCAPE_DMG_BOOST) && isHellscape) isHellscape = false;
+    if(!isBuffIdActive(BUFFID_BLADE_HELLSCAPE_DMG_BOOST) && isHellscape) isHellscape = false;
 }
 
 void Blade::onMyTurnStart(BattleContext& ctx)

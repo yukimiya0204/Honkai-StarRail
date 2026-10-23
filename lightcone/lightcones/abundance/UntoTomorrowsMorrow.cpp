@@ -69,7 +69,7 @@ void UntoTomorrowsMorrow::onTurnStart(BattleContext& ctx, CharacterID characterI
     {
         if(!(c->status.CurrentHp * 2 > c->status.MaxHp))
         {
-            if(character->isBuffActive(BUFFID_UNTO_TOMORROWS_MORROW_DMG_ALL_UP)) 
+            if(character->isBuffIdActive(BUFFID_UNTO_TOMORROWS_MORROW_DMG_ALL_UP)) 
             {
                 character->removeBuffByBuffId(BUFFID_UNTO_TOMORROWS_MORROW_DMG_ALL_UP);
             }

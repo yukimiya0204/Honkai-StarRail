@@ -18,6 +18,7 @@ float GepardDamageCalc::Damage(Character* c, Enemy* e, AttackType type,
 	{
 		case Basic: return Basic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
 		case Skill: return Skill_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+        case Additional1: return Additional1_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
 		default:
 			return 0.0f;
 	}

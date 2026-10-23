@@ -82,13 +82,13 @@ BuffId SilverWolf::getElementToBuffId(Element element)
 
 bool SilverWolf::isElementDebuffApplied(Enemy& target)
 {
-    if(target.isBuffActive(DEBUFFID_SILVERWOLF_SKILL_ELEMENT_PHYSICAL_EMBEDDING)) { AppliedElement = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_PHYSICAL_EMBEDDING; return true; }
-    if(target.isBuffActive(DEBUFFID_SILVERWOLF_SKILL_ELEMENT_FIRE_EMBEDDING)) { AppliedElement = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_FIRE_EMBEDDING; return true; }
-    if(target.isBuffActive(DEBUFFID_SILVERWOLF_SKILL_ELEMENT_ICE_EMBEDDING)) { AppliedElement = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_ICE_EMBEDDING; return true; }
-    if(target.isBuffActive(DEBUFFID_SILVERWOLF_SKILL_ELEMENT_LIGHTNING_EMBEDDING)) { AppliedElement = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_LIGHTNING_EMBEDDING; return true; }
-    if(target.isBuffActive(DEBUFFID_SILVERWOLF_SKILL_ELEMENT_WIND_EMBEDDING)) { AppliedElement = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_WIND_EMBEDDING; return true; }
-    if(target.isBuffActive(DEBUFFID_SILVERWOLF_SKILL_ELEMENT_IMAGINARY_EMBEDDING)) { AppliedElement = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_IMAGINARY_EMBEDDING; return true; }
-    if(target.isBuffActive(DEBUFFID_SILVERWOLF_SKILL_ELEMENT_QUANTUM_EMBEDDING)) { AppliedElement = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_QUANTUM_EMBEDDING; return true; }
+    if(target.isBuffIdActive(DEBUFFID_SILVERWOLF_SKILL_ELEMENT_PHYSICAL_EMBEDDING)) { AppliedElement = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_PHYSICAL_EMBEDDING; return true; }
+    if(target.isBuffIdActive(DEBUFFID_SILVERWOLF_SKILL_ELEMENT_FIRE_EMBEDDING)) { AppliedElement = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_FIRE_EMBEDDING; return true; }
+    if(target.isBuffIdActive(DEBUFFID_SILVERWOLF_SKILL_ELEMENT_ICE_EMBEDDING)) { AppliedElement = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_ICE_EMBEDDING; return true; }
+    if(target.isBuffIdActive(DEBUFFID_SILVERWOLF_SKILL_ELEMENT_LIGHTNING_EMBEDDING)) { AppliedElement = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_LIGHTNING_EMBEDDING; return true; }
+    if(target.isBuffIdActive(DEBUFFID_SILVERWOLF_SKILL_ELEMENT_WIND_EMBEDDING)) { AppliedElement = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_WIND_EMBEDDING; return true; }
+    if(target.isBuffIdActive(DEBUFFID_SILVERWOLF_SKILL_ELEMENT_IMAGINARY_EMBEDDING)) { AppliedElement = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_IMAGINARY_EMBEDDING; return true; }
+    if(target.isBuffIdActive(DEBUFFID_SILVERWOLF_SKILL_ELEMENT_QUANTUM_EMBEDDING)) { AppliedElement = DEBUFFID_SILVERWOLF_SKILL_ELEMENT_QUANTUM_EMBEDDING; return true; }
     return false;
 }
 
@@ -347,10 +347,10 @@ void SilverWolf::applyAdditional3(Enemy& target, BattleContext& ctx)
     int count = std::count_if(target.buffs.begin(), target.buffs.end(), condition);
     printf("Number of debuffs on target: %d\n", count);
 
-    if(count >= 3 && target.isBuffActive(DEBUFFID_SILVERWOLF_SKILL_ALL_ELEMENT_RES_DOWN))
+    if(count >= 3 && target.isBuffIdActive(DEBUFFID_SILVERWOLF_SKILL_ALL_ELEMENT_RES_DOWN))
     {
-        BuffEntry& buff = target.getBuff(DEBUFFID_SILVERWOLF_SKILL_ALL_ELEMENT_RES_DOWN);
-        buff.value += AdditionalAbility3_DebuffRate;
+        BuffEntry* buff = target.getBuff(DEBUFFID_SILVERWOLF_SKILL_ALL_ELEMENT_RES_DOWN);
+        buff->value += AdditionalAbility3_DebuffRate;
     }
 }
 
@@ -523,7 +523,7 @@ void SilverWolf::useUltimate(Enemy& target, BattleContext& ctx, int select)
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "ult_total" );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "ultimate_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "ult_total", ctx);
     }
@@ -539,7 +539,7 @@ void SilverWolf::useUltimate(Enemy& target, BattleContext& ctx, int select)
         reductionToughness(target, 30.0f, ELEMENT_QUANTUM, ctx);
 
         //ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "ult_total" );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "ultimate_total" );
         lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
 
         //ダメージを与える

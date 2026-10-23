@@ -86,7 +86,7 @@ void Kafka::applySkillDoTFromDoT(Enemy& target, BattleContext& ctx, Character& c
     float dmg = target.DoTDmg(ctx, buff, &character) * trajectory;
     
     target.takeDamage(static_cast<int>(dmg), this, "skill_dot", ctx);
-    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "skill_dot" );
+    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "dot" );
 
 }
 
@@ -96,7 +96,7 @@ void Kafka::applySkillDoTFromSkillDoT(Enemy& target, BattleContext& ctx, Charact
     
     target.takeDamage(static_cast<int>(dmg), this, "skill_dot", ctx);
     
-    BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "skill_dot" );
+    BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "dot" );
 
     
 }
@@ -129,9 +129,10 @@ void Kafka::applyUltDoTDebuff(Enemy& target, BattleContext& ctx)
 
 void Kafka::applyUltDoT(Enemy& target, BattleContext& ctx)
 {
-    if(!target.isBuffActive(DEBUFFID_KAFKA_ULT_SHOCK)) return;
-    float dmg = target.SkillDoTDmg(ctx, target.getBuff(DEBUFFID_KAFKA_ULT_SHOCK), this) * mTable.Kafka_UltDoTQuickDebuffTrajectoryTable.Get();
-    BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "ult_dot" );
+    if(!target.isBuffIdActive(DEBUFFID_KAFKA_ULT_SHOCK)) return;
+    BuffEntry* buff = target.getBuff(DEBUFFID_KAFKA_ULT_SHOCK);
+    float dmg = target.SkillDoTDmg(ctx, *buff, this) * mTable.Kafka_UltDoTQuickDebuffTrajectoryTable.Get();
+    BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "dot" );
 
     target.takeDamage(static_cast<int>(dmg), this, "ult_dot", ctx);
 }
@@ -350,7 +351,7 @@ void Kafka::useUltimate(Enemy& target, BattleContext& ctx, int select)
         if(!enemy->isTargetable())
         {
             //ログに記録
-            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg_personal), "CtoE", "ult_total" );
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg_personal), "CtoE", "ultimate_total" );
             //ダメージを与える
             enemy->takeDamage(static_cast<int>(dmg_personal), this, "ult_total", ctx);
         }
@@ -367,7 +368,7 @@ void Kafka::useUltimate(Enemy& target, BattleContext& ctx, int select)
             //靭性削り
             reductionToughness(*enemy, 20.0f, ELEMENT_LIGHTNING, ctx);
             //ログに記録
-            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), isCrit, static_cast<int>(dmg_personal), "CtoE", "ult_total" );
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), isCrit, static_cast<int>(dmg_personal), "CtoE", "ultimate_total" );
             lightcone->onCriticalHitlightcone(ctx, enemy, isCrit, id);
 
             //ダメージを与える
@@ -430,7 +431,7 @@ void Kafka::applyFollowUp(Enemy& target, BattleContext& ctx, int select)
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "followUp_total" );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "follow-up_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "followUp_total", ctx);
     }
@@ -443,13 +444,13 @@ void Kafka::applyFollowUp(Enemy& target, BattleContext& ctx, int select)
             //ダメージ計算　変更
             dmg = mDamageCalc.Damage(this, &target, FollowUp, i , isCrit, 0.0f, 0.0f, ctx);
             dmg_total += dmg;
-            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "follow_up" );
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "follow-up" );
             lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         }
         //靭性削り 
         reductionToughness(target, 10.0f, ELEMENT_LIGHTNING, ctx);
         //ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "follow_up_total" );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "follow-up_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "follow_up_total", ctx);
     }

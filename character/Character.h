@@ -6,11 +6,12 @@
 
 #include "..\lightcone\Lightcone.h"
 #include "..\common\Math.h"
+#include "..\common\Base.h"
 
 class BattleContext;
 class Enemy;
 
-class Character{
+class Character : public Base{
 public:
     CharacterID id;
     Element     element;
@@ -19,12 +20,10 @@ public:
     bool        isCharacter;
     bool        isTurnSkip;
     bool        isCritOnAttack;
-    Status      status;
     Math        math;
     
 
     Lightcone* lightcone;
-    std::vector<BuffEntry> buffs;
     std::vector<Enemy*> targetEnemies;
 
     //コンストラクタ・デストラクタ
@@ -33,7 +32,6 @@ public:
     //テーブルロード
     virtual void loadPrameters() = 0;
     //ダメージ・回復
-    void heal(int amount);
     void gainEP(float amount);
     bool canUseUltimate()   const;
     void consumeEP();
@@ -45,28 +43,14 @@ public:
     void takeDebuff(int dmg, Element element);
     void checkTargetableForEnemies(std::vector<Enemy*>& enemies, BattleContext& ctx);
     
-    //生死判定
-    bool isAlive();
-
     //会心判定
     bool isCritical();
 
     //靭性
     //靭性削り(判定込み)
     void reductionToughness(Enemy& enemy, float amount, Element element, BattleContext& ctx);
-
-    //バフ後のステータス再計算
-    void Status_Atk_calc(bool isGame); // ステータス管理：攻撃力（バフ）計算
-    void Status_Def_calc(bool isGame); // ステータス管理：防御力（バフ）計算
-    void Status_Hp_calc(bool isGame);  // ステータス管理：HP（バフ/増加）計算
-    void Status_Spd_calc(bool isGame); // ステータス管理：速度（バフ）計算
     //バフ管理
-    void addBuff(BuffEntry buff);
-    void tickBuffs(BattleContext& ctx);          //ターン開始バフ
-    void tickBuffsOwnTurn();   //ターン終了バフ
     void onTurnStartToCheckBuffs(BattleContext& ctx);
-    void applyBuffEffect(const BuffEntry& buff);
-    void removeBuffEffect(const BuffEntry& buff);
     //デバフ管理
     void tickDebuffs(BattleContext& ctx) ;   // DoT処理
     void tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff) ;
@@ -79,20 +63,7 @@ public:
     void applyEntanglementActionPointDebuff(BattleContext& ctx, Enemy& enemy);
     void applyImprisonmentDebuff(BattleContext& ctx, Enemy& enemy);
     void applyImprisonmentActionPointDebuff(BattleContext& ctx, Enemy& enemy);
-    int countDebuffs(BattleContext& ctx) const;
 
-    bool isFrozen()      const;
-    bool isImprisoned()  const;
-    //バフ・デバフの有効判定
-    bool isBuffActive(BuffId buffid) const;
-    bool hasBuffStack(BuffId buffid) const;
-    bool searchBuffToCharacter(BuffId buffid, const Character& character) const;
-    BuffEntry& getBuff(BuffId buffid);
-    BuffEntry* searchBuff(BuffId buffid, Enemy* target);
-    void removeBuffByBuffId(BuffId buffid);
-    void removeBuffByEnemySourceId(CharacterID id, Unit_ID enemy_id);
-    //バフ・デバフの中身書き換え
-    void extendBuffDuration(BuffId buffid, int duration);
     //アグロ値の取得
     float getBaseAggro(Path path) const;
     //デバック

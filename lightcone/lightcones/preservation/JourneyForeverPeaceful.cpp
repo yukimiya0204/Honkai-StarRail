@@ -43,7 +43,7 @@ void JourneyForeverPeaceful::onTurnStart(BattleContext& ctx, CharacterID charact
         return c->status.Shield > 0;
     });
 
-    if(!character->isBuffActive(BUFFID_JOURNEY_FOREVER_PEACEFUL_DMG_ALL_UP) && HaveShield)
+    if(!character->isBuffIdActive(BUFFID_JOURNEY_FOREVER_PEACEFUL_DMG_ALL_UP) && HaveShield)
     {
         BuffEntry buff = {};
         buff.sourceId = character->id;
@@ -59,7 +59,7 @@ void JourneyForeverPeaceful::onTurnStart(BattleContext& ctx, CharacterID charact
         buff.durationType = DURATION_TYPE_FOREVER;
         character->addBuff(buff);
     }
-    else if(character->isBuffActive(BUFFID_JOURNEY_FOREVER_PEACEFUL_DMG_ALL_UP) && !HaveShield)
+    else if(character->isBuffIdActive(BUFFID_JOURNEY_FOREVER_PEACEFUL_DMG_ALL_UP) && !HaveShield)
     {
         character->removeBuffByBuffId(BUFFID_JOURNEY_FOREVER_PEACEFUL_DMG_ALL_UP);
     }

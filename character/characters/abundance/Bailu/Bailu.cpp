@@ -49,7 +49,7 @@ void Bailu::loadPrameters()
 //生生バフを適用する。すでに持っていた時は継続ターン+1
 void Bailu::applyUltBuff(Character& target, BattleContext& ctx)
 {
-    if(target.isBuffActive(BUFFID_BAILU_ULT_BUFF))
+    if(target.isBuffIdActive(BUFFID_BAILU_ULT_BUFF))
     {
         target.extendBuffDuration(BUFFID_BAILU_ULT_BUFF, 1);
         return;

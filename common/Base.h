@@ -1,0 +1,59 @@
+#pragma once
+
+#include "type/Types.h"
+#include "type/Element.h"
+#include "../character/Status.h"
+#include "../battle/BattleContext.h"
+
+
+class Base{
+public:
+
+    Base();
+    ~Base();
+
+    Status status;
+    std::vector<BuffEntry> buffs;
+
+    //ダメージ・回復
+    void heal(int amount);
+    //生死判定
+    bool isAlive();
+
+    //バフ後のステータス再計算
+    void Status_Atk_calc(bool isGame); // ステータス管理：攻撃力（バフ）計算
+    void Status_Def_calc(bool isGame); // ステータス管理：防御力（バフ）計算
+    void Status_Hp_calc(bool isGame);  // ステータス管理：HP（バフ/増加）計算
+    void Status_Spd_calc(bool isGame);  // ステータス管理：速度（バフ）計算
+
+    //バフ・デバフ管理
+    void addBuff(BuffEntry buff);                               //バフ追加
+    void tickBuffs(BattleContext& ctx);                         //ターン開始バフ
+    void tickBuffsOwnTurn();                                    //ターン終了バフ
+    void applyBuffEffect(const BuffEntry& buff);                //バフ効果適用
+    void removeBuffEffect(const BuffEntry& buff);               //バフ効果解除
+
+    //バフ・デバフの中身書き換え
+    void extendBuffDuration(BuffId buffid, int duration);       //バフの持続時間延長
+    
+    //探す
+    bool isBuffIdActive(BuffId buffid) const;                   //バフIDが有効か
+    bool isBuffActive() const;                                  //バフが有効か
+    bool isDebuffActive() const;                                //デバフが有効か
+    bool hasBuffStack(BuffId buffid) const;                     //バフのスタックがあるか
+    bool searchBuffToCharacter(BuffId buffid, const Character& character) const;  //キャラにバフがあるか
+    bool searchBuffToEnemy(BuffId buffid, const Enemy& enemy) const;              //敵にバフがあるか
+    BuffEntry* getBuff(BuffId buffid);                           //バフ取得
+    BuffEntry* searchBuff(BuffId buffid, Enemy* target);        //敵のバフ検索
+    bool isFrozen() const;                                      //凍結状態か
+    bool isImprisoned() const;                                  //監禁状態か
+    //削除
+    void removeBuffByBuffId(BuffId buffid);                        //バフ削除
+    void removeBuffByEnemySourceId(CharacterID id, Unit_ID enemy_id);  //敵由来のバフ削除
+    //数える
+    int countBuffs(BattleContext& ctx) const;                       //バフの数を数える
+    int countDebuffs(BattleContext& ctx) const;                     //デバフの数を数える
+    
+
+};
+

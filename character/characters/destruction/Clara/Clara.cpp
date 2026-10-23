@@ -20,6 +20,7 @@ Clara::Clara()
     status.BaseAggro = getBaseAggro(path); //アグロ値の初期化
     mTable.Inititalize(&status);
     mDamageCalc.SetTable(&mTable);
+    loadPrameters();
 
 
     applyGiftDmgMigrationBuff(); //天賦のダメージ軽減を常時適用する
@@ -112,7 +113,7 @@ void Clara::applyGiftDmgMigrationBuff()
     buff.duration = -1; // 永続
     buff.stack = -1;
     buff.durationType = DURATION_TYPE_FOREVER; // 永続
-    printf("[%s] ダメージ移行バフが適用されました。\n", status.name.c_str());
+    printf("[%s] ダメージ移行バフが適用されました。[%.2f]\n", status.name.c_str(), buff.value);
 
     removeBuffByBuffId(BUFFID_CLARA_DMG_MIGRATION_TALENT);
     addBuff(buff);
@@ -214,7 +215,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx, int select)
     if(!e->isTargetable())
     {   
         // ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), false, static_cast<int>(dmg_total), "CtoE", "counter" );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), false, static_cast<int>(dmg_total), "CtoE", "follow-up_total" );
         //ダメージを与える
         e->takeDamage(static_cast<int>(dmg_total), this, "counter", ctx);
     }
@@ -230,7 +231,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx, int select)
         reductionToughness(*e, followUpReduction, ELEMENT_PHYSICAL, ctx);
 
         // ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg_total), "CtoE", "counter" );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg_total), "CtoE", "follow-up_total" );
 
         lightcone->onCriticalHitlightcone(ctx, e, isCrit, id);
         //ダメージを与える
@@ -244,6 +245,8 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx, int select)
     lightcone->onLastFollowUpAttacklightcone(ctx, targetEnemies, select, id);
     // キャラの処理
     onLastFollowUpAttackCharacter(targetEnemies, ctx, select);
+    checkTargetableForEnemies(targetEnemies, ctx);
+    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     // 弱点撃破していたらfirstToughnessをリセット
     resetEnemyFirstToughness(ctx);
 }
@@ -295,7 +298,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
     if(!e->isTargetable())
     {
         // ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), false, static_cast<int>(dmg_total), "CtoE", "counter" );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), false, static_cast<int>(dmg_total), "CtoE", "follow-up_total" );
         //ダメージを与える
         e->takeDamage(static_cast<int>(dmg_total), this, "counter", ctx);
     }
@@ -313,7 +316,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
         reductionToughness(*e, enhancedFollowUpReduction, ELEMENT_PHYSICAL, ctx);
         
         // ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg_total), "CtoE", "counter" );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg_total), "CtoE", "follow-up_total" );
         lightcone->onCriticalHitlightcone(ctx, e, isCrit, id);
         //ダメージを与える
         e->takeDamage(static_cast<int>(dmg_total), this, "counter", ctx);
@@ -337,7 +340,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
             if(!adjacentEnemy->isTargetable())
             {
                 // ログに記録
-                BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(adjacentEnemy), false, static_cast<int>(dmg_personal), "CtoE", "counter" );
+                BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(adjacentEnemy), false, static_cast<int>(dmg_personal), "CtoE", "follow-up_total" );
                 //ダメージを与える
                 adjacentEnemy->takeDamage(static_cast<int>(dmg_personal), this, "counter", ctx);
             }
@@ -350,7 +353,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
 
                 reductionToughness(*adjacentEnemy, enhancedFollowUpReduction, ELEMENT_PHYSICAL, ctx);
                 // ログに記録
-                BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(adjacentEnemy), isCrit, static_cast<int>(dmg_personal), "CtoE", "counter" );
+                BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(adjacentEnemy), isCrit, static_cast<int>(dmg_personal), "CtoE", "follow-up_total" );
             }
             //ダメージを与える
             adjacentEnemy->takeDamage(static_cast<int>(dmg_personal), this, "counter", ctx);
@@ -367,6 +370,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
     //光円錐の処理
     lightcone->onLastFollowUpAttacklightcone(ctx, targetEnemies, select, id);
     //キャラの処理
+    checkTargetableForEnemies(targetEnemies, ctx);
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //弱点撃破していたらfirstToughnessをリセット
     resetEnemyFirstToughness(ctx);
@@ -540,7 +544,6 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     lightcone->onLastSkilllightcone(ctx, targetEnemies, select, id);
     //キャラの処理
-    //この先固定の処理
     onLastSkillCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
@@ -786,7 +789,8 @@ void Clara::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
     if(hasBuffStack(BUFFID_CLARA_COUNTER_STACK))
     {
         //スタックによる反撃を行う
-        useCounterAttackByStack(target, ctx, getBuff(BUFFID_CLARA_COUNTER_STACK), select);
+        BuffEntry* buff = getBuff(BUFFID_CLARA_COUNTER_STACK);
+        useCounterAttackByStack(target, ctx, *buff, select);
         return ;
     }
     

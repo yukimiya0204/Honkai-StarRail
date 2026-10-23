@@ -55,7 +55,7 @@ void DayOneOfMyNewLife::onBattleStart(BattleContext& ctx, CharacterID characterI
     buff.durationType = DURATION_TYPE_FOREVER;
 
     bool alreadyHasBuff = std::any_of(party.begin(), party.end(), [&](Character* ally) {
-        return ally->isBuffActive(BUFFID_DAY_ONE_OF_MY_NEW_LIFE_ELEMENT_RES_UP);
+        return ally->isBuffIdActive(BUFFID_DAY_ONE_OF_MY_NEW_LIFE_ELEMENT_RES_UP);
     });
 
     if(!alreadyHasBuff) 

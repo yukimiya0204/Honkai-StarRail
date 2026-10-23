@@ -20,14 +20,14 @@ void TheMolesWelcomeYou::addAttackBoost(BattleContext& ctx, bool& activated)
     if (activated) return;
     activated = true;
 
-    if(character->isBuffActive(BUFFID_THE_MOLES_WELCOME_YOU_ATK_UP))
+    if(character->isBuffIdActive(BUFFID_THE_MOLES_WELCOME_YOU_ATK_UP))
     {
-        BuffEntry& existingBuff = character->getBuff(BUFFID_THE_MOLES_WELCOME_YOU_ATK_UP);
-        character->removeBuffEffect(existingBuff);
+        BuffEntry* existingBuff = character->getBuff(BUFFID_THE_MOLES_WELCOME_YOU_ATK_UP);
+        character->removeBuffEffect(*existingBuff);
 
-        existingBuff.stack++;
-        existingBuff.value = mTable.getAtkBoostTables() * existingBuff.stack;
-        character->applyBuffEffect(existingBuff);
+        existingBuff->stack++;
+        existingBuff->value = mTable.getAtkBoostTables() * existingBuff->stack;
+        character->applyBuffEffect(*existingBuff);
         return;
     }
     else

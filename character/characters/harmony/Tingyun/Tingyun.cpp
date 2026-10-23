@@ -81,7 +81,7 @@ void Tingyun::applySkillAttack(Character& target, BattleContext& ctx)
     // ほかのキャラが同じバフを持っているときに、それを削除して対象キャラにバフを追加する
     for(auto& member : party)
     {
-        if(member->isBuffActive(buff.buffId)){ member->removeBuffByBuffId(buff.buffId); break;}
+        if(member->isBuffIdActive(buff.buffId)){ member->removeBuffByBuffId(buff.buffId); break;}
     }
     target.addBuff(buff);
 }

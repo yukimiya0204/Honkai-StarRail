@@ -387,10 +387,16 @@
             font-family: monospace;
             font-size: 13px;
         }
-        .log-info   { color: #aaa; }
-        .log-damage { color: #f44336; }
-        .log-skill  { color: #2196f3; }
-        .log-ult    { color: #9c27b0; }
+        .log-info       { color: #aaa; }
+        .log-damage     { color: #eee; }
+        .log-basic      { color: #fff; }
+        .log-skill      { color: #7dd3fc; }
+        .log-ultimate   { color: #facc15; }
+        .log-follow-up  { color: #4ade80; }
+        .log-additional { color: #60a5fa; }
+        .log-dot        { color: #c084fc; }
+        .log-enemy      { color: #fff; }
+        .log-crit       { color: #f44336; font-weight: bold; }
         .log-win    { color: #4caf50; font-weight: bold; }
         .log-lose   { color: #f44336; font-weight: bold; }
 
@@ -2209,7 +2215,7 @@ const sleep = (msec) => new Promise(resolve => setTimeout(resolve, msec));
 async function displayBattleLog(){
     const ptr  = Module._getBattleLog();
     const json = Module.UTF8ToString(ptr);
-
+//EPはピンク　totalは明度高め再度高めの黄色
     let events;
     try { events = JSON.parse(json); }
     catch(e){ console.error("log parse error:", e); return; }
@@ -2220,42 +2226,38 @@ async function displayBattleLog(){
 
         switch(ev.type){
             case "basic":
+            case "basic_total":
                 text = `⚔ ${ev.attacker} → ${ev.target}  ${ev.damage}${ev.isCrit ? " 【会心！】" : ""}`;
-                type = ev.isCrit ? "crit" : "damage";
+                type = "basic";
                 break;
-            case "skill": text = `✦ ${ev.attacker} → ${ev.target}  ${ev.damage}${ev.isCrit ? " 【会心！】" : ""}`;
-                type = ev.isCrit ? "crit" : "skill";
+            case "skill":
+            case "skill_total":
+                text = `✦ ${ev.attacker} → ${ev.target}  ${ev.damage}${ev.isCrit ? " 【会心！】" : ""}`;
+                type = "skill";
                 break;
-            case "ult":
+            case "ultimate":
+            case "ultimate_total":
                 text = `◈ ${ev.attacker} → ${ev.target}  ${ev.damage}${ev.isCrit ? " 【会心！】" : ""}`;
-                type = "ult";
+                type = "ultimate";
                 break;
-            case "dot_bleed":
-                text = `出血 [${ev.target}]  ${ev.damage}`;
-                 type = "dot";
+            case "follow-up":
+            case "follow-up_total":
+                text = `↪ ${ev.attacker} → ${ev.target}  ${ev.damage}${ev.isCrit ? " 【会心！】" : ""}`;
+                type = "follow-up";
                 break;
-            case "dot_burn":
-                text = `🔥 火傷 [${ev.target}]  ${ev.damage}`;
+            case "additional":
+            case "additional_total":
+                text = `＋ ${ev.attacker} → ${ev.target}  ${ev.damage}${ev.isCrit ? " 【会心！】" : ""}`;
+                type = "additional";
+                break;
+            case "dot":
+                text = `持続ダメージ [${ev.target}]  ${ev.damage}`;
                 type = "dot";
                 break;
-            case "dot_shock":
-                text = `⚡ 感電 [${ev.target}]  ${ev.damage}`;
-                type = "dot";
-                break;
-            case "counter":
-                text = `↩ 反撃 ${ev.attacker} → ${ev.target}  ${ev.damage}`;
-                type = "damage";
-                break;
-            // ===== 敵の通常攻撃 =====
-            case "enemy_basic":
+            case "enemy":
+            case "enemy_total":
                 text = `💢 ${ev.attacker} → ${ev.target}  ${ev.damage}${ev.isCrit ? " 【会心！】" : ""}`;
-                type = ev.isCrit ? "crit" : "damage";
-                break;
-
-            // ===== 敵のスキル攻撃 =====
-            case "enemy_skill":
-                text = `💥 ${ev.attacker} (スキル) → ${ev.target}  ${ev.damage}${ev.isCrit ? " 【会心！】" : ""}`;
-                type = ev.isCrit ? "crit" : "skill";
+                type = "enemy";
                 break;
 
             // ===== 隣接（スプラッシュ/拡散）攻撃 =====
@@ -2266,12 +2268,15 @@ async function displayBattleLog(){
             // ===== 回復  =====
             case "heal":
                 text = `💥 ${ev.attacker} (回復) → ${ev.target}  ${ev.damage}${ev.isCrit ? " 【会心！】" : ""}`;
-                type = ev.isCrit ? "crit" : "damage";
+                type = "info";
                 break;
             default:
                 text = `${ev.attacker} → ${ev.target}  ${ev.damage}`;
                 type = "sys";
         }
+            if (ev.isCrit && ["basic", "basic_total", "skill", "skill_total", "ultimate", "ultimate_total", "follow-up", "follow-up_total", "additional", "additional_total", "enemy", "enemy_total"].includes(ev.type)) {
+                type = "crit";
+            }
         addLog(text, type);
 
         // 攻撃側/対象側が味方(C)か敵(E)かの組み合わせ（ev.vector: "CtoC" | "CtoE" | "EtoC" | "EtoE"）でカード更新処理を分ける

@@ -37,7 +37,7 @@ void AutomatonBeetle::act(BattleContext& ctx) {
 
     dmg = mDamageCalc.EnemyDamage(target, this, ActType_1, -1, false, 0.0f, 0.0f, ctx);
     printf("[%s] 与ダメージ : %d\n", name.c_str(), static_cast<int>(dmg));
-    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(target), false, static_cast<int>(dmg), "EtoC", "enemy_basic");
+    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(target), false, static_cast<int>(dmg), "EtoC", "enemy");
     printf("[%s] 攻撃: %s に %d ダメージ\n", name.c_str(), target->status.name.c_str(), static_cast<int>(dmg));
     
     if(!HaveShield){

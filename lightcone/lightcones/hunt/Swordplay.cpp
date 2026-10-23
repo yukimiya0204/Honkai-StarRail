@@ -67,13 +67,18 @@ void Swordplay::onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>& enemi
         affectedEnemies = std::move(newEnemies);
         if(!affectedEnemies.empty())
         {
-            BuffEntry buff = character->getBuff(BUFFID_SWORDPLAY_DMG_UP);
-            if(buff.stack < mTable.getMaxStack())
+            BuffEntry* buff = character->getBuff(BUFFID_SWORDPLAY_DMG_UP);
+            if(buff == nullptr)
             {
-                character->removeBuffEffect(buff);
-                buff.stack++;
-                buff.value = mTable.getDmgBoostTables() * buff.stack;
-                character->applyBuffEffect(buff);
+                printf("[Swordplay::onWarmerAttackEnd] Buff not found.\n");
+                return;
+            }
+            if(buff->stack < mTable.getMaxStack())
+            {
+                character->removeBuffEffect(*buff);
+                buff->stack++;
+                buff->value = mTable.getDmgBoostTables() * buff->stack;
+                character->applyBuffEffect(*buff);
             }
         }
         else
@@ -83,4 +88,3 @@ void Swordplay::onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>& enemi
         }
     }
 }
-

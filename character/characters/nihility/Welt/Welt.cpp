@@ -265,7 +265,7 @@ void Welt::applyAdditional3(BattleContext& ctx)
 void Welt::applyAdditional3Effect(float changeEffectHitToAtk, BattleContext& ctx)
 {
     //ADDITIONAL3が適用されていなければ
-    if(!isBuffActive(BUFFID_WELT_ADDITIONAL3) && changeEffectHitToAtk >= Additional3OverFlowStep)
+    if(!isBuffIdActive(BUFFID_WELT_ADDITIONAL3) && changeEffectHitToAtk >= Additional3OverFlowStep)
     {
         int buffStack = changeEffectHitToAtk / Additional3OverFlowStep;
         if(buffStack > Additional3MaxStack) buffStack = Additional3MaxStack;
@@ -288,8 +288,13 @@ void Welt::applyAdditional3Effect(float changeEffectHitToAtk, BattleContext& ctx
     }
     else
     {
-        BuffEntry& buff = getBuff(BUFFID_WELT_ADDITIONAL3);
-        removeBuffEffect(buff);
+        BuffEntry* buff = getBuff(BUFFID_WELT_ADDITIONAL3);
+        if(buff == nullptr)
+        {
+            printf("[Welt::applyAdditional3Effect] Buff not found.\n");
+            return;
+        }
+        removeBuffEffect(*buff);
         int buffStack = changeEffectHitToAtk / Additional3OverFlowStep;
         if(buffStack <= 0)
         {
@@ -298,9 +303,9 @@ void Welt::applyAdditional3Effect(float changeEffectHitToAtk, BattleContext& ctx
         else
         {
             if(buffStack > Additional3MaxStack) buffStack = Additional3MaxStack;
-            buff.value = Additional3AtkBoost * buffStack;
-            buff.stack = buffStack;
-            applyBuffEffect(buff);
+            buff->value = Additional3AtkBoost * buffStack;
+            buff->stack = buffStack;
+            applyBuffEffect(*buff);
         }
     }
 }
@@ -461,7 +466,10 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
         // 乱数生成の初期化
         int idx = RandomGen::getRandomInt(0, enemies.size() - 1);
         Enemy* randomTarget = enemies[idx];
-        targetEnemies.push_back(randomTarget);
+        if(std::find(targetEnemies.begin(), targetEnemies.end(), randomTarget) == targetEnemies.end())
+        {
+            targetEnemies.push_back(randomTarget);
+        }
 
         lightcone->onFirstInspectEnemylightcone(ctx, randomTarget, id);
         if(!randomTarget->isTargetable())
@@ -563,7 +571,7 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
         if(!enemy->isTargetable())
         {
              //ログに記録
-            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg_personal), "CtoE", "ult_total" );
+            BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg_personal), "CtoE", "ultimate_total" );
             //ダメージを与える
             enemy->takeDamage(static_cast<int>(dmg_personal), this, "ult_total", ctx);
         }
@@ -579,13 +587,13 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
                 dmg_personal += dmg;
 
                 //ログに記録
-                BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg), "CtoE", "ult_hit" );
+                BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg), "CtoE", "ultimate" );
 
                 lightcone->onCriticalHitlightcone(ctx, enemy, isCrit, id);
             }
 
             //ログに記録
-            BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg_personal), "CtoE", "ult_total" );
+            BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg_personal), "CtoE", "ultimate_total" );
             //付加ダメージの処理
             if(enemy->isDebuffActive(DEBUFF_SPD_DOWN))
             {
@@ -873,10 +881,10 @@ void Welt::applyAdditional1(std::vector<Enemy*>& target, Character& character, B
 
     for(auto& enemy : target)
     {
-        if(enemy->isBuffActive(DEBUFFID_WELT_ULT_WEIGHTLESS))
+        if(enemy->isBuffIdActive(DEBUFFID_WELT_ULT_WEIGHTLESS))
         {    
             // 追加能力1の処理をここに実装
-            if(!character.isBuffActive(BUFFID_WELT_ADDITIONAL1))
+            if(!character.isBuffIdActive(BUFFID_WELT_ADDITIONAL1))
             {
                 BuffEntry buff;
                 buff.sourceId = id; // アタッカーのIDを設定

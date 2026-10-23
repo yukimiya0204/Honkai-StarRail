@@ -62,11 +62,16 @@ void DestinysThreadsForewoven::onBattleStart(BattleContext& ctx , CharacterID ch
 void DestinysThreadsForewoven::onTurnStart(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
-    BuffEntry& buff = character->getBuff(BUFFID_DESTINYS_THREADS_FOREWOVEN_DMG_ALL_UP);
-    character->removeBuffEffect(buff);
+    BuffEntry* buff = character->getBuff(BUFFID_DESTINYS_THREADS_FOREWOVEN_DMG_ALL_UP);
+    if(buff == nullptr)
+    {
+        printf("[DestinysThreadsForewoven::onTurnStart] Buff not found.\n");
+        return;
+    }
+    character->removeBuffEffect(*buff);
     int stack = character->status.RealDef / mTable.getThreshold();
 
-    buff.value = std::min(mTable.getDmgBoostTables() * stack, mTable.getMaxDmgBoostTables());
-    buff.stack = std::min(stack, mTable.getMaxStack());
-    character->applyBuffEffect(buff);
+    buff->value = std::min(mTable.getDmgBoostTables() * stack, mTable.getMaxDmgBoostTables());
+    buff->stack = std::min(stack, mTable.getMaxStack());
+    character->applyBuffEffect(*buff);
 }
