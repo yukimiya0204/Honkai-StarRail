@@ -44,7 +44,7 @@ void BoundlessChoreo::onEquip(BattleContext& ctx, CharacterID characterId)
 void BoundlessChoreo::onInspectEnemy(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
-    if(enemy->isDebuffActive(DEBUFF_DEF_DOWN) || enemy->isDebuffActive(DEBUFF_SPD_DOWN))
+    if(enemy->isBuffTypeActive(DEBUFF_DEF_DOWN) || enemy->isBuffTypeActive(DEBUFF_SPD_DOWN))
     {
         character->status.CritDmg += mTable.getCritDmgBoostTables();
         isActivated = true;

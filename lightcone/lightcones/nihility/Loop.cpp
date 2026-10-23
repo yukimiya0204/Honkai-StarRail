@@ -45,7 +45,7 @@ void Loop::onInspectEnemy(BattleContext& ctx, Enemy* target, CharacterID charact
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     if(target == nullptr) return;
-    if(target->isDebuffActive(DEBUFF_SPD_DOWN))
+    if(target->isBuffTypeActive(DEBUFF_SPD_DOWN))
     {
        character->applyBuffEffect(buff);
        InspectBoosted = true;

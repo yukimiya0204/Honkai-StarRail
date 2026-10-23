@@ -590,6 +590,13 @@ bool Base::isBuffIdActive(BuffId buffid) const {
     return false;
 }
 
+bool Base::isBuffTypeActive(BuffType type) const {
+    for(const auto& buff : buffs){
+        if(buff.type == type) return true;
+    }
+    return false;
+}
+
 
 bool Base::isBuffActive() const {
     for(const auto& b : buffs){

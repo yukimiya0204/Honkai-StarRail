@@ -42,7 +42,7 @@ void WoofWalkTime::onEquip(BattleContext& ctx, CharacterID characterId)
 void WoofWalkTime::onInspectEnemy(BattleContext& ctx , Enemy* enemy, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
-    if (!enemy->isDebuffActive(DEBUFF_BURN) && !enemy->isDebuffActive(DEBUFF_BLEED)) return;
+    if (!enemy->isBuffTypeActive(DEBUFF_BURN) && !enemy->isBuffTypeActive(DEBUFF_BLEED)) return;
 
     isDmgBuffActive = true;
     character->applyBuffEffect(dmgAllBuff);
@@ -60,7 +60,7 @@ void WoofWalkTime::onInspectEnemyEnd(BattleContext& ctx , Enemy*, CharacterID ch
 void WoofWalkTime::onDoT(BattleContext& ctx , Enemy* enemy, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
-    if (!enemy->isDebuffActive(DEBUFF_BURN) && !enemy->isDebuffActive(DEBUFF_BLEED)) return;
+    if (!enemy->isBuffTypeActive(DEBUFF_BURN) && !enemy->isBuffTypeActive(DEBUFF_BLEED)) return;
 
     isDmgBuffActive = true;
     character->applyBuffEffect(dmgAllBuff);

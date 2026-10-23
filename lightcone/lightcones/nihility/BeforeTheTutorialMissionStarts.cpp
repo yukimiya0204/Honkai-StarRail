@@ -45,7 +45,7 @@ void BeforeTheTutorialMissionStarts::onWarmerAttackEnd(BattleContext& ctx, std::
     Character* character = ctx.getCharacterBylightcone(*this);
     for (Enemy* enemy : targetEnemies)
     {
-        if(enemy->isDebuffActive(DEBUFF_DEF_DOWN))
+        if(enemy->isBuffTypeActive(DEBUFF_DEF_DOWN))
         {
             character->gainEP(mTable.getEpTables());
         }

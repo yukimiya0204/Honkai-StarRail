@@ -371,7 +371,7 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
         //付加ダメージの処理
         dmg_total += applyAdditional2AdditionalDmg(target, ctx, "basic", dmg_total);
-        if(target.isDebuffActive(DEBUFF_SPD_DOWN))
+        if(target.isBuffTypeActive(DEBUFF_SPD_DOWN))
         {
             dmg_total += applyGiftWeightlessAdditionalDmg_calc(target, ctx, dmg_total);
         }
@@ -440,7 +440,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
         lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         //付加ダメージの処理
         dmg_total += applyAdditional2AdditionalDmg(target, ctx, "skill", dmg_total);
-        if(target.isDebuffActive(DEBUFF_SPD_DOWN))
+        if(target.isBuffTypeActive(DEBUFF_SPD_DOWN))
         {
             dmg_total += applyGiftWeightlessAdditionalDmg_calc(target, ctx, dmg_total);
         }
@@ -496,7 +496,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
 
             //付加ダメージの処理
             dmg_personal += applyAdditional2AdditionalDmg(*randomTarget, ctx, "skill", dmg_personal);
-            if(randomTarget->isDebuffActive(DEBUFF_SPD_DOWN))
+            if(randomTarget->isBuffTypeActive(DEBUFF_SPD_DOWN))
             {
                 dmg_personal += applyGiftWeightlessAdditionalDmg_calc(*randomTarget, ctx, dmg_personal);
             }
@@ -595,7 +595,7 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
             //ログに記録
             BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg_personal), "CtoE", "ultimate_total" );
             //付加ダメージの処理
-            if(enemy->isDebuffActive(DEBUFF_SPD_DOWN))
+            if(enemy->isBuffTypeActive(DEBUFF_SPD_DOWN))
             {
                 dmg_personal += applyGiftWeightlessAdditionalDmg_calc(*enemy, ctx, dmg_personal);
             }

@@ -47,7 +47,7 @@ void Fermata::onEquip(BattleContext& ctx, CharacterID characterId)
 void Fermata::checkBuff(BattleContext& ctx, Enemy* enemy)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
-    if(enemy->isDebuffActive(DEBUFF_SHOCK) || enemy->isDebuffActive(DEBUFF_WINDSHEAR))
+    if(enemy->isBuffTypeActive(DEBUFF_SHOCK) || enemy->isBuffTypeActive(DEBUFF_WINDSHEAR))
     {
         character->applyBuffEffect(buff);
         isActivated = true;

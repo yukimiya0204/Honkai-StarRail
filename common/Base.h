@@ -40,6 +40,7 @@ public:
     
     //探す
     bool isBuffIdActive(BuffId buffid) const;                   //バフIDが有効か
+    bool isBuffTypeActive(BuffType type) const;                 //バフ / デバフタイプが有効か
     bool isBuffActive() const;                                  //バフが有効か
     bool isDebuffActive() const;                                //デバフが有効か
     bool hasBuffStack(BuffId buffid) const;                     //バフのスタックがあるか
