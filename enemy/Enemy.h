@@ -44,7 +44,6 @@ public:
     void onTakeDamageAsToCharactersBuff(Character& source, BattleContext& ctx);
     void onTakeDamageAsToDebuff(Character& source, BattleContext& ctx);
     void        takeDebuff(int dmg, Element element);
-    bool        isAlive()  const;
 
 
     //==============行動==============

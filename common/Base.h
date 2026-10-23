@@ -20,7 +20,7 @@ public:
     //ダメージ・回復
     void heal(int amount);
     //生死判定
-    bool isAlive();
+    bool isAlive() const;
 
     //バフ後のステータス再計算
     void Status_Atk_calc(bool isGame); // ステータス管理：攻撃力（バフ）計算

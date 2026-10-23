@@ -22,7 +22,7 @@ void Base::heal(int amount){
     status.CurrentHp, status.MaxHp);
 }
 
-bool Base::isAlive(){
+bool Base::isAlive()const{
     return Status_isAlive(&status);
 }
 
