@@ -6,6 +6,8 @@
 #include "..\..\..\Character.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\hunt\Seele\SeeleDamageCalc.h"
 
+class Enemy;
+class BattleContext;
 
 class Seele : public Character{
 public:

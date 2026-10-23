@@ -3,6 +3,7 @@
 
 
 #include "SilverWolf_Enhanced.h"
+#include "..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\battle\BattleLog.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\..\..\..\battle\calcs\Calc.h"

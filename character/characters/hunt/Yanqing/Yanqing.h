@@ -4,7 +4,6 @@
 #include <string>
 
 #include "..\..\..\Character.h"
-#include "..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\hunt\Yanqing\YanqingDamageCalc.h"
 
 class Yanqing : public Character

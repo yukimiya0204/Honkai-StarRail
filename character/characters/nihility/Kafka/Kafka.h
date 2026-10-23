@@ -4,7 +4,6 @@
 #include <vector>
 #include <string>
 #include "..\..\..\Character.h"
-#include "..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\nihility\Kafka\KafkaDamageCalc.h"
 
 

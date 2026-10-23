@@ -3,6 +3,7 @@
 #include <random>
 
 #include "Bronya.h"
+#include "..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\battle\BattleLog.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\..\..\..\battle\calcs\Calc.h"
@@ -21,15 +22,6 @@ Bronya::Bronya()
     status.BaseAggro = getBaseAggro(path); //アグロ値の初期化
     mTable.Inititalize(&status);
     mDamageCalc.SetTable(&mTable);
-
-    //個別で設定する
-    //軌跡レベル　上から通常　スキル　ウルト　天賦　秘技
-
-    BasicAttackHitCount = 1;
-
-    status.AdditionalAbility1_isOn = true;
-    status.AdditionalAbility2_isOn = true;
-    status.AdditionalAbility3_isOn = true;
 
 }
 

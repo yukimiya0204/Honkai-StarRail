@@ -23,7 +23,6 @@ private:
 	const float basicAttackEP = 20.0f;
 
 	// hit count parameters
-	const int BasicAttackHitCount = 1;
 
 	// reduced toughness parameters
 	const float basicAttackReduction = 10.0f;

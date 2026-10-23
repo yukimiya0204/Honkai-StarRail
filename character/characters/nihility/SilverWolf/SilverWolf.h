@@ -4,7 +4,6 @@
 #include <string>
 
 #include "..\..\..\Character.h"
-#include "..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\nihility\SilverWolf\SilverWolfDamageCalc.h"
 
 class SilverWolf : public Character

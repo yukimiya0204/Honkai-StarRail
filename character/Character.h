@@ -8,6 +8,9 @@
 #include "..\common\Math.h"
 #include "..\common\Base.h"
 
+class Enemy;
+class BattleContext;
+
 class Character : public Base{
 public:
     CharacterID id;

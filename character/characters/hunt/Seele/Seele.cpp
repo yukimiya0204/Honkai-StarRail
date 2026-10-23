@@ -4,6 +4,7 @@
 
 #include "Seele.h"
 #include "..\..\..\..\enemy\Enemy.h"
+#include "..\..\..\..\battle\BattleContext.h"
 #include "..\..\..\..\battle\BattleLog.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\..\..\..\battle\calcs\Calc.h"
