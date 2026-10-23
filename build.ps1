@@ -50,6 +50,7 @@ $sources = @(
     "character\characters\nihility\Welt\Welt.cpp",
     "character\characters\preservation\Gepard\Gepard.cpp",
     "character\Status.cpp",
+    ".\common\Base.cpp",
     "common\buff\BuffComment.cpp",
     "common\EnemyIdgenerator.cpp",
     "common\parameters\characterParameters\abundance\BailuTables\BailuTables.cpp",
