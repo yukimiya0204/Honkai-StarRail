@@ -29,7 +29,7 @@ void Bronya::loadPrameters()
 {
 }
 
-void Bronya::applyBronyaAdditional1(Character& target, BattleContext& ctx)
+void Bronya::applyAdditional1(Character& target, BattleContext& ctx)
 {
     if(!status.AdditionalAbility1_isOn) return;
     if(searchBuffToCharacter(BUFFID_BRONYA_ADDITIONAL1, target)) return;
@@ -56,14 +56,14 @@ void Bronya::applyBronyaAdditional1(Character& target, BattleContext& ctx)
 }
 
 //追加能力2 通常攻撃のときは強制的に会心率100%
-float Bronya::applyBronyaAdditional2() const
+float Bronya::applyAdditional2() const
 {
     if(status.AdditionalAbility2_isOn)    return 1.0f;                //必ず1.0f(会心率100%)
     else                    return status.CritRate;     //現在の会心率を返す
 }
 
 
-void Bronya::applyBronyaAdditional3(Character& target, BattleContext& ctx) 
+void Bronya::applyAdditional3(Character& target, BattleContext& ctx) 
 {
     if(!status.AdditionalAbility3_isOn) return;
 
@@ -328,7 +328,6 @@ void Bronya::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
     }
     
 
-
     //遺物の処理
     //光円錐の処理
     lightcone->onLastUltimateBufflightcone(ctx, targetCharacters, select, id);
@@ -343,8 +342,8 @@ void Bronya::onBattleStart(BattleContext& ctx)
     std::vector<Character*>& party = ctx.getParty();
     for(auto& c : party)
     {
-        applyBronyaAdditional1(*c, ctx);
-        applyBronyaAdditional3(*c, ctx);        
+        applyAdditional1(*c, ctx);
+        applyAdditional3(*c, ctx);        
     }
 }
 
@@ -353,7 +352,7 @@ void Bronya::onAlive(BattleContext& ctx)
     std::vector<Character*>& party = ctx.getParty();
     for(auto& c: party)
     {
-        applyBronyaAdditional1(*c,ctx);
+        applyAdditional1(*c,ctx);
     }
 }
 

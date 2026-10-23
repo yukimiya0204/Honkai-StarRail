@@ -94,9 +94,9 @@ public:
 private:
     BronyaTables mTable;
 
-    void applyBronyaAdditional1(Character& target, BattleContext& ctx);
-    float applyBronyaAdditional2() const;
-    void applyBronyaAdditional3(Character& target, BattleContext& ctx);
+    void applyAdditional1(Character& target, BattleContext& ctx);
+    float applyAdditional2() const;
+    void applyAdditional3(Character& target, BattleContext& ctx);
     void applySkillDefuseDebuff(Character& target, BattleContext& ctx);
     void applySkillActImmediatelyBuff(Character& target, BattleContext& ctx);
     void applySkillBuff(Character& target, BattleContext& ctx);
