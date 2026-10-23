@@ -1,9 +1,9 @@
 #pragma once
 #include <vector>
 #include "..\common\type\Types.h"
-#include "..\character\Character.h"
-#include "..\enemy\Enemy.h"
 
+class Character;
+class Enemy;
 class BattleSimulator;
 class ActionPoints;
 

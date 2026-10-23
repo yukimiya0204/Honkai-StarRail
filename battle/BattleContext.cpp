@@ -1,6 +1,8 @@
 #include "BattleContext.h"
 #include "BattleSimulator.h"
 #include "ActionPoints.h"
+#include "..\character\Character.h"
+#include "..\enemy\Enemy.h"
 #include "..\loader\JsonLoader.h"
 #include "..\character\characters\destruction\Blade\Blade.h"
 
