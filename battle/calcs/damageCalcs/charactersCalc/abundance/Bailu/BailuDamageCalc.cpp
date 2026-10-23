@@ -1,5 +1,8 @@
 #include "BailuDamageCalc.h"
 
+#include "..\..\..\..\..\..\enemy\Enemy.h"
+#include "..\..\..\..\..\..\character\Character.h"
+
 
 BailuDamageCalc::BailuDamageCalc() {}
 

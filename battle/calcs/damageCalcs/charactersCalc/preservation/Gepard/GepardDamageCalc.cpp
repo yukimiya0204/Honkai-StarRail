@@ -1,4 +1,6 @@
 #include "GepardDamageCalc.h"
+#include "..\..\..\..\..\..\enemy\Enemy.h"
+#include "..\..\..\..\..\..\character\Character.h"
 
 GepardDamageCalc::GepardDamageCalc() {}
 

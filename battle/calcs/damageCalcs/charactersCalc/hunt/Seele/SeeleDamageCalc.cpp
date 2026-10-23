@@ -1,4 +1,6 @@
 #include "SeeleDamageCalc.h"
+#include "..\..\..\..\..\..\enemy\Enemy.h"
+#include "..\..\..\..\..\..\character\Character.h"
 
 SeeleDamageCalc::SeeleDamageCalc() {}
 SeeleDamageCalc::~SeeleDamageCalc() {}

@@ -1,4 +1,6 @@
 #include "ClaraDamageCalc.h"
+#include "..\..\..\..\..\..\enemy\Enemy.h"
+#include "..\..\..\..\..\..\character\Character.h"
 
 ClaraDamageCalc::ClaraDamageCalc() {}
 ClaraDamageCalc::~ClaraDamageCalc() {}

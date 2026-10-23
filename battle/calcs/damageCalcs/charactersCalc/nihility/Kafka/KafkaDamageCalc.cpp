@@ -1,4 +1,6 @@
 #include "KafkaDamageCalc.h"
+#include "..\..\..\..\..\..\enemy\Enemy.h"
+#include "..\..\..\..\..\..\character\Character.h"
 
 KafkaDamageCalc::KafkaDamageCalc() {}
 KafkaDamageCalc::~KafkaDamageCalc() {}

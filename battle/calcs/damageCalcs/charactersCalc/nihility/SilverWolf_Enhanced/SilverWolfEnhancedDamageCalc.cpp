@@ -1,4 +1,6 @@
 #include "SilverWolfEnhancedDamageCalc.h"
+#include "..\..\..\..\..\..\enemy\Enemy.h"
+#include "..\..\..\..\..\..\character\Character.h"
 
 SilverWolfEnhancedDamageCalc::SilverWolfEnhancedDamageCalc() {}
 SilverWolfEnhancedDamageCalc::~SilverWolfEnhancedDamageCalc() {}

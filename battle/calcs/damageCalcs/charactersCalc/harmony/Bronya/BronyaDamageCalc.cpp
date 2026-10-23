@@ -1,4 +1,6 @@
 #include "BronyaDamageCalc.h"
+#include "..\..\..\..\..\..\enemy\Enemy.h"
+#include "..\..\..\..\..\..\character\Character.h"
 
 BronyaDamageCalc::BronyaDamageCalc() {}
 BronyaDamageCalc::~BronyaDamageCalc() {}

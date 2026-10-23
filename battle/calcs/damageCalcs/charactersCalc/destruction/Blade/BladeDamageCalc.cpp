@@ -1,4 +1,6 @@
 #include "BladeDamageCalc.h"
+#include "..\..\..\..\..\..\enemy\Enemy.h"
+#include "..\..\..\..\..\..\character\Character.h"
 
 BladeDamageCalc::BladeDamageCalc() {}
 BladeDamageCalc::~BladeDamageCalc() {}

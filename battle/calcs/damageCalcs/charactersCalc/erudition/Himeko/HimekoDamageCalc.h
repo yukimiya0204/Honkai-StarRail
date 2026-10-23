@@ -1,3 +1,5 @@
+#pragma once
+
 #include "../../../../Calc.h"
 #include "../../../../../../common/parameters/characterParameters/erudition/HimekoTables/HimekoTables.h"
 

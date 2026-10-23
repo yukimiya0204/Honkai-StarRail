@@ -7,8 +7,6 @@
 
 #include "..\BattleContext.h"
 
-class Character;
-class Enemy;
 
 class Calc{
 public:

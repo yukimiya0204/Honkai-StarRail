@@ -1,4 +1,6 @@
 #include "JingliuDamageCalc.h"
+#include "..\..\..\..\..\..\enemy\Enemy.h"
+#include "..\..\..\..\..\..\character\Character.h"
 
 JingliuDamageCalc::JingliuDamageCalc() {}
 JingliuDamageCalc::~JingliuDamageCalc() {}

@@ -1,4 +1,6 @@
 #include "TingyunDamageCalc.h"
+#include "..\..\..\..\..\..\enemy\Enemy.h"
+#include "..\..\..\..\..\..\character\Character.h"
 
 TingyunDamageCalc::TingyunDamageCalc() {}
 TingyunDamageCalc::~TingyunDamageCalc() {}

@@ -1,3 +1,5 @@
+#pragma once
+
 #include "../../../../Calc.h"
 #include "../../../../../../common/parameters/characterParameters/nihility/SilverWolfTables/SilverWolfTables.h"
 

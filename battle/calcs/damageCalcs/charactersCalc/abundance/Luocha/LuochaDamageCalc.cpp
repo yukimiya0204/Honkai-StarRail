@@ -1,4 +1,6 @@
 #include "LuochaDamageCalc.h"
+#include "..\..\..\..\..\..\enemy\Enemy.h"
+#include "..\..\..\..\..\..\character\Character.h"
 
 LuochaDamageCalc::LuochaDamageCalc() {}
 LuochaDamageCalc::~LuochaDamageCalc() {}

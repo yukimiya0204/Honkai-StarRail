@@ -1,4 +1,6 @@
 #include "YanqingDamageCalc.h"
+#include "..\..\..\..\..\..\enemy\Enemy.h"
+#include "..\..\..\..\..\..\character\Character.h"
 YanqingDamageCalc::YanqingDamageCalc() {}
 YanqingDamageCalc::~YanqingDamageCalc() {}
 
@@ -145,4 +147,3 @@ float YanqingDamageCalc::Skill_HitCount(int hitCount)
 			return 0.0f;
 	}
 }
-

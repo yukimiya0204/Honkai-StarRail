@@ -1,3 +1,5 @@
+#pragma once
+
 #include "../../../../Calc.h"
 
 class LuochaDamageCalc : public Calc {

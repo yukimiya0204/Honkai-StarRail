@@ -1,4 +1,6 @@
 #include "WeltDamageCalc.h"
+#include "..\..\..\..\..\..\enemy\Enemy.h"
+#include "..\..\..\..\..\..\character\Character.h"
 
 WeltDamageCalc::WeltDamageCalc() {}
 WeltDamageCalc::~WeltDamageCalc() {}
