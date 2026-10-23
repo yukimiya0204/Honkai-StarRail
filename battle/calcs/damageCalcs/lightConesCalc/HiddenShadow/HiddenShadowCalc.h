@@ -2,6 +2,8 @@
 
 #include "../../../Calc.h"
 #include "../../../../../common/parameters/lightconeParameters/nihility/hiddenShadowTables/HiddenShadowTables.h"
+#include "../../../../../character/Character.h"
+#include "../../../../../enemy/Enemy.h"
 
 class HiddenShadowDamageCalc : public Calc {
 public:
