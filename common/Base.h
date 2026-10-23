@@ -3,8 +3,10 @@
 #include "type/Types.h"
 #include "type/Element.h"
 #include "../character/Status.h"
-#include "../battle/BattleContext.h"
 
+class Character;
+class Enemy;
+class BattleContext;
 
 class Base{
 public:
@@ -51,8 +53,8 @@ public:
     void removeBuffByBuffId(BuffId buffid);                        //バフ削除
     void removeBuffByEnemySourceId(CharacterID id, Unit_ID enemy_id);  //敵由来のバフ削除
     //数える
-    int countBuffs(BattleContext& ctx) const;                       //バフの数を数える
-    int countDebuffs(BattleContext& ctx) const;                     //デバフの数を数える
+    int countBuffs() const;                       //バフの数を数える
+    int countDebuffs() const;                     //デバフの数を数える
     
 
 };

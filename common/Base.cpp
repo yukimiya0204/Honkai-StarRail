@@ -1,4 +1,7 @@
 #include "Base.h"
+#include "../battle/BattleContext.h"
+#include "../character/Character.h"
+#include "../enemy/Enemy.h"
 
 
 
@@ -649,7 +652,6 @@ BuffEntry* Base::getBuff(BuffId buffid) {
 }
 
 BuffEntry* Base::searchBuff(BuffId buffid, Enemy* enemy){
-    if(enemy == nullptr) return nullptr;
     for(auto& buff : enemy->buffs){
         if(buff.buffId == buffid){
             return &buff;
@@ -718,7 +720,7 @@ void Base::removeBuffByEnemySourceId(CharacterID id, Unit_ID enemy_id)
     buffsToRemove.clear();
 }
 
-int Base::countBuffs(BattleContext& ctx) const {
+int Base::countBuffs() const {
     int count = 0;
     for(const auto& buff : buffs){
         if(buff.either == BUFF){
@@ -728,7 +730,7 @@ int Base::countBuffs(BattleContext& ctx) const {
     return count;
 }
 
-int Base::countDebuffs(BattleContext& ctx) const {
+int Base::countDebuffs() const {
     int count = 0;
     for(const auto& buff : buffs){
         if(buff.either == DEBUFF){
