@@ -3,6 +3,8 @@
 #include <vector>
 
 #include "BattleContext.h"
+#include "..\character\Character.h"
+#include "..\enemy\Enemy.h"
 
 class BattleSimulator{
 public: 
