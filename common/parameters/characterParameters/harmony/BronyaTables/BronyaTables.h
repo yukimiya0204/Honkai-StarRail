@@ -17,14 +17,25 @@ public:
 
 	// Basic attack parameters
 	inline float getBasicAttackEP() { return basicAttackEP; }
-	inline int getBasicAttackHitCount() { return BasicAttackHitCount; }
 	inline float getBasicAttackReduction() { return basicAttackReduction; }
 
 	// Skill parameters
+	inline int getSkillBuffDuration() { return skillBuffDuration; }
 	inline float getSkillEP() { return skillEP; }
 
 	// Ult parameters
+	inline int getUltAttackBoostBuffDuration() { return ultAttackBoostBuffDuration; }
+	inline int getUltCritDamageBuffDuration() { return ultCritDamageBuffDuration; }
 	inline float getUltEP() { return ultEP; }
+
+	// Additional ability parameters
+	// Additional ability 1
+	inline float getAdditional1Value() { return additional1Value; }
+	// Additional ability 2
+	inline float getAdditional2BuffValue() { return additional2BuffValue; }
+	inline int getAdditional2BuffDuration() { return additional2BuffDuration; }
+	// Additional ability 3
+	inline float getAdditional3Value() { return additional3Value; }
 
 private:
 //Basic attack parameters
@@ -34,7 +45,6 @@ private:
 	const float basicAttackEP = 20.0f;
 
 	// hit count parameters
-	const int BasicAttackHitCount = 1;
 
 	// reduced toughness parameters
 	const float basicAttackReduction = 10.0f;
@@ -85,23 +95,24 @@ private:
 
 // additional ability parameters
 	// additional1
-
+	const float additional1Value = 1.0f;
 	// additional2
-
+	const float additional2BuffValue = 0.20f;
+	const int additional2BuffDuration = 2;
 	// additional3
-
+	const float additional3Value = 0.10f;
 	// others parameters
 };
 
 /*
 BronyaTables contains all the trajectory tables related to the character Bronya's parameter.
 Tables: 
-	Bronya_BasicTrajectoryTable						軌跡:
-	Bronya_SkillTrajectoryTable
-	Bronya_UltAtttackBoostTrajectoryTable
-	Bronya_UltCritDmgTrajectoryTable
-	Bronya_UltConstantCritDmgTrajectoryTable
-	Bronya_GiftTrajectoryTable
+	Bronya_BasicTrajectoryTable						軌跡: 通常攻撃 攻撃力参照％
+	Bronya_SkillTrajectoryTable						軌跡: スキルバフ 与ダメージ増加率
+	Bronya_UltAtttackBoostTrajectoryTable			軌跡: 必殺技バフ 攻撃力増加率
+	Bronya_UltCritDmgTrajectoryTable				軌跡: 必殺技バフ 会心ダメージ増加率
+	Bronya_UltConstantCritDmgTrajectoryTable		軌跡: 必殺技バフ 固定会心ダメージ増加率
+	Bronya_GiftTrajectoryTable						軌跡: 天賦バフ 自身の行動準増加率
 
 
 通常攻撃パラメータ:
@@ -113,7 +124,6 @@ Tables:
 	float basicAttackEP                         通常攻撃 獲得EP
 
 	-----命中回数-----
-	int BasicAttackHitCount                     通常攻撃 命中回数
     
 	-----靭性削り量-----
 	float basicAttackReduction                  通常攻撃 靭性削り
@@ -122,6 +132,7 @@ Tables:
 
 スキルパラメータ:
 	-----バフパラメータ-----
+	int skillBuffDuration                       スキル バフ 与ダメージ上昇継続ターン
 
 	-----チャージスタック-----
     
@@ -136,6 +147,8 @@ Tables:
 
 必殺技パラメータ:
 	-----バフパラメータ-----
+	int ultAttackBoostBuffDuration              必殺技 バフ 攻撃力上昇継続ターン
+	int ultCritDamageBuffDuration               必殺技 バフ 会心ダメージ上昇継続ターン
 
 	-----チャージスタック-----
     
@@ -163,9 +176,12 @@ Tables:
   
 
 追加能力1:
-    
+    float additional1Value      				追加能力1 バフ 通常攻撃会心率100%              
 追加能力2:
+	float additional2BuffValue                  追加能力2 バフ 防御力上昇率
+	int additional2BuffDuration                 追加能力2 バフ 防御力上昇継続ターン
     
 追加能力3:
+	float additional3Value                      追加能力3 バフ 与ダメージ上昇率
     
 */

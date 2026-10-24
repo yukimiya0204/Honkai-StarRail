@@ -4,9 +4,10 @@
 #include <vector>
 #include <string>
 #include "..\..\..\Character.h"
-#include "..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\nihility\Kafka\KafkaDamageCalc.h"
 
+class Enemy;
+class BattleContext;
 
 class Kafka : public Character{
 public:
@@ -88,7 +89,6 @@ public:
     void onEnemyKilled(Enemy& target, BattleContext& ctx, int select) override;
 
     void applyFollowUp(Enemy& target, BattleContext& ctx, int select);
-    //characters.cppで記述
 
 private:
     KafkaTables mTable;
@@ -105,8 +105,8 @@ private:
     int BasicAttackHitCount;
     int SkillHitCount;
     int FollowUpHitCount;
-    int GiftMaxHitCount;
-    int GiftCurrentHitCount;
+    int giftMaxStack;
+    int giftCurrentStack;
 
 };
 

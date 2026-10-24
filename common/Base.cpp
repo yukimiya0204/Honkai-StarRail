@@ -1,6 +1,7 @@
 #include "Base.h"
 #include "../character/Character.h"
 #include "../enemy/Enemy.h"
+#include "../battle/BattleContext.h"
 
 Base::Base(){
     status = Status_init();
@@ -21,7 +22,7 @@ void Base::heal(int amount){
     status.CurrentHp, status.MaxHp);
 }
 
-bool Base::isAlive(){
+bool Base::isAlive()const{
     return Status_isAlive(&status);
 }
 

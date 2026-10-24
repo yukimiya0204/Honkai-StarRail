@@ -3,6 +3,7 @@
 #include <random>
 
 #include "Bronya.h"
+#include "..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\battle\BattleLog.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\..\..\..\battle\calcs\Calc.h"
@@ -22,37 +23,74 @@ Bronya::Bronya()
     mTable.Inititalize(&status);
     mDamageCalc.SetTable(&mTable);
 
-    //個別で設定する
-    //軌跡レベル　上から通常　スキル　ウルト　天賦　秘技
-
-    BasicAttackHitCount = 1;
-
-    status.AdditionalAbility1_isOn = true;
-    status.AdditionalAbility2_isOn = true;
-    status.AdditionalAbility3_isOn = true;
-
 }
 
-void Bronya::loadPrameters()
-{
-}
 
-void Bronya::applyBronyaAdditional1(Character& target, BattleContext& ctx)
+void Bronya::applyAdditional1(BattleContext& ctx)
 {
     if(!status.AdditionalAbility1_isOn) return;
-    if(searchBuffToCharacter(BUFFID_BRONYA_ADDITIONAL1, target)) return;
 
     BuffEntry buff;
     buff.sourceId = this->id;
     buff.uniqueId = -1; 
     buff.either = BUFF;
     buff.buffId = BUFFID_BRONYA_ADDITIONAL1;
+    buff.type = BUFF_DEBUFF_MAX;
+    buff.isOwnBuff = false;
+    buff.isChar = true;
+    buff.isSkill = false;
+    buff.isDoT = false;
+    buff.value = mTable.getAdditional1Value();
+    buff.duration = -1; 
+    buff.stack = -1; 
+    buff.durationType = DURATION_TYPE_FOREVER;
+
+    printf("[%s] 通常攻撃のみ会心率100%が適用されました。\n", status.name.c_str());
+
+    addBuff(buff);   
+}
+
+void Bronya::applyAdditional2(Character& target, BattleContext& ctx) 
+{
+    if(!status.AdditionalAbility2_isOn) return;
+
+    BuffEntry buff;
+    buff.sourceId = this->id;
+    buff.uniqueId = -1; 
+    buff.either = BUFF;
+    buff.buffId = BUFFID_BRONYA_ADDITIONAL2;
+    buff.type = BUFF_DEF_UP;
+    buff.isOwnBuff = (target.status.name == this->status.name ? true : false);
+    buff.isChar = true;
+    buff.isSkill = true;
+    buff.isDoT = false;
+    buff.value = mTable.getAdditional2BuffValue();
+    buff.duration = mTable.getAdditional2BuffDuration(); 
+    buff.stack = -1; 
+    buff.durationType = DURATION_TYPE_TURN;
+
+    printf("[%s] 防御バフが適用されました。\n", status.name.c_str());
+
+    target.addBuff(buff);   
+   
+}
+
+void Bronya::applyAdditional3(Character& target, BattleContext& ctx)
+{
+    if(!status.AdditionalAbility3_isOn) return;
+    if(searchBuffToCharacter(BUFFID_BRONYA_ADDITIONAL1, target)) return;
+
+    BuffEntry buff;
+    buff.sourceId = this->id;
+    buff.uniqueId = -1; 
+    buff.either = BUFF;
+    buff.buffId = BUFFID_BRONYA_ADDITIONAL3;
     buff.type = BUFF_ALL_ELEMENT_DMG_UP;
     buff.isOwnBuff = (target.status.name == this->status.name ? true : false);
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = 0.10f;
+    buff.value = mTable.getAdditional3Value();
     buff.duration = -1; 
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_FOREVER;
@@ -61,39 +99,6 @@ void Bronya::applyBronyaAdditional1(Character& target, BattleContext& ctx)
     
     target.addBuff(buff);   
     
-}
-
-//追加能力2 通常攻撃のときは強制的に会心率100%
-float Bronya::applyBronyaAdditional2() const
-{
-    if(status.AdditionalAbility2_isOn)    return 1.0f;                //必ず1.0f(会心率100%)
-    else                    return status.CritRate;     //現在の会心率を返す
-}
-
-
-void Bronya::applyBronyaAdditional3(Character& target, BattleContext& ctx) 
-{
-    if(!status.AdditionalAbility3_isOn) return;
-
-    BuffEntry buff;
-    buff.sourceId = this->id;
-    buff.uniqueId = -1; 
-    buff.either = BUFF;
-    buff.buffId = BUFFID_BRONYA_ADDITIONAL3;
-    buff.type = BUFF_DEF_UP;
-    buff.isOwnBuff = (target.status.name == this->status.name ? true : false);
-    buff.isChar = true;
-    buff.isSkill = true;
-    buff.isDoT = false;
-    buff.value = 0.20f;
-    buff.duration = 2; 
-    buff.stack = -1; 
-    buff.durationType = DURATION_TYPE_TURN;
-
-    printf("[%s] 防御バフが適用されました。\n", status.name.c_str());
-
-    target.addBuff(buff);   
-   
 }
 
 // 選択したキャラのランダムなデバフを解除する
@@ -110,17 +115,12 @@ void Bronya::applySkillDefuseDebuff(Character& target, BattleContext& ctx)
     }
     if(!debuffIndexes.empty())
     {
-        std::random_device rd;
-        std::mt19937 gen(rd());
-        std::uniform_int_distribution<> dis(0, debuffIndexes.size() - 1);
-       
-        int randomIndex = dis(gen);
-        int buffIndex = debuffIndexes[randomIndex];
-        BuffEntry& debuff = target.buffs[buffIndex];
+        int randomIndex = RandomGen::getRandomInt(0, debuffIndexes.size() - 1);
+        int index = debuffIndexes[randomIndex];
+        BuffEntry& debuff = target.buffs[index];
 
         //デバフの効果を解除する
         target.removeBuffEffect(debuff);
-        target.buffs.erase(target.buffs.begin() + buffIndex);
 
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, 0, "CtoC", "defuse_debuff" );
@@ -152,7 +152,7 @@ void Bronya::applySkillBuff(Character& target, BattleContext& ctx)
     buff.isSkill = true;
     buff.isDoT = false;
     buff.value = mTable.Bronya_SkillTrajectoryTable.Get();
-    buff.duration = 1; 
+    buff.duration = mTable.getSkillBuffDuration(); 
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_TURN;
 
@@ -176,7 +176,7 @@ void Bronya::applyUltAttackBoostBuff(Character& target, BattleContext& ctx)
     buff.isSkill = true;
     buff.isDoT = false;
     buff.value = mTable.Bronya_UltAtttackBoostTrajectoryTable.Get();
-    buff.duration = 2; 
+    buff.duration = mTable.getUltAttackBoostBuffDuration(); 
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_TURN;
 
@@ -200,7 +200,7 @@ void Bronya::applyUltCritDamageBuff(Character& target, BattleContext& ctx)
     buff.isSkill = true;
     buff.isDoT = false;
     buff.value = mTable.Bronya_UltCritDmgTrajectoryTable.Get() * status.CritDmg + mTable.Bronya_UltConstantCritDmgTrajectoryTable.Get();
-    buff.duration = 2; 
+    buff.duration = mTable.getUltCritDamageBuffDuration(); 
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_TURN;
 
@@ -208,6 +208,12 @@ void Bronya::applyUltCritDamageBuff(Character& target, BattleContext& ctx)
 
     target.removeBuffByBuffId(BUFFID_BRONYA_ULT_CRIT_DMG_UP); //既存のバフを削除
     target.addBuff(buff);
+}
+
+void Bronya::applyGiftActionPointsAdd(BattleContext& ctx)
+{
+    ActionPoints& ap = ctx.getActionPoints();
+    ap.ActionPoints_plus_percent(ap.getSearchUnit(this), mTable.Bronya_GiftTrajectoryTable.Get());
 }
 
 Bronya::~Bronya()
@@ -233,7 +239,7 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //キャラの処理
     onFirstBasicCharacter(targetEnemies, ctx, select);
     //EPの追加
-    gainEP(20.0f);
+    gainEP(mTable.getBasicAttackEP());
     if(!target.isTargetable())
     {
         //ログに記録
@@ -251,7 +257,7 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         dmg = mDamageCalc.Damage(this, &target, Basic, -1, isCrit, 0.0f, 0.0f, ctx);
         dmg_total += dmg;
 
-        reductionToughness(target, 10.0f, ELEMENT_WIND, ctx);
+        reductionToughness(target, mTable.getBasicAttackReduction(), ELEMENT_WIND, ctx);
 
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "basic_total" );
@@ -296,7 +302,7 @@ void Bronya::useSkillToCharacter(Character& target, BattleContext& ctx, int sele
     applySkillBuff(target, ctx);
 
     //EPの追加
-    gainEP(30.0f);
+    gainEP(mTable.getSkillEP());
 
     BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, 0, "CtoC", "skill_buff" );
 
@@ -326,7 +332,7 @@ void Bronya::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
     onFirstUltimateBuffCharacter(targetCharacters, ctx, select);
 
     //EPの追加
-    gainEP(5.0f);
+    gainEP(mTable.getUltEP());
 
     for(int i = 0; i < party.size(); ++i)
     {
@@ -336,7 +342,6 @@ void Bronya::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(party[i]), false, 0, "CtoC", "ult_buff" );
     }
     
-
 
     //遺物の処理
     //光円錐の処理
@@ -348,22 +353,18 @@ void Bronya::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
 
 void Bronya::onBattleStart(BattleContext& ctx)
 {
-    mTable.Inititalize(&status);
     std::vector<Character*>& party = ctx.getParty();
+    applyAdditional1(ctx);
     for(auto& c : party)
     {
-        applyBronyaAdditional1(*c, ctx);
-        applyBronyaAdditional3(*c, ctx);        
+        applyAdditional2(*c, ctx);
+        applyAdditional3(*c, ctx);
     }
+      
 }
 
 void Bronya::onAlive(BattleContext& ctx)
 {
-    std::vector<Character*>& party = ctx.getParty();
-    for(auto& c: party)
-    {
-        applyBronyaAdditional1(*c,ctx);
-    }
 }
 
 void Bronya::onDead(BattleContext& ctx)
@@ -372,7 +373,7 @@ void Bronya::onDead(BattleContext& ctx)
 
     for(auto& c : party)
     {
-        c->removeBuffByBuffId(BUFFID_BRONYA_ADDITIONAL1);
+        c->removeBuffByBuffId(BUFFID_BRONYA_ADDITIONAL3);
     }
 }
 
@@ -431,6 +432,7 @@ void Bronya::onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx
 
 void Bronya::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
+
 }
 
 void Bronya::onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
@@ -439,6 +441,7 @@ void Bronya::onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, 
 
 void Bronya::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
+    applyGiftActionPointsAdd(ctx);
 }
 
 void Bronya::onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
@@ -562,21 +565,3 @@ void Bronya::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Bronya::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
-{
-    if(dmg < 0) dmg = 0;
-
-    status.CurrentHp -= dmg;
-    applyBuffsByDamageTaken(*this, ctx);
-    Status_ClampHp(&status);
-
-    if(!isAlive())
-    {
-        onDead(ctx);
-        applyBuffsByDeath(*this, ctx);
-    }
-
-    printf("[%s] %dダメージ -> %d/%d\n",
-    status.name.c_str(), dmg,
-    status.CurrentHp, status.MaxHp);
-}

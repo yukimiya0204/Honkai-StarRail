@@ -3,6 +3,7 @@
 
 
 #include "Kafka.h"
+#include "..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\battle\BattleLog.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\..\..\..\battle\calcs\Calc.h"
@@ -29,8 +30,8 @@ Kafka::Kafka()
     BasicAttackHitCount = 2;
     SkillHitCount = 3;
     FollowUpHitCount = 6;
-    GiftMaxHitCount = 2;
-    GiftCurrentHitCount = 0;
+    giftMaxStack = 2;
+    giftCurrentStack = 0;
 
     status.AdditionalAbility1_isOn = true;//昇格2 true or false
     status.AdditionalAbility2_isOn = true;//昇格4 true or false
@@ -145,7 +146,6 @@ void Kafka::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
-    float basicTrajectry = 0.0f;
     bool isCrit = false;
     isCritOnAttack = false;
     targetEnemies.push_back(&target);
@@ -158,9 +158,6 @@ void Kafka::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     onFirstBasicCharacter(targetEnemies, ctx, select);
     //EPの追加
     gainEP(20.0f);
-
-    
-
     
     if(!target.isTargetable())
     {
@@ -217,7 +214,6 @@ void Kafka::useSkill(Enemy& target, BattleContext& ctx, int select)
     float dmg_total = 0.0f;
     float dmg_personal = 0.0f;  
     float dmg = 0.0f;
-    float skillTrajectry = 0.0f;
     bool isCrit = false;
     isCritOnAttack = false;
 
@@ -329,7 +325,6 @@ void Kafka::useUltimate(Enemy& target, BattleContext& ctx, int select)
     float dmg_total = 0.0f;
     float dmg_personal = 0.0f;
     float dmg = 0.0f;
-    float ultTrajectry = 0.0f;
     bool isCrit = false;
     isCritOnAttack = false;
     targetEnemies.insert(targetEnemies.end(), enemies.begin(), enemies.end());
@@ -404,14 +399,13 @@ void Kafka::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
 
 void Kafka::applyFollowUp(Enemy& target, BattleContext& ctx, int select)
 {
-    if(GiftCurrentHitCount >= GiftMaxHitCount || GiftCurrentHitCount < 0) return;
-    GiftCurrentHitCount--;
+    if(giftCurrentStack >= giftMaxStack || giftCurrentStack < 0) return;
+    giftCurrentStack--;
 
     printf("[%s] 追撃\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
-    float followUpTrajectry = 0.0f;
     bool isCrit = false;
     targetEnemies.push_back(&target);
 
@@ -489,8 +483,8 @@ void Kafka::onTurnStart(BattleContext& ctx)
 
 void Kafka::onMyTurnStart(BattleContext& ctx)
 {
-    GiftCurrentHitCount++;
-    if(GiftCurrentHitCount > GiftMaxHitCount) GiftCurrentHitCount = GiftMaxHitCount;
+    giftCurrentStack++;
+    if(giftCurrentStack > giftMaxStack) giftCurrentStack = giftMaxStack;
 }
 
 void Kafka::onMyTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
@@ -519,6 +513,11 @@ void Kafka::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
 
 void Kafka::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
+    if(giftCurrentStack > 0)
+    {
+        giftCurrentStack--;
+        applyFollowUp(*targets[select], ctx, select);
+    }
 }
 
 void Kafka::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)

@@ -4,8 +4,10 @@
 #include <string>
 
 #include "..\..\..\Character.h"
-#include "..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\nihility\SilverWolf_Enhanced\SilverWolfEnhancedDamageCalc.h"
+
+class Enemy;
+class BattleContext;
 
 class SilverWolf_Enhanced : public Character
 {
@@ -87,7 +89,6 @@ public:
     void onTakeDamaged(Enemy& target, BattleContext& ctx, int select) override;
     //敵のtakeDamageの中に記述する処理
     void onEnemyKilled(Enemy& target, BattleContext& ctx, int select) override;
-    void takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element) override;
 
 
 private:

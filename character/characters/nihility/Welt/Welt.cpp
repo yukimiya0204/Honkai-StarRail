@@ -2,6 +2,7 @@
 #include <ctime>
 
 #include "Welt.h"
+#include "..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\battle\BattleLog.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\..\..\..\battle\ActionPoints.h"
@@ -43,9 +44,6 @@ Welt::Welt()
 
 }
 
-void Welt::loadPrameters()
-{
-}
 
 void Welt::applySkillSpdDownDebuff(Enemy& target, BattleContext& ctx)
 {
@@ -212,7 +210,6 @@ float Welt::applyAdditional2AdditionalDmg(Enemy& target, BattleContext& ctx, std
 {
     float dmg_total = 0.0f;
     float dmg = 0.0f;
-    float Additional2Trajectory = 0.0f;
     bool isCrit = false;
 
     if(!target.isTargetable())
@@ -400,8 +397,6 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
     float dmg_total = 0.0f;
     float dmg_personal = 0.0f;
     float dmg = 0.0f;
-    float skillTrajectry = 0.0f;
-    skillTrajectry = mTable.Welt_SkillTrajectoryTable.Get();
     bool isCrit = false;
     isCritOnAttack = false;
     targetEnemies.push_back(&target);
@@ -544,7 +539,6 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
     float dmg_total = 0.0f;
     float dmg_personal = 0.0f;
     float dmg = 0.0f;
-    float ultTrajectry = 0.0f;
     bool isCrit = false;
     for(auto& enemy : enemies)
     {
@@ -838,30 +832,6 @@ void Welt::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
 
 void Welt::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
 {
-}
-
-void Welt::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
-{
-    //遺物の処理
-    //光円錐の処理
-    //キャラの処理
-    if(dmg < 0) dmg = 0;
-
-    status.CurrentHp -= dmg;
-    applyBuffsByDamageTaken(*this, ctx);
-    Status_ClampHp(&status);
-    if(!isAlive())
-    {
-        onDead(ctx);
-        applyBuffsByDeath(*this, ctx);
-    }
-
-    printf("[%s] %dダメージ -> %d/%d\n",
-    status.name.c_str(), dmg, 
-    status.CurrentHp, status.MaxHp);
-    //キャラの処理
-    //光円錐の処理
-    //遺物の処理
 }
 
 void Welt::onUltWeightlessDebuff(Enemy& target, BattleContext& ctx)

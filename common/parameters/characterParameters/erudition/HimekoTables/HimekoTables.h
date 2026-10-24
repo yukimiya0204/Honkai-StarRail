@@ -46,7 +46,7 @@ public:
 	inline float getAdditional2DmgBoost() { return additional2DmgBoost; }
 	// Additional ability 3
 	inline float getAdditional3BoostValue() { return additional3BoostValue; }
-	inline float getAdditional3HpAboveRate() { return additional3HpAboveRate; }
+	inline float getAdditional3HpAboveRate() const { return additional3HpAboveRate; }
 
 
 private: 

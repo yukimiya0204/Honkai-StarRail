@@ -71,11 +71,7 @@ var ENVIRONMENT_IS_SHELL = !ENVIRONMENT_IS_WEB && !ENVIRONMENT_IS_NODE && !ENVIR
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-<<<<<<< HEAD
-// include: C:\Users\yukiy\AppData\Local\Temp\tmpv1tm9vho.js
-=======
-// include: C:\Users\河田\AppData\Local\Temp\tmpr5htdezg.js
->>>>>>> 189b436462cae0f124d28f4db3fd32f042fa209f
+// include: C:\Users\河田\AppData\Local\Temp\tmpkvo_ix_s.js
 
   if (!Module['expectedDataFileDownloads']) Module['expectedDataFileDownloads'] = 0;
   Module['expectedDataFileDownloads']++;
@@ -200,43 +196,25 @@ Module['FS_createPath']("/loader", "data", true, true);
     }
 
     }
-<<<<<<< HEAD
-    loadPackage({"files": [{"filename": "/loader/data/characters.json", "start": 0, "end": 4649}, {"filename": "/loader/data/enemies.json", "start": 4649, "end": 10582}, {"filename": "/loader/data/lightcones.json", "start": 10582, "end": 55672}, {"filename": "/loader/data/relicSet.json", "start": 55672, "end": 57219}, {"filename": "/loader/data/relics.json", "start": 57219, "end": 57715}], "remote_package_size": 57715});
-
-  })();
-
-// end include: C:\Users\yukiy\AppData\Local\Temp\tmpv1tm9vho.js
-// include: C:\Users\yukiy\AppData\Local\Temp\tmplkwdubhi.js
-=======
     loadPackage({"files": [{"filename": "/loader/data/characters.json", "start": 0, "end": 4649}, {"filename": "/loader/data/enemies.json", "start": 4649, "end": 10583}, {"filename": "/loader/data/lightcones.json", "start": 10583, "end": 55673}, {"filename": "/loader/data/relicSet.json", "start": 55673, "end": 57220}, {"filename": "/loader/data/relics.json", "start": 57220, "end": 57716}], "remote_package_size": 57716});
 
   })();
 
-// end include: C:\Users\河田\AppData\Local\Temp\tmpr5htdezg.js
-// include: C:\Users\河田\AppData\Local\Temp\tmpcrwsydv4.js
->>>>>>> 189b436462cae0f124d28f4db3fd32f042fa209f
+// end include: C:\Users\河田\AppData\Local\Temp\tmpkvo_ix_s.js
+// include: C:\Users\河田\AppData\Local\Temp\tmp7qzcxpg6.js
 
     // All the pre-js content up to here must remain later on, we need to run
     // it.
     if ((typeof ENVIRONMENT_IS_WASM_WORKER != 'undefined' && ENVIRONMENT_IS_WASM_WORKER) || (typeof ENVIRONMENT_IS_PTHREAD != 'undefined' && ENVIRONMENT_IS_PTHREAD) || (typeof ENVIRONMENT_IS_AUDIO_WORKLET != 'undefined' && ENVIRONMENT_IS_AUDIO_WORKLET)) Module['preRun'] = [];
     var necessaryPreJSTasks = Module['preRun'].slice();
-<<<<<<< HEAD
-  // end include: C:\Users\yukiy\AppData\Local\Temp\tmplkwdubhi.js
-// include: C:\Users\yukiy\AppData\Local\Temp\tmpk962hkuh.js
-=======
-  // end include: C:\Users\河田\AppData\Local\Temp\tmpcrwsydv4.js
-// include: C:\Users\河田\AppData\Local\Temp\tmpegn6k63k.js
->>>>>>> 189b436462cae0f124d28f4db3fd32f042fa209f
+  // end include: C:\Users\河田\AppData\Local\Temp\tmp7qzcxpg6.js
+// include: C:\Users\河田\AppData\Local\Temp\tmpzu416vcz.js
 
     if (!Module['preRun']) throw 'Module.preRun should exist because file support used it; did a pre-js delete it?';
     necessaryPreJSTasks.forEach((task) => {
       if (Module['preRun'].indexOf(task) < 0) throw 'All preRun tasks that exist before user pre-js code should remain after; did you replace Module or modify Module.preRun?';
     });
-<<<<<<< HEAD
-  // end include: C:\Users\yukiy\AppData\Local\Temp\tmpk962hkuh.js
-=======
-  // end include: C:\Users\河田\AppData\Local\Temp\tmpegn6k63k.js
->>>>>>> 189b436462cae0f124d28f4db3fd32f042fa209f
+  // end include: C:\Users\河田\AppData\Local\Temp\tmpzu416vcz.js
 
 
 var programArgs = [];

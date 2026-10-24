@@ -2,6 +2,7 @@
 #include <ctime>
 
 #include "Bailu.h"
+#include "..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\battle\BattleLog.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\..\..\..\battle\calcs\Calc.h"
@@ -20,7 +21,6 @@ Bailu::Bailu()
 
     mTable.Inititalize(&status);
     mDamageCalc.SetTable(&mTable);
-    loadPrameters();
 
     canApplyGiftForDeath = true;
 }
@@ -29,22 +29,6 @@ int Bailu::getUltBuffAbleCount()
 {
     return status.AdditionalAbility2_isOn ? mTable.getUltBuffAbleCount_On() : mTable.getUltBuffAbleCount_Off();
 }
-
-void Bailu::loadPrameters()
-{
-    basicAttackEP = mTable.getBasicAttackEP();
-    basicAttackReduction = mTable.getBasicAttackReduction();
-    skillEP = mTable.getSkillEP();
-    skillHitCount = mTable.getSkillHitCount();
-    skillHealMultiplier = mTable.getSkillHealMultiplier();
-    ultEP = mTable.getUltEP();
-    ultBuffDuration = mTable.getUltBuffDuration();
-    ultBuffAbleCount = getUltBuffAbleCount();
-    additional1BuffValue = mTable.getAdditional1BuffValue();
-    additional1BuffDuration = mTable.getAdditional1BuffDuration();
-    additional3BuffValue = mTable.getAdditional3BuffValue();
-}
-
 
 //生生バフを適用する。すでに持っていた時は継続ターン+1
 void Bailu::applyUltBuff(Character& target, BattleContext& ctx)
@@ -67,9 +51,9 @@ void Bailu::applyUltBuff(Character& target, BattleContext& ctx)
     buff.isSkill = true;
     buff.isDoT = false;
     buff.value = healAmountByUltBuff(status.MaxHp); 
-    buff.duration = ultBuffDuration; 
+    buff.duration = mTable.getUltBuffDuration();
     buff.stack = -1;
-    buff.ableCount = ultBuffAbleCount;
+    buff.ableCount = getUltBuffAbleCount();
     buff.durationType = DURATION_TYPE_TURN;
 
     printf("[%s] 反撃バフが適用されました。\n", status.name.c_str());
@@ -92,8 +76,8 @@ void Bailu::applyAdditional1(Character& target, BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = mTable.getAdditional1BuffValue(); 
-    buff.duration = mTable.getAdditional1BuffDuration(); 
+    buff.value = mTable.getAdditional1BuffValue();
+    buff.duration = mTable.getAdditional1BuffDuration();
     buff.stack = -1;
     buff.ableCount = -1;
     buff.durationType = DURATION_TYPE_TURN;
@@ -117,7 +101,7 @@ void Bailu::applyAdditional3(Character& target, BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = mTable.getAdditional3BuffValue(); 
+    buff.value = mTable.getAdditional3BuffValue();
     buff.duration = -1; 
     buff.stack = -1;
     buff.ableCount = -1;
@@ -209,7 +193,7 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
     //キャラの処理
     onFirstSkillHealCharacter(targetCharacters, ctx, select);
     //EPの追加
-    gainEP(mTable.getSkillEP()); 
+    gainEP(mTable.getSkillEP());
 
     
     //回復量の計算
@@ -277,7 +261,7 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
 
     //EPの追加と消費
     consumeEP();
-    gainEP(mTable.getUltEP()); 
+    gainEP(mTable.getUltEP());
 
     
     printf("[%s]必殺技使用\n", status.name.c_str());
@@ -504,24 +488,6 @@ void Bailu::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Bailu::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
-{
-    if(dmg < 0) dmg = 0;
-
-    status.CurrentHp -= dmg;
-    applyBuffsByDamageTaken(*this, ctx);
-    Status_ClampHp(&status);
-
-    if(!isAlive())
-    {
-        onDead(ctx);
-        applyBuffsByDeath(*this, ctx);
-    }
-
-    printf("[%s] %dダメージ -> %d/%d\n",
-    status.name.c_str(), dmg,
-    status.CurrentHp, status.MaxHp);
-}
 
 void Bailu::onUltHeal(Character& target, BuffEntry& buff, BattleContext& ctx)
 {

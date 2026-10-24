@@ -3,6 +3,7 @@
 
 
 #include "Tingyun.h"
+#include "..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\battle\BattleLog.h"
 #include "..\..\..\..\battle\calcs\Calc.h"
 #include "..\..\..\..\battle\BattleSimulator.h"
@@ -25,22 +26,10 @@ Tingyun::Tingyun()
     mTable.Inititalize(&status);
     mDamageCalc.SetTable(&mTable);
 
-    
-    //軌跡レベル　上から通常　スキル　ウルト　天賦　秘技
-
-    BasicAttackHitCount = 2;
-
-    status.AdditionalAbility1_isOn = true;//昇格2 true or false
-    status.AdditionalAbility2_isOn = true;//昇格4 true or false
-    status.AdditionalAbility3_isOn = true;//昇格6 true or false
-
     wasBasicAttack = false;
     isSkillActive = false;
 }
 
-void Tingyun::loadPrameters()
-{
-}
 
 float Tingyun::clampSkillAttack(Character& target, BattleContext& ctx)
 {
@@ -73,7 +62,7 @@ void Tingyun::applySkillAttack(Character& target, BattleContext& ctx)
     buff.isSkill   = true;
     buff.isDoT = false;
     buff.value    = clampSkillAttack(target, ctx);
-    buff.duration = 3;
+    buff.duration = mTable.getSkillAttackBuffDuration();
     buff.stack    = -1;  
     buff.durationType = DURATION_TYPE_TURN;
 
@@ -104,7 +93,7 @@ void Tingyun::applyUltDmgBoostBuff(Character& target, BattleContext& ctx)
     buff.isSkill   = true;
     buff.isDoT = false;
     buff.value    = mTable.Tingyun_UltTrajectoryTable.Get();
-    buff.duration = 2;
+    buff.duration = mTable.getUltDmgBoostBuffDuration();
     buff.stack    = -1;  
     buff.durationType = DURATION_TYPE_TURN;
 
@@ -153,8 +142,8 @@ void Tingyun::applyAdditional1(BattleContext& ctx)
     buff.isChar   = true;
     buff.isSkill   = true;
     buff.isDoT = false;
-    buff.value    = 0.20f;
-    buff.duration = 1;
+    buff.value    = mTable.getAdditional1BuffValue();
+    buff.duration = mTable.getAdditional1BuffDuration();
     buff.stack    = -1;  
     buff.durationType = DURATION_TYPE_TURN;
 
@@ -181,7 +170,7 @@ void Tingyun::applyAdditional2(BattleContext& ctx)
     buff.isChar   = true;
     buff.isSkill   = true;
     buff.isDoT = false;
-    buff.value    = 0.40f;
+    buff.value    = mTable.getAdditional2BuffValue();
     buff.duration = -1;
     buff.stack    = -1;  
     buff.durationType = DURATION_TYPE_FOREVER;
@@ -192,9 +181,9 @@ void Tingyun::applyAdditional2(BattleContext& ctx)
 //亨通 停雲はターンが回ってきた時、EPを5回復する。
 void Tingyun::applyAdditional3()
 {
-    gainEP(5.0f);
+    gainEP(mTable.getAdditional3EP());
     BattleLog::addDamage(
-        static_cast<void*>(this), static_cast<void*>(this), false, 5,
+        static_cast<void*>(this), static_cast<void*>(this), false, mTable.getAdditional3EP(),
         "CtoC",
         "additional3"
     );
@@ -214,7 +203,6 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
-    float basicTrajectry = 0.0f;
     bool isCrit = false;
     isCritOnAttack = false;
     targetEnemies.push_back(&target);
@@ -226,7 +214,7 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //キャラの処理
     onFirstBasicCharacter(targetEnemies, ctx, select);
     //EPの追加
-    gainEP(20.0f);
+    gainEP(mTable.getBasicAttackEP());
 
     
     if(!target.isTargetable())
@@ -245,7 +233,7 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     }
     else
     {
-        for(int i = 0; i < BasicAttackHitCount; i++)
+        for(int i = 0; i < mTable.getBasicAttackHitCount(); i++)
         {
             isCrit = isCritical();
             //ダメージ計算
@@ -262,7 +250,7 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         }
         //靭性削り
-        reductionToughness(target, 10.0f, ELEMENT_LIGHTNING, ctx);
+        reductionToughness(target, mTable.getBasicAttackReduction(), ELEMENT_LIGHTNING, ctx);
         //ログに記録
         BattleLog::addDamage
         (
@@ -308,7 +296,7 @@ void Tingyun::useSkillToCharacter(Character& target, BattleContext& ctx, int sel
     onFirstSkillBuffCharacter(targetCharacters, ctx, select);
 
     //EPの追加
-    gainEP(30.0f);
+    gainEP(mTable.getSkillEP());
 
     printf("[%s]スキル\n", status.name.c_str());
     if(!isSkillActive) { isSkillActive = true; }
@@ -348,10 +336,10 @@ void Tingyun::useUltimateToCharacter(Character& target, BattleContext& ctx, int 
 
     //EPの追加と消費
     consumeEP();
-    gainEP(5.0f);
+    gainEP(mTable.getUltEP());
 
     //対象にEPを付与
-    target.gainEP(50.0f);
+    target.gainEP(mTable.getUltTargetEP());
     applyUltDmgBoostBuff(target, ctx);
 
     //遺物の処理
@@ -563,30 +551,6 @@ void Tingyun::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Tingyun::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
-{
-    //遺物の処理
-    //光円錐の処理
-    //キャラの処理
-    if(dmg < 0) dmg = 0;
-
-    status.CurrentHp -= dmg;
-    applyBuffsByDamageTaken(*this, ctx);
-    Status_ClampHp(&status);
-    if(!isAlive())
-    {   
-        onDead(ctx);
-        applyBuffsByDeath(*this, ctx);
-    }
-
-    printf("[%s] %dダメージ -> %d/%d\n",
-    status.name.c_str(), dmg, 
-    status.CurrentHp, status.MaxHp);
-    //キャラの処理
-    //光円錐の処理
-    //遺物の処理
-}
-
 float Tingyun::onSkillAdditional(Enemy& target, BattleContext& ctx, float currentDmg)
 {
     float dmg_total = 0.0f;
@@ -623,8 +587,6 @@ float Tingyun::onSkillAdditional(Enemy& target, BattleContext& ctx, float curren
         return dmg_total + currentDmg;
     }
 }
-
-
 
 
 

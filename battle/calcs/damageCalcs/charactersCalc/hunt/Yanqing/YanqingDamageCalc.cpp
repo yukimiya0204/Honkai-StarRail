@@ -104,7 +104,7 @@ float YanqingDamageCalc::Additional1_DamageCalc(Character* c, Enemy* e, int HitC
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c->status.RealAtk, mTable->Yanqing_GiftAdditionalTrajectoryTable.Get(), 0),
+                BaseDmg_calc(c->status.RealAtk, mTable->getAddtinal1Value(), 0),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                 DamageCoefficient_calc(c->status.Ice_DMG_Boost, c->status.Additional_DMG_Boost),
                 WeakMultiplier(c->status.Weaken),

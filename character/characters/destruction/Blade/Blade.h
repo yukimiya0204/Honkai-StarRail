@@ -4,15 +4,15 @@
 #include <vector>
 #include <string>
 #include "..\..\..\Character.h"
-#include "..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\destruction\Blade\BladeDamageCalc.h"
 
+class Enemy;
+class BattleContext;
 
 class Blade : public Character{
 public:
     Blade();
     ~Blade() override;
-    void loadPrameters() override;
 
     BladeDamageCalc mDamageCalc;
 
@@ -89,9 +89,6 @@ public:
     //敵のtakeDamageの中に記述する処理
     void onEnemyKilled(Enemy& target, BattleContext& ctx, int select) override;
 
-    //characters.cppで記述
-    void takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element) override;
-
     void onHellscapeBasicAttack(Enemy& target, BattleContext& ctx, int select)                          ;
     bool getIsHellscape() const { return isHellscape; }
 
@@ -119,33 +116,6 @@ private:
 
     float additional2CurrentHp = 0.0f;
 
-    float basicAttackEP;
-    float enhancedBasicAttackEP;
-    int basicAttackHitCount;
-    int enhancedBasicHitCount;
-    float basicAttackReduction;
-    float enhancedBasicAttackReduction_Main;
-    float enhancedBasicAttackReduction_Adjacent;
-    float basicHpConsumeRate;
-    int skillDmgBoostBuffDuration;
-    float skillEP;
-    int skillHitCount;
-    float skillHpConsumeRate;
-    float ultEP;
-    float ultReduction;
-    int giftMaxStack;
-    int giftResetStack;
-    float followUpEP;
-    int followUpHitCount;
-    float followUpReduction;
-    float ultHpMaxRate;
-    float ultHpConsumeRate;
-    float ultHpClearRate;
-    float followUpHpHealRate;
-    float additional2HpBoost;
-    float additional2HealedHp;
-    float additional3FollowUpBoost;
-    float additional3Ep;
 };
 
 

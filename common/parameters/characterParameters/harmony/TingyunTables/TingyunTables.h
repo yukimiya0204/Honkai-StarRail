@@ -21,13 +21,20 @@ public:
 	inline float getBasicAttackReduction() { return basicAttackReduction; }
 
 	// Skill parameters
+	inline int getSkillAttackBuffDuration() { return skillAttackBuffDuration; }
 	inline float getSkillEP() { return skillEP; }
 
 	// Ult parameters
+	inline int getUltDmgBoostBuffDuration() { return ultDmgBoostBuffDuration; }
 	inline float getUltEP() { return ultEP; }
 	inline float getUltTargetEP() { return ultTargetEP; }
 
 	// Additional ability parameters
+	// Additional ability 1
+	inline int getAdditional1BuffDuration() { return additional1BuffDuration; }
+	inline float getAdditional1BuffValue() { return additional1BuffValue; }
+	// Additional ability 2
+	inline float getAdditional2BuffValue() { return additional2BuffValue; }
 	// Additional ability 3
 	inline float getAdditional3EP() { return additional3EP; }
 
@@ -48,7 +55,7 @@ private:
 
 //Skill parameters
 	// buff parameters
-
+	const int skillAttackBuffDuration = 3;
 	//character charge stack
 
 	// gained EP parameters
@@ -62,7 +69,7 @@ private:
 
 //Ult parameters
 	// buff parameters
-
+	const int ultDmgBoostBuffDuration = 2;
 	// character charge stack
 
 	// gained EP parameters
@@ -90,9 +97,10 @@ private:
 
 // additional ability parameters
 	// additional1
-
+	const int additional1BuffDuration = 1;
+	const float additional1BuffValue = 0.20f;
 	// additional2
-
+	const float additional2BuffValue = 0.40f;
 	// additional3
 	const float additional3EP = 5.0f;
 
@@ -124,6 +132,7 @@ Tables:
 
 スキルパラメータ:
 	-----バフパラメータ-----
+	int skillAttackBuffDuration                 スキル バフ 攻撃力上昇継続ターン
 
 	-----チャージスタック-----
     
@@ -138,6 +147,7 @@ Tables:
 
 必殺技パラメータ:
 	-----バフパラメータ-----
+	int ultDmgBoostBuffDuration                 必殺技 バフ 与ダメージ上昇継続ターン
 
 	-----チャージスタック-----
     
@@ -166,8 +176,11 @@ Tables:
   
 
 追加能力1:
+	int additional1BuffDuration                 追加能力1 バフ 速度上昇継続ターン
+	float additional1BuffValue                  追加能力1 バフ 速度上昇率
     
 追加能力2:
+	float additional2BuffValue                  追加能力2 バフ 通常攻撃与ダメージ上昇率
     
 追加能力3:
 	float additional3EP                         追加能力3 獲得EP

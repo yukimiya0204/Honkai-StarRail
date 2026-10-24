@@ -3,7 +3,10 @@
 #include "type/Types.h"
 #include "type/Element.h"
 #include "../character/Status.h"
-#include "../battle/BattleContext.h"
+
+class BattleContext;
+class Enemy;
+class Character;
 
 class Base{
 public:
@@ -17,7 +20,7 @@ public:
     //ダメージ・回復
     void heal(int amount);
     //生死判定
-    bool isAlive();
+    bool isAlive() const;
 
     //バフ後のステータス再計算
     void Status_Atk_calc(bool isGame); // ステータス管理：攻撃力（バフ）計算
@@ -53,7 +56,6 @@ public:
     //数える
     int countBuffs() const;                       //バフの数を数える
     int countDebuffs() const;                     //デバフの数を数える
-    
 
 };
 

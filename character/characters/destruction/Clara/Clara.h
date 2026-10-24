@@ -4,15 +4,16 @@
 #include <string>
 
 #include "..\..\..\Character.h"
-#include "..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\destruction\Clara\ClaraDamageCalc.h"
+
+class Enemy;
+class BattleContext;
 
 class Clara : public Character{
 public: 
     
         Clara();
         ~Clara() override;
-    void loadPrameters() override;
     ClaraDamageCalc mDamageCalc;
             
     //純粋仮想関数
@@ -87,7 +88,6 @@ public:
     void onTakeDamaged(Enemy& target, BattleContext& ctx, int select) override;
     //敵のtakeDamageの中に記述する処理
     void onEnemyKilled(Enemy& target, BattleContext& ctx, int select) override;
-    void takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element) override;
 
 private:
     ClaraTables mTable;
@@ -103,25 +103,5 @@ private:
     
     float CounterAttackDamageMultiplier; // 反撃ダメージ倍率 この倍率は一定であり、追加能力の3である。
 
-    float basicAttackEP;
-    float BasicAttackHitCount;
-    float basicAttackReduction;
-    float skillEP;
-    float skillHitCount;
-    float skillReduction;
-    int ultDmgMitigrationBuffDuration;
-    float ultAggroUpBuffValue;
-    int ultAggroUpBuffDuration;
-    int ultCounterAttackStackBuffDuration;
-    int ultCounterAttackStackBuffStack;
-    float ultEP;
-    float giftDmgMitigrationBuffValue;
-    float followUpEP;
-    float enhancedFollowUpEP;
-    float followUpReduction;
-    float enhancedFollowUpReduction;
-    float additional1BaseRate;
-    float additional2Res;
-    float additional3BuffValue;
 
 };

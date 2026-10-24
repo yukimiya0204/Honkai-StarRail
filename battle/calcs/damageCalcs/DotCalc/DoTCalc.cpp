@@ -141,7 +141,7 @@ float DoTCalc::YanqingGiftFrozenDmg(const Status* yanqing, const Enemy* enemy, f
         isCrit = true;    
     }
 
-        float finalDmg = calculator.Damage_calc
+    float finalDmg = calculator.Damage_calc
     (
         calculator.BaseDmg_calc(yanqing->RealAtk, value, 0),
         calculator.DamageCalc_critMultiplier(isCrit, yanqing->CritDmg),

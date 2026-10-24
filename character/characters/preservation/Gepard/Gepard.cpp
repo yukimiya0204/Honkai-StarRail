@@ -2,6 +2,7 @@
 #include <ctime>
 
 #include "Gepard.h"
+#include "..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\battle\BattleLog.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\..\..\..\battle\calcs\Calc.h"
@@ -38,9 +39,6 @@ Gepard::Gepard()
 
 }
 
-void Gepard::loadPrameters()
-{
-}
 
 void Gepard::applySkillDebuffs(BattleContext& ctx, Enemy& target)
 {
@@ -134,7 +132,6 @@ void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
-    float basicTrajectory = 0.0f;
     bool isCrit = false;
     isCritOnAttack = false;
     targetEnemies.push_back(&target);
@@ -200,7 +197,6 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
-    float skillTrajectory = 0.0f;
     bool isCrit = false;
     isCritOnAttack = false;
     //遺物の処理
@@ -502,9 +498,5 @@ void Gepard::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
 }
 
 void Gepard::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
-{
-}
-
-void Gepard::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
 {
 }

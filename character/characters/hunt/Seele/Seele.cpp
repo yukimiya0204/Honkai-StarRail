@@ -4,6 +4,7 @@
 
 #include "Seele.h"
 #include "..\..\..\..\enemy\Enemy.h"
+#include "..\..\..\..\battle\BattleContext.h"
 #include "..\..\..\..\battle\BattleLog.h"
 #include "..\..\..\..\battle\ActionPoints.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\DotCalc\DoTCalc.h"
@@ -27,49 +28,59 @@ Seele::Seele()
     mDamageCalc.SetTable(&mTable);
 
     //固有ステート初期化
-     
     canFollowUp         = false;
-    zouhuku             = false;
     previouszouhuku     = false;
 
 }
 
-void Seele::loadPrameters()
+void Seele::zouhukuBuff()
 {
+    BuffEntry buff;
+    buff.sourceId = this->id;   // Seele固有のID
+    buff.uniqueId = -1; // 固有IDは-1に設定
+    buff.either   = BUFF;
+    buff.buffId   = BUFFID_SEELE_ZOUHUKU;
+    buff.type     = BUFF_DEBUFF_MAX;
+    buff.isOwnBuff  = true;
+    buff.isChar   = true;
+    buff.isSkill   = true;
+    buff.isDoT = false;
+    buff.value    = 0.0f;
+    buff.duration = mTable.getZouhukuBuffDuration();
+    buff.stack    = -1;
+    buff.durationType = DURATION_TYPE_TURN;
+
+    // 同じ光円錐からの同じバフだけ上書き
+    removeBuffByBuffId(buff.buffId);
+    addBuff(buff);
 }
 
+//天賦　増幅状態のゼーレの与ダメがUP　
+void Seele::applyGiftDmgUpBuff()  
+{  
+    if(!isBuffIdActive(BUFFID_SEELE_ZOUHUKU)) return;
+    BuffEntry buff;
+    buff.sourceId = this->id;   // Seele固有のID
+    buff.uniqueId = -1; // 固有IDは-1に設定
+    buff.either   = BUFF;
+    buff.buffId   = BUFFID_SEELE_GIFT_DMG_ALL_UP;
+    buff.type     = BUFF_ALL_ELEMENT_DMG_UP;
+    buff.isOwnBuff  = true;
+    buff.isChar   = true;
+    buff.isSkill   = true;
+    buff.isDoT = false;
+    buff.value    = mTable.Seele_GiftTrajectoryTable.Get();
+    buff.duration = mTable.getZouhukuBuffDuration();
+    buff.stack    = 0;
+    buff.durationType = DURATION_TYPE_TURN;
+    // 同じ光円錐からの同じバフだけ上書き
+    removeBuffByBuffId(buff.buffId);
+    addBuff(buff);
 
-//----------------------------------------------------------
-//ダメージ倍率テーブル
-//---------------------------------------------------------
-//天賦　増幅状態のゼーレの与ダメがUP　軌跡レベルで変わる
-void Seele::zouhukuBuff()  
-{
-    if(zouhuku)
-    {   
-        BuffEntry buff;
-        buff.sourceId = this->id;   // Seele固有のID
-        buff.uniqueId = -1; // 固有IDは-1に設定
-        buff.either   = BUFF;
-        buff.buffId   = BUFFID_SEELE_GIFT_DMG_ALL_UP;
-        buff.type     = BUFF_ALL_ELEMENT_DMG_UP;
-        buff.isOwnBuff  = true;
-        buff.isChar   = true;
-        buff.isSkill   = true;
-        buff.isDoT = false;
-        buff.value    = mTable.Seele_GiftTrajectoryTable.Get();
-        buff.duration = 3;
-        buff.stack    = 0;
-        buff.durationType = DURATION_TYPE_TURN;
-        // 同じ光円錐からの同じバフだけ上書き
-        removeBuffByBuffId(buff.buffId);
-        addBuff(buff);
-    }
-    
 }
 
 //戦闘スキルを使用したときにゼーレの速度25%ブースト　3ターン継続
-void Seele::addSpeedBoostBySkill()
+void Seele::skillSpdBoost()
 {
     BuffEntry buff;
         buff.sourceId = this->id;   // Seele固有ID
@@ -81,8 +92,8 @@ void Seele::addSpeedBoostBySkill()
         buff.isChar   = true;
         buff.isSkill   = true;
         buff.isDoT = false;
-        buff.value    = 0.25f;
-        buff.duration = 3;
+        buff.value    = mTable.getSkillSpdBoostValue();
+        buff.duration = mTable.getSkillSpdBoostDuration();
         buff.stack    = 0;  
         buff.durationType = DURATION_TYPE_TURN;
 
@@ -126,9 +137,9 @@ void Seele::applyAdditional1()
         buff.isChar     = true;
         buff.isSkill    = true;
         buff.isDoT = false;
-        buff.value      = 0.50f;
-        buff.duration   = 3;
-        buff.stack = 3;
+        buff.value      = mTable.getAdditional1BuffValue();
+        buff.duration   = mTable.getAdditional1BuffDuration();
+        buff.stack      = mTable.getAdditional1BuffStack();
         buff.durationType = DURATION_TYPE_TURN;
     
     printf("complete preparation\n");
@@ -152,7 +163,7 @@ void Seele::applyAdditional1()
         existingBuff->duration = buff.duration;
         if (existingBuff->value > (buff.value * buff.stack)) 
         { // 元のbuff.valueは0.50fなので注意
-            existingBuff->value = (0.50f * buff.stack);
+            existingBuff->value = (mTable.getAdditional1BuffValue() * buff.stack);
         }
         applyBuffEffect(*existingBuff);
     } 
@@ -168,7 +179,7 @@ void Seele::applyAdditional1()
 //昇格４ 
 void Seele::applyAdditional2()
 {
-    if(zouhuku && status.AdditionalAbility2_isOn)
+    if(isBuffIdActive(BUFFID_SEELE_ZOUHUKU) && status.AdditionalAbility2_isOn)
     {
         BuffEntry buff;
         buff.sourceId   = this->id;
@@ -179,11 +190,11 @@ void Seele::applyAdditional2()
         buff.isOwnBuff  = true;
         buff.isChar     = true;
         buff.isSkill    = true;
-        buff.isDoT = false;
-        buff.value      = 0.25f;
-        buff.duration   = 3;
-        buff.stack      = 0;
-        buff.durationType   = DURATION_TYPE_TURN;
+        buff.isDoT      = false;
+        buff.value      = mTable.getAdditional2BuffValue();
+        buff.duration   = -1;
+        buff.stack      = -1;
+        buff.durationType   = DURATION_TYPE_FOREVER;
         
         removeBuffByBuffId(buff.buffId);
         addBuff(buff);
@@ -213,7 +224,6 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
-    float basicTrajectry = 0.0f;
     bool isCrit = false;
     isCritOnAttack = false;
     targetEnemies.push_back(&target);
@@ -231,18 +241,18 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     }
 
     //EPの回復
-    gainEP(20.0f);
+    gainEP(mTable.getBasicAttackEP());
 
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "basic_total" );
+        BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "basic_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
     }
     else
     {
-        for(int i = 0; i < BasicAttackHitCount; i++)
+        for(int i = 0; i < mTable.getBasicAttackHitCount(); i++)
         {
             // 乱数生成の初期化
             isCrit = isCritical();
@@ -255,7 +265,7 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         }
         //靭性削り
-        reductionToughness(target, 10.0f, ELEMENT_QUANTUM, ctx);
+        reductionToughness(target, mTable.getBasicAttackReduction(), ELEMENT_QUANTUM, ctx);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
         //ダメージを与える
@@ -277,12 +287,10 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         //追加ターン
         if(!isAdditionalTurn) 
         {
-            zouhuku = true;
-            printf("Flag Up [additionalTurnFlag]\n");
-            applyAdditional2();//昇格４
             zouhukuBuff();//天賦
+            applyGiftDmgUpBuff();
+            applyAdditional2();//昇格４
             additionalTurn();
-            zouhuku = false;
             return;
         }
     }
@@ -303,7 +311,6 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
-    float skillTrajectry = 0.0f;
     bool isCrit = false;
     isCritOnAttack = false;
     targetEnemies.push_back(&target);
@@ -318,10 +325,10 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
     {
         canFollowUp =false; //追加攻撃フラグリセット      
     }
-    addSpeedBoostBySkill();
+    skillSpdBoost();
     
     //EPの追加
-    gainEP(30.0f);
+    gainEP(mTable.getSkillEP());
     
 
     if(!target.isTargetable())
@@ -333,7 +340,7 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
     }
     else
     {
-        for(int i = 0; i < SkillHitCount; i++)
+        for(int i = 0; i < mTable.getSkillHitCount(); i++)
         {
             // 乱数生成の初期化
             isCrit = isCritical();
@@ -346,7 +353,7 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
         }
 
         //靭性削り
-        reductionToughness(target, 20.0f, ELEMENT_QUANTUM, ctx);
+        reductionToughness(target, mTable.getSkillReduction(), ELEMENT_QUANTUM, ctx);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "skill_total" );
         //ダメージを与える
@@ -369,11 +376,10 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
         //追加ターン
         if(!isAdditionalTurn)
         {
-            zouhuku = true;
-            applyAdditional2();//昇格４
             zouhukuBuff();//天賦
+            applyGiftDmgUpBuff();
+            applyAdditional2();//昇格４
             additionalTurn();
-            zouhuku = false;
             return;
         }
     }
@@ -478,7 +484,6 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
-    float skillTrajectry = 0.0f;
     bool isCrit = false;
     isCritOnAttack = false;
     targetEnemies.push_back(&target);
@@ -490,9 +495,9 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
     //キャラの処理
     onFirstSkillCharacter(targetEnemies, ctx, select);
     if(!canFollowUp) {printf("[useSkillByAttackZero] return"); return;}
-    addSpeedBoostBySkill();
+    skillSpdBoost();
     //EPの追加
-    gainEP(30.0f);
+    gainEP(mTable.getSkillEP());
 
 
     if(!target.isTargetable())
@@ -504,7 +509,7 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
     }
     else
     {
-        for(int i = 0; i < SkillHitCount; i++)
+        for(int i = 0; i < mTable.getSkillHitCount(); i++)
         {
             // 乱数生成の初期化
             isCrit = isCritical();
@@ -518,7 +523,7 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
         }
 
         //靭性削り
-        reductionToughness(target, 20.0f, ELEMENT_QUANTUM, ctx);
+        reductionToughness(target, mTable.getSkillReduction(), ELEMENT_QUANTUM, ctx);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "skill_total" );
         //ダメージを与える
@@ -537,15 +542,12 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     if(!target.isAlive())
     {
-        zouhuku = true;
-
         applyAdditional1();
         zouhukuBuff();//天賦
+        applyGiftDmgUpBuff();
         applyAdditional2();//昇格４
         additionalTurn();
         
-        printf("[debug] : useSkillByAttackZero remainingExtraTurn = %d\n", remainingExtraTurn);
-        zouhuku = false;
     }
     //弱点撃破していたらfirstToughnessをリセット
     resetEnemyFirstToughness(ctx);
@@ -560,7 +562,6 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
-    float skillTrajectry = 0.0f;
     bool isCrit = false;
     isCritOnAttack = false;
     targetEnemies.push_back(&target);
@@ -572,9 +573,9 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
     //キャラの処理
     onFirstSkillCharacter(targetEnemies, ctx, select);
     if(!canFollowUp) {printf("[useSkillByAttackMin] return"); return;}
-    addSpeedBoostBySkill();
+    skillSpdBoost();
     //EPの追加
-    gainEP(30.0f);
+    gainEP(mTable.getSkillEP());
     
 
     if(!target.isTargetable())
@@ -586,7 +587,7 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
     }
     else
     {
-        for(int i = 0; i < SkillHitCount; i++)
+        for(int i = 0; i < mTable.getSkillHitCount(); i++)
         {
             // 乱数生成の初期化
             isCrit = isCritical();
@@ -602,7 +603,7 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
 
         }
         //靭性削り
-        reductionToughness(target, 20.0f, ELEMENT_QUANTUM, ctx);
+        reductionToughness(target, mTable.getSkillReduction(), ELEMENT_QUANTUM, ctx);
 
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "skill_total" );
@@ -620,16 +621,13 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     if(!target.isAlive())
     {
-        zouhuku = true;
-
         applyAdditional1();
         zouhukuBuff();//天賦
+        applyGiftDmgUpBuff();
         applyAdditional2();//昇格４
 
         additionalTurn();
 
-        printf("[debug] : useSkillByAttackZero remainingExtraTurn = %d\n", remainingExtraTurn);
-        zouhuku = false;
     }
     //弱点撃破していたらfirstToughnessをリセット
     resetEnemyFirstToughness(ctx);
@@ -643,7 +641,6 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
     std::vector<Character*>& party = ctx.getParty();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
-    float ultTrajectry = 0.0f;
     bool isCrit = false;
     isCritOnAttack = false;
     targetEnemies.push_back(&target);
@@ -654,15 +651,15 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
     //キャラの処理
     onFirstUltimateCharacter(targetEnemies, ctx, select);
     //-----確定で増幅状態になる------
-    zouhuku = true;
-    zouhukuBuff();
+
+    zouhukuBuff();//天賦
+    applyGiftDmgUpBuff();
     applyAdditional2();//昇格４
-    zouhuku = false;
     //-----------------------------
 
     //EPの消費と追加
     consumeEP();
-    gainEP(5.0f);
+    gainEP(mTable.getUltEP());
 
     if(!target.isTargetable())
     {
@@ -681,7 +678,7 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
         dmg_total += dmg;
         
         //靭性削り
-        reductionToughness(target, 30.0f, ELEMENT_QUANTUM, ctx);
+        reductionToughness(target, mTable.getUltReduction(), ELEMENT_QUANTUM, ctx);
 
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "ultimate_total" );
@@ -731,6 +728,11 @@ void Seele::onDead(BattleContext& ctx)
 
 void Seele::onTurnStart(BattleContext& ctx)
 {
+    if(!isBuffIdActive(BUFFID_SEELE_ZOUHUKU) && (isBuffIdActive(BUFFID_SEELE_GIFT_DMG_ALL_UP) || isBuffIdActive(BUFFID_SEELE_ADDITIONAL2)))
+    {
+        removeBuffByBuffId(BUFFID_SEELE_GIFT_DMG_ALL_UP);
+        removeBuffByBuffId(BUFFID_SEELE_ADDITIONAL2);
+    }
 }
 
 void Seele::onMyTurnStart(BattleContext& ctx)
@@ -938,28 +940,4 @@ void Seele::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
 //CharacterクラスのtakeDamageをオーバーライドする
 void Seele::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
 {
-}
-
-void Seele::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
-{
-    //遺物の処理
-    //光円錐の処理
-    //キャラの処理
-    if(dmg < 0) dmg = 0;
-
-    status.CurrentHp -= dmg;
-    applyBuffsByDamageTaken(*this, ctx);
-    Status_ClampHp(&status);
-    if(!isAlive())
-    {
-        onDead(ctx);
-        applyBuffsByDeath(*this, ctx);
-    }
-
-    printf("[%s] %dダメージ -> %d/%d\n",
-    status.name.c_str(), dmg, 
-    status.CurrentHp, status.MaxHp);
-    //キャラの処理
-    //光円錐の処理
-    //遺物の処理
 }

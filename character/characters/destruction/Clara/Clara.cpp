@@ -3,6 +3,7 @@
 #include <random>
 
 #include "Clara.h"
+#include "..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\battle\BattleLog.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\..\..\..\battle\calcs\Calc.h"
@@ -20,7 +21,6 @@ Clara::Clara()
     status.BaseAggro = getBaseAggro(path); //アグロ値の初期化
     mTable.Inititalize(&status);
     mDamageCalc.SetTable(&mTable);
-    loadPrameters();
 
 
     applyGiftDmgMigrationBuff(); //天賦のダメージ軽減を常時適用する
@@ -28,29 +28,7 @@ Clara::Clara()
 
 }
 
-void Clara::loadPrameters()
-{
-    basicAttackEP = mTable.getBasicAttackEP();
-    BasicAttackHitCount = mTable.getBasicAttackHitCount();
-    basicAttackReduction = mTable.getBasicAttackReduction();
-    skillEP = mTable.getSkillEP();
-    skillHitCount = mTable.getSkillHitCount();
-    skillReduction = mTable.getSkillReduction();
-    ultDmgMitigrationBuffDuration = mTable.getUltDmgMitigrationBuffDuration();
-    ultAggroUpBuffValue = mTable.getUltAggroUpBuffValue();
-    ultAggroUpBuffDuration = mTable.getUltAggroUpBuffDuration();
-    ultCounterAttackStackBuffDuration = mTable.getUltCounterAttackStackBuffDuration();
-    ultCounterAttackStackBuffStack = mTable.getUltCounterAttackStackBuffStack();
-    ultEP = mTable.getUltEP();
-    giftDmgMitigrationBuffValue = mTable.getGiftDmgMitigrationBuffValue();
-    followUpEP = mTable.getFollowUpEP();
-    enhancedFollowUpEP = mTable.getEnhancedFollowUpEP();
-    followUpReduction = mTable.getFollowUpReduction();
-    enhancedFollowUpReduction = mTable.getEnhancedFollowUpReduction();
-    additional1BaseRate = mTable.getAdditional1BaseRate();
-    additional2Res = mTable.getAdditional2Res();
-    additional3BuffValue = mTable.getAdditional3BuffValue();
-}
+
 
 
 void Clara::applyUltDmgMigrationBuff() 
@@ -66,7 +44,7 @@ void Clara::applyUltDmgMigrationBuff()
     buff.isSkill = true;
     buff.isDoT = false;
     buff.value = mTable.Clara_UltDmgReduceTrajectoryTable.Get(); 
-    buff.duration = ultDmgMitigrationBuffDuration; 
+    buff.duration = mTable.getUltDmgMitigrationBuffDuration();
     buff.stack = -1;
     buff.durationType = DURATION_TYPE_TURN; 
     printf("[%s] ダメージ移行バフが適用されました。\n", status.name.c_str());
@@ -87,8 +65,8 @@ void Clara::applyUltAggroUpBuff()
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = ultAggroUpBuffValue; 
-    buff.duration = ultAggroUpBuffDuration; 
+    buff.value = mTable.getUltAggroUpBuffValue();
+    buff.duration = mTable.getUltAggroUpBuffDuration();
     buff.stack = -1;
     buff.durationType = DURATION_TYPE_TURN; 
     printf("[%s] アグロ上昇バフが適用されました。\n", status.name.c_str());
@@ -109,7 +87,7 @@ void Clara::applyGiftDmgMigrationBuff()
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = giftDmgMitigrationBuffValue; 
+    buff.value = mTable.getGiftDmgMitigrationBuffValue();
     buff.duration = -1; // 永続
     buff.stack = -1;
     buff.durationType = DURATION_TYPE_FOREVER; // 永続
@@ -132,8 +110,8 @@ void Clara::applyCounterAttackStackBuff()
     buff.isSkill = true;
     buff.isDoT = false;
     buff.value = 0.0f; 
-    buff.duration = ultCounterAttackStackBuffDuration; 
-    buff.stack = ultCounterAttackStackBuffStack; 
+    buff.duration = mTable.getUltCounterAttackStackBuffDuration();
+    buff.stack = mTable.getUltCounterAttackStackBuffStack();
     buff.durationType = DURATION_TYPE_TURN; 
 
     printf("[%s] 反撃スタックバフが適用されました。\n", status.name.c_str());
@@ -177,7 +155,7 @@ void Clara::applyAdditional3Buff()
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = additional3BuffValue; 
+    buff.value = mTable.getAdditional3BuffValue();
     buff.duration = -1; 
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_FOREVER; // 永続
@@ -195,7 +173,6 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx, int select)
     Enemy* e = &target;
     float dmg_total = 0.0f;
     float dmg = 0.0f;
-    float counterTrajectory = 0.0f;
     bool isCrit = false;
     isCritOnAttack = false;
     targetEnemies.push_back(e);
@@ -208,7 +185,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx, int select)
     // キャラの処理
     onFirstFollowUpAttackCharacter(targetEnemies, ctx, select);
     // EPの追加
-    gainEP(followUpEP);
+    gainEP(mTable.getFollowUpEP());
 
     
     // 敵が攻撃可能でないとき
@@ -228,7 +205,7 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx, int select)
         dmg_total += dmg;
 
         //靭性削り
-        reductionToughness(*e, followUpReduction, ELEMENT_PHYSICAL, ctx);
+        reductionToughness(*e, mTable.getFollowUpReduction(), ELEMENT_PHYSICAL, ctx);
 
         // ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg_total), "CtoE", "follow-up_total" );
@@ -260,7 +237,6 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
     Enemy* e = &target;
     float dmg_total = 0.0f;
     float dmg = 0.0f;
-    float counterTrajectory = 0.0f;
     bool isCrit = false;
     isCritOnAttack = false;
     targetEnemies.push_back(e);
@@ -290,7 +266,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
     buff.stack -= 1; // スタックを1減らす
 
     // EPの追加
-    gainEP(enhancedFollowUpEP);
+    gainEP(mTable.getEnhancedFollowUpEP());
 
     printf("[%s] 反撃（スタック）\n", status.name.c_str());
 
@@ -313,7 +289,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
         dmg_total += dmg;
 
         //靭性削り
-        reductionToughness(*e, enhancedFollowUpReduction, ELEMENT_PHYSICAL, ctx);
+        reductionToughness(*e, mTable.getEnhancedFollowUpReduction(), ELEMENT_PHYSICAL, ctx);
         
         // ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg_total), "CtoE", "follow-up_total" );
@@ -351,7 +327,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
                 -1, isCrit, 0.0f, 0.0f, ctx);
                 dmg_total += dmg_personal;
 
-                reductionToughness(*adjacentEnemy, enhancedFollowUpReduction, ELEMENT_PHYSICAL, ctx);
+                reductionToughness(*adjacentEnemy, mTable.getEnhancedFollowUpReduction(), ELEMENT_PHYSICAL, ctx);
                 // ログに記録
                 BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(adjacentEnemy), isCrit, static_cast<int>(dmg_personal), "CtoE", "follow-up_total" );
             }
@@ -402,7 +378,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //キャラの処理
     onFirstBasicCharacter(targetEnemies, ctx, select);
     //EPの追加
-    gainEP(basicAttackEP);
+    gainEP(mTable.getBasicAttackEP());
     //通常攻撃の処理
 
 
@@ -426,7 +402,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         dmg_total += dmg;
 
         //靭性削り
-        reductionToughness(target, basicAttackReduction, ELEMENT_PHYSICAL, ctx);
+        reductionToughness(target, mTable.getBasicAttackReduction(), ELEMENT_PHYSICAL, ctx);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "basic_total" );
 
@@ -458,7 +434,6 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
-    float skillTrajectry = 0.0f;
     bool isCrit = false;
     isCritOnAttack = false;
     for(auto e : enemies)  
@@ -473,7 +448,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
     //キャラの処理
     onFirstSkillCharacter(targetEnemies, ctx, select);
     //EPの追加
-    gainEP(skillEP);
+    gainEP(mTable.getSkillEP());
     //スキルの処理
     
     printf("[%s] スキル\n", status.name.c_str());
@@ -502,7 +477,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
             if(BuffEntry* buff = searchBuff(DEBUFFID_CLARA_COUNTER_MARK, e); buff != nullptr)
             {  
                 //SkillHitCount回攻撃する  
-                for(int i = 0; i < skillHitCount; i++)
+                for(int i = 0; i < mTable.getSkillHitCount(); i++)
                 {
                     isCrit = isCritical();
 
@@ -522,7 +497,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
             }
                 
             //靭性削り
-            reductionToughness(*e, skillReduction, ELEMENT_PHYSICAL, ctx);
+            reductionToughness(*e, mTable.getSkillReduction(), ELEMENT_PHYSICAL, ctx);
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), false, static_cast<int>(dmg_personal), "CtoE", "skill_total" );
             //ダメージを与える
@@ -785,6 +760,7 @@ void Clara::onOutSiderHealEnd(Character& source, std::vector<Character*>& target
 
 void Clara::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
 {
+    applyCounterAttackBuff(target);            // 反撃マークを付与する
     // 反撃スタックがある場合
     if(hasBuffStack(BUFFID_CLARA_COUNTER_STACK))
     {
@@ -804,33 +780,4 @@ void Clara::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
 //CharacterクラスのtakeDamageをオーバーライドする
 void Clara::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
 {
-}
-
-void Clara::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
-{
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
-    //遺物の処理
-    //光円錐の処理
-    //キャラの処理
-
-    if(dmg < 0) dmg = 0;
-
-    //ダメージを受ける
-    status.CurrentHp -= dmg;
-    applyBuffsByDamageTaken(*this, ctx);
-    Status_ClampHp(&status);
-    if(!isAlive())
-    {
-        onDead(ctx);
-        applyBuffsByDeath(*this, ctx);
-    }
-
-    printf("[%s] %dダメージ -> %d/%d\n",
-    status.name.c_str(), dmg, 
-    status.CurrentHp, status.MaxHp);
-    //キャラの処理
-    applyCounterAttackBuff(*ctx.getEnemyById(id, enemy_id));            // 反撃マークを付与する
-    onTakeDamaged(*ctx.getEnemyById(id, enemy_id), ctx, 0);             // 反撃処理を行う
-    //光円錐の処理
-    //遺物の処理
 }

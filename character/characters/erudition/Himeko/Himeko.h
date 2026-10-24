@@ -4,15 +4,15 @@
 #include <vector>
 #include <string>
 #include "..\..\..\Character.h"
-#include "..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\erudition\Himeko\HimekoDamageCalc.h"
 
+class Enemy;
+class BattleContext;
 
 class Himeko : public Character{
 public:
     Himeko();
     ~Himeko() override;
-    void loadPrameters() override;
     HimekoDamageCalc mDamageCalc;
 
     //純粋仮想関数
@@ -89,7 +89,7 @@ public:
     void onTakeDamaged(Enemy& target, BattleContext& ctx, int select) override;
     //敵のtakeDamageの中に記述する処理
     void onEnemyKilled(Enemy& target, BattleContext& ctx, int select) override;
-    void takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element) override;
+    
     
 private:
     //姫子固有のステート
@@ -105,24 +105,4 @@ private:
     bool isHpAbove() const; // 追加能力３
     void triggerFollowUp(Enemy& target, BattleContext& ctx, int select) ;
 
-    float basicAttackEP;
-    int basicAttackHitCount;
-    float basicAttackReduction;
-    float skillEP;
-    int SkillHitCount_Main;
-    int SkillHitCount_Adj;
-    float skillReduction_Main;
-    float skillReduction_Adj;
-    float ultEP;
-    float ultReduction;
-    int followUpMaxStack;
-    float followUpEP;
-    int followHitCount;
-    float followUpReduction;
-    float additional1BaseRate;
-    int additional1DebuffDuration;
-    float additional1DebuffValue;
-    float additional2DmgBoost;
-    float additional3BoostValue;
-    float additional3HpAboveRate;
 };

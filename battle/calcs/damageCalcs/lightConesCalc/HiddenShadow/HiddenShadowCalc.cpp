@@ -1,8 +1,5 @@
 #include "HiddenShadowCalc.h"
 
-#include "..\..\..\..\..\..\enemy\Enemy.h"
-#include "..\..\..\..\..\..\character\Character.h"
-
 HiddenShadowDamageCalc::HiddenShadowDamageCalc()
 {
 }

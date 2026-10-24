@@ -3,6 +3,7 @@
 
 
 #include "SilverWolf_Enhanced.h"
+#include "..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\battle\BattleLog.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\..\..\..\battle\calcs\Calc.h"
@@ -413,7 +414,6 @@ void SilverWolf_Enhanced::useBasicAttack(Enemy& target, BattleContext& ctx, int 
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
-    float basicTrajectry = 0.0f;
     bool isCrit = false;
     isCritOnAttack = false;
     targetEnemies.push_back(&target);
@@ -479,7 +479,6 @@ void SilverWolf_Enhanced::useSkill(Enemy& target, BattleContext& ctx, int select
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
-    float skillTrajectry = 0.0f;
     bool isCrit = false;
     isCritOnAttack = false;
     targetEnemies.push_back(&target);
@@ -551,7 +550,6 @@ void SilverWolf_Enhanced::useUltimate(Enemy& target, BattleContext& ctx, int sel
     std::vector<Character*>& party = ctx.getParty();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
-    float ultTrajectry = 0.0f;
     bool isCrit = false;
     isCritOnAttack = false;
     targetEnemies.push_back(&target);
@@ -836,8 +834,4 @@ void SilverWolf_Enhanced::onEnemyKilled(Enemy& target, BattleContext& ctx, int s
             applyElementDebuff(*selectedEnemy, ctx, getElementFromBuffId(AppliedElement));
         }
     }
-}
-
-void SilverWolf_Enhanced::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
-{
 }

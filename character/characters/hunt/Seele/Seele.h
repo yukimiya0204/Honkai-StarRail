@@ -13,7 +13,6 @@ class Seele : public Character{
 public:
     Seele();
     ~Seele() override;
-    void loadPrameters() override;
     SeeleDamageCalc mDamageCalc;
 
     //純粋仮想関数
@@ -92,36 +91,23 @@ public:
     void useSkillByAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)         ;
     void useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)                    ;
     void useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)                     ;
-    void takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element) override;
 private:
     //ゼーレ固有のステート
     SeeleTables mTable;
-  
     
     bool    canFollowUp;         //追撃可能フラグ
-    bool    additionalTurnFlag;   //追加攻撃中フラグ
-    bool    zouhuku;             //増幅状態フラグ
     bool    previouszouhuku;     //ひとつ前の増幅状態フラグ 増幅フラグをコピーさせ、覚えさせる
 
 private:
     void zouhukuBuff() ; //増幅状態かどうか
+    void applyGiftDmgUpBuff(); //天賦　増幅状態のゼーレの与ダメがUP
 
-    void addSpeedBoostBySkill() ;//25%速度ブーストを発動
+    void skillSpdBoost() ;//25%速度ブーストを発動
     void additionalTurn(); //追加ターン
 
     void applyAdditional1();//昇格２
     void applyAdditional2();//昇格４
     void applyAdditional3(BattleContext& ctx);//昇格６
-   
-
-   
-
-    bool SecretTrajectory;
-
-    int BasicAttackHitCount;
-    int SkillHitCount;
-    int UltHitCount;
-
 
 
     void triggerFollowUp(Enemy& target, std::vector<Enemy*>& enemies, int select);

@@ -8,8 +8,8 @@
 #include "..\common\Math.h"
 #include "..\common\Base.h"
 
-class BattleContext;
 class Enemy;
+class BattleContext;
 
 class Character : public Base{
 public:
@@ -29,8 +29,6 @@ public:
     //コンストラクタ・デストラクタ
     Character();
     virtual ~Character();
-    //テーブルロード
-    virtual void loadPrameters() = 0;
     //ダメージ・回復
     void gainEP(float amount);
     bool canUseUltimate()   const;

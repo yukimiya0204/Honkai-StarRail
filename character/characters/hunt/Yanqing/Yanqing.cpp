@@ -3,6 +3,7 @@
 
 
 #include "Yanqing.h"
+#include "..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\battle\BattleLog.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\..\..\..\battle\calcs\Calc.h"
@@ -19,23 +20,12 @@ Yanqing::Yanqing()
     
     status.name = "Yanqing";
     id   = JsonLoader::nameToId(status.name);
-    printf("[Tingyun コンストラクタ]id : %d\n", id);
+    printf("[Yanqing コンストラクタ]id : %d\n", id);
     element = ELEMENT_ICE;
     path = PATH_THEHUNT;
     status.BaseAggro = getBaseAggro(path); //アグロ値の初期化
     mTable.Inititalize(&status);
     mDamageCalc.SetTable(&mTable);
-
-    
-    //軌跡レベル　上から通常　スキル　ウルト　天賦　秘技
-
-    BasicAttackHitCount = 3;
-    SkillHitCount = 4;
-    FollowUpHitCount = 2; 
-
-    status.AdditionalAbility1_isOn = true;//昇格2 true or false
-    status.AdditionalAbility2_isOn = true;//昇格4 true or false
-    status.AdditionalAbility3_isOn = true;//昇格6 true or false
 
 }
 
@@ -54,6 +44,7 @@ void Yanqing::applyGiftBuffBySkill()
     buff.value = 0;
     buff.duration = 1; 
     buff.ableCount = -1;
+    buff.durationType = DURATION_TYPE_TURN;
 
     removeBuffByBuffId(BUFFID_YANQING_SOULSTEEL_SYNC);
     addBuff(buff);
@@ -72,9 +63,10 @@ void Yanqing::applyUltCritRateBuff()
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = ultCritRate;
-    buff.duration = 1; 
+    buff.value = mTable.getUltCritRateBuffValue();
+    buff.duration = mTable.getUltCritRateBuffDuration(); 
     buff.ableCount = -1;
+    buff.durationType = DURATION_TYPE_TURN;
 
     removeBuffByBuffId(BUFFID_YANQING_ULT_CRIT_RATE_UP);
     addBuff(buff);
@@ -95,8 +87,9 @@ void Yanqing::applyUltCritDmgBuff()
     buff.isSkill = true;
     buff.isDoT = false;
     buff.value = mTable.Yanqing_UltCritDmgTrajctoryTable.Get();
-    buff.duration = 1; 
+    buff.duration = mTable.getUltCritDmgBuffDuration(); 
     buff.ableCount = -1;
+    buff.durationType = DURATION_TYPE_TURN;
 
     removeBuffByBuffId(BUFFID_YANQING_ULT_CRIT_DMG_UP);
     addBuff(buff);
@@ -116,8 +109,9 @@ void Yanqing::applyGiftCritRateBuff()
     buff.isSkill = true;
     buff.isDoT = false;
     buff.value = mTable.Yanqing_GiftCritRateTrajectoryTable.Get();
-    buff.duration = 1; 
+    buff.duration = mTable.getGiftCritRateBuffDuration(); 
     buff.ableCount = -1;
+    buff.durationType = DURATION_TYPE_OWN_TURN;
 
     removeBuffByBuffId(BUFFID_YANQING_GIFT_CRIT_RATE_UP);
     addBuff(buff);
@@ -136,8 +130,9 @@ void Yanqing::applyGiftCritDmgBuff()
     buff.isSkill = true;
     buff.isDoT = false;
     buff.value = mTable.Yanqing_GiftCritDmgTrajectoryTable.Get();
-    buff.duration = 1; 
+    buff.duration = mTable.getGiftCritDmgBuffDuration(); 
     buff.ableCount = -1;
+    buff.durationType = DURATION_TYPE_OWN_TURN;
 
     removeBuffByBuffId(BUFFID_YANQING_GIFT_CRIT_DMG_UP);
     addBuff(buff);
@@ -153,14 +148,13 @@ float Yanqing::applyGift(float currentDmg, Enemy& target, BattleContext& ctx)
         currentDmg = applyGiftFollowUpAttack(currentDmg, target, ctx);
         if(RandomGen::getRandomFloat() < giftBaseRate)
         {
-
+            applyGiftFrozenDebuff(target, ctx);
         }
             return currentDmg;
     }
     else
     {
-        currentDmg = 0.0f;
-        return currentDmg;
+        return 0.0f;
     }
 }
 
@@ -185,6 +179,7 @@ float Yanqing::applyGiftFollowUpAttack(float currentDmg, Enemy& target, BattleCo
     //キャラの処理
     onFirstFollowUpAttackCharacter(targetEnemies, ctx, select);
 
+    gainEP(mTable.getFollowUpEP());
 
     if(!target.isTargetable())
     {
@@ -196,7 +191,7 @@ float Yanqing::applyGiftFollowUpAttack(float currentDmg, Enemy& target, BattleCo
     }
     else
     {
-        for(int i = 0; i < FollowUpHitCount; ++i)
+        for(int i = 0; i < mTable.getFollowUpHitCount(); ++i)
         {    
             // 乱数生成の初期化
             isCrit = isCritical();
@@ -209,7 +204,7 @@ float Yanqing::applyGiftFollowUpAttack(float currentDmg, Enemy& target, BattleCo
         }
 
         //靭性削り
-        reductionToughness(target, 10.0f, ELEMENT_ICE, ctx);
+        reductionToughness(target, mTable.getFollowUpReduction(), ELEMENT_ICE, ctx);
     }
 
     //遺物の処理
@@ -235,8 +230,9 @@ void Yanqing::applyGiftFrozenDebuff(Enemy& target, BattleContext& ctx)
     buff.isSkill = true;
     buff.isDoT = true;
     buff.value = mTable.Yanqing_GiftAdditionalTrajectoryTable.Get();
-    buff.duration = 1; 
+    buff.duration = mTable.getGiftFrozenDebuffDuration(); 
     buff.ableCount = -1;
+    buff.durationType = DURATION_TYPE_SUSTAIN;
 
     target.removeBuffByBuffId(DEBUFFID_YANQING_GIFT_FROZEN);
     target.addBuff(buff);
@@ -249,7 +245,7 @@ void Yanqing::resetBuffOnHit()
     removeBuffByBuffId(BUFFID_YANQING_GIFT_CRIT_DMG_UP);
 }
 
-//いったん　デバック待ち
+//追加能力１　いったん　デバック待ち
 void Yanqing::applyAdditional1(Enemy& target, BattleContext& ctx)
 {
     for(int i = 0; i < target.weakCount; ++i)
@@ -268,7 +264,7 @@ void Yanqing::applyAdditional1(Enemy& target, BattleContext& ctx)
     if(!target.isTargetable())
     {
         //ログに記録
-        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "follow-up_total" );
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "additional_total" );
         //ダメージを与える
         target.takeDamage(static_cast<int>(dmg), this, "additional_total", ctx);
     }
@@ -297,11 +293,12 @@ void Yanqing::applyAdditional2()
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = true;
-    buff.value = mTable.Yanqing_GiftAdditionalTrajectoryTable.Get();
-    buff.duration = 1; 
+    buff.value = mTable.getAdditional2Value();
+    buff.duration = -1; 
     buff.ableCount = -1;
+    buff.durationType = DURATION_TYPE_FOREVER;
 
-    //バフを適用
+    removeBuffByBuffId(BUFFID_YANQING_ADDITIONAL2);
     addBuff(buff);
 }
 
@@ -319,10 +316,12 @@ void Yanqing::applyAdditional3()
     buff.isSkill = true;
     buff.isDoT = false;
     buff.value = mTable.Yanqing_GiftAdditionalTrajectoryTable.Get();
-    buff.duration = 1; 
+    buff.duration = mTable.getAdditional3Duration(); 
     buff.ableCount = -1;
+    buff.durationType = DURATION_TYPE_TURN;
 
     //バフを適用
+    removeBuffByBuffId(DEBUFFID_YANQING_ADDITIONAL3);
     addBuff(buff);
 }
 
@@ -339,7 +338,6 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
-    float basicTrajectry = 0.0f;
     bool isCrit = false;
     isCritOnAttack = false;
     targetEnemies.push_back(&target);
@@ -363,7 +361,7 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     }
     else
     {
-        for(int i = 0; i < BasicAttackHitCount; i++)
+        for(int i = 0; i < mTable.getBasicAttackHitCount(); i++)
         {
             // 乱数生成の初期化
             isCrit = isCritical();
@@ -375,7 +373,7 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         }
         //靭性削り 
-        reductionToughness(target, 10.0f, ELEMENT_ICE, ctx);
+        reductionToughness(target, mTable.getBasicAttackReduction(), ELEMENT_ICE, ctx);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
 
@@ -421,7 +419,7 @@ void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
     //キャラの処理
     onFirstSkillCharacter(targetEnemies, ctx, select);
     //EPの追加　変更
-    gainEP(30.0f);
+    gainEP(mTable.getSkillEP());
 
     if(!target.isTargetable())
     {
@@ -432,7 +430,7 @@ void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
     }
     else
     {
-        for(int i = 0; i < BasicAttackHitCount; i++) 
+        for(int i = 0; i < mTable.getSkillHitCount(); i++) 
         {
             // 乱数生成の初期化
             isCrit = isCritical();
@@ -444,7 +442,7 @@ void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
             lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         }
         //靭性削り
-        reductionToughness(target, 20.0f, ELEMENT_ICE, ctx); 
+        reductionToughness(target, mTable.getSkillReduction(), ELEMENT_ICE, ctx); 
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
 
@@ -499,7 +497,7 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
     applyUltCritDmgBuff(); //isBuffIdActiveの中身を記述
     //EPの消費と追加
     consumeEP();
-    gainEP(5.0f);
+    gainEP(mTable.getUltEP());
 
 
     if(!target.isTargetable())
@@ -518,7 +516,7 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
         dmg_total += dmg;
         
         //靭性削り
-        reductionToughness(target, 30.0f, ELEMENT_ICE, ctx);
+        reductionToughness(target, mTable.getUltReduction(), ELEMENT_ICE, ctx);
 
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "ultimate_total" );
@@ -722,6 +720,7 @@ void Yanqing::onCriticalHit(Enemy& target, BattleContext& ctx)
 
 void Yanqing::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
 {
+    applyAdditional3();
 }
 
 void Yanqing::onHealStart(std::vector<Character*>& targets, BattleContext& ctx, int select)

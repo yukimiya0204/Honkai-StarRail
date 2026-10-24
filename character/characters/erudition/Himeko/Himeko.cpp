@@ -3,6 +3,7 @@
 #include <random>
 
 #include "Himeko.h"
+#include "..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\battle\BattleLog.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\..\..\..\battle\calcs\Calc.h"
@@ -21,36 +22,13 @@ Himeko::Himeko()
     status.BaseAggro = getBaseAggro(path); //アグロ値の初期化
     mTable.Inititalize(&status);
     mDamageCalc.SetTable(&mTable);
-    loadPrameters();
 
     //固有ステート初期化
     trailblazingCharges = 0;
     canFollowUp         = false;
 }
 
-void Himeko::loadPrameters()
-{
-    basicAttackEP = mTable.getBasicAttackEP();
-    basicAttackHitCount = mTable.getBasicAttackHitCount();
-    basicAttackReduction = mTable.getBasicAttackReduction();
-    skillEP = mTable.getSkillEP();
-    SkillHitCount_Main = mTable.getSkillHitCount_Main();
-    SkillHitCount_Adj = mTable.getSkillHitCount_Adj();
-    skillReduction_Main = mTable.getSkillReduction_Main();
-    skillReduction_Adj = mTable.getSkillReduction_Adj();
-    ultEP = mTable.getUltEP();
-    ultReduction = mTable.getUltReduction();
-    followUpMaxStack = mTable.getFollowUpMaxStack();
-    followUpEP = mTable.getFollowUpEP();
-    followHitCount = mTable.getFollowHitCount();
-    followUpReduction = mTable.getFollowUpReduction();
-    additional1BaseRate = mTable.getAdditional1BaseRate();
-    additional1DebuffDuration = mTable.getAdditional1DebuffDuration();
-    additional1DebuffValue = mTable.getAdditional1DebuffValue();
-    additional3BoostValue = mTable.getAdditional3BoostValue();
-    additional2DmgBoost = mTable.getAdditional2DmgBoost();
-    additional3HpAboveRate = mTable.getAdditional3HpAboveRate();
-}
+
 
 
 //追加能力２    
@@ -90,8 +68,8 @@ void Himeko::HimekoAdditional1(Enemy& target)
             buff.isChar     = true;
             buff.isSkill   = true;
             buff.isDoT = true;
-            buff.value    = additional1DebuffValue;
-            buff.duration = additional1DebuffDuration;
+            buff.value    = mTable.getAdditional1DebuffValue();
+            buff.duration = mTable.getAdditional1DebuffDuration();
             buff.stack   = 0;
             buff.durationType = DURATION_TYPE_TURN;
         
@@ -126,7 +104,7 @@ void Himeko::applyAdditional3Boost()
         buff.isChar      = true;
         buff.isSkill    = true;
         buff.isDoT = false;
-        buff.value      = additional3BoostValue;
+        buff.value      = mTable.getAdditional3BoostValue();
         buff.duration   = -1;
         buff.stack      = 0;
         buff.durationType = DURATION_TYPE_FOREVER;
@@ -142,7 +120,7 @@ bool Himeko::isHpAbove() const
 {
     if(status.MaxHp <= 0) return false;
     float hpRate = (float)status.CurrentHp / (float)status.MaxHp;
-    return hpRate >= additional3HpAboveRate;
+    return hpRate >= mTable.getAdditional3HpAboveRate();
 }
 
 void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
@@ -151,7 +129,6 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
     float dmg_total = 0.0f;
     float dmg_personal = 0.0f;
     float dmg = 0.0f;
-    float TriggerFollowTrajectry = 0.0f;
     bool isCrit = false;
     isCritOnAttack = false;
     targetEnemies.insert(targetEnemies.begin(), &target);
@@ -164,7 +141,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
     onFirstFollowUpAttackCharacter(targetEnemies, ctx, select);
     applyAdditional3Boost();
     //EPの追加
-    gainEP(followUpEP);
+    gainEP(mTable.getFollowUpEP());
 
     printf("[%s] 追撃発動！\n", status.name.c_str());
     for(auto& enemy : targetEnemies)
@@ -180,7 +157,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
         }
         else
         {
-            for(int i = 0; i < followHitCount; i++)
+            for(int i = 0; i < mTable.getFollowHitCount(); i++)
             {
                 // 乱数生成の初期化
                 isCrit = isCritical();
@@ -194,7 +171,7 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
             }
 
             //靭性削り
-            reductionToughness(target, followUpReduction, ELEMENT_FIRE, ctx);
+            reductionToughness(target, mTable.getFollowUpReduction(), ELEMENT_FIRE, ctx);
 
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "follow-up_total" );
@@ -237,7 +214,6 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
-    float basicTrajectry = 0.0f;
     bool isCrit = false;
     isCritOnAttack = false;
     targetEnemies.push_back(&target);
@@ -251,7 +227,7 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     // ===== 昇格6：HP80%以上なら会心率+15% =====
     applyAdditional3Boost();
     //EPの追加
-    gainEP(basicAttackEP);
+    gainEP(mTable.getBasicAttackEP());
 
     //敵が攻撃可能でないとき
     if(!target.isTargetable())
@@ -263,7 +239,7 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     }
     else
     {
-        for(int i = 0; i < basicAttackHitCount; i++)
+        for(int i = 0; i < mTable.getBasicAttackHitCount(); i++)
         {
             // 乱数生成の初期化
             isCrit = isCritical();
@@ -276,7 +252,7 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         }
         //靭性削り
-        reductionToughness(target, basicAttackReduction, ELEMENT_FIRE, ctx);
+        reductionToughness(target, mTable.getBasicAttackReduction(), ELEMENT_FIRE, ctx);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
         //ダメージを与える
@@ -325,7 +301,6 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     BattleSimulator& sim = ctx.getBattleSimulator();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
-    float skillTrajectory = 0.0f;
     bool isCrit = false;
     isCritOnAttack = false;
     targetEnemies.push_back(&target);
@@ -343,7 +318,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     applyAdditional3Boost();
 
     //EPの追加
-    gainEP(skillEP);
+    gainEP(mTable.getSkillEP());
 
     if(!target.isTargetable())
     {
@@ -353,7 +328,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     else
     {
 
-        for(int i = 0; i < SkillHitCount_Main; i++)
+        for(int i = 0; i < mTable.getSkillHitCount_Main(); i++)
         { 
             // 乱数生成の初期化
             isCrit = isCritical();
@@ -368,7 +343,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
         }
 
         //靭性削り
-        reductionToughness(target, skillReduction_Main, ELEMENT_FIRE, ctx);
+        reductionToughness(target, mTable.getSkillReduction_Main(), ELEMENT_FIRE, ctx);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "skill_total" );
         //ダメージを与える
@@ -415,7 +390,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
         }
         else
         {
-            for(int i = 0; i < SkillHitCount_Adj; i++)
+            for(int i = 0; i < mTable.getSkillHitCount_Adj(); i++)
             {
                 // 乱数生成の初期化
                 isCrit = isCritical();
@@ -432,7 +407,7 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
             }
 
             //靭性削り
-            reductionToughness(*t, skillReduction_Adj, ELEMENT_FIRE, ctx);
+            reductionToughness(*t, mTable.getSkillReduction_Adj(), ELEMENT_FIRE, ctx);
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(t), false, static_cast<int>(dmg_personal), "CtoE", "skill_total" );
             //ダメージを与える
@@ -496,7 +471,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
 
     //EPの追加と消費
     consumeEP();
-    gainEP(ultEP);
+    gainEP(mTable.getUltEP());
    
     for(auto& e : enemies)
     {
@@ -521,7 +496,7 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
             dmg_personal += dmg;
 
             //靭性削り
-            reductionToughness(*e, ultReduction, ELEMENT_FIRE, ctx);
+            reductionToughness(*e, mTable.getUltReduction(), ELEMENT_FIRE, ctx);
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg_personal), "CtoE", "ultimate_total" );
             lightcone->onCriticalHitlightcone(ctx, e, isCrit, id);
@@ -604,7 +579,7 @@ void Himeko::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
 {
     if(hasBurnOrHimekoDebuff(target))
     {
-        status.Skill_DMG_Boost += additional2DmgBoost; 
+        status.Skill_DMG_Boost += mTable.getAdditional2DmgBoost();
     }
 }
 
@@ -616,7 +591,7 @@ void Himeko::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
 {
     if(hasBurnOrHimekoDebuff(target))
     {
-        status.Skill_DMG_Boost -= additional2DmgBoost; 
+        status.Skill_DMG_Boost -= mTable.getAdditional2DmgBoost();
     }
 }
 
@@ -772,24 +747,4 @@ void Himeko::onTakeDamaged(Enemy& target, BattleContext& ctx, int select) {
 
 void Himeko::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
 {
-}
-
-void Himeko::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
-{
-    if(dmg < 0) dmg = 0;
-
-    status.CurrentHp -= dmg;
-    applyBuffsByDamageTaken(*this, ctx);
-    applyAdditional3Boost();//姫子の追加3
-    Status_ClampHp(&status);
-
-    if(!isAlive())
-    {
-        onDead(ctx);
-        applyBuffsByDeath(*this, ctx);
-    }
-
-    printf("[%s] %dダメージ -> %d/%d\n",
-    status.name.c_str(), dmg, 
-    status.CurrentHp, status.MaxHp);
 }

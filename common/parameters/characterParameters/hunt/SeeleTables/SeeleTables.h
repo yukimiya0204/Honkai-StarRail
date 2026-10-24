@@ -19,8 +19,8 @@ public:
 	inline float getBasicAttackReduction() { return basicAttackReduction; }
 
 	// Skill parameters
-	inline float getSpeedBoostBySkillBuffValue() { return speedBoostBySkillBuffValue; }
-	inline int getSpeedBoostBySkillBuffDuration() { return speedBoostBySkillBuffDuration; }
+	inline float getSkillSpdBoostValue() { return spdBoostBuffValue; }
+	inline int getSkillSpdBoostDuration() { return spdBoostBuffDuration; }
 	inline float getSkillEP() { return skillEP; }
 	inline int getSkillHitCount() { return SkillHitCount; }
 	inline float getSkillReduction() { return skillReduction; }
@@ -60,8 +60,8 @@ private:
 
 //Skill parameters
 	// buff parameters
-	const float speedBoostBySkillBuffValue = 0.25f;
-	const int speedBoostBySkillBuffDuration = 3;
+	const float spdBoostBuffValue = 0.25f;
+	const int spdBoostBuffDuration = 3;
 	//character charge stack
 
 	// gained EP parameters
@@ -143,8 +143,8 @@ Tables:
 
 スキルパラメータ:
 	-----バフパラメータ-----
-	float speedBoostBySkillBuffValue            スキル バフ 速度上昇率
-	int speedBoostBySkillBuffDuration           スキル バフ 速度上昇継続ターン
+	float spdBoostBuffValue                    スキル バフ 速度上昇率
+	int spdBoostBuffDuration                   スキル バフ 速度上昇継続ターン
 
 	-----チャージスタック-----
     
