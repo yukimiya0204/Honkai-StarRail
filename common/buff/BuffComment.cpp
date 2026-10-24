@@ -42,13 +42,13 @@ std::string commentedBuff(BuffEntry& buff, BattleContext& ctx){
         oss << "夜行: 与ダメージ + " << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
         break;
     case BUFFID_SEELE_ADDITIONAL2:
-        oss << "増幅(追加能力2): 量子属性耐性貫通 + " << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
+        oss << "増幅(追加能力2): 量子属性耐性貫通 + " << buff.value * 100 << "%。";
         break;
     case BUFFID_SEELE_SKILL_SPD_BOOST:
         oss << "加速: 速度 + " << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
         break;
     case BUFFID_SEELE_GIFT_DMG_ALL_UP:
-        oss << "増幅(天賦): 与ダメージ + " << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
+        oss << "増幅(天賦): 与ダメージ + " << buff.value * 100 << "%。";
         break;
     case BUFFID_SEELE_ZOUHUKU:
         oss << "増幅状態" << "残り" << buff.duration << "ターン";
