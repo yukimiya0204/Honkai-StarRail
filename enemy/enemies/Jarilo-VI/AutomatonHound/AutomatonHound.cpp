@@ -22,8 +22,7 @@ AutomatonHound::~AutomatonHound()
 }
 
 void AutomatonHound::act(BattleContext& ctx){
-    srand((unsigned int) time(NULL));
-    int selection = rand() % AUTOMATONHOUND_MAX;
+    int selection = RandomGen::getRandomInt(VERTICALSTRIKE, SELEFHEALINGMODULE);
     printf("[AutomatonHound act] select = %d\n", selection);
     
     if(selection == VERTICALSTRIKE){
@@ -59,7 +58,7 @@ void AutomatonHound::SelfHealingModule(BattleContext& ctx){
     int heal = this->status.MaxHp * mTable.getHealRate();
     printf("[SelfHealingModule] 味方(敵)の全体ヒール\n");
     for(auto & enemy: enemies){
-       BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(enemy), static_cast<int>(heal), false, "EtoE", "heal");
+       BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(heal), "EtoE", "heal");
        enemy->status.CurrentHp += heal;
        Status_ClampHp(&(enemy->status));
     }

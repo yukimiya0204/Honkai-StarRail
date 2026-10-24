@@ -6,8 +6,7 @@
 
 enum{
     VERTICALSTRIKE,
-    SELEFHEALINGMODULE,
-    AUTOMATONHOUND_MAX
+    SELEFHEALINGMODULE
 };
 
 class AutomatonHound : public Enemy {

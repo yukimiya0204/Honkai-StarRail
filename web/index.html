@@ -2281,12 +2281,12 @@ async function displayBattleLog(){
             // ===== 隣接（スプラッシュ/拡散）攻撃 =====
             case "splash":
                 text = `💥 ${ev.attacker} (拡散) → ${ev.target}  ${ev.damage}${ev.isCrit ? " 【会心！】" : ""}`;
-                type = ev.isCrit ? "crit" : "damage";
+                type = "enemy";
                 break;
             // ===== 回復  =====
             case "heal":
-                text = `💥 ${ev.attacker} (回復) → ${ev.target}  ${ev.damage}${ev.isCrit ? " 【会心！】" : ""}`;
-                type = "info";
+                text = ` ${ev.attacker} (回復) → ${ev.target}  ${ev.damage}${ev.isCrit ? " 【会心！】" : ""}`;
+                type = "enemy";
                 break;
             default:
                 text = `${ev.attacker} → ${ev.target}  ${ev.damage}`;
