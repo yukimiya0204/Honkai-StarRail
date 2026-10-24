@@ -1093,6 +1093,10 @@ function getAdditionalAbilityValues(slotIndex, characterName) {
     return slotValues[characterName];
 }
 
+function getCharacterCardName(name) {
+    return name === "SilverWolf_Enhanced" ? "SilverWolf<br>_Enhanced" : name;
+}
+
 function getlightconeLabel(lc) {
     return lc.name ? lc.name : lc.classkey ? lc.classkey : "不明";
 }
@@ -1180,7 +1184,7 @@ function renderPartySlots() {
         const lightconeName = lightconeSlots[index] ? lightconeS.find(lc => lc.classkey === lightconeSlots[index] || lc.name === lightconeSlots[index]) : null;
         const lightconeText = lightconeName ? getlightconeLabel(lightconeName) : "光円錐未選択";
 
-        card.innerHTML = `<div class="card-content"><b>${charName || "空き"}</b><div style="font-size: 0.85em; color: #ccc; margin-top: 6px;">${lightconeText}</div></div>`;
+        card.innerHTML = `<div class="card-content"><b>${getCharacterCardName(charName) || "空き"}</b><div style="font-size: 0.85em; color: #ccc; margin-top: 6px;">${lightconeText}</div></div>`;
 
         if (index === activeSlotIndex) {
             card.classList.add("selected");
@@ -1418,7 +1422,7 @@ function renderAvailableChars() {
         if (partySlots[activeSlotIndex] === name) {
             card.classList.add("selected");
         }
-        card.innerHTML = `<div class="card-content"><b>${name}</b></div>`;
+        card.innerHTML = `<div class="card-content"><b>${getCharacterCardName(name)}</b></div>`;
         card.onclick = () => {
             partySlots[activeSlotIndex] = name;
             renderPartySlots();
@@ -1591,7 +1595,7 @@ function buildCharList(){
     CHARS.forEach(name => {
         const card = document.createElement("div");
         card.className = "card" + (name === selectedChar ? " selected" : "");
-        card.innerHTML = `<b>${name}</b>`;
+        card.innerHTML = `<b>${getCharacterCardName(name)}</b>`;
         card.onclick = () => {
             selectedChar = name;
             buildCharList();
@@ -1730,7 +1734,7 @@ function renderStatusPreview(state){
     let html = "<h3>パーティ</h3><div class='card-row'>";
     state.party.forEach(c => {
         html += `<div class="card">
-            <b>${c.name}</b>
+            <b>${getCharacterCardName(c.name)}</b>
             
             <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">基礎ステータス</div>
             <div>HP: ${c.hp} + ${c.addedHpNotGame}</div>
@@ -1824,7 +1828,7 @@ function renderStatusPreview(state){
 // パーティメンバー1人分のステータスHTMLを生成する（戦闘中ステータス画面／個別ステータスパネル共通）
 function characterStatusHtml(c){
     return `<div class="card">
-            <b>${c.name}</b>
+            <b>${getCharacterCardName(c.name)}</b>
             
             <div style="color: #aaa; font-size: 0.9em; margin-top: 5px;">基礎ステータス</div>
             <div>HP: ${c.maxHp} (${c.hp} + ${c.addedHp})</div>
@@ -2143,7 +2147,7 @@ function updateBattleUI(){
 
         card.innerHTML = `
             <div class="card-content">
-                <b>${c.name}</b>
+                <b>${getCharacterCardName(c.name)}</b>
                 <div class="hp-text"></div>
                 <div class="bar-wrap"><div class="bar hp-bar"></div></div>
                 <div class="shield-text"></div>
