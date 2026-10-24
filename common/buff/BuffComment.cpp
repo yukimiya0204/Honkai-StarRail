@@ -50,6 +50,9 @@ std::string commentedBuff(BuffEntry& buff, BattleContext& ctx){
     case BUFFID_SEELE_GIFT_DMG_ALL_UP:
         oss << "増幅(天賦): 与ダメージ + " << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
         break;
+    case BUFFID_SEELE_ZOUHUKU:
+        oss << "増幅状態";
+        break;
     //ブローニャ
     case BUFFID_BRONYA_ADDITIONAL1:
         oss << "追加能力1: 与ダメージup +" << buff.value * 100 << "%。";

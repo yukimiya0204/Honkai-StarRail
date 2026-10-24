@@ -2226,28 +2226,43 @@ async function displayBattleLog(){
 
         switch(ev.type){
             case "basic":
-            case "basic_total":
                 text = `⚔ ${ev.attacker} → ${ev.target}  ${ev.damage}${ev.isCrit ? " 【会心！】" : ""}`;
                 type = "basic";
                 break;
+            case "basic_total":
+                text = `【合計】 ${ev.attacker} → ${ev.target}  ${ev.damage}`;
+                type = "basic";
+                break;
             case "skill":
-            case "skill_total":
                 text = `✦ ${ev.attacker} → ${ev.target}  ${ev.damage}${ev.isCrit ? " 【会心！】" : ""}`;
                 type = "skill";
                 break;
+            case "skill_total":
+                text = `【合計】${ev.attacker} → ${ev.target}  ${ev.damage}`;
+                type = "skill";
+                break;
             case "ultimate":
-            case "ultimate_total":
                 text = `◈ ${ev.attacker} → ${ev.target}  ${ev.damage}${ev.isCrit ? " 【会心！】" : ""}`;
                 type = "ultimate";
                 break;
+            case "ultimate_total":
+                text = `【合計】${ev.attacker} → ${ev.target}  ${ev.damage}`;
+                type = "ultimate";
+                break;
             case "follow-up":
-            case "follow-up_total":
                 text = `↪ ${ev.attacker} → ${ev.target}  ${ev.damage}${ev.isCrit ? " 【会心！】" : ""}`;
                 type = "follow-up";
                 break;
+            case "follow-up_total":
+                text = `【合計】 ${ev.attacker} → ${ev.target}  ${ev.damage}`;
+                type = "follow-up";
+                break;
             case "additional":
-            case "additional_total":
                 text = `＋ ${ev.attacker} → ${ev.target}  ${ev.damage}${ev.isCrit ? " 【会心！】" : ""}`;
+                type = "additional";
+                break;
+            case "additional_total":
+                text = `【合計】＋ ${ev.attacker} → ${ev.target}  ${ev.damage}`;
                 type = "additional";
                 break;
             case "dot":
@@ -2255,8 +2270,11 @@ async function displayBattleLog(){
                 type = "dot";
                 break;
             case "enemy":
+                text = `💢 ${ev.attacker} → ${ev.target}  ${ev.damage}`;
+                type = "enemy";
+                break;
             case "enemy_total":
-                text = `💢 ${ev.attacker} → ${ev.target}  ${ev.damage}${ev.isCrit ? " 【会心！】" : ""}`;
+                text = `【合計】💢 ${ev.attacker} → ${ev.target}  ${ev.damage}`;
                 type = "enemy";
                 break;
 
