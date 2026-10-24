@@ -30,8 +30,8 @@ void SilvermaneGunner::act(BattleContext& ctx) {
         name.c_str(), target->status.name.c_str());
 
     float dmg = mDamageCalc.EnemyDamage(target, this, ActType_1, -1, false, 0.0f, 0.0f, ctx);
-    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(&target), false, static_cast<int>(dmg), "EtoC", "enemy");
-    target->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
+    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(target), false, static_cast<int>(dmg), "EtoC", "enemy");
+    target->takeDamage(static_cast<int>(dmg), id, enemy_id, ctx, ELEMENT_PHYSICAL);
     Piercing_Grenade(*target, ctx);
 }
 

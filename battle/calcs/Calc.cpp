@@ -270,19 +270,3 @@ float Calc::ToughnessMultiplier_calc(const float maxToughness){
     return toughnessMultiplier;
 }
 
-
-
-
-
-
-
-
-
-/*
-デバックをしてほしい。デバックの仕方は、敵を1体、パーティ１体をすべての組み合わせで行う。
-任意の敵１体、パーティ1体を選んだら、通常攻撃、スキル、必殺技を発動する。発動したときのlogの値によって異常か正常化を判定する。
-
-攻撃を行う行動の場合は、敵がisTargetableでないときにlogに0やマイナス値が現れたときに異常と判定する。攻撃を行わない場合は判定しなくてよい。
-
-また、
-*/

@@ -838,7 +838,3 @@ void SilverWolf_Enhanced::onEnemyKilled(Enemy& target, BattleContext& ctx, int s
         }
     }
 }
-
-void SilverWolf_Enhanced::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
-{
-}

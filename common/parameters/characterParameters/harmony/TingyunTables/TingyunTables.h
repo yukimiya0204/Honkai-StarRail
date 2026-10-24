@@ -32,7 +32,7 @@ private:
 
 //Skill parameters
 	// buff parameters
-
+	const int skillAttackBuffDuration = 3;
 	//character charge stack
 
 	// gained EP parameters
@@ -46,7 +46,7 @@ private:
 
 //Ult parameters
 	// buff parameters
-
+	const int ultDmgBoostBuffDuration = 2;
 	// character charge stack
 
 	// gained EP parameters
@@ -74,9 +74,10 @@ private:
 
 // additional ability parameters
 	// additional1
-
+	const int additional1BuffDuration = 1;
+	const float additional1BuffValue = 20.0f;
 	// additional2
-
+	const float additional2BuffValue = 0.40f;
 	// additional3
 	const float additional3EP = 5.0f;
 

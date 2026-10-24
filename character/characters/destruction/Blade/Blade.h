@@ -4,9 +4,10 @@
 #include <vector>
 #include <string>
 #include "..\..\..\Character.h"
-#include "..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\destruction\Blade\BladeDamageCalc.h"
 
+class Enemy;
+class BattleContext;
 
 class Blade : public Character{
 public:
@@ -88,9 +89,6 @@ public:
     void onTakeDamaged(Enemy& target, BattleContext& ctx, int select) override;
     //敵のtakeDamageの中に記述する処理
     void onEnemyKilled(Enemy& target, BattleContext& ctx, int select) override;
-
-    //characters.cppで記述
-    void takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element) override;
 
     void onHellscapeBasicAttack(Enemy& target, BattleContext& ctx, int select)                          ;
     bool getIsHellscape() const { return isHellscape; }

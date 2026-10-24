@@ -786,6 +786,7 @@ void Clara::onOutSiderHealEnd(Character& source, std::vector<Character*>& target
 
 void Clara::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
 {
+    applyCounterAttackBuff(target);            // 反撃マークを付与する
     // 反撃スタックがある場合
     if(hasBuffStack(BUFFID_CLARA_COUNTER_STACK))
     {
@@ -805,33 +806,4 @@ void Clara::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
 //CharacterクラスのtakeDamageをオーバーライドする
 void Clara::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
 {
-}
-
-void Clara::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
-{
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
-    //遺物の処理
-    //光円錐の処理
-    //キャラの処理
-
-    if(dmg < 0) dmg = 0;
-
-    //ダメージを受ける
-    status.CurrentHp -= dmg;
-    applyBuffsByDamageTaken(*this, ctx);
-    Status_ClampHp(&status);
-    if(!isAlive())
-    {
-        onDead(ctx);
-        applyBuffsByDeath(*this, ctx);
-    }
-
-    printf("[%s] %dダメージ -> %d/%d\n",
-    status.name.c_str(), dmg, 
-    status.CurrentHp, status.MaxHp);
-    //キャラの処理
-    applyCounterAttackBuff(*ctx.getEnemyById(id, enemy_id));            // 反撃マークを付与する
-    onTakeDamaged(*ctx.getEnemyById(id, enemy_id), ctx, 0);             // 反撃処理を行う
-    //光円錐の処理
-    //遺物の処理
 }

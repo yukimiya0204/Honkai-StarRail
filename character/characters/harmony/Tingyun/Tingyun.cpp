@@ -26,15 +26,6 @@ Tingyun::Tingyun()
     mTable.Inititalize(&status);
     mDamageCalc.SetTable(&mTable);
 
-    
-    //軌跡レベル　上から通常　スキル　ウルト　天賦　秘技
-
-    BasicAttackHitCount = 2;
-
-    status.AdditionalAbility1_isOn = true;//昇格2 true or false
-    status.AdditionalAbility2_isOn = true;//昇格4 true or false
-    status.AdditionalAbility3_isOn = true;//昇格6 true or false
-
     wasBasicAttack = false;
     isSkillActive = false;
 }
@@ -564,30 +555,6 @@ void Tingyun::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Tingyun::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
-{
-    //遺物の処理
-    //光円錐の処理
-    //キャラの処理
-    if(dmg < 0) dmg = 0;
-
-    status.CurrentHp -= dmg;
-    applyBuffsByDamageTaken(*this, ctx);
-    Status_ClampHp(&status);
-    if(!isAlive())
-    {   
-        onDead(ctx);
-        applyBuffsByDeath(*this, ctx);
-    }
-
-    printf("[%s] %dダメージ -> %d/%d\n",
-    status.name.c_str(), dmg, 
-    status.CurrentHp, status.MaxHp);
-    //キャラの処理
-    //光円錐の処理
-    //遺物の処理
-}
-
 float Tingyun::onSkillAdditional(Enemy& target, BattleContext& ctx, float currentDmg)
 {
     float dmg_total = 0.0f;
@@ -624,7 +591,6 @@ float Tingyun::onSkillAdditional(Enemy& target, BattleContext& ctx, float curren
         return dmg_total + currentDmg;
     }
 }
-
 
 
 

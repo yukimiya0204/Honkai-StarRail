@@ -48,6 +48,7 @@
 
 
 #include "Blade.h"
+#include "..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\battle\BattleLog.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\..\..\..\battle\calcs\Calc.h"
@@ -806,7 +807,7 @@ void Blade::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
     giftStack++;
     canStack = true;
 
-    if(giftStack > giftMaxStack) 
+    if(giftStack >= giftMaxStack) 
     {
         useFollowUpAttack(ctx);
     }
@@ -814,33 +815,6 @@ void Blade::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
 
 void Blade::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
 {
-}
-
-void Blade::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
-{
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
-    //遺物の処理
-    //光円錐の処理
-    //キャラの処理
-
-    if(dmg < 0) dmg = 0;
-
-    //ダメージを受ける
-    status.CurrentHp -= dmg;
-    Status_ClampHp(&status);
-    if(!isAlive())
-    {
-        onDead(ctx);
-        applyBuffsByDeath(*this, ctx);
-    }
-
-    printf("[%s] %dダメージ -> %d/%d\n",
-    status.name.c_str(), dmg, 
-    status.CurrentHp, status.MaxHp);
-    //キャラの処理
-    onTakeDamaged(*ctx.getEnemyById(id, enemy_id), ctx, 0);             // 反撃処理を行う
-    //光円錐の処理
-    //遺物の処理
 }
 
 void Blade::onHellscapeBasicAttack(Enemy& target, BattleContext& ctx, int select)

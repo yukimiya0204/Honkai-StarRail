@@ -2,6 +2,7 @@
 #include <ctime>
 
 #include "Bailu.h"
+#include "..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\battle\BattleLog.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\..\..\..\battle\calcs\Calc.h"
@@ -504,24 +505,6 @@ void Bailu::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Bailu::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
-{
-    if(dmg < 0) dmg = 0;
-
-    status.CurrentHp -= dmg;
-    applyBuffsByDamageTaken(*this, ctx);
-    Status_ClampHp(&status);
-
-    if(!isAlive())
-    {
-        onDead(ctx);
-        applyBuffsByDeath(*this, ctx);
-    }
-
-    printf("[%s] %dダメージ -> %d/%d\n",
-    status.name.c_str(), dmg,
-    status.CurrentHp, status.MaxHp);
-}
 
 void Bailu::onUltHeal(Character& target, BuffEntry& buff, BattleContext& ctx)
 {

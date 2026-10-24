@@ -53,6 +53,7 @@ float BailuDamageCalc::Basic_DamageCalc(
     Character* c, Enemy* e,
     int HitCount, bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
+    if(c->status.AdditionalAbility1_isOn) isCrit = true;
     float dmg = Damage_calc
     (
         BaseDmg_calc(c->status.RealAtk, mTable->Bailu_BasicTrajectoryTable.Get(), 0.0f),

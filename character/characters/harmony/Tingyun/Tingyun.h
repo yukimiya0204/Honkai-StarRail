@@ -6,6 +6,8 @@
 #include "..\..\..\Character.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\harmony\Tingyun\TingyunDamageCalc.h"
 
+class Enemy;
+class BattleContext;
 
 class Tingyun : public Character{
 public:
@@ -86,7 +88,6 @@ public:
     void onTakeDamaged(Enemy& target, BattleContext& ctx, int select) override;
     //敵のtakeDamageの中に記述する処理
     void onEnemyKilled(Enemy& target, BattleContext& ctx, int select) override;
-    void takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element) override;
 
     float onSkillAdditional(Enemy& target, BattleContext& ctx, float currentDmg);
 private:
@@ -105,9 +106,6 @@ private:
     void applyAdditional2(BattleContext& ctx);
     //亨通 停雲はターンが回ってきた時、EPを5回復する。
     void applyAdditional3();
-
-
-    int BasicAttackHitCount;
 
     bool wasBasicAttack;
     bool isSkillActive;

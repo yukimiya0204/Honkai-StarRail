@@ -775,22 +775,3 @@ void Himeko::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Himeko::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
-{
-    if(dmg < 0) dmg = 0;
-
-    status.CurrentHp -= dmg;
-    applyBuffsByDamageTaken(*this, ctx);
-    applyAdditional3Boost();//姫子の追加3
-    Status_ClampHp(&status);
-
-    if(!isAlive())
-    {
-        onDead(ctx);
-        applyBuffsByDeath(*this, ctx);
-    }
-
-    printf("[%s] %dダメージ -> %d/%d\n",
-    status.name.c_str(), dmg, 
-    status.CurrentHp, status.MaxHp);
-}

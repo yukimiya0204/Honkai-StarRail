@@ -73,11 +73,12 @@ private:
 
 // additional ability parameters
 	// additional1
-	
+
 	// additional2
-
+	const float additional2BuffValue = 0.20f;
+	const int additional2BuffDuration = 2;
 	// additional3
-
+	const float additional3Value = 0.10f;
 	// others parameters
 };
 

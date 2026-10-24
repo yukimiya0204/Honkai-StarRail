@@ -6,6 +6,9 @@
 #include "..\..\..\Character.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\harmony\Bronya\BronyaDamageCalc.h"
 
+class Enemy;
+class BattleContext;
+
 class Bronya : public Character
 {
 public: 
@@ -89,19 +92,18 @@ public:
     //敵のtakeDamageの中に記述する処理
     void onEnemyKilled(Enemy& target, BattleContext& ctx, int select) override;
     
-    void takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element) override;
-    
 private:
     BronyaTables mTable;
 
-    void applyAdditional1(Character& target, BattleContext& ctx);
-    float applyAdditional2() const;
+    void applyAdditional1(BattleContext& ctx);
+    void applyAdditional2(Character& target, BattleContext& ctx);
     void applyAdditional3(Character& target, BattleContext& ctx);
     void applySkillDefuseDebuff(Character& target, BattleContext& ctx);
     void applySkillActImmediatelyBuff(Character& target, BattleContext& ctx);
     void applySkillBuff(Character& target, BattleContext& ctx);
     void applyUltAttackBoostBuff(Character& target, BattleContext& ctx);
     void applyUltCritDamageBuff(Character& target, BattleContext& ctx);
+    void applyGiftActionPointsAdd(BattleContext& ctx);
 
     int BasicAttackHitCount;
        

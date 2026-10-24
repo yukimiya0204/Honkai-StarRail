@@ -4,8 +4,11 @@
 #include <string>
 
 #include "..\..\..\Character.h"
-#include "..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\abundance\Bailu\BailuDamageCalc.h"
+
+class Enemy;
+class BattleContext;
+
 class Bailu : public Character
 {
 public: 
@@ -89,7 +92,6 @@ public:
     void onTakeDamaged(Enemy& target, BattleContext& ctx, int select) override;
     //敵のtakeDamageの中に記述する処理
     void onEnemyKilled(Enemy& target, BattleContext& ctx, int select) override;
-    void takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element) override;
     
     void onUltHeal(Character& target, BuffEntry& buff, BattleContext& ctx);
     void applyGiftForDeath(Character& target, BattleContext& ctx);

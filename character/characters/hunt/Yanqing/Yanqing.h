@@ -6,6 +6,9 @@
 #include "..\..\..\Character.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\hunt\Yanqing\YanqingDamageCalc.h"
 
+class Enemy;
+class BattleContext;
+
 class Yanqing : public Character
 {
 public: 
@@ -86,7 +89,7 @@ public:
     void onTakeDamaged(Enemy& target, BattleContext& ctx, int select) override;
     //敵のtakeDamageの中に記述する処理
     void onEnemyKilled(Enemy& target, BattleContext& ctx, int select) override;
-    void takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element) override;
+
 
 
 private:

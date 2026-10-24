@@ -31,8 +31,8 @@ void SilvermaneSoldier::act(BattleContext& ctx) {
         name.c_str(), target->status.name.c_str());
 
     float dmg = mDamageCalc.EnemyDamage(target, this, ActType_1, -1, false, 0.0f, 0.0f, ctx);
-    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(&target), false, static_cast<int>(dmg), "EtoC", "enemy");
-    target->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
+    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(target), false, static_cast<int>(dmg), "EtoC", "enemy");
+    target->takeDamage(static_cast<int>(dmg), id, enemy_id, ctx, ELEMENT_PHYSICAL);
 
     TirelessCharge(*target, ctx);
 }
@@ -41,8 +41,7 @@ void SilvermaneSoldier::act(BattleContext& ctx) {
 void SilvermaneSoldier::TirelessCharge(Character& c, BattleContext& ctx) {
     
     float realchance = mDamageCalc.DebuffHitRate_calc(mTable.getBaseRate(), status.EffectHit, c.status.EffectRes, 0.0f);
-    srand((unsigned int) time(NULL));
-    float roll = (float)rand()/(float)RAND_MAX;
+    float roll = RandomGen::getRandomFloat();
 
     if(roll <= realchance){
         BuffEntry buff;
@@ -53,7 +52,7 @@ void SilvermaneSoldier::TirelessCharge(Character& c, BattleContext& ctx) {
             buff.type       = DEBUFF_DEF_DOWN;
             buff.isSkill    = true;
             buff.isChar     = false;
-            buff.isDoT  = false;
+            buff.isDoT      = false;
             buff.value      = mTable.getDefDownRate();
             buff.duration   = 2;
             buff.stack      = 0;
