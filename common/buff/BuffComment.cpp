@@ -51,7 +51,7 @@ std::string commentedBuff(BuffEntry& buff, BattleContext& ctx){
         oss << "増幅(天賦): 与ダメージ + " << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
         break;
     case BUFFID_SEELE_ZOUHUKU:
-        oss << "増幅状態";
+        oss << "増幅状態" << "残り" << buff.duration << "ターン";
         break;
     //ブローニャ
     case BUFFID_BRONYA_ADDITIONAL1:

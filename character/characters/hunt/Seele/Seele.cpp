@@ -70,7 +70,7 @@ void Seele::applyGiftDmgUpBuff()
     buff.isSkill   = true;
     buff.isDoT = false;
     buff.value    = mTable.Seele_GiftTrajectoryTable.Get();
-    buff.duration = mTable.getZouhukuBuffDuration();
+    buff.duration = -1;
     buff.stack    = 0;
     buff.durationType = DURATION_TYPE_TURN;
     // 同じ光円錐からの同じバフだけ上書き
