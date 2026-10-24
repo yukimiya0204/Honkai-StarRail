@@ -45,7 +45,7 @@ void Bronya::applyAdditional1(BattleContext& ctx)
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_FOREVER;
 
-    printf("[%s] 通常攻撃のみ会心率100%が適用されました。\n", status.name.c_str());
+    printf("[%s] 通常攻撃のみ会心率が適用されました。\n", status.name.c_str());
 
     addBuff(buff);   
 }
