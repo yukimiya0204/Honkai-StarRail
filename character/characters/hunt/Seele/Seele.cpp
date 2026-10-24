@@ -5,6 +5,7 @@
 #include "Seele.h"
 #include "..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\battle\BattleLog.h"
+#include "..\..\..\..\battle\ActionPoints.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\..\..\..\battle\calcs\Calc.h"
 #include "..\..\..\..\battle\BattleSimulator.h"
@@ -27,23 +28,10 @@ Seele::Seele()
 
     //固有ステート初期化
      
-        canFollowUp         = false;
-        zouhuku             = false;
-        previouszouhuku     = false;
+    canFollowUp         = false;
+    zouhuku             = false;
+    previouszouhuku     = false;
 
-    //ステータスはCharacterFactory::create()で注入されるので
-    //設定しない
-    //軌跡レベル　上から通常　スキル　ウルト　天賦　秘技
-    //実験用の軌跡レベル（鍋のゼーレ）
-    canFollowUp = false;//bool型
-
-    BasicAttackHitCount = 2;
-    SkillHitCount      = 4;
-    UltHitCount         = 1;
-
-    status.AdditionalAbility1_isOn = true;//昇格2 true or false
-    status.AdditionalAbility2_isOn = true;//昇格4 true or false
-    status.AdditionalAbility3_isOn = true;//昇格6 true or false
 }
 
 void Seele::loadPrameters()
@@ -55,7 +43,7 @@ void Seele::loadPrameters()
 //ダメージ倍率テーブル
 //---------------------------------------------------------
 //天賦　増幅状態のゼーレの与ダメがUP　軌跡レベルで変わる
-void Seele::isGiftTrajectory()  
+void Seele::zouhukuBuff()  
 {
     if(zouhuku)
     {   
@@ -125,7 +113,7 @@ void Seele::additionalTurn()
 
 
 //昇格２  ========完成=========
-void Seele::WhenKillEnemyBuff()
+void Seele::applyAdditional1()
 {
     if (!status.AdditionalAbility1_isOn) return;
     BuffEntry buff;
@@ -178,9 +166,9 @@ void Seele::WhenKillEnemyBuff()
        
 
 //昇格４ 
-void Seele::isZouhukuBuff()
+void Seele::applyAdditional2()
 {
-    if(zouhuku)
+    if(zouhuku && status.AdditionalAbility2_isOn)
     {
         BuffEntry buff;
         buff.sourceId   = this->id;
@@ -202,6 +190,13 @@ void Seele::isZouhukuBuff()
     }
 
     
+}
+
+void Seele::applyAdditional3(BattleContext& ctx)
+{
+    if(!status.AdditionalAbility3_isOn) return;
+    ActionPoints& ap = ctx.getActionPoints();
+    ap.ActionPoints_plus_percent(ap.getSearchUnit(this), 0.20f);
 }
 
 Seele::~Seele()
@@ -232,8 +227,7 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     onFirstBasicCharacter(targetEnemies, ctx, select);
     if(canFollowUp && !isAdditionalTurn) 
     {
-        canFollowUp =false; //追加攻撃フラグリセット
-        printf("canFollowUp を false にしました。\n");        
+        canFollowUp =false; //追加攻撃フラグリセット        
     }
 
     //EPの回復
@@ -279,14 +273,14 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //敵を倒したときにバフを追加する処理
     if(!target.isAlive())
     {  
-        WhenKillEnemyBuff();
+        applyAdditional1();
         //追加ターン
         if(!isAdditionalTurn) 
         {
             zouhuku = true;
             printf("Flag Up [additionalTurnFlag]\n");
-            isZouhukuBuff();//昇格４
-            isGiftTrajectory();//天賦
+            applyAdditional2();//昇格４
+            zouhukuBuff();//天賦
             additionalTurn();
             zouhuku = false;
             return;
@@ -371,13 +365,13 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     if(!target.isAlive())
     {  
-        WhenKillEnemyBuff();
+        applyAdditional1();
         //追加ターン
         if(!isAdditionalTurn)
         {
             zouhuku = true;
-            isZouhukuBuff();//昇格４
-            isGiftTrajectory();//天賦
+            applyAdditional2();//昇格４
+            zouhukuBuff();//天賦
             additionalTurn();
             zouhuku = false;
             return;
@@ -545,9 +539,9 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
     {
         zouhuku = true;
 
-        WhenKillEnemyBuff();
-        isGiftTrajectory();//天賦
-        isZouhukuBuff();//昇格４
+        applyAdditional1();
+        zouhukuBuff();//天賦
+        applyAdditional2();//昇格４
         additionalTurn();
         
         printf("[debug] : useSkillByAttackZero remainingExtraTurn = %d\n", remainingExtraTurn);
@@ -628,9 +622,9 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
     {
         zouhuku = true;
 
-        WhenKillEnemyBuff();
-        isGiftTrajectory();//天賦
-        isZouhukuBuff();//昇格４
+        applyAdditional1();
+        zouhukuBuff();//天賦
+        applyAdditional2();//昇格４
 
         additionalTurn();
 
@@ -661,8 +655,8 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
     onFirstUltimateCharacter(targetEnemies, ctx, select);
     //-----確定で増幅状態になる------
     zouhuku = true;
-    isGiftTrajectory();
-    isZouhukuBuff();//昇格４
+    zouhukuBuff();
+    applyAdditional2();//昇格４
     zouhuku = false;
     //-----------------------------
 
@@ -708,7 +702,7 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
     applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     if(!target.isAlive())
     {
-        WhenKillEnemyBuff();
+        applyAdditional1();
         additionalTurn();
     }
 
@@ -814,6 +808,7 @@ void Seele::onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx,
 
 void Seele::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
+    applyAdditional3(ctx);
 }
 
 void Seele::onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)

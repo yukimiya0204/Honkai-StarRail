@@ -113,7 +113,7 @@ Enemy::Enemy()
         if(status.CurrentHp == 0){
             
             IfKilledEnemy(ctx);
-
+            source->onEnemyKilled(*this, ctx, ctx.getEnemyIndex(this));
         }
 
         printf("[%s] %dダメージ -> HP %d / %d\n", 

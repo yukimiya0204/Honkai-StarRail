@@ -195,7 +195,7 @@ Tables:
     int additional1BuffDuration                 追加能力1 バフ なんの持続時間
 
 追加能力2:
-    int ultBuffAbleCount_On                         追加能力2 必殺技 バフ適用回数（追加能力2オン時）
+    int ultBuffAbleCount_On                     追加能力2 必殺技 バフ適用回数（追加能力2オン時）
 
 追加能力3:
     float additional3BuffValue                  追加能力3 バフ値

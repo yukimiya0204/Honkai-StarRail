@@ -15,6 +15,22 @@ public:
 	TrajectoryTable Tingyun_UltTrajectoryTable;
 	TrajectoryTable Tingyun_GiftTrajectoryTable;
 
+	// Basic attack parameters
+	inline float getBasicAttackEP() { return basicAttackEP; }
+	inline int getBasicAttackHitCount() { return BasicAttackHitCount; }
+	inline float getBasicAttackReduction() { return basicAttackReduction; }
+
+	// Skill parameters
+	inline float getSkillEP() { return skillEP; }
+
+	// Ult parameters
+	inline float getUltEP() { return ultEP; }
+	inline float getUltTargetEP() { return ultTargetEP; }
+
+	// Additional ability parameters
+	// Additional ability 3
+	inline float getAdditional3EP() { return additional3EP; }
+
 private:
 //Basic attack parameters
 	// buff parameters
@@ -96,10 +112,13 @@ Tables:
 	-----チャージスタック-----
     
 	-----EP獲得量-----
+	float basicAttackEP                         通常攻撃 獲得EP
 
 	-----命中回数-----
+	int BasicAttackHitCount                     通常攻撃 命中回数
     
 	-----靭性削り量-----
+	float basicAttackReduction                  通常攻撃 靭性削り
     
 	-----その他-----
 
@@ -109,6 +128,7 @@ Tables:
 	-----チャージスタック-----
     
 	-----EP獲得量-----
+	float skillEP                               スキル 獲得EP
 
 	-----命中回数-----
     
@@ -122,6 +142,8 @@ Tables:
 	-----チャージスタック-----
     
 	-----EP獲得量-----
+	float ultEP                                 必殺技 自身の獲得EP
+	float ultTargetEP                           必殺技 対象の回復EP
 
 	-----命中回数-----
     
@@ -148,5 +170,6 @@ Tables:
 追加能力2:
     
 追加能力3:
+	float additional3EP                         追加能力3 獲得EP
     
 */

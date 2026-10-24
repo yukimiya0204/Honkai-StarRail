@@ -133,6 +133,7 @@ void Bronya::applySkillDefuseDebuff(Character& target, BattleContext& ctx)
 // 選択したキャラを即行動させる
 void Bronya::applySkillActImmediatelyBuff(Character& target, BattleContext& ctx)
 {
+    if(target.id == this->id) return;
     ActionPoints& ap = ctx.getActionPoints();
     ap.ActionPoints_again(&target);
 }
@@ -153,9 +154,9 @@ void Bronya::applySkillBuff(Character& target, BattleContext& ctx)
     buff.value = mTable.Bronya_SkillTrajectoryTable.Get();
     buff.duration = 1; 
     buff.stack = -1; 
-    buff.durationType = DURATION_TYPE_OWN_TURN;
+    buff.durationType = DURATION_TYPE_TURN;
 
-    printf("[%s] 反撃バフが適用されました。\n", status.name.c_str());
+    printf("[%s] バフが適用されました。\n", status.name.c_str());
 
     target.removeBuffByBuffId(BUFFID_BRONYA_SKILL_DMG_ALL_UP); //既存のバフを削除
     target.addBuff(buff);

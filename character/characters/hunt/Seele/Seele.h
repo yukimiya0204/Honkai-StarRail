@@ -104,14 +104,14 @@ private:
     bool    previouszouhuku;     //ひとつ前の増幅状態フラグ 増幅フラグをコピーさせ、覚えさせる
 
 private:
-    void isGiftTrajectory() ; //増幅状態かどうか
+    void zouhukuBuff() ; //増幅状態かどうか
 
     void addSpeedBoostBySkill() ;//25%速度ブーストを発動
     void additionalTurn(); //追加ターン
 
-    void WhenKillEnemyBuff();//昇格２
-    void isZouhukuBuff();//昇格４
-    void SpeedUpByBasicAttack();//昇格６
+    void applyAdditional1();//昇格２
+    void applyAdditional2();//昇格４
+    void applyAdditional3(BattleContext& ctx);//昇格６
    
 
    

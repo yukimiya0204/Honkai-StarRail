@@ -13,6 +13,36 @@ public:
 	TrajectoryTable Seele_UltTrajectoryTable;
 	TrajectoryTable Seele_GiftTrajectoryTable;
 
+	// Basic attack parameters
+	inline float getBasicAttackEP() { return basicAttackEP; }
+	inline int getBasicAttackHitCount() { return BasicAttackHitCount; }
+	inline float getBasicAttackReduction() { return basicAttackReduction; }
+
+	// Skill parameters
+	inline float getSpeedBoostBySkillBuffValue() { return speedBoostBySkillBuffValue; }
+	inline int getSpeedBoostBySkillBuffDuration() { return speedBoostBySkillBuffDuration; }
+	inline float getSkillEP() { return skillEP; }
+	inline int getSkillHitCount() { return SkillHitCount; }
+	inline float getSkillReduction() { return skillReduction; }
+
+	// Ult parameters
+	inline float getUltEP() { return ultEP; }
+	inline int getUltHitCount() { return UltHitCount; }
+	inline float getUltReduction() { return ultReduction; }
+
+	// Gift parameters
+	inline float getZouhukuBuffDuration() { return zouhukuBuffDuration; }
+
+	// Additional ability parameters
+	// Additional ability 1
+	inline float getAdditional1BuffValue() { return additional1BuffValue; }
+	inline int getAdditional1BuffDuration() { return additional1BuffDuration; }
+	inline int getAdditional1BuffStack() { return additional1BuffStack; }
+	// Additional ability 2
+	inline float getAdditional2BuffValue() { return additional2BuffValue; }
+	// Additional ability 3
+	inline float getAdditional3ApPlusValue() { return additional3ApPlusValue; }
+
 private:
 //Basic attack parameters
 	// buff parameters
@@ -30,7 +60,8 @@ private:
 
 //Skill parameters
 	// buff parameters
-
+	const float speedBoostBySkillBuffValue = 0.25f;
+	const int speedBoostBySkillBuffDuration = 3;
 	//character charge stack
 
 	// gained EP parameters
@@ -62,7 +93,7 @@ private:
 
 //Gift parameters
 	// buff parameters
-
+	const float zouhukuBuffDuration = 3;
 	// character charge stack
 
 	// gained EP parameters
@@ -75,19 +106,23 @@ private:
 
 // additional ability parameters
 	// additional1
-
+	const float additional1BuffValue = 0.50f;
+	const int additional1BuffDuration = 3;
+	const int additional1BuffStack = 3;
 	// additional2
-
+	const float additional2BuffValue = 0.25f;
 	// additional3
-
+	const float additional3ApPlusValue = 0.20f;
 	// others parameters
 };
 
 /*
 SeeleTables contains all the trajectory tables related to the character Seele's parameter.
-Tables: 
-					軌跡: 
-					軌跡: 
+Tables:
+	TrajectoryTable Seele_BasicTrajectoryTable			軌跡: 通常攻撃 攻撃力参照％
+	TrajectoryTable Seele_SkillTrajectoryTable　		軌跡: スキル 攻撃力参照％
+	TrajectoryTable Seele_UltTrajectoryTable　			軌跡: 必殺技 攻撃力参照％
+	TrajectoryTable Seele_GiftTrajectoryTable　			軌跡: 天賦 増幅状態バフ 与ダメージ％
 
 
 通常攻撃パラメータ:
@@ -96,23 +131,31 @@ Tables:
 	-----チャージスタック-----
     
 	-----EP獲得量-----
+	float basicAttackEP                         通常攻撃 獲得EP
 
 	-----命中回数-----
+	int BasicAttackHitCount                     通常攻撃 命中回数
     
 	-----靭性削り量-----
+	float basicAttackReduction                  通常攻撃 靭性削り
     
 	-----その他-----
 
 スキルパラメータ:
 	-----バフパラメータ-----
+	float speedBoostBySkillBuffValue            スキル バフ 速度上昇率
+	int speedBoostBySkillBuffDuration           スキル バフ 速度上昇継続ターン
 
 	-----チャージスタック-----
     
 	-----EP獲得量-----
+	float skillEP                               スキル 獲得EP
 
 	-----命中回数-----
+	int SkillHitCount                           スキル 命中回数
     
 	-----靭性削り量-----
+	float skillReduction                        スキル 靭性削り
     
 	-----その他-----
 
@@ -122,15 +165,19 @@ Tables:
 	-----チャージスタック-----
     
 	-----EP獲得量-----
+	float ultEP                                 必殺技 獲得EP
 
 	-----命中回数-----
+	int UltHitCount                             必殺技 命中回数
     
 	-----靭性削り量-----
+	float ultReduction                          必殺技 靭性削り
     
 	-----その他-----
 
 天賦パラメータ:
 	-----バフパラメータ-----
+	float zouhukuBuffDuration                    天賦 バフ 増幅状態継続ターン
 
 	-----チャージスタック-----
     
@@ -144,9 +191,14 @@ Tables:
   
 
 追加能力1:
+	float additional1BuffValue                  追加能力1 バフ 与ダメージ上昇率
+	int additional1BuffDuration                 追加能力1 バフ 継続ターン
+	int additional1BuffStack                    追加能力1 バフ 最大スタック数
     
 追加能力2:
+	float additional2BuffValue                  追加能力2 バフ 量子属性耐性貫通率
     
 追加能力3:
+	float additional3ApPlusValue                追加能力3 行動順短縮率
     
 */

@@ -15,6 +15,17 @@ public:
 	TrajectoryTable Bronya_UltConstantCritDmgTrajectoryTable;
 	TrajectoryTable Bronya_GiftTrajectoryTable;
 
+	// Basic attack parameters
+	inline float getBasicAttackEP() { return basicAttackEP; }
+	inline int getBasicAttackHitCount() { return BasicAttackHitCount; }
+	inline float getBasicAttackReduction() { return basicAttackReduction; }
+
+	// Skill parameters
+	inline float getSkillEP() { return skillEP; }
+
+	// Ult parameters
+	inline float getUltEP() { return ultEP; }
+
 private:
 //Basic attack parameters
 	// buff parameters
@@ -32,7 +43,7 @@ private:
 
 //Skill parameters
 	// buff parameters
-
+	const int skillBuffDuration = 1;
 	//character charge stack
 
 	// gained EP parameters
@@ -46,7 +57,8 @@ private:
 
 //Ult parameters
 	// buff parameters
-
+	const int ultAttackBoostBuffDuration = 2;
+	const int ultCritDamageBuffDuration = 2;
 	// character charge stack
 
 	// gained EP parameters
@@ -98,10 +110,13 @@ Tables:
 	-----チャージスタック-----
     
 	-----EP獲得量-----
+	float basicAttackEP                         通常攻撃 獲得EP
 
 	-----命中回数-----
+	int BasicAttackHitCount                     通常攻撃 命中回数
     
 	-----靭性削り量-----
+	float basicAttackReduction                  通常攻撃 靭性削り
     
 	-----その他-----
 
@@ -111,6 +126,7 @@ Tables:
 	-----チャージスタック-----
     
 	-----EP獲得量-----
+	float skillEP                               スキル 獲得EP
 
 	-----命中回数-----
     
@@ -124,6 +140,7 @@ Tables:
 	-----チャージスタック-----
     
 	-----EP獲得量-----
+	float ultEP                                 必殺技 獲得EP
 
 	-----命中回数-----
     
