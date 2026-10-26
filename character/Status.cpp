@@ -50,14 +50,14 @@ Status Status_init(){
     s.EnergyRegene = 1.0f;
     s.EffectHit = 0.0f;
     s.EffectRes = 0.0f;
-    s.BleedRes = 0.0f;
-    s.BurnRes = 0.0f;
-    s.FrozenRes = 0.0f;
-    s.ShockRes = 0.0f;
-    s.WindSheerRes = 0.0f;
-    s.EntanglementRes = 0.0f;
-    s.ImprisonmentRes = 0.0f;
-    s.ControlEffectsRes = 0.0f;
+    s.Bleed_RES = 0.0f;
+    s.Burn_RES = 0.0f;
+    s.Frozen_RES = 0.0f;
+    s.Shock_RES = 0.0f;
+    s.WindShear_RES = 0.0f;
+    s.Entanglement_RES = 0.0f;
+    s.Imprisonment_RES = 0.0f;
+    s.ControlEffects_RES = 0.0f;
     s.Elation = 0.0f;
     //愉悦度
 
@@ -203,14 +203,14 @@ Status Status_add(Status a, Status b){
     result.EnergyRegene = a.EnergyRegene + b.EnergyRegene;
     result.EffectHit = a.EffectHit + b.EffectHit;
     result.EffectRes = a.EffectRes + b.EffectRes;
-    result.BleedRes = a.BleedRes + b.BleedRes;
-    result.BurnRes = a.BurnRes + b.BurnRes;
-    result.FrozenRes = a.FrozenRes + b.FrozenRes;
-    result.ShockRes = a.ShockRes + b.ShockRes;
-    result.WindSheerRes = a.WindSheerRes + b.WindSheerRes;
-    result.EntanglementRes = a.EntanglementRes + b.EntanglementRes;
-    result.ImprisonmentRes = a.ImprisonmentRes + b.ImprisonmentRes;
-    result.ControlEffectsRes = a.ControlEffectsRes + b.ControlEffectsRes;
+    result.Bleed_RES = a.Bleed_RES + b.Bleed_RES;
+    result.Burn_RES = a.Burn_RES + b.Burn_RES;
+    result.Frozen_RES = a.Frozen_RES + b.Frozen_RES;
+    result.Shock_RES = a.Shock_RES + b.Shock_RES;
+    result.WindShear_RES = a.WindShear_RES + b.WindShear_RES;
+    result.Entanglement_RES = a.Entanglement_RES + b.Entanglement_RES;
+    result.Imprisonment_RES = a.Imprisonment_RES + b.Imprisonment_RES;
+    result.ControlEffects_RES = a.ControlEffects_RES + b.ControlEffects_RES;
     
     
     result.Elation = a.Elation + b.Elation;  //愉悦度
@@ -406,13 +406,13 @@ void Status_print(const Status *s){
     printf("EnergyRegene: %.1f%%\n",   s->EnergyRegene   * 100.0f);
     printf("EffectHit: %.1f%%\n", s->EffectHit * 100.0f);
     printf("EffectRes: %.1f%%\n", s->EffectRes * 100.0f);
-    printf("BleedRes: %.1f%%\n", s->BleedRes * 100.0f);
-    printf("BurnRes: %.1f%%\n", s->BurnRes * 100.0f);
-    printf("FrozenRes: %.1f%%\n", s->FrozenRes * 100.0f);
-    printf("ShockRes: %.1f%%\n", s->ShockRes * 100.0f);
-    printf("WindSheerRes: %.1f%%\n", s->WindSheerRes * 100.0f);
-    printf("EntanglementRes: %.1f%%\n", s->EntanglementRes * 100.0f);
-    printf("ImprisonmentRes: %.1f%%\n", s->ImprisonmentRes * 100.0f);
-    printf("ControlEffectsRes: %.1f%%\n", s->ControlEffectsRes * 100.0f);
+    printf("Bleed_RES: %.1f%%\n", s->Bleed_RES * 100.0f);
+    printf("Burn_RES: %.1f%%\n", s->Burn_RES * 100.0f);
+    printf("Frozen_RES: %.1f%%\n", s->Frozen_RES * 100.0f);
+    printf("Shock_RES: %.1f%%\n", s->Shock_RES * 100.0f);
+    printf("WindShear_RES: %.1f%%\n", s->WindShear_RES * 100.0f);
+    printf("Entanglement_RES: %.1f%%\n", s->Entanglement_RES * 100.0f);
+    printf("Imprisonment_RES: %.1f%%\n", s->Imprisonment_RES * 100.0f);
+    printf("ControlEffects_RES: %.1f%%\n", s->ControlEffects_RES * 100.0f);
     printf("EP      : %.1f / %.1f\n", s->CurrentEP, s->MaxEP);
 }

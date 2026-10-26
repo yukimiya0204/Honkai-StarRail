@@ -183,11 +183,10 @@ std::vector<Enemy*>& BattleContext::returnTarget(Character* c, int input, int se
             std::vector<Enemy*>& adjacent = getAdjacentTargets(enemies[selectEnemy], selectEnemy);
             targetEnemies.insert(targetEnemies.end(), adjacent.begin(), adjacent.end());
         }
-        //ゼーレ・彦卿・銀狼・銀狼強化版・ヴェルト・ジェパード：スキルは選択した敵単体
+        //ゼーレ・彦卿・銀狼・ヴェルト・ジェパード：スキルは選択した敵単体
         else if(c->id == JsonLoader::nameToId("Seele")     ||
                 c->id == JsonLoader::nameToId("Yanqing")   ||
                 c->id == JsonLoader::nameToId("SilverWolf") ||
-                c->id == JsonLoader::nameToId("SilverWolf_Enhanced") ||
                 c->id == JsonLoader::nameToId("Welt")      ||
                 c->id == JsonLoader::nameToId("Gepard")){
             targetEnemies.push_back(enemies[selectEnemy]);

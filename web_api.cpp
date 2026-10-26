@@ -234,14 +234,14 @@ const char* getBattleState(){
             //効果命中・効果抵抗
             << "\"effectHit\":" << (c->status.EffectHit * 100.0f) << ","
             << "\"effectRes\":" << (c->status.EffectRes * 100.0f) << ","
-            << "\"bleedRes\":" << (c->status.BleedRes * 100.0f) << ","
-            << "\"burnRes\":" << (c->status.BurnRes * 100.0f) << ","
-            << "\"frozenRes\":" << (c->status.FrozenRes * 100.0f) << ","
-            << "\"shockRes\":" << (c->status.ShockRes * 100.0f) << ","
-            << "\"windSheerRes\":" << (c->status.WindSheerRes * 100.0f) << ","
-            << "\"entanglementRes\":" << (c->status.EntanglementRes * 100.0f) << ","
-            << "\"imprisonmentRes\":" << (c->status.ImprisonmentRes * 100.0f) << ","
-            << "\"controlEffectsRes\":" << (c->status.ControlEffectsRes * 100.0f) << ","
+            << "\"bleedRes\":" << (c->status.Bleed_RES * 100.0f) << ","
+            << "\"burnRes\":" << (c->status.Burn_RES * 100.0f) << ","
+            << "\"frozenRes\":" << (c->status.Frozen_RES * 100.0f) << ","
+            << "\"shockRes\":" << (c->status.Shock_RES * 100.0f) << ","
+            << "\"windSheerRes\":" << (c->status.WindShear_RES * 100.0f) << ","
+            << "\"entanglementRes\":" << (c->status.Entanglement_RES * 100.0f) << ","
+            << "\"imprisonmentRes\":" << (c->status.Imprisonment_RES * 100.0f) << ","
+            << "\"controlEffectsRes\":" << (c->status.ControlEffects_RES * 100.0f) << ","
             //愉悦度
             << "\"elation\":" << (c->status.Elation * 100.0f) << ","
 

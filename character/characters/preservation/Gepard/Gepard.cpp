@@ -39,6 +39,25 @@ Gepard::Gepard()
 
 }
 
+void Gepard::applyGiftForDeathIfActive(BattleContext& ctx)
+{
+    BuffEntry buff;
+    buff.sourceId = id;
+    buff.uniqueId = -1;
+    buff.either = BUFF;
+    buff.buffId = BUFFID_GEPARD_GIFT;
+    buff.type = BUFF_DEBUFF_MAX;
+    buff.isOwnBuff = true;
+    buff.isChar = true;
+    buff.isSkill = false;
+    buff.isDoT = false;
+    buff.value = 0.25f;
+    buff.duration = -1;
+    buff.stack = -1;
+    buff.durationType = DURATION_TYPE_FOREVER;
+    addBuff(buff);
+}
+
 
 void Gepard::applySkillDebuffs(BattleContext& ctx, Enemy& target)
 {
@@ -74,6 +93,7 @@ float shieldValue = mDamageCalc.ShieldValue_calc
 
 void Gepard::applyGiftForDeath(BattleContext& ctx)
 {
+    if(!isBuffIdActive(BUFFID_GEPARD_GIFT)) return;
     printf("[%s]体力 %d/ 最大体力 %d\n", status.name.c_str(), status.CurrentHp, status.MaxHp);
     status.CurrentHp += status.MaxHp * mTable.Gepard_GiftTrajectoryTable.Get();
     Status_ClampHp(&status); //一応
@@ -299,6 +319,7 @@ void Gepard::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
 void Gepard::onBattleStart(BattleContext& ctx)
 {
     mTable.Inititalize(&status);
+    applyGiftForDeathIfActive(ctx);
 }
 
 void Gepard::onAlive(BattleContext& ctx)

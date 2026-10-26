@@ -406,7 +406,6 @@ typedef enum {
     CHARACTER_ID_SUSHANG = 114,
     CHARACTER_ID_BAILU = 115,
     CHARACTER_ID_YANQING = 116,
-    CHARACTER_ID_SILVER_WOLF = 117,
     CHARACTER_ID_LUOCHA = 118,
     CHARACTER_ID_YUKONG = 119,
     CHARACTER_ID_BLADE = 120,
@@ -439,7 +438,7 @@ typedef enum {
     CHARACTER_ID_FEIXIAO = 147,
     CHARACTER_ID_LINGSHA = 148,
     CHARACTER_ID_CLARA = 149,
-    CHARACTER_ID_SILVER_WOLF_ENHANCED = 150,
+    CHARACTER_ID_SILVER_WOLF = 150,
     CHARACTER_ID_UNKNOWN = -1,
     ENEMY_ID_AUTOMATON_BEETLE = 20,
     ENEMY_ID_AUTOMATON_HOUND = 21,
@@ -586,7 +585,7 @@ typedef enum {
 //星5
     lightcone_ID_In_The_Name_Of_The_World = 208,//ヴェルト餅
     lightcone_ID_Patience_Is_All_You_Need = 209,//カフカ餅
-    lightcone_ID_Incessant_Rain = 210,//銀狼餅
+    lightcone_ID_Incessant_Rain = 210,
     lightcone_ID_Reforged_Remembrance = 211,//ブラックスワン餅
     lightcone_ID_Along_The_Passing_Shore = 212,//黄泉餅
     lightcone_ID_Those_Many_Springs = 213,//椒丘餅

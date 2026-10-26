@@ -94,17 +94,16 @@ private:
     KafkaTables mTable;
 
     void applySkillDoTDebuff(Enemy& target, BattleContext& ctx, const std::string& type);
-    void applySkillDoTFromDoT(Enemy& target, BattleContext& ctx, Character& character, BuffEntry& buff, float trajectory);
-    void applySkillDoTFromSkillDoT(Enemy& target, BattleContext& ctx, Character& character, BuffEntry& buff, float trajectory);
     void applyUlt(Enemy& target, BattleContext& ctx);
     void applyUltDoTDebuff(Enemy& target, BattleContext& ctx);
     void applyUltDoT(Enemy& target, BattleContext& ctx);
+    void applyFollowUpDoTDebuff(Enemy& target, BattleContext& ctx);
+
+    void applyAdditional1(BattleContext& ctx);
+    void applyAdditional2(Enemy& target, BattleContext& ctx);
+    void applyAdditional3GiftStackRefresh();
+    void applyAdditional3(Enemy& target, BattleContext& ctx);
     
-
-
-    int BasicAttackHitCount;
-    int SkillHitCount;
-    int FollowUpHitCount;
     int giftMaxStack;
     int giftCurrentStack;
 

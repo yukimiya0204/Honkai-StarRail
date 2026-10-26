@@ -79,7 +79,7 @@ private:
 
 
 /*
-????Tables contains all the trajectory tables related to the character Blade's parameter.
+??Tables contains all the trajectory tables related to the character Blade's parameter.
 Tables: 
                     軌跡: 
                     軌跡: 

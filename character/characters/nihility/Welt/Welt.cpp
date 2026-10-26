@@ -24,49 +24,31 @@ Welt::Welt()
     mTable.Inititalize(&status);
     mDamageCalc.SetTable(&mTable);
 
-    //個別で設定する
-    //軌跡レベル　上から通常　スキル　ウルト　天賦　秘技
-    
-    BasicAttackHitCount = 1;
-    SkillHitCount = 4;
-    UltHitCount = 2;
-
-
-    Additional3EffectHitLimit = 40.0f;
-    Additional3AtkBoost = 0.20f;
-    Additional3MaxStack = 4;
-    Additional3OverFlowStep = 10.0f;
-
-    ultBaseHitRate = 50.0f;
-    ultWeightlessRateByAttack = 0.04f;
-    additional1DmgBoost = 0.10f;
-    additional1MaxStack = 10;
-
 }
 
 
 void Welt::applySkillSpdDownDebuff(Enemy& target, BattleContext& ctx)
 {
     BuffEntry buff;
-    buff.sourceId = id; // アタッカーのIDを設定
+    buff.sourceId = id; 
     buff.uniqueId = -1;
     buff.either = DEBUFF;
     buff.buffId = DEBUFFID_WELT_SKILL_SPD_DOWN;
-    buff.type = DEBUFF_SPD_DOWN; // ウルトの行動遅延デバフのタイプを設定
+    buff.type = DEBUFF_SPD_DOWN; 
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = 0.10f;
-    buff.duration = 2; // ウルトの行動遅延のターン数を設定
+    buff.value = mTable.getSkillSpdDownValue();
+    buff.duration = mTable.getSkillSpdDownDuration(); 
     target.removeBuffByBuffId(DEBUFFID_WELT_SKILL_SPD_DOWN);
     target.addBuff(buff);
 }
 
-void Welt::applyImprisonedDebuff(Enemy& target, BattleContext& ctx)
+void Welt::applyUltImprisonedDebuff(Enemy& target, BattleContext& ctx)
 {
     BuffEntry buff;
-    buff.sourceId = id; // アタッカーのIDを設定
+    buff.sourceId = id; 
     buff.uniqueId = -1;
     buff.either = DEBUFF;
     buff.buffId = DEBUFFID_WELT_IMPRISONED;
@@ -75,8 +57,9 @@ void Welt::applyImprisonedDebuff(Enemy& target, BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = false;
     buff.isDoT = false;
+    buff.isImmobile = true;
     buff.value = 0;
-    buff.duration = 1; // 封印のターン数を設定
+    buff.duration = mTable.getUltImprisonedDuration(); 
     target.removeBuffByBuffId(DEBUFFID_WELT_IMPRISONED);
     target.addBuff(buff);
 }
@@ -84,17 +67,17 @@ void Welt::applyImprisonedDebuff(Enemy& target, BattleContext& ctx)
 void Welt::applyUltSpdDownDebuff(Enemy& target, BattleContext& ctx)
 {
     BuffEntry buff;
-    buff.sourceId = id; // アタッカーのIDを設定
+    buff.sourceId = id; 
     buff.uniqueId = -1;
     buff.either = DEBUFF;
     buff.buffId = DEBUFFID_WELT_ULT_SPD_DOWN;
-    buff.type = DEBUFF_SPD_DOWN; // ウルトの行動遅延デバフのタイプを設定
+    buff.type = DEBUFF_SPD_DOWN; 
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = 0.10f;
-    buff.duration = 1; // ウルトの行動遅延のターン数を設定
+    buff.value = mTable.getUltSpdDownValue();
+    buff.duration = mTable.getUltSpdDownDuration(); 
     target.removeBuffByBuffId(DEBUFFID_WELT_ULT_SPD_DOWN);
     target.addBuff(buff);
 }
@@ -112,35 +95,37 @@ void Welt::applyUltActionPointDebuff(Enemy& target, BattleContext& ctx)
 void Welt::applyUltWeightlessDebuff(Enemy& target, BattleContext& ctx)
 {
     BuffEntry buff;
-    buff.sourceId = id; // アタッカーのIDを設定
+    buff.sourceId = id; 
     buff.uniqueId = -1;
     buff.either = DEBUFF;
     buff.buffId = DEBUFFID_WELT_ULT_WEIGHTLESS;
-    buff.type = BUFF_DEBUFF_MAX; // ウルトの無重力デバフのタイプを設定
+    buff.type = BUFF_DEBUFF_MAX; 
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
     buff.value = 0;
-    buff.duration = 2; // ウルトの無重力のターン数を設定
-    buff.ableCount = 8;
+    buff.duration = mTable.getUltWeightlessDuration(); 
+    buff.ableCount = mTable.getUltWeightlessAbleCount();
     target.removeBuffByBuffId(DEBUFFID_WELT_ULT_WEIGHTLESS);
     target.addBuff(buff);
 }
+
 void Welt::applyGiftWeightlessSpdDownDebuff(Enemy& target, BattleContext& ctx)
 {
     BuffEntry buff;
-    buff.sourceId = id; // アタッカーのIDを設定
+    buff.sourceId = id; 
     buff.uniqueId = -1;
     buff.either = DEBUFF;
     buff.buffId = DEBUFFID_WELT_GIFT_WEIGHTLESS_SPD_DOWN;
-    buff.type = DEBUFF_SPD_DOWN; // ウルトの無重力行動遅延デバフのタイプを設定
+    buff.type = DEBUFF_SPD_DOWN; 
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = 0.05f;
-    buff.duration = 2; // ウルトの無重力行動遅延のターン数を設定
+    buff.value = mTable.getGiftWeightlessSpdDownValue();
+    buff.duration = -1; 
+    buff.durationType = DURATION_TYPE_FOREVER;
     target.removeBuffByBuffId(DEBUFFID_WELT_GIFT_WEIGHTLESS_SPD_DOWN);
     target.addBuff(buff);
 }
@@ -148,17 +133,18 @@ void Welt::applyGiftWeightlessSpdDownDebuff(Enemy& target, BattleContext& ctx)
 void Welt::applyGiftWeightlessDefDownDebuff(Enemy& target, BattleContext& ctx)
 {
     BuffEntry buff;
-    buff.sourceId = id; // アタッカーのIDを設定
+    buff.sourceId = id; 
     buff.uniqueId = -1;
     buff.either = DEBUFF;
     buff.buffId = DEBUFFID_WELT_GIFT_WEIGHTLESS_DEF_DOWN;
-    buff.type = DEBUFF_DEF_DOWN; // ウルトの無重力防御低下デバフのタイプを設定
+    buff.type = DEBUFF_DEF_DOWN; 
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = 0.40f;
-    buff.duration = 2; // ウルトの無重力防御低下のターン数を設定
+    buff.value = mTable.getGiftWeightlessDefDownValue();
+    buff.duration = -1; 
+    buff.durationType = DURATION_TYPE_FOREVER;
     target.removeBuffByBuffId(DEBUFFID_WELT_GIFT_WEIGHTLESS_DEF_DOWN);
     target.addBuff(buff);
 }
@@ -203,7 +189,7 @@ float Welt::applyGiftWeightlessAdditionalDmg_calc(Enemy& target, BattleContext& 
 
 void Welt::applyAdditional1GainEp(BattleContext& ctx)
 {
-    gainEP(30.0f);
+    gainEP(mTable.getAdditional1EP());
 }
 
 float Welt::applyAdditional2AdditionalDmg(Enemy& target, BattleContext& ctx, std::string trajectoryType, float currentDmg)
@@ -252,9 +238,9 @@ float Welt::applyAdditional2AdditionalDmg(Enemy& target, BattleContext& ctx, std
 
 void Welt::applyAdditional3(BattleContext& ctx)
 {
-    if(status.EffectHit >= Additional3EffectHitLimit)
+    if(status.EffectHit >= mTable.getAdditional3EffectHitLimit())
     {
-        float changeEffectHitToAtk = status.EffectHit - Additional3EffectHitLimit;
+        float changeEffectHitToAtk = status.EffectHit - mTable.getAdditional3EffectHitLimit();
         applyAdditional3Effect(changeEffectHitToAtk, ctx);
     }
 }
@@ -262,10 +248,10 @@ void Welt::applyAdditional3(BattleContext& ctx)
 void Welt::applyAdditional3Effect(float changeEffectHitToAtk, BattleContext& ctx)
 {
     //ADDITIONAL3が適用されていなければ
-    if(!isBuffIdActive(BUFFID_WELT_ADDITIONAL3) && changeEffectHitToAtk >= Additional3OverFlowStep)
+    if(!isBuffIdActive(BUFFID_WELT_ADDITIONAL3) && changeEffectHitToAtk >= mTable.getAdditional3OverFlowStep())
     {
-        int buffStack = changeEffectHitToAtk / Additional3OverFlowStep;
-        if(buffStack > Additional3MaxStack) buffStack = Additional3MaxStack;
+        int buffStack = changeEffectHitToAtk / mTable.getAdditional3OverFlowStep();
+        if(buffStack > mTable.getAdditional3MaxStack()) buffStack = mTable.getAdditional3MaxStack();
 
         BuffEntry buff;
         buff.sourceId = id; 
@@ -277,7 +263,7 @@ void Welt::applyAdditional3Effect(float changeEffectHitToAtk, BattleContext& ctx
         buff.isChar = true;
         buff.isSkill = true;
         buff.isDoT = false;
-        buff.value = Additional3AtkBoost * buffStack;
+        buff.value = mTable.getAdditional3AtkBoost() * buffStack;
         buff.duration = -1; 
         buff.stack = buffStack;
         buff.durationType = DURATION_TYPE_FOREVER;
@@ -292,15 +278,15 @@ void Welt::applyAdditional3Effect(float changeEffectHitToAtk, BattleContext& ctx
             return;
         }
         removeBuffEffect(*buff);
-        int buffStack = changeEffectHitToAtk / Additional3OverFlowStep;
+        int buffStack = changeEffectHitToAtk / mTable.getAdditional3OverFlowStep();
         if(buffStack <= 0)
         {
             removeBuffByBuffId(BUFFID_WELT_ADDITIONAL3);
         }
         else
         {
-            if(buffStack > Additional3MaxStack) buffStack = Additional3MaxStack;
-            buff->value = Additional3AtkBoost * buffStack;
+            if(buffStack > mTable.getAdditional3MaxStack()) buffStack = mTable.getAdditional3MaxStack();
+            buff->value = mTable.getAdditional3AtkBoost() * buffStack;
             buff->stack = buffStack;
             applyBuffEffect(*buff);
         }
@@ -309,7 +295,7 @@ void Welt::applyAdditional3Effect(float changeEffectHitToAtk, BattleContext& ctx
 
 void Welt::applyAdditional3GainEp(Enemy& target, BattleContext& ctx)
 {
-    gainEP(5.0f); // 追加能力3のEP獲得処理
+    gainEP(mTable.getAdditional3EP()); // 追加能力3のEP獲得処理
 }
 
 Welt::~Welt()
@@ -335,7 +321,7 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //キャラの処理
     onFirstBasicCharacter(targetEnemies, ctx, select);
     //EPの追加
-    gainEP(20.0f);
+    gainEP(mTable.getBasicAttackEP());
 
 
     if(!target.isTargetable())
@@ -361,7 +347,7 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         dmg_total += dmg;
 
         //靭性削り
-        reductionToughness(target, 10.0f, ELEMENT_IMAGINARY, ctx);
+        reductionToughness(target, mTable.getBasicAttackReduction(), ELEMENT_IMAGINARY, ctx);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "basic_total" );
         lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
@@ -408,7 +394,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
     //キャラの処理
     onFirstSkillCharacter(targetEnemies, ctx, select);
     //EPの追加
-    gainEP(30.0f);
+    gainEP(mTable.getSkillEP());
 
 
     if(!target.isTargetable())
@@ -427,7 +413,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
         dmg_total += dmg;
 
         //靭性削り
-        reductionToughness(target, 10.0f, ELEMENT_IMAGINARY, ctx);
+        reductionToughness(target, mTable.getSkillReduction(), ELEMENT_IMAGINARY, ctx);
 
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "skill_total" );
@@ -455,7 +441,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
     }
 
 
-    for(int i = 0; i < SkillHitCount; i++)
+    for(int i = 0; i < mTable.getSkillHitCount(); i++)
     {
         dmg_personal = 0.0f;
         // 乱数生成の初期化
@@ -484,7 +470,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
             dmg_personal += dmg;
 
             //靭性削り
-            reductionToughness(*randomTarget, 10.0f, ELEMENT_IMAGINARY, ctx);
+            reductionToughness(*randomTarget, mTable.getSkillReduction(), ELEMENT_IMAGINARY, ctx);
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(randomTarget), false, static_cast<int>(dmg_personal), "CtoE", "skill_total" );
             lightcone->onCriticalHitlightcone(ctx, randomTarget, isCrit, id);
@@ -553,7 +539,7 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
     onFirstUltimateCharacter(targetEnemies, ctx, select);
     //EPの消費と追加
     consumeEP();
-    gainEP(5.0f);
+    gainEP(mTable.getUltEP());
     applyAdditional3GainEp(target, ctx);
     
 
@@ -571,7 +557,7 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
         }
         else
         {
-            for(int i = 0; i < UltHitCount; ++i)
+            for(int i = 0; i < mTable.getUltHitCount(); ++i)
             {
                 
                 //乱数生成の初期化
@@ -603,16 +589,6 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
             lightcone->onLastInspectEnemylightcone(ctx, enemy, id);
             //キャラの処理
             
-            float roll = RandomGen::getRandomFloat();
-            bool isDebuffHit = (roll < mDamageCalc.DebuffHitRate_calc(ultBaseHitRate, status.EffectHit, enemy->status.EffectRes, 0.0f));
-
-            if(isDebuffHit)
-            {
-                // デバフが命中した場合の処理をここに記述
-                applyImprisonedDebuff(*enemy, ctx);
-                applyUltSpdDownDebuff(*enemy, ctx);
-                applyUltActionPointDebuff(*enemy, ctx);
-            }
         }
     }
 
@@ -752,6 +728,20 @@ void Welt::onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int
 
 void Welt::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
+    for(auto enemy : targets)
+    {
+        float roll = RandomGen::getRandomFloat();
+        bool isDebuffHit = (roll < mDamageCalc.DebuffHitRate_calc(mTable.getUltBaseRate(), status.EffectHit, enemy->status.EffectRes, enemy->status.Entanglement_RES));
+
+        if(isDebuffHit)
+        {
+            // デバフが命中した場合の処理をここに記述
+            applyUltImprisonedDebuff(*enemy, ctx);
+            applyUltSpdDownDebuff(*enemy, ctx);
+            applyUltActionPointDebuff(*enemy, ctx);
+        }
+        applyUltWeightlessDebuff(*enemy, ctx);
+    }
 }
 
 void Welt::onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
@@ -840,9 +830,9 @@ void Welt::onUltWeightlessDebuff(Enemy& target, BattleContext& ctx)
     TurnUnit* unit = ap.getSearchUnit(&target);
     if(unit)
     {
-        ap.ActionPoints_minus_percent(unit, ultWeightlessRateByAttack);
+        ap.ActionPoints_minus_percent(unit, mTable.getUltActionPointDownRate());
     }
-
+    
 }
 
 
@@ -866,8 +856,8 @@ void Welt::applyAdditional1(std::vector<Enemy*>& target, Character& character, B
                 buff.isChar = true;
                 buff.isSkill = true;
                 buff.isDoT = false;
-                buff.value = additional1DmgBoost * buff.stack;
-                buff.duration = 2; // 追加能力1のターン数を設定
+                buff.value = mTable.getAdditional1Value() * buff.stack;
+                buff.duration = mTable.getAdditional1Duration();
                 buff.stack = 1;
                 character.addBuff(buff);
             }
@@ -879,8 +869,8 @@ void Welt::applyAdditional1(std::vector<Enemy*>& target, Character& character, B
                     {
                         removeBuffEffect(buff);
                         buff.stack += 1;
-                        buff.duration = 2;
-                        if(buff.stack <= additional1MaxStack) buff.value = additional1DmgBoost * buff.stack;
+                        buff.duration = mTable.getAdditional1Duration();
+                        if(buff.stack <= mTable.getAdditional1MaxStack()) buff.value = mTable.getAdditional1Value() * buff.stack;
                         applyBuffEffect(buff);
                     }
                 }

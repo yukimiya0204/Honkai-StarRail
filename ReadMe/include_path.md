@@ -333,21 +333,13 @@
 
 ## `SilvermaneSoldierTables.h` (1) 派生
 
-## `SilverWolf_EnhancedTables.cpp` (1)
-- `SilverWolf_EnhancedTables.h` (1)
-
-## `SilverWolf_EnhancedTables.h` (1) 派生
-
-## `SilverWolfDamageCalc.cpp` (1)
-- `SilverWolfDamageCalc.h` (2)
-
-## `SilverWolfEnhancedDamageCalc.cpp` (1)
-- `SilverWolfEnhancedDamageCalc.h` (2)
-
 ## `SilverWolfTables.cpp` (1)
 - `SilverWolfTables.h` (1)
 
 ## `SilverWolfTables.h` (1) 派生
+
+## `SilverWolfDamageCalc.cpp` (1)
+- `SilverWolfDamageCalc.h` (2)
 
 ## `Sneering.h` (1) 派生
 
@@ -547,10 +539,6 @@
 ## `SilverWolfDamageCalc.h` (2) 派生
 - `Calc.h` (5)
 - `SilverWolfTables.h` (1)
-
-## `SilverWolfEnhancedDamageCalc.h` (2) 派生
-- `Calc.h` (5)
-- `SilverWolf_EnhancedTables.h` (1)
 
 ## `Status.h` (2)
 - `BuffId.h` (0)
@@ -1257,13 +1245,6 @@
 - `Enemy.h` (4)
 - `SilverWolfDamageCalc.h` (2)
 
-## `SilverWolf_Enhanced.h` (5) 派生
-- `vector` (対象外)
-- `string` (対象外)
-- `Character.h` (4)
-- `Enemy.h` (4)
-- `SilverWolfEnhancedDamageCalc.h` (2)
-
 ## `SomethingIrreplaceable.cpp` (5)
 - `SomethingIrreplaceable.h` (1)
 - `Character.h` (4)
@@ -1502,17 +1483,6 @@
 - `cstdio` (対象外)
 - `ctime` (対象外)
 - `SilverWolf.h` (5)
-- `BattleLog.h` (3)
-- `DoTCalc.h` (2)
-- `Calc.h` (5)
-- `BattleSimulator.h` (3)
-- `JsonLoader.h` (6)
-- `BattleContext.h` (4)
-
-## `SilverWolf_Enhance.cpp` (9)
-- `cstdio` (対象外)
-- `ctime` (対象外)
-- `SilverWolf_Enhanced.h` (5)
 - `BattleLog.h` (3)
 - `DoTCalc.h` (2)
 - `Calc.h` (5)

@@ -211,5 +211,6 @@ Tables:
     
 追加能力3:
 	float additional3BoostValue					追加能力3 バフ 会心率上昇%
+	float additional3HpAboveRate				追加能力3 バフ発動に必要なHP割合
     
 */

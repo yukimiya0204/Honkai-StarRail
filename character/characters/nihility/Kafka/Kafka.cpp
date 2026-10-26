@@ -24,18 +24,8 @@ Kafka::Kafka()
     mTable.Inititalize(&status);
     mDamageCalc.SetTable(&mTable);
 
-    
-    //軌跡レベル　上から通常　スキル　ウルト　天賦　秘技
-
-    BasicAttackHitCount = 2;
-    SkillHitCount = 3;
-    FollowUpHitCount = 6;
-    giftMaxStack = 2;
+    giftMaxStack = mTable.getGiftMaxHitCount();
     giftCurrentStack = 0;
-
-    status.AdditionalAbility1_isOn = true;//昇格2 true or false
-    status.AdditionalAbility2_isOn = true;//昇格4 true or false
-    status.AdditionalAbility3_isOn = true;//昇格6 true or false
 
 }
 
@@ -47,6 +37,8 @@ Kafka::~Kafka()
 void Kafka::applySkillDoTDebuff(Enemy& target, BattleContext& ctx, const std::string& type)
 {
     float doTTrajectory = 0.0f;
+    float dmg_total = 0.0f;
+    float dmg = 0.0f;
     if(type == "main")
     {
         // メインターゲットに対して持続ダメージ系デバフを発動させる処理
@@ -58,53 +50,33 @@ void Kafka::applySkillDoTDebuff(Enemy& target, BattleContext& ctx, const std::st
         doTTrajectory = mTable.Kafka_SkillDoTAdjacentTrajectoryTable.Get();
     }
 
-    if(std::any_of(target.buffs.begin(), target.buffs.end(), [](const BuffEntry& b){ return b.isDoT; }))
+   for(auto& buff : target.buffs)
     {
-        for(auto& buff : target.buffs)
+        if(buff.isDoT && buff.isSkill && !buff.isImmobile)
         {
-            if(buff.isDoT)
-            {
-                Character* character = ctx.getCharacterById(buff.sourceId);
-                if(character->isSamePath)
-                {
-                    character->lightcone->onDoT(ctx, &target, character->id);
-                }
-                if(buff.isDoT && buff.isSkill) 
-                {
-                    applySkillDoTFromSkillDoT(target, ctx, *character, buff, doTTrajectory);
-                }
-                else
-                {
-                    applySkillDoTFromDoT(target, ctx, *character, buff, doTTrajectory);
-                }
-            }
+            dmg = target.SkillDoTDmg(ctx, buff, this) * doTTrajectory;
         }
+        else if(buff.isDoT && !buff.isImmobile) 
+        {
+            dmg = target.DoTDmg(ctx, buff, this) * doTTrajectory;
+        }
+        dmg_total += dmg;
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "dot" );
     }   
+    BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "dot_total" );
+
+    target.takeDamage(static_cast<int>(dmg_total), this, "skill_dot", ctx);
 }
 
-void Kafka::applySkillDoTFromDoT(Enemy& target, BattleContext& ctx, Character& character, BuffEntry& buff, float trajectory)
-{
-    float dmg = target.DoTDmg(ctx, buff, &character) * trajectory;
-    
-    target.takeDamage(static_cast<int>(dmg), this, "skill_dot", ctx);
-    BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "dot" );
-
-}
-
-void Kafka::applySkillDoTFromSkillDoT(Enemy& target, BattleContext& ctx, Character& character, BuffEntry& buff, float trajectory)
-{
-    float dmg = target.SkillDoTDmg(ctx, buff, &character) * trajectory;
-    
-    target.takeDamage(static_cast<int>(dmg), this, "skill_dot", ctx);
-    
-    BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "dot" );
-
-    
-}
 
 void Kafka::applyUlt(Enemy& target, BattleContext& ctx)
 {
-    applyUltDoTDebuff(target, ctx);
+    float roll = mDamageCalc.DebuffHitRate_calc(mTable.getUltBaseRate(), status.EffectHit, 
+        target.status.EffectRes, target.status.Shock_RES);
+    if(RandomGen::getRandomFloat() < roll)
+    {
+        applyUltDoTDebuff(target, ctx);
+    }
     applyUltDoT(target, ctx);
 }
 
@@ -121,21 +93,127 @@ void Kafka::applyUltDoTDebuff(Enemy& target, BattleContext& ctx)
     buff.isSkill = true;
     buff.isDoT = true;
     buff.value = mTable.Kafka_UltDoTQuickDebuffTrajectoryTable.Get();
-    buff.duration = 2; 
+    buff.duration = mTable.getUltDoTDebuffDuration(); 
     buff.durationType = DURATION_TYPE_TURN;
 
     target.removeBuffByBuffId(DEBUFFID_KAFKA_ULT_SHOCK);
     target.addBuff(buff);
 }
 
+//修正
+
 void Kafka::applyUltDoT(Enemy& target, BattleContext& ctx)
 {
-    if(!target.isBuffIdActive(DEBUFFID_KAFKA_ULT_SHOCK)) return;
-    BuffEntry* buff = target.getBuff(DEBUFFID_KAFKA_ULT_SHOCK);
-    float dmg = target.SkillDoTDmg(ctx, *buff, this) * mTable.Kafka_UltDoTQuickDebuffTrajectoryTable.Get();
-    BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "dot" );
+    float dmg_total = 0.0f;
+    float dmg = 0.0f;
+    for(auto& buff : target.buffs)
+    {
+        if(buff.isDoT && buff.isSkill && !buff.isImmobile)
+        {
+            dmg = target.SkillDoTDmg(ctx, buff, this) * mTable.Kafka_UltDoTQuickDebuffTrajectoryTable.Get();
+        }
+        else if(buff.isDoT && !buff.isImmobile) 
+        {
+            dmg = target.DoTDmg(ctx, buff, this) * mTable.Kafka_UltDoTQuickDebuffTrajectoryTable.Get();        }
+        dmg_total += dmg;
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "dot" );
+    }   
+    BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "dot_total" );
 
-    target.takeDamage(static_cast<int>(dmg), this, "ult_dot", ctx);
+    target.takeDamage(static_cast<int>(dmg_total), this, "ult_dot", ctx);
+}
+
+void Kafka::applyFollowUpDoTDebuff(Enemy& target, BattleContext& ctx)
+{
+    BuffEntry buff = {};
+    buff.sourceId = id; // アタッカーのIDを設定
+    buff.uniqueId = -1;
+    buff.either = DEBUFF;
+    buff.buffId = DEBUFFID_KAFKA_ULT_SHOCK;
+    buff.type = DEBUFF_SHOCK; // ウルトの行動遅延デバフのタイプを設定
+    buff.isOwnBuff = false;
+    buff.isChar = true;
+    buff.isSkill = true;
+    buff.isDoT = true;
+    buff.value = mTable.Kafka_UltDoTQuickDebuffTrajectoryTable.Get();
+    buff.duration = mTable.getFollowUpDoTDebuffDuration(); 
+    buff.durationType = DURATION_TYPE_TURN;
+
+    target.removeBuffByBuffId(DEBUFFID_KAFKA_ULT_SHOCK);
+    target.addBuff(buff);
+}
+
+void Kafka::applyAdditional1(BattleContext& ctx)
+{
+    std::vector<Character*>& party = ctx.getParty();
+    for(auto& member : party)
+    {
+        if(member == this || !member->isAlive()) continue;
+        if(member->isBuffIdActive(BUFFID_KAFKA_ADDITIONAL1))
+        {
+            if(member->status.EffectHit < mTable.getAdditional1Thershold())
+            {
+                member->removeBuffByBuffId(BUFFID_KAFKA_ADDITIONAL1);                    
+            }
+        }
+        else
+        {   
+            if(member->status.EffectHit >= getAdditional1Thershold())
+            {
+                BuffEntry buff = {};
+                buff.sourceId = id; // アタッカーのIDを設定
+                buff.uniqueId = -1;
+                buff.either = BUFF;
+                buff.buffId = BUFFID_KAFKA_ADDITIONAL1;
+                buff.type = BUFF_ATK_UP; // 追加能力1のタイプを設定
+                buff.isOwnBuff = true;
+                buff.isChar = true;
+                buff.isSkill = true;
+                buff.value = getAdditional1BValue(); // 必要に応じて値を設定
+                buff.duration = -1; 
+                buff.durationType = DURATION_TYPE_FOREVER;
+
+            member->addBuff(buff);
+            }
+        }
+        
+    }
+}
+
+void Kafka::applyAdditional2(Enemy& target, BattleContext& ctx)
+{
+    if(target.isBuffTypeActive(DEBUFF_SHOCK))
+    {
+        gainEP(additional2EP);
+    }
+}
+
+void Kafka::applyAdditional3GiftStackRefresh()
+{
+    if(giftCurrentStack < giftMaxStack)
+        giftCurrentStack += additional3RefreshValue;
+}
+
+void Kafka::applyAdditional3(Enemy& target, BattleContext& ctx)
+{
+    float dmg_total = 0.0f;
+    float dmg = 0.0f;
+    for(auto& buff : target.buffs)
+    {
+        if(buff.isDoT && buff.isSkill && !buff.isImmobile)
+        {
+            dmg = target.SkillDoTDmg(ctx, buff, this) * additional3QuickDebuff;
+        }
+        else if(buff.isDoT && !buff.isImmobile) 
+        {
+            dmg = target.DoTDmg(ctx, buff, this) * additional3QuickDebuff;
+        }
+        dmg_total += dmg;
+        BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "dot" );
+    }   
+    BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "dot_total" );
+
+    target.takeDamage(static_cast<int>(dmg_total), this, "ult_dot", ctx);
 }
 
 
@@ -290,11 +368,6 @@ void Kafka::useSkill(Enemy& target, BattleContext& ctx, int select)
         lightcone->onLastInspectEnemylightcone(ctx, t, id);
         //キャラの処理
         applySkillDoTDebuff(*t, ctx, "adjacent");
-       
-        if(t->isFirstToughnessBreak())
-        {
-            t->resetFirstToughness();
-        }
     }
 
     //遺物の処理
@@ -416,7 +489,6 @@ void Kafka::applyFollowUp(Enemy& target, BattleContext& ctx, int select)
     //キャラの処理
     onFirstFollowUpAttackCharacter(targetEnemies, ctx, select);
     applyUltDoTDebuff(target, ctx);
-    onFollowUpAttack(targetEnemies, ctx, select);
 
     //EPの追加
     gainEP(10.0f);

@@ -10,15 +10,15 @@ void SilverWolfDamageCalc::SetTable(void* table)
     mTable = static_cast<SilverWolfTables*>(table);
 }
 
-float SilverWolfDamageCalc::Damage(Character* c, Enemy* e, 
-	AttackType type, 
-	int HitCount, bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+float SilverWolfDamageCalc::Damage(Character* c, Enemy* e, AttackType type, 
+	int HitCount, 
+	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
 
 	switch(type)
 	{
 		case Basic: return Basic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
-        case Skill: return Skill_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+		case Skill: return Skill_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
 		case Ultimate: return Ult_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
 		default: return 0.0f;
 	}

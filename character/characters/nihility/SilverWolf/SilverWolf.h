@@ -96,6 +96,7 @@ private:
 
     void applySkill(Enemy& target, BattleContext& ctx);
     Element selectCharactersElement(std::vector<Character*>& party);
+    Element getElementFromBuffId(BuffId buffId);
     BuffId getElementToBuffId(Element element);
     bool isElementDebuffApplied(Enemy& target);
     void removeAppliedElementDebuff(Enemy& target, BuffId element);
@@ -112,14 +113,16 @@ private:
     void applyGiftSpdDownDebuff(Enemy& target, BattleContext& ctx);
 
     void applyAdditional1(Enemy& target, BattleContext& ctx);
-    void applyAdditional3(Enemy& target, BattleContext& ctx);
+    void applyAdditional3();
     
-
-    int BasicAttackHitCount;
     BuffId AppliedElement;
-    float SkillBaseRate = 1.0f;
 
-    float AdditionalAbility3_DebuffRate = 0.03f;
+    typedef enum
+    {
+        DEBUFF_GIFT_ATK_DOWN,
+        DEBUFF_GIFT_DEF_DOWN,
+        DEBUFF_GIFT_SPD_DOWN
+    }DEBUFF_GIFT_TYPE;
        
 };
 
@@ -136,7 +139,7 @@ private:
 useBasicAttack関数
     敵単体にBasicAttackTrajctoryTable()のダメージを与える。
 useSkill関数
-    敵単体に攻撃する。弱点埋め込みを発動する。埋め込む弱点は味方が持つ弱点をランダムで一つ選ぶ。
+    敵単体に攻撃する。弱点埋め込みを発動する。パーティの1枠目のキャラの属性を優先的に埋め込む。
     その弱点を敵が有するときは何も発動しない
     弱点を有しないときは弱点を埋め込み、デバフを発動させる。
 

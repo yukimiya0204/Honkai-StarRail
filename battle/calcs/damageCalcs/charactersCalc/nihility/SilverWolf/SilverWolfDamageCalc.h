@@ -9,7 +9,8 @@ public:
 	virtual ~SilverWolfDamageCalc();
 	void SetTable(void* table) override;
 	float Damage(Character* c, Enemy* e, AttackType type,
-		int HitCount, bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
+		int HitCount, 
+		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
 private:
 	SilverWolfTables* mTable;
 	float Basic_DamageCalc(Character* c, Enemy* e,
@@ -21,6 +22,5 @@ private:
 	float Ult_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
 		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
-	
 	float Basic_HitCount(int hitCount);
 };

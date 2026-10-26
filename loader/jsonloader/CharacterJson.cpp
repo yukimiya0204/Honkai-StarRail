@@ -56,14 +56,14 @@ Status CharacterJson::loadCharacterStatus(const std::string& name) {
     s.EnergyRegene  = data.value("EnergyRegene", 1.0f); // 初期値1.0fのためそのまま維持
     s.EffectHit     = data.value("EffectHit", 0.0f);
     s.EffectRes     = data.value("EffectRes", 0.0f);
-    s.BleedRes      = data.value("BleedRes", 0.0f);
-    s.BurnRes       = data.value("BurnRes", 0.0f);
-    s.FrozenRes     = data.value("FrozenRes", 0.0f);
-    s.ShockRes      = data.value("ShockRes", 0.0f);
-    s.WindSheerRes  = data.value("WindSheerRes", 0.0f);
-    s.EntanglementRes = data.value("EntanglementRes", 0.0f);
-    s.ImprisonmentRes = data.value("ImprisonmentRes", 0.0f);
-    s.ControlEffectsRes = data.value("ControlEffectsRes", 0.0f);
+    s.Bleed_RES      = data.value("Bleed_RES", 0.0f);
+    s.Burn_RES       = data.value("Burn_RES", 0.0f);
+    s.Frozen_RES     = data.value("Frozen_RES", 0.0f);
+    s.Shock_RES      = data.value("Shock_RES", 0.0f);
+    s.WindShear_RES  = data.value("WindSheer_RES", 0.0f);
+    s.Entanglement_RES = data.value("Entanglement_RES", 0.0f);
+    s.Imprisonment_RES = data.value("Imprisonment_RES", 0.0f);
+    s.ControlEffects_RES = data.value("ControlEffects_RES", 0.0f);
     s.Elation       = data.value("Elation", 0.0f);
 
     s.Shield        = data.value("Shield", 0.0f);
@@ -186,14 +186,14 @@ Status CharacterJson::loadEnemyStatus(const std::string& name) {
 
     s.EffectHit     = data.value("EffectHit", 0.0f);
     s.EffectRes     = data.value("EffectRes", 0.0f);
-    s.BleedRes      = data.value("BleedRes",  0.0f);
-    s.BurnRes       = data.value("BurnRes", 0.0f);
-    s.FrozenRes     = data.value("FrozenRes", 0.0f);
-    s.ShockRes      = data.value("ShockRes", 0.0f);
-    s.WindSheerRes  = data.value("WindSheerRes", 0.0f);
-    s.EntanglementRes = data.value("EntanglementRes", 0.0f);
-    s.ImprisonmentRes = data.value("ImprisonmentRes", 0.0f);
-    s.ControlEffectsRes = data.value("ControlEffectsRes", 0.0f);
+    s.Bleed_RES      = data.value("Bleed_RES",  0.0f);
+    s.Burn_RES       = data.value("Burn_RES", 0.0f);
+    s.Frozen_RES     = data.value("Frozen_RES", 0.0f);
+    s.Shock_RES      = data.value("Shock_RES", 0.0f);
+    s.WindShear_RES  = data.value("WindSheer_RES", 0.0f);
+    s.Entanglement_RES = data.value("Entanglement_RES", 0.0f);
+    s.Imprisonment_RES = data.value("Imprisonment_RES", 0.0f);
+    s.ControlEffects_RES = data.value("ControlEffects_RES", 0.0f);
 
     // 属性耐性
     s.Fire_RES      = data.value("Fire_RES", 0.0f);

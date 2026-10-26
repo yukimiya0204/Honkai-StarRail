@@ -94,6 +94,7 @@ public:
 private:
     //スキルのシールド所持ターンは後
 
+    void applyGiftForDeathIfActive(BattleContext& ctx);
     void applySkillDebuffs(BattleContext& ctx, Enemy& target);
     void applyUltimateShieldBuff(BattleContext& ctx, Character& target);
     float skillBaseHitRate;

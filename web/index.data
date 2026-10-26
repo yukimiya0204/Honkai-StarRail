@@ -154,20 +154,6 @@
         "EffectHit" : 0.18,
         "Quantum_DMG_Boost": 0.08
     },
-    "SilverWolf_Enhanced": {
-        "Hp"    : 10470,
-        "level"    : 80,
-        "Atk"      : 640,
-        "Def"      : 460,
-        "Spd"      : 107,
-        "CritRate" : 0.05,
-        "CritDmg"  : 0.50,
-        "MaxEP"    : 110.0,
-        "AbleEP"   : 110.0,
-        "AtkBoost": 0.28,
-        "EffectHit" : 0.18,
-        "Quantum_DMG_Boost": 0.08
-    },
     "Blade": {
         "Hp"    : 13580,
         "level"    : 80,

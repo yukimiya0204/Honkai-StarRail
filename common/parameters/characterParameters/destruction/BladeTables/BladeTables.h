@@ -170,8 +170,8 @@ Tables:
     float enhancedBasicAttackReduction_Main       強化通常攻撃 靭性削り
     float enhancedBasicAttackReduction_Adjacent   強化通常攻撃 隣接靭性削り
     -----命中回数-----
-    float basicAttackHitCount                     通常攻撃 命中回数
-    float enhancedBasicHitCount                   強化通常攻撃 命中回数
+    int basicAttackHitCount                       通常攻撃 命中回数
+    int enhancedBasicHitCount                     強化通常攻撃 命中回数
     -----その他-----
     float basicHpConsumeRate                      通常攻撃 HP消費率
 
@@ -179,7 +179,7 @@ Tables:
     -----EP獲得量-----
     float skillEP                                 スキル 獲得EP
     -----命中回数-----
-    float skillHitCount                           スキル 命中回数
+    int skillHitCount                             スキル 命中回数
     -----バフパラメータ-----
     int skillDmgBoostBuffDuration                 スキル バフ ダメージ増加持続時間
     -----その他-----
@@ -197,7 +197,7 @@ Tables:
     -----靭性削り量-----
     float followUpReduction                       追加攻撃 靭性削り
     -----命中回数-----
-    float followUpHitCount                        追加攻撃 命中回数
+    int followUpHitCount                          追加攻撃 命中回数
     -----チャージスタック-----
     int giftMaxStack                              追加攻撃 チャージスタック最大数
     int giftResetStack                            追加攻撃 チャージスタックリセット値

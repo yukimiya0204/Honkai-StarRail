@@ -1,8 +1,10 @@
-# 銀狼（Silver Wolf）
+# 銀狼
 
 - レアリティ：★5
 - 運命：虚無
 - 属性：量子
+
+Star Rail Station Wikiの銀狼のプロフィールと能力構成に基づいて記載しています。
 
 ## 通常攻撃（軌跡Lv.1）
 **|システム警告|**：指定した敵1体に攻撃力50%分の量子属性ダメージを与える。
@@ -46,4 +48,4 @@
 ## 星魂6
 **オーバーレイネットワーク**：敵のデバフ1つにつき、その敵に対する銀狼の与ダメージを20%上げる。最大100%。
 
-参照：[Star Rail Station Wiki - 銀狼](https://starrailstation.com/jp/character/silverwolf)。技の倍率とレベル依存値は軌跡Lv.1で記載。効果は条件や数値を保って説明しています。
+参照：[Star Rail Station Wiki - 銀狼](https://starrailstation.com/jp/character/silverwolf)。技の倍率とレベル依存値は軌跡Lv.1で記載しています。

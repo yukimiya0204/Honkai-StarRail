@@ -165,22 +165,22 @@ void Base::applyBuffEffect(const BuffEntry& buff){
         case DEBUFF_EFFECT_HIT_DOWN: status.EffectHit -= buff.value; break;
         case DEBUFF_EFFECT_RES_DOWN: status.EffectRes -= buff.value; break;
         //=====デバフ付与耐性=====
-        case BUFF_BLEED_RES: status.BleedRes += buff.value; break;
-        case DEBUFF_BLEED_RES: status.BleedRes -= buff.value; break;
-        case BUFF_BURN_RES: status.BurnRes += buff.value; break;
-        case DEBUFF_BURN_RES: status.BurnRes -= buff.value; break;
-        case BUFF_FROZEN_RES: status.FrozenRes += buff.value; break;
-        case DEBUFF_FROZEN_RES: status.FrozenRes -= buff.value; break;
-        case BUFF_SHOCK_RES: status.ShockRes += buff.value; break;
-        case DEBUFF_SHOCK_RES: status.ShockRes -= buff.value; break;
-        case BUFF_WIND_SHEER_RES: status.WindSheerRes += buff.value; break;
-        case DEBUFF_WIND_SHEER_RES: status.WindSheerRes -= buff.value; break;
-        case BUFF_ENTANGLEMENT_RES: status.EntanglementRes += buff.value; break;
-        case DEBUFF_ENTANGLEMENT_RES: status.EntanglementRes -= buff.value; break;
-        case BUFF_IMPRISONMENT_RES: status.ImprisonmentRes += buff.value; break;
-        case DEBUFF_IMPRISONMENT_RES: status.ImprisonmentRes -= buff.value; break;
-        case BUFF_CONTROL_EFFECTS_RES: status.ControlEffectsRes += buff.value; break;
-        case DEBUFF_CONTROL_EFFECTS_RES: status.ControlEffectsRes -= buff.value; break;
+        case BUFF_BLEED_RES: status.Bleed_RES += buff.value; break;
+        case DEBUFF_BLEED_RES: status.Bleed_RES -= buff.value; break;
+        case BUFF_BURN_RES: status.Burn_RES += buff.value; break;
+        case DEBUFF_BURN_RES: status.Burn_RES -= buff.value; break;
+        case BUFF_FROZEN_RES: status.Frozen_RES += buff.value; break;
+        case DEBUFF_FROZEN_RES: status.Frozen_RES -= buff.value; break;
+        case BUFF_SHOCK_RES: status.Shock_RES += buff.value; break;
+        case DEBUFF_SHOCK_RES: status.Shock_RES -= buff.value; break;
+        case BUFF_WIND_SHEER_RES: status.WindShear_RES += buff.value; break;
+        case DEBUFF_WIND_SHEER_RES: status.WindShear_RES -= buff.value; break;
+        case BUFF_ENTANGLEMENT_RES: status.Entanglement_RES += buff.value; break;
+        case DEBUFF_ENTANGLEMENT_RES: status.Entanglement_RES -= buff.value; break;
+        case BUFF_IMPRISONMENT_RES: status.Imprisonment_RES += buff.value; break;
+        case DEBUFF_IMPRISONMENT_RES: status.Imprisonment_RES -= buff.value; break;
+        case BUFF_CONTROL_EFFECTS_RES: status.ControlEffects_RES += buff.value; break;
+        case DEBUFF_CONTROL_EFFECTS_RES: status.ControlEffects_RES -= buff.value; break;
 
         //=====治癒量=====
         case BUFF_HEALING_RATE_UP: status.outGoingHealingBoost += buff.value; break;
@@ -390,22 +390,22 @@ void Base::removeBuffEffect(const BuffEntry& buff){
         case DEBUFF_EFFECT_HIT_DOWN: status.EffectHit += buff.value; break;
         case DEBUFF_EFFECT_RES_DOWN: status.EffectRes += buff.value; break;
 
-        case BUFF_BLEED_RES: status.BleedRes -= buff.value; break;
-        case DEBUFF_BLEED_RES: status.BleedRes += buff.value; break;
-        case BUFF_BURN_RES: status.BurnRes -= buff.value; break;
-        case DEBUFF_BURN_RES: status.BurnRes += buff.value; break;
-        case BUFF_FROZEN_RES: status.FrozenRes -= buff.value; break;
-        case DEBUFF_FROZEN_RES: status.FrozenRes += buff.value; break;
-        case BUFF_SHOCK_RES: status.ShockRes -= buff.value; break;
-        case DEBUFF_SHOCK_RES: status.ShockRes += buff.value; break;
-        case BUFF_WIND_SHEER_RES: status.WindSheerRes -= buff.value; break;
-        case DEBUFF_WIND_SHEER_RES: status.WindSheerRes += buff.value; break;
-        case BUFF_ENTANGLEMENT_RES: status.EntanglementRes -= buff.value; break;
-        case DEBUFF_ENTANGLEMENT_RES: status.EntanglementRes += buff.value; break;
-        case BUFF_IMPRISONMENT_RES: status.ImprisonmentRes -= buff.value; break;
-        case DEBUFF_IMPRISONMENT_RES: status.ImprisonmentRes += buff.value; break;
-        case BUFF_CONTROL_EFFECTS_RES: status.ControlEffectsRes -= buff.value; break;
-        case DEBUFF_CONTROL_EFFECTS_RES: status.ControlEffectsRes += buff.value; break;
+        case BUFF_BLEED_RES: status.Bleed_RES -= buff.value; break;
+        case DEBUFF_BLEED_RES: status.Bleed_RES += buff.value; break;
+        case BUFF_BURN_RES: status.Burn_RES -= buff.value; break;
+        case DEBUFF_BURN_RES: status.Burn_RES += buff.value; break;
+        case BUFF_FROZEN_RES: status.Frozen_RES -= buff.value; break;
+        case DEBUFF_FROZEN_RES: status.Frozen_RES += buff.value; break;
+        case BUFF_SHOCK_RES: status.Shock_RES -= buff.value; break;
+        case DEBUFF_SHOCK_RES: status.Shock_RES += buff.value; break;
+        case BUFF_WIND_SHEER_RES: status.WindShear_RES -= buff.value; break;
+        case DEBUFF_WIND_SHEER_RES: status.WindShear_RES += buff.value; break;
+        case BUFF_ENTANGLEMENT_RES: status.Entanglement_RES -= buff.value; break;
+        case DEBUFF_ENTANGLEMENT_RES: status.Entanglement_RES += buff.value; break;
+        case BUFF_IMPRISONMENT_RES: status.Imprisonment_RES -= buff.value; break;
+        case DEBUFF_IMPRISONMENT_RES: status.Imprisonment_RES += buff.value; break;
+        case BUFF_CONTROL_EFFECTS_RES: status.ControlEffects_RES -= buff.value; break;
+        case DEBUFF_CONTROL_EFFECTS_RES: status.ControlEffects_RES += buff.value; break;
 
         //=====治癒量=====
         case BUFF_HEALING_RATE_UP: status.outGoingHealingBoost -= buff.value; break;

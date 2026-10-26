@@ -226,7 +226,7 @@ static const std::vector<CharInfo> masterList = {
     {"Asta", "アスター", CHARACTER_ID_ASTA}, {"Herta", "ヘルタ", CHARACTER_ID_HERTA}, {"Bronya", "ブローニャ", CHARACTER_ID_BRONYA},
     {"Seele", "ゼーレ", CHARACTER_ID_SEELE}, {"Tingyun", "停雲", CHARACTER_ID_TINGYUN}, {"Pela", "ペラ", CHARACTER_ID_PELA},
     {"Sampo", "サンポ", CHARACTER_ID_SAMPO}, {"Jing Yuan", "景元", CHARACTER_ID_JING_YUAN}, {"Sushang", "素裳", CHARACTER_ID_SUSHANG},
-    {"Bailu", "白露", CHARACTER_ID_BAILU}, {"Yanqing", "彦卿", CHARACTER_ID_YANQING}, {"Silver Wolf", "銀狼", CHARACTER_ID_SILVER_WOLF},
+    {"Bailu", "白露", CHARACTER_ID_BAILU}, {"Yanqing", "彦卿", CHARACTER_ID_YANQING},
     {"Luocha", "羅刹", CHARACTER_ID_LUOCHA}, {"Yukong", "御空", CHARACTER_ID_YUKONG}, {"Blade", "刃", CHARACTER_ID_BLADE},
     {"Kafka", "カフカ", CHARACTER_ID_KAFKA}, {"Luka", "ルカ", CHARACTER_ID_LUKA}, {"Dan Heng Imbibitor Lunae", "丹恒・飲月", CHARACTER_ID_DAN_HENG_IMBIBITOR_LUNAE},
     {"Fu Xuan", "符玄", CHARACTER_ID_FU_XUAN}, {"Lynx", "リンクス", CHARACTER_ID_LYNX}, {"Jingliu", "鏡流", CHARACTER_ID_JINGLIU},
@@ -238,7 +238,7 @@ static const std::vector<CharInfo> masterList = {
     {"Aventurine", "アベンチュリン", CHARACTER_ID_AVENTURINE}, {"Robin", "ロビン", CHARACTER_ID_ROBIN}, {"Boothill", "ブートヒル", CHARACTER_ID_BOOTHILL},
     {"Firefly", "ホタル", CHARACTER_ID_FIREFLY}, {"Jade", "ジェイド", CHARACTER_ID_JADE}, {"Yunli", "雲璃", CHARACTER_ID_YUNLI},
     {"Jiaoqiu", "椒丘", CHARACTER_ID_JIAOQIU}, {"Feixiao", "飛霄", CHARACTER_ID_FEIXIAO}, {"Lingsha", "霊砂", CHARACTER_ID_LINGSHA}, {"Clara", "クララ", CHARACTER_ID_CLARA},
-    {"SilverWolf_Enhanced", "銀狼（強化）", CHARACTER_ID_SILVER_WOLF_ENHANCED}
+    {"SilverWolf", "銀狼", CHARACTER_ID_SILVER_WOLF}
 };
 
 // --- static メンバ変数の実体定義 ---

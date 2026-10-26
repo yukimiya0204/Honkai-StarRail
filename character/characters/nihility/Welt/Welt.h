@@ -96,7 +96,7 @@ private:
     WeltTables mTable;
 
     void applySkillSpdDownDebuff(Enemy& target, BattleContext& ctx); //スキルの行動遅延
-    void applyImprisonedDebuff(Enemy& target, BattleContext& ctx); //封印の行動不能
+    void applyUltImprisonedDebuff(Enemy& target, BattleContext& ctx); //封印の行動不能
     void applyUltSpdDownDebuff(Enemy& target, BattleContext& ctx); //ウルトの行動遅延
     void applyUltActionPointDebuff(Enemy& target, BattleContext& ctx); //ウルトの行動ポイント減少
     void applyUltWeightlessDebuff(Enemy& target, BattleContext& ctx); //ウルトの無重力
@@ -110,22 +110,5 @@ private:
     void applyAdditional3(BattleContext& ctx); //追加能力3
     void applyAdditional3Effect(float changeEffectHitToAtk, BattleContext& ctx); //追加能力3の効果
     void applyAdditional3GainEp(Enemy& target, BattleContext& ctx); //追加能力3のEP獲得
-    float ultBaseHitRate;
-    float ultWeightlessRateByAttack;
-    float additional1DmgBoost;
-    int additional1MaxStack;
 
-
-    float Additional2MultiplierForBasic;
-    float Additional2MultiplierForSkill;
-
-    float Additional3EffectHitLimit;
-    float Additional3AtkBoost;
-    int Additional3MaxStack;
-    float Additional3OverFlowStep;
-
-    int BasicAttackHitCount;
-    int SkillHitCount;
-    int UltHitCount;
-       
 };

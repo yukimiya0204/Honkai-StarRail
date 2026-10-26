@@ -52,7 +52,7 @@ bool Himeko::hasBurnOrHimekoDebuff(const Enemy& target) const
 void Himeko::HimekoAdditional1(Enemy& target)
 {
     if(!status.AdditionalAbility1_isOn) return;
-    float realchance = mDamageCalc.DebuffHitRate_calc(0.50f, status.EffectHit, target.status.EffectRes, target.status.BurnRes);
+    float realchance = mDamageCalc.DebuffHitRate_calc(0.50f, status.EffectHit, target.status.EffectRes, target.status.Burn_RES);
     // 乱数生成の初期化
     float roll = RandomGen::getRandomFloat();
     if(roll <= realchance)

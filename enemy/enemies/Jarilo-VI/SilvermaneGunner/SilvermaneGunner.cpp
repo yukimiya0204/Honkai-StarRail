@@ -36,7 +36,7 @@ void SilvermaneGunner::act(BattleContext& ctx) {
 }
 
 void SilvermaneGunner::Piercing_Grenade(Character& c, BattleContext& ctx){
-    float realchance = mDamageCalc.DebuffHitRate_calc(mTable.getBaseRate(), status.EffectHit, c.status.EffectRes, c.status.BleedRes);
+    float realchance = mDamageCalc.DebuffHitRate_calc(mTable.getBaseRate(), status.EffectHit, c.status.EffectRes, c.status.Bleed_RES);
     float roll = RandomGen::getRandomFloat();
 
     if(roll <= realchance){
@@ -59,5 +59,4 @@ void SilvermaneGunner::Piercing_Grenade(Character& c, BattleContext& ctx){
         printf("[Piercing_Grenade]追加した\n");
     }
 }
-
 

@@ -199,52 +199,6 @@ std::string commentedBuff(BuffEntry& buff, BattleContext& ctx){
     case DEBUFFID_SILVERWOLF_ADDITIONAL3:
         oss << "コメント: " << buff.value * 100 << "%。" << buff.duration << "ターン。";
         break;
-    // 銀郎強化版
-    case DEBUFFID_SILVERWOLF_ENHANCED_SKILL_ELEMENT_PHYSICAL_EMBEDDING:
-        oss << "コメント: " << buff.value * 100 << "%。" << buff.duration << "ターン。";
-        break;
-    case DEBUFFID_SILVERWOLF_ENHANCED_SKILL_ELEMENT_FIRE_EMBEDDING:
-        oss << "コメント: " << buff.value * 100 << "%。" << buff.duration << "ターン。";
-        break;
-    case DEBUFFID_SILVERWOLF_ENHANCED_SKILL_ELEMENT_ICE_EMBEDDING:
-        oss << "コメント: " << buff.value * 100 << "%。" << buff.duration << "ターン。";
-        break;
-    case DEBUFFID_SILVERWOLF_ENHANCED_SKILL_ELEMENT_LIGHTNING_EMBEDDING:
-        oss << "コメント: " << buff.value * 100 << "%。" << buff.duration << "ターン。";
-        break;
-    case DEBUFFID_SILVERWOLF_ENHANCED_SKILL_ELEMENT_WIND_EMBEDDING:
-        oss << "コメント: " << buff.value * 100 << "%。" << buff.duration << "ターン。";
-        break;
-    case DEBUFFID_SILVERWOLF_ENHANCED_SKILL_ELEMENT_IMAGINARY_EMBEDDING:
-        oss << "コメント: " << buff.value * 100 << "%。" << buff.duration << "ターン。";
-        break;
-    case DEBUFFID_SILVERWOLF_ENHANCED_SKILL_ELEMENT_QUANTUM_EMBEDDING:
-        oss << "コメント: " << buff.value * 100 << "%。" << buff.duration << "ターン。";
-        break;
-    case DEBUFFID_SILVERWOLF_ENHANCED_SKILL_ELEMENT_NONE:
-        oss << "コメント: " << buff.value * 100 << "%。" << buff.duration << "ターン。";
-        break;
-    case DEBUFFID_SILVERWOLF_ENHANCED_SKILL_ELEMENT_RES_DOWN:
-        oss << "コメント: " << buff.value * 100 << "%。" << buff.duration << "ターン。";
-        break;
-    case DEBUFFID_SILVERWOLF_ENHANCED_SKILL_ALL_ELEMENT_RES_DOWN:
-        oss << "コメント: " << buff.value * 100 << "%。" << buff.duration << "ターン。";
-        break;
-    case DEBUFFID_SILVERWOLF_ENHANCED_ULT_DEF_DOWN:
-        oss << "コメント: " << buff.value * 100 << "%。" << buff.duration << "ターン。";
-        break;
-    case DEBUFFID_SILVERWOLF_ENHANCED_GIFT_ATK_DOWN:
-        oss << "コメント: " << buff.value * 100 << "%。" << buff.duration << "ターン。";
-        break;
-    case DEBUFFID_SILVERWOLF_ENHANCED_GIFT_DEF_DOWN:
-        oss << "コメント: " << buff.value * 100 << "%。" << buff.duration << "ターン。";
-        break;
-    case DEBUFFID_SILVERWOLF_ENHANCED_GIFT_SPD_DOWN:
-        oss << "コメント: " << buff.value * 100 << "%。" << buff.duration << "ターン。";
-        break;
-    case DEBUFFID_SILVERWOLF_ENHANCED_ADDITIONAL3:
-        oss << "コメント: " << buff.value * 100 << "%。" << buff.duration << "ターン。";
-        break;
     // カフカ
     case DEBUFFID_KAFKA_ULT_SHOCK:
         oss << "コメント: " << buff.value * 100 << "%。" << buff.duration << "ターン。";
