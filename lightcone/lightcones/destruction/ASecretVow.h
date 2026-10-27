@@ -11,7 +11,8 @@ public:
     void onInspectEnemyEnd(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
 private:
     
-    ASecretVowTables mTable;bool isTargetHpHigher(BattleContext& ctx, Enemy* enemy) const;
+    ASecretVowTables mTable;
+    bool isTargetHpHigher(BattleContext& ctx, Enemy* enemy) const;
     BuffEntry dmgAllBuff;
     bool conditionalDmgApplied;
 };

@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class MutualDemiseTables : public lightconeTable {
@@ -14,6 +15,6 @@ public:
     float& getStandardHp() { return standardHp; }
 
 private:
-    TrajectoryTable MutualDemise_CritRateTable;
+    LightconeTable MutualDemise_CritRateTable;
     float standardHp = 0.80f;
 };

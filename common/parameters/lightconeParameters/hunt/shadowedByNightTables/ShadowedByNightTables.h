@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class ShadowedByNightTables : public lightconeTable {
@@ -12,6 +13,6 @@ public:
     float getSpdBoostTables() const { return ShadowedByNight_SpdBoostTable.Get(); }
 
 private:
-    TrajectoryTable ShadowedByNight_BreakEffectTable;
-    TrajectoryTable ShadowedByNight_SpdBoostTable;
+    LightconeTable ShadowedByNight_BreakEffectTable;
+    LightconeTable ShadowedByNight_SpdBoostTable;
 };

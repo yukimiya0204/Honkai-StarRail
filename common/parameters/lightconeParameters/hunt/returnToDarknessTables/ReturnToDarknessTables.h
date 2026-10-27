@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class ReturnToDarknessTables : public lightconeTable {
@@ -12,6 +13,6 @@ public:
     float getBaseRateTables() const { return ReturnToDarkness_BaseRateTable.Get(); }
 
 private:
-    TrajectoryTable ReturnToDarkness_CritRateBoostTable;
-    TrajectoryTable ReturnToDarkness_BaseRateTable;
+    LightconeTable ReturnToDarkness_CritRateBoostTable;
+    LightconeTable ReturnToDarkness_BaseRateTable;
 };

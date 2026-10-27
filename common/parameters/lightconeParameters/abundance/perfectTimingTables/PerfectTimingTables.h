@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class PerfectTimingTables : public lightconeTable {
@@ -13,7 +14,7 @@ public:
     float getLimitTables() const { return PerfectTiming_LimitTable.Get(); }
 
 private:
-    TrajectoryTable PerfectTiming_EffectResTable;
-    TrajectoryTable PerfectTiming_HealingBoostTable;
-    TrajectoryTable PerfectTiming_LimitTable;
+    LightconeTable PerfectTiming_EffectResTable;
+    LightconeTable PerfectTiming_HealingBoostTable;
+    LightconeTable PerfectTiming_LimitTable;
 };

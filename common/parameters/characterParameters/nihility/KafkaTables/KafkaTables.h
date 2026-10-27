@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "../../../CharacterTable.h"
 
@@ -20,12 +20,12 @@ public:
 
 	// Basic attack parameters
 	inline float getBasicAttackEP() { return basicAttackEP; }
-	inline int getBasicAttackHitCount() { return BasicAttackHitCount; }
+	inline int getBasicAttackHitCount() { return basicAttackHitCount; }
 	inline float getBasicAttackReduction() { return basicAttackReduction; }
 
 	// Skill parameters
 	inline float getSkillEP() { return skillEP; }
-	inline int getSkillHitCount() { return SkillHitCount; }
+	inline int getSkillHitCount() { return skillHitCount; }
 	inline float getSkillReduction() { return skillReduction; }
 
 	// Ult parameters
@@ -36,16 +36,18 @@ public:
 
 	// Gift parameters
 	inline int getFollowUpDoTDebuffDuration() { return followUpDoTDebuffDuration; }
-	inline int getGiftMaxHitCount() { return GiftMaxHitCount; }
+	inline int getGiftMaxStack() { return giftMaxStack; }
+	inline int getGiftCurrentStack() { return giftCurrentStack; }
+	inline int getGiftRefreshStack() { return giftRefreshStack; }
 	inline float getFollowUpEP() { return followUpEP; }
-	inline int getFollowUpHitCount() { return FollowUpHitCount; }
+	inline int getFollowUpHitCount() { return followUpHitCount; }
 	inline float getFollowUpReduction() { return followUpReduction; }
 	inline float getGiftBaseRate() { return giftBaseRate; }
 
 	// Additional ability parameters
 	// Additional ability 1
 	inline float getAdditional1Thershold() { return additional1Thershold; }
-	inline float getAdditional1BValue() { return additional1BValue; }
+	inline float getAdditional1Value() { return additional1Value; }
 	// Additional ability 2
 	inline float getAdditional2EP() { return additional2EP; }
 	// Additional ability 3
@@ -60,7 +62,7 @@ private:
 	const float basicAttackEP = 20.0f;
 
 	// hit count parameters
-	const int BasicAttackHitCount = 2;
+	const int basicAttackHitCount = 2;
 
 	// reduced toughness parameters
 	const float basicAttackReduction = 10.0f;
@@ -76,7 +78,7 @@ private:
 	const float skillEP = 30.0f;
 
 	// hit count parameters
-	const int SkillHitCount = 3;
+	const int skillHitCount = 3;
 
 	// reduced toughness parameters
 	const float skillReduction = 20.0f;
@@ -104,13 +106,15 @@ private:
 	const int followUpDoTDebuffDuration = 2;
 
 	// character charge stack
-	const int GiftMaxHitCount = 2;
+	const int giftMaxStack = 2;
+	const int giftCurrentStack = 0;
+	const int giftRefreshStack = 1;
 
 	// gained EP parameters
 	const float followUpEP = 10.0f;
 
 	// hit count parameters
-	const int FollowUpHitCount = 6;
+	const int followUpHitCount = 6;
 
 	// reduced toughness parameters
 	const float followUpReduction = 10.0f;
@@ -121,7 +125,7 @@ private:
 // additional ability parameters
 	// additional1
 	const float additional1Thershold = 0.75f;
-	const float additional1BValue = 1.0f;
+	const float additional1Value = 1.0f;
 	// additional2
 	const float additional2EP = 5.0f;
 	// additional3
@@ -133,15 +137,20 @@ private:
 /*
 KafkaTables contains all the trajectory tables related to the character Kafka's parameter.
 Tables: 
-	Kafka_BasicTrajectoryTable                   軌跡: 通常攻撃 攻撃力参照％
-	Kafka_SkillTrajectoryTable                   軌跡: 戦闘スキル メインターゲット攻撃力参照％
-	Kafka_SkillAdjacentTrajectoryTable           軌跡: 戦闘スキル 隣接ターゲット攻撃力参照％
-	Kafka_SkillDoTTrajectoryTable                軌跡: 戦闘スキル メインターゲット即時持続ダメージ倍率
-	Kafka_SkillDoTAdjacentTrajectoryTable        軌跡: 戦闘スキル 隣接ターゲット即時持続ダメージ倍率
-	Kafka_UltTrajectoryTable                     軌跡: 必殺技 攻撃力参照％
-	Kafka_UltDoTQuickDebuffTrajectoryTable       軌跡: 必殺技 感電付与時の即時持続ダメージ倍率
-	Kafka_UltDoTDebuffTrajectoryTable            軌跡: 必殺技 感電持続ダメージ倍率
-	Kafka_GiftTrajectoryTable                    軌跡: 天賦 追加攻撃 攻撃力参照％
+	Kafka_BasicTrajectoryTable                   軌跡: |通常攻撃| 	・指定した敵単体に攻撃力参照【X%】分の雷属性ダメージを与える
+	Kafka_SkillTrajectoryTable                   軌跡: |戦闘スキル| ・指定した敵単体に攻撃力参照【X%】分の雷属性ダメージを与える
+	Kafka_SkillAdjacentTrajectoryTable           軌跡: |戦闘スキル| ・隣接する敵に攻撃力参照【X%】分の雷属性ダメージを与える
+	Kafka_SkillDoTTrajectoryTable                軌跡: |戦闘スキル| ・指定した敵単体が持続ダメージ系デバフを持つとき、
+																　 付与された全ての持続系ダメージ系デバフの本来のダメージの【X%】分を発生させる
+	Kafka_SkillDoTAdjacentTrajectoryTable        軌跡: |戦闘スキル| ・隣接する敵が持続ダメージ系デバフを持つとき、
+																　 付与された全ての持続系ダメージ系デバフの本来のダメージの【X%】分を発生させる
+	Kafka_UltTrajectoryTable                     軌跡: |必殺技| 	・敵全体に攻撃力参照【X%】分の雷属性ダメージを与える
+	Kafka_UltDoTQuickDebuffTrajectoryTable       軌跡: |必殺技| 	・攻撃を受けた敵単体が持続ダメージ系デバフを持つとき、
+													               付与された全ての持続系ダメージ系デバフの本来のダメージの【X%】分を発生させる
+	Kafka_UltDoTDebuffTrajectoryTable            軌跡: |必殺技|     ・基礎確率【ultBaseRate%】によって感電状態が付与された敵は、
+																   ターンが回ってくるたびに攻撃力参照【X%】分の雷属性ダメージを与える。
+	Kafka_GiftTrajectoryTable                    軌跡: |天賦| 		・カフカ以外の味方が敵を攻撃したときに追加攻撃を行い、
+																	攻撃力参照【X%】分の雷属性ダメージを与える
 
 
 通常攻撃パラメータ:
@@ -150,13 +159,13 @@ Tables:
 	-----チャージスタック-----
     
 	-----EP獲得量-----
-	float basicAttackEP                         通常攻撃 獲得EP
+	float basicAttackEP                         通常攻撃を行ったとき、【basicAttackEP】分、EP回復する
 
 	-----命中回数-----
-	int BasicAttackHitCount                     通常攻撃 命中回数
+	int basicAttackHitCount                     通常攻撃を行ったとき、【basicAttackHitCount】回だけダメージ計算する
     
 	-----靭性削り量-----
-	float basicAttackReduction                  通常攻撃 靭性削り
+	float basicAttackReduction                  通常攻撃を行ったとき、【basicAttackReduciton】分、靭性を削る
     
 	-----その他-----
 
@@ -166,59 +175,63 @@ Tables:
 	-----チャージスタック-----
     
 	-----EP獲得量-----
-	float skillEP                               スキル 獲得EP
+	float skillEP                               戦闘スキルを行ったとき、【skillEP】分、EP回復する
 
 	-----命中回数-----
-	int SkillHitCount                           スキル 命中回数
+	int skillHitCount                           戦闘スキルを行ったとき、【skillHitCount】回だけダメージ計算する
     
 	-----靭性削り量-----
-	float skillReduction                        スキル 靭性削り
+	float skillReduction                        戦闘スキルを行ったとき、【skillReduciton】分、靭性を削る
     
 	-----その他-----
 
 必殺技パラメータ:
 	-----バフパラメータ-----
-	int ultDoTDebuffDuration                    必殺技 感電デバフ継続ターン
+	int ultDoTDebuffDuration                    必殺技の感電デバフを基礎確率【ultBaseRate】分、で付与し、
+	float ultBaseRate                           【ultDoTDebuffDuration】ターンだけ続く。
 
 	-----チャージスタック-----
     
 	-----EP獲得量-----
-	float ultEP                                 必殺技 獲得EP
+	float ultEP                                 必殺技を行ったとき、【ultEP】分、EP回復する
 
 	-----命中回数-----
     
 	-----靭性削り量-----
-	float ultReduction                          必殺技 靭性削り
+	float ultReduction                          必殺技を行ったとき、【ultReduction】だけ靭性を削る
     
 	-----その他-----
-	float ultBaseRate                           必殺技 感電付与基礎確率
-
+	
 天賦パラメータ:
 	-----バフパラメータ-----
-	int followUpDoTDebuffDuration               天賦 追加攻撃で付与する感電デバフ継続ターン
+	int followUpDoTDebuffDuration               天賦 追加攻撃を受けた敵は、基礎確率【giftBaseRate】の確率で必殺技と同等の感電デバフを付与され、
+	float giftBaseRate							【followUpDoTDebuffDuration】ターンだけ続く				
 
 	-----チャージスタック-----
-	int GiftMaxHitCount                         天賦 追加攻撃 発動に必要なチャージ数
-    
+	int giftMaxStack                       		天賦 味方が攻撃したときに【】
+	int giftCurrentStack
+    int giftRefreshStack 						天賦 カフカのターン開始時に追加攻撃スタックを【giftRefreshStack】だけ回復する
+
 	-----EP獲得量-----
-	float followUpEP                            天賦 追加攻撃 獲得EP
+	float followUpEP                            天賦 追加攻撃を行ったとき、【followUpEP】分、EPを回復する
 
 	-----命中回数-----
-	int FollowUpHitCount                        天賦 追加攻撃 命中回数
+	int followUpHitCount                        天賦 追加攻撃を行ったとき、【followUpHitCount】回だけダメージを計算する
     
 	-----靭性削り量-----
-	float followUpReduction                     天賦 追加攻撃 靭性削り
+	float followUpReduction                     天賦 追加攻撃を行ったとき、【followUpReduction】分、靭性を削る
     
 	-----その他-----
-	float giftBaseRate                          天賦 追加攻撃の基礎確率
+	                          
   
 
 追加能力1:
-	float additional1Thershold                  追加能力1 バフ発動に必要な効果命中の閾値
-	float additional1BValue                     追加能力1 バフ 攻撃力上昇率
+	float additional1Thershold                  追加能力1 任意の味方の効果命中が【additional1Thershold】以上の時、
+	float additional1Value                     カフカはその味方の攻撃力を【additional1Value%】だけ増加させる
 追加能力2:
-	float additional2EP                         追加能力2 感電状態の敵に対する発動時の獲得EP
+	float additional2EP                         追加能力2 感電状態の敵が倒されたときに【additional2EP】分、EPを回復する
 追加能力3:
-	int additional3RefreshValue                 追加能力3 天賦チャージ回復量
+	int additional3RefreshValue                 追加能力3 必殺技を発動した後、【giftCurrentStack】が
+												【additional3RefreshValue】だけ回復する
 	float additional3QuickDebuff                追加能力3 即時持続ダメージ倍率
 */

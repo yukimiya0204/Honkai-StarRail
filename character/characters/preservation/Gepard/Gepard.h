@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include <vector>
 #include <string>
@@ -97,7 +97,6 @@ private:
     void applyGiftForDeathIfActive(BattleContext& ctx);
     void applySkillDebuffs(BattleContext& ctx, Enemy& target);
     void applyUltimateShieldBuff(BattleContext& ctx, Character& target);
-    float skillBaseHitRate;
     void applyGiftForDeath(BattleContext& ctx);
     bool canApplyGiftForDeath;
     
@@ -107,12 +106,5 @@ private:
     void applyAdditional2(BattleContext& ctx);
     //追加能力3 攻撃力を自身の防御力を参照してup
     void applyAdditional3(BattleContext& ctx);
-
-    float additional3AtkBoost;
    
-
-
-    int BasicAttackHitCount;
-    int SkillHitCount;
-
 };

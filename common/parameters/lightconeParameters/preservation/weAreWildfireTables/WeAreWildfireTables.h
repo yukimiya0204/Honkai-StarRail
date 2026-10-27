@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class WeAreWildfireTables : public lightconeTable {
@@ -12,6 +13,6 @@ public:
     float getMigrationRateTables() const { return WeAreWildfire_MigrationRateTable.Get(); }
 
 private:
-    TrajectoryTable WeAreWildfire_HealRateTable;
-    TrajectoryTable WeAreWildfire_MigrationRateTable;
+    LightconeTable WeAreWildfire_HealRateTable;
+    LightconeTable WeAreWildfire_MigrationRateTable;
 };

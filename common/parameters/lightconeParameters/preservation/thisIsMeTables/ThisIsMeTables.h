@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class ThisIsMeTables : public lightconeTable {
@@ -12,6 +13,6 @@ public:
     float getMagnificationTables() const { return ThisIsMe_MagnificationTable.Get(); }
 
 private:
-    TrajectoryTable ThisIsMe_DefBoostTable;
-    TrajectoryTable ThisIsMe_MagnificationTable;
+    LightconeTable ThisIsMe_DefBoostTable;
+    LightconeTable ThisIsMe_MagnificationTable;
 };

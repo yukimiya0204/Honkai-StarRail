@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class TheGreatCosmicEnterpriseTables : public lightconeTable {
@@ -15,7 +16,7 @@ public:
     int& getMaxStack() { return maxStack; }
 
 private:
-    TrajectoryTable TheGreatCosmicEnterprise_AtkBoostTable;
-    TrajectoryTable TheGreatCosmicEnterprise_AllDmgBoostTable;
+    LightconeTable TheGreatCosmicEnterprise_AtkBoostTable;
+    LightconeTable TheGreatCosmicEnterprise_AllDmgBoostTable;
     int maxStack = 7;
 };

@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class MeshingCogsTables : public lightconeTable {
@@ -11,5 +12,5 @@ public:
     float getEPTables() const { return MeshingCogs_EPTable.Get(); }
 
 private:
-    TrajectoryTable MeshingCogs_EPTable;
+    LightconeTable MeshingCogs_EPTable;
 };

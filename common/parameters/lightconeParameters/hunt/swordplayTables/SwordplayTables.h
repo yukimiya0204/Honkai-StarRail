@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class SwordplayTables : public lightconeTable {
@@ -14,6 +15,6 @@ public:
     int& getMaxStack() { return maxStack; }
 
 private:
-    TrajectoryTable Swordplay_DmgBoostTable;
+    LightconeTable Swordplay_DmgBoostTable;
     int maxStack = 5;
 };

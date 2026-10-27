@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class EyesOfThePreyTables : public lightconeTable {
@@ -12,6 +13,6 @@ public:
     float getDotDmgBoostTables() const { return EyesOfThePrey_DotDmgBoostTable.Get(); }
 
 private:
-    TrajectoryTable EyesOfThePrey_EffectHitBoostTable;
-    TrajectoryTable EyesOfThePrey_DotDmgBoostTable;
+    LightconeTable EyesOfThePrey_EffectHitBoostTable;
+    LightconeTable EyesOfThePrey_DotDmgBoostTable;
 };

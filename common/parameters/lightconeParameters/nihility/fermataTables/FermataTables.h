@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class FermataTables : public lightconeTable {
@@ -12,6 +13,6 @@ public:
     float getDmgBoostTables() const { return Fermata_DmgBoostTable.Get(); }
 
 private:
-    TrajectoryTable Fermata_BreakEffectBoostTable;
-    TrajectoryTable Fermata_DmgBoostTable;
+    LightconeTable Fermata_BreakEffectBoostTable;
+    LightconeTable Fermata_DmgBoostTable;
 };

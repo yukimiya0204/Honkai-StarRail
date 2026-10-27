@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class DreamsMontageTables : public lightconeTable {
@@ -16,8 +17,8 @@ public:
     int& getAbleCount() { return ableCount; }
 
 private:
-    TrajectoryTable DreamsMontage_SpdRateTable;
-    TrajectoryTable DreamsMontage_EPTable;
+    LightconeTable DreamsMontage_SpdRateTable;
+    LightconeTable DreamsMontage_EPTable;
     int maxAbleCount = 2;
     int ableCount = 2;
 };

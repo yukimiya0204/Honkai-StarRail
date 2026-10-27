@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class FineFruitTables : public lightconeTable {
@@ -11,5 +12,5 @@ public:
     float getEPTables() const { return FineFruit_EPTable.Get(); }
 
 private:
-    TrajectoryTable FineFruit_EPTable;
+    LightconeTable FineFruit_EPTable;
 };

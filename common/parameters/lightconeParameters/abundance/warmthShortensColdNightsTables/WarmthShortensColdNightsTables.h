@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class WarmthShortensColdNightsTables : public lightconeTable {
@@ -12,6 +13,6 @@ public:
     float getHealRateTables() const { return WarmthShortensColdNights_HealRateTable.Get(); }
 
 private:
-    TrajectoryTable WarmthShortensColdNights_HpRateTable;
-    TrajectoryTable WarmthShortensColdNights_HealRateTable;
+    LightconeTable WarmthShortensColdNights_HpRateTable;
+    LightconeTable WarmthShortensColdNights_HealRateTable;
 };

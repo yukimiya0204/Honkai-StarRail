@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class DayOneOfMyNewLifeTables : public lightconeTable {
@@ -12,6 +13,6 @@ public:
     float getElementResTables() const { return DayOneOfMyNewLife_ElementResTable.Get(); }
 
 private:
-    TrajectoryTable DayOneOfMyNewLife_DefBoostTable;
-    TrajectoryTable DayOneOfMyNewLife_ElementResTable;
+    LightconeTable DayOneOfMyNewLife_DefBoostTable;
+    LightconeTable DayOneOfMyNewLife_ElementResTable;
 };

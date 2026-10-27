@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class PoisedToBloomTables : public lightconeTable {
@@ -15,7 +16,7 @@ public:
     int& getThreshold() { return threshold; }
 
 private:
-    TrajectoryTable PoisedToBloom_AtkBoostTable;
-    TrajectoryTable PoisedToBloom_CritDmgBoostTable;
+    LightconeTable PoisedToBloom_AtkBoostTable;
+    LightconeTable PoisedToBloom_CritDmgBoostTable;
     int threshold = 2;
 };

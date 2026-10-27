@@ -5,6 +5,6 @@
 class lightconeTable {
 public:
     virtual void Inititalize(int* level) = 0;
-private:
+protected:
     int* level;
 };

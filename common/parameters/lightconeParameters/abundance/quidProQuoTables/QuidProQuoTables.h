@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class QuidProQuoTables : public lightconeTable {
@@ -11,5 +12,5 @@ public:
     float getEPTables() const { return QuidProQuo_EPTable.Get(); }
 
 private:
-    TrajectoryTable QuidProQuo_EPTable;
+    LightconeTable QuidProQuo_EPTable;
 };

@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class CarveTheMoonWeaveTheCloudsTables : public lightconeTable {
@@ -16,8 +17,8 @@ public:
     int& getPreviousEffect() { return previousEffect; }
 
 private:
-    TrajectoryTable CarveTheMoonWeaveTheClouds_AtkBoostTable;
-    TrajectoryTable CarveTheMoonWeaveTheClouds_CritDmgBoostTable;
-    TrajectoryTable CarveTheMoonWeaveTheClouds_EnergyRegenBoostTable;
+    LightconeTable CarveTheMoonWeaveTheClouds_AtkBoostTable;
+    LightconeTable CarveTheMoonWeaveTheClouds_CritDmgBoostTable;
+    LightconeTable CarveTheMoonWeaveTheClouds_EnergyRegenBoostTable;
     int previousEffect = -1;
 };

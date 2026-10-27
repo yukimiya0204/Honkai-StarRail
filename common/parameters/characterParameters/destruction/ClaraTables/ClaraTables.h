@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "../../../CharacterTable.h"
 
@@ -17,7 +17,7 @@ public:
 
     // Basic attack parameters
     inline float getBasicAttackEP() { return basicAttackEP; }
-    inline float getBasicAttackHitCount() { return BasicAttackHitCount; }
+    inline float getBasicAttackHitCount() { return basicAttackHitCount; }
     inline float getBasicAttackReduction() { return basicAttackReduction; }
 
     // Skill parameters
@@ -57,7 +57,7 @@ private:
     const float basicAttackEP = 10.0f;
 
     // hit count parameters
-    const float BasicAttackHitCount = 2;
+    const float basicAttackHitCount = 2;
 
     // reduced toughness parameters
     const float basicAttackReduction = 10.0f;
@@ -147,7 +147,7 @@ Tables:
     -----EP獲得量-----
     float basicAttackEP                             通常攻撃 獲得EP
     -----命中回数-----
-    float BasicAttackHitCount                       通常攻撃 命中回数
+    float basicAttackHitCount                       通常攻撃 命中回数
     -----靭性削り量-----
     float basicAttackReduction                      通常攻撃 靭性削り
     -----その他-----

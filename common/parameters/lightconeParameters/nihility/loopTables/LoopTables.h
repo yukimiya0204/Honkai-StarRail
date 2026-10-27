@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class LoopTables : public lightconeTable {
@@ -11,5 +12,5 @@ public:
     float getDamageBoostTables() const { return Loop_DamageBoostTable.Get(); }
 
 private:
-    TrajectoryTable Loop_DamageBoostTable;
+    LightconeTable Loop_DamageBoostTable;
 };

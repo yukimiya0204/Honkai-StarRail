@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class TrendOfTheUniversalMarketTables : public lightconeTable {
@@ -13,7 +14,7 @@ public:
     float getBaseRateTables() const { return TrendOfTheUniversalMarket_BaseRateTable.Get(); }
 
 private:
-    TrajectoryTable TrendOfTheUniversalMarket_DefBoostTable;
-    TrajectoryTable TrendOfTheUniversalMarket_BurnDamageTable;
-    TrajectoryTable TrendOfTheUniversalMarket_BaseRateTable;
+    LightconeTable TrendOfTheUniversalMarket_DefBoostTable;
+    LightconeTable TrendOfTheUniversalMarket_BurnDamageTable;
+    LightconeTable TrendOfTheUniversalMarket_BaseRateTable;
 };

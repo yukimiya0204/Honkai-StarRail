@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class IndeliblePromiseTables : public lightconeTable {
@@ -12,6 +13,6 @@ public:
     float getCritRateBoostTables() const { return IndeliblePromise_CritRateBoostTable.Get(); }
 
 private:
-    TrajectoryTable IndeliblePromise_BreakEffectTable;
-    TrajectoryTable IndeliblePromise_CritRateBoostTable;
+    LightconeTable IndeliblePromise_BreakEffectTable;
+    LightconeTable IndeliblePromise_CritRateBoostTable;
 };

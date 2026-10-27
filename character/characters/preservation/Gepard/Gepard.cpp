@@ -1,4 +1,4 @@
-#include <cstdio>
+﻿#include <cstdio>
 #include <ctime>
 
 #include "Gepard.h"
@@ -22,20 +22,7 @@ Gepard::Gepard()
     mDamageCalc.SetTable(&mTable);
 
     additional3AtkBoost = 0.35f;
-    //個別で設定する
-    //軌跡レベル　上から通常　スキル　ウルト　天賦　秘技
-
-    skillBaseHitRate = 0.65f;
-
     canApplyGiftForDeath = true;
-
-    BasicAttackHitCount = 2; 
-    SkillHitCount = 3;
-
-
-    status.AdditionalAbility1_isOn = true;
-    status.AdditionalAbility2_isOn = true;
-    status.AdditionalAbility3_isOn = true;
 
 }
 
@@ -72,7 +59,7 @@ void Gepard::applySkillDebuffs(BattleContext& ctx, Enemy& target)
     buff.isSkill = true;
     buff.isDoT = true;
     buff.value = mTable.Gepard_SkillAdditionalDamageTrajectoryTable.Get();
-    buff.duration = 1; 
+    buff.duration = ; 
     buff.durationType = DURATION_TYPE_SUSTAIN;
     target.removeBuffByBuffId(DEBUFFID_GEPARD_SKILL_FROZEN);
     target.addBuff(buff);
@@ -175,7 +162,7 @@ void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     }
     else
     {
-        for(int i = 0; i < BasicAttackHitCount; ++i)
+        for(int i = 0; i < basicAttackHitCount; ++i)
         {
             // 乱数生成の初期化
             isCrit = isCritical();
@@ -237,7 +224,7 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
     }
     else
     {
-        for(int i = 0; i < SkillHitCount; ++i)
+        for(int i = 0; i < skillHitCount; ++i)
         {
             // 乱数生成の初期化
             isCrit = isCritical();

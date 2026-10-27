@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class PasskeyTables : public lightconeTable {
@@ -11,5 +12,5 @@ public:
     float getEPTables() const { return Passkey_EPTable.Get(); }
 
 private:
-    TrajectoryTable Passkey_EPTable;
+    LightconeTable Passkey_EPTable;
 };

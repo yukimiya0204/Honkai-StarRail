@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class TheForeverVictualTables : public lightconeTable {
@@ -17,8 +18,8 @@ public:
     int& getThreshold() { return threshold; }
 
 private:
-    TrajectoryTable TheForeverVictual_Atk1BoostTable;
-    TrajectoryTable TheForeverVictual_Atk2BoostTable;
+    LightconeTable TheForeverVictual_Atk1BoostTable;
+    LightconeTable TheForeverVictual_Atk2BoostTable;
     int stackCount = 0;
     int threshold = 3;
 };

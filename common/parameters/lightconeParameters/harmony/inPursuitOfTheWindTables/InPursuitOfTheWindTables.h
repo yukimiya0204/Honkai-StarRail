@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class InPursuitOfTheWindTables : public lightconeTable {
@@ -11,5 +12,5 @@ public:
     float getBreakEffectBoostTables() const { return InPursuitOfTheWind_BreakEffectBoostTable.Get(); }
 
 private:
-    TrajectoryTable InPursuitOfTheWind_BreakEffectBoostTable;
+    LightconeTable InPursuitOfTheWind_BreakEffectBoostTable;
 };

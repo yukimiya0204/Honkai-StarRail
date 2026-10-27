@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class AdversarialTables : public lightconeTable {
@@ -11,5 +12,5 @@ public:
     float getSpeedBoostTables() const { return Adversarial_SpeedBoostTable.Get(); }
 
 private:
-    TrajectoryTable Adversarial_SpeedBoostTable;
+    LightconeTable Adversarial_SpeedBoostTable;
 };

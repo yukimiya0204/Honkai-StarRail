@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class TheSeriousnessOfBreakfastTables : public lightconeTable {
@@ -15,7 +16,7 @@ public:
     int& getStackCount() { return stackCount; }
 
 private:
-    TrajectoryTable TheSeriousnessOfBreakfast_DmgBoostTable;
-    TrajectoryTable TheSeriousnessOfBreakfast_AtkBoostTable;
+    LightconeTable TheSeriousnessOfBreakfast_DmgBoostTable;
+    LightconeTable TheSeriousnessOfBreakfast_AtkBoostTable;
     int stackCount = 0;
 };

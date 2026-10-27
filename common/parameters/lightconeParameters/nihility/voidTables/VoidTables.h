@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class VoidTables : public lightconeTable {
@@ -11,5 +12,5 @@ public:
     float getEffectHitRateTables() const { return Void_EffectHitRateTable.Get(); }
 
 private:
-    TrajectoryTable Void_EffectHitRateTable;
+    LightconeTable Void_EffectHitRateTable;
 };

@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class SharedFeelingTables : public lightconeTable {
@@ -12,6 +13,6 @@ public:
     float getEPTables() const { return SharedFeeling_EPTable.Get(); }
 
 private:
-    TrajectoryTable SharedFeeling_HealingBoostTable;
-    TrajectoryTable SharedFeeling_EPTable;
+    LightconeTable SharedFeeling_HealingBoostTable;
+    LightconeTable SharedFeeling_EPTable;
 };

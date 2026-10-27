@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class ResolutionShinesAsPearlsOfSweatTables : public lightconeTable {
@@ -12,6 +13,6 @@ public:
     float getBaseRateTables() const { return ResolutionShinesAsPearlsOfSweat_BaseRateTable.Get(); }
 
 private:
-    TrajectoryTable ResolutionShinesAsPearlsOfSweat_DefDownBoostTable;
-    TrajectoryTable ResolutionShinesAsPearlsOfSweat_BaseRateTable;
+    LightconeTable ResolutionShinesAsPearlsOfSweat_DefDownBoostTable;
+    LightconeTable ResolutionShinesAsPearlsOfSweat_BaseRateTable;
 };

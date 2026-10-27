@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class CornucopiaTables : public lightconeTable {
@@ -9,11 +10,11 @@ public:
 
     void Inititalize(int* level) override;
     float getHealingBoostTables() const { return Cornucopia_HealingBoostTable.Get(); }
-    float getHealingBoostValue() const { return HealingBoost; }
+    float getHealingBoostValue() const { return healingBoost; }
 
-    float& getHealingBoost() { return HealingBoost; }
+    float getHealingBoost() const { return healingBoost; }
 
 private:
-    TrajectoryTable Cornucopia_HealingBoostTable;
-    float HealingBoost = 0;
+    LightconeTable Cornucopia_HealingBoostTable;
+    const float healingBoost = 0;
 };

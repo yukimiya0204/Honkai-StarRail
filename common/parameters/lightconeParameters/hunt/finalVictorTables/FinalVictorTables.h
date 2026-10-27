@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class FinalVictorTables : public lightconeTable {
@@ -15,7 +16,7 @@ public:
     int& getMaxStackCount() { return maxStackCount; }
 
 private:
-    TrajectoryTable FinalVictor_AtkBoostTable;
-    TrajectoryTable FinalVictor_CritDmgBoostTable;
+    LightconeTable FinalVictor_AtkBoostTable;
+    LightconeTable FinalVictor_CritDmgBoostTable;
     int maxStackCount = 4;
 };

@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class OnlySilenceRemainsTables : public lightconeTable {
@@ -12,6 +13,6 @@ public:
     float getCritRateBoostTables() const { return OnlySilenceRemains_CritRateBoostTable.Get(); }
 
 private:
-    TrajectoryTable OnlySilenceRemains_AtkBoostTable;
-    TrajectoryTable OnlySilenceRemains_CritRateBoostTable;
+    LightconeTable OnlySilenceRemains_AtkBoostTable;
+    LightconeTable OnlySilenceRemains_CritRateBoostTable;
 };

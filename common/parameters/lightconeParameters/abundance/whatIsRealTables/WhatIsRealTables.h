@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class WhatIsRealTables : public lightconeTable {
@@ -10,10 +11,10 @@ public:
     void Inititalize(int* level) override;
     float getBreakEffectTables() const { return WhatIsReal_BreakEffectTable.Get(); }
     float getHealRateTables() const { return WhatIsReal_HealRateTable.Get(); }
-    float getHealValue() const { return HealValue; }
+    float getHealValue() const { return healValue; }
 
 private:
-    TrajectoryTable WhatIsReal_BreakEffectTable;
-    TrajectoryTable WhatIsReal_HealRateTable;
-    float HealValue = 800.0f;
+    LightconeTable WhatIsReal_BreakEffectTable;
+    LightconeTable WhatIsReal_HealRateTable;
+    float healValue = 800.0f;
 };

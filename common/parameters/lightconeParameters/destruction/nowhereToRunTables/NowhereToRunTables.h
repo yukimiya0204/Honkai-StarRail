@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class NowhereToRunTables : public lightconeTable {
@@ -12,6 +13,6 @@ public:
     float getHealMultiplierTables() const { return NowhereToRun_HealMultiplierTable.Get(); }
 
 private:
-    TrajectoryTable NowhereToRun_AtkBoostTable;
-    TrajectoryTable NowhereToRun_HealMultiplierTable;
+    LightconeTable NowhereToRun_AtkBoostTable;
+    LightconeTable NowhereToRun_HealMultiplierTable;
 };

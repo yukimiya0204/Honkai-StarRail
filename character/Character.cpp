@@ -38,7 +38,7 @@ Character::~Character(){
 
 
 void Character::gainEP(float amount){
-    status.CurrentEP += amount;
+    status.CurrentEP += amount * (1.0f + status.EnergyRegene);
     Status_ClampEP(&status);
 }
 

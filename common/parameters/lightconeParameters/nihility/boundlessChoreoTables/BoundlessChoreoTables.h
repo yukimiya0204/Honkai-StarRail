@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class BoundlessChoreoTables : public lightconeTable {
@@ -12,6 +13,6 @@ public:
     float getCritDmgBoostTables() const { return BoundlessChoreo_CritDmgBoostTable.Get(); }
 
 private:
-    TrajectoryTable BoundlessChoreo_CritRateBoostTable;
-    TrajectoryTable BoundlessChoreo_CritDmgBoostTable;
+    LightconeTable BoundlessChoreo_CritRateBoostTable;
+    LightconeTable BoundlessChoreo_CritDmgBoostTable;
 };

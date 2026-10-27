@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class HiddenShadowTables : public lightconeTable {
@@ -11,5 +12,5 @@ public:
     float getBasicAttackBoostTables() const { return HiddenShadow_BasicAttackBoostTable.Get(); }
 
 private:
-    TrajectoryTable HiddenShadow_BasicAttackBoostTable;
+    LightconeTable HiddenShadow_BasicAttackBoostTable;
 };

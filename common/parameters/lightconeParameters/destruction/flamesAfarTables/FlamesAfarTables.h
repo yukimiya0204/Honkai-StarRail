@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class FlamesAfarTables : public lightconeTable {
@@ -22,7 +23,7 @@ public:
     int& getCurrentTurn() { return currentTurn; }
 
 private:
-    TrajectoryTable FlamesAfar_DmgBoostTable;
+    LightconeTable FlamesAfar_DmgBoostTable;
     float healRate = 0.15f;
     float threshold = 0.25f;
     int currentHp = 0;

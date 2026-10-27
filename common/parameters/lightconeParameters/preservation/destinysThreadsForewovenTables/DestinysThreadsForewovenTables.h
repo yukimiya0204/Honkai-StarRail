@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class DestinysThreadsForewovenTables : public lightconeTable {
@@ -18,9 +19,9 @@ public:
     int& getMaxStack() { return maxStack; }
 
 private:
-    TrajectoryTable DestinysThreadsForewoven_EffectResTable;
-    TrajectoryTable DestinysThreadsForewoven_DmgBoostTable;
-    TrajectoryTable DestinysThreadsForewoven_MaxDmgBoostTable;
+    LightconeTable DestinysThreadsForewoven_EffectResTable;
+    LightconeTable DestinysThreadsForewoven_DmgBoostTable;
+    LightconeTable DestinysThreadsForewoven_MaxDmgBoostTable;
     int threshold = 100;
     int maxStack = 0;
 };

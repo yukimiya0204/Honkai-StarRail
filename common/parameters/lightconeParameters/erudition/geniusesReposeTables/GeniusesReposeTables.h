@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class GeniusesReposeTables : public lightconeTable {
@@ -12,6 +13,6 @@ public:
     float getCritDmgBoostTables() const { return GeniusesRepose_CritDmgBoostTable.Get(); }
 
 private:
-    TrajectoryTable GeniusesRepose_AtkBoostTable;
-    TrajectoryTable GeniusesRepose_CritDmgBoostTable;
+    LightconeTable GeniusesRepose_AtkBoostTable;
+    LightconeTable GeniusesRepose_CritDmgBoostTable;
 };

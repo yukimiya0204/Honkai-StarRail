@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class WeWillMeetAgainTables : public lightconeTable {
@@ -11,5 +12,5 @@ public:
     float getAdditionalDmgRateTables() const { return WeWillMeetAgain_AdditionalDmgRateTable.Get(); }
 
 private:
-    TrajectoryTable WeWillMeetAgain_AdditionalDmgRateTable;
+    LightconeTable WeWillMeetAgain_AdditionalDmgRateTable;
 };

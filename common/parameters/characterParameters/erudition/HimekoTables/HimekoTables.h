@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "../../../CharacterTable.h"
 
@@ -22,8 +22,8 @@ public:
 
 	// Skill parameters
 	inline float getSkillEP() { return skillEP; }
-	inline int getSkillHitCount_Main() { return SkillHitCount_Main; }
-	inline int getSkillHitCount_Adj() { return SkillHitCount_Adj; }
+	inline int getSkillHitCount_Main() { return skillHitCount_Main; }
+	inline int getSkillHitCount_Adj() { return skillHitCount_Adj; }
 	inline float getSkillReduction_Main() { return skillReduction_Main; }
 	inline float getSkillReduction_Adj() { return skillReduction_Adj; }
 
@@ -73,8 +73,8 @@ private:
 	const float skillEP = 30.0f;
 
 	// hit count parameters
-	const int SkillHitCount_Main = 7;
-	const int SkillHitCount_Adj = 3;
+	const int skillHitCount_Main = 7;
+	const int skillHitCount_Adj = 3;
 
 	// reduced toughness parameters
 	const float skillReduction_Main = 20.0f;
@@ -159,8 +159,8 @@ Tables:
 	float skillEP								スキル 獲得EP
 
     -----命中回数-----
-	int SkillHitCount_Main						スキル 命中回数
-	int SkillHitCount_Adj						スキル 隣接命中回数
+	int skillHitCount_Main						スキル 命中回数
+	int skillHitCount_Adj						スキル 隣接命中回数
     
     -----靭性削り量-----
 	float skillReduction_Main					スキル 靭性削り

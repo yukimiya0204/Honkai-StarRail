@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "../../../CharacterTable.h"
 
@@ -17,12 +17,12 @@ public:
 
 	// Basic attack parameters
 	inline float getBasicAttackEP() { return basicAttackEP; }
-	inline int getBasicAttackHitCount() { return BasicAttackHitCount; }
+	inline int getBasicAttackHitCount() { return basicAttackHitCount; }
 	inline float getBasicAttackReduction() { return basicAttackReduction; }
 
 	// Skill parameters
 	inline float getSkillEP() { return skillEP; }
-	inline int getSkillHitCount() { return SkillHitCount; }
+	inline int getSkillHitCount() { return skillHitCount; }
 	inline float getSkillReduction() { return skillReduction; }
 
 	// Ult parameters
@@ -36,7 +36,7 @@ private:
 	const float basicAttackEP = 20.0f;
 
 	// hit count parameters
-	const int BasicAttackHitCount = 2;
+	const int basicAttackHitCount = 2;
 
 	// reduced toughness parameters
 	const float basicAttackReduction = 20.0f;
@@ -45,23 +45,23 @@ private:
 
 //Skill parameters
 	// buff parameters
-
+	const int skillDebuffDuration = 1;
 	//character charge stack
 
 	// gained EP parameters
 	const float skillEP = 30.0f;
 
 	// hit count parameters
-	const int SkillHitCount = 3;
+	const int skillHitCount = 3;
 
 	// reduced toughness parameters
 	const float skillReduction = 30.0f;
 
 	// others parameters
-
+	const float skillBaseHitRate = 0.65f;
 //Ult parameters
 	// buff parameters
-
+	const int ultShieldDuration = 3;
 	// character charge stack
 
 	// gained EP parameters
@@ -112,7 +112,7 @@ Tables:
 	float basicAttackEP                         通常攻撃 獲得EP
 
 	-----命中回数-----
-	int BasicAttackHitCount                     通常攻撃 命中回数
+	int basicAttackHitCount                     通常攻撃 命中回数
     
 	-----靭性削り量-----
 	float basicAttackReduction                  通常攻撃 靭性削り
@@ -128,7 +128,7 @@ Tables:
 	float skillEP                               スキル 獲得EP
 
 	-----命中回数-----
-	int SkillHitCount                           スキル 命中回数
+	int skillHitCount                           スキル 命中回数
     
 	-----靭性削り量-----
 	float skillReduction                        スキル 靭性削り

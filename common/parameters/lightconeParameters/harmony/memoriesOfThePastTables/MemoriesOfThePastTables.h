@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class MemoriesOfThePastTables : public lightconeTable {
@@ -12,6 +13,6 @@ public:
     float getEPTables() const { return MemoriesOfThePast_EPTable.Get(); }
 
 private:
-    TrajectoryTable MemoriesOfThePast_BreakEffectTable;
-    TrajectoryTable MemoriesOfThePast_EPTable;
+    LightconeTable MemoriesOfThePast_BreakEffectTable;
+    LightconeTable MemoriesOfThePast_EPTable;
 };

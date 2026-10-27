@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class MultiplicationTables : public lightconeTable {
@@ -11,5 +12,5 @@ public:
     float getActionPointsTables() const { return Multiplication_ActionPointsTable.Get(); }
 
 private:
-    TrajectoryTable Multiplication_ActionPointsTable;
+    LightconeTable Multiplication_ActionPointsTable;
 };

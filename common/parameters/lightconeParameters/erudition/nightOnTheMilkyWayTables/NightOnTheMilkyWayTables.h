@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class NightOnTheMilkyWayTables : public lightconeTable {
@@ -10,21 +11,21 @@ public:
     void Inititalize(int* level) override;
     float getDmgBoostTables() const { return NightOnTheMilkyWay_DmgBoostTable.Get(); }
     float getAttackBoostTables() const { return NightOnTheMilkyWay_AttackBoostTable.Get(); }
-    int getNewStacksValue() const { return NewStacks; }
-    int getCurrentStacksValue() const { return CurrentStacks; }
-    float getAttackBoostValue() const { return AttackBoost; }
-    float getDmgBoostValue() const { return DmgBoost; }
+    int getNewStacksValue() const { return newStacks; }
+    int getCurrentStacksValue() const { return currentStacks; }
+    float getAttackBoostValue() const { return attackBoost; }
+    float getDmgBoostValue() const { return dmgBoost; }
 
-    int& getNewStacks() { return NewStacks; }
-    int& getCurrentStacks() { return CurrentStacks; }
-    float& getAttackBoost() { return AttackBoost; }
-    float& getDmgBoost() { return DmgBoost; }
+    int& getNewStacks() { return newStacks; }
+    int& getCurrentStacks() { return currentStacks; }
+    float& getAttackBoost() { return attackBoost; }
+    float& getDmgBoost() { return dmgBoost; }
 
 private:
-    TrajectoryTable NightOnTheMilkyWay_DmgBoostTable;
-    TrajectoryTable NightOnTheMilkyWay_AttackBoostTable;
-    int NewStacks = 0;
-    int CurrentStacks = 0;
-    float AttackBoost = 0;
-    float DmgBoost = 0;
+    LightconeTable NightOnTheMilkyWay_DmgBoostTable;
+    LightconeTable NightOnTheMilkyWay_AttackBoostTable;
+    int newStacks = 0;
+    int currentStacks = 0;
+    float attackBoost = 0;
+    float dmgBoost = 0;
 };

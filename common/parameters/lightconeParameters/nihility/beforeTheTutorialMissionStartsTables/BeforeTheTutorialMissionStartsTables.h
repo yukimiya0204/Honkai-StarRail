@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class BeforeTheTutorialMissionStartsTables : public lightconeTable {
@@ -12,6 +13,6 @@ public:
     float getEpTables() const { return BeforeTheTutorialMissionStarts_EpTable.Get(); }
 
 private:
-    TrajectoryTable BeforeTheTutorialMissionStarts_EffectHitRateTable;
-    TrajectoryTable BeforeTheTutorialMissionStarts_EpTable;
+    LightconeTable BeforeTheTutorialMissionStarts_EffectHitRateTable;
+    LightconeTable BeforeTheTutorialMissionStarts_EpTable;
 };

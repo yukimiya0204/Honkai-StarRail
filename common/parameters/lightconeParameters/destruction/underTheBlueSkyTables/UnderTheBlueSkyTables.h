@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class UnderTheBlueSkyTables : public lightconeTable {
@@ -12,6 +13,6 @@ public:
     float getCritRateBoostTables() const { return UnderTheBlueSky_CritRateBoostTable.Get(); }
 
 private:
-    TrajectoryTable UnderTheBlueSky_AtkBoostTable;
-    TrajectoryTable UnderTheBlueSky_CritRateBoostTable;
+    LightconeTable UnderTheBlueSky_AtkBoostTable;
+    LightconeTable UnderTheBlueSky_CritRateBoostTable;
 };

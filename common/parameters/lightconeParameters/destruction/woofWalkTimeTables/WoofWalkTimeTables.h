@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class WoofWalkTimeTables : public lightconeTable {
@@ -12,6 +13,6 @@ public:
     float getDmgBoostTables() const { return WoofWalkTime_DmgBoostTable.Get(); }
 
 private:
-    TrajectoryTable WoofWalkTime_AtkBoostTable;
-    TrajectoryTable WoofWalkTime_DmgBoostTable;
+    LightconeTable WoofWalkTime_AtkBoostTable;
+    LightconeTable WoofWalkTime_DmgBoostTable;
 };

@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class TheMolesWelcomeYouTables : public lightconeTable {
@@ -11,5 +12,5 @@ public:
     float getAtkBoostTables() const { return TheMolesWelcomeYou_AtkBoostTable.Get(); }
 
 private:
-    TrajectoryTable TheMolesWelcomeYou_AtkBoostTable;
+    LightconeTable TheMolesWelcomeYou_AtkBoostTable;
 };

@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class TodayIsAnotherPeacefulDayTables : public lightconeTable {
@@ -14,6 +15,6 @@ public:
     int& getMaxStack() { return maxStack; }
 
 private:
-    TrajectoryTable TodayIsAnotherPeacefulDay_DamagePerEnergyTable;
+    LightconeTable TodayIsAnotherPeacefulDay_DamagePerEnergyTable;
     int maxStack = 160;
 };

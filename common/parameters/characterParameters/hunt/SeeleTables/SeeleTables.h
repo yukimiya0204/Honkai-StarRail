@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "../../../CharacterTable.h"
 
@@ -15,19 +15,19 @@ public:
 
 	// Basic attack parameters
 	inline float getBasicAttackEP() { return basicAttackEP; }
-	inline int getBasicAttackHitCount() { return BasicAttackHitCount; }
+	inline int getBasicAttackHitCount() { return basicAttackHitCount; }
 	inline float getBasicAttackReduction() { return basicAttackReduction; }
 
 	// Skill parameters
 	inline float getSkillSpdBoostValue() { return spdBoostBuffValue; }
 	inline int getSkillSpdBoostDuration() { return spdBoostBuffDuration; }
 	inline float getSkillEP() { return skillEP; }
-	inline int getSkillHitCount() { return SkillHitCount; }
+	inline int getSkillHitCount() { return skillHitCount; }
 	inline float getSkillReduction() { return skillReduction; }
 
 	// Ult parameters
 	inline float getUltEP() { return ultEP; }
-	inline int getUltHitCount() { return UltHitCount; }
+	inline int getUltHitCount() { return ultHitCount; }
 	inline float getUltReduction() { return ultReduction; }
 
 	// Gift parameters
@@ -51,7 +51,7 @@ private:
 	const float basicAttackEP = 20.0f;
 
 	// hit count parameters
-	const int BasicAttackHitCount = 2;
+	const int basicAttackHitCount = 2;
 
 	// reduced toughness parameters
 	const float basicAttackReduction = 10.0f;
@@ -68,7 +68,7 @@ private:
 	const float skillEP = 30.0f;
 
 	// hit count parameters
-	const int SkillHitCount = 4;
+	const int skillHitCount = 4;
 
 	// reduced toughness parameters
 	const float skillReduction = 20.0f;
@@ -84,7 +84,7 @@ private:
 	const float ultEP = 5.0f;
 
 	// hit count parameters
-	const int UltHitCount = 1;
+	const int ultHitCount = 1;
 
 	// reduced toughness parameters
 	const float ultReduction = 30.0f;
@@ -134,7 +134,7 @@ Tables:
 	float basicAttackEP                         通常攻撃 獲得EP
 
 	-----命中回数-----
-	int BasicAttackHitCount                     通常攻撃 命中回数
+	int basicAttackHitCount                     通常攻撃 命中回数
     
 	-----靭性削り量-----
 	float basicAttackReduction                  通常攻撃 靭性削り
@@ -152,7 +152,7 @@ Tables:
 	float skillEP                               スキル 獲得EP
 
 	-----命中回数-----
-	int SkillHitCount                           スキル 命中回数
+	int skillHitCount                           スキル 命中回数
     
 	-----靭性削り量-----
 	float skillReduction                        スキル 靭性削り
@@ -168,7 +168,7 @@ Tables:
 	float ultEP                                 必殺技 獲得EP
 
 	-----命中回数-----
-	int UltHitCount                             必殺技 命中回数
+	int ultHitCount                             必殺技 命中回数
     
 	-----靭性削り量-----
 	float ultReduction                          必殺技 靭性削り

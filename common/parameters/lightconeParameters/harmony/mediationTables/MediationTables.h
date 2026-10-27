@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class MediationTables : public lightconeTable {
@@ -11,5 +12,5 @@ public:
     float getSpdBoostTables() const { return Mediation_SpdBoostTable.Get(); }
 
 private:
-    TrajectoryTable Mediation_SpdBoostTable;
+    LightconeTable Mediation_SpdBoostTable;
 };

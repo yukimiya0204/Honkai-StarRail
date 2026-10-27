@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class ArrowsTables : public lightconeTable {
@@ -9,11 +10,11 @@ public:
 
     void Inititalize(int* level) override;
     float getCritRateTables() const { return Arrows_CritRateTable.Get(); }
-    float getCritRateBoostValue() const { return CritRateBoost; }
+    float getCritRateBoostValue() const { return critRateBoost; }
 
-    float& getCritRateBoost() { return CritRateBoost; }
+    float& getCritRateBoost() { return critRateBoost; }
 
 private:
-    TrajectoryTable Arrows_CritRateTable;
-    float CritRateBoost = 0;
+    LightconeTable Arrows_CritRateTable;
+    float critRateBoost = 0;
 };

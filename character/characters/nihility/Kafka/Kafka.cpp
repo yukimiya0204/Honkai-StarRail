@@ -24,7 +24,7 @@ Kafka::Kafka()
     mTable.Inititalize(&status);
     mDamageCalc.SetTable(&mTable);
 
-    giftMaxStack = mTable.getGiftMaxHitCount();
+    giftMaxStack = mTable.getGiftMaxStack();
     giftCurrentStack = 0;
 
 }
@@ -158,7 +158,7 @@ void Kafka::applyAdditional1(BattleContext& ctx)
         }
         else
         {   
-            if(member->status.EffectHit >= getAdditional1Thershold())
+            if(member->status.EffectHit >= mTable.getAdditional1Thershold())
             {
                 BuffEntry buff = {};
                 buff.sourceId = id; // アタッカーのIDを設定
@@ -169,7 +169,7 @@ void Kafka::applyAdditional1(BattleContext& ctx)
                 buff.isOwnBuff = true;
                 buff.isChar = true;
                 buff.isSkill = true;
-                buff.value = getAdditional1BValue(); // 必要に応じて値を設定
+                buff.value = mTable.getAdditional1Value(); // 必要に応じて値を設定
                 buff.duration = -1; 
                 buff.durationType = DURATION_TYPE_FOREVER;
 
@@ -184,14 +184,14 @@ void Kafka::applyAdditional2(Enemy& target, BattleContext& ctx)
 {
     if(target.isBuffTypeActive(DEBUFF_SHOCK))
     {
-        gainEP(additional2EP);
+        gainEP(mTable.getAdditional2EP());
     }
 }
 
 void Kafka::applyAdditional3GiftStackRefresh()
 {
     if(giftCurrentStack < giftMaxStack)
-        giftCurrentStack += additional3RefreshValue;
+        giftCurrentStack += mTable.getAdditional3RefreshValue();
 }
 
 void Kafka::applyAdditional3(Enemy& target, BattleContext& ctx)
@@ -202,11 +202,11 @@ void Kafka::applyAdditional3(Enemy& target, BattleContext& ctx)
     {
         if(buff.isDoT && buff.isSkill && !buff.isImmobile)
         {
-            dmg = target.SkillDoTDmg(ctx, buff, this) * additional3QuickDebuff;
+            dmg = target.SkillDoTDmg(ctx, buff, this) * mTable.getAdditional3QuickDebuff();
         }
         else if(buff.isDoT && !buff.isImmobile) 
         {
-            dmg = target.DoTDmg(ctx, buff, this) * additional3QuickDebuff;
+            dmg = target.DoTDmg(ctx, buff, this) * mTable.getAdditional3QuickDebuff();
         }
         dmg_total += dmg;
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "dot" );
@@ -235,7 +235,7 @@ void Kafka::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //キャラの処理  
     onFirstBasicCharacter(targetEnemies, ctx, select);
     //EPの追加
-    gainEP(20.0f);
+    gainEP(mTable.getBasicAttackEP());
     
     if(!target.isTargetable())
     {
@@ -246,9 +246,8 @@ void Kafka::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     }
     else
     {
-        for(int i = 0; i < BasicAttackHitCount; i++)
+        for(int i = 0; i < mTable.getBasicAttackHitCount(); i++)
         {
-          
             // 乱数生成の初期化
             isCrit = isCritical();
             //ダメージ計算　変更
@@ -259,7 +258,7 @@ void Kafka::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         }
         //靭性削り 
-        reductionToughness(target, 10.0f, ELEMENT_LIGHTNING, ctx);
+        reductionToughness(target, mTable.getBasicAttackReduction(), ELEMENT_LIGHTNING, ctx);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
 
@@ -306,7 +305,7 @@ void Kafka::useSkill(Enemy& target, BattleContext& ctx, int select)
     //キャラの処理
     onFirstSkillCharacter(targetEnemies, ctx, select);
     //EPの追加　変更
-    gainEP(30.0f);
+    gainEP(mTable.getSkillEP());
 
     if(!target.isTargetable())
     {
@@ -317,7 +316,7 @@ void Kafka::useSkill(Enemy& target, BattleContext& ctx, int select)
     }
     else
     {
-        for(int i = 0; i < SkillHitCount; i++)
+        for(int i = 0; i < mTable.getSkillHitCount(); i++)
         {
             isCrit = isCritical();
             dmg = mDamageCalc.Damage(this, &target, AttackType::Skill, i, isCrit, 0.0f, 0.0f, ctx);
@@ -327,7 +326,7 @@ void Kafka::useSkill(Enemy& target, BattleContext& ctx, int select)
         }
     }
     //靭性削り
-    reductionToughness(target, 20.0f, ELEMENT_LIGHTNING, ctx); 
+    reductionToughness(target, mTable.getSkillReduction(), ELEMENT_LIGHTNING, ctx); 
         
     //ダメージを与える
     target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
@@ -348,7 +347,7 @@ void Kafka::useSkill(Enemy& target, BattleContext& ctx, int select)
         }
         else
         {
-            for(int i = 0; i < SkillHitCount; i++)
+            for(int i = 0; i < mTable.getSkillHitCount(); i++)
             {
                 isCrit = isCritical();
                 dmg = mDamageCalc.Damage(this, t, Skill_Adjacent, i, isCrit, 0.0f, 0.0f, ctx);
@@ -357,7 +356,7 @@ void Kafka::useSkill(Enemy& target, BattleContext& ctx, int select)
                 lightcone->onCriticalHitlightcone(ctx, t, isCrit, id);
             }
 
-            reductionToughness(*t, 20.0f, ELEMENT_LIGHTNING, ctx); 
+            reductionToughness(*t, mTable.getSkillReduction(), ELEMENT_LIGHTNING, ctx); 
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(t), false, static_cast<int>(dmg_personal), "CtoE", "skill_total" );
             t->takeDamage(static_cast<int>(dmg_personal), this, "skill_total", ctx);
         }
@@ -409,7 +408,7 @@ void Kafka::useUltimate(Enemy& target, BattleContext& ctx, int select)
     onFirstUltimateCharacter(targetEnemies, ctx, select);
     //EPの消費と追加
     consumeEP();
-    gainEP(5.0f);
+    gainEP(mTable.getUltEP());
 
 
     for(auto& enemy : enemies)
@@ -434,7 +433,7 @@ void Kafka::useUltimate(Enemy& target, BattleContext& ctx, int select)
             dmg_personal = dmg;
             
             //靭性削り
-            reductionToughness(*enemy, 20.0f, ELEMENT_LIGHTNING, ctx);
+            reductionToughness(*enemy, mTable.getUltReduction(), ELEMENT_LIGHTNING, ctx);
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), isCrit, static_cast<int>(dmg_personal), "CtoE", "ultimate_total" );
             lightcone->onCriticalHitlightcone(ctx, enemy, isCrit, id);
@@ -491,7 +490,7 @@ void Kafka::applyFollowUp(Enemy& target, BattleContext& ctx, int select)
     applyUltDoTDebuff(target, ctx);
 
     //EPの追加
-    gainEP(10.0f);
+    gainEP(mTable.getFollowUpEP());
 
     
     if(!target.isTargetable())
@@ -503,7 +502,7 @@ void Kafka::applyFollowUp(Enemy& target, BattleContext& ctx, int select)
     }
     else
     {
-        for(int i = 0; i < FollowUpHitCount; i++)
+        for(int i = 0; i < mTable.getFollowUpHitCount(); i++)
         {
             // 乱数生成の初期化
             isCrit = isCritical();
@@ -514,7 +513,7 @@ void Kafka::applyFollowUp(Enemy& target, BattleContext& ctx, int select)
             lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         }
         //靭性削り 
-        reductionToughness(target, 10.0f, ELEMENT_LIGHTNING, ctx);
+        reductionToughness(target, mTable.getFollowUpReduction(), ELEMENT_LIGHTNING, ctx);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "follow-up_total" );
         //ダメージを与える
@@ -555,7 +554,7 @@ void Kafka::onTurnStart(BattleContext& ctx)
 
 void Kafka::onMyTurnStart(BattleContext& ctx)
 {
-    giftCurrentStack++;
+    giftCurrentStack += mTable.getGiftRefreshStack();
     if(giftCurrentStack > giftMaxStack) giftCurrentStack = giftMaxStack;
 }
 

@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class GoodNightAndSleepWellTables : public lightconeTable {
@@ -11,5 +12,5 @@ public:
     float getDmgBoostTables() const { return GoodNightAndSleepWell_DmgBoostTable.Get(); }
 
 private:
-    TrajectoryTable GoodNightAndSleepWell_DmgBoostTable;
+    LightconeTable GoodNightAndSleepWell_DmgBoostTable;
 };

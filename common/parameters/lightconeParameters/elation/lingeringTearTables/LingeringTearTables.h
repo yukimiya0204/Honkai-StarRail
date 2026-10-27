@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class LingeringTearTables : public lightconeTable {
@@ -11,5 +12,5 @@ public:
     float getCritDmgTables() const { return LingeringTear_CritDmgTable.Get(); }
 
 private:
-    TrajectoryTable LingeringTear_CritDmgTable;
+    LightconeTable LingeringTear_CritDmgTable;
 };

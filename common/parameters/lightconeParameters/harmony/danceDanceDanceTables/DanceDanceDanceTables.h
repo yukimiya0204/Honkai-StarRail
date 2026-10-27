@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class DanceDanceDanceTables : public lightconeTable {
@@ -11,5 +12,5 @@ public:
     float getAdvanceRateTables() const { return DanceDanceDance_AdvanceRateTable.Get(); }
 
 private:
-    TrajectoryTable DanceDanceDance_AdvanceRateTable;
+    LightconeTable DanceDanceDance_AdvanceRateTable;
 };

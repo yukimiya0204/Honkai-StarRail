@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class RaceToTheHorizonTables : public lightconeTable {
@@ -15,7 +16,7 @@ public:
     int& getThreshold() { return threshold; }
 
 private:
-    TrajectoryTable RaceToTheHorizon_AtkBoostTable;
-    TrajectoryTable RaceToTheHorizon_CritDmgBoostTable;
+    LightconeTable RaceToTheHorizon_AtkBoostTable;
+    LightconeTable RaceToTheHorizon_CritDmgBoostTable;
     int threshold = 10;
 };

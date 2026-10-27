@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class MakeTheWorldClamorTables : public lightconeTable {
@@ -12,6 +13,6 @@ public:
     float getUltDmgBoostTables() const { return MakeTheWorldClamor_UltDmgBoostTable.Get(); }
 
 private:
-    TrajectoryTable MakeTheWorldClamor_EPTable;
-    TrajectoryTable MakeTheWorldClamor_UltDmgBoostTable;
+    LightconeTable MakeTheWorldClamor_EPTable;
+    LightconeTable MakeTheWorldClamor_UltDmgBoostTable;
 };

@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class HolidayThermaeEscapadeTables : public lightconeTable {
@@ -15,7 +16,7 @@ public:
     float& getBaseRate() { return baseRate; }
 
 private:
-    TrajectoryTable HolidayThermaeEscapade_DmgBoostTable;
-    TrajectoryTable HolidayThermaeEscapade_DmgTakenBoostTable;
+    LightconeTable HolidayThermaeEscapade_DmgBoostTable;
+    LightconeTable HolidayThermaeEscapade_DmgTakenBoostTable;
     float baseRate = 100.0f;
 };

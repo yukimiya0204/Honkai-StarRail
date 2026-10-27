@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class NinjaRecordSoundHuntTables : public lightconeTable {
@@ -17,8 +18,8 @@ public:
     int& getNecessaryTurn() { return necessaryTurn; }
 
 private:
-    TrajectoryTable NinjaRecordSoundHunt_HpRateTable;
-    TrajectoryTable NinjaRecordSoundHunt_CritDmgBoostTable;
+    LightconeTable NinjaRecordSoundHunt_HpRateTable;
+    LightconeTable NinjaRecordSoundHunt_CritDmgBoostTable;
     int currentTurn = 0;
     int necessaryTurn = 2;
 };

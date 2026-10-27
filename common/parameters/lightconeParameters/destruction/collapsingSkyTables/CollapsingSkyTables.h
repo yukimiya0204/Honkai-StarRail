@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class CollapsingSkyTables : public lightconeTable {
@@ -11,5 +12,5 @@ public:
     float getDmgBoostTables() const { return CollapsingSky_DmgBoostTable.Get(); }
 
 private:
-    TrajectoryTable CollapsingSky_DmgBoostTable;
+    LightconeTable CollapsingSky_DmgBoostTable;
 };

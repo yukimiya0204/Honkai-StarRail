@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class ConcertForTwoTables : public lightconeTable {
@@ -14,7 +15,7 @@ public:
     int& getCount() { return count; }
 
 private:
-    TrajectoryTable ConcertForTwo_DefBoostTable;
-    TrajectoryTable ConcertForTwo_DmgBoostTable;
+    LightconeTable ConcertForTwo_DefBoostTable;
+    LightconeTable ConcertForTwo_DmgBoostTable;
     int count = 0;
 };

@@ -1,5 +1,6 @@
-#pragma once
+﻿#pragma once
 
+#include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
 
 class LandausChoiceTables : public lightconeTable {
@@ -11,5 +12,5 @@ public:
     float getAggroAndMigrationBoostTables() const { return LandausChoice_AggroAndMigrationBoostTable.Get(); }
 
 private:
-    TrajectoryTable LandausChoice_AggroAndMigrationBoostTable;
+    LightconeTable LandausChoice_AggroAndMigrationBoostTable;
 };

@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "../../../CharacterTable.h"
 
@@ -20,13 +20,13 @@ public:
 
 	// Basic attack parameters
 	inline float getBasicAttackEP() { return basicAttackEP; }
-	inline int getBasicAttackHitCount() { return BasicAttackHitCount; }
+	inline int getBasicAttackHitCount() { return basicAttackHitCount; }
 	inline float getBasicAttackReduction() { return basicAttackReduction; }
 
 	// Skill parameters
 	inline int getGiftBuffBySkillDuration() { return giftBuffBySkillDuration; }
 	inline float getSkillEP() { return skillEP; }
-	inline int getSkillHitCount() { return SkillHitCount; }
+	inline int getSkillHitCount() { return skillHitCount; }
 	inline float getSkillReduction() { return skillReduction; }
 
 	// Ult parameters
@@ -41,7 +41,7 @@ public:
 	inline int getGiftCritDmgBuffDuration() { return giftCritDmgBuffDuration; }
 	inline int getGiftFrozenDebuffDuration() { return giftFrozenDebuffDuration; }
 	inline float getFollowUpEP() { return followUpEP; }
-	inline int getFollowUpHitCount() { return FollowUpHitCount; }
+	inline int getFollowUpHitCount() { return followUpHitCount; }
 	inline float getFollowUpReduction() { return followUpReduction; }
 	inline float getGiftBaseRate() { return giftBaseRate; }
 
@@ -62,7 +62,7 @@ private:
 	const float basicAttackEP = 20.0f;
 
 	// hit count parameters
-	const int BasicAttackHitCount = 3;
+	const int basicAttackHitCount = 3;
 
 	// reduced toughness parameters
 	const float basicAttackReduction = 10.0f;
@@ -78,7 +78,7 @@ private:
 	const float skillEP = 30.0f;
 
 	// hit count parameters
-	const int SkillHitCount = 4;
+	const int skillHitCount = 4;
 
 	// reduced toughness parameters
 	const float skillReduction = 20.0f;
@@ -112,7 +112,7 @@ private:
 	// gained EP parameters
 	const float followUpEP = 10.0f;
 	// hit count parameters
-	const int FollowUpHitCount = 2;
+	const int followUpHitCount = 2;
 
 	// reduced toughness parameters
 	const float followUpReduction = 10.0f;
@@ -147,7 +147,7 @@ Tables:
 	float basicAttackEP                         通常攻撃 獲得EP
 
 	-----命中回数-----
-	int BasicAttackHitCount                     通常攻撃 命中回数
+	int basicAttackHitCount                     通常攻撃 命中回数
     
 	-----靭性削り量-----
 	float basicAttackReduction                  通常攻撃 靭性削り
@@ -164,7 +164,7 @@ Tables:
 	float skillEP                               スキル 獲得EP
 
 	-----命中回数-----
-	int SkillHitCount                           スキル 命中回数
+	int skillHitCount                           スキル 命中回数
     
 	-----靭性削り量-----
 	float skillReduction                        スキル 靭性削り
@@ -201,7 +201,7 @@ Tables:
 	float followUpEP                              天賦 追加攻撃 獲得EP
 	
 	-----命中回数-----
-	int FollowUpHitCount                        天賦 追加攻撃 命中回数
+	int followUpHitCount                        天賦 追加攻撃 命中回数
     
 	-----靭性削り量-----
 	float followUpReduction                     天賦 追加攻撃 靭性削り
