@@ -1,4 +1,6 @@
-﻿#pragma once
+﻿//
+
+#pragma once
 
 #include "../../../CharacterTable.h"
 
@@ -27,6 +29,17 @@ public:
 
 	// Ult parameters
 	inline float getUltEP() { return ultEP; }
+	inline int getUltShieldDuration() { return ultShieldDuration; }
+
+	// Gift parameters
+	inline float getGiftForDeathIfActiveValue() { return giftForDeathIfActiveValue; }
+	inline int getGiftForDeathIfActiveDuration() { return giftForDeathIfActiveDuration; }
+
+	// Additional ability parameters
+	inline int getSkillDebuffDuration() { return skillDebuffDuration; }
+	inline float getSkillBaseHitRate() { return skillBaseHitRate; }
+	inline float getAdditional1() { return additional1; }
+	inline float getAdditional3() { return additional3; }
 
 private:
 //Basic attack parameters
@@ -75,7 +88,8 @@ private:
 
 //Gift parameters
 	// buff parameters
-
+	const float giftForDeathIfActiveValue = 0.25f;
+	const int giftForDeathIfActiveDuration = 1;
 	// character charge stack
 
 	// gained EP parameters
@@ -88,19 +102,23 @@ private:
 
 // additional ability parameters
 	// additional1
-
+	const float additional1 = 0.35f;
 	// additional2
-
+	
 	// additional3
-
+	const float additional3 = 0.35;
 	// others parameters
 };
 
 /*
 GepardTables contains all the trajectory tables related to the character Gepard's parameter.
 Tables: 
-					軌跡: 
-					軌跡: 
+	Gepard_BasicTrajectoryTable                  軌跡: 通常攻撃 攻撃力参照％
+	Gepard_SkillTrajectoryTable                  軌跡: スキル 攻撃力参照％
+	Gepard_SkillAdditionalDamageTrajectoryTable  軌跡: スキル 追加ダメージ倍率
+	Gepard_UltDefenseTrajectoryTable             軌跡: 必殺技 シールド防御力参照％
+	Gepard_UltDefenseValueTrajectoryTable        軌跡: 必殺技 シールド固定値
+	Gepard_GiftTrajectoryTable                   軌跡: 天賦 復活時回復量 最大HP参照％
 
 
 通常攻撃パラメータ:
@@ -121,6 +139,7 @@ Tables:
 
 スキルパラメータ:
 	-----バフパラメータ-----
+	int skillDebuffDuration                    スキル 凍結持続時間
 
 	-----チャージスタック-----
     
@@ -134,9 +153,11 @@ Tables:
 	float skillReduction                        スキル 靭性削り
     
 	-----その他-----
+	float skillBaseHitRate                     スキル 基礎効果命中率
 
 必殺技パラメータ:
 	-----バフパラメータ-----
+	int ultShieldDuration                      必殺技 シールド持続時間
 
 	-----チャージスタック-----
     
@@ -151,6 +172,8 @@ Tables:
 
 天賦パラメータ:
 	-----バフパラメータ-----
+	float giftForDeathIfActiveValue             天賦 復活時の追加回復率
+	int giftForDeathIfActiveDuration            天賦 復活効果持続時間
 
 	-----チャージスタック-----
     
@@ -164,9 +187,9 @@ Tables:
   
 
 追加能力1:
-    
+	float additional1                           追加能力1 ヘイト上昇率
 追加能力2:
     
 追加能力3:
-    
+	float additional3                           追加能力3 防御力参照の攻撃力固定値倍率
 */

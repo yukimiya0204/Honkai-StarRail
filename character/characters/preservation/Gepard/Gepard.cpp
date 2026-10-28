@@ -21,9 +21,7 @@ Gepard::Gepard()
     mTable.Inititalize(&status);
     mDamageCalc.SetTable(&mTable);
 
-    additional3AtkBoost = 0.35f;
     canApplyGiftForDeath = true;
-
 }
 
 void Gepard::applyGiftForDeathIfActive(BattleContext& ctx)
@@ -38,7 +36,7 @@ void Gepard::applyGiftForDeathIfActive(BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = false;
     buff.isDoT = false;
-    buff.value = 0.25f;
+    buff.value = mTable.getGiftForDeathIfActiveValue();
     buff.duration = -1;
     buff.stack = -1;
     buff.durationType = DURATION_TYPE_FOREVER;
@@ -59,7 +57,7 @@ void Gepard::applySkillDebuffs(BattleContext& ctx, Enemy& target)
     buff.isSkill = true;
     buff.isDoT = true;
     buff.value = mTable.Gepard_SkillAdditionalDamageTrajectoryTable.Get();
-    buff.duration = ; 
+    buff.duration = mTable.getSkillDebuffDuration(); 
     buff.durationType = DURATION_TYPE_SUSTAIN;
     target.removeBuffByBuffId(DEBUFFID_GEPARD_SKILL_FROZEN);
     target.addBuff(buff);
@@ -90,6 +88,24 @@ void Gepard::applyGiftForDeath(BattleContext& ctx)
 void Gepard::applyAdditional1(BattleContext& ctx)
 {
     if(!status.AdditionalAbility1_isOn) return;
+    if(!(isBuffIdActive(BUFFID_GEPARD_ADDITIONAL1)))
+    {
+        BuffEntry buff;
+        buff.sourceId = id;
+        buff.uniqueId = -1;
+        buff.either = BUFF;
+        buff.buffId = BUFFID_GEPARD_ADDITIONAL1;
+        buff.type = BUFF_AGGRO_UP; 
+        buff.isOwnBuff = true;
+        buff.isChar = true;
+        buff.isSkill = true;
+        buff.isDoT = true;
+        buff.value = mTable.getAdditional1();
+        buff.duration = -1; 
+        buff.durationType = DURATION_TYPE_FOREVER;
+        removeBuffByBuffId(BUFFID_GEPARD_ADDITIONAL1);
+        addBuff(buff);
+    }
 
 }
 
@@ -102,27 +118,33 @@ void Gepard::applyAdditional2(BattleContext& ctx)
 
 void Gepard::applyAdditional3(BattleContext& ctx)
 {
-    if(!status.AdditionalAbility3_isOn) return;
+        if(!(isBuffIdActive(BUFFID_GEPARD_ADDITIONAL1)))
+    {
+        BuffEntry buff;
+        buff.sourceId = id;
+        buff.uniqueId = -1;
+        buff.either = BUFF;
+        buff.buffId = BUFFID_GEPARD_ADDITIONAL3;
+        buff.type = BUFF_ATK_VALUE_UP; 
+        buff.isOwnBuff = true;
+        buff.isChar = true;
+        buff.isSkill = true;
+        buff.isDoT = true;
+        buff.value = status.RealDef * mTable.getAdditional3();
+        buff.duration = -1; 
+        buff.durationType = DURATION_TYPE_FOREVER;
+        
+        addBuff(buff);
+    }
+    else
+    {
+        BuffEntry* buff = getBuff(BUFFID_GEPARD_ADDITIONAL1);
+        removeBuffEffect(*buff);
 
-    BuffEntry buff;
-    buff.sourceId = this->id;
-    buff.uniqueId = -1; 
-    buff.either = BUFF;
-    buff.buffId = BUFFID_GEPARD_ADDITIONAL3;
-    buff.type = BUFF_ATK_VALUE_UP;
-    buff.isOwnBuff = true;
-    buff.isChar = true;
-    buff.isSkill = true;
-    buff.isDoT = false;
-    buff.value = status.RealDef * additional3AtkBoost;
-    buff.duration = -1; 
-    buff.stack = -1; 
-    buff.durationType = DURATION_TYPE_FOREVER;
-
-    printf("[%s] 攻撃力バフが適用されました。\n", status.name.c_str());
-
-    removeBuffByBuffId(BUFFID_GEPARD_ADDITIONAL3); //既存のバフを削除
-    addBuff(buff);
+        buff->value = status.RealDef * mTable.getAdditional3();
+        applyBuffEffect(*buff);
+    }
+  
 }
 
 Gepard::~Gepard()
@@ -150,7 +172,7 @@ void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     // キャラの処理
     onFirstBasicCharacter(targetEnemies, ctx, select);
     //EPの追加
-    gainEP(20.0f);
+    gainEP(mTable.getBasicAttackEP());
 
     
     if(!target.isTargetable())
@@ -162,7 +184,7 @@ void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     }
     else
     {
-        for(int i = 0; i < basicAttackHitCount; ++i)
+        for(int i = 0; i < mTable.getBasicAttackHitCount(); ++i)
         {
             // 乱数生成の初期化
             isCrit = isCritical();
@@ -175,7 +197,7 @@ void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         }
         //靭性削り
-        reductionToughness(target, 20.0f, ELEMENT_ICE, ctx);
+        reductionToughness(target, mTable.getBasicAttackReduction(), ELEMENT_ICE, ctx);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
         //ダメージを与える
@@ -213,7 +235,7 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
     //キャラの処理
     onFirstSkillCharacter(targetEnemies, ctx, select);
     //EPの追加
-    gainEP(30.0f);
+    gainEP(mTable.getSkillEP());
 
     if(!target.isTargetable())
     {
@@ -224,7 +246,7 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
     }
     else
     {
-        for(int i = 0; i < skillHitCount; ++i)
+        for(int i = 0; i < mTable.getSkillHitCount(); ++i)
         {
             // 乱数生成の初期化
             isCrit = isCritical();
@@ -236,7 +258,7 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
             lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         }
         //靭性削り
-        reductionToughness(target, 30.0f, ELEMENT_QUANTUM, ctx );
+        reductionToughness(target, mTable.getSkillReduction(), ELEMENT_QUANTUM, ctx );
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "skill_total" );
         //ダメージを与える
@@ -251,7 +273,7 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
     onLastSkillCharacter(targetEnemies, ctx, select);
     
     float roll = RandomGen::getRandomFloat();
-    bool isDebuffHit = (roll < mDamageCalc.DebuffHitRate_calc(skillBaseHitRate, status.EffectHit, target.status.EffectRes, 0.0f));
+    bool isDebuffHit = (roll < mDamageCalc.DebuffHitRate_calc(mTable.getSkillBaseHitRate(), status.EffectHit, target.status.EffectRes, 0.0f));
     //凍結する
     if(isDebuffHit)
     {
@@ -287,7 +309,7 @@ void Gepard::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
     
     //EPの追加と消費
     consumeEP();
-    gainEP(5.0f);
+    gainEP(mTable.getUltEP());
 
     printf("[%s] 必殺技:\n", status.name.c_str());
 
@@ -325,11 +347,6 @@ void Gepard::onTurnStart(BattleContext& ctx)
 //ターンの初めにジェパードの攻撃力を修正する
 void Gepard::onMyTurnStart(BattleContext& ctx)
 {
-    if(isBuffIdActive(BUFFID_GEPARD_ADDITIONAL3))
-    {
-        BuffEntry* buff = getBuff(BUFFID_GEPARD_ADDITIONAL3);
-        removeBuffEffect(*buff);
-    }
     applyAdditional3(ctx);
 }
 

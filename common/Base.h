@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Math.h"
 #include "type/Types.h"
 #include "type/Element.h"
 #include "../character/Status.h"
@@ -13,10 +14,17 @@ public:
 
     Base();
     ~Base();
-
+    float dmg_total = 0.0f;
+    float dmg = 0.0f;
+    bool isCrit = false;
+    
     Status status;
     std::vector<BuffEntry> buffs;
 
+    //初期化
+    void init();
+    void initDmg();
+    void initBool();
     //ダメージ・回復
     void heal(int amount);
     //生死判定
@@ -56,6 +64,7 @@ public:
     //数える
     int countBuffs() const;                       //バフの数を数える
     int countDebuffs() const;                     //デバフの数を数える
+
 
 };
 

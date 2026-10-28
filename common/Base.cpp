@@ -1,4 +1,5 @@
 #include "Base.h"
+#include "Math.h"
 #include "../character/Character.h"
 #include "../enemy/Enemy.h"
 #include "../battle/BattleContext.h"
@@ -10,10 +11,26 @@ Base::Base(){
 Base::~Base(){
 }
 
+void Base::init()
+{
+    initDmg();
+    initBool();
+}
+
+void Base::initDmg()
+{
+    dmg_total = 0.0f;
+    dmg = 0.0f;
+}
+
+void Base::initBool()
+{
+    isCrit = false;
+}
+
 
 void Base::heal(int amount){
-    if(amount < 0) amount = 0;
-
+    
     status.CurrentHp += amount;
     Status_ClampHp(&status);
 
@@ -29,7 +46,6 @@ bool Base::isAlive()const{
 
 void Base::Status_Atk_calc(bool isGame){
     if(isGame){
-    //status.AddedAtkGame = (status.Atk * status.AtkBoost);
     status.AddedAtk = (status.Atk * status.AtkBoost) + status.AtkValue;//ゲーム中の攻撃力増加分
     status.RealAtk  = status.Atk + status.AddedAtk;//ゲーム中の攻撃力合計
     }else{
