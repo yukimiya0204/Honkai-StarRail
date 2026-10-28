@@ -1,5 +1,7 @@
 ﻿#pragma once
 
+#include <vector>
+
 #include "../../../CharacterTable.h"
 
 class SilverWolfTables : public CharacterTable {
@@ -66,6 +68,7 @@ private:
 
 	// hit count parameters
 	const int basicAttackHitCount = 3;
+	std::vector<float> basicMultiplier = { 0.25f, 0.25f, 0.50f };
 
 	// reduced toughness parameters
 	const float basicAttackReduction = 10.0f;

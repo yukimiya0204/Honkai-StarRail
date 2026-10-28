@@ -1,5 +1,7 @@
 ﻿#pragma once
 
+#include <vector>
+
 #include "../../../CharacterTable.h"
 
 class YanqingTables : public CharacterTable {
@@ -63,6 +65,7 @@ private:
 
 	// hit count parameters
 	const int basicAttackHitCount = 3;
+	std::vector<float> basicMultiplier = { 0.50f, 0.25f, 0.25f };
 
 	// reduced toughness parameters
 	const float basicAttackReduction = 10.0f;
@@ -79,6 +82,7 @@ private:
 
 	// hit count parameters
 	const int skillHitCount = 4;
+	std::vector<float> skillMultiplier = { 0.25f, 0.25f, 0.25f, 0.25f };
 
 	// reduced toughness parameters
 	const float skillReduction = 20.0f;

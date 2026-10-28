@@ -1,5 +1,7 @@
 ﻿#pragma once
 
+#include <vector>
+
 #include "../../../CharacterTable.h"
 
 class SeeleTables : public CharacterTable {
@@ -52,6 +54,7 @@ private:
 
 	// hit count parameters
 	const int basicAttackHitCount = 2;
+	std::vector<float> basicMultiplier = { 0.30f, 0.70f };
 
 	// reduced toughness parameters
 	const float basicAttackReduction = 10.0f;
@@ -69,6 +72,7 @@ private:
 
 	// hit count parameters
 	const int skillHitCount = 4;
+	std::vector<float> skillMultiplier = { 0.20f, 0.10f, 0.10f, 0.60f };
 
 	// reduced toughness parameters
 	const float skillReduction = 20.0f;

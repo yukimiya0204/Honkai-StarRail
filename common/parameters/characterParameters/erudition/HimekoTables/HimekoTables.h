@@ -1,5 +1,7 @@
 ﻿#pragma once
 
+#include <vector>
+
 #include "../../../CharacterTable.h"
 
 class HimekoTables : public CharacterTable {
@@ -58,6 +60,7 @@ private:
 
 	// hit count parameters
 	const int basicAttackHitCount = 2;
+	std::vector<float> basicMultiplier = { 0.40f, 0.60f };
 
 	// reduced toughness parameters
 	const float basicAttackReduction = 10.0f;
@@ -75,6 +78,8 @@ private:
 	// hit count parameters
 	const int skillHitCount_Main = 7;
 	const int skillHitCount_Adj = 3;
+	std::vector<float> skillMultiplier = { 0.20f, 0.20f, 0.05f, 0.05f, 0.05f, 0.05f, 0.40f };
+	std::vector<float> skillAdjacentMultiplier = { 0.20f, 0.20f, 0.60f };
 
 	// reduced toughness parameters
 	const float skillReduction_Main = 20.0f;
@@ -103,6 +108,7 @@ private:
 
 	// hit count parameters
 	const int followHitCount = 4;
+	std::vector<float> followUpMultiplier = { 0.20f, 0.20f, 0.20f, 0.40f };
 
 	// reduced toughness parameters
 	const float followUpReduction = 10.0f;

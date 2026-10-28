@@ -1,5 +1,7 @@
 ﻿#pragma once
 
+#include <vector>
+
 #include "../../../CharacterTable.h"
 
 class KafkaTables : public CharacterTable {
@@ -63,6 +65,7 @@ private:
 
 	// hit count parameters
 	const int basicAttackHitCount = 2;
+	std::vector<float> basicMultiplier = { 0.50f, 0.50f };
 
 	// reduced toughness parameters
 	const float basicAttackReduction = 10.0f;
@@ -79,6 +82,7 @@ private:
 
 	// hit count parameters
 	const int skillHitCount = 3;
+	std::vector<float> skillMultiplier = { 0.20f, 0.30f, 0.50f };
 
 	// reduced toughness parameters
 	const float skillReduction = 20.0f;
@@ -115,6 +119,7 @@ private:
 
 	// hit count parameters
 	const int followUpHitCount = 6;
+	std::vector<float> followUpMultiplier = { 0.15f, 0.15f, 0.15f, 0.15f, 0.15f, 0.25f };
 
 	// reduced toughness parameters
 	const float followUpReduction = 10.0f;

@@ -1,5 +1,7 @@
 ﻿#pragma once
 
+#include <vector>
+
 #include "../../../CharacterTable.h"
 
 class TingyunTables : public CharacterTable {
@@ -47,6 +49,7 @@ private:
 
 	// hit count parameters
 	const int basicAttackHitCount = 2;
+	std::vector<float> basicMultiplier = { 0.30f, 0.70f };
 
 	// reduced toughness parameters
 	const float basicAttackReduction = 10.0f;

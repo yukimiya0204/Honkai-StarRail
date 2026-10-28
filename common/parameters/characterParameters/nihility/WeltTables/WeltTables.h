@@ -1,5 +1,7 @@
 ﻿#pragma once
 
+#include <vector>
+
 #include "../../../CharacterTable.h"
 
 class WeltTables : public CharacterTable {
@@ -107,6 +109,7 @@ private:
 
 	// hit count parameters
 	const int ultHitCount = 2;
+	std::vector<float> ultMultiplier = { 0.10f, 0.90f };
 
 	// reduced toughness parameters
 

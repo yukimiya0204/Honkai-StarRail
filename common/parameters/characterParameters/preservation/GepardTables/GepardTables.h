@@ -2,6 +2,8 @@
 
 #pragma once
 
+#include <vector>
+
 #include "../../../CharacterTable.h"
 
 class GepardTables : public CharacterTable {
@@ -9,7 +11,7 @@ public:
 	GepardTables();
 	~GepardTables();
 	void Inititalize(Status* status) override;
-
+	
 	TrajectoryTable Gepard_BasicTrajectoryTable;
 	TrajectoryTable Gepard_SkillTrajectoryTable;
 	TrajectoryTable Gepard_SkillAdditionalDamageTrajectoryTable;
@@ -50,6 +52,7 @@ private:
 
 	// hit count parameters
 	const int basicAttackHitCount = 2;
+	std::vector<float> basicMultiplier = { 0.50f, 0.50f };
 
 	// reduced toughness parameters
 	const float basicAttackReduction = 20.0f;
@@ -66,6 +69,7 @@ private:
 
 	// hit count parameters
 	const int skillHitCount = 3;
+	std::vector<float> skillMultiplier = { 0.15f, 0.35f, 0.50f };
 
 	// reduced toughness parameters
 	const float skillReduction = 30.0f;
@@ -121,7 +125,11 @@ Tables:
 	Gepard_GiftTrajectoryTable                   軌跡: 天賦 復活時回復量 最大HP参照％
 
 
-通常攻撃パラメータ:
+通常攻撃:
+詳細: 指定した敵単体に攻撃力【Gepard_BasicTrajectoryTable】%分の
+	　氷属性ダメージを与え、
+	-----テーブル-----
+	Gepard_BasicTrajectoryTable                  軌跡: 通常攻撃 攻撃力参照％v 
 	-----バフパラメータ-----
 
 	-----チャージスタック-----

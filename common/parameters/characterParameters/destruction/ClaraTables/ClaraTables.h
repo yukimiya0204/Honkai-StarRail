@@ -1,5 +1,7 @@
 ﻿#pragma once
 
+#include <vector>
+
 #include "../../../CharacterTable.h"
 
 class ClaraTables : public CharacterTable {
@@ -74,6 +76,7 @@ private:
 
     // hit count parameters
     const float skillHitCount = 4;
+    std::vector<float> skillMultiplier = { 0.25f, 0.25f, 0.25f, 0.25f };
 
     // reduced toughness parameters
     const float skillReduction = 10.0f;
