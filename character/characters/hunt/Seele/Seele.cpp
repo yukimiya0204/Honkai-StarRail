@@ -296,7 +296,6 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     }
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //弱点撃破していたらfirstToughnessをリセット
     resetEnemyFirstToughness(ctx);
 
@@ -369,7 +368,6 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
     onLastSkillCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     if(!target.isAlive())
     {  
         applyAdditional1();
@@ -539,7 +537,6 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
     onLastSkillCharacter(targetEnemies, ctx, select);   
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     if(!target.isAlive())
     {
         applyAdditional1();
@@ -618,7 +615,6 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
     //キャラの処理
     onLastSkillCharacter(targetEnemies, ctx, select);
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     if(!target.isAlive())
     {
         applyAdditional1();
@@ -696,7 +692,6 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
     onLastUltimateCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     if(!target.isAlive())
     {
         applyAdditional1();
@@ -772,7 +767,7 @@ void Seele::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int sele
     }
 }
 
-void Seele::onInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+void Seele::onInspectEnemy(Enemy& target, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -780,7 +775,7 @@ void Seele::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Seele::onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+void Seele::onInspectEnemyEnd(Enemy& target, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -788,7 +783,7 @@ void Seele::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Seele::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Seele::onAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -796,7 +791,7 @@ void Seele::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int se
 {
 }
 
-void Seele::onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Seele::onAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -804,7 +799,7 @@ void Seele::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int
 {
 }
 
-void Seele::onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Seele::onBasicAttackStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -813,7 +808,7 @@ void Seele::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& c
     applyAdditional3(ctx);
 }
 
-void Seele::onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Seele::onBasicAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -821,7 +816,7 @@ void Seele::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx
 {
 }
 
-void Seele::onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Seele::onSkillStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -829,7 +824,7 @@ void Seele::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, in
 {
 }
 
-void Seele::onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Seele::onSkillEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -837,7 +832,7 @@ void Seele::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int 
 {
 }
 
-void Seele::onSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Seele::onSkillToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -845,7 +840,7 @@ void Seele::onOwnSkillToCharacterStart(std::vector<Character*>& targets, BattleC
 {
 }
 
-void Seele::onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Seele::onSkillToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -853,7 +848,7 @@ void Seele::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleCon
 {
 }
 
-void Seele::onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Seele::onUltimateStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -861,7 +856,7 @@ void Seele::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx,
 {
 }
 
-void Seele::onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Seele::onUltimateEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -869,7 +864,7 @@ void Seele::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, i
 {
 }
 
-void Seele::onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Seele::onUltimateToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -877,7 +872,7 @@ void Seele::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, Batt
 {
 }
 
-void Seele::onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Seele::onUltimateToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -885,7 +880,7 @@ void Seele::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, Battle
 {
 }
 
-void Seele::onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Seele::onFollowUpAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -893,7 +888,7 @@ void Seele::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx
 {
 }
 
-void Seele::onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Seele::onFollowUpAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -901,7 +896,7 @@ void Seele::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& 
 {
 }
 
-void Seele::onCriticalHit(Enemy& target, BattleContext& ctx)
+void Seele::onCriticalHit(Enemy& target, Character& source, BattleContext& ctx)
 {
 }
 
@@ -909,11 +904,11 @@ void Seele::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
 {
 }
 
-void Seele::onHealStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Seele::onHealStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
-void Seele::onHealEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Seele::onHealEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 

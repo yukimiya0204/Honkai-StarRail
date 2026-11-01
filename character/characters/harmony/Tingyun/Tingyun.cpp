@@ -273,7 +273,6 @@ void Tingyun::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     wasBasicAttack = true;
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //敵を倒したときにバフを追加する処理
     //弱点撃破していたらfirstToughnessをリセット
@@ -382,7 +381,7 @@ void Tingyun::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int se
 {
 }
 
-void Tingyun::onInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+void Tingyun::onInspectEnemy(Enemy& target, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -390,7 +389,7 @@ void Tingyun::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Tingyun::onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+void Tingyun::onInspectEnemyEnd(Enemy& target, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -398,7 +397,7 @@ void Tingyun::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select
 {
 }
 
-void Tingyun::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Tingyun::onAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -406,15 +405,16 @@ void Tingyun::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int 
 {
 }
 
-void Tingyun::onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Tingyun::onAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
+    if(source.isBuffIdActive(BUFFID_TINGYUN_SKILL)) onSkillAdditional(targets, source, ctx, select);
 }
 
 void Tingyun::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Tingyun::onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Tingyun::onBasicAttackStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -422,7 +422,7 @@ void Tingyun::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext&
 {
 }
 
-void Tingyun::onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Tingyun::onBasicAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -430,7 +430,7 @@ void Tingyun::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& c
 {
 }
 
-void Tingyun::onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Tingyun::onSkillStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -438,7 +438,7 @@ void Tingyun::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, 
 {
 }
 
-void Tingyun::onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Tingyun::onSkillEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -446,7 +446,7 @@ void Tingyun::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, in
 {
 }
 
-void Tingyun::onSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Tingyun::onSkillToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -454,7 +454,7 @@ void Tingyun::onOwnSkillToCharacterStart(std::vector<Character*>& targets, Battl
 {
 }
 
-void Tingyun::onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Tingyun::onSkillToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -462,7 +462,7 @@ void Tingyun::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleC
 {
 }
 
-void Tingyun::onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Tingyun::onUltimateStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -470,7 +470,7 @@ void Tingyun::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ct
 {
 }
 
-void Tingyun::onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Tingyun::onUltimateEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -478,7 +478,7 @@ void Tingyun::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx,
 {
 }
 
-void Tingyun::onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Tingyun::onUltimateToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -486,7 +486,7 @@ void Tingyun::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, Ba
 {
 }
 
-void Tingyun::onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Tingyun::onUltimateToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -494,7 +494,7 @@ void Tingyun::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, Batt
 {
 }
 
-void Tingyun::onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Tingyun::onFollowUpAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -502,7 +502,7 @@ void Tingyun::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& c
 {
 }
 
-void Tingyun::onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Tingyun::onFollowUpAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -510,7 +510,7 @@ void Tingyun::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext
 {
 }
 
-void Tingyun::onCriticalHit(Enemy& target, BattleContext& ctx)
+void Tingyun::onCriticalHit(Enemy& target, Character& source, BattleContext& ctx)
 {
 }
 
@@ -518,11 +518,11 @@ void Tingyun::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
 {
 }
 
-void Tingyun::onHealStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Tingyun::onHealStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
-void Tingyun::onHealEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Tingyun::onHealEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -551,41 +551,44 @@ void Tingyun::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-float Tingyun::onSkillAdditional(Enemy& target, BattleContext& ctx, float currentDmg)
+float Tingyun::onSkillAdditional(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     bool isCrit = false;
 
-    if(!target.isTargetable())
+    for(auto& target : targets)
     {
-        //ロブに追加
-        BattleLog::addDamage(
-            static_cast<void*>(this), static_cast<void*>(&target), false,
-            static_cast<int>(dmg_total),
-            "CtoE",
-            "additional_total"
-        );
-        return dmg_total + currentDmg;
-    }
-    else
-    {
+        if(!target->isTargetable())
+        {
+            //ロブに追加
+            BattleLog::addDamage(
+                static_cast<void*>(this), static_cast<void*>(target), false,
+                static_cast<int>(dmg_total),
+                "CtoE",
+                "additional_total"
+            );
+            continue;
+        }
+        else
+        {
 
         // 乱数生成 of 初期化
         isCrit = isCritical();
         // ダメージ計算
-        dmg = mDamageCalc.Damage(this, &target, Additional1, -1, isCrit, 0.0f, 0.0f, ctx);
+        dmg = mDamageCalc.Damage(this, target, Additional1, -1, isCrit, 0.0f, 0.0f, ctx);
         dmg_total += dmg;
         // ログに追加
         BattleLog::addDamage(
-            static_cast<void*>(this), static_cast<void*>(&target), isCrit,
+            static_cast<void*>(this), static_cast<void*>(target), isCrit,
             static_cast<int>(dmg_total),
             "CtoE",
             "additional_total"
         );
-        lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
-        return dmg_total + currentDmg;
+        lightcone->onCriticalHitlightcone(ctx, target, isCrit, id);
+        }
     }
+    return dmg_total;
 }
 
 

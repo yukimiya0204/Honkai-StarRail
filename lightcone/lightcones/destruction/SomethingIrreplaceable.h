@@ -15,9 +15,8 @@ public:
 
 private:
 
-    
-    SomethingIrreplaceableTables mTable;void applyAttackBoostBuff(BattleContext& ctx);
-
+    SomethingIrreplaceableTables mTable;
+    void applyAttackBoostBuff(BattleContext& ctx);
 
     bool buffOn;
 

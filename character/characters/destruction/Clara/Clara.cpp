@@ -223,7 +223,6 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx, int select)
     // キャラの処理
     onLastFollowUpAttackCharacter(targetEnemies, ctx, select);
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     // 弱点撃破していたらfirstToughnessをリセット
     resetEnemyFirstToughness(ctx);
 }
@@ -347,7 +346,6 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
     lightcone->onLastFollowUpAttacklightcone(ctx, targetEnemies, select, id);
     //キャラの処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //弱点撃破していたらfirstToughnessをリセット
     resetEnemyFirstToughness(ctx);
 }
@@ -419,7 +417,6 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     onLastBasicCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //弱点撃破していたらfirstToughnessをリセット
     resetEnemyFirstToughness(ctx);
@@ -522,7 +519,6 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
     onLastSkillCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //弱点撃破していたらfirstToughnessをリセット
     resetEnemyFirstToughness(ctx);
 
@@ -598,7 +594,7 @@ void Clara::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int sele
     
 
 
-void Clara::onInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+void Clara::onInspectEnemy(Enemy& target, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -606,7 +602,7 @@ void Clara::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Clara::onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+void Clara::onInspectEnemyEnd(Enemy& target, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -614,7 +610,7 @@ void Clara::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Clara::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Clara::onAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -622,7 +618,7 @@ void Clara::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int se
 {
 }
 
-void Clara::onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Clara::onAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -630,7 +626,7 @@ void Clara::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int
 {
 }
 
-void Clara::onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Clara::onBasicAttackStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -638,7 +634,7 @@ void Clara::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& c
 {
 }
 
-void Clara::onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Clara::onBasicAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -646,7 +642,7 @@ void Clara::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx
 {
 }
 
-void Clara::onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Clara::onSkillStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -654,7 +650,7 @@ void Clara::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, in
 {
 }
 
-void Clara::onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Clara::onSkillEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -662,7 +658,7 @@ void Clara::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int 
 {
 }
 
-void Clara::onSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Clara::onSkillToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -670,7 +666,7 @@ void Clara::onOwnSkillToCharacterStart(std::vector<Character*>& targets, BattleC
 {
 }
 
-void Clara::onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Clara::onSkillToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -678,7 +674,7 @@ void Clara::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleCon
 {
 }
 
-void Clara::onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Clara::onUltimateStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -686,7 +682,7 @@ void Clara::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx,
 {
 }
 
-void Clara::onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Clara::onUltimateEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -694,7 +690,7 @@ void Clara::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, i
 {
 }
 
-void Clara::onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Clara::onUltimateToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -702,7 +698,7 @@ void Clara::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, Batt
 {
 }
 
-void Clara::onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Clara::onUltimateToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -710,7 +706,7 @@ void Clara::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, Battle
 {
 }
 
-void Clara::onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Clara::onFollowUpAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -718,7 +714,7 @@ void Clara::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx
 {
 }
 
-void Clara::onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Clara::onFollowUpAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -726,7 +722,7 @@ void Clara::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& 
 {
 }
 
-void Clara::onCriticalHit(Enemy& target, BattleContext& ctx)
+void Clara::onCriticalHit(Enemy& target, Character& source, BattleContext& ctx)
 {
 }
 
@@ -734,11 +730,11 @@ void Clara::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
 {
 }
 
-void Clara::onHealStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Clara::onHealStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
-void Clara::onHealEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Clara::onHealEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 

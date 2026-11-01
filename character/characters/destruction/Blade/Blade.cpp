@@ -164,7 +164,6 @@ void Blade::useNormalBasicAttack(Enemy& target, BattleContext& ctx, int select)
     onLastBasicCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //敵を倒したときにバフを追加する処理
     //弱点撃破していたらfirstToughnessをリセット
@@ -271,7 +270,6 @@ void Blade::useEnhancedBasicAttack(Enemy& target, BattleContext& ctx, int select
     onLastBasicCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //弱点撃破していたらfirstToughnessをリセット
     resetEnemyFirstToughness(ctx);
@@ -343,7 +341,6 @@ void Blade::useFollowUpAttack(BattleContext& ctx)
     giftStack = 0;
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //敵を倒したときにバフを追加する処理
     //弱点撃破していたらfirstToughnessをリセット
@@ -452,7 +449,6 @@ void Blade::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
 
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //敵を倒したときにバフを追加する処理
     //弱点撃破していたらfirstToughnessをリセット
@@ -555,7 +551,6 @@ void Blade::useUltimate(Enemy& target, BattleContext& ctx, int select)
     onLastUltimateCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //弱点撃破していたらfirstToughnessをリセット
     resetEnemyFirstToughness(ctx);
@@ -597,7 +592,7 @@ void Blade::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int sele
 {
 }
 
-void Blade::onInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+void Blade::onInspectEnemy(Enemy& target, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -605,7 +600,7 @@ void Blade::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Blade::onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+void Blade::onInspectEnemyEnd(Enemy& target, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -613,7 +608,7 @@ void Blade::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Blade::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Blade::onAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -621,7 +616,7 @@ void Blade::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int se
 {
 }
 
-void Blade::onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Blade::onAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -629,7 +624,7 @@ void Blade::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int
 {
 }
 
-void Blade::onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Blade::onBasicAttackStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -637,7 +632,7 @@ void Blade::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& c
 {
 }
 
-void Blade::onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Blade::onBasicAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -645,7 +640,7 @@ void Blade::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx
 {
 }
 
-void Blade::onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Blade::onSkillStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -653,7 +648,7 @@ void Blade::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, in
 {
 }
 
-void Blade::onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Blade::onSkillEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -661,7 +656,7 @@ void Blade::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int 
 {
 }
 
-void Blade::onSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Blade::onSkillToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -669,7 +664,7 @@ void Blade::onOwnSkillToCharacterStart(std::vector<Character*>& targets, BattleC
 {
 }
 
-void Blade::onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Blade::onSkillToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -677,7 +672,7 @@ void Blade::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleCon
 {
 }
 
-void Blade::onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Blade::onUltimateStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -685,7 +680,7 @@ void Blade::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx,
 {
 }
 
-void Blade::onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Blade::onUltimateEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
     applyUltHpClear();
 }
@@ -694,7 +689,7 @@ void Blade::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, i
 {
 }
 
-void Blade::onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Blade::onUltimateToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -702,7 +697,7 @@ void Blade::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, Batt
 {
 }
 
-void Blade::onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Blade::onUltimateToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -710,7 +705,7 @@ void Blade::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, Battle
 {
 }
 
-void Blade::onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Blade::onFollowUpAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {  
 }
 
@@ -723,7 +718,7 @@ void Blade::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx
     BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(this), false, heal, "CtoC", "heal");
 }
 
-void Blade::onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Blade::onFollowUpAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -733,7 +728,7 @@ void Blade::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& 
     giftStack = mTable.getGiftResetStack();
 }
 
-void Blade::onCriticalHit(Enemy& target, BattleContext& ctx)
+void Blade::onCriticalHit(Enemy& target, Character& source, BattleContext& ctx)
 {
 }
 
@@ -741,11 +736,11 @@ void Blade::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
 {
 }
 
-void Blade::onHealStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Blade::onHealStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
-void Blade::onHealEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Blade::onHealEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 

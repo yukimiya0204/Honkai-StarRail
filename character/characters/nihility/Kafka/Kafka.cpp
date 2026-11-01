@@ -273,7 +273,6 @@ void Kafka::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     onLastBasicCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //敵を倒したときにバフを追加する処理
     //弱点撃破していたらfirstToughnessをリセット
@@ -376,7 +375,6 @@ void Kafka::useSkill(Enemy& target, BattleContext& ctx, int select)
     onLastSkillCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //敵を倒したときにバフを追加する処理
     //弱点撃破していたらfirstToughnessをリセット
@@ -455,7 +453,6 @@ void Kafka::useUltimate(Enemy& target, BattleContext& ctx, int select)
     onLastUltimateCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //弱点撃破していたらfirstToughnessをリセット
     resetEnemyFirstToughness(ctx);
@@ -527,7 +524,6 @@ void Kafka::applyFollowUp(Enemy& target, BattleContext& ctx, int select)
     onLastFollowUpAttackCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //敵を倒したときにバフを追加する処理
     //弱点撃破していたらfirstToughnessをリセット
@@ -564,7 +560,7 @@ void Kafka::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int sele
 {
 }
 
-void Kafka::onInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+void Kafka::onInspectEnemy(Enemy& target, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -572,7 +568,7 @@ void Kafka::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Kafka::onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+void Kafka::onInspectEnemyEnd(Enemy& target, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -580,7 +576,7 @@ void Kafka::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Kafka::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Kafka::onAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
     if(giftCurrentStack > 0)
     {
@@ -593,7 +589,7 @@ void Kafka::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int se
 {
 }
 
-void Kafka::onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Kafka::onAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -601,7 +597,7 @@ void Kafka::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int
 {
 }
 
-void Kafka::onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Kafka::onBasicAttackStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -609,7 +605,7 @@ void Kafka::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& c
 {
 }
 
-void Kafka::onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Kafka::onBasicAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -617,7 +613,7 @@ void Kafka::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx
 {
 }
 
-void Kafka::onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Kafka::onSkillStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -625,7 +621,7 @@ void Kafka::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, in
 {
 }
 
-void Kafka::onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Kafka::onSkillEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -633,7 +629,7 @@ void Kafka::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int 
 {
 }
 
-void Kafka::onSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Kafka::onSkillToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -641,7 +637,7 @@ void Kafka::onOwnSkillToCharacterStart(std::vector<Character*>& targets, BattleC
 {
 }
 
-void Kafka::onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Kafka::onSkillToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -649,7 +645,7 @@ void Kafka::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleCon
 {
 }
 
-void Kafka::onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Kafka::onUltimateStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -657,7 +653,7 @@ void Kafka::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx,
 {
 }
 
-void Kafka::onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Kafka::onUltimateEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -665,7 +661,7 @@ void Kafka::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, i
 {
 }
 
-void Kafka::onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Kafka::onUltimateToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -673,7 +669,7 @@ void Kafka::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, Batt
 {
 }
 
-void Kafka::onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Kafka::onUltimateToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -681,7 +677,7 @@ void Kafka::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, Battle
 {
 }
 
-void Kafka::onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Kafka::onFollowUpAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -689,7 +685,7 @@ void Kafka::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx
 {
 }
 
-void Kafka::onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Kafka::onFollowUpAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -697,7 +693,7 @@ void Kafka::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& 
 {
 }
 
-void Kafka::onCriticalHit(Enemy& target, BattleContext& ctx)
+void Kafka::onCriticalHit(Enemy& target, Character& source, BattleContext& ctx)
 {
 }
 
@@ -705,11 +701,11 @@ void Kafka::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
 {
 }
 
-void Kafka::onHealStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Kafka::onHealStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
-void Kafka::onHealEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Kafka::onHealEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 

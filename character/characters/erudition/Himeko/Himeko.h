@@ -32,53 +32,53 @@ public:
     void onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
     
     //敵の中身を見て判断する
-    void onInspectEnemy(Enemy& target, BattleContext& ctx, int select) override;
+    void onInspectEnemy(Enemy& target, Character& source, BattleContext& ctx, int select) override;
     void onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select) override;
-    void onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select) override;
+    void onInspectEnemyEnd(Enemy& target, Character& source, BattleContext& ctx, int select) override;
     void onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select) override;
 
     //characters　cppに記述する処理  
     //whatever this character attack to enemies
-    void onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
+    void onAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select) override;
     void onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
-    void onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
+    void onAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select) override;
     void onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
     //basic attack to enemies
-    void onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
+    void onBasicAttackStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select) override;
     void onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
-    void onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
+    void onBasicAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select) override;
     void onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
     //skill attack to enemies  
-    void onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
+    void onSkillStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select) override;
     void onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
-    void onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
+    void onSkillEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select) override;
     void onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
     //skill to character
-    void onSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select) override;
+    void onSkillToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select) override;
     void onOwnSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select) override;
-    void onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select) override;
+    void onSkillToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select) override;
     void onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select) override;
     //ultimate attack to enemies
-    void onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
+    void onUltimateStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select) override;
     void onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
-    void onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
+    void onUltimateEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select) override;
     void onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
     //ultimate to character
-    void onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select) override;
+    void onUltimateToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select) override;
     void onOwnUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select) override;
-    void onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select) override;
+    void onUltimateToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select) override;
     void onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select) override;
     //follow up to enemies
-    void onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
+    void onFollowUpAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select) override;
     void onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
-    void onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
+    void onFollowUpAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select) override;
     void onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) override;
     //crit hit
-    void onCriticalHit(Enemy& target, BattleContext& ctx) override;
+    void onCriticalHit(Enemy& target, Character& source, BattleContext& ctx) override;
     void onOwnCriticalHit(Enemy& target, BattleContext& ctx) override;
     //heal to character 
-    void onHealStart(std::vector<Character*>& targets, BattleContext& ctx, int select) override;
-    void onHealEnd(std::vector<Character*>& targets, BattleContext& ctx, int select) override;
+    void onHealStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select) override;
+    void onHealEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select) override;
     //healed by character
     void onHealedStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select) override;
     void onHealedEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select) override;

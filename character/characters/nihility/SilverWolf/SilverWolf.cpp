@@ -485,7 +485,6 @@ void SilverWolf::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //弱点撃破していたらfirstToughnessをリセット
     resetEnemyFirstToughness(ctx);
 }
@@ -551,7 +550,6 @@ void SilverWolf::useSkill(Enemy& target, BattleContext& ctx, int select)
     applySkill(target, ctx);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //敵を倒したときにバフを追加する処理
     //弱点撃破していたらfirstToughnessをリセット
@@ -618,7 +616,6 @@ void SilverWolf::useUltimate(Enemy& target, BattleContext& ctx, int select)
     applyUltDefDownDebuff(target, ctx);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //弱点撃破していたらfirstToughnessをリセット
     resetEnemyFirstToughness(ctx);
@@ -661,7 +658,7 @@ void SilverWolf::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int
 {
 }
 
-void SilverWolf::onInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+void SilverWolf::onInspectEnemy(Enemy& target, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -669,7 +666,7 @@ void SilverWolf::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select
 {
 }
 
-void SilverWolf::onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+void SilverWolf::onInspectEnemyEnd(Enemy& target, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -677,7 +674,7 @@ void SilverWolf::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int sel
 {
 }
 
-void SilverWolf::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -685,7 +682,7 @@ void SilverWolf::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, i
 {
 }
 
-void SilverWolf::onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
     for(auto& target : targets) {
         if(target->isFirstToughnessBreak()) applyAdditional1(*target, ctx);
@@ -696,7 +693,7 @@ void SilverWolf::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx
 {
 }
 
-void SilverWolf::onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onBasicAttackStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -704,7 +701,7 @@ void SilverWolf::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleConte
 {
 }
 
-void SilverWolf::onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onBasicAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -712,7 +709,7 @@ void SilverWolf::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext
 {
 }
 
-void SilverWolf::onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onSkillStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -720,7 +717,7 @@ void SilverWolf::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ct
 {
 }
 
-void SilverWolf::onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onSkillEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -728,7 +725,7 @@ void SilverWolf::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx,
 {
 }
 
-void SilverWolf::onSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onSkillToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -736,7 +733,7 @@ void SilverWolf::onOwnSkillToCharacterStart(std::vector<Character*>& targets, Ba
 {
 }
 
-void SilverWolf::onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onSkillToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -744,7 +741,7 @@ void SilverWolf::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, Batt
 {
 }
 
-void SilverWolf::onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onUltimateStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -752,7 +749,7 @@ void SilverWolf::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext&
 {
 }
 
-void SilverWolf::onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onUltimateEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -760,7 +757,7 @@ void SilverWolf::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& c
 {
 }
 
-void SilverWolf::onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onUltimateToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -768,7 +765,7 @@ void SilverWolf::onOwnUltimateToCharacterStart(std::vector<Character*>& targets,
 {
 }
 
-void SilverWolf::onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onUltimateToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -776,7 +773,7 @@ void SilverWolf::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, B
 {
 }
 
-void SilverWolf::onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onFollowUpAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -784,7 +781,7 @@ void SilverWolf::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext
 {
 }
 
-void SilverWolf::onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onFollowUpAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -792,7 +789,7 @@ void SilverWolf::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleCont
 {
 }
 
-void SilverWolf::onCriticalHit(Enemy& target, BattleContext& ctx)
+void SilverWolf::onCriticalHit(Enemy& target, Character& source, BattleContext& ctx)
 {
 }
 
@@ -800,11 +797,11 @@ void SilverWolf::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
 {
 }
 
-void SilverWolf::onHealStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onHealStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
-void SilverWolf::onHealEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onHealEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 

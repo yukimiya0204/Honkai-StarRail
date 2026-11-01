@@ -172,7 +172,6 @@ void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     onLastBasicCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //弱点撃破していたらfirstToughnessをリセット
     resetEnemyFirstToughness(ctx);
 }
@@ -270,7 +269,7 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
     {
         float healAmount = mDamageCalc.Heal(status, member->status, Ultimate_Heal, 0.0f, 0.0f);
         //キャラの処理
-        onHealStart(targetCharacters, ctx, select);
+        onHealStart(targetCharacters, *this, ctx, select);
         member->onHealedStart(*this, targetCharacters, ctx, select);
         member->heal(healAmount);
 
@@ -320,7 +319,7 @@ void Bailu::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int sele
 {   
 }
 
-void Bailu::onInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+void Bailu::onInspectEnemy(Enemy& target, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -328,7 +327,7 @@ void Bailu::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Bailu::onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+void Bailu::onInspectEnemyEnd(Enemy& target, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -336,7 +335,7 @@ void Bailu::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Bailu::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bailu::onAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -344,7 +343,7 @@ void Bailu::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int se
 {
 }
 
-void Bailu::onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bailu::onAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -352,7 +351,7 @@ void Bailu::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int
 {
 }
 
-void Bailu::onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bailu::onBasicAttackStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -360,7 +359,7 @@ void Bailu::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& c
 {
 }
 
-void Bailu::onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bailu::onBasicAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -368,7 +367,7 @@ void Bailu::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx
 {
 }
 
-void Bailu::onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bailu::onSkillStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -376,7 +375,7 @@ void Bailu::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, in
 {
 }
 
-void Bailu::onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bailu::onSkillEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -384,7 +383,7 @@ void Bailu::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int 
 {
 }
 
-void Bailu::onSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Bailu::onSkillToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -392,7 +391,7 @@ void Bailu::onOwnSkillToCharacterStart(std::vector<Character*>& targets, BattleC
 {
 }
 
-void Bailu::onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Bailu::onSkillToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -400,7 +399,7 @@ void Bailu::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleCon
 {
 }
 
-void Bailu::onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bailu::onUltimateStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -408,7 +407,7 @@ void Bailu::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx,
 {
 }
 
-void Bailu::onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bailu::onUltimateEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -416,7 +415,7 @@ void Bailu::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, i
 {
 }
 
-void Bailu::onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Bailu::onUltimateToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -424,7 +423,7 @@ void Bailu::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, Batt
 {
 }
 
-void Bailu::onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Bailu::onUltimateToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -432,7 +431,7 @@ void Bailu::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, Battle
 {
 }
 
-void Bailu::onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bailu::onFollowUpAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -440,7 +439,7 @@ void Bailu::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx
 {
 }
 
-void Bailu::onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bailu::onFollowUpAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -448,7 +447,7 @@ void Bailu::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& 
 {
 }
 
-void Bailu::onCriticalHit(Enemy& target, BattleContext& ctx)
+void Bailu::onCriticalHit(Enemy& target, Character& source, BattleContext& ctx)
 {
 }
 
@@ -456,11 +455,11 @@ void Bailu::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
 {
 }
 
-void Bailu::onHealStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Bailu::onHealStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
-void Bailu::onHealEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Bailu::onHealEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 

@@ -370,7 +370,6 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     onLastBasicCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //弱点撃破していたらfirstToughnessをリセット
     resetEnemyFirstToughness(ctx);
 }
@@ -506,7 +505,6 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
     onLastSkillCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //弱点撃破していたらfirstToughnessをリセット
     resetEnemyFirstToughness(ctx);
@@ -600,7 +598,6 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
     onLastUltimateCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //弱点撃破していたらfirstToughnessをリセット
     resetEnemyFirstToughness(ctx);
@@ -642,7 +639,7 @@ void Welt::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int selec
 {
 }
 
-void Welt::onInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+void Welt::onInspectEnemy(Enemy& target, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -650,7 +647,7 @@ void Welt::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Welt::onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+void Welt::onInspectEnemyEnd(Enemy& target, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -658,15 +655,16 @@ void Welt::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Welt::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Welt::onAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
+    applyAdditional1(targets, source, ctx);
 }
 
 void Welt::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
 {
 }
 
-void Welt::onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Welt::onAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -674,7 +672,7 @@ void Welt::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int 
 {
 }
 
-void Welt::onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Welt::onBasicAttackStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -682,7 +680,7 @@ void Welt::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ct
 {
 }
 
-void Welt::onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Welt::onBasicAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -690,7 +688,7 @@ void Welt::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx,
 {
 }
 
-void Welt::onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Welt::onSkillStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -698,7 +696,7 @@ void Welt::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int
 {
 }
 
-void Welt::onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Welt::onSkillEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -706,7 +704,7 @@ void Welt::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int s
 {
 }
 
-void Welt::onSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Welt::onSkillToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -714,7 +712,7 @@ void Welt::onOwnSkillToCharacterStart(std::vector<Character*>& targets, BattleCo
 {
 }
 
-void Welt::onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Welt::onSkillToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -722,7 +720,7 @@ void Welt::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleCont
 {
 }
 
-void Welt::onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Welt::onUltimateStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -744,7 +742,7 @@ void Welt::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, 
     }
 }
 
-void Welt::onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Welt::onUltimateEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -752,7 +750,7 @@ void Welt::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, in
 {
 }
 
-void Welt::onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Welt::onUltimateToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -760,7 +758,7 @@ void Welt::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, Battl
 {
 }
 
-void Welt::onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Welt::onUltimateToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -768,7 +766,7 @@ void Welt::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, BattleC
 {
 }
 
-void Welt::onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Welt::onFollowUpAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -776,7 +774,7 @@ void Welt::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx,
 {
 }
 
-void Welt::onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Welt::onFollowUpAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -784,7 +782,7 @@ void Welt::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& c
 {
 }
 
-void Welt::onCriticalHit(Enemy& target, BattleContext& ctx)
+void Welt::onCriticalHit(Enemy& target, Character& source, BattleContext& ctx)
 {
 }
 
@@ -792,11 +790,11 @@ void Welt::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
 {
 }
 
-void Welt::onHealStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Welt::onHealStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
-void Welt::onHealEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Welt::onHealEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 

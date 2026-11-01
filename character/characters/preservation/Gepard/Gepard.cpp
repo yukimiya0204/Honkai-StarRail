@@ -212,7 +212,6 @@ void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     onLastBasicCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //弱点撃破していたらfirstToughnessをリセット
     resetEnemyFirstToughness(ctx);
 }
@@ -282,7 +281,6 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
 
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //弱点撃破していたらfirstToughnessをリセット
     resetEnemyFirstToughness(ctx);
 }
@@ -358,7 +356,7 @@ void Gepard::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int sel
 {
 }
 
-void Gepard::onInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+void Gepard::onInspectEnemy(Enemy& target, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -366,7 +364,7 @@ void Gepard::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Gepard::onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+void Gepard::onInspectEnemyEnd(Enemy& target, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -374,7 +372,7 @@ void Gepard::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Gepard::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Gepard::onAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -382,7 +380,7 @@ void Gepard::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int s
 {
 }
 
-void Gepard::onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Gepard::onAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -390,7 +388,7 @@ void Gepard::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, in
 {
 }
 
-void Gepard::onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Gepard::onBasicAttackStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -398,7 +396,7 @@ void Gepard::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& 
 {
 }
 
-void Gepard::onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Gepard::onBasicAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -406,7 +404,7 @@ void Gepard::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ct
 {
 }
 
-void Gepard::onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Gepard::onSkillStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -414,7 +412,7 @@ void Gepard::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, i
 {
 }
 
-void Gepard::onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Gepard::onSkillEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -422,7 +420,7 @@ void Gepard::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int
 {
 }
 
-void Gepard::onSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Gepard::onSkillToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -430,7 +428,7 @@ void Gepard::onOwnSkillToCharacterStart(std::vector<Character*>& targets, Battle
 {
 }
 
-void Gepard::onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Gepard::onSkillToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -438,7 +436,7 @@ void Gepard::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleCo
 {
 }
 
-void Gepard::onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Gepard::onUltimateStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -446,7 +444,7 @@ void Gepard::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx
 {
 }
 
-void Gepard::onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Gepard::onUltimateEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -454,7 +452,7 @@ void Gepard::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, 
 {
 }
 
-void Gepard::onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Gepard::onUltimateToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -462,7 +460,7 @@ void Gepard::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, Bat
 {
 }
 
-void Gepard::onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Gepard::onUltimateToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -470,7 +468,7 @@ void Gepard::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, Battl
 {
 }
 
-void Gepard::onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Gepard::onFollowUpAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -478,7 +476,7 @@ void Gepard::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ct
 {
 }
 
-void Gepard::onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Gepard::onFollowUpAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -486,7 +484,7 @@ void Gepard::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext&
 {
 }
 
-void Gepard::onCriticalHit(Enemy& target, BattleContext& ctx)
+void Gepard::onCriticalHit(Enemy& target, Character& source, BattleContext& ctx)
 {
 }
 
@@ -494,11 +492,11 @@ void Gepard::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
 {
 }
 
-void Gepard::onHealStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Gepard::onHealStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
-void Gepard::onHealEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Gepard::onHealEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 

@@ -189,7 +189,6 @@ void Himeko::triggerFollowUp(Enemy& target, BattleContext& ctx, int select)
     applyAdditional3Boost();
     HimekoAdditional1(target);
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //フラグをリセット
     canFollowUp = false;
 
@@ -283,7 +282,6 @@ void Himeko::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     onLastBasicCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //[特別処理](攻撃の処理がすべて終了したとき)追撃が発動できるなら発動
     if(canFollowUp)
     {
@@ -431,7 +429,6 @@ void Himeko::useSkill(Enemy& target, BattleContext& ctx, int select)
     applyAdditional3Boost();
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     resetEnemyFirstToughness(ctx);
     //[特別処理](攻撃の処理がすべて終了したとき)追撃が発動できるなら発動
     if(canFollowUp)
@@ -522,7 +519,6 @@ void Himeko::useUltimate(Enemy& target, BattleContext& ctx, int select)
     onLastUltimateCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //奥義でも炎核スタックを積む
     trailblazingCharges++;
     if(trailblazingCharges >= 3)
@@ -571,7 +567,7 @@ void Himeko::onMyTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int s
 void Himeko::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) {
     // ターン終了時の処理（なければ空でOK）
 }
-void Himeko::onInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+void Himeko::onInspectEnemy(Enemy& target, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -583,7 +579,7 @@ void Himeko::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
     }
 }
 
-void Himeko::onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+void Himeko::onInspectEnemyEnd(Enemy& target, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -595,7 +591,7 @@ void Himeko::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
     }
 }
 
-void Himeko::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Himeko::onAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -604,7 +600,7 @@ void Himeko::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int s
     
 }
 
-void Himeko::onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Himeko::onAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
     
 }
@@ -613,7 +609,7 @@ void Himeko::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, in
 {
 }
 
-void Himeko::onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Himeko::onBasicAttackStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -621,7 +617,7 @@ void Himeko::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& 
 {
 }
 
-void Himeko::onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Himeko::onBasicAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -629,7 +625,7 @@ void Himeko::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ct
 {
 }
 
-void Himeko::onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Himeko::onSkillStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -637,7 +633,7 @@ void Himeko::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, i
 {
 }
 
-void Himeko::onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Himeko::onSkillEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -645,7 +641,7 @@ void Himeko::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int
 {
 }
 
-void Himeko::onSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Himeko::onSkillToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -653,7 +649,7 @@ void Himeko::onOwnSkillToCharacterStart(std::vector<Character*>& targets, Battle
 {
 }
 
-void Himeko::onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Himeko::onSkillToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -661,7 +657,7 @@ void Himeko::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleCo
 {
 }
 
-void Himeko::onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Himeko::onUltimateStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -669,7 +665,7 @@ void Himeko::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx
 {
 }
 
-void Himeko::onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Himeko::onUltimateEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -677,7 +673,7 @@ void Himeko::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, 
 {
 }
 
-void Himeko::onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Himeko::onUltimateToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -685,7 +681,7 @@ void Himeko::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, Bat
 {
 }
 
-void Himeko::onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Himeko::onUltimateToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -693,7 +689,7 @@ void Himeko::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, Battl
 {
 }
 
-void Himeko::onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Himeko::onFollowUpAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -701,7 +697,7 @@ void Himeko::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ct
 {
 }
 
-void Himeko::onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Himeko::onFollowUpAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -709,7 +705,7 @@ void Himeko::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext&
 {
 }
 
-void Himeko::onCriticalHit(Enemy& target, BattleContext& ctx)
+void Himeko::onCriticalHit(Enemy& target, Character& source, BattleContext& ctx)
 {
 }
 
@@ -717,11 +713,11 @@ void Himeko::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
 {
 }
 
-void Himeko::onHealStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Himeko::onHealStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
-void Himeko::onHealEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Himeko::onHealEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 

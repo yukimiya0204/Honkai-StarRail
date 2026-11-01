@@ -275,7 +275,6 @@ void Bronya::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     onLastBasicCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
     //弱点撃破していたらfirstToughnessをリセット
     resetEnemyFirstToughness(ctx);
 }
@@ -394,7 +393,7 @@ void Bronya::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int sel
 {
 }
 
-void Bronya::onInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+void Bronya::onInspectEnemy(Enemy& target, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -402,7 +401,7 @@ void Bronya::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Bronya::onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+void Bronya::onInspectEnemyEnd(Enemy& target, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -410,7 +409,7 @@ void Bronya::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Bronya::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bronya::onAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -418,7 +417,7 @@ void Bronya::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int s
 {
 }
 
-void Bronya::onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bronya::onAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -426,7 +425,7 @@ void Bronya::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, in
 {
 }
 
-void Bronya::onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bronya::onBasicAttackStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -435,7 +434,7 @@ void Bronya::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& 
 
 }
 
-void Bronya::onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bronya::onBasicAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -444,7 +443,7 @@ void Bronya::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ct
     applyGiftActionPointsAdd(ctx);
 }
 
-void Bronya::onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bronya::onSkillStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -452,7 +451,7 @@ void Bronya::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, i
 {
 }
 
-void Bronya::onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bronya::onSkillEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -460,7 +459,7 @@ void Bronya::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int
 {
 }
 
-void Bronya::onSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Bronya::onSkillToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -468,7 +467,7 @@ void Bronya::onOwnSkillToCharacterStart(std::vector<Character*>& targets, Battle
 {
 }
 
-void Bronya::onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Bronya::onSkillToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -476,7 +475,7 @@ void Bronya::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleCo
 {
 }
 
-void Bronya::onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bronya::onUltimateStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -484,7 +483,7 @@ void Bronya::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx
 {
 }
 
-void Bronya::onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bronya::onUltimateEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -492,7 +491,7 @@ void Bronya::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, 
 {
 }
 
-void Bronya::onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Bronya::onUltimateToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -500,7 +499,7 @@ void Bronya::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, Bat
 {
 }
 
-void Bronya::onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Bronya::onUltimateToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -508,7 +507,7 @@ void Bronya::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, Battl
 {
 }
 
-void Bronya::onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bronya::onFollowUpAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -516,7 +515,7 @@ void Bronya::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ct
 {
 }
 
-void Bronya::onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bronya::onFollowUpAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -524,7 +523,7 @@ void Bronya::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext&
 {
 }
 
-void Bronya::onCriticalHit(Enemy& target, BattleContext& ctx)
+void Bronya::onCriticalHit(Enemy& target, Character& source, BattleContext& ctx)
 {
 }
 
@@ -532,11 +531,11 @@ void Bronya::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
 {
 }
 
-void Bronya::onHealStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Bronya::onHealStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
-void Bronya::onHealEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Bronya::onHealEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 

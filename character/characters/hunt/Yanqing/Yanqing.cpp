@@ -392,7 +392,6 @@ void Yanqing::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     onLastBasicCharacter(targetEnemies, ctx, select);
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //敵を倒したときにバフを追加する処理
     //弱点撃破していたらfirstToughnessをリセット
@@ -464,7 +463,6 @@ void Yanqing::useSkill(Enemy& target, BattleContext& ctx, int select)
     
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //敵を倒したときにバフを追加する処理
     //弱点撃破していたらfirstToughnessをリセット
@@ -535,7 +533,6 @@ void Yanqing::useUltimate(Enemy& target, BattleContext& ctx, int select)
 
     //この先固定の処理
     checkTargetableForEnemies(targetEnemies, ctx);
-    applyBuffsByAttackForThis(targetEnemies, *this, ctx);
 
     //弱点撃破していたらfirstToughnessをリセット
     resetEnemyFirstToughness(ctx);
@@ -586,7 +583,7 @@ void Yanqing::onTurnEnd(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, 
     }
 }
 
-void Yanqing::onInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+void Yanqing::onInspectEnemy(Enemy& target, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -594,7 +591,7 @@ void Yanqing::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
-void Yanqing::onInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+void Yanqing::onInspectEnemyEnd(Enemy& target, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -602,7 +599,7 @@ void Yanqing::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select
 {
 }
 
-void Yanqing::onAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Yanqing::onAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -610,7 +607,7 @@ void Yanqing::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int 
 {
 }
 
-void Yanqing::onAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Yanqing::onAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -618,7 +615,7 @@ void Yanqing::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, i
 {
 }
 
-void Yanqing::onBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Yanqing::onBasicAttackStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -626,7 +623,7 @@ void Yanqing::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext&
 {
 }
 
-void Yanqing::onBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Yanqing::onBasicAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -634,7 +631,7 @@ void Yanqing::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& c
 {
 }
 
-void Yanqing::onSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Yanqing::onSkillStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -642,7 +639,7 @@ void Yanqing::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, 
 {
 }
 
-void Yanqing::onSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Yanqing::onSkillEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -650,7 +647,7 @@ void Yanqing::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, in
 {
 }
 
-void Yanqing::onSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Yanqing::onSkillToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -658,7 +655,7 @@ void Yanqing::onOwnSkillToCharacterStart(std::vector<Character*>& targets, Battl
 {
 }
 
-void Yanqing::onSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Yanqing::onSkillToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -666,7 +663,7 @@ void Yanqing::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleC
 {
 }
 
-void Yanqing::onUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Yanqing::onUltimateStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -674,7 +671,7 @@ void Yanqing::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ct
 {
 }
 
-void Yanqing::onUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Yanqing::onUltimateEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -682,7 +679,7 @@ void Yanqing::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx,
 {
 }
 
-void Yanqing::onUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Yanqing::onUltimateToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -690,7 +687,7 @@ void Yanqing::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, Ba
 {
 }
 
-void Yanqing::onUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Yanqing::onUltimateToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -698,7 +695,7 @@ void Yanqing::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, Batt
 {
 }
 
-void Yanqing::onFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Yanqing::onFollowUpAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -706,7 +703,7 @@ void Yanqing::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& c
 {
 }
 
-void Yanqing::onFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Yanqing::onFollowUpAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
@@ -714,7 +711,7 @@ void Yanqing::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext
 {
 }
 
-void Yanqing::onCriticalHit(Enemy& target, BattleContext& ctx)
+void Yanqing::onCriticalHit(Enemy& target, Character& source, BattleContext& ctx)
 {
 }
 
@@ -723,11 +720,11 @@ void Yanqing::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
     applyAdditional3();
 }
 
-void Yanqing::onHealStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Yanqing::onHealStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
-void Yanqing::onHealEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Yanqing::onHealEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
 {
 }
 
