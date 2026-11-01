@@ -29,7 +29,7 @@ void Arrows::onEquip(BattleContext& ctx, CharacterID characterId)
     buff.uniqueId = -1; 
     buff.either = BUFF;
     buff.buffId = BUFFID_ARROWS_CRIPRATE_UP;
-    buff.type = BUFF_DEBUFF_MAX;
+    buff.type = BUFF_CRIT_RATE_UP;
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = true;

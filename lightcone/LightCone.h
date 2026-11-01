@@ -26,15 +26,7 @@ public:
     Math            math;
 
     Status          baseStatus;
-    //戦闘開始時
-    virtual void onEquip(BattleContext& ctx, CharacterID characterId) {};
-    virtual void onBattleStart(BattleContext& ctx, CharacterID characterId) {};
-    //ターン開始時、後
-    virtual void onTurnStart(BattleContext& ctx, CharacterID characterId) {};
-    virtual void onTurnEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, CharacterID characterId) {};
-    //自身のターン開始時、後
-    virtual void onMyTurnStart(BattleContext& ctx, CharacterID characterId) {};
-    virtual void onMyTurnEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, CharacterID characterId) {};
+    
 
     //１番最初のキャラクターの処理　主に敵全体を引数に持つ
     void onFirstBasiclightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId);
@@ -76,6 +68,16 @@ public:
     virtual void onDoTTakenEnd(BattleContext& ctx, Enemy* enemy, CharacterID characterId) {};
 
 protected:
+
+//戦闘開始時
+    virtual void onEquip(BattleContext& ctx, CharacterID characterId) {};
+    virtual void onBattleStart(BattleContext& ctx, CharacterID characterId) {};
+    //ターン開始時、後
+    virtual void onTurnStart(BattleContext& ctx, CharacterID characterId) {};
+    virtual void onTurnEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, CharacterID characterId) {};
+    //自身のターン開始時、後
+    virtual void onMyTurnStart(BattleContext& ctx, CharacterID characterId) {};
+    virtual void onMyTurnEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, CharacterID characterId) {};
     //攻撃手段に関する関数
     //すべての攻撃に共通
     virtual void onAttack(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) {};
