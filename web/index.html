@@ -2479,7 +2479,7 @@ function renderActionButtons(){
         const activeChar = state.party[activeIndex];
         const isBladeHellscape = activeChar
             && activeChar.name === "Blade"
-            && activeChar.isHellscape === true;
+            && activeChar.hellscape === true;
         const options = getActionOptions(activeChar && activeChar.name)
             .filter(action => !(isBladeHellscape && action === "skill"));
 

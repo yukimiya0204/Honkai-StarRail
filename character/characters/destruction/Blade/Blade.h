@@ -90,7 +90,7 @@ public:
     void onEnemyKilled(Enemy& target, BattleContext& ctx, int select) override;
 
     void onHellscapeBasicAttack(Enemy& target, BattleContext& ctx, int select)                          ;
-    bool isHellscape() const { return isHellscape; }
+    bool isHellscape() const { return hellscape; }
 
     float ultHpAmount;
 private:
@@ -112,7 +112,7 @@ private:
 
     int giftStack = 0;
     bool canStack = false;
-    bool isHellscape = false; //地獄変状態かどうか
+    bool hellscape = false; //地獄変状態かどうか
 
     float additional2CurrentHp = 0.0f;
 

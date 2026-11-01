@@ -69,7 +69,7 @@ Blade::Blade()
     mTable.Inititalize(&status);
     mDamageCalc.SetTable(&mTable);
 
-    isHellscape = false;
+    hellscape = false;
 }
 
 float Blade::getUltHpClearRate()
@@ -367,7 +367,7 @@ void Blade::applySkillDmgBoostBuff()
     buff.durationType = DURATION_TYPE_TURN;
 
     addBuff(buff);
-    isHellscape = true;
+    hellscape = true;
     remainingExtraTurn++;
     oneMore = true;
 }
@@ -410,7 +410,7 @@ void Blade::applyEpAdditional3()
 
 void Blade::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 {
-    if(isHellscape)
+    if(hellscape)
     {
         onHellscapeBasicAttack(target, ctx, select);
     }
@@ -582,7 +582,7 @@ void Blade::onDead(BattleContext& ctx)
 
 void Blade::onTurnStart(BattleContext& ctx)
 {
-    if(!isBuffIdActive(BUFFID_BLADE_HELLSCAPE_DMG_BOOST) && isHellscape) isHellscape = false;
+    if(!isBuffIdActive(BUFFID_BLADE_HELLSCAPE_DMG_BOOST) && hellscape) hellscape = false;
 }
 
 void Blade::onMyTurnStart(BattleContext& ctx)
