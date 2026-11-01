@@ -67,7 +67,7 @@ void Swordplay::onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>& enemi
         affectedEnemies = std::move(newEnemies);
         if(!affectedEnemies.empty())
         {
-            BuffEntry* buff = character->getBuff(BUFFID_SWORDPLAY_DMG_UP);
+            BuffEntry* buff = character->getCharacterBuff(BUFFID_SWORDPLAY_DMG_UP);
             if(buff == nullptr)
             {
                 printf("[Swordplay::onWarmerAttackEnd] Buff not found.\n");

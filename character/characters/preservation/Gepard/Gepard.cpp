@@ -56,7 +56,7 @@ void Gepard::applySkillDebuffs(BattleContext& ctx, Enemy& target)
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = true;
-    buff.value = mTable.Gepard_SkillAdditionalDamageTrajectoryTable.Get();
+    buff.value = mTable.getSkillAdditionalDamageTrajectoryMultiplier();
     buff.duration = mTable.getSkillDebuffDuration(); 
     buff.durationType = DURATION_TYPE_SUSTAIN;
     target.removeBuffByBuffId(DEBUFFID_GEPARD_SKILL_FROZEN);
@@ -69,8 +69,8 @@ void Gepard::applyUltimateShieldBuff(BattleContext& ctx, Character& target)
 float shieldValue = mDamageCalc.ShieldValue_calc
     (
         status.RealDef, 
-        mTable.Gepard_UltDefenseTrajectoryTable.Get(),
-        mTable.Gepard_UltDefenseValueTrajectoryTable.Get(),
+        mTable.getUltDefenseTrajectoryMultiplier(),
+        mTable.getUltDefenseValueTrajectoryMultiplier(),
         status.shieldBoost
     );
     target.status.Shield += shieldValue;
@@ -80,7 +80,7 @@ void Gepard::applyGiftForDeath(BattleContext& ctx)
 {
     if(!isBuffIdActive(BUFFID_GEPARD_GIFT)) return;
     printf("[%s]体力 %d/ 最大体力 %d\n", status.name.c_str(), status.CurrentHp, status.MaxHp);
-    status.CurrentHp += status.MaxHp * mTable.Gepard_GiftTrajectoryTable.Get();
+    status.CurrentHp += status.MaxHp * mTable.getFollowUpTrajectoryMultiplier();
     Status_ClampHp(&status); //一応
     printf("[%s]体力 %d/ 最大体力 %d\n", status.name.c_str(), status.CurrentHp, status.MaxHp);
 }
@@ -138,7 +138,7 @@ void Gepard::applyAdditional3(BattleContext& ctx)
     }
     else
     {
-        BuffEntry* buff = getBuff(BUFFID_GEPARD_ADDITIONAL1);
+        BuffEntry* buff = getCharacterBuff(BUFFID_GEPARD_ADDITIONAL1);
         removeBuffEffect(*buff);
 
         buff->value = status.RealDef * mTable.getAdditional3();

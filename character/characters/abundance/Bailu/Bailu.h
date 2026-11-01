@@ -93,7 +93,7 @@ public:
     void onUltHeal(Character& target, BuffEntry& buff, BattleContext& ctx);
     void applyGiftForDeath(Character& target, BattleContext& ctx);
     float healAmountByUltBuff(float maxHp) const;
-    inline bool getGiftFlag() const { return canApplyGiftForDeath; }
+    inline bool canGift() const { return canGiftForDeath; }
 
 private:
 
@@ -105,5 +105,5 @@ private:
     void applyAdditional1(Character& target, BattleContext& ctx);
     void applyAdditional3(Character& target, BattleContext& ctx);
 
-    bool canApplyGiftForDeath;
+    bool canGiftForDeath;
 };

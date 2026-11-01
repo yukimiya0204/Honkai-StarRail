@@ -34,7 +34,7 @@ Kafka::~Kafka()
     //何もしない
 }
 
-void Kafka::applySkillDoTDebuff(Enemy& target, BattleContext& ctx, const std::string& type)
+float Kafka::applySkillDoTDebuff(Enemy& target, BattleContext& ctx, const std::string& type)
 {
     float doTTrajectory = 0.0f;
     float dmg_total = 0.0f;
@@ -42,12 +42,12 @@ void Kafka::applySkillDoTDebuff(Enemy& target, BattleContext& ctx, const std::st
     if(type == "main")
     {
         // メインターゲットに対して持続ダメージ系デバフを発動させる処理
-        doTTrajectory = mTable.Kafka_SkillDoTTrajectoryTable.Get();
+        doTTrajectory = mTable.getSkillDoTTrajectoryMultiplier();
     }
     else if(type == "adjacent")
     {
         // 隣接ターゲットに対して持続ダメージ系デバフを発動させる処理
-        doTTrajectory = mTable.Kafka_SkillDoTAdjacentTrajectoryTable.Get();
+        doTTrajectory = mTable.getSkillDoTAdjacentTrajectoryMultiplier();
     }
 
    for(auto& buff : target.buffs)
@@ -65,11 +65,11 @@ void Kafka::applySkillDoTDebuff(Enemy& target, BattleContext& ctx, const std::st
     }   
     BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "dot_total" );
 
-    target.takeDamage(static_cast<int>(dmg_total), this, "skill_dot", ctx);
+    return dmg_total;
 }
 
 
-void Kafka::applyUlt(Enemy& target, BattleContext& ctx)
+float Kafka::applyUlt(Enemy& target, BattleContext& ctx)
 {
     float roll = mDamageCalc.DebuffHitRate_calc(mTable.getUltBaseRate(), status.EffectHit, 
         target.status.EffectRes, target.status.Shock_RES);
@@ -77,7 +77,7 @@ void Kafka::applyUlt(Enemy& target, BattleContext& ctx)
     {
         applyUltDoTDebuff(target, ctx);
     }
-    applyUltDoT(target, ctx);
+    return applyUltDoT(target, ctx);
 }
 
 void Kafka::applyUltDoTDebuff(Enemy& target, BattleContext& ctx)
@@ -92,7 +92,7 @@ void Kafka::applyUltDoTDebuff(Enemy& target, BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = true;
-    buff.value = mTable.Kafka_UltDoTQuickDebuffTrajectoryTable.Get();
+    buff.value = mTable.getUltDoTQuickDebuffTrajectoryMultiplier();
     buff.duration = mTable.getUltDoTDebuffDuration(); 
     buff.durationType = DURATION_TYPE_TURN;
 
@@ -100,9 +100,8 @@ void Kafka::applyUltDoTDebuff(Enemy& target, BattleContext& ctx)
     target.addBuff(buff);
 }
 
-//修正
 
-void Kafka::applyUltDoT(Enemy& target, BattleContext& ctx)
+float Kafka::applyUltDoT(Enemy& target, BattleContext& ctx)
 {
     float dmg_total = 0.0f;
     float dmg = 0.0f;
@@ -110,17 +109,17 @@ void Kafka::applyUltDoT(Enemy& target, BattleContext& ctx)
     {
         if(buff.isDoT && buff.isSkill && !buff.isImmobile)
         {
-            dmg = target.SkillDoTDmg(ctx, buff, this) * mTable.Kafka_UltDoTQuickDebuffTrajectoryTable.Get();
+            dmg = target.SkillDoTDmg(ctx, buff, this) * mTable.getUltDoTQuickDebuffTrajectoryMultiplier();
         }
         else if(buff.isDoT && !buff.isImmobile) 
         {
-            dmg = target.DoTDmg(ctx, buff, this) * mTable.Kafka_UltDoTQuickDebuffTrajectoryTable.Get();        }
+            dmg = target.DoTDmg(ctx, buff, this) * mTable.getUltDoTQuickDebuffTrajectoryMultiplier();        }
         dmg_total += dmg;
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg), "CtoE", "dot" );
     }   
     BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "dot_total" );
 
-    target.takeDamage(static_cast<int>(dmg_total), this, "ult_dot", ctx);
+    return dmg_total;
 }
 
 void Kafka::applyFollowUpDoTDebuff(Enemy& target, BattleContext& ctx)
@@ -135,7 +134,7 @@ void Kafka::applyFollowUpDoTDebuff(Enemy& target, BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = true;
-    buff.value = mTable.Kafka_UltDoTQuickDebuffTrajectoryTable.Get();
+    buff.value = mTable.getUltDoTQuickDebuffTrajectoryMultiplier();
     buff.duration = mTable.getFollowUpDoTDebuffDuration(); 
     buff.durationType = DURATION_TYPE_TURN;
 
@@ -320,7 +319,7 @@ void Kafka::useSkill(Enemy& target, BattleContext& ctx, int select)
         {
             isCrit = isCritical();
             dmg = mDamageCalc.Damage(this, &target, AttackType::Skill, i, isCrit, 0.0f, 0.0f, ctx);
-            dmg_total += dmg;
+            dmg_total += dmg + applySkillDoTDebuff(target, ctx, "main");
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
             lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
         }
@@ -334,7 +333,6 @@ void Kafka::useSkill(Enemy& target, BattleContext& ctx, int select)
     //光円錐の処理
     lightcone->onLastInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
-    applySkillDoTDebuff(target, ctx, "main");
 
     for(Enemy* t : AdjacentTargets)
     {
@@ -351,7 +349,8 @@ void Kafka::useSkill(Enemy& target, BattleContext& ctx, int select)
             {
                 isCrit = isCritical();
                 dmg = mDamageCalc.Damage(this, t, Skill_Adjacent, i, isCrit, 0.0f, 0.0f, ctx);
-                dmg_personal += dmg;
+                dmg_personal += dmg + applySkillDoTDebuff(*t, ctx, "adjacent");
+                dmg_total += dmg_personal;
                 BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(t), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
                 lightcone->onCriticalHitlightcone(ctx, t, isCrit, id);
             }
@@ -430,7 +429,7 @@ void Kafka::useUltimate(Enemy& target, BattleContext& ctx, int select)
             //ダメージ計算 変更
             dmg = mDamageCalc.Damage(this, enemy, Ultimate, 0, isCrit, 0.0f, 0.0f, ctx);
             dmg_total += dmg;
-            dmg_personal = dmg;
+            dmg_personal = dmg + applyUltDoT(*enemy, ctx);
             
             //靭性削り
             reductionToughness(*enemy, mTable.getUltReduction(), ELEMENT_LIGHTNING, ctx);
@@ -440,7 +439,6 @@ void Kafka::useUltimate(Enemy& target, BattleContext& ctx, int select)
 
             //ダメージを与える
             enemy->takeDamage(static_cast<int>(dmg_personal), this, "ult_total", ctx);
-            applyUlt(*enemy, ctx);
         }
         //敵１体の処理
         //遺物の処理

@@ -643,7 +643,7 @@ bool Base::hasBuffStack(BuffId buffid)const {
     return false;
 }
 
-bool Base::searchBuffToCharacter(BuffId buffid, const Character& character)const
+bool Base::hasBuffToCharacter(BuffId buffid, const Character& character)const
 {
     bool isHave = false;
     for(auto& buff : character.buffs)
@@ -657,7 +657,7 @@ bool Base::searchBuffToCharacter(BuffId buffid, const Character& character)const
     return isHave;
 }
 
-bool Base::searchBuffToEnemy(BuffId buffid, const Enemy& enemy) const
+bool Base::hasBuffToEnemy(BuffId buffid, const Enemy& enemy) const
 {
     bool isHave = false;
     for(auto& buff : enemy.buffs)
@@ -671,7 +671,7 @@ bool Base::searchBuffToEnemy(BuffId buffid, const Enemy& enemy) const
     return isHave;
 }
 
-BuffEntry* Base::getBuff(BuffId buffid) {
+BuffEntry* Base::getCharacterBuff(BuffId buffid) {
     for(auto& buff : buffs){
         if(buff.buffId == buffid){
             return &buff;
@@ -680,7 +680,7 @@ BuffEntry* Base::getBuff(BuffId buffid) {
     return nullptr;
 }
 
-BuffEntry* Base::searchBuff(BuffId buffid, Enemy* enemy){
+BuffEntry* Base::getEnemyBuff(BuffId buffid, Enemy* enemy){
     for(auto& buff : enemy->buffs){
         if(buff.buffId == buffid){
             return &buff;

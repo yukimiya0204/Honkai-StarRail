@@ -49,7 +49,7 @@ void ConcertForTwo::onTurnStart(BattleContext& ctx, CharacterID characterId)
 
     if(character->isBuffIdActive(BUFFID_CONCERT_FOR_TWO_DMG_ALL_UP))
     {
-        BuffEntry* buff = character->getBuff(BUFFID_CONCERT_FOR_TWO_DMG_ALL_UP);
+        BuffEntry* buff = character->getCharacterBuff(BUFFID_CONCERT_FOR_TWO_DMG_ALL_UP);
         character->removeBuffEffect(*buff);
         buff->stack = mTable.getCount();
         buff->value = mTable.getDmgBoostTables() * mTable.getCount();

@@ -29,7 +29,7 @@ float TingyunDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c->status.RealAtk, mTable->Tingyun_BasicTrajectoryTable.Get(), 0),
+                BaseDmg_calc(c->status.RealAtk, mTable->getBasicTrajectoryMultiplier(), 0),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                 DamageCoefficient_calc(c->status.Lightning_DMG_Boost, c->status.Basic_DMG_Boost),
                 WeakMultiplier(c->status.Weaken),
@@ -51,7 +51,7 @@ float TingyunDamageCalc::Additional1_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c->status.RealAtk, mTable->Tingyun_GiftTrajectoryTable.Get(), 0),
+                BaseDmg_calc(c->status.RealAtk, mTable->getFollowUpTrajectoryMultiplier(), 0),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                 DamageCoefficient_calc(c->status.Lightning_DMG_Boost, c->status.Additional_DMG_Boost),
                 WeakMultiplier(c->status.Weaken),
@@ -71,9 +71,9 @@ float TingyunDamageCalc::Basic_HitCount(int hitCount)
 	switch(hitCount)
 	{
 		case 0:
-			return mTable->Tingyun_BasicTrajectoryTable.Get() * 0.30f;
+			return mTable->getBasicTrajectoryMultiplier() * 0.30f;
 		case 1:
-			return mTable->Tingyun_BasicTrajectoryTable.Get() * 0.70f;
+			return mTable->getBasicTrajectoryMultiplier() * 0.70f;
 		default:
 			return 0.0f;
 	}

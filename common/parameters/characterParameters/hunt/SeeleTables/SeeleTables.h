@@ -10,29 +10,31 @@ public:
 	~SeeleTables();
 	void Inititalize(Status* status) override;
 
-	TrajectoryTable Seele_BasicTrajectoryTable;
-	TrajectoryTable Seele_SkillTrajectoryTable;
-	TrajectoryTable Seele_UltTrajectoryTable;
-	TrajectoryTable Seele_GiftTrajectoryTable;
 
 	// Basic attack parameters
+	inline float getBasicTrajectoryMultiplier() const { return Seele_BasicTrajectoryTable.Get(); }
 	inline float getBasicAttackEP() { return basicAttackEP; }
 	inline int getBasicAttackHitCount() { return basicAttackHitCount; }
+	inline float getBasicAttackMultiplier(int index) { return basicMultiplier[index]; }
 	inline float getBasicAttackReduction() { return basicAttackReduction; }
 
 	// Skill parameters
+	inline float getSkillTrajectoryMultiplier() const { return Seele_SkillTrajectoryTable.Get(); }
 	inline float getSkillSpdBoostValue() { return spdBoostBuffValue; }
 	inline int getSkillSpdBoostDuration() { return spdBoostBuffDuration; }
 	inline float getSkillEP() { return skillEP; }
 	inline int getSkillHitCount() { return skillHitCount; }
+	inline float getSkillMultiplier(int index) { return skillMultiplier[index]; }
 	inline float getSkillReduction() { return skillReduction; }
 
 	// Ult parameters
+	inline float getUltTrajectoryMultiplier() const { return Seele_UltTrajectoryTable.Get(); }
 	inline float getUltEP() { return ultEP; }
 	inline int getUltHitCount() { return ultHitCount; }
 	inline float getUltReduction() { return ultReduction; }
 
 	// Gift parameters
+	inline float getFollowUpTrajectoryMultiplier() const { return Seele_GiftTrajectoryTable.Get(); }
 	inline float getZouhukuBuffDuration() { return zouhukuBuffDuration; }
 
 	// Additional ability parameters
@@ -47,6 +49,8 @@ public:
 
 private:
 //Basic attack parameters
+	// trajectory multiplier parameters
+	TrajectoryTable Seele_BasicTrajectoryTable;
 	// buff parameters
 
 	// gained EP parameters
@@ -62,6 +66,8 @@ private:
 	// others parameters
 
 //Skill parameters
+	// trajectory multiplier parameters
+	TrajectoryTable Seele_SkillTrajectoryTable;
 	// buff parameters
 	const float spdBoostBuffValue = 0.25f;
 	const int spdBoostBuffDuration = 3;
@@ -80,6 +86,8 @@ private:
 	// others parameters
 
 //Ult parameters
+	// trajectory multiplier parameters
+	TrajectoryTable Seele_UltTrajectoryTable;
 	// buff parameters
 
 	// character charge stack
@@ -96,6 +104,8 @@ private:
 	// others parameters
 
 //Gift parameters
+	// trajectory multiplier parameters
+	TrajectoryTable Seele_GiftTrajectoryTable;
 	// buff parameters
 	const float zouhukuBuffDuration = 3;
 	// character charge stack

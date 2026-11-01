@@ -75,7 +75,7 @@ void ItsShowtime::onDebuffApplied(BattleContext& ctx, Enemy* enemy, CharacterID 
     Character* character = ctx.getCharacterBylightcone(*this);
     if(character->isBuffIdActive(BUFFID_ITS_SHOWTIME_DMG_ALL_UP))
     {
-        BuffEntry* buff = character->getBuff(BUFFID_ITS_SHOWTIME_DMG_ALL_UP);
+        BuffEntry* buff = character->getCharacterBuff(BUFFID_ITS_SHOWTIME_DMG_ALL_UP);
         character->removeBuffEffect(*buff);
         buff->stack++;
         if(buff->stack >= maxStack) buff->stack = maxStack;

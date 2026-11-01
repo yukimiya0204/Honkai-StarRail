@@ -39,7 +39,7 @@ float BladeDamageCalc::Basic_DamageCalc(
 {
     float dmg = Damage_calc
     (
-        BaseDmg_calc(c->status.RealAtk, mTable->Blade_BasicTrajectoryTable.Get(), 0.0f),
+        BaseDmg_calc(c->status.RealAtk, mTable->getBasicTrajectoryMultiplier(), 0.0f),
         DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
         DamageCoefficient_calc(c->status.Fire_DMG_Boost, c->status.Basic_DMG_Boost),
         WeakMultiplier(c->status.Weaken),
@@ -60,7 +60,7 @@ float BladeDamageCalc::EnhancedBasic_DamageCalc(
 {
     float dmg = Damage_calc
     (
-        BaseDmg_calc(c->status.RealAtk, mTable->Blade_EnhancedBasicTrajectoryTable.Get(), 0.0f),
+        BaseDmg_calc(c->status.RealAtk, mTable->getEnhancedBasicTrajectoryMultiplier(), 0.0f),
         DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
         DamageCoefficient_calc(c->status.Fire_DMG_Boost, c->status.Ult_DMG_Boost),
         WeakMultiplier(c->status.Weaken),
@@ -81,7 +81,7 @@ float BladeDamageCalc::EnhancedBasicAdjacent_DamageCalc(
 {
     float dmg = Damage_calc
                 (
-                    BaseDmg_calc(c->status.RealAtk, mTable->Blade_EnhancedBasicAdjacentTrajectoryTable.Get(), 0.0f),
+                    BaseDmg_calc(c->status.RealAtk, mTable->getEnhancedBasicAdjacentTrajectoryMultiplier(), 0.0f),
                     DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                     DamageCoefficient_calc(c->status.Fire_DMG_Boost, c->status.Ult_DMG_Boost),
                     WeakMultiplier(c->status.Weaken),
@@ -102,8 +102,8 @@ float BladeDamageCalc::Ult_DamageCalc(
 {
     float dmg = Damage_calc
         (
-            BaseDmg_calc(c->status.RealAtk, mTable->Blade_UltTrajectoryTable.Get(), BaseDmg_Additive_calc(c, ctx, e, "ult"))
-            + BaseDmg_calc(parameter1, mTable->Blade_UltHpTotalTrajectoryTable.Get(), BaseDmg_Additive_calc(c, ctx, e, "ult")),
+            BaseDmg_calc(c->status.RealAtk, mTable->getUltTrajectoryMultiplier(), BaseDmg_Additive_calc(c, ctx, e, "ult"))
+            + BaseDmg_calc(parameter1, mTable->getUltHpTotalTrajectoryMultiplier(), BaseDmg_Additive_calc(c, ctx, e, "ult")),
             DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
             DamageCoefficient_calc(c->status.Fire_DMG_Boost, c->status.Ult_DMG_Boost),
             WeakMultiplier(c->status.Weaken),
@@ -125,8 +125,8 @@ float BladeDamageCalc::UltAdjacent_DamageCalc(
 
     float dmg = Damage_calc
     (
-                BaseDmg_calc(c->status.RealAtk, mTable->Blade_UltAdjacentTrajectoryTable.Get(), BaseDmg_Additive_calc(c, ctx, e, "ult"))
-                + BaseDmg_calc(parameter1, mTable->Blade_UltAdjacentHpTotalTrajectoryTable.Get(), BaseDmg_Additive_calc(c, ctx, e, "ult")),
+                BaseDmg_calc(c->status.RealAtk, mTable->getUltAdjacentTrajectoryMultiplier(), BaseDmg_Additive_calc(c, ctx, e, "ult"))
+                + BaseDmg_calc(parameter1, mTable->getUltAdjacentHpTotalTrajectoryMultiplier(), BaseDmg_Additive_calc(c, ctx, e, "ult")),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                 DamageCoefficient_calc(c->status.Fire_DMG_Boost, c->status.Ult_DMG_Boost),
                 WeakMultiplier(c->status.Weaken),
@@ -149,7 +149,7 @@ float BladeDamageCalc::FollowUp_DamageCalc(
     if(c->status.AdditionalAbility3_isOn) {followUpBoost = mTable->getAdditional3FollowUpBoost();}
     float dmg = Damage_calc
                 (
-                    BaseDmg_calc(c->status.MaxHp, mTable->Blade_FollowUpTrajectoryTable.Get(), 0.0f),
+                    BaseDmg_calc(c->status.MaxHp, mTable->getFollowUpTrajectoryMultiplier(), 0.0f),
                     DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                     DamageCoefficient_calc(c->status.Fire_DMG_Boost, c->status.Follow_DMG_Boost + followUpBoost),
                     WeakMultiplier(c->status.Weaken),
@@ -169,7 +169,7 @@ float BladeDamageCalc::Basic_HitCount(int hitCount)
     switch(hitCount)
     {
         case 0: 
-        case 1: return mTable->Blade_BasicTrajectoryTable.Get() * 0.50f;
+        case 1: return mTable->getBasicTrajectoryMultiplier() * 0.50f;
         default: return 0.0f;
     }
 }

@@ -557,7 +557,7 @@ void Character::applyBuffsByDeath(Character& target, BattleContext& ctx)
         if(member->id == JsonLoader::nameToId("Bailu") && target.status.name == member->status.name)
         {
             Bailu* bailu = dynamic_cast<Bailu*>(member);
-            if(bailu && bailu->getGiftFlag()) bailu->applyGiftForDeath(target, ctx);
+            if(bailu && bailu->canGift()) bailu->applyGiftForDeath(target, ctx);
         }
         //~~がいる場合
     }

@@ -43,7 +43,7 @@ void Clara::applyUltDmgMigrationBuff()
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = mTable.Clara_UltDmgReduceTrajectoryTable.Get(); 
+    buff.value = mTable.getUltDmgReduceTrajectoryMultiplier(); 
     buff.duration = mTable.getUltDmgMitigrationBuffDuration();
     buff.stack = -1;
     buff.durationType = DURATION_TYPE_TURN; 
@@ -474,7 +474,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
             
             //MARKが付与されている場合、追加でダメージを与える
-            if(BuffEntry* buff = searchBuff(DEBUFFID_CLARA_COUNTER_MARK, e); buff != nullptr)
+            if(BuffEntry* buff = getEnemyBuff(DEBUFFID_CLARA_COUNTER_MARK, e); buff != nullptr)
             {  
                 //SkillHitCount回攻撃する  
                 for(int i = 0; i < mTable.getSkillHitCount(); i++)
@@ -765,7 +765,7 @@ void Clara::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
     if(hasBuffStack(BUFFID_CLARA_COUNTER_STACK))
     {
         //スタックによる反撃を行う
-        BuffEntry* buff = getBuff(BUFFID_CLARA_COUNTER_STACK);
+        BuffEntry* buff = getCharacterBuff(BUFFID_CLARA_COUNTER_STACK);
         useCounterAttackByStack(target, ctx, *buff, select);
         return ;
     }

@@ -90,7 +90,7 @@ public:
     void onEnemyKilled(Enemy& target, BattleContext& ctx, int select) override;
 
     void onHellscapeBasicAttack(Enemy& target, BattleContext& ctx, int select)                          ;
-    bool getIsHellscape() const { return isHellscape; }
+    bool isHellscape() const { return isHellscape; }
 
     float ultHpAmount;
 private:

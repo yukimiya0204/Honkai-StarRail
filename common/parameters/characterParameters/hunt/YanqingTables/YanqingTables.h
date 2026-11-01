@@ -10,28 +10,25 @@ public:
 	~YanqingTables();
 	void Inititalize(Status* status) override;
 
-	TrajectoryTable Yanqing_BasicTrajectoryTable;
-	TrajectoryTable Yanqing_SkillTrajectoryTable;
-	TrajectoryTable Yanqing_UltTrajectoryTable;
-	TrajectoryTable Yanqing_UltCritDmgTrajctoryTable;
-	TrajectoryTable Yanqing_GiftCritRateTrajectoryTable;
-	TrajectoryTable Yanqing_GiftCritDmgTrajectoryTable;
-	TrajectoryTable Yanqing_GiftFixedRateTrajectoryTable;
-	TrajectoryTable Yanqing_GiftFollowUpTrajectoryTable;
-	TrajectoryTable Yanqing_GiftAdditionalTrajectoryTable;
 
 	// Basic attack parameters
+	inline float getBasicTrajectoryMultiplier() const { return Yanqing_BasicTrajectoryTable.Get(); }
 	inline float getBasicAttackEP() { return basicAttackEP; }
 	inline int getBasicAttackHitCount() { return basicAttackHitCount; }
+	inline float getBasicAttackMultiplier(int index) { return basicMultiplier[index]; }
 	inline float getBasicAttackReduction() { return basicAttackReduction; }
 
 	// Skill parameters
+	inline float getSkillTrajectoryMultiplier() const { return Yanqing_SkillTrajectoryTable.Get(); }
 	inline int getGiftBuffBySkillDuration() { return giftBuffBySkillDuration; }
 	inline float getSkillEP() { return skillEP; }
 	inline int getSkillHitCount() { return skillHitCount; }
+	inline float getSkillMultiplier(int index) { return skillMultiplier[index]; }
 	inline float getSkillReduction() { return skillReduction; }
 
 	// Ult parameters
+	inline float getUltTrajectoryMultiplier() const { return Yanqing_UltTrajectoryTable.Get(); }
+	inline float getUltCritDmgTrajectoryMultiplier() const { return Yanqing_UltCritDmgTrajctoryTable.Get(); }
 	inline float getUltCritRateBuffValue() { return ultCritRateBuffValue; }
 	inline int getUltCritRateBuffDuration() { return ultCritRateBuffDuration; }
 	inline int getUltCritDmgBuffDuration() { return ultCritDmgBuffDuration; }
@@ -39,6 +36,11 @@ public:
 	inline float getUltReduction() { return ultReduction; }
 
 	// Gift parameters
+	inline float getGiftCritRateTrajectoryMultiplier() const { return Yanqing_GiftCritRateTrajectoryTable.Get(); }
+	inline float getGiftCritDmgTrajectoryMultiplier() const { return Yanqing_GiftCritDmgTrajectoryTable.Get(); }
+	inline float getGiftFixedRateTrajectoryMultiplier() const { return Yanqing_GiftFixedRateTrajectoryTable.Get(); }
+	inline float getGiftFollowUpTrajectoryMultiplier() const { return Yanqing_GiftFollowUpTrajectoryTable.Get(); }
+	inline float getGiftAdditionalTrajectoryMultiplier() const { return Yanqing_GiftAdditionalTrajectoryTable.Get(); }
 	inline int getGiftCritRateBuffDuration() { return giftCritRateBuffDuration; }
 	inline int getGiftCritDmgBuffDuration() { return giftCritDmgBuffDuration; }
 	inline int getGiftFrozenDebuffDuration() { return giftFrozenDebuffDuration; }
@@ -58,6 +60,8 @@ public:
 
 private:
 //Basic attack parameters
+	// trajectory multiplier parameters
+	TrajectoryTable Yanqing_BasicTrajectoryTable;
 	// buff parameters
 
 	// gained EP parameters
@@ -73,6 +77,8 @@ private:
 	// others parameters
 
 //Skill parameters
+	// trajectory multiplier parameters
+	TrajectoryTable Yanqing_SkillTrajectoryTable;
 	// buff parameters
 	const int giftBuffBySkillDuration = 1;
 	//character charge stack
@@ -90,6 +96,9 @@ private:
 	// others parameters
 
 //Ult parameters
+	// trajectory multiplier parameters
+	TrajectoryTable Yanqing_UltTrajectoryTable;
+	TrajectoryTable Yanqing_UltCritDmgTrajctoryTable;
 	// buff parameters
 	const float ultCritRateBuffValue = 0.60f;
 	const int ultCritRateBuffDuration = 1;
@@ -107,6 +116,12 @@ private:
 	// others parameters
 
 //Gift parameters
+	// trajectory multiplier parameters
+	TrajectoryTable Yanqing_GiftCritRateTrajectoryTable;
+	TrajectoryTable Yanqing_GiftCritDmgTrajectoryTable;
+	TrajectoryTable Yanqing_GiftFixedRateTrajectoryTable;
+	TrajectoryTable Yanqing_GiftFollowUpTrajectoryTable;
+	TrajectoryTable Yanqing_GiftAdditionalTrajectoryTable;
 	// buff parameters
 	const int giftCritRateBuffDuration = 1;
 	const int giftCritDmgBuffDuration = 1;

@@ -7,28 +7,30 @@ public:
     ~BailuTables();
     void Inititalize(Status* status) override;
 
-    TrajectoryTable Bailu_BasicTrajectoryTable;
-    TrajectoryTable Bailu_SkillTrajectoryTable;
-    TrajectoryTable Bailu_SkillValueTrajectoryTable;
-    TrajectoryTable Bailu_UltTrajectoryTable;
-    TrajectoryTable Bailu_UltValueTrajectoryTable;
-    TrajectoryTable Bailu_GiftTrajectoryTable;
-    TrajectoryTable Bailu_GiftValueTrajectoryTable;
-    TrajectoryTable Bailu_GiftForDeathTrajectoryTable;
-    TrajectoryTable Bailu_GiftForDeathValueTrajectoryTable;
 
     // Basic attack parameters
+    inline float getBasicTrajectoryMultiplier() const { return Bailu_BasicTrajectoryTable.Get(); }
     inline float getBasicAttackEP() { return basicAttackEP; }
     inline float getBasicAttackReduction() { return basicAttackReduction; }
 
     // Skill parameters
+    inline float getSkillTrajectoryMultiplier() const { return Bailu_SkillTrajectoryTable.Get(); }
+    inline float getSkillValueTrajectoryMultiplier() const { return Bailu_SkillValueTrajectoryTable.Get(); }
     inline float getSkillEP() { return skillEP; }
     inline float getSkillHitCount() { return skillHitCount; }
     inline float getSkillHealMultiplier() { return skillHealMultiplier; }
 
     // Ult parameters
+    inline float getUltTrajectoryMultiplier() const { return Bailu_UltTrajectoryTable.Get(); }
+    inline float getUltValueTrajectoryMultiplier() const { return Bailu_UltValueTrajectoryTable.Get(); }
     inline float getUltEP() { return ultEP; }
     inline int getUltBuffDuration() { return ultBuffDuration; }
+
+    // Gift parameters
+    inline float getFollowUpTrajectoryMultiplier() const { return Bailu_GiftTrajectoryTable.Get(); }
+    inline float getGiftValueTrajectoryMultiplier() const { return Bailu_GiftValueTrajectoryTable.Get(); }
+    inline float getGiftForDeathTrajectoryMultiplier() const { return Bailu_GiftForDeathTrajectoryTable.Get(); }
+    inline float getGiftForDeathValueTrajectoryMultiplier() const { return Bailu_GiftForDeathValueTrajectoryTable.Get(); }
 
     // Additional ability parameters
     // Additional ability 1
@@ -42,6 +44,8 @@ public:
 
 private:
 //Basic attack parameters
+    // trajectory multiplier parameters
+    TrajectoryTable Bailu_BasicTrajectoryTable;
     // buff parameters
 
     // gained EP parameters
@@ -55,6 +59,9 @@ private:
     // others parameters
 
 //Skill parameters
+    // trajectory multiplier parameters
+    TrajectoryTable Bailu_SkillTrajectoryTable;
+    TrajectoryTable Bailu_SkillValueTrajectoryTable;
     // buff parameters
 
     //character charge stack
@@ -71,6 +78,9 @@ private:
     const float skillHealMultiplier = 0.15f;
 
 //Ult parameters
+    // trajectory multiplier parameters
+    TrajectoryTable Bailu_UltTrajectoryTable;
+    TrajectoryTable Bailu_UltValueTrajectoryTable;
     // buff parameters
     const int ultBuffAbleCount_Off = 2;               
     // character charge stack
@@ -86,6 +96,11 @@ private:
     const int ultBuffDuration = 2;
 
 //Gift parameters
+    // trajectory multiplier parameters
+    TrajectoryTable Bailu_GiftTrajectoryTable;
+    TrajectoryTable Bailu_GiftValueTrajectoryTable;
+    TrajectoryTable Bailu_GiftForDeathTrajectoryTable;
+    TrajectoryTable Bailu_GiftForDeathValueTrajectoryTable;
     // buff parameters
 
     // character charge stack

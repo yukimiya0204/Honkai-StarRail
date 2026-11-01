@@ -10,19 +10,16 @@ public:
 	~WeltTables();
 	void Inititalize(Status* status) override;
 
-	TrajectoryTable Welt_BasicTrajectoryTable;
-	TrajectoryTable Welt_SkillTrajectoryTable;
-	TrajectoryTable Welt_SkillSpdDownTrajectoryTable;
-	TrajectoryTable Welt_UltTrajectoryTable;
-	TrajectoryTable Welt_UltActionPointDownTrajectoryTable;
-	TrajectoryTable Welt_GiftTrajectoryTable;
 
 	// Basic attack parameters
+	inline float getBasicTrajectoryMultiplier() const { return Welt_BasicTrajectoryTable.Get(); }
 	inline float getBasicAttackEP() { return basicAttackEP; }
 	inline int getBasicAttackHitCount() { return basicAttackHitCount; }
 	inline float getBasicAttackReduction() { return basicAttackReduction; }
 
 	// Skill parameters
+	inline float getSkillTrajectoryMultiplier() const { return Welt_SkillTrajectoryTable.Get(); }
+	inline float getSkillSpdDownTrajectoryMultiplier() const { return Welt_SkillSpdDownTrajectoryTable.Get(); }
 	inline float getSkillSpdDownValue() { return skillSpdDownValue; }
 	inline float getSkillSpdDownDuration() { return skillSpdDownDuration; }
 	inline float getSkillEP() { return skillEP; }
@@ -30,6 +27,8 @@ public:
 	inline float getSkillReduction() { return skillReduction; }
 
 	// Ult parameters
+	inline float getUltTrajectoryMultiplier() const { return Welt_UltTrajectoryTable.Get(); }
+	inline float getUltActionPointDownTrajectoryMultiplier() const { return Welt_UltActionPointDownTrajectoryTable.Get(); }
 	inline int getUltImprisonedDuration() { return ultImprisonedDuration; }
 	inline float getUltSpdDownValue() { return ultSpdDownValue; }
 	inline float getUltSpdDownDuration() { return ultSpdDownDuration; }
@@ -39,9 +38,11 @@ public:
 	inline int getUltWeightlessAbleCount() { return ultWeightlessAbleCount; }
 	inline float getUltEP() { return ultEP; }
 	inline int getUltHitCount() { return ultHitCount; }
+	inline float getUltMultiplier(int index) { return ultMultiplier[index]; }
 	inline float getUltBaseRate() { return ultBaseRate; }
 
 	// Gift parameters
+	inline float getFollowUpTrajectoryMultiplier() const { return Welt_GiftTrajectoryTable.Get(); }
 	inline float getGiftWeightlessSpdDownValue() { return giftWeightlessSpdDownValue; }
 	inline float getGiftWeightlessDefDownValue() { return giftWeightlessDefDownValue; }
 
@@ -63,6 +64,8 @@ public:
 
 private:
 //Basic attack parameters
+	// trajectory multiplier parameters
+	TrajectoryTable Welt_BasicTrajectoryTable;
 	// buff parameters
 
 	// gained EP parameters
@@ -77,6 +80,9 @@ private:
 	// others parameters
 
 //Skill parameters
+	// trajectory multiplier parameters
+	TrajectoryTable Welt_SkillTrajectoryTable;
+	TrajectoryTable Welt_SkillSpdDownTrajectoryTable;
 	// buff parameters
 	const float skillSpdDownValue = 0.10f;
 	const float skillSpdDownDuration = 2;
@@ -94,6 +100,9 @@ private:
 	// others parameters
 
 //Ult parameters
+	// trajectory multiplier parameters
+	TrajectoryTable Welt_UltTrajectoryTable;
+	TrajectoryTable Welt_UltActionPointDownTrajectoryTable;
 	// buff parameters
 	const int ultImprisonedDuration = 1;
 	const float ultSpdDownValue = 0.10f;
@@ -117,6 +126,8 @@ private:
 	const float ultBaseRate = 1.0f;
 
 //Gift parameters
+	// trajectory multiplier parameters
+	TrajectoryTable Welt_GiftTrajectoryTable;
 	// buff parameters
 	const float giftWeightlessSpdDownValue = 0.05f;
 	const float giftWeightlessDefDownValue = 0.40f;

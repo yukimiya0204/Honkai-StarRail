@@ -59,7 +59,7 @@ void TheForeverVictual::onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>
     }
     else
     {
-        BuffEntry* buff = character->getBuff(BUFFID_THE_FOREVER_VICTUAL_DMG_UP);
+        BuffEntry* buff = character->getCharacterBuff(BUFFID_THE_FOREVER_VICTUAL_DMG_UP);
         if(buff == nullptr)
         {
             printf("[TheForeverVictual::onWarmerSkillEnd] Buff not found.\n");

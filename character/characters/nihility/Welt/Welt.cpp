@@ -88,7 +88,7 @@ void Welt::applyUltActionPointDebuff(Enemy& target, BattleContext& ctx)
     TurnUnit* unit = ap.getSearchUnit(&target);
     if(unit)
     {
-        ap.ActionPoints_minus_percent(unit, mTable.Welt_UltActionPointDownTrajectoryTable.Get());
+        ap.ActionPoints_minus_percent(unit, mTable.getUltActionPointDownTrajectoryMultiplier());
     }
 }
 
@@ -271,7 +271,7 @@ void Welt::applyAdditional3Effect(float changeEffectHitToAtk, BattleContext& ctx
     }
     else
     {
-        BuffEntry* buff = getBuff(BUFFID_WELT_ADDITIONAL3);
+        BuffEntry* buff = getCharacterBuff(BUFFID_WELT_ADDITIONAL3);
         if(buff == nullptr)
         {
             printf("[Welt::applyAdditional3Effect] Buff not found.\n");
@@ -434,7 +434,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
     lightcone->onLastInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
     float roll = RandomGen::getRandomFloat();
-    bool isDebuffHit = (roll < mDamageCalc.DebuffHitRate_calc(mTable.Welt_SkillSpdDownTrajectoryTable.Get(), status.EffectHit, target.status.EffectRes, 0.0f));
+    bool isDebuffHit = (roll < mDamageCalc.DebuffHitRate_calc(mTable.getSkillSpdDownTrajectoryMultiplier(), status.EffectHit, target.status.EffectRes, 0.0f));
     if(isDebuffHit)
     {
         applySkillSpdDownDebuff(target, ctx);
@@ -491,7 +491,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
         lightcone->onLastInspectEnemylightcone(ctx, randomTarget, id);
          //キャラの処理 
         float roll = RandomGen::getRandomFloat();
-        bool isDebuffHit = (roll < mDamageCalc.DebuffHitRate_calc(mTable.Welt_SkillSpdDownTrajectoryTable.Get(), status.EffectHit, randomTarget->status.EffectRes, 0.0f));
+        bool isDebuffHit = (roll < mDamageCalc.DebuffHitRate_calc(mTable.getSkillSpdDownTrajectoryMultiplier(), status.EffectHit, randomTarget->status.EffectRes, 0.0f));
         if(isDebuffHit)
         {
             applySkillSpdDownDebuff(*randomTarget, ctx);

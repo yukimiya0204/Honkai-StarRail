@@ -31,7 +31,7 @@ float BronyaDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
 	(
-				BaseDmg_calc(c->status.RealAtk, mTable->Bronya_BasicTrajectoryTable.Get(), 0),
+				BaseDmg_calc(c->status.RealAtk, mTable->getBasicTrajectoryMultiplier(), 0),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                 DamageCoefficient_calc(c->status.Fire_DMG_Boost, c->status.Fire_DMG_Boost),
                 WeakMultiplier(c->status.Weaken),

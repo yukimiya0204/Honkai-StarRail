@@ -33,7 +33,7 @@ float ClaraDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
         (
-            BaseDmg_calc(c->status.RealAtk, mTable->Clara_BasicTrajectoryTable.Get(), 0.0f),
+            BaseDmg_calc(c->status.RealAtk, mTable->getBasicTrajectoryMultiplier(), 0.0f),
             DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
             DamageCoefficient_calc(c->status.Physical_DMG_Boost, c->status.Basic_DMG_Boost),
             WeakMultiplier(c->status.Weaken),
@@ -55,7 +55,7 @@ float ClaraDamageCalc::Skill_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
                 (
-                    BaseDmg_calc(c->status.RealAtk, mTable->Clara_SkillTrajectoryTable.Get(), 0.0f),
+                    BaseDmg_calc(c->status.RealAtk, mTable->getSkillTrajectoryMultiplier(), 0.0f),
                     DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                     DamageCoefficient_calc(c->status.Physical_DMG_Boost, c->status.Skill_DMG_Boost),
                     WeakMultiplier(c->status.Weaken),
@@ -97,7 +97,7 @@ float ClaraDamageCalc::FollowUp_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
         (
-            BaseDmg_calc(c->status.RealAtk, mTable->Clara_GiftTrajectoryTable.Get(), 0.0f),
+            BaseDmg_calc(c->status.RealAtk, mTable->getFollowUpTrajectoryMultiplier(), 0.0f),
             DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
             DamageCoefficient_calc(c->status.Physical_DMG_Boost, c->status.Follow_DMG_Boost),
             WeakMultiplier(c->status.Weaken),
@@ -118,7 +118,7 @@ float ClaraDamageCalc::EnhancedFollowUp_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
         (
-            BaseDmg_calc(c->status.RealAtk, mTable->Clara_UltSvargTrajectoryTable.Get(), 0.0f),
+            BaseDmg_calc(c->status.RealAtk, mTable->getUltSvargTrajectoryMultiplier(), 0.0f),
             DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
             DamageCoefficient_calc(c->status.Physical_DMG_Boost, c->status.Follow_DMG_Boost),
             WeakMultiplier(c->status.Weaken),
@@ -150,7 +150,7 @@ float ClaraDamageCalc::Skill_HitCount(int hitCount)
 		case 1:
 		case 2:
 		case 3:
-			return mTable->Clara_SkillTrajectoryTable.Get() * 0.25f;
+			return mTable->getSkillTrajectoryMultiplier() * 0.25f;
 		default:
 			return 0.0f;
 	}

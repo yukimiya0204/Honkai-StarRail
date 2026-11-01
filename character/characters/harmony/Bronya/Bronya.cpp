@@ -78,7 +78,7 @@ void Bronya::applyAdditional2(Character& target, BattleContext& ctx)
 void Bronya::applyAdditional3(Character& target, BattleContext& ctx)
 {
     if(!status.AdditionalAbility3_isOn) return;
-    if(searchBuffToCharacter(BUFFID_BRONYA_ADDITIONAL1, target)) return;
+    if(hasBuffToCharacter(BUFFID_BRONYA_ADDITIONAL1, target)) return;
 
     BuffEntry buff;
     buff.sourceId = this->id;
@@ -151,7 +151,7 @@ void Bronya::applySkillBuff(Character& target, BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = mTable.Bronya_SkillTrajectoryTable.Get();
+    buff.value = mTable.getSkillTrajectoryMultiplier();
     buff.duration = mTable.getSkillBuffDuration(); 
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_TURN;
@@ -175,7 +175,7 @@ void Bronya::applyUltAttackBoostBuff(Character& target, BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = mTable.Bronya_UltAtttackBoostTrajectoryTable.Get();
+    buff.value = mTable.getUltAtttackBoostTrajectoryMultiplier();
     buff.duration = mTable.getUltAttackBoostBuffDuration(); 
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_TURN;
@@ -199,7 +199,7 @@ void Bronya::applyUltCritDamageBuff(Character& target, BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = mTable.Bronya_UltCritDmgTrajectoryTable.Get() * status.CritDmg + mTable.Bronya_UltConstantCritDmgTrajectoryTable.Get();
+    buff.value = mTable.getUltCritDmgTrajectoryMultiplier() * status.CritDmg + mTable.getUltConstantCritDmgTrajectoryMultiplier();
     buff.duration = mTable.getUltCritDamageBuffDuration(); 
     buff.stack = -1; 
     buff.durationType = DURATION_TYPE_TURN;
@@ -213,7 +213,7 @@ void Bronya::applyUltCritDamageBuff(Character& target, BattleContext& ctx)
 void Bronya::applyGiftActionPointsAdd(BattleContext& ctx)
 {
     ActionPoints& ap = ctx.getActionPoints();
-    ap.ActionPoints_plus_percent(ap.getSearchUnit(this), mTable.Bronya_GiftTrajectoryTable.Get());
+    ap.ActionPoints_plus_percent(ap.getSearchUnit(this), mTable.getFollowUpTrajectoryMultiplier());
 }
 
 Bronya::~Bronya()

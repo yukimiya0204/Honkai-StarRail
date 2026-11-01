@@ -156,7 +156,7 @@ std::vector<Enemy*>& BattleContext::returnTarget(Character* c, int input, int se
     if(input == 'b'){
         if(c->id == JsonLoader::nameToId("Blade")){
             Blade* blade = static_cast<Blade*>(c);
-            if(blade->getIsHellscape()){
+            if(blade->isHellscape()){
                 std::vector<Enemy*>& adjacent = getAdjacentTargets(enemies[selectEnemy], selectEnemy);
                 targetEnemies.insert(targetEnemies.end(), adjacent.begin(), adjacent.end());
             }
@@ -183,7 +183,7 @@ std::vector<Enemy*>& BattleContext::returnTarget(Character* c, int input, int se
             std::vector<Enemy*>& adjacent = getAdjacentTargets(enemies[selectEnemy], selectEnemy);
             targetEnemies.insert(targetEnemies.end(), adjacent.begin(), adjacent.end());
         }
-        //ゼーレ・彦卿・銀狼・ヴェルト・ジェパード：スキルは選択した敵単体
+        //ゼーレ・彦卿・銀狼強化版・ヴェルト・ジェパード：スキルは選択した敵単体
         else if(c->id == JsonLoader::nameToId("Seele")     ||
                 c->id == JsonLoader::nameToId("Yanqing")   ||
                 c->id == JsonLoader::nameToId("SilverWolf") ||

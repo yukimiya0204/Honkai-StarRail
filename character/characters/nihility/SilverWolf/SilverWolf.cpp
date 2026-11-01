@@ -31,7 +31,7 @@ SilverWolf::SilverWolf()
 
 void SilverWolf::applySkill(Enemy& target, BattleContext& ctx)
 {
-    if(RandomGen::getRandomFloat() < mTable.SilverWolf_SkillBaseRateTrajectoryTable.Get())
+    if(RandomGen::getRandomFloat() < mTable.getSkillBaseRateTrajectoryMultiplier())
     {
         Element element = selectCharactersElement(ctx.getParty());
         applyElementDebuff(target, ctx, element);
@@ -228,7 +228,7 @@ void SilverWolf::applySkillAllElementResDebuff(Enemy& target, BattleContext& ctx
         buff.isChar = true;
         buff.isSkill = true;
         buff.isDoT = false;
-        buff.value = mTable.SilverWolf_SkillAllElementResDownTrajectoryTable.Get();
+        buff.value = mTable.getSkillAllElementResDownTrajectoryMultiplier();
         buff.duration = mTable.getSkillAllElementResDebuffDuration(); 
         buff.ableCount = -1;
 
@@ -243,7 +243,7 @@ void SilverWolf::applySkillAllElementResDebuff(Enemy& target, BattleContext& ctx
 void SilverWolf::applyUltDefDownDebuff(Enemy& target, BattleContext& ctx)
 {   
     if(RandomGen::getRandomFloat() < mDamageCalc.DebuffHitRate_calc(
-        mTable.SilverWolf_UltBaseRateTrajectoryTable.Get(), status.EffectHit, target.status.EffectRes, 0.0f)
+        mTable.getUltBaseRateTrajectoryMultiplier(), status.EffectHit, target.status.EffectRes, 0.0f)
     )
     {
         BuffEntry buff = {};
@@ -256,7 +256,7 @@ void SilverWolf::applyUltDefDownDebuff(Enemy& target, BattleContext& ctx)
         buff.isChar = true;
         buff.isSkill = true;
         buff.isDoT = false;
-        buff.value = mTable.SilverWolf_UltDefDownTrajectoryTable.Get();
+        buff.value = mTable.getUltDefDownTrajectoryMultiplier();
         buff.duration = mTable.getUltDefDownDebuffDuration(); 
         buff.ableCount = -1;
 
@@ -269,7 +269,7 @@ void SilverWolf::applyUltDefDownDebuff(Enemy& target, BattleContext& ctx)
 void SilverWolf::applyGift(Enemy& target, BattleContext& ctx)
 {
     if(RandomGen::getRandomFloat() < mDamageCalc.DebuffHitRate_calc(
-        mTable.SilverWolf_GiftBaseRateTrajectoryTable.Get(), status.EffectHit, target.status.EffectRes, 0.0f)
+        mTable.getGiftBaseRateTrajectoryMultiplier(), status.EffectHit, target.status.EffectRes, 0.0f)
     )
     {
         int rand = RandomGen::getRandomInt(DEBUFF_GIFT_ATK_DOWN, DEBUFF_GIFT_SPD_DOWN + 1);
@@ -303,7 +303,7 @@ void SilverWolf::applyGiftAtkDownDebuff(Enemy& target, BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = mTable.SilverWolf_GiftAtkDownTrajectoryTable.Get();
+    buff.value = mTable.getGiftAtkDownTrajectoryMultiplier();
     buff.duration = status.AdditionalAbility1_isOn ? 
     mTable.getGiftAtkDownDebuffDuration_On() : mTable.getGiftAtkDownDebuffDuration_Off();
     buff.ableCount = -1;
@@ -326,7 +326,7 @@ void SilverWolf::applyGiftDefDownDebuff(Enemy& target, BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = mTable.SilverWolf_GiftDefDownTrajectoryTable.Get();
+    buff.value = mTable.getGiftDefDownTrajectoryMultiplier();
     buff.duration = status.AdditionalAbility1_isOn ? 
     mTable.getGiftDefDownDebuffDuration_On() : mTable.getGiftDefDownDebuffDuration_Off();
     buff.ableCount = -1;
@@ -348,7 +348,7 @@ void SilverWolf::applyGiftSpdDownDebuff(Enemy& target, BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = mTable.SilverWolf_GiftSpdDownTrajectoryTable.Get();
+    buff.value = mTable.getGiftSpdDownTrajectoryMultiplier();
     buff.duration = status.AdditionalAbility1_isOn ? 
     mTable.getGiftSpdDownDebuffDuration_On() : mTable.getGiftSpdDownDebuffDuration_Off();
     buff.ableCount = -1;
@@ -364,7 +364,7 @@ void SilverWolf::applyAdditional3()
         int stack = status.EffectHit / mTable.getAdditional3Threshold();
         if(stack > mTable.getAdditional3MaxStack()) stack = mTable.getAdditional3MaxStack();
         
-        BuffEntry* buff = getBuff(DEBUFFID_SILVERWOLF_ADDITIONAL3);
+        BuffEntry* buff = getCharacterBuff(DEBUFFID_SILVERWOLF_ADDITIONAL3);
         if(!(stack == buff->stack))
         {
             removeBuffEffect(*buff);

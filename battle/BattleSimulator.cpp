@@ -40,7 +40,7 @@ void BattleSimulator::ProcessCharacter(Character* c, int input, int selectEnemy,
         if(c->status.name == "Blade")
         {
             Blade* blade = dynamic_cast<Blade*>(c);
-            if(blade->getIsHellscape()) break;
+            if(blade->isHellscape()) break;
             gainSP();
             printf("[SPを追加した] %d / %d\n", SkillPoints, MAX_SKILL_POINTS);
         }

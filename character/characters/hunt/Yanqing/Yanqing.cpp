@@ -86,7 +86,7 @@ void Yanqing::applyUltCritDmgBuff()
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = mTable.Yanqing_UltCritDmgTrajctoryTable.Get();
+    buff.value = mTable.getUltCritDmgTrajectoryMultiplier();
     buff.duration = mTable.getUltCritDmgBuffDuration(); 
     buff.ableCount = -1;
     buff.durationType = DURATION_TYPE_TURN;
@@ -108,7 +108,7 @@ void Yanqing::applyGiftCritRateBuff()
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = mTable.Yanqing_GiftCritRateTrajectoryTable.Get();
+    buff.value = mTable.getGiftCritRateTrajectoryMultiplier();
     buff.duration = mTable.getGiftCritRateBuffDuration(); 
     buff.ableCount = -1;
     buff.durationType = DURATION_TYPE_OWN_TURN;
@@ -129,7 +129,7 @@ void Yanqing::applyGiftCritDmgBuff()
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = mTable.Yanqing_GiftCritDmgTrajectoryTable.Get();
+    buff.value = mTable.getGiftCritDmgTrajectoryMultiplier();
     buff.duration = mTable.getGiftCritDmgBuffDuration(); 
     buff.ableCount = -1;
     buff.durationType = DURATION_TYPE_OWN_TURN;
@@ -143,7 +143,7 @@ float Yanqing::applyGift(float currentDmg, Enemy& target, BattleContext& ctx)
     // 乱数生成の初期化
     float roll = RandomGen::getRandomFloat();
     
-    if((roll < mTable.Yanqing_GiftFixedRateTrajectoryTable.Get()))
+    if((roll < mTable.getGiftFixedRateTrajectoryMultiplier()))
     {
         currentDmg = applyGiftFollowUpAttack(currentDmg, target, ctx);
         if(RandomGen::getRandomFloat() < giftBaseRate)
@@ -164,7 +164,7 @@ float Yanqing::applyGiftFollowUpAttack(float currentDmg, Enemy& target, BattleCo
     std::vector<Character*>& party = ctx.getParty();
     // 乱数生成の初期化
     float roll = RandomGen::getRandomFloat();
-    if(!(roll < mTable.Yanqing_GiftFixedRateTrajectoryTable.Get())) return currentDmg;
+    if(!(roll < mTable.getGiftFixedRateTrajectoryMultiplier())) return currentDmg;
     int select = ctx.getEnemyIndex(&target);
     float dmg_total = 0.0f;
     float dmg = 0.0f;
@@ -229,7 +229,7 @@ void Yanqing::applyGiftFrozenDebuff(Enemy& target, BattleContext& ctx)
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = true;
-    buff.value = mTable.Yanqing_GiftAdditionalTrajectoryTable.Get();
+    buff.value = mTable.getGiftAdditionalTrajectoryMultiplier();
     buff.duration = mTable.getGiftFrozenDebuffDuration(); 
     buff.ableCount = -1;
     buff.durationType = DURATION_TYPE_SUSTAIN;
@@ -315,7 +315,7 @@ void Yanqing::applyAdditional3()
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = mTable.Yanqing_GiftAdditionalTrajectoryTable.Get();
+    buff.value = mTable.getGiftAdditionalTrajectoryMultiplier();
     buff.duration = mTable.getAdditional3Duration(); 
     buff.ableCount = -1;
     buff.durationType = DURATION_TYPE_TURN;

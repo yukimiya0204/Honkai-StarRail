@@ -10,37 +10,38 @@ public:
 	~BladeTables();
 	void Inititalize(Status* status) override;
 
-	TrajectoryTable Blade_BasicTrajectoryTable;
-    TrajectoryTable Blade_EnhancedBasicTrajectoryTable;
-    TrajectoryTable Blade_EnhancedBasicAdjacentTrajectoryTable;
-    TrajectoryTable Blade_SkillTrajectoryTable;
-    TrajectoryTable Blade_UltTrajectoryTable;
-    TrajectoryTable Blade_UltHpTotalTrajectoryTable;
-    TrajectoryTable Blade_UltAdjacentTrajectoryTable;
-    TrajectoryTable Blade_UltAdjacentHpTotalTrajectoryTable;
-    TrajectoryTable Blade_FollowUpTrajectoryTable;
 
     // Basic attack parameters
+    inline float getBasicTrajectoryMultiplier() const { return Blade_BasicTrajectoryTable.Get(); }
+    inline float getEnhancedBasicTrajectoryMultiplier() const { return Blade_EnhancedBasicTrajectoryTable.Get(); }
+    inline float getEnhancedBasicAdjacentTrajectoryMultiplier() const { return Blade_EnhancedBasicAdjacentTrajectoryTable.Get(); }
     inline float getBasicAttackEP() { return basicAttackEP; }
     inline float getEnhancedBasicAttackEP() { return enhancedBasicAttackEP; }
     inline float getBasicAttackReduction() { return basicAttackReduction; }
     inline float getEnhancedBasicAttackReduction_Main() { return enhancedBasicAttackReduction_Main; }
     inline float getEnhancedBasicAttackReduction_Adjacent() { return enhancedBasicAttackReduction_Adjacent; }
     inline float getBasicAttackHitCount() { return basicAttackHitCount; }
+    inline float getBasicAttackMultiplier(int index) { return basicMultiplier[index]; }
     inline float getEnhancedBasicHitCount() { return enhancedBasicHitCount; }
     inline float getBasicHpConsumeRate() { return basicHpConsumeRate; }
 
     // Skill parameters
+    inline float getSkillTrajectoryMultiplier() const { return Blade_SkillTrajectoryTable.Get(); }
     inline float getSkillEP() { return skillEP; }
     inline float getSkillHitCount() { return skillHitCount; }
     inline int getSkillDmgBoostBuffDuration() { return skillDmgBoostBuffDuration; }
     inline float getSkillHpConsumeRate() { return skillHpConsumeRate; }
 
     // Ult parameters
+    inline float getUltTrajectoryMultiplier() const { return Blade_UltTrajectoryTable.Get(); }
+    inline float getUltHpTotalTrajectoryMultiplier() const { return Blade_UltHpTotalTrajectoryTable.Get(); }
+    inline float getUltAdjacentTrajectoryMultiplier() const { return Blade_UltAdjacentTrajectoryTable.Get(); }
+    inline float getUltAdjacentHpTotalTrajectoryMultiplier() const { return Blade_UltAdjacentHpTotalTrajectoryTable.Get(); }
     inline float getUltEP() { return ultEP; }
     inline float getUltReduction() { return ultReduction; }
 
     // Gift parameters
+    inline float getFollowUpTrajectoryMultiplier() const { return Blade_FollowUpTrajectoryTable.Get(); }
     inline int getGiftMaxStack() { return giftMaxStack; }
     inline int getGiftResetStack() { return giftResetStack; }
     inline float getFollowUpEP() { return followUpEP; }
@@ -63,6 +64,10 @@ public:
 
 private:
 //Basic attack parameters
+    // trajectory multiplier parameters
+    TrajectoryTable Blade_BasicTrajectoryTable;
+    TrajectoryTable Blade_EnhancedBasicTrajectoryTable;
+    TrajectoryTable Blade_EnhancedBasicAdjacentTrajectoryTable;
     // buff parameters
 
     // gained EP parameters
@@ -83,6 +88,8 @@ private:
     const float basicHpConsumeRate = 0.10f;
 
 //Skill parameters
+    // trajectory multiplier parameters
+    TrajectoryTable Blade_SkillTrajectoryTable;
     // buff parameters
     const int skillDmgBoostBuffDuration = 3;
 
@@ -100,6 +107,11 @@ private:
     const float skillHpConsumeRate = 0.30f;
 
 //Ult parameters
+    // trajectory multiplier parameters
+    TrajectoryTable Blade_UltTrajectoryTable;
+    TrajectoryTable Blade_UltHpTotalTrajectoryTable;
+    TrajectoryTable Blade_UltAdjacentTrajectoryTable;
+    TrajectoryTable Blade_UltAdjacentHpTotalTrajectoryTable;
     // buff parameters
 
     // character charge stack
@@ -115,6 +127,8 @@ private:
     // others parameters
 
 //Gift parameters
+    // trajectory multiplier parameters
+    TrajectoryTable Blade_FollowUpTrajectoryTable;
     // buff parameters
 
     // character charge stack

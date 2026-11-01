@@ -74,7 +74,7 @@ float GepardDamageCalc::Additional1_DamageCalc(Character* c, Enemy* e,
 {
     float dmg = Damage_calc
             (
-                BaseDmg_calc(c->status.RealAtk, mTable->Gepard_SkillAdditionalDamageTrajectoryTable.Get(), 0),
+                BaseDmg_calc(c->status.RealAtk, mTable->getSkillAdditionalDamageTrajectoryMultiplier(), 0),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                 DamageCoefficient_calc(c->status.Imaginary_DMG_Boost, 0.0f),
                 WeakMultiplier(c->status.Weaken),
@@ -94,7 +94,7 @@ float GepardDamageCalc::Basic_HitCount(int hitCount)
 	switch(hitCount)
 	{
 		case 0:
-		case 1: return mTable->Gepard_BasicTrajectoryTable.Get() * 0.50f;
+		case 1: return mTable->getBasicTrajectoryMultiplier() * 0.50f;
 		default: return 0.0f;
 	}
 }
@@ -103,9 +103,9 @@ float GepardDamageCalc::Skill_HitCount(int hitCount)
 {
 	switch(hitCount)
 	{
-		case 0: return mTable->Gepard_SkillTrajectoryTable.Get() * 0.15f;
-		case 1: return mTable->Gepard_SkillTrajectoryTable.Get() * 0.35f;
-		case 2: return mTable->Gepard_SkillTrajectoryTable.Get() * 0.50f;
+		case 0: return mTable->getSkillTrajectoryMultiplier() * 0.15f;
+		case 1: return mTable->getSkillTrajectoryMultiplier() * 0.35f;
+		case 2: return mTable->getSkillTrajectoryMultiplier() * 0.50f;
 		default: return 0.0f;
 	}
 }

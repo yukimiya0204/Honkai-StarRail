@@ -39,7 +39,7 @@ void RaceToTheHorizon::onFollowUpAttackEnd(BattleContext& ctx, std::vector<Enemy
     Character* character = ctx.getCharacterBylightcone(*this);
     if(character->isBuffIdActive(BUFFID_RACE_TO_THE_HORIZON_CRIT_DMG_UP))
     {
-        BuffEntry* buff = character->getBuff(BUFFID_RACE_TO_THE_HORIZON_CRIT_DMG_UP);
+        BuffEntry* buff = character->getCharacterBuff(BUFFID_RACE_TO_THE_HORIZON_CRIT_DMG_UP);
         if(buff->stack <= mTable.getThreshold()) return;
         character->removeBuffEffect(*buff);
         buff->stack++;

@@ -62,7 +62,7 @@ void OnlySilenceRemains::checkCritRateBuff(BattleContext& ctx)
     {
         if(!isActivated) return;
         isActivated = false; 
-        BuffEntry* buff = character->getBuff(BUFFID_ONLY_SILENCE_REMAINS_CRIT_RATE_UP);
+        BuffEntry* buff = character->getCharacterBuff(BUFFID_ONLY_SILENCE_REMAINS_CRIT_RATE_UP);
         if(buff == nullptr)
         {
             printf("[OnlySilenceRemains::checkCritRateBuff] Buff not found.\n");

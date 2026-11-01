@@ -62,7 +62,7 @@ void DestinysThreadsForewoven::onBattleStart(BattleContext& ctx , CharacterID ch
 void DestinysThreadsForewoven::onTurnStart(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
-    BuffEntry* buff = character->getBuff(BUFFID_DESTINYS_THREADS_FOREWOVEN_DMG_ALL_UP);
+    BuffEntry* buff = character->getCharacterBuff(BUFFID_DESTINYS_THREADS_FOREWOVEN_DMG_ALL_UP);
     if(buff == nullptr)
     {
         printf("[DestinysThreadsForewoven::onTurnStart] Buff not found.\n");

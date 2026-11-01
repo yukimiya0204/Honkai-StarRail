@@ -57,7 +57,7 @@ void FinalVictor::onWarmerCriticalHit(BattleContext& ctx, Enemy* enemy, Characte
     }
     else
     {
-        BuffEntry* buff = character->getBuff(BUFFID_FINAL_VICTOR_CRIT_DMG_UP);
+        BuffEntry* buff = character->getCharacterBuff(BUFFID_FINAL_VICTOR_CRIT_DMG_UP);
         if(buff == nullptr)
         {
             printf("[FinalVictor::onWarmerCriticalHit] Buff not found.\n");

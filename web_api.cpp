@@ -183,7 +183,7 @@ const char* getBattleState(){
             << "\"ClaraSkillSvargTrajectory\":" << c->status.ClaraSkillSvargTrajectory << ","
             << "\"ClaraUltDmgReduceTrajectory\":" << c->status.ClaraUltDmgReduceTrajectory << ","
             << "\"ClaraUltSvargTrajectory\":" << c->status.ClaraUltSvargTrajectory << "},"
-            << "\"isHellscape\":" << (dynamic_cast<Blade*>(c) != nullptr && dynamic_cast<Blade*>(c)->getIsHellscape() ? "true" : "false") << ","
+            << "\"isHellscape\":" << (dynamic_cast<Blade*>(c) != nullptr && dynamic_cast<Blade*>(c)->isHellscape() ? "true" : "false") << ","
             //HP
             << "\"hp\":"    << c->status.Hp << ","
             << "\"maxHp\":" << c->status.MaxHp << ","

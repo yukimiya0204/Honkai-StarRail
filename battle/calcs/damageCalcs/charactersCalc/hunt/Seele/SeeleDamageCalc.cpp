@@ -68,7 +68,7 @@ float SeeleDamageCalc::Ult_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c->status.RealAtk, mTable->Seele_UltTrajectoryTable.Get(), BaseDmg_Additive_calc(c, ctx, e, "ult")),
+                BaseDmg_calc(c->status.RealAtk, mTable->getUltTrajectoryMultiplier(), BaseDmg_Additive_calc(c, ctx, e, "ult")),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                 DamageCoefficient_calc(c->status.Quantum_DMG_Boost, c->status.Ult_DMG_Boost),
                 WeakMultiplier(c->status.Weaken),
@@ -89,9 +89,9 @@ float SeeleDamageCalc::Basic_HitCount(int hitCount)
 	switch(hitCount)
 	{
 		case 0:
-			return mTable->Seele_BasicTrajectoryTable.Get() * 0.30f;
+			return mTable->getBasicTrajectoryMultiplier() * 0.30f;
 		case 1:
-			return mTable->Seele_BasicTrajectoryTable.Get() * 0.70f;
+			return mTable->getBasicTrajectoryMultiplier() * 0.70f;
 		default:
 			return 0.0f;
 	}
@@ -102,12 +102,12 @@ float SeeleDamageCalc::Skill_HitCount(int hitCount)
 	switch(hitCount)
 	{
 		case 0:
-			return mTable->Seele_SkillTrajectoryTable.Get() * 0.20f;
+			return mTable->getSkillTrajectoryMultiplier() * 0.20f;
 		case 1:
 		case 2:
-			return mTable->Seele_SkillTrajectoryTable.Get() * 0.10f;
+			return mTable->getSkillTrajectoryMultiplier() * 0.10f;
 		case 3:
-			return mTable->Seele_SkillTrajectoryTable.Get() * 0.60f;
+			return mTable->getSkillTrajectoryMultiplier() * 0.60f;
 		default:
 			return 0.0f;
 	}

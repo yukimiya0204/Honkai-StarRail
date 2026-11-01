@@ -56,7 +56,7 @@ float BailuDamageCalc::Basic_DamageCalc(
     if(c->status.AdditionalAbility1_isOn) isCrit = true;
     float dmg = Damage_calc
     (
-        BaseDmg_calc(c->status.RealAtk, mTable->Bailu_BasicTrajectoryTable.Get(), 0.0f),
+        BaseDmg_calc(c->status.RealAtk, mTable->getBasicTrajectoryMultiplier(), 0.0f),
         DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
         DamageCoefficient_calc(c->status.Lightning_DMG_Boost, c->status.Basic_DMG_Boost),
         WeakMultiplier(c->status.Weaken),
@@ -74,7 +74,7 @@ float BailuDamageCalc::Basic_DamageCalc(
 float BailuDamageCalc::Skill_HealCalc(
     Status& healer, Status& target, float parameter1, float parameter2)
 {
-    float baseHeal = Heal_calc(healer.MaxHp, mTable->Bailu_SkillTrajectoryTable.Get(), mTable->Bailu_SkillValueTrajectoryTable.Get());
+    float baseHeal = Heal_calc(healer.MaxHp, mTable->getSkillTrajectoryMultiplier(), mTable->getSkillValueTrajectoryMultiplier());
     float healMultiplier = HealMultiplier_calc(healer.outGoingHealingBoost, target.inComingHealingBoost, target.inComingHealingReduction);
     return baseHeal * healMultiplier;
 }
@@ -82,7 +82,7 @@ float BailuDamageCalc::Skill_HealCalc(
 float BailuDamageCalc::Ultimate_HealCalc(
     Status& healer, Status& target, float parameter1, float parameter2)
 {
-    float baseHeal = Heal_calc(healer.MaxHp, mTable->Bailu_UltTrajectoryTable.Get(), mTable->Bailu_UltValueTrajectoryTable.Get());
+    float baseHeal = Heal_calc(healer.MaxHp, mTable->getUltTrajectoryMultiplier(), mTable->getUltValueTrajectoryMultiplier());
     float healMultiplier = HealMultiplier_calc(healer.outGoingHealingBoost, target.inComingHealingBoost, target.inComingHealingReduction);
     return baseHeal * healMultiplier;
 }
@@ -90,7 +90,7 @@ float BailuDamageCalc::Ultimate_HealCalc(
 float BailuDamageCalc::Gift1_HealCalc(
     Status& healer, Status& target, float parameter1, float parameter2)
 {
-    float baseHeal = Heal_calc(healer.MaxHp, mTable->Bailu_GiftTrajectoryTable.Get(), mTable->Bailu_GiftValueTrajectoryTable.Get());
+    float baseHeal = Heal_calc(healer.MaxHp, mTable->getFollowUpTrajectoryMultiplier(), mTable->getGiftValueTrajectoryMultiplier());
     float healMultiplier = HealMultiplier_calc(healer.outGoingHealingBoost, target.inComingHealingBoost, target.inComingHealingReduction);
     return baseHeal * healMultiplier;
 }
@@ -98,7 +98,7 @@ float BailuDamageCalc::Gift1_HealCalc(
 float BailuDamageCalc::Gift2_HealCalc(
     Status& healer, Status& target, float parameter1, float parameter2)
 {
-    float baseHeal = Heal_calc(healer.MaxHp, mTable->Bailu_GiftForDeathTrajectoryTable.Get(), mTable->Bailu_GiftForDeathValueTrajectoryTable.Get());
+    float baseHeal = Heal_calc(healer.MaxHp, mTable->getGiftForDeathTrajectoryMultiplier(), mTable->getGiftForDeathValueTrajectoryMultiplier());
     float healMultiplier = HealMultiplier_calc(healer.outGoingHealingBoost, target.inComingHealingBoost, target.inComingHealingReduction);
     return baseHeal * healMultiplier;
 }

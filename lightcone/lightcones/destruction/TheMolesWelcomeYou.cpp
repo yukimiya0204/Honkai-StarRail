@@ -22,7 +22,7 @@ void TheMolesWelcomeYou::addAttackBoost(BattleContext& ctx, bool& activated)
 
     if(character->isBuffIdActive(BUFFID_THE_MOLES_WELCOME_YOU_ATK_UP))
     {
-        BuffEntry* existingBuff = character->getBuff(BUFFID_THE_MOLES_WELCOME_YOU_ATK_UP);
+        BuffEntry* existingBuff = character->getCharacterBuff(BUFFID_THE_MOLES_WELCOME_YOU_ATK_UP);
         character->removeBuffEffect(*existingBuff);
 
         existingBuff->stack++;

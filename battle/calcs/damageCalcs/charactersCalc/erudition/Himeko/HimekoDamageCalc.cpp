@@ -45,7 +45,7 @@ float HimekoDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c->status.RealAtk, mTable->Himeko_BasicTrajectoryTable.Get() * Basic_HitCount(HitCount), 0),
+                BaseDmg_calc(c->status.RealAtk, mTable->getBasicTrajectoryMultiplier() * Basic_HitCount(HitCount), 0),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                 DamageCoefficient_calc(c->status.Fire_DMG_Boost, c->status.Basic_DMG_Boost),
                 WeakMultiplier(c->status.Weaken),
@@ -66,7 +66,7 @@ float HimekoDamageCalc::Skill_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c->status.RealAtk, mTable->Himeko_SkillSingleTrajectoryTable.Get() * Skill_HitCount(HitCount), 0),
+                BaseDmg_calc(c->status.RealAtk, mTable->getSkillSingleTrajectoryMultiplier() * Skill_HitCount(HitCount), 0),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                 DamageCoefficient_calc(c->status.Fire_DMG_Boost, c->status.Skill_DMG_Boost),
                 WeakMultiplier(c->status.Weaken),
@@ -87,7 +87,7 @@ float HimekoDamageCalc::SkillAdjacent_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c->status.RealAtk, mTable->Himeko_SkillSingleTrajectoryTable.Get() * SkillAdjacent_HitCount(HitCount), 0),
+                BaseDmg_calc(c->status.RealAtk, mTable->getSkillSingleTrajectoryMultiplier() * SkillAdjacent_HitCount(HitCount), 0),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                 DamageCoefficient_calc(c->status.Fire_DMG_Boost, c->status.Skill_DMG_Boost),
                 WeakMultiplier(c->status.Weaken),
@@ -108,7 +108,7 @@ float HimekoDamageCalc::Ult_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c->status.RealAtk, mTable->Himeko_UltTrajectoryTable.Get(), BaseDmg_Additive_calc(c, ctx, e, "ult")),
+                BaseDmg_calc(c->status.RealAtk, mTable->getUltTrajectoryMultiplier(), BaseDmg_Additive_calc(c, ctx, e, "ult")),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                 DamageCoefficient_calc(c->status.Fire_DMG_Boost, c->status.Ult_DMG_Boost),
                 WeakMultiplier(c->status.Weaken),
@@ -129,7 +129,7 @@ float HimekoDamageCalc::FollowUp_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c->status.RealAtk, mTable->Himeko_GiftTrajectoryTable.Get() * FollowUp_HitCount(HitCount), 0),
+                BaseDmg_calc(c->status.RealAtk, mTable->getFollowUpTrajectoryMultiplier() * FollowUp_HitCount(HitCount), 0),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                 DamageCoefficient_calc(c->status.Fire_DMG_Boost, c->status.Fire_DMG_Boost),
                 WeakMultiplier(c->status.Weaken),
@@ -149,9 +149,9 @@ float HimekoDamageCalc::Basic_HitCount(int hitCount)
 	switch(hitCount)
 	{
 		case 0:
-			return mTable->Himeko_BasicTrajectoryTable.Get() * 0.40f;
+			return mTable->getBasicTrajectoryMultiplier() * 0.40f;
 		case 1:
-			return mTable->Himeko_BasicTrajectoryTable.Get() * 0.60f;
+			return mTable->getBasicTrajectoryMultiplier() * 0.60f;
 		default:
 			return 0.0f;
 	}
@@ -163,14 +163,14 @@ float HimekoDamageCalc::Skill_HitCount(int hitCount)
 	{
 		case 0:
 		case 1:
-			return mTable->Himeko_SkillSingleTrajectoryTable.Get() * 0.20f;
+			return mTable->getSkillSingleTrajectoryMultiplier() * 0.20f;
 		case 2:
 		case 3:
 		case 4:
 		case 5:
-			return mTable->Himeko_SkillSingleTrajectoryTable.Get() * 0.05f;
+			return mTable->getSkillSingleTrajectoryMultiplier() * 0.05f;
 		case 6:
-			return mTable->Himeko_SkillSingleTrajectoryTable.Get() * 0.40f;
+			return mTable->getSkillSingleTrajectoryMultiplier() * 0.40f;
 		
 		default:
 			return 0.0f;
@@ -183,9 +183,9 @@ float HimekoDamageCalc::SkillAdjacent_HitCount(int hitCount)
 	{
 		case 0:
 		case 1:
-			return mTable->Himeko_SkillAdjacentTrajectoryTable.Get() * 0.20f;
+			return mTable->getSkillAdjacentTrajectoryMultiplier() * 0.20f;
 		case 2:
-			return mTable->Himeko_SkillAdjacentTrajectoryTable.Get() * 0.60f;
+			return mTable->getSkillAdjacentTrajectoryMultiplier() * 0.60f;
 		default:
 			return 0.0f;
 	}
@@ -198,9 +198,9 @@ float HimekoDamageCalc::FollowUp_HitCount(int hitCount)
 		case 0:
 		case 1:
 		case 2:
-			return mTable->Himeko_GiftTrajectoryTable.Get() * 0.20f;
+			return mTable->getFollowUpTrajectoryMultiplier() * 0.20f;
 		case 3:
-			return mTable->Himeko_GiftTrajectoryTable.Get() * 0.40f;
+			return mTable->getFollowUpTrajectoryMultiplier() * 0.40f;
 		default:
 			return 0.0f;
 	}

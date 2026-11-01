@@ -22,7 +22,7 @@ Bailu::Bailu()
     mTable.Inititalize(&status);
     mDamageCalc.SetTable(&mTable);
 
-    canApplyGiftForDeath = true;
+    canGiftForDeath = true;
 }
 
 int Bailu::getUltBuffAbleCount() 
@@ -508,12 +508,12 @@ void Bailu::applyGiftForDeath(Character& target, BattleContext& ctx)
 {
     float healAmount = mDamageCalc.Heal(status, target.status, Gift2_Heal, 0.0f, 0.0f);
     target.heal(healAmount);
-    canApplyGiftForDeath = false;
+    canGiftForDeath = false;
 }
 
 float Bailu::healAmountByUltBuff(float maxHp) const
 {
-    float result = maxHp * mTable.Bailu_GiftTrajectoryTable.Get() + mTable.Bailu_GiftValueTrajectoryTable.Get();
+    float result = maxHp * mTable.getFollowUpTrajectoryMultiplier() + mTable.getGiftValueTrajectoryMultiplier();
     printf("healAmountByUltBuff: %f\n", result);
     return result;
 }

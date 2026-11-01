@@ -33,8 +33,8 @@ Tingyun::Tingyun()
 
 float Tingyun::clampSkillAttack(Character& target, BattleContext& ctx)
 {
-    float value = mTable.Tingyun_SkillAttackTrajectoryTable.Get();
-    float limit = mTable.Tingyun_SkillAttackLimitTrajectoryTable.Get();
+    float value = mTable.getSkillAttackTrajectoryMultiplier();
+    float limit = mTable.getSkillAttackLimitTrajectoryMultiplier();
 
     float targetValue = target.status.Atk * value;
     float realValue = status.RealAtk * limit;
@@ -92,7 +92,7 @@ void Tingyun::applyUltDmgBoostBuff(Character& target, BattleContext& ctx)
     buff.isChar   = true;
     buff.isSkill   = true;
     buff.isDoT = false;
-    buff.value    = mTable.Tingyun_UltTrajectoryTable.Get();
+    buff.value    = mTable.getUltTrajectoryMultiplier();
     buff.duration = mTable.getUltDmgBoostBuffDuration();
     buff.stack    = -1;  
     buff.durationType = DURATION_TYPE_TURN;
@@ -109,7 +109,7 @@ float Tingyun::onGiftAdditionalDmg(Enemy& target, BattleContext& ctx, float curr
     bool isCrit = false;
     for(auto& c : party)
     {
-        if(searchBuffToCharacter(BUFFID_TINGYUN_SKILL, *c))
+        if(hasBuffToCharacter(BUFFID_TINGYUN_SKILL, *c))
         {
             isCrit = isCritical();
             // ダメージ計算

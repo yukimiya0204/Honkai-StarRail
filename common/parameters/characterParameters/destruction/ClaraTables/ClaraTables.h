@@ -10,24 +10,24 @@ public:
 	~ClaraTables();
 	void Inititalize(Status* status) override;
 
-	TrajectoryTable Clara_BasicTrajectoryTable;
-	TrajectoryTable Clara_SkillTrajectoryTable;
-	TrajectoryTable Clara_SkillSvargTrajectoryTable;
-	TrajectoryTable Clara_UltDmgReduceTrajectoryTable;
-	TrajectoryTable Clara_UltSvargTrajectoryTable;
-	TrajectoryTable Clara_GiftTrajectoryTable;
 
     // Basic attack parameters
+    inline float getBasicTrajectoryMultiplier() const { return Clara_BasicTrajectoryTable.Get(); }
     inline float getBasicAttackEP() { return basicAttackEP; }
     inline float getBasicAttackHitCount() { return basicAttackHitCount; }
     inline float getBasicAttackReduction() { return basicAttackReduction; }
 
     // Skill parameters
+    inline float getSkillTrajectoryMultiplier() const { return Clara_SkillTrajectoryTable.Get(); }
+    inline float getSkillSvargTrajectoryMultiplier() const { return Clara_SkillSvargTrajectoryTable.Get(); }
     inline float getSkillEP() { return skillEP; }
     inline float getSkillHitCount() { return skillHitCount; }
+    inline float getSkillMultiplier(int index) { return skillMultiplier[index]; }
     inline float getSkillReduction() { return skillReduction; }
 
     // Ult parameters
+    inline float getUltDmgReduceTrajectoryMultiplier() const { return Clara_UltDmgReduceTrajectoryTable.Get(); }
+    inline float getUltSvargTrajectoryMultiplier() const { return Clara_UltSvargTrajectoryTable.Get(); }
     inline int getUltDmgMitigrationBuffDuration() { return ultDmgMitigrationBuffDuration; }
     inline float getUltAggroUpBuffValue() { return ultAggroUpBuffValue; }
     inline int getUltAggroUpBuffDuration() { return ultAggroUpBuffDuration; }
@@ -36,6 +36,7 @@ public:
     inline float getUltEP() { return ultEP; }
 
     // Gift parameters
+    inline float getFollowUpTrajectoryMultiplier() const { return Clara_GiftTrajectoryTable.Get(); }
     inline float getGiftDmgMitigrationBuffValue() { return giftDmgMitigrationBuffValue; }
     inline float getFollowUpEP() { return followUpEP; }
     inline float getEnhancedFollowUpEP() { return enhancedFollowUpEP; }
@@ -53,6 +54,8 @@ public:
 
 private:
 //Basic attack parameters
+    // trajectory multiplier parameters
+    TrajectoryTable Clara_BasicTrajectoryTable;
     // buff parameters
 
     // gained EP parameters
@@ -67,6 +70,9 @@ private:
     // others parameters
 
 //Skill parameters
+    // trajectory multiplier parameters
+    TrajectoryTable Clara_SkillTrajectoryTable;
+    TrajectoryTable Clara_SkillSvargTrajectoryTable;
     // buff parameters
 
     //character charge stack
@@ -84,6 +90,9 @@ private:
     // others parameters
 
 //Ult parameters
+    // trajectory multiplier parameters
+    TrajectoryTable Clara_UltDmgReduceTrajectoryTable;
+    TrajectoryTable Clara_UltSvargTrajectoryTable;
     // buff parameters
     const int ultDmgMitigrationBuffDuration = 2;
     const float ultAggroUpBuffValue = 5.0f;
@@ -103,6 +112,8 @@ private:
     // others parameters
 
 //Gift parameters
+    // trajectory multiplier parameters
+    TrajectoryTable Clara_GiftTrajectoryTable;
     // buff parameters
     const float giftDmgMitigrationBuffValue = 0.10f;
 

@@ -10,33 +10,37 @@ public:
 	~HimekoTables();
 	void Inititalize(Status* status) override;
 
-	TrajectoryTable Himeko_BasicTrajectoryTable;
-	TrajectoryTable Himeko_SkillSingleTrajectoryTable;
-	TrajectoryTable Himeko_SkillAdjacentTrajectoryTable;
-	TrajectoryTable Himeko_UltTrajectoryTable;
-	TrajectoryTable Himeko_GiftTrajectoryTable;
 
 	//以下にget関数記述
 	// Basic attack parameters
+	inline float getBasicTrajectoryMultiplier() const { return Himeko_BasicTrajectoryTable.Get(); }
 	inline float getBasicAttackEP() { return basicAttackEP; }
 	inline int getBasicAttackHitCount() { return basicAttackHitCount; }
+	inline float getBasicAttackMultiplier(int index) { return basicMultiplier[index]; }
 	inline float getBasicAttackReduction() { return basicAttackReduction; }
 
 	// Skill parameters
+	inline float getSkillSingleTrajectoryMultiplier() const { return Himeko_SkillSingleTrajectoryTable.Get(); }
+	inline float getSkillAdjacentTrajectoryMultiplier() const { return Himeko_SkillAdjacentTrajectoryTable.Get(); }
 	inline float getSkillEP() { return skillEP; }
 	inline int getSkillHitCount_Main() { return skillHitCount_Main; }
 	inline int getSkillHitCount_Adj() { return skillHitCount_Adj; }
+	inline float getSkillMultiplier(int index) { return skillMultiplier[index]; }
+	inline float getSkillAdjacentMultiplier(int index) { return skillAdjacentMultiplier[index]; }
 	inline float getSkillReduction_Main() { return skillReduction_Main; }
 	inline float getSkillReduction_Adj() { return skillReduction_Adj; }
 
 	// Ult parameters
+	inline float getUltTrajectoryMultiplier() const { return Himeko_UltTrajectoryTable.Get(); }
 	inline float getUltEP() { return ultEP; }
 	inline float getUltReduction() { return ultReduction; }
 
 	// Gift parameters
+	inline float getFollowUpTrajectoryMultiplier() const { return Himeko_GiftTrajectoryTable.Get(); }
 	inline int getFollowUpMaxStack() { return followUpMaxStack; }
 	inline float getFollowUpEP() { return followUpEP; }
 	inline int getFollowHitCount() { return followHitCount; }
+	inline float getFollowUpMultiplier(int index) { return followUpMultiplier[index]; }
 	inline float getFollowUpReduction() { return followUpReduction; }
 
 	// Additional ability parameters
@@ -53,6 +57,8 @@ public:
 
 private: 
 //Basic attack parameters
+	// trajectory multiplier parameters
+	TrajectoryTable Himeko_BasicTrajectoryTable;
 	// buff parameters
 
 	// gained EP parameters
@@ -68,6 +74,9 @@ private:
 	// others parameters
 
 //Skill parameters
+	// trajectory multiplier parameters
+	TrajectoryTable Himeko_SkillSingleTrajectoryTable;
+	TrajectoryTable Himeko_SkillAdjacentTrajectoryTable;
 	// buff parameters
 
 	//character charge stack
@@ -86,6 +95,8 @@ private:
 	const float skillReduction_Adj = 10.0f;
 
 //Ult parameters
+	// trajectory multiplier parameters
+	TrajectoryTable Himeko_UltTrajectoryTable;
 	// buff parameters
 
 	// character charge stack
@@ -99,6 +110,8 @@ private:
 	const float ultReduction = 20.0f;
 
 //Gift parameters
+	// trajectory multiplier parameters
+	TrajectoryTable Himeko_GiftTrajectoryTable;
 	// buff parameters
 
 	// character charge stack

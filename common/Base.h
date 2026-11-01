@@ -52,10 +52,10 @@ public:
     bool isBuffActive() const;                                  //バフが有効か
     bool isDebuffActive() const;                                //デバフが有効か
     bool hasBuffStack(BuffId buffid) const;                     //バフのスタックがあるか
-    bool searchBuffToCharacter(BuffId buffid, const Character& character) const;  //キャラにバフがあるか
-    bool searchBuffToEnemy(BuffId buffid, const Enemy& enemy) const;              //敵にバフがあるか
-    BuffEntry* getBuff(BuffId buffid);                           //バフ取得
-    BuffEntry* searchBuff(BuffId buffid, Enemy* target);        //敵のバフ検索
+    bool hasBuffToCharacter(BuffId buffid, const Character& character) const;  //キャラにバフがあるか
+    bool hasBuffToEnemy(BuffId buffid, const Enemy& enemy) const;              //敵にバフがあるか
+    BuffEntry* getCharacterBuff(BuffId buffid);                           //バフ取得
+    BuffEntry* getEnemyBuff(BuffId buffid, Enemy* target);        //敵のバフ検索
     bool isFrozen() const;                                      //凍結状態か
     bool isImprisoned() const;                                  //監禁状態か
     //削除

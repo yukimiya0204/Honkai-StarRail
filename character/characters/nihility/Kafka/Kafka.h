@@ -93,10 +93,10 @@ public:
 private:
     KafkaTables mTable;
 
-    void applySkillDoTDebuff(Enemy& target, BattleContext& ctx, const std::string& type);
-    void applyUlt(Enemy& target, BattleContext& ctx);
+    float applySkillDoTDebuff(Enemy& target, BattleContext& ctx, const std::string& type);
+    float applyUlt(Enemy& target, BattleContext& ctx);
     void applyUltDoTDebuff(Enemy& target, BattleContext& ctx);
-    void applyUltDoT(Enemy& target, BattleContext& ctx);
+    float applyUltDoT(Enemy& target, BattleContext& ctx);
     void applyFollowUpDoTDebuff(Enemy& target, BattleContext& ctx);
 
     void applyAdditional1(BattleContext& ctx);

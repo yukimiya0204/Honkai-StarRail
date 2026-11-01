@@ -362,7 +362,7 @@ void Blade::applySkillDmgBoostBuff()
     buff.isChar = true;
     buff.isSkill = true;
     buff.isDoT = false;
-    buff.value = mTable.Blade_SkillTrajectoryTable.Get();
+    buff.value = mTable.getSkillTrajectoryMultiplier();
     buff.duration = mTable.getSkillDmgBoostBuffDuration();
     buff.durationType = DURATION_TYPE_TURN;
 

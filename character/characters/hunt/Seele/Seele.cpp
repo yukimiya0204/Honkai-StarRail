@@ -69,7 +69,7 @@ void Seele::applyGiftDmgUpBuff()
     buff.isChar   = true;
     buff.isSkill   = true;
     buff.isDoT = false;
-    buff.value    = mTable.Seele_GiftTrajectoryTable.Get();
+    buff.value    = mTable.getFollowUpTrajectoryMultiplier();
     buff.duration = -1;
     buff.stack    = 0;
     buff.durationType = DURATION_TYPE_TURN;
