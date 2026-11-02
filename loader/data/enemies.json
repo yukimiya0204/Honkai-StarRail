@@ -1,6 +1,6 @@
 {
     "AutomatonBeetle": {
-        "Hp"       : 10000,
+        "Hp"       : 1000,
         "level"    : 56,
         "Atk"      : 155,
         "Spd"      : 100,
@@ -110,7 +110,7 @@
         "weakElements" : ["ICE", "LIGHTNING", "QUANTUM"]
     },
         "SilvermaneSoldier" : {
-        "Hp"       : 11520,
+        "Hp"       : 1152,
         "level"    : 40,
         "Atk"      : 155,
         "Spd"      : 83,
