@@ -36,6 +36,7 @@ void BeforeTheTutorialMissionStarts::onEquip(BattleContext& ctx, CharacterID cha
 
     BuffEntry buffEp = buff;
     buffEp.buffId = BUFFID_BEFORE_THE_TUTORIAL_MISSION_STARTS_EP_UP_EXPLAIN;
+    buffEp.type = BUFF_DEBUFF_MAX;
     buffEp.value = mTable.getEpTables();
     character->addBuff(buffEp);
 }

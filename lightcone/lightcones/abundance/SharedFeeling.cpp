@@ -13,9 +13,6 @@ SharedFeeling::SharedFeeling(int rank)
 }
 
 
-
-
-
 void SharedFeeling::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);

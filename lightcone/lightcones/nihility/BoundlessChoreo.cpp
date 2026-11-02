@@ -14,10 +14,6 @@ BoundlessChoreo::BoundlessChoreo(int rank)
 }
 
 
-
-
-
-
 void BoundlessChoreo::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
@@ -37,6 +33,7 @@ void BoundlessChoreo::onEquip(BattleContext& ctx, CharacterID characterId)
 
     BuffEntry critDmgBuff = critRateBuff;
     critDmgBuff.buffId = BUFFID_BOUNDLESS_CHOREO_CRIT_DMG_UP_EXPLAIN;
+    critDmgBuff.type = BUFF_CRIT_DMG_UP;
     critDmgBuff.value = mTable.getCritDmgBoostTables();
     character->addBuff(critDmgBuff);
 }

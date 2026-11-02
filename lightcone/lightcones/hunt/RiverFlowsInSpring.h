@@ -11,6 +11,7 @@ public:
     void onMyTurnEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, CharacterID characterId) override;
 private:
     
-    RiverFlowsInSpringTables mTable;bool suspended = false;
-    void applyBuffs(BattleContext& ctx, bool isTurnEnd);
+    RiverFlowsInSpringTables mTable;
+    bool isBuffActive;
+    void applyBuffs(BattleContext& ctx);
 };

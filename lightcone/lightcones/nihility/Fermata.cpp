@@ -18,9 +18,6 @@ Fermata::Fermata(int rank)
 }
 
 
-
-
-
 void Fermata::onEquip(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
@@ -40,6 +37,7 @@ void Fermata::onEquip(BattleContext& ctx, CharacterID characterId)
 
     BuffEntry dmgBuff = breakEffectBuff;
     dmgBuff.buffId = BUFFID_FERMATA_DMG_UP_EXPLAIN;
+    dmgBuff.type = BUFF_DEBUFF_MAX;
     dmgBuff.value = mTable.getDmgBoostTables();
     character->addBuff(dmgBuff);
 }
