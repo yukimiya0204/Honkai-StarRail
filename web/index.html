@@ -287,6 +287,14 @@
             pointer-events: none;
             z-index: 0;
         }
+        #screen-battle .battle-unit-card.status-frozen.character-card::before,
+        #screen-battle .battle-unit-card.status-frozen.enemy-card::before {
+            filter: brightness(0.75) sepia(0.85) saturate(2) hue-rotate(145deg);
+        }
+        #screen-battle .battle-unit-card.status-imprisoned.character-card::before,
+        #screen-battle .battle-unit-card.status-imprisoned.enemy-card::before {
+            filter: brightness(0.75) sepia(1) saturate(2.2) hue-rotate(0deg);
+        }
         .card .card-content {
             position: relative;
             z-index: 1;
@@ -1992,6 +2000,11 @@ function applyBattleCardBackground(card, imagePath, type) {
     card.style.setProperty("--card-bg-opacity", 0.8); // 透明度を調整
 }
 
+function applyControlEffectFilter(card, unit) {
+    card.classList.toggle("status-frozen", unit.isFrozen === true);
+    card.classList.toggle("status-imprisoned", unit.isImprisoned === true);
+}
+
 // ===== HP/EP/SP表示更新 =====
 // target内のhp-bar/ep-barと#sp-displayを、渡された値で更新する共通関数
 // ===== HP/EP/SP/靭性/シールド表示更新 =====
@@ -2091,6 +2104,7 @@ function updateBattleUI(){
 
         const enemyBattleImage = ENEMY_IMAGES[e.name];
         applyBattleCardBackground(card, enemyBattleImage, "enemy");
+        applyControlEffectFilter(card, e);
         
         card.innerHTML = `
             <div class="card-content">
@@ -2136,6 +2150,7 @@ function updateBattleUI(){
 
         const charBattleImage = CHARACTER_IMAGES[c.name];
         applyBattleCardBackground(card, charBattleImage, "character");
+        applyControlEffectFilter(card, c);
 
         card.innerHTML = `
             <div class="card-content">

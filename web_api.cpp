@@ -305,6 +305,8 @@ const char* getBattleState(){
             << "\"additional_DMG_Taken\":" << (c->status.Additional_DMG_Taken * 100.0f)<< ","
             << "\"dmg_Migration\":" << (c->status.Dmg_Migration * 100.0f) << ","
             << "\"weaken\":" << (c->status.Weaken * 100.0f) << ","
+            << "\"isFrozen\":" << (c->isFrozen() ? "true" : "false") << ","
+            << "\"isImprisoned\":" << ((c->isImprisoned() || c->isBuffIdActive(DEBUFFID_IMPRISMONMENT) || c->isBuffIdActive(DEBUFFID_WELT_IMPRISONED)) ? "true" : "false") << ","
             << "\"buffs\": [";
             for (size_t i = 0; i < c->buffs.size(); ++i) {
                 ss << "\"" << commentedBuff(c->buffs[i], ctx) << "\"";
@@ -332,6 +334,8 @@ const char* getBattleState(){
             //靭性
             << "\"toughness\":"  << e->status.Toughness << ","
             << "\"maxToughness\":" << e->status.MaxToughness << ","
+            << "\"isFrozen\":" << (e->isFrozen() ? "true" : "false") << ","
+            << "\"isImprisoned\":" << ((e->isImprisoned() || e->isBuffIdActive(DEBUFFID_IMPRISMONMENT) || e->isBuffIdActive(DEBUFFID_WELT_IMPRISONED)) ? "true" : "false") << ","
             << "\"buffs\": [";
             for (size_t i = 0; i < e->buffs.size(); ++i) {
                 ss << "\"" << commentedBuff(e->buffs[i], ctx) << "\"";
