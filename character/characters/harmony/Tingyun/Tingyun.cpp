@@ -551,6 +551,30 @@ void Tingyun::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
 {
 }
 
+void Tingyun::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
+{
+    //遺物の処理
+    //光円錐の処理
+    //キャラの処理
+    if(dmg < 0) dmg = 0;
+
+    status.CurrentHp -= dmg;
+    applyBuffsByDamageTaken(*this, ctx);
+    Status_ClampHp(&status);
+    if(!isAlive())
+    {   
+        onDead(ctx);
+        applyBuffsByDeath(*this, ctx);
+    }
+
+    printf("[%s] %dダメージ -> %d/%d\n",
+    status.name.c_str(), dmg, 
+    status.CurrentHp, status.MaxHp);
+    //キャラの処理
+    //光円錐の処理
+    //遺物の処理
+}
+
 float Tingyun::onSkillAdditional(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
 {
     float dmg_total = 0.0f;
@@ -590,6 +614,7 @@ float Tingyun::onSkillAdditional(std::vector<Enemy*>& targets, Character& source
     }
     return dmg_total;
 }
+
 
 
 

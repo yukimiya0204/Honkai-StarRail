@@ -523,3 +523,7 @@ void Gepard::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
 void Gepard::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
 {
 }
+
+void Gepard::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
+{
+}

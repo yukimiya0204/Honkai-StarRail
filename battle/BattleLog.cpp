@@ -11,6 +11,7 @@ void BattleLog::clear(){
     events.clear();
 }
 
+// 数値イベント（ダメージ、回復など）を追加する
 void BattleLog::addDamage(void* attacker, void* target, bool isCrit, int value, const std::string& vector, const std::string& type){
     BattleLog b;
     printf("Adding damage: attacker=%p, target=%p, value=%d, isCrit=%d, vector=%s, type=%s\n", attacker, target, value, isCrit, vector.c_str(), type.c_str());
@@ -211,7 +212,7 @@ void BattleLog::addFinalDamage(
     }
 
 
-
+// eventsの内容を文字列形式に変換する
 std::string BattleLog::toJson(){
     std::ostringstream ss;
     

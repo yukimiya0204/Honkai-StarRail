@@ -12,11 +12,11 @@ public:
     void ProcessCharacter(Character* c, int input, int selectEnemy, BattleContext& ctx);
 
     //SP管理
-    bool canUseSkill();
-    void gainSP();
-    void consumeSP();
+    bool canUseSkill();     // SPが１以上かどうかを確認
+    void gainSP();          // SPを与える
+    void consumeSP();       // SPを消費する
     
-    void removeDeadEnemy(BattleContext& ctx);
+    void removeDeadEnemy(BattleContext& ctx); //敵の削除
     int SkillPoints;
         
     

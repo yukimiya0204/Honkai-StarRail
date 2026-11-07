@@ -91,6 +91,7 @@ public:
     void useSkillByAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)         ;
     void useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)                    ;
     void useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)                     ;
+    void takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element) override;
 private:
     //ゼーレ固有のステート
     SeeleTables mTable;

@@ -476,7 +476,7 @@ void Character::equiplightcone(Lightcone* lc, BattleContext& ctx){
     lightcone = lc;
 
     // 基礎ステータスは常に加算
-    status = Status_add(status, lc->baseStatus);
+    status = status + lc->baseStatus;
     printf("[%s] 光円錐 %s を装備しました\n",
         status.name.c_str(), lc->name.c_str());
         
