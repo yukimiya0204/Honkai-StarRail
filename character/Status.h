@@ -176,8 +176,7 @@ Status Status_init();
 // 全部0で初期化（加算用）
 Status Status_zero(void);   
 
-//加算
-Status Status_add(Status a, Status b);
+Status operator+(const Status& left, const Status& right);
 //クランプ
 void Status_ClampHp(Status *s);
 void Status_ClampEP(Status *s);

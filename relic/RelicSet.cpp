@@ -49,17 +49,11 @@ void RelicSet::applySetEffects(Character* character){
         int count = countSetPieces(setId);
 
         if(count >= def.effect1.requireCount){
-            character->status = Status_add(
-                character->status,
-                def.effect1.bonusStatus
-            );
+            character->status = character->status + def.effect1.bonusStatus;
         }
 
         if(count >= def.effect2.requireCount){
-            character->status = Status_add(
-                character->status,
-                def.effect2.bonusStatus
-            );
+            character->status = character->status + def.effect2.bonusStatus;
         }
     }
 }
@@ -70,6 +64,7 @@ void RelicSet::applySetEffects(Character* character){
 void RelicSet::apply(Character* character){
       //printf("＊＊＊＊＊[デバック] MaxEP = %.1f\n", character->status.MaxEP);
     Status total = Status_zero();
+    total.name = character->status.name;
       //printf("＊＊＊＊＊[デバック] MaxEP = %.1f\n", character->status.MaxEP);
     for(int i = 0;i < RELIC_SLOT_MAX; i++){
         if(!equipped[i]) continue;
@@ -79,13 +74,13 @@ void RelicSet::apply(Character* character){
             &character->status
         );
 
-        total = Status_add(relicStatus, total);
+        total = total + relicStatus;
         printf("[apply]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", total.AddedHpNotGame, total.AddedAtkNotGame, total.AddedDefNotGame, total.AddedSpdNotGame);
     }
     printf("[total]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", total.AddedHpNotGame, total.AddedAtkNotGame, total.AddedDefNotGame, total.AddedSpdNotGame);
     printf("[character]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", character->status.AddedHpNotGame, character->status.AddedAtkNotGame, character->status.AddedDefNotGame, character->status.AddedSpdNotGame);
     //printf("＊＊＊＊＊[デバック] MaxEP = %.1f\n", character->status.MaxEP);
-    character->status = Status_add(character->status, total);
+    character->status = character->status + total;
     printf("[atkValue]%d\n", character->status.AtkValue);
     printf("[character]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", character->status.AddedHpNotGame, character->status.AddedAtkNotGame, character->status.AddedDefNotGame, character->status.AddedSpdNotGame);
     //printf("＊＊＊＊＊[デバック] MaxEP = %.1f\n", character->status.MaxEP);

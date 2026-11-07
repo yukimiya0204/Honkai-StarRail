@@ -38,8 +38,12 @@ public:
 
     static void clear();
 
+    // 数値イベント（ダメージ、回復など）を追加する
     static void addDamage(void* attacker, void* target, bool isCrit, int value, const std::string& vector, const std::string& type);
-
+    //----------------------------------------
+    // CはCharacterを指し、EはEnemyを指す
+    // vectorは攻撃の方向を示す（CtoC, CtoE, EtoC, EtoE）
+    //----------------------------------------
     void addDamageCtoC(
         Character* attacker,
         Character* target,
@@ -75,6 +79,9 @@ public:
         const std::string& type
     );
 
+    //----------------------------------------
+    // 最終的なダメージイベントを追加する
+    //----------------------------------------
     void addFinalDamage(
         int attackerMaxHp,
         int attackerCurrentHp,

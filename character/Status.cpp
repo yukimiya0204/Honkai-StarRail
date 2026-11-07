@@ -155,6 +155,7 @@ Status Status_init(){
 
     //アグロ値（ヘイト値）
     s.BaseAggro = 0.0f;
+    s.AggroModifier = 0.0f;
 
     return s;
 }
@@ -172,27 +173,14 @@ Status Status_zero(void){
 }
 
 
-//レベルの加算は行わない。キャラのステータスは必ず左に置く。
-Status Status_add(Status a, Status b){
-    Status result;
-    result.AdditionalAbility1_isOn = a.AdditionalAbility1_isOn;
-    result.AdditionalAbility2_isOn = a.AdditionalAbility2_isOn;
-    result.AdditionalAbility3_isOn = a.AdditionalAbility3_isOn;
+Status operator+(const Status& a, const Status& b){
+    Status result = a;
 
     result.MaxHp = a.MaxHp + b.MaxHp;
     result.CurrentHp = a.CurrentHp + b.CurrentHp;
     result.Atk = a.Atk + b.Atk;
     result.Def = a.Def + b.Def;
     result.Spd = a.Spd + b.Spd;
-
-    result.Level = a.Level;
-    result.BasicTrajectory = a.BasicTrajectory;
-    result.SkillTrajectory = a.SkillTrajectory;
-    result.UltTrajectory = a.UltTrajectory;
-    result.GiftTrajectory = a.GiftTrajectory;
-    result.SkillTrajectory_Main = a.SkillTrajectory_Main;
-    result.SkillTrajectory_Sub = a.SkillTrajectory_Sub;
-
     result.CritDmg = a.CritDmg + b.CritDmg;
     result.CritRate = a.CritRate + b.CritRate;
 

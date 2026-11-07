@@ -827,6 +827,10 @@ void SilverWolf::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
 
 void SilverWolf::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
 {
+}
+
+void SilverWolf::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
+{
     if(isElementDebuffApplied(target))
     {
         removeAppliedElementDebuff(target, AppliedElement);

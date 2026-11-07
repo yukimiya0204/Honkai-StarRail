@@ -22,7 +22,10 @@ void BattleSimulator::consumeSP(){
     if(SkillPoints >= 1) SkillPoints--;
 };
 
-//通常の場合　通常攻撃　と　戦闘スキル
+//----------------------------------------
+//キャラクターごとの通常攻撃と戦闘スキルの処理
+//----------------------------------------
+
 void BattleSimulator::ProcessCharacter(Character* c, int input, int selectEnemy, 
     BattleContext& ctx){
 
@@ -80,6 +83,7 @@ void BattleSimulator::ProcessCharacter(Character* c, int input, int selectEnemy,
     c->tickBuffsOwnTurn();
 }
 
+//敵が倒されたかどうかを確認し、倒されていれば削除する
 void BattleSimulator::removeDeadEnemy(BattleContext& ctx){
     std::vector<Enemy*>& enemies = ctx.getEnemies();
     ActionPoints& ap = ctx.getActionPoints();
