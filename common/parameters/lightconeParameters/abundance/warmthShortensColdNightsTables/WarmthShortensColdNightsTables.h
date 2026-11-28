@@ -9,10 +9,10 @@ public:
     ~WarmthShortensColdNightsTables();
 
     void Inititalize(int* level) override;
-    float getHpRateTables() const { return WarmthShortensColdNights_HpRateTable.Get(); }
-    float getHealRateTables() const { return WarmthShortensColdNights_HealRateTable.Get(); }
+    float getHpRateTables() const { return warmthShortensColdNights_HpRateTable.Get(); }
+    float getHealRateTables() const { return warmthShortensColdNights_HealRateTable.Get(); }
 
 private:
-    LightconeTable WarmthShortensColdNights_HpRateTable;
-    LightconeTable WarmthShortensColdNights_HealRateTable;
+    LightconeTable warmthShortensColdNights_HpRateTable;
+    LightconeTable warmthShortensColdNights_HealRateTable;
 };

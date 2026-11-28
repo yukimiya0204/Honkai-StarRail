@@ -12,6 +12,9 @@ class Character;
 class Enemy;
 class BattleContext;
 
+// @class LightCone : 光円錐の必要最低限処理
+
+
 class Lightcone{
 public:
     Lightcone();

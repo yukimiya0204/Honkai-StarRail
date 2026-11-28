@@ -72,7 +72,7 @@ float Kafka::applySkillDoTDebuff(Enemy& target, BattleContext& ctx, const std::s
 float Kafka::applyUlt(Enemy& target, BattleContext& ctx)
 {
     float roll = mDamageCalc.DebuffHitRate_calc(mTable.getUltBaseRate(), status.EffectHit, 
-        target.status.EffectRes, target.status.Shock_RES);
+        target.status.effectRes, target.status.shock_RES);
     if(RandomGen::getRandomFloat() < roll)
     {
         applyUltDoTDebuff(target, ctx);
@@ -285,14 +285,14 @@ void Kafka::useSkill(Enemy& target, BattleContext& ctx, int select)
     printf("[%s] 戦闘スキル\n", status.name.c_str());
     std::vector<Character*>& party = ctx.getParty();
     std::vector<Enemy*>& enemies = ctx.getEnemies();
-    std::vector<Enemy*> AdjacentTargets = ctx.getAdjacentTargets(&target, std::find(enemies.begin(), enemies.end(), &target) - enemies.begin());
+    std::vector<Enemy*> adjacentTargets = ctx.getAdjacentTargets(&target, std::find(enemies.begin(), enemies.end(), &target) - enemies.begin());
     float dmg_total = 0.0f;
     float dmg_personal = 0.0f;  
     float dmg = 0.0f;
     bool isCrit = false;
     isCritOnAttack = false;
 
-    targetEnemies.insert(targetEnemies.end(), AdjacentTargets.begin(), AdjacentTargets.end());
+    targetEnemies.insert(targetEnemies.end(), adjacentTargets.begin(), adjacentTargets.end());
     targetEnemies.push_back(&target);
     
 
@@ -333,7 +333,7 @@ void Kafka::useSkill(Enemy& target, BattleContext& ctx, int select)
     lightcone->onLastInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
 
-    for(Enemy* t : AdjacentTargets)
+    for(Enemy* t : adjacentTargets)
     {
         lightcone->onFirstInspectEnemylightcone(ctx, t, id);
         dmg_personal = 0.0f;

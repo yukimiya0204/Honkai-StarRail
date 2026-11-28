@@ -9,8 +9,8 @@ public:
     ~CollapsingSkyTables();
 
     void Inititalize(int* level) override;
-    float getDmgBoostTables() const { return CollapsingSky_DmgBoostTable.Get(); }
+    float getDmgBoostTables() const { return collapsingSky_DmgBoostTable.Get(); }
 
 private:
-    LightconeTable CollapsingSky_DmgBoostTable;
+    LightconeTable collapsingSky_DmgBoostTable;
 };

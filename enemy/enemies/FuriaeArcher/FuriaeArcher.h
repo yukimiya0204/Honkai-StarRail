@@ -13,7 +13,7 @@ public:
     void act(BattleContext& ctx) override;
     int skillHit;
     bool isArmer;
-    int ArmerStack; 
+    int armerStack; 
 private:
     FuriaeArcherTables mTable;
 };

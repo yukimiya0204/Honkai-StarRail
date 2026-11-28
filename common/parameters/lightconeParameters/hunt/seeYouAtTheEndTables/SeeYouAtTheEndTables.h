@@ -9,10 +9,10 @@ public:
     ~SeeYouAtTheEndTables();
 
     void Inititalize(int* level) override;
-    float getCritDmgBoostTables() const { return SeeYouAtTheEnd_CritDmgBoostTable.Get(); }
-    float getDmgBoostTables() const { return SeeYouAtTheEnd_DmgBoostTable.Get(); }
+    float getCritDmgBoostTables() const { return seeYouAtTheEnd_CritDmgBoostTable.Get(); }
+    float getDmgBoostTables() const { return seeYouAtTheEnd_DmgBoostTable.Get(); }
 
 private:
-    LightconeTable SeeYouAtTheEnd_CritDmgBoostTable;
-    LightconeTable SeeYouAtTheEnd_DmgBoostTable;
+    LightconeTable seeYouAtTheEnd_CritDmgBoostTable;
+    LightconeTable seeYouAtTheEnd_DmgBoostTable;
 };

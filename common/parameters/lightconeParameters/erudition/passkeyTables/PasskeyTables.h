@@ -9,8 +9,8 @@ public:
     ~PasskeyTables();
 
     void Inititalize(int* level) override;
-    float getEPTables() const { return Passkey_EPTable.Get(); }
+    float getEPTables() const { return passkey_EPTable.Get(); }
 
 private:
-    LightconeTable Passkey_EPTable;
+    LightconeTable passkey_EPTable;
 };

@@ -9,8 +9,8 @@ public:
     ~AmberTables();
 
     void Inititalize(int* level) override;
-    float getDefBoostTables() const { return Amber_DefBoostTable.Get(); }
+    float getDefBoostTables() const { return amber_DefBoostTable.Get(); }
 
 private:
-    LightconeTable Amber_DefBoostTable;
+    LightconeTable amber_DefBoostTable;
 };

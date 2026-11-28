@@ -9,6 +9,8 @@
 #include "..\..\character\Character.h"
 #include "..\..\enemy\Enemy.h"
 
+// @class : Calc : 計算式を管理
+// @func : 
 
 class Calc{
 public:
@@ -48,10 +50,13 @@ public:
     float Heal_calc(const float baseHeal, const float healingBoost, const float additive);
     float HealMultiplier_calc(const float outGoingHealingBoost, const float inComingHealingBoost, const float inComingHealingReduction);
 
+    //EP計算
+    float EP_calc(const float baseEP, const float regene);
+
     //靭性値減少量計算
     float CalcToughnessBreak(const float baseToughness, 
         const float additiveToughness, const float toughnessReductionIncrease,
-        const float weaknessBreakEfficiency, const float ToughnessVulnerability, const float AbilityMultiplier);
+        const float weaknessBreakEfficiency, const float toughnessVulnerability, const float abilityMultiplier);
 
     //アグロ値の計算
     float AggroCalc(const float baseAggro, const float aggroModifier);
@@ -72,25 +77,25 @@ public:
 protected:
     //防御補正を計算                                                         
     float DamageCalc_defMultiplier(const int target_lv,
-    const int attacker_lv, const float Real_Def, const float def_Debuff, const float def_Ignore);
+    const int attacker_lv, const float real_Def, const float def_Debuff, const float def_Ignore);
     //会心ダメージを計算                                                       
     float DamageCalc_critMultiplier(bool isCrit, float critDmg);
     //ダメージ基礎値                                                         
     float BaseDmg_calc(const int referStatus,
-        const float trajectoryMagnification, const float AddedDamage);
+        const float trajectoryMagnification, const float addedDamage);
 
     //ダメージ基礎値のダメージ加算
     float BaseDmg_Additive_calc(Character* character, BattleContext& ctx, Enemy* enemy, std::string type);
     
     //弱体化
-    float WeakMultiplier(const float Weaken);                                
+    float WeakMultiplier(const float weaken);                                
     //与ダメージ係数                                                            
-    float DamageCoefficient_calc(const float Element_Percent,
-        const float Attack_Added_Percent);
+    float DamageCoefficient_calc(const float element_Percent,
+        const float attack_Added_Percent);
     //属性耐性係数                                                              
     float AttributeRes_calc(const float trajectoryRes, const float resPenetration);
     //被ダメージ係数                                                            
-    float DMGTaken_calc( const float Element_DMGTaken, const float bonus_DMGTaken);
+    float DMGTaken_calc( const float element_DMGTaken, const float bonus_DMGTaken);
     //DMG緩和倍率                                                              
     float DMG_Mitigation_Multiplier(const std::vector<BuffEntry>& buffs);
 
@@ -100,13 +105,13 @@ protected:
     //ダメージ計算(ダメージと付加ダメージ)                                                       
     float Damage_calc( const float baseDmg, const float critMulti,
         const float dmgCoefficient, const float defMulti,
-        const float WeakenMulti, const float AttributeRes, 
+        const float weakenMulti, const float attributeRes, 
         const float DMGTaken, const float DMGMigrationMulti, const float breakMulti,
         const Status* target);
     //弱点撃破による持続ダメージ
     float Sustain_calc(const float baseDmg, 
         const float additive, const float defMulti,
-        const float AttributeRes, const float DMGTaken, const float breakMulti);
+        const float attributeRes, const float DMGTaken, const float breakMulti);
     
     //靭性係数
     float ToughnessMultiplier_calc(const float maxToughness);

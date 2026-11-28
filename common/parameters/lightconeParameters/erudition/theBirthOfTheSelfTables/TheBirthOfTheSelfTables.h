@@ -9,8 +9,8 @@ public:
     ~TheBirthOfTheSelfTables();
 
     void Inititalize(int* level) override;
-    float getFollowDmgBoostTables() const { return TheBirthOfTheSelf_FollowDmgBoostTable.Get(); }
+    float getFollowDmgBoostTables() const { return theBirthOfTheSelf_FollowDmgBoostTable.Get(); }
 
 private:
-    LightconeTable TheBirthOfTheSelf_FollowDmgBoostTable;
+    LightconeTable theBirthOfTheSelf_FollowDmgBoostTable;
 };

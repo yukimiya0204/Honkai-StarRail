@@ -9,10 +9,10 @@ public:
     ~AfterTheCharmonyFallTables();
 
     void Inititalize(int* level) override;
-    float getBreakEffectTables() const { return AfterTheCharmonyFall_BreakEffectTable.Get(); }
-    float getSpdBoostTables() const { return AfterTheCharmonyFall_SpdBoostTable.Get(); }
+    float getBreakEffectTables() const { return afterTheCharmonyFall_BreakEffectTable.Get(); }
+    float getSpdBoostTables() const { return afterTheCharmonyFall_SpdBoostTable.Get(); }
 
 private:
-    LightconeTable AfterTheCharmonyFall_BreakEffectTable;
-    LightconeTable AfterTheCharmonyFall_SpdBoostTable;
+    LightconeTable afterTheCharmonyFall_BreakEffectTable;
+    LightconeTable afterTheCharmonyFall_SpdBoostTable;
 };

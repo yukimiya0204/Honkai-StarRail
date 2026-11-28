@@ -9,10 +9,10 @@ public:
     ~MemoriesOfThePastTables();
 
     void Inititalize(int* level) override;
-    float getBreakEffectTables() const { return MemoriesOfThePast_BreakEffectTable.Get(); }
-    float getEPTables() const { return MemoriesOfThePast_EPTable.Get(); }
+    float getBreakEffectTables() const { return memoriesOfThePast_BreakEffectTable.Get(); }
+    float getEPTables() const { return memoriesOfThePast_EPTable.Get(); }
 
 private:
-    LightconeTable MemoriesOfThePast_BreakEffectTable;
-    LightconeTable MemoriesOfThePast_EPTable;
+    LightconeTable memoriesOfThePast_BreakEffectTable;
+    LightconeTable memoriesOfThePast_EPTable;
 };

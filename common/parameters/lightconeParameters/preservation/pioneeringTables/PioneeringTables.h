@@ -9,8 +9,8 @@ public:
     ~PioneeringTables();
 
     void Inititalize(int* level) override;
-    float getHpHealRateTables() const { return Pioneering_HpHealRateTable.Get(); }
+    float getHpHealRateTables() const { return pioneering_HpHealRateTable.Get(); }
 
 private:
-    LightconeTable Pioneering_HpHealRateTable;
+    LightconeTable pioneering_HpHealRateTable;
 };

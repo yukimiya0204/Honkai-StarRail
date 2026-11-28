@@ -9,14 +9,14 @@ public:
     ~TheSeriousnessOfBreakfastTables();
 
     void Inititalize(int* level) override;
-    float getDmgBoostTables() const { return TheSeriousnessOfBreakfast_DmgBoostTable.Get(); }
-    float getAtkBoostTables() const { return TheSeriousnessOfBreakfast_AtkBoostTable.Get(); }
+    float getDmgBoostTables() const { return theSeriousnessOfBreakfast_DmgBoostTable.Get(); }
+    float getAtkBoostTables() const { return theSeriousnessOfBreakfast_AtkBoostTable.Get(); }
     int getStackCountValue() const { return stackCount; }
 
     int& getStackCount() { return stackCount; }
 
 private:
-    LightconeTable TheSeriousnessOfBreakfast_DmgBoostTable;
-    LightconeTable TheSeriousnessOfBreakfast_AtkBoostTable;
+    LightconeTable theSeriousnessOfBreakfast_DmgBoostTable;
+    LightconeTable theSeriousnessOfBreakfast_AtkBoostTable;
     int stackCount = 0;
 };

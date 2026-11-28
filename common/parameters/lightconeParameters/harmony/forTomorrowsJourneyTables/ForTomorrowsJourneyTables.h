@@ -9,10 +9,10 @@ public:
     ~ForTomorrowsJourneyTables();
 
     void Inititalize(int* level) override;
-    float getAtkBoostTables() const { return ForTomorrowsJourney_AtkBoostTable.Get(); }
-    float getDmgBoostTables() const { return ForTomorrowsJourney_DmgBoostTable.Get(); }
+    float getAtkBoostTables() const { return forTomorrowsJourney_AtkBoostTable.Get(); }
+    float getDmgBoostTables() const { return forTomorrowsJourney_DmgBoostTable.Get(); }
 
 private:
-    LightconeTable ForTomorrowsJourney_AtkBoostTable;
-    LightconeTable ForTomorrowsJourney_DmgBoostTable;
+    LightconeTable forTomorrowsJourney_AtkBoostTable;
+    LightconeTable forTomorrowsJourney_DmgBoostTable;
 };

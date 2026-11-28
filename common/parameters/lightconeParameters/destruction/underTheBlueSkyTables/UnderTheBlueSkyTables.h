@@ -9,10 +9,10 @@ public:
     ~UnderTheBlueSkyTables();
 
     void Inititalize(int* level) override;
-    float getAtkBoostTables() const { return UnderTheBlueSky_AtkBoostTable.Get(); }
-    float getCritRateBoostTables() const { return UnderTheBlueSky_CritRateBoostTable.Get(); }
+    float getAtkBoostTables() const { return underTheBlueSky_AtkBoostTable.Get(); }
+    float getCritRateBoostTables() const { return underTheBlueSky_CritRateBoostTable.Get(); }
 
 private:
-    LightconeTable UnderTheBlueSky_AtkBoostTable;
-    LightconeTable UnderTheBlueSky_CritRateBoostTable;
+    LightconeTable underTheBlueSky_AtkBoostTable;
+    LightconeTable underTheBlueSky_CritRateBoostTable;
 };

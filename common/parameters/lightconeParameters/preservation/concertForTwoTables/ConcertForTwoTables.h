@@ -9,13 +9,13 @@ public:
     ~ConcertForTwoTables();
 
     void Inititalize(int* level) override;
-    float getDefBoostTables() const { return ConcertForTwo_DefBoostTable.Get(); }
-    float getDmgBoostTables() const { return ConcertForTwo_DmgBoostTable.Get(); }
+    float getDefBoostTables() const { return concertForTwo_DefBoostTable.Get(); }
+    float getDmgBoostTables() const { return concertForTwo_DmgBoostTable.Get(); }
     int getCountValue() const { return count; }
     int& getCount() { return count; }
 
 private:
-    LightconeTable ConcertForTwo_DefBoostTable;
-    LightconeTable ConcertForTwo_DmgBoostTable;
+    LightconeTable concertForTwo_DefBoostTable;
+    LightconeTable concertForTwo_DmgBoostTable;
     int count = 0;
 };

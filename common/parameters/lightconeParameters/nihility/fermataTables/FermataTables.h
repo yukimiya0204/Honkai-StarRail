@@ -9,10 +9,10 @@ public:
     ~FermataTables();
 
     void Inititalize(int* level) override;
-    float getBreakEffectBoostTables() const { return Fermata_BreakEffectBoostTable.Get(); }
-    float getDmgBoostTables() const { return Fermata_DmgBoostTable.Get(); }
+    float getBreakEffectBoostTables() const { return fermata_BreakEffectBoostTable.Get(); }
+    float getDmgBoostTables() const { return fermata_DmgBoostTable.Get(); }
 
 private:
-    LightconeTable Fermata_BreakEffectBoostTable;
-    LightconeTable Fermata_DmgBoostTable;
+    LightconeTable fermata_BreakEffectBoostTable;
+    LightconeTable fermata_DmgBoostTable;
 };

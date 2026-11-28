@@ -9,9 +9,9 @@ public:
     ~DestinysThreadsForewovenTables();
 
     void Inititalize(int* level) override;
-    float getEffectResTables() const { return DestinysThreadsForewoven_EffectResTable.Get(); }
-    float getDmgBoostTables() const { return DestinysThreadsForewoven_DmgBoostTable.Get(); }
-    float getMaxDmgBoostTables() const { return DestinysThreadsForewoven_MaxDmgBoostTable.Get(); }
+    float getEffectResTables() const { return destinysThreadsForewoven_EffectResTable.Get(); }
+    float getDmgBoostTables() const { return destinysThreadsForewoven_DmgBoostTable.Get(); }
+    float getMaxDmgBoostTables() const { return destinysThreadsForewoven_MaxDmgBoostTable.Get(); }
     int getThresholdValue() const { return threshold; }
     int getMaxStackValue() const { return maxStack; }
 
@@ -19,9 +19,9 @@ public:
     int& getMaxStack() { return maxStack; }
 
 private:
-    LightconeTable DestinysThreadsForewoven_EffectResTable;
-    LightconeTable DestinysThreadsForewoven_DmgBoostTable;
-    LightconeTable DestinysThreadsForewoven_MaxDmgBoostTable;
+    LightconeTable destinysThreadsForewoven_EffectResTable;
+    LightconeTable destinysThreadsForewoven_DmgBoostTable;
+    LightconeTable destinysThreadsForewoven_MaxDmgBoostTable;
     int threshold = 100;
     int maxStack = 0;
 };

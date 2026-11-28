@@ -9,10 +9,10 @@ public:
     ~ThisIsMeTables();
 
     void Inititalize(int* level) override;
-    float getDefBoostTables() const { return ThisIsMe_DefBoostTable.Get(); }
-    float getMagnificationTables() const { return ThisIsMe_MagnificationTable.Get(); }
+    float getDefBoostTables() const { return thisIsMe_DefBoostTable.Get(); }
+    float getMagnificationTables() const { return thisIsMe_MagnificationTable.Get(); }
 
 private:
-    LightconeTable ThisIsMe_DefBoostTable;
-    LightconeTable ThisIsMe_MagnificationTable;
+    LightconeTable thisIsMe_DefBoostTable;
+    LightconeTable thisIsMe_MagnificationTable;
 };

@@ -37,9 +37,9 @@ float Calc::HealMultiplier_calc(const float outGoingHealingBoost, const float in
 //-----------------------
 float Calc::CalcToughnessBreak(const float baseToughness, 
          const float additiveToughness, const float toughnessReductionIncrease,
-         const float weaknessBreakEfficiency, const float ToughnessVulnerability, const float AbilityMultiplier){
-    printf("[靭性削減] (%.3f + %.3f) * (1 + %.3f) * (1 + %.3f + %.3f) * %.3f\n", baseToughness, additiveToughness, toughnessReductionIncrease, weaknessBreakEfficiency, ToughnessVulnerability, AbilityMultiplier);
-    float finalToughness = (baseToughness + additiveToughness) * (1 + toughnessReductionIncrease) * (1 + weaknessBreakEfficiency + ToughnessVulnerability) * AbilityMultiplier;
+         const float weaknessBreakEfficiency, const float toughnessVulnerability, const float abilityMultiplier){
+    printf("[靭性削減] (%.3f + %.3f) * (1 + %.3f) * (1 + %.3f + %.3f) * %.3f\n", baseToughness, additiveToughness, toughnessReductionIncrease, weaknessBreakEfficiency, toughnessVulnerability, abilityMultiplier);
+    float finalToughness = (baseToughness + additiveToughness) * (1 + toughnessReductionIncrease) * (1 + weaknessBreakEfficiency + toughnessVulnerability) * abilityMultiplier;
     printf("[finalToughness]%f\n", finalToughness);
     return finalToughness;
 }
@@ -111,12 +111,12 @@ float Calc::ShieldValue_calc(const float baseShield, const float shieldBonus,
 //防御補正を計算
 //-----------------
 float Calc::DamageCalc_defMultiplier(const int target_lv,
-    const int attacker_lv, const float Real_Def, const float def_Debuff, const float def_Ignore){
+    const int attacker_lv, const float real_Def, const float def_Debuff, const float def_Ignore){
     
     int enemydef = (DEF_REDUCTION_BASE + 10.0f * target_lv) * (1.0f - def_Debuff - def_Ignore);
     float defRate = (float)enemydef / ((float)enemydef + DEF_REDUCTION_BASE + 10 * attacker_lv);
    
-    float Def = 1 - (Real_Def/ (Real_Def + 200 + 10 * attacker_lv));
+    float Def = 1 - (real_Def/ (real_Def + 200 + 10 * attacker_lv));
 
     printf("[Def] : %f\n", Def);
     return Def;
@@ -138,9 +138,9 @@ float Calc::DamageCalc_critMultiplier(bool isCrit, float critDmg){
 //----------------
 //ダメージ基礎値
 //----------------
-float Calc::BaseDmg_calc(const int referStatus, const float trajectoryMagnification, const float AddedDamage){
-    printf("[basedmg]%d * %f + %f\n", referStatus, trajectoryMagnification, AddedDamage);
-    float BaseDmg = referStatus * trajectoryMagnification + AddedDamage;
+float Calc::BaseDmg_calc(const int referStatus, const float trajectoryMagnification, const float addedDamage){
+    printf("[basedmg]%d * %f + %f\n", referStatus, trajectoryMagnification, addedDamage);
+    float BaseDmg = referStatus * trajectoryMagnification + addedDamage;
     return BaseDmg;
 }
 
@@ -177,32 +177,32 @@ float Calc::BaseDmg_Additive_calc(Character* character, BattleContext& ctx, Enem
 }
 
 //弱体化
-float Calc::WeakMultiplier(const float Weaken){
-    return 1.0f - Weaken;
+float Calc::WeakMultiplier(const float weaken){
+    return 1.0f - weaken;
 }
 
 
 //--------------------
 //与ダメージ係数
 //--------------------
-float Calc::DamageCoefficient_calc(const float Element_Percent,
-         const float Attack_Added_Percent)
+float Calc::DamageCoefficient_calc(const float element_Percent,
+         const float attack_Added_Percent)
 {
-    return 1.0f + Element_Percent + Attack_Added_Percent;    
+    return 1.0f + element_Percent + attack_Added_Percent;    
 }
 
 //--------------
 //属性耐性係数
 //-------------------
-float Calc::AttributeRes_calc(const float Res_Target, const float Res_Pen_Attacker){
-    printf("[属性耐性係数]%f, %f\n", Res_Target, Res_Pen_Attacker);
-    return 1.0f - (Res_Target - Res_Pen_Attacker);
+float Calc::AttributeRes_calc(const float res_Target, const float res_Pen_Attacker){
+    printf("[属性耐性係数]%f, %f\n", res_Target, res_Pen_Attacker);
+    return 1.0f - (res_Target - res_Pen_Attacker);
 }
 //------------------------
 //被ダメージ係数
 //-------------------------
-float Calc::DMGTaken_calc(const float Element_DMGTaken, const float bonus_DMGTaken){
-    return 1.0f + Element_DMGTaken + bonus_DMGTaken;
+float Calc::DMGTaken_calc(const float element_DMGTaken, const float bonus_DMGTaken){
+    return 1.0f + element_DMGTaken + bonus_DMGTaken;
 }
 //----------------------
 //DMG緩和倍率
@@ -233,14 +233,14 @@ float Calc::BreakMulti_calc(const float toughness){
 //ダメージ計算
 //-------------------------
 float Calc::Damage_calc(const float baseDmg, const float critMulti,
-    const float dmgCoefficient, const float WeakenMulti,const float defMulti,
-    const float AttributeRes, const float DMGTaken,
+    const float dmgCoefficient, const float weakenMulti,const float defMulti,
+    const float attributeRes, const float DMGTaken,
     const float DMGMigrationMulti, const float breakMulti, const Status* target){
 
     //最終ダメージ
-    printf("%.3f * %.3f * %.3f * %.3f * %.3f * %.3f * %.3f * %.3f * %.3f\n",baseDmg , critMulti, dmgCoefficient, WeakenMulti, defMulti, AttributeRes, DMGTaken, DMGMigrationMulti, breakMulti);
+    printf("%.3f * %.3f * %.3f * %.3f * %.3f * %.3f * %.3f * %.3f * %.3f\n",baseDmg , critMulti, dmgCoefficient, weakenMulti, defMulti, attributeRes, DMGTaken, DMGMigrationMulti, breakMulti);
     float finalDmg = (
-        baseDmg * critMulti * dmgCoefficient * WeakenMulti * defMulti * AttributeRes * DMGTaken * DMGMigrationMulti * breakMulti);
+        baseDmg * critMulti * dmgCoefficient * weakenMulti * defMulti * attributeRes * DMGTaken * DMGMigrationMulti * breakMulti);
     printf("[finalDmg]%f\n", finalDmg);
 
     return finalDmg;
@@ -251,12 +251,12 @@ float Calc::Damage_calc(const float baseDmg, const float critMulti,
 //-------------------------
 float Calc::Sustain_calc(const float baseDmg, 
          const float dmgCoefficient, const float defMulti,
-         const float AttributeRes, const float DMGTaken, const float breakMulti)
+         const float attributeRes, const float DMGTaken, const float breakMulti)
 {
             //最終ダメージ
     
-    printf("%.3f * %.3f * %.3f * %.3f * %.3f * %.3f\n",baseDmg , dmgCoefficient, defMulti, AttributeRes, DMGTaken, breakMulti);
-    float finalDmg = baseDmg * dmgCoefficient * defMulti * AttributeRes * DMGTaken * breakMulti;
+    printf("%.3f * %.3f * %.3f * %.3f * %.3f * %.3f\n",baseDmg , dmgCoefficient, defMulti, attributeRes, DMGTaken, breakMulti);
+    float finalDmg = baseDmg * dmgCoefficient * defMulti * attributeRes * DMGTaken * breakMulti;
     printf("[finalDmg]%f\n", finalDmg);
     
     return finalDmg;

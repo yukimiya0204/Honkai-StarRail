@@ -12,33 +12,33 @@ public:
 
 
 	// Basic attack parameters
-	inline float getBasicTrajectoryMultiplier() const { return Kafka_BasicTrajectoryTable.Get(); }
+	inline float getBasicTrajectoryMultiplier() const { return kafka_BasicTrajectoryTable.Get(); }
 	inline float getBasicAttackEP() { return basicAttackEP; }
 	inline int getBasicAttackHitCount() { return basicAttackHitCount; }
 	inline float getBasicAttackMultiplier(int index) { return basicMultiplier[index]; }
 	inline float getBasicAttackReduction() { return basicAttackReduction; }
 
 	// Skill parameters
-	inline float getSkillTrajectoryMultiplier() const { return Kafka_SkillTrajectoryTable.Get(); }
-	inline float getSkillAdjacentTrajectoryMultiplier() const { return Kafka_SkillAdjacentTrajectoryTable.Get(); }
-	inline float getSkillDoTTrajectoryMultiplier() const { return Kafka_SkillDoTTrajectoryTable.Get(); }
-	inline float getSkillDoTAdjacentTrajectoryMultiplier() const { return Kafka_SkillDoTAdjacentTrajectoryTable.Get(); }
+	inline float getSkillTrajectoryMultiplier() const { return kafka_SkillTrajectoryTable.Get(); }
+	inline float getSkillAdjacentTrajectoryMultiplier() const { return kafka_SkillAdjacentTrajectoryTable.Get(); }
+	inline float getSkillDoTTrajectoryMultiplier() const { return kafka_SkillDoTTrajectoryTable.Get(); }
+	inline float getSkillDoTAdjacentTrajectoryMultiplier() const { return kafka_SkillDoTAdjacentTrajectoryTable.Get(); }
 	inline float getSkillEP() { return skillEP; }
 	inline int getSkillHitCount() { return skillHitCount; }
 	inline float getSkillMultiplier(int index) { return skillMultiplier[index]; }
 	inline float getSkillReduction() { return skillReduction; }
 
 	// Ult parameters
-	inline float getUltTrajectoryMultiplier() const { return Kafka_UltTrajectoryTable.Get(); }
-	inline float getUltDoTQuickDebuffTrajectoryMultiplier() const { return Kafka_UltDoTQuickDebuffTrajectoryTable.Get(); }
-	inline float getUltDoTDebuffTrajectoryMultiplier() const { return Kafka_UltDoTDebuffTrajectoryTable.Get(); }
+	inline float getUltTrajectoryMultiplier() const { return kafka_UltTrajectoryTable.Get(); }
+	inline float getUltDoTQuickDebuffTrajectoryMultiplier() const { return kafka_UltDoTQuickDebuffTrajectoryTable.Get(); }
+	inline float getUltDoTDebuffTrajectoryMultiplier() const { return kafka_UltDoTDebuffTrajectoryTable.Get(); }
 	inline int getUltDoTDebuffDuration() { return ultDoTDebuffDuration; }
 	inline float getUltEP() { return ultEP; }
 	inline float getUltReduction() { return ultReduction; }
 	inline float getUltBaseRate() { return ultBaseRate; }
 
 	// Gift parameters
-	inline float getFollowUpTrajectoryMultiplier() const { return Kafka_GiftTrajectoryTable.Get(); }
+	inline float getFollowUpTrajectoryMultiplier() const { return kafka_GiftTrajectoryTable.Get(); }
 	inline int getFollowUpDoTDebuffDuration() { return followUpDoTDebuffDuration; }
 	inline int getGiftMaxStack() { return giftMaxStack; }
 	inline int getGiftCurrentStack() { return giftCurrentStack; }
@@ -62,7 +62,7 @@ public:
 private:
 //Basic attack parameters
 	// trajectory multiplier parameters
-	TrajectoryTable Kafka_BasicTrajectoryTable;
+	TrajectoryTable kafka_BasicTrajectoryTable;
 	// multiplier parameters
 
 	// buff parameters
@@ -81,10 +81,10 @@ private:
 
 //Skill parameters
 	// trajectory multiplier parameters
-	TrajectoryTable Kafka_SkillTrajectoryTable;
-	TrajectoryTable Kafka_SkillAdjacentTrajectoryTable;
-	TrajectoryTable Kafka_SkillDoTTrajectoryTable;
-	TrajectoryTable Kafka_SkillDoTAdjacentTrajectoryTable;
+	TrajectoryTable kafka_SkillTrajectoryTable;
+	TrajectoryTable kafka_SkillAdjacentTrajectoryTable;
+	TrajectoryTable kafka_SkillDoTTrajectoryTable;
+	TrajectoryTable kafka_SkillDoTAdjacentTrajectoryTable;
 	// buff parameters
 
 	//character charge stack
@@ -103,9 +103,9 @@ private:
 
 //Ult parameters
 	// trajectory multiplier parameters
-	TrajectoryTable Kafka_UltTrajectoryTable;
-	TrajectoryTable Kafka_UltDoTQuickDebuffTrajectoryTable;
-	TrajectoryTable Kafka_UltDoTDebuffTrajectoryTable;
+	TrajectoryTable kafka_UltTrajectoryTable;
+	TrajectoryTable kafka_UltDoTQuickDebuffTrajectoryTable;
+	TrajectoryTable kafka_UltDoTDebuffTrajectoryTable;
 
 	// buff parameters
 	const int ultDoTDebuffDuration = 2;
@@ -124,7 +124,7 @@ private:
 
 //Gift parameters
 	// trajectory multiplier parameters
-	TrajectoryTable Kafka_GiftTrajectoryTable;
+	TrajectoryTable kafka_GiftTrajectoryTable;
 
 	// buff parameters
 	const int followUpDoTDebuffDuration = 2;

@@ -27,7 +27,7 @@ Bailu::Bailu()
 
 int Bailu::getUltBuffAbleCount() 
 {
-    return status.AdditionalAbility2_isOn ? mTable.getUltBuffAbleCount_On() : mTable.getUltBuffAbleCount_Off();
+    return status.additionalAbility2_isOn ? mTable.getUltBuffAbleCount_On() : mTable.getUltBuffAbleCount_Off();
 }
 
 //生生バフを適用する。すでに持っていた時は継続ターン+1
@@ -65,7 +65,7 @@ void Bailu::applyUltBuff(Character& target, BattleContext& ctx)
 // 回復したとき、味方の最大HPを超えたら、最大HP上昇のバフを付与する
 void Bailu::applyAdditional1(Character& target, BattleContext& ctx)
 {
-    if(!status.AdditionalAbility1_isOn) return;
+    if(!status.additionalAbility1_isOn) return;
     BuffEntry buff;
     buff.sourceId = id;
     buff.uniqueId = -1; 
@@ -90,7 +90,7 @@ void Bailu::applyAdditional1(Character& target, BattleContext& ctx)
 
 void Bailu::applyAdditional3(Character& target, BattleContext& ctx)
 {
-    if(!status.AdditionalAbility3_isOn) return;
+    if(!status.additionalAbility3_isOn) return;
      BuffEntry buff;
     buff.sourceId = id;
     buff.uniqueId = -1; 

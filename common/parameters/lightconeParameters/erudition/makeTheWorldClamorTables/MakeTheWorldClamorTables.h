@@ -9,10 +9,10 @@ public:
     ~MakeTheWorldClamorTables();
 
     void Inititalize(int* level) override;
-    float getEPTables() const { return MakeTheWorldClamor_EPTable.Get(); }
-    float getUltDmgBoostTables() const { return MakeTheWorldClamor_UltDmgBoostTable.Get(); }
+    float getEPTables() const { return makeTheWorldClamor_EPTable.Get(); }
+    float getUltDmgBoostTables() const { return makeTheWorldClamor_UltDmgBoostTable.Get(); }
 
 private:
-    LightconeTable MakeTheWorldClamor_EPTable;
-    LightconeTable MakeTheWorldClamor_UltDmgBoostTable;
+    LightconeTable makeTheWorldClamor_EPTable;
+    LightconeTable makeTheWorldClamor_UltDmgBoostTable;
 };

@@ -11,6 +11,6 @@ public:
     void onInspectEnemyEnd(BattleContext& ctx, Enemy* target, CharacterID characterId) override;
 private:
     
-    LoopTables mTable;bool InspectBoosted;
+    LoopTables mTable;bool inspectBoosted;
     BuffEntry buff;
 };

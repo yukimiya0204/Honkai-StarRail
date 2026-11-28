@@ -13,7 +13,7 @@ AutomatonBeetle::AutomatonBeetle(){
     name = "AutomatonBeetle";
     id   = EnemyLoader::nameToId(name);
     enemy_id = get_next_enemyId();
-    HaveShield = false;
+    haveShield = false;
     // JSONからステータスを読む
     status = CharacterJson::loadEnemyStatus(name);
 
@@ -40,9 +40,9 @@ void AutomatonBeetle::act(BattleContext& ctx) {
     BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(target), false, static_cast<int>(dmg), "EtoC", "enemy");
     printf("[%s] 攻撃: %s に %d ダメージ\n", name.c_str(), target->status.name.c_str(), static_cast<int>(dmg));
     
-    if(!HaveShield){
+    if(!haveShield){
         printf("[%s] シールドなし -> バリア付与\n", name.c_str());
-        HaveShield = true;
+        haveShield = true;
         canBeTakenDamage = false;
     }
 
@@ -61,9 +61,9 @@ void AutomatonBeetle::takeDamage(int dmg, Character* source,
         printf("[finalDmg]受け取り : %d\n", dmg);
         if(dmg < 0) dmg = 0;
         
-        if(HaveShield){
+        if(haveShield){
             printf("[AutomatonBeetle]シールドをはがした\n");
-            HaveShield = false;
+            haveShield = false;
             return;
         }
 
@@ -87,7 +87,7 @@ void AutomatonBeetle::takeDamage(int dmg, Character* source,
 
 void AutomatonBeetle::checkTargetable(BattleContext& ctx) 
 {
-    if(HaveShield){
+    if(haveShield){
         canBeTakenDamage = false;
     }
     else

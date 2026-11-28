@@ -84,21 +84,21 @@ Status RelicJson::getSetDef(const json& setdata, const std::string& effectKey){
     effect.CurrentHp     = effect.MaxHp;
     effect.Atk            = e.value("Atk", 0);
     effect.Def             = e.value("Def", 0);
-    effect.Spd             = e.value("Spd", 0);
-    effect.CritRate     = e.value("CritRate", 0.0f);
+    effect.spd             = e.value("Spd", 0);
+    effect.critRate     = e.value("CritRate", 0.0f);
     effect.CritDmg       = e.value("CritDmg", 0.0f);
-    effect.BreakEff      = e.value("BreakEff", 0.0f);
+    effect.breakEff      = e.value("BreakEff", 0.0f);
     effect.outGoingHealingBoost = e.value("OutGoingHealingBoost", e.value("HealingBoost", 0.0f));
     effect.inComingHealingBoost = e.value("InComingHealingBoost", 0.0f);
     effect.inComingHealingReduction = e.value("InComingHealingReduction", 0.0f);
-    effect.AtkBoost       = e.value("AtkBoost", 0.0f);
-    effect.EnergyRegene = e.value("EnergyRegene", 0.0f);
+    effect.atkBoost       = e.value("AtkBoost", 0.0f);
+    effect.energyRegene = e.value("EnergyRegene", 0.0f);
     effect.EffectHit      = e.value("EffectHit", 0.0f);
-    effect.EffectRes      = e.value("EffectRes", 0.0f);
+    effect.effectRes      = e.value("EffectRes", 0.0f);
     effect.Level             = e.value("Level", 0);
-    effect.AbleEP         = e.value("AbleEP", 0.0f);
-    effect.MaxEP          = e.value("MaxEP", 0.0f);
-    effect.CurrentEP      = effect.MaxEP;
+    effect.ableEP         = e.value("AbleEP", 0.0f);
+    effect.maxEP          = e.value("MaxEP", 0.0f);
+    effect.currentEP      = effect.maxEP;
 
     return effect;
 

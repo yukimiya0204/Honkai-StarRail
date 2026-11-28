@@ -9,10 +9,10 @@ public:
     ~UntoTomorrowsMorrowTables();
 
     void Inititalize(int* level) override;
-    float getHealingBoostTables() const { return UntoTomorrowsMorrow_HealingBoostTable.Get(); }
-    float getDmgBoostTables() const { return UntoTomorrowsMorrow_DmgBoostTable.Get(); }
+    float getHealingBoostTables() const { return untoTomorrowsMorrow_HealingBoostTable.Get(); }
+    float getDmgBoostTables() const { return untoTomorrowsMorrow_DmgBoostTable.Get(); }
 
 private:
-    LightconeTable UntoTomorrowsMorrow_HealingBoostTable;
-    LightconeTable UntoTomorrowsMorrow_DmgBoostTable;
+    LightconeTable untoTomorrowsMorrow_HealingBoostTable;
+    LightconeTable untoTomorrowsMorrow_DmgBoostTable;
 };

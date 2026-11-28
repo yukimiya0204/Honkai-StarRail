@@ -29,14 +29,14 @@ void NightOnTheMilkyWay::onTurnStart(BattleContext& ctx, CharacterID characterId
     DebugPrintBefore(ctx);  
 
     if(mTable.getCurrentStacks() > 0){
-        character->status.AtkBoost -= mTable.getAttackBoostTables() * mTable.getCurrentStacks();
+        character->status.atkBoost -= mTable.getAttackBoostTables() * mTable.getCurrentStacks();
         character->Status_Atk_calc(true);
         mTable.getCurrentStacks() = 0;
     }
 
     int enemysize = enemies.size();
     for(int i = 0; i < enemysize; i++){
-        character->status.AtkBoost += mTable.getAttackBoostTables();
+        character->status.atkBoost += mTable.getAttackBoostTables();
         character->Status_Atk_calc(true);
         mTable.getCurrentStacks()++;
         if(mTable.getCurrentStacks() >= 5) mTable.getCurrentStacks() = 5;
@@ -72,15 +72,15 @@ void NightOnTheMilkyWay::onWarmerBreakEff(BattleContext& ctx, std::vector<Enemy*
 void NightOnTheMilkyWay::DebugPrintBefore(BattleContext& ctx){
     Character* character = ctx.getCharacterBylightcone(*this);
      //デバック用 最終的に反映される前のステータスを表示する
-    printf("[NightOnTheMilkyWay]反映前[%s]: AtkBoost: %.3f\nBasicBoost: %.3f\nSkillBoost: %.3f\nUltBoost: %.3f\n", name.c_str(), character->status.AtkBoost,
-    character->status.Basic_DMG_Boost, character->status.Skill_DMG_Boost,
-    character->status.Ult_DMG_Boost);
+    printf("[NightOnTheMilkyWay]反映前[%s]: AtkBoost: %.3f\nBasicBoost: %.3f\nSkillBoost: %.3f\nUltBoost: %.3f\n", name.c_str(), character->status.atkBoost,
+    character->status.basic_DMG_Boost, character->status.skill_DMG_Boost,
+    character->status.ult_DMG_Boost);
 }
 
 void NightOnTheMilkyWay::DebugPrintAfter(BattleContext& ctx){
     Character* character = ctx.getCharacterBylightcone(*this);
       //デバック用 最終的に反映されるステータスを表示する
-     printf("[NightOnTheMilkyWay]反映後[%s]: AtkBoost: %.3f\nBasicBoost: %.3f\nSkillBoost: %.3f\nUltBoost: %.3f\n", name.c_str(), character->status.AtkBoost,
-    character->status.Basic_DMG_Boost, character->status.Skill_DMG_Boost,
-    character->status.Ult_DMG_Boost);
+     printf("[NightOnTheMilkyWay]反映後[%s]: AtkBoost: %.3f\nBasicBoost: %.3f\nSkillBoost: %.3f\nUltBoost: %.3f\n", name.c_str(), character->status.atkBoost,
+    character->status.basic_DMG_Boost, character->status.skill_DMG_Boost,
+    character->status.ult_DMG_Boost);
 };

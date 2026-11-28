@@ -12,27 +12,27 @@ public:
 
 
 	// Basic attack parameters
-	inline float getBasicTrajectoryMultiplier() const { return Tingyun_BasicTrajectoryTable.Get(); }
+	inline float getBasicTrajectoryMultiplier() const { return tingyun_BasicTrajectoryTable.Get(); }
 	inline float getBasicAttackEP() { return basicAttackEP; }
 	inline int getBasicAttackHitCount() { return basicAttackHitCount; }
 	inline float getBasicAttackMultiplier(int index) { return basicMultiplier[index]; }
 	inline float getBasicAttackReduction() { return basicAttackReduction; }
 
 	// Skill parameters
-	inline float getSkillAttackTrajectoryMultiplier() const { return Tingyun_SkillAttackTrajectoryTable.Get(); }
-	inline float getSkillAttackLimitTrajectoryMultiplier() const { return Tingyun_SkillAttackLimitTrajectoryTable.Get(); }
-	inline float getSkillAdditionalTrajectoryMultiplier() const { return Tingyun_SkillAdditionalTrajectoryTable.Get(); }
+	inline float getSkillAttackTrajectoryMultiplier() const { return tingyun_SkillAttackTrajectoryTable.Get(); }
+	inline float getSkillAttackLimitTrajectoryMultiplier() const { return tingyun_SkillAttackLimitTrajectoryTable.Get(); }
+	inline float getSkillAdditionalTrajectoryMultiplier() const { return tingyun_SkillAdditionalTrajectoryTable.Get(); }
 	inline int getSkillAttackBuffDuration() { return skillAttackBuffDuration; }
 	inline float getSkillEP() { return skillEP; }
 
 	// Ult parameters
-	inline float getUltTrajectoryMultiplier() const { return Tingyun_UltTrajectoryTable.Get(); }
+	inline float getUltTrajectoryMultiplier() const { return tingyun_UltTrajectoryTable.Get(); }
 	inline int getUltDmgBoostBuffDuration() { return ultDmgBoostBuffDuration; }
 	inline float getUltEP() { return ultEP; }
 	inline float getUltTargetEP() { return ultTargetEP; }
 
 	// Gift parameters
-	inline float getFollowUpTrajectoryMultiplier() const { return Tingyun_GiftTrajectoryTable.Get(); }
+	inline float getFollowUpTrajectoryMultiplier() const { return tingyun_GiftTrajectoryTable.Get(); }
 
 	// Additional ability parameters
 	// Additional ability 1
@@ -46,7 +46,7 @@ public:
 private:
 //Basic attack parameters
 	// trajectory multiplier parameters
-	TrajectoryTable Tingyun_BasicTrajectoryTable;
+	TrajectoryTable tingyun_BasicTrajectoryTable;
 	// buff parameters
 
 	// gained EP parameters
@@ -63,9 +63,9 @@ private:
 
 //Skill parameters
 	// trajectory multiplier parameters
-	TrajectoryTable Tingyun_SkillAttackTrajectoryTable;
-	TrajectoryTable Tingyun_SkillAttackLimitTrajectoryTable;
-	TrajectoryTable Tingyun_SkillAdditionalTrajectoryTable;
+	TrajectoryTable tingyun_SkillAttackTrajectoryTable;
+	TrajectoryTable tingyun_SkillAttackLimitTrajectoryTable;
+	TrajectoryTable tingyun_SkillAdditionalTrajectoryTable;
 	// buff parameters
 	const int skillAttackBuffDuration = 3;
 	//character charge stack
@@ -81,7 +81,7 @@ private:
 
 //Ult parameters
 	// trajectory multiplier parameters
-	TrajectoryTable Tingyun_UltTrajectoryTable;
+	TrajectoryTable tingyun_UltTrajectoryTable;
 	// buff parameters
 	const int ultDmgBoostBuffDuration = 2;
 	// character charge stack
@@ -98,7 +98,7 @@ private:
 
 //Gift parameters
 	// trajectory multiplier parameters
-	TrajectoryTable Tingyun_GiftTrajectoryTable;
+	TrajectoryTable tingyun_GiftTrajectoryTable;
 	// buff parameters
 
 	// character charge stack

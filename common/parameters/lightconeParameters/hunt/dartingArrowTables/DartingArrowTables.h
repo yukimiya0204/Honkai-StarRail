@@ -9,8 +9,8 @@ public:
     ~DartingArrowTables();
 
     void Inititalize(int* level) override;
-    float getAttackBoostTables() const { return DartingArrow_AttackBoostTable.Get(); }
+    float getAttackBoostTables() const { return dartingArrow_AttackBoostTable.Get(); }
 
 private:
-    LightconeTable DartingArrow_AttackBoostTable;
+    LightconeTable dartingArrow_AttackBoostTable;
 };

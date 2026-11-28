@@ -9,12 +9,12 @@ public:
     ~SwordplayTables();
 
     void Inititalize(int* level) override;
-    float getDmgBoostTables() const { return Swordplay_DmgBoostTable.Get(); }
+    float getDmgBoostTables() const { return swordplay_DmgBoostTable.Get(); }
     int getMaxStackValue() const { return maxStack; }
 
     int& getMaxStack() { return maxStack; }
 
 private:
-    LightconeTable Swordplay_DmgBoostTable;
+    LightconeTable swordplay_DmgBoostTable;
     int maxStack = 5;
 };

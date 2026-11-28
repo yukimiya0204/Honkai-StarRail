@@ -9,8 +9,8 @@ public:
     ~WeWillMeetAgainTables();
 
     void Inititalize(int* level) override;
-    float getAdditionalDmgRateTables() const { return WeWillMeetAgain_AdditionalDmgRateTable.Get(); }
+    float getAdditionalDmgRateTables() const { return weWillMeetAgain_AdditionalDmgRateTable.Get(); }
 
 private:
-    LightconeTable WeWillMeetAgain_AdditionalDmgRateTable;
+    LightconeTable weWillMeetAgain_AdditionalDmgRateTable;
 };

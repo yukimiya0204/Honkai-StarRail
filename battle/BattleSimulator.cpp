@@ -5,21 +5,21 @@
 
 //コンストラクタ
 BattleSimulator::BattleSimulator()
-    :SkillPoints(0)
+    :skillPoints(0)
     {
 
     }
 //SPを追加する
 void BattleSimulator::gainSP(){
-    if(SkillPoints < MAX_SKILL_POINTS) SkillPoints++;
+    if(skillPoints < MAX_SKILL_POINTS) skillPoints++;
 };
 //SPの有無をチェックする
 bool BattleSimulator::canUseSkill(){
-    return SkillPoints >= 1;
+    return skillPoints >= 1;
 };
 //SPの値を減らす。
 void BattleSimulator::consumeSP(){
-    if(SkillPoints >= 1) SkillPoints--;
+    if(skillPoints >= 1) skillPoints--;
 };
 
 //----------------------------------------
@@ -45,12 +45,12 @@ void BattleSimulator::ProcessCharacter(Character* c, int input, int selectEnemy,
             Blade* blade = dynamic_cast<Blade*>(c);
             if(blade->isHellscape()) break;
             gainSP();
-            printf("[SPを追加した] %d / %d\n", SkillPoints, MAX_SKILL_POINTS);
+            printf("[SPを追加した] %d / %d\n", skillPoints, MAX_SKILL_POINTS);
         }
         else
         {
             gainSP();            //通常攻撃でSPを回復
-            printf("[SPを追加した] %d / %d\n", SkillPoints, MAX_SKILL_POINTS);    
+            printf("[SPを追加した] %d / %d\n", skillPoints, MAX_SKILL_POINTS);    
         }
         break;
     }
@@ -61,7 +61,7 @@ void BattleSimulator::ProcessCharacter(Character* c, int input, int selectEnemy,
         { 
             c->useSkill(*target, ctx, selectEnemy);
             consumeSP();
-            printf("[%s] SP残り: %d\n", c->status.name.c_str(), SkillPoints);   //残りSPを表示    
+            printf("[%s] SP残り: %d\n", c->status.name.c_str(), skillPoints);   //残りSPを表示    
         }
         break; 
     }
@@ -72,7 +72,7 @@ void BattleSimulator::ProcessCharacter(Character* c, int input, int selectEnemy,
         { 
             c->useSkillToCharacter(*targetChar, ctx, selectEnemy);
             consumeSP();
-            printf("[%s] SP残り: %d\n", c->status.name.c_str(), SkillPoints);  //残りSPを表示    
+            printf("[%s] SP残り: %d\n", c->status.name.c_str(), skillPoints);  //残りSPを表示    
         }   
         break;
     }

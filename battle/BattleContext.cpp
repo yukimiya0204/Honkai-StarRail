@@ -23,7 +23,7 @@ Character* BattleContext::getLeftCharacterByIndex(int index) const {
 
 
 Character* BattleContext::getCharacterById(CharacterID id) const {
-    for(auto* c : party) { // メンバ変数の party を使用
+    for(auto* c : party) { 
         if(c->id == id) return c;
     }
     return nullptr;
@@ -49,7 +49,7 @@ Character* BattleContext::getCharacterBylightcone(const Lightcone& lightcone) co
 }
 
 Character* BattleContext::getCharacterBylightconeId(lightconeID lightconeId) const {
-    for(auto* c : party) { // メンバ変数の party を使用
+    for(auto* c : party) {
         if(c->lightcone->id == lightconeId) return c;
     }
     return nullptr;
@@ -71,7 +71,7 @@ Enemy* BattleContext::getLeftEnemyByIndex(int index) const {
 }
 
 Enemy* BattleContext::getEnemyById(CharacterID id, Unit_ID enemy_id) const {
-    for(auto* e : enemies) { // メンバ変数の enemies を使用
+    for(auto* e : enemies) { 
         if(e->id == id && e->enemy_id == enemy_id) return e;
     }
     return nullptr;

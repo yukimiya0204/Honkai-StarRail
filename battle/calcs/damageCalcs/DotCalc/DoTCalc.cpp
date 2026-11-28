@@ -13,11 +13,11 @@ float DoTCalc::CalcBleedDmg(const Status* attacker, const Status* defender, bool
     DoTCalc calculator;
     float value = isElite ? DEBUFF_BLEED_ELITE_DAMAGE : DEBUFF_BLEED_NOMAL_DAMAGE;
     float finalDmg = calculator.Sustain_calc(value * defender->MaxHp, 
-        (1.0f + attacker->Physical_DMG_Boost + attacker->Dot_DMG_Boost),
+        (1.0f + attacker->physical_DMG_Boost + attacker->dot_DMG_Boost),
         calculator.DamageCalc_defMultiplier(defender->Level,
         attacker->Level, defender->Def, 0.0f, attacker->def_Ignore),
-        calculator.AttributeRes_calc(defender->Physical_RES, attacker->Physical_RES_PEN),
-        calculator.DMGTaken_calc(attacker->Physical_DMG_Taken, 0.0f),
+        calculator.AttributeRes_calc(defender->physical_RES, attacker->physical_RES_PEN),
+        calculator.DMGTaken_calc(attacker->physical_DMG_Taken, 0.0f),
         calculator.BreakMulti_calc(defender->Toughness)
     );
     return finalDmg;
@@ -27,11 +27,11 @@ float DoTCalc::CalcBleedDmg(const Status* attacker, const Status* defender, bool
 float DoTCalc::CalcBurnDmg(const Status* attacker, Status* defender){
     DoTCalc calculator;
     float finalDmg =calculator.Sustain_calc(DEBUFF_BURN_BASE * levelStatusTable(attacker->Level - 1), 
-        (1.0f + attacker->Fire_DMG_Boost + attacker->Dot_DMG_Boost),
+        (1.0f + attacker->fire_DMG_Boost + attacker->dot_DMG_Boost),
         calculator.DamageCalc_defMultiplier(defender->Level,
         attacker->Level, defender->Def,0.0f, attacker->def_Ignore),
-        calculator.AttributeRes_calc(defender->Fire_RES, attacker->Fire_RES_PEN),
-        calculator.DMGTaken_calc(attacker->Fire_DMG_Taken, 0.0f),
+        calculator.AttributeRes_calc(defender->fire_RES, attacker->fire_RES_PEN),
+        calculator.DMGTaken_calc(attacker->fire_DMG_Taken, 0.0f),
         calculator.BreakMulti_calc(defender->Toughness)
     ); 
 
@@ -43,11 +43,11 @@ float DoTCalc::CalcFrozenDmg(const Status* attacker, const Status* defender)
 {
     DoTCalc calculator;
     float finalDmg =calculator.Sustain_calc(DEBUFF_FROZEN_BASE * levelStatusTable(attacker->Level - 1), 
-        (1.0f + attacker->Ice_DMG_Boost + attacker->Dot_DMG_Boost),
+        (1.0f + attacker->ice_DMG_Boost + attacker->dot_DMG_Boost),
         calculator.DamageCalc_defMultiplier(defender->Level,
         attacker->Level, defender->Def, 0.0f, attacker->def_Ignore),
-        calculator.AttributeRes_calc(defender->Ice_RES, attacker->Ice_RES_PEN),
-        calculator.DMGTaken_calc(attacker->Ice_DMG_Taken, 0.0f),
+        calculator.AttributeRes_calc(defender->ice_RES, attacker->ice_RES_PEN),
+        calculator.DMGTaken_calc(attacker->ice_DMG_Taken, 0.0f),
         calculator.BreakMulti_calc(defender->Toughness)
     );
     
@@ -59,12 +59,12 @@ float DoTCalc::CalcFrozenDmg(const Status* attacker, const Status* defender)
 float DoTCalc::CalcShockDmg(const Status* attacker, Status* defender){
     DoTCalc calculator;
     float finalDmg =calculator.Sustain_calc(DEBUFF_SHOCK_BASE * levelStatusTable(attacker->Level - 1), 
-        (1.0f + attacker->Lightning_DMG_Boost + attacker->Dot_DMG_Boost),
+        (1.0f + attacker->lightning_DMG_Boost + attacker->dot_DMG_Boost),
         calculator.DamageCalc_defMultiplier(defender->Level,
         attacker->Level, defender->Def, 0.0f, attacker->def_Ignore),
         //次は属性耐性係数から
-        calculator.AttributeRes_calc(defender->Lightning_RES, attacker->Lightning_RES_PEN),
-        calculator.DMGTaken_calc(attacker->Lightning_DMG_Taken, 0.0f),
+        calculator.AttributeRes_calc(defender->lightning_RES, attacker->lightning_RES_PEN),
+        calculator.DMGTaken_calc(attacker->lightning_DMG_Taken, 0.0f),
         calculator.BreakMulti_calc(defender->Toughness)
     );
     return finalDmg;
@@ -73,12 +73,12 @@ float DoTCalc::CalcShockDmg(const Status* attacker, Status* defender){
 float DoTCalc::CalcWindshearDmg(const Status* attacker, const Status* defender, int &stack, bool isElite){
     DoTCalc calculator;
     float finalDmg =calculator.Sustain_calc(DEBUFF_WINDSHEAR_BASE * stack * levelStatusTable(attacker->Level - 1), 
-        (1.0f + attacker->Wind_DMG_Boost + attacker->Dot_DMG_Boost),
+        (1.0f + attacker->wind_DMG_Boost + attacker->dot_DMG_Boost),
         calculator.DamageCalc_defMultiplier(defender->Level,
         attacker->Level, defender->Def, 0.0f, attacker->def_Ignore),
         //次は属性耐性係数から
-        calculator.AttributeRes_calc(defender->Wind_RES, attacker->Wind_RES_PEN),
-        calculator.DMGTaken_calc(attacker->Wind_DMG_Taken, 0.0f),
+        calculator.AttributeRes_calc(defender->wind_RES, attacker->wind_RES_PEN),
+        calculator.DMGTaken_calc(attacker->wind_DMG_Taken, 0.0f),
         calculator.BreakMulti_calc(defender->Toughness)
     );
     //ここで敵の判別をしてスタックの付与数を判別する
@@ -97,12 +97,12 @@ float DoTCalc::CalcEntanglementDmg(const Status* attacker, Status* defender, int
 {
     DoTCalc calculator;
     float finalDmg =calculator.Sustain_calc(DEBUFF_ENTANGLEMENT_BASE * stack * levelStatusTable(attacker->Level - 1) * calculator.ToughnessMultiplier_calc(defender->MaxToughness), 
-        (1.0f + attacker->Quantum_DMG_Boost + attacker->Dot_DMG_Boost),
+        (1.0f + attacker->quantum_DMG_Boost + attacker->dot_DMG_Boost),
         calculator.DamageCalc_defMultiplier(defender->Level,
         attacker->Level, defender->Def, 0.0f, attacker->def_Ignore),
         //次は属性耐性係数から
-        calculator.AttributeRes_calc(defender->Quantum_RES, attacker->Quantum_RES_PEN),
-        calculator.DMGTaken_calc(attacker->Quantum_DMG_Taken, 0.0f),
+        calculator.AttributeRes_calc(defender->quantum_RES, attacker->quantum_RES_PEN),
+        calculator.DMGTaken_calc(attacker->quantum_DMG_Taken, 0.0f),
         calculator.BreakMulti_calc(defender->Toughness)
     );
     return finalDmg;
@@ -115,13 +115,13 @@ float DoTCalc::CalcEntanglementDmg(const Status* attacker, Status* defender, int
 //姫子用
 float DoTCalc::HimekoSkillBurnDmg(const Status* himeko, const Status* enemy, float value){
     DoTCalc calculator;
-    float finalDmg =calculator.Sustain_calc(himeko->RealAtk * value,//倍率30%　攻撃力 
-        (1.0f + himeko->Fire_DMG_Boost + himeko->Dot_DMG_Boost),
+    float finalDmg =calculator.Sustain_calc(himeko->realAtk * value,//倍率30%　攻撃力 
+        (1.0f + himeko->fire_DMG_Boost + himeko->dot_DMG_Boost),
         calculator.DamageCalc_defMultiplier(enemy->Level,
         himeko->Level, enemy->Def, 0.0f, himeko->def_Ignore),
         //次は属性耐性係数から
-        calculator.AttributeRes_calc(enemy->Fire_RES, himeko->Fire_RES_PEN),
-        calculator.DMGTaken_calc(himeko->Fire_DMG_Taken, 0.0f),
+        calculator.AttributeRes_calc(enemy->fire_RES, himeko->fire_RES_PEN),
+        calculator.DMGTaken_calc(himeko->fire_DMG_Taken, 0.0f),
         calculator.BreakMulti_calc(enemy->Toughness)
     );
     
@@ -136,21 +136,21 @@ float DoTCalc::YanqingGiftFrozenDmg(const Status* yanqing, const Enemy* enemy, f
     float roll = RandomGen::getRandomFloat();
     bool isCrit = false;
 
-    if(roll < yanqing->CritRate)
+    if(roll < yanqing->critRate)
     {
         isCrit = true;    
     }
 
     float finalDmg = calculator.Damage_calc
     (
-        calculator.BaseDmg_calc(yanqing->RealAtk, value, 0),
+        calculator.BaseDmg_calc(yanqing->realAtk, value, 0),
         calculator.DamageCalc_critMultiplier(isCrit, yanqing->CritDmg),
-        calculator.DamageCoefficient_calc(yanqing->Ice_DMG_Boost, yanqing->Additional_DMG_Boost),
-        calculator.WeakMultiplier(yanqing->Weaken),
+        calculator.DamageCoefficient_calc(yanqing->ice_DMG_Boost, yanqing->additional_DMG_Boost),
+        calculator.WeakMultiplier(yanqing->weaken),
         calculator.DamageCalc_defMultiplier(enemy->status.Level,
         yanqing->Level,  enemy->status.Def, 0.0f, yanqing->def_Ignore),
-        calculator.AttributeRes_calc(enemy->status.Ice_RES, yanqing->Ice_RES_PEN),
-        calculator.DMGTaken_calc(yanqing->Ice_DMG_Taken, yanqing->Additional_DMG_Taken),
+        calculator.AttributeRes_calc(enemy->status.ice_RES, yanqing->ice_RES_PEN),
+        calculator.DMGTaken_calc(yanqing->ice_DMG_Taken, yanqing->additional_DMG_Taken),
         calculator.DMG_Mitigation_Multiplier(enemy->buffs),
         calculator.BreakMulti_calc(enemy->status.Toughness),
         &enemy->status
@@ -161,13 +161,13 @@ float DoTCalc::YanqingGiftFrozenDmg(const Status* yanqing, const Enemy* enemy, f
 
 float DoTCalc::KafkaUltShockDoTDmg(const Status* kafka, const Status* enemy, float value){
     DoTCalc calculator;
-    float finalDmg =calculator.Sustain_calc(kafka->RealAtk * value,
-        (1.0f + kafka->Lightning_DMG_Boost + kafka->Dot_DMG_Boost),
+    float finalDmg =calculator.Sustain_calc(kafka->realAtk * value,
+        (1.0f + kafka->lightning_DMG_Boost + kafka->dot_DMG_Boost),
         calculator.DamageCalc_defMultiplier(enemy->Level,
         kafka->Level, enemy->Def, 0.0f, kafka->def_Ignore),
         //次は属性耐性係数から
-        calculator.AttributeRes_calc(enemy->Lightning_RES, kafka->Lightning_RES_PEN),
-        calculator.DMGTaken_calc(kafka->Lightning_DMG_Taken, 0.0f),
+        calculator.AttributeRes_calc(enemy->lightning_RES, kafka->lightning_RES_PEN),
+        calculator.DMGTaken_calc(kafka->lightning_DMG_Taken, 0.0f),
         calculator.BreakMulti_calc(enemy->Toughness)
     );
     
@@ -178,12 +178,12 @@ float DoTCalc::SilvermaneGunnerSkillBleedDmg(const Status* silvermanegunner, con
     DoTCalc calculator;
 
     float finalDmg =calculator.Sustain_calc(character->MaxHp * value,
-        (1.0f + silvermanegunner->BreakEff),
+        (1.0f + silvermanegunner->breakEff),
         calculator.DamageCalc_defMultiplier(character->Level,
         silvermanegunner->Level, character->Def, 0.0f, silvermanegunner->def_Ignore),
         //次は属性耐性係数から
-        calculator.AttributeRes_calc(character->Fire_RES, silvermanegunner->Fire_RES_PEN),
-        calculator.DMGTaken_calc(silvermanegunner->Fire_DMG_Taken, 0.0f),
+        calculator.AttributeRes_calc(character->fire_RES, silvermanegunner->fire_RES_PEN),
+        calculator.DMGTaken_calc(silvermanegunner->fire_DMG_Taken, 0.0f),
         calculator.BreakMulti_calc(character->Toughness)
     );
 
@@ -197,13 +197,13 @@ float DoTCalc::SilvermaneGunnerSkillBleedDmg(const Status* silvermanegunner, con
 float DoTCalc::TrendOfTheUniversalMarketBurnDmg(const Status* character, const Status* enemy, float value){
     DoTCalc calculator;
     
-    float finalDmg =calculator.Sustain_calc(character->RealDef * value,//倍率??%　防御力 
-        (1.0f + character->Fire_DMG_Boost + character->Dot_DMG_Boost),
+    float finalDmg =calculator.Sustain_calc(character->realDef * value,//倍率??%　防御力 
+        (1.0f + character->fire_DMG_Boost + character->dot_DMG_Boost),
         calculator.DamageCalc_defMultiplier(enemy->Level,
         character->Level, enemy->Def, 0.0f, character->def_Ignore),
         //次は属性耐性係数から
-        calculator.AttributeRes_calc(enemy->Fire_RES, character->Fire_RES_PEN),
-        calculator.DMGTaken_calc(character->Fire_DMG_Taken, 0.0f),
+        calculator.AttributeRes_calc(enemy->fire_RES, character->fire_RES_PEN),
+        calculator.DMGTaken_calc(character->fire_DMG_Taken, 0.0f),
         calculator.BreakMulti_calc(enemy->Toughness)
     );
     

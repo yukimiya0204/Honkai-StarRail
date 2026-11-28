@@ -9,14 +9,14 @@ public:
     ~TheGreatCosmicEnterpriseTables();
 
     void Inititalize(int* level) override;
-    float getAtkBoostTables() const { return TheGreatCosmicEnterprise_AtkBoostTable.Get(); }
-    float getAllDmgBoostTables() const { return TheGreatCosmicEnterprise_AllDmgBoostTable.Get(); }
+    float getAtkBoostTables() const { return theGreatCosmicEnterprise_AtkBoostTable.Get(); }
+    float getAllDmgBoostTables() const { return theGreatCosmicEnterprise_AllDmgBoostTable.Get(); }
     int getMaxStackValue() const { return maxStack; }
 
     int& getMaxStack() { return maxStack; }
 
 private:
-    LightconeTable TheGreatCosmicEnterprise_AtkBoostTable;
-    LightconeTable TheGreatCosmicEnterprise_AllDmgBoostTable;
+    LightconeTable theGreatCosmicEnterprise_AtkBoostTable;
+    LightconeTable theGreatCosmicEnterprise_AllDmgBoostTable;
     int maxStack = 7;
 };

@@ -9,17 +9,17 @@ public:
     ~InTheNightTables();
 
     void Inititalize(int* level) override;
-    float getDmgBoostTables() const { return InTheNight_DmgBoostTable.Get(); }
-    float getCritRateBoostTables() const { return InTheNight_CritRateBoostTable.Get(); }
-    float getUltCritDmgBoostTables() const { return InTheNight_UltCritDmgBoostTable.Get(); }
+    float getDmgBoostTables() const { return inTheNight_DmgBoostTable.Get(); }
+    float getCritRateBoostTables() const { return inTheNight_CritRateBoostTable.Get(); }
+    float getUltCritDmgBoostTables() const { return inTheNight_UltCritDmgBoostTable.Get(); }
     int getThreshold() const { return threshold; }
     int getSpeed() const { return speed; }
     int getMaxStacks() const { return maxStacks; }
 
 private:
-    const LightconeTable InTheNight_DmgBoostTable;
-    const LightconeTable InTheNight_CritRateBoostTable;
-    const LightconeTable InTheNight_UltCritDmgBoostTable;
+    const LightconeTable inTheNight_DmgBoostTable;
+    const LightconeTable inTheNight_CritRateBoostTable;
+    const LightconeTable inTheNight_UltCritDmgBoostTable;
     int threshold = 100;
     int speed = 10;
     int maxStacks = 6;

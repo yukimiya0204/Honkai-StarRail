@@ -9,12 +9,12 @@ public:
     ~TodayIsAnotherPeacefulDayTables();
 
     void Inititalize(int* level) override;
-    float getDamagePerEnergyTables() const { return TodayIsAnotherPeacefulDay_DamagePerEnergyTable.Get(); }
+    float getDamagePerEnergyTables() const { return todayIsAnotherPeacefulDay_DamagePerEnergyTable.Get(); }
     int getMaxStackValue() const { return maxStack; }
 
     int& getMaxStack() { return maxStack; }
 
 private:
-    LightconeTable TodayIsAnotherPeacefulDay_DamagePerEnergyTable;
+    LightconeTable todayIsAnotherPeacefulDay_DamagePerEnergyTable;
     int maxStack = 160;
 };

@@ -9,14 +9,14 @@ public:
     ~RaceToTheHorizonTables();
 
     void Inititalize(int* level) override;
-    float getAtkBoostTables() const { return RaceToTheHorizon_AtkBoostTable.Get(); }
-    float getCritDmgBoostTables() const { return RaceToTheHorizon_CritDmgBoostTable.Get(); }
+    float getAtkBoostTables() const { return raceToTheHorizon_AtkBoostTable.Get(); }
+    float getCritDmgBoostTables() const { return raceToTheHorizon_CritDmgBoostTable.Get(); }
     int getThresholdValue() const { return threshold; }
 
     int& getThreshold() { return threshold; }
 
 private:
-    LightconeTable RaceToTheHorizon_AtkBoostTable;
-    LightconeTable RaceToTheHorizon_CritDmgBoostTable;
+    LightconeTable raceToTheHorizon_AtkBoostTable;
+    LightconeTable raceToTheHorizon_CritDmgBoostTable;
     int threshold = 10;
 };

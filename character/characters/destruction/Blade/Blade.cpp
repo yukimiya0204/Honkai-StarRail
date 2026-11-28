@@ -74,7 +74,7 @@ Blade::Blade()
 
 float Blade::getUltHpClearRate()
 {
-    return status.AdditionalAbility1_isOn ? mTable.getUltHpClearRate_On() : mTable.getUltHpClearRate_Off();
+    return status.additionalAbility1_isOn ? mTable.getUltHpClearRate_On() : mTable.getUltHpClearRate_Off();
 }
 
 
@@ -389,7 +389,7 @@ void Blade::applyUltHalfHp()
 
 void Blade::applyAdditional2()
 {
-    if(status.AdditionalAbility2_isOn)
+    if(status.additionalAbility2_isOn)
     {
         status.inComingHealingBoost += mTable.getAdditional2HpBoost();
     }
@@ -397,7 +397,7 @@ void Blade::applyAdditional2()
 
 void Blade::applyEpAdditional3()
 {
-    if(status.AdditionalAbility3_isOn)
+    if(status.additionalAbility3_isOn)
     {
         gainEP(mTable.getAdditional3Ep());
     }

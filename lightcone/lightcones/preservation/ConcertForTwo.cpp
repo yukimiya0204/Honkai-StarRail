@@ -41,7 +41,7 @@ void ConcertForTwo::onTurnStart(BattleContext& ctx, CharacterID characterId)
     
     for (Character* ally : party) 
     {
-        if(ally->status.Shield > 0)
+        if(ally->status.shield > 0)
         {
             mTable.getCount()++;
         }

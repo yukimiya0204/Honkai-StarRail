@@ -9,8 +9,8 @@ public:
     ~DefenseTables();
 
     void Inititalize(int* level) override;
-    float getHpHealRateTables() const { return Defense_HpHealRateTable.Get(); }
+    float getHpHealRateTables() const { return defense_HpHealRateTable.Get(); }
 
 private:
-    LightconeTable Defense_HpHealRateTable;
+    LightconeTable defense_HpHealRateTable;
 };

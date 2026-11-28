@@ -13,15 +13,15 @@ public:
 
 	//以下にget関数記述
 	// Basic attack parameters
-	inline float getBasicTrajectoryMultiplier() const { return Himeko_BasicTrajectoryTable.Get(); }
+	inline float getBasicTrajectoryMultiplier() const { return himeko_BasicTrajectoryTable.Get(); }
 	inline float getBasicAttackEP() { return basicAttackEP; }
 	inline int getBasicAttackHitCount() { return basicAttackHitCount; }
 	inline float getBasicAttackMultiplier(int index) { return basicMultiplier[index]; }
 	inline float getBasicAttackReduction() { return basicAttackReduction; }
 
 	// Skill parameters
-	inline float getSkillSingleTrajectoryMultiplier() const { return Himeko_SkillSingleTrajectoryTable.Get(); }
-	inline float getSkillAdjacentTrajectoryMultiplier() const { return Himeko_SkillAdjacentTrajectoryTable.Get(); }
+	inline float getSkillSingleTrajectoryMultiplier() const { return himeko_SkillSingleTrajectoryTable.Get(); }
+	inline float getSkillAdjacentTrajectoryMultiplier() const { return himeko_SkillAdjacentTrajectoryTable.Get(); }
 	inline float getSkillEP() { return skillEP; }
 	inline int getSkillHitCount_Main() { return skillHitCount_Main; }
 	inline int getSkillHitCount_Adj() { return skillHitCount_Adj; }
@@ -31,12 +31,12 @@ public:
 	inline float getSkillReduction_Adj() { return skillReduction_Adj; }
 
 	// Ult parameters
-	inline float getUltTrajectoryMultiplier() const { return Himeko_UltTrajectoryTable.Get(); }
+	inline float getUltTrajectoryMultiplier() const { return himeko_UltTrajectoryTable.Get(); }
 	inline float getUltEP() { return ultEP; }
 	inline float getUltReduction() { return ultReduction; }
 
 	// Gift parameters
-	inline float getFollowUpTrajectoryMultiplier() const { return Himeko_GiftTrajectoryTable.Get(); }
+	inline float getFollowUpTrajectoryMultiplier() const { return himeko_GiftTrajectoryTable.Get(); }
 	inline int getFollowUpMaxStack() { return followUpMaxStack; }
 	inline float getFollowUpEP() { return followUpEP; }
 	inline int getFollowHitCount() { return followHitCount; }
@@ -58,7 +58,7 @@ public:
 private: 
 //Basic attack parameters
 	// trajectory multiplier parameters
-	TrajectoryTable Himeko_BasicTrajectoryTable;
+	TrajectoryTable himeko_BasicTrajectoryTable;
 	// buff parameters
 
 	// gained EP parameters
@@ -75,8 +75,8 @@ private:
 
 //Skill parameters
 	// trajectory multiplier parameters
-	TrajectoryTable Himeko_SkillSingleTrajectoryTable;
-	TrajectoryTable Himeko_SkillAdjacentTrajectoryTable;
+	TrajectoryTable himeko_SkillSingleTrajectoryTable;
+	TrajectoryTable himeko_SkillAdjacentTrajectoryTable;
 	// buff parameters
 
 	//character charge stack
@@ -96,7 +96,7 @@ private:
 
 //Ult parameters
 	// trajectory multiplier parameters
-	TrajectoryTable Himeko_UltTrajectoryTable;
+	TrajectoryTable himeko_UltTrajectoryTable;
 	// buff parameters
 
 	// character charge stack
@@ -111,7 +111,7 @@ private:
 
 //Gift parameters
 	// trajectory multiplier parameters
-	TrajectoryTable Himeko_GiftTrajectoryTable;
+	TrajectoryTable himeko_GiftTrajectoryTable;
 	// buff parameters
 
 	// character charge stack

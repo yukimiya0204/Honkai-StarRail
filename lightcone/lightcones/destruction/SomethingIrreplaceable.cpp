@@ -51,7 +51,7 @@ void SomethingIrreplaceable::applyAttackBoostBuff(BattleContext& ctx) {
 
 void SomethingIrreplaceable::onEquip(BattleContext& ctx, CharacterID characterId){
     Character* character = ctx.getCharacterBylightcone(*this);
-    character->status.AtkBoost += mTable.getAttackBoost();
+    character->status.atkBoost += mTable.getAttackBoost();
 }
 
 void SomethingIrreplaceable::onTurnStart(BattleContext& ctx, CharacterID characterId){

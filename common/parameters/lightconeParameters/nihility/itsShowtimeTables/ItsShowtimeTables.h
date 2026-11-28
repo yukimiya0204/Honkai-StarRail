@@ -9,10 +9,10 @@ public:
     ~ItsShowtimeTables();
 
     void Inititalize(int* level) override;
-    float getAtkBoostTables() const { return ItsShowtime_AtkBoostTable.Get(); }
-    float getDmgBoostTables() const { return ItsShowtime_DmgBoostTable.Get(); }
+    float getAtkBoostTables() const { return itsShowtime_AtkBoostTable.Get(); }
+    float getDmgBoostTables() const { return itsShowtime_DmgBoostTable.Get(); }
 
 private:
-    LightconeTable ItsShowtime_AtkBoostTable;
-    LightconeTable ItsShowtime_DmgBoostTable;
+    LightconeTable itsShowtime_AtkBoostTable;
+    LightconeTable itsShowtime_DmgBoostTable;
 };

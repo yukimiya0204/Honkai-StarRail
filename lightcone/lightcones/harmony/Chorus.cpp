@@ -17,6 +17,7 @@ Chorus::Chorus(int rank)
 void Chorus::onBattleStart(BattleContext& ctx, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
+    std::vector<Character*> party = ctx.getParty();
         BuffEntry buff;
         buff.sourceId = character->id;
         buff.uniqueId = -1;
@@ -33,5 +34,9 @@ void Chorus::onBattleStart(BattleContext& ctx, CharacterID characterId)
         buff.ableCount = -1;
         buff.durationType = DURATION_TYPE_FOREVER;
         
-        character->addBuff(buff);
+        for(Character* p : party)
+        {
+            p->removeBuffByBuffId(BUFFID_CHORUS_ATK_UP);
+            p->addBuff(buff);
+        }
 }

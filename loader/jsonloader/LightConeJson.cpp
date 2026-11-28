@@ -33,7 +33,7 @@ Lightcone LightconeJson::loadlightcone(
         data.rank        = item.value("rank", 1);
         data.level       = item.value("level", 80);
 
-        data.baseStatus.Hp        = item.value("Hp", 0);
+        data.baseStatus.hp        = item.value("Hp", 0);
         data.baseStatus.CurrentHp = data.baseStatus.MaxHp;
         data.baseStatus.Atk       = item.value("Atk", 0);
         data.baseStatus.Def       = item.value("Def", 0);
@@ -79,7 +79,7 @@ Lightcone LightconeJson::loadlightconeByKey(const std::string& key) {
         data.rank        = item.value("rank", 1);
         data.level       = item.value("level", 80);
 
-        data.baseStatus.Hp        = item.value("Hp", 0);
+        data.baseStatus.hp        = item.value("Hp", 0);
         data.baseStatus.CurrentHp = data.baseStatus.MaxHp;
         data.baseStatus.Atk       = item.value("Atk", 0);
         data.baseStatus.Def       = item.value("Def", 0);

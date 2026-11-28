@@ -9,8 +9,8 @@ public:
     ~LoopTables();
 
     void Inititalize(int* level) override;
-    float getDamageBoostTables() const { return Loop_DamageBoostTable.Get(); }
+    float getDamageBoostTables() const { return loop_DamageBoostTable.Get(); }
 
 private:
-    LightconeTable Loop_DamageBoostTable;
+    LightconeTable loop_DamageBoostTable;
 };

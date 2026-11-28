@@ -9,8 +9,8 @@ public:
     ~MultiplicationTables();
 
     void Inititalize(int* level) override;
-    float getActionPointsTables() const { return Multiplication_ActionPointsTable.Get(); }
+    float getActionPointsTables() const { return multiplication_ActionPointsTable.Get(); }
 
 private:
-    LightconeTable Multiplication_ActionPointsTable;
+    LightconeTable multiplication_ActionPointsTable;
 };

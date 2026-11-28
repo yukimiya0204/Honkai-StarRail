@@ -31,14 +31,14 @@ float BronyaDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
 	(
-				BaseDmg_calc(c->status.RealAtk, mTable->getBasicTrajectoryMultiplier(), 0),
+				BaseDmg_calc(c->status.realAtk, mTable->getBasicTrajectoryMultiplier(), 0),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
-                DamageCoefficient_calc(c->status.Fire_DMG_Boost, c->status.Fire_DMG_Boost),
-                WeakMultiplier(c->status.Weaken),
+                DamageCoefficient_calc(c->status.fire_DMG_Boost, c->status.fire_DMG_Boost),
+                WeakMultiplier(c->status.weaken),
                 DamageCalc_defMultiplier(e->status.Level,
                 c->status.Level, e->status.Def, 0.0f, c->status.def_Ignore),
-                AttributeRes_calc(e->status.Fire_RES, c->status.Fire_RES_PEN),
-                DMGTaken_calc(c->status.Fire_DMG_Taken, c->status.Follow_DMG_Taken),
+                AttributeRes_calc(e->status.fire_RES, c->status.fire_RES_PEN),
+                DMGTaken_calc(c->status.fire_DMG_Taken, c->status.follow_DMG_Taken),
                 DMG_Mitigation_Multiplier(c->buffs),
                 BreakMulti_calc(e->status.Toughness),
                 &e->status

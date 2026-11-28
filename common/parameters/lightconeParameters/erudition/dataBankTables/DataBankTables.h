@@ -9,8 +9,8 @@ public:
     ~DataBankTables();
 
     void Inititalize(int* level) override;
-    float getUltDmgBoostTables() const { return DataBank_UltDmgBoostTable.Get(); }
+    float getUltDmgBoostTables() const { return dataBank_UltDmgBoostTable.Get(); }
 
 private:
-    LightconeTable DataBank_UltDmgBoostTable;
+    LightconeTable dataBank_UltDmgBoostTable;
 };

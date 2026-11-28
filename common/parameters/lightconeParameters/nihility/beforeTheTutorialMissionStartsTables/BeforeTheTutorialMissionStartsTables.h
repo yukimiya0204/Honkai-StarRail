@@ -9,10 +9,10 @@ public:
     ~BeforeTheTutorialMissionStartsTables();
 
     void Inititalize(int* level) override;
-    float getEffectHitRateTables() const { return BeforeTheTutorialMissionStarts_EffectHitRateTable.Get(); }
-    float getEpTables() const { return BeforeTheTutorialMissionStarts_EpTable.Get(); }
+    float getEffectHitRateTables() const { return beforeTheTutorialMissionStarts_EffectHitRateTable.Get(); }
+    float getEpTables() const { return beforeTheTutorialMissionStarts_EpTable.Get(); }
 
 private:
-    LightconeTable BeforeTheTutorialMissionStarts_EffectHitRateTable;
-    LightconeTable BeforeTheTutorialMissionStarts_EpTable;
+    LightconeTable beforeTheTutorialMissionStarts_EffectHitRateTable;
+    LightconeTable beforeTheTutorialMissionStarts_EpTable;
 };

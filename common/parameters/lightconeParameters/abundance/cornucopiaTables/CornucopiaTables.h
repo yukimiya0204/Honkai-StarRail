@@ -9,12 +9,12 @@ public:
     ~CornucopiaTables();
 
     void Inititalize(int* level) override;
-    float getHealingBoostTables() const { return Cornucopia_HealingBoostTable.Get(); }
+    float getHealingBoostTables() const { return cornucopia_HealingBoostTable.Get(); }
     float getHealingBoostValue() const { return healingBoost; }
 
     float getHealingBoost() const { return healingBoost; }
 
 private:
-    LightconeTable Cornucopia_HealingBoostTable;
+    LightconeTable cornucopia_HealingBoostTable;
     const float healingBoost = 0;
 };

@@ -14,6 +14,7 @@ typedef float       AVValue;            //行動値
 #define MAX_ENEMY_SIZE 5    
 #define MAX_RELIC_SLOTS 6
 #define MAX_CHARACTER_LEVEL 80
+#define MAX_AUTO_TURNS 5000
 
 #define DEFAULT_RANDOM_SEED std::random_device rd; std::mt19937 gen(rd());
 
@@ -367,6 +368,7 @@ typedef enum {
 } AttackType;
 
 typedef enum {
+    Basic_Heal,
     Skill_Heal,
     Skill_Adjacent_Heal,
     EnhancedSkill_Heal,

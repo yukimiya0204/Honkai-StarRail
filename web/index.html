@@ -488,6 +488,125 @@
             position: relative;
         }
 
+        body.selection-mode {
+            display: flex;
+            flex-direction: column;
+            height: 100dvh;
+            overflow: hidden;
+        }
+        body.selection-mode > h1 {
+            flex: 0 0 auto;
+            font-size: clamp(18px, 4vw, 32px);
+            margin-bottom: 10px;
+        }
+        #screen-char.active {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+        }
+        #screen-char h3 {
+            margin: clamp(5px, 1vh, 15px) 0 6px;
+        }
+        #screen-char #active-slot-indicator {
+            margin-bottom: 6px !important;
+            padding: 6px 10px;
+        }
+        #screen-char #party-slots,
+        #screen-char #enemy-slots {
+            flex-wrap: nowrap;
+            gap: clamp(2px, 0.6vw, 10px);
+        }
+        #screen-char #party-slots .card,
+        #screen-char #enemy-slots .card {
+            width: min(160px, 18%);
+            min-width: 0;
+            height: clamp(52px, 17vh, 120px);
+        }
+        .selection-actions {
+            margin-top: auto;
+            justify-content: flex-end;
+            flex: 0 0 auto;
+        }
+        .selection-actions button {
+            flex: 0 1 190px;
+        }
+        #screen-char .selection-panel {
+            height: min(50vw, 100dvh);
+            max-height: 100dvh;
+        }
+        #screen-detail.active {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+        }
+        #detail-party-slots {
+            flex-wrap: nowrap;
+            justify-content: center;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 3px;
+            flex-shrink: 0;
+        }
+        #detail-party-slots .card {
+            width: 160px;
+            height: clamp(60px, 15vh, 120px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            color: #eee;
+        }
+        .detail-layout {
+            display: flex;
+            flex: 1;
+            min-height: 0;
+            gap: 16px;
+            margin-top: 12px;
+        }
+        .detail-nav {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 10px;
+            flex: 0 0 130px;
+        }
+        .detail-nav button {
+            flex: 0 0 auto;
+        }
+        .detail-nav button[aria-pressed="true"] {
+            outline: 2px solid #fff;
+        }
+        .detail-content {
+            flex: 1;
+            min-width: 0;
+            overflow-y: auto;
+        }
+        .detail-content h3 {
+            margin-top: 0;
+        }
+        .detail-page[hidden] {
+            display: none;
+        }
+        #available-lightcones {
+            justify-content: center;
+        }
+        .detail-actions {
+            margin: 10px 0 0;
+            flex-shrink: 0;
+        }
+        .detail-actions button {
+            flex: 0 0 auto;
+        }
+        @media (max-width: 600px) {
+            .detail-nav { flex-basis: 90px; }
+            .detail-nav button { padding: 10px 5px; }
+            #screen-char #party-slots .card b,
+            #screen-char #enemy-slots .card b { font-size: 11px; overflow-wrap: anywhere; }
+        }
+
         .selection-panel {
             position: fixed;
             top: 0;
@@ -656,7 +775,7 @@
 
     </style>
 </head>
-<body>
+<body class="selection-mode">
 <h1>⚔️ HSR Battle Simulator</h1>
 
 <!-- ===== 画面1：キャラ選択 ===== -->
@@ -669,21 +788,8 @@
         <!-- JSで4つのスロットを生成します -->
     </div>
 
-    <h3>光円錐装備</h3>
-    <div class="card-row" id="lightcone-slots">
-        <!-- JSで光円錐スロットを生成します -->
-    </div>
-
-    <h3>軌跡レベル</h3>
-    <p style="margin-bottom: 8px; color: #bbb; font-size: 13px;">通常攻撃: 1～7 / その他: 1～12（各項目を個別に設定）</p>
-    <div id="trajectory-slots"></div>
-
-    <h3>追加能力</h3>
-    <div id="additional-ability-slots"></div>
-
-    <div style="margin: 10px 0 16px; color: #bbb;">
-            まず各スロットのキャラクターを選択し、続けてそのキャラクターに装備する光円錐を選択してください。
-        </div>
+    <h3>敵編成 (最大5体)</h3>
+    <div class="card-row" id="enemy-slots"></div>
 
         <div id="char-selection-panel" class="selection-panel hidden">
             <h3>キャラクターを選択</h3>
@@ -692,26 +798,6 @@
                 <button class="btn-blue" onclick="closeCharacterSelection()">戻る</button>
             </div>
         </div>
-        <div id="lightcone-selection-panel" class="selection-panel hidden">
-            <h3>光円錐を選択</h3>
-            <div class="card-row" id="available-lightcones"></div>
-            <div class="btn-row">
-                <button class="btn-blue" onclick="closelightconeSelection()">戻る</button>
-            </div>
-        </div>
-
-    <div class="btn-row">
-        <button class="btn-gold" onclick="goToEnemySelect()">次へ →</button>
-    </div>
-</div>
-
-<!-- ===== 画面2：敵選択 ===== -->
-<div id="screen-enemy" class="screen">
-    <h3>敵編成 (最大5体)</h3>
-    <div class="card-row" id="enemy-slots">
-        <!-- JSで5つのスロットを生成します -->
-    </div>
-
     <div id="enemy-selection-modal" class="selection-panel hidden">
         <h3>敵を選択</h3>
         <div class="card-row" id="available-enemies"></div>
@@ -720,9 +806,44 @@
         </div>
     </div>
 
-    <div class="btn-row">
-        <button class="btn-blue" onclick="goToCharSelect()">← 戻る</button>
+    <div class="btn-row selection-actions">
         <button class="btn-gold" onclick="goToStatusConfirm()">次へ →</button>
+        <button class="btn-blue" onclick="openCharacterDetails()">キャラクター詳細</button>
+    </div>
+</div>
+
+<!-- ===== キャラクター詳細 ===== -->
+<div id="screen-detail" class="screen">
+    <h3>キャラクター詳細</h3>
+    <div class="card-row" id="detail-party-slots"></div>
+    <div class="detail-layout">
+        <nav class="detail-nav" aria-label="キャラクター詳細の種類">
+            <button class="btn-blue" data-detail-tab="lightcone" onclick="selectDetailTab('lightcone')">光円錐</button>
+            <button class="btn-blue" data-detail-tab="trajectory" onclick="selectDetailTab('trajectory')">軌跡</button>
+            <button class="btn-blue" data-detail-tab="relic" onclick="selectDetailTab('relic')">遺物</button>
+        </nav>
+        <div class="detail-content">
+            <section id="detail-lightcone" class="detail-page">
+                <h3>光円錐装備</h3>
+                <div class="card-row" id="lightcone-slots"></div>
+                <h3>光円錐を選択</h3>
+                <div class="card-row" id="available-lightcones"></div>
+            </section>
+            <section id="detail-trajectory" class="detail-page" hidden>
+                <h3>軌跡レベル</h3>
+                <p style="margin-bottom: 8px; color: #bbb; font-size: 13px;">通常攻撃: 1～7 / その他: 1～12（各項目を個別に設定）</p>
+                <div id="trajectory-slots"></div>
+                <h3>追加能力</h3>
+                <div id="additional-ability-slots"></div>
+            </section>
+            <section id="detail-relic" class="detail-page" hidden>
+                <h3>遺物</h3>
+                <p>遺物の選択機能は未実装です。</p>
+            </section>
+        </div>
+    </div>
+    <div class="btn-row detail-actions">
+        <button class="btn-blue" onclick="goToCharSelect()">← 編成に戻る</button>
     </div>
 </div>
 
@@ -810,7 +931,6 @@ let activeSlotIndex = 0;//現在どのスロットをいじっているか
 let enemySlots = [null, null, null, null, null]; // 敵用スロット（5枠）
 let activeEnemySlotIndex = 0; // 現在選択中の敵スロット
 let isCharacterSelectionOpen = false;
-let islightconeSelectionOpen = false;
 let isEnemySelectionOpen = false;
 
 //======画像の差し込み=====
@@ -1123,7 +1243,6 @@ async function loadlightcones() {
     }
 }
 
-// === ここから修正 ===
 // 既存のModuleがあれば維持し、なければ空のオブジェクトを作成
 window.Module = window.Module || {};//javascriptからC言語を操作するための橋
 
@@ -1181,10 +1300,7 @@ function renderPartySlots() {
             card.style.setProperty("--card-bg-opacity", CHARACTER_CARD_BG_OPACITY);
         }
 
-        const lightconeName = lightconeSlots[index] ? lightconeS.find(lc => lc.classkey === lightconeSlots[index] || lc.name === lightconeSlots[index]) : null;
-        const lightconeText = lightconeName ? getlightconeLabel(lightconeName) : "光円錐未選択";
-
-        card.innerHTML = `<div class="card-content"><b>${charName || "空き"}</b><div style="font-size: 0.85em; color: #ccc; margin-top: 6px;">${lightconeText}</div></div>`;
+        card.innerHTML = `<div class="card-content"><b>${charName || "空き"}</b></div>`;
 
         if (index === activeSlotIndex) {
             card.classList.add("selected");
@@ -1207,6 +1323,7 @@ function renderlightconeSlots() {
     div.innerHTML = "";
 
     partySlots.forEach((charName, index) => {
+        if (index !== activeSlotIndex || !charName) return;
         const card = document.createElement("div");
         card.className = "card";
         const lightcone = lightconeSlots[index] ? lightconeS.find(lc => lc.classkey === lightconeSlots[index] || lc.name === lightconeSlots[index]) : null;
@@ -1229,14 +1346,6 @@ function renderlightconeSlots() {
             card.classList.add("selected");
         }
 
-        if (!charName) {
-            card.style.opacity = "0.45";
-            card.style.cursor = "not-allowed";
-        } else {
-            card.onclick = () => {
-                openlightconeSelection(index);
-            };
-        }
         div.appendChild(card);
     });
     renderTrajectorySlots();
@@ -1249,17 +1358,9 @@ function renderTrajectorySlots() {
     div.innerHTML = "";
 
     partySlots.forEach((characterName, slotIndex) => {
+        if (slotIndex !== activeSlotIndex || !characterName) return;
         const column = document.createElement("div");
         column.className = "trajectory-slot";
-
-        if (!characterName) {
-            const emptyLabel = document.createElement("span");
-            emptyLabel.className = "trajectory-empty";
-            emptyLabel.textContent = "未選択";
-            column.appendChild(emptyLabel);
-            div.appendChild(column);
-            return;
-        }
 
         const title = document.createElement("strong");
         title.className = "trajectory-slot-title";
@@ -1305,17 +1406,9 @@ function renderAdditionalAbilitySlots() {
     div.innerHTML = "";
 
     partySlots.forEach((characterName, slotIndex) => {
+        if (slotIndex !== activeSlotIndex || !characterName) return;
         const column = document.createElement("div");
         column.className = "trajectory-slot";
-
-        if (!characterName) {
-            const emptyLabel = document.createElement("span");
-            emptyLabel.className = "trajectory-empty";
-            emptyLabel.textContent = "未選択";
-            column.appendChild(emptyLabel);
-            div.appendChild(column);
-            return;
-        }
 
         const title = document.createElement("strong");
         title.className = "trajectory-slot-title";
@@ -1345,33 +1438,10 @@ function renderAdditionalAbilitySlots() {
     });
 }
 
-function openlightconeSelection(index) {
-    activeSlotIndex = index;
-    islightconeSelectionOpen = true;
-    isCharacterSelectionOpen = false;
-    const charPanel = document.getElementById("char-selection-panel");
-    if (charPanel) charPanel.classList.add("hidden");
-    renderPartySlots();
-    renderlightconeSlots();
-    renderAvailablelightcones();
-    const panel = document.getElementById("lightcone-selection-panel");
-    if (panel) panel.classList.remove("hidden");
-}
-
-function closelightconeSelection() {
-    islightconeSelectionOpen = false;
-    const panel = document.getElementById("lightcone-selection-panel");
-    if (panel) panel.classList.add("hidden");
-    renderPartySlots();
-    renderlightconeSlots();
-}
-
 function openCharacterSelection(index) {
     activeSlotIndex = index;
     isCharacterSelectionOpen = true;
-    islightconeSelectionOpen = false;
-    const lightconePanel = document.getElementById("lightcone-selection-panel");
-    if (lightconePanel) lightconePanel.classList.add("hidden");
+    closeEnemySelection();
     renderPartySlots();
     renderlightconeSlots();
     renderAvailableChars();
@@ -1462,8 +1532,8 @@ function renderAvailablelightcones() {
     emptyCard.onclick = () => {
         lightconeSlots[activeSlotIndex] = null;
         renderPartySlots();
+        renderlightconeSlots();
         renderAvailablelightcones();
-        closelightconeSelection();
     };
     div.appendChild(emptyCard);
 
@@ -1485,12 +1555,19 @@ function renderAvailablelightcones() {
         card.onclick = () => {
             lightconeSlots[activeSlotIndex] = lightconeKey;
             renderPartySlots();
+            renderlightconeSlots();
             renderAvailablelightcones();
-            closelightconeSelection();
         };
         div.appendChild(card);
     });
 }
+
+
+function renderAvailableRelics() {
+    
+
+}
+
 
 function closeModal() {
     showScreen("screen-char");
@@ -1519,6 +1596,7 @@ function renderEnemySlots() {
 }
 
 function openEnemySelection(index) {
+    closeCharacterSelection();
     activeEnemySlotIndex = index;
     isEnemySelectionOpen = true;
 
@@ -1584,8 +1662,63 @@ function closeEnemyModal() {
 function showScreen(id){
     document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
     document.getElementById(id).classList.add("active");
+    document.body.classList.toggle("selection-mode", id === "screen-char" || id === "screen-detail");
 }
 
+function renderDetailPartySlots() {
+    const div = document.getElementById("detail-party-slots");
+    div.innerHTML = "";
+    partySlots.forEach((name, index) => {
+        if (!name) return;
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "card";
+        card.setAttribute("aria-pressed", String(index === activeSlotIndex));
+        if (index === activeSlotIndex) card.classList.add("selected");
+        if (CHARACTER_IMAGES[name]) {
+            card.classList.add("character-card");
+            card.style.setProperty("--card-bg", `url('${CHARACTER_IMAGES[name]}')`);
+            card.style.setProperty("--card-bg-opacity", CHARACTER_CARD_BG_OPACITY);
+        }
+        const content = document.createElement("span");
+        content.className = "card-content";
+        content.textContent = name;
+        card.appendChild(content);
+        card.onclick = () => {
+            activeSlotIndex = index;
+            renderDetailPartySlots();
+            renderlightconeSlots();
+            renderAvailablelightcones();
+        };
+        div.appendChild(card);
+    });
+}
+
+function selectDetailTab(tab) {
+    document.querySelectorAll(".detail-page").forEach(page => {
+        page.hidden = page.id !== `detail-${tab}`;
+    });
+    document.querySelectorAll("[data-detail-tab]").forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.detailTab === tab));
+    });
+    document.querySelector(".detail-content").scrollTop = 0;
+}
+
+function openCharacterDetails() {
+    const firstSelectedSlot = partySlots.findIndex(name => name !== null);
+    if (firstSelectedSlot === -1) {
+        alert("キャラクターを選択してください。");
+        return;
+    }
+    closeCharacterSelection();
+    closeEnemySelection();
+    activeSlotIndex = firstSelectedSlot;
+    renderDetailPartySlots();
+    renderlightconeSlots();
+    renderAvailablelightcones();
+    selectDetailTab("lightcone");
+    showScreen("screen-detail");
+}
 
 
 // ===== 画面1：キャラ選択 =====
@@ -1605,7 +1738,7 @@ function buildCharList(){
 }
 
 function goToEnemySelect(){
-    showScreen("screen-enemy");
+    goToCharSelect();
 }
 
 // ===== 画面2：敵選択 =====
@@ -1625,6 +1758,7 @@ function buildEnemyList(){
 }
 
 function goToCharSelect(){
+    closeCharacterSelection();
     closeEnemySelection();
     showScreen("screen-char");
 }
@@ -1638,6 +1772,7 @@ function allocateString(str) {
 }
 
 function goToStatusConfirm(){
+    closeCharacterSelection();
     closeEnemySelection();
     // モジュールの準備確認（ここが重要です）
     if (!Module._initBattle) {

@@ -9,8 +9,8 @@ public:
     ~MediationTables();
 
     void Inititalize(int* level) override;
-    float getSpdBoostTables() const { return Mediation_SpdBoostTable.Get(); }
+    float getSpdBoostTables() const { return mediation_SpdBoostTable.Get(); }
 
 private:
-    LightconeTable Mediation_SpdBoostTable;
+    LightconeTable mediation_SpdBoostTable;
 };

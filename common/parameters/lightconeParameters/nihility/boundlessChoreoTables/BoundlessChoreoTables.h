@@ -9,10 +9,10 @@ public:
     ~BoundlessChoreoTables();
 
     void Inititalize(int* level) override;
-    float getCritRateBoostTables() const { return BoundlessChoreo_CritRateBoostTable.Get(); }
-    float getCritDmgBoostTables() const { return BoundlessChoreo_CritDmgBoostTable.Get(); }
+    float getCritRateBoostTables() const { return boundlessChoreo_CritRateBoostTable.Get(); }
+    float getCritDmgBoostTables() const { return boundlessChoreo_CritDmgBoostTable.Get(); }
 
 private:
-    LightconeTable BoundlessChoreo_CritRateBoostTable;
-    LightconeTable BoundlessChoreo_CritDmgBoostTable;
+    LightconeTable boundlessChoreo_CritRateBoostTable;
+    LightconeTable boundlessChoreo_CritDmgBoostTable;
 };

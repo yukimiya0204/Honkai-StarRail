@@ -9,14 +9,14 @@ public:
     ~HolidayThermaeEscapadeTables();
 
     void Inititalize(int* level) override;
-    float getDmgBoostTables() const { return HolidayThermaeEscapade_DmgBoostTable.Get(); }
-    float getDmgTakenBoostTables() const { return HolidayThermaeEscapade_DmgTakenBoostTable.Get(); }
+    float getDmgBoostTables() const { return holidayThermaeEscapade_DmgBoostTable.Get(); }
+    float getDmgTakenBoostTables() const { return holidayThermaeEscapade_DmgTakenBoostTable.Get(); }
     float getBaseRateValue() const { return baseRate; }
 
     float& getBaseRate() { return baseRate; }
 
 private:
-    LightconeTable HolidayThermaeEscapade_DmgBoostTable;
-    LightconeTable HolidayThermaeEscapade_DmgTakenBoostTable;
+    LightconeTable holidayThermaeEscapade_DmgBoostTable;
+    LightconeTable holidayThermaeEscapade_DmgTakenBoostTable;
     float baseRate = 100.0f;
 };

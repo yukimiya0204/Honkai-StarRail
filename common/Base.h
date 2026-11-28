@@ -9,6 +9,9 @@ class BattleContext;
 class Enemy;
 class Character;
 
+// @class Base : 敵・キャラクター必要最低限処理
+
+
 class Base{
 public:
 

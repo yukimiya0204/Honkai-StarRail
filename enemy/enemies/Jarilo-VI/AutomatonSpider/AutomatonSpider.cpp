@@ -12,7 +12,7 @@ AutomatonSpider::AutomatonSpider()
     name = "AutomatonSpider";
     id = EnemyLoader::nameToId(name);
     enemy_id = get_next_enemyId();
-    RamPercent = 2.0f;
+    ramPercent = 2.0f;
     isModule = false;
     
     status = CharacterJson::loadEnemyStatus(name);

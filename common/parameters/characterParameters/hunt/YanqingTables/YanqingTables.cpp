@@ -5,13 +5,13 @@ YanqingTables::YanqingTables() {}
 YanqingTables::~YanqingTables() {}
 
 void YanqingTables::Inititalize(Status* status) {
-	Yanqing_BasicTrajectoryTable.Initialize({ 0.50f, 0.60f, 0.70f, 0.80f, 0.90f, 1.00f, 1.10f }, status->BasicTrajectory);
-	Yanqing_SkillTrajectoryTable.Initialize({ 1.10f, 1.21f, 1.32f, 1.43f, 1.54f, 1.65f, 1.7875f, 1.925f, 2.0625f, 2.20f, 2.31f, 2.42f }, status->SkillTrajectory);
-	Yanqing_UltTrajectoryTable.Initialize({ 0.30f, 0.32f, 0.34f, 0.36f, 0.38f, 0.40f, 0.425f, 0.45f, 0.475f, 0.50f, 0.52f, 0.54f }, status->UltTrajectory);
-	Yanqing_UltCritDmgTrajctoryTable.Initialize({ 2.10f, 2.24f, 2.38f, 2.52f, 2.66f, 2.80f, 2.975f, 3.15f, 3.325f, 3.50f, 3.64f, 3.78f }, status->UltTrajectory);
-	Yanqing_GiftCritRateTrajectoryTable.Initialize({ 0.15f, 0.155f, 0.16f, 0.165f, 0.17f, 0.175f, 0.18125f, 0.1875f, 0.19375f, 0.20f, 0.205f, 0.21f }, status->GiftTrajectory);
-	Yanqing_GiftCritDmgTrajectoryTable.Initialize({ 0.15f, 0.165f, 0.18f, 0.195f, 0.21f, 0.225f, 0.24375f, 0.2625f, 0.28125f, 0.30f, 0.315f, 0.33f }, status->GiftTrajectory);
-	Yanqing_GiftFixedRateTrajectoryTable.Initialize({ 0.50f, 0.51f, 0.52f, 0.53f, 0.54f, 0.55f, 0.5625f, 0.575f, 0.5875f, 0.60f, 0.61f, 0.62f }, status->GiftTrajectory);
-	Yanqing_GiftFollowUpTrajectoryTable.Initialize({ 0.25f, 0.275f, 0.30f, 0.325f, 0.35f, 0.375f, 0.40625f, 0.4375f, 0.46875f, 0.50f, 0.525f, 0.55f }, status->GiftTrajectory);
-	Yanqing_GiftAdditionalTrajectoryTable.Initialize({ 0.25f, 0.275f, 0.30f, 0.325f, 0.35f, 0.375f, 0.40625f, 0.4375f, 0.46875f, 0.50f, 0.525f, 0.55f }, status->GiftTrajectory);
+	yanqing_BasicTrajectoryTable.Initialize({ 0.50f, 0.60f, 0.70f, 0.80f, 0.90f, 1.00f, 1.10f }, status->basicTrajectory);
+	yanqing_SkillTrajectoryTable.Initialize({ 1.10f, 1.21f, 1.32f, 1.43f, 1.54f, 1.65f, 1.7875f, 1.925f, 2.0625f, 2.20f, 2.31f, 2.42f }, status->skillTrajectory);
+	yanqing_UltTrajectoryTable.Initialize({ 0.30f, 0.32f, 0.34f, 0.36f, 0.38f, 0.40f, 0.425f, 0.45f, 0.475f, 0.50f, 0.52f, 0.54f }, status->ultTrajectory);
+	yanqing_UltCritDmgTrajctoryTable.Initialize({ 2.10f, 2.24f, 2.38f, 2.52f, 2.66f, 2.80f, 2.975f, 3.15f, 3.325f, 3.50f, 3.64f, 3.78f }, status->ultTrajectory);
+	yanqing_GiftCritRateTrajectoryTable.Initialize({ 0.15f, 0.155f, 0.16f, 0.165f, 0.17f, 0.175f, 0.18125f, 0.1875f, 0.19375f, 0.20f, 0.205f, 0.21f }, status->giftTrajectory);
+	yanqing_GiftCritDmgTrajectoryTable.Initialize({ 0.15f, 0.165f, 0.18f, 0.195f, 0.21f, 0.225f, 0.24375f, 0.2625f, 0.28125f, 0.30f, 0.315f, 0.33f }, status->giftTrajectory);
+	yanqing_GiftFixedRateTrajectoryTable.Initialize({ 0.50f, 0.51f, 0.52f, 0.53f, 0.54f, 0.55f, 0.5625f, 0.575f, 0.5875f, 0.60f, 0.61f, 0.62f }, status->giftTrajectory);
+	yanqing_GiftFollowUpTrajectoryTable.Initialize({ 0.25f, 0.275f, 0.30f, 0.325f, 0.35f, 0.375f, 0.40625f, 0.4375f, 0.46875f, 0.50f, 0.525f, 0.55f }, status->giftTrajectory);
+	yanqing_GiftAdditionalTrajectoryTable.Initialize({ 0.25f, 0.275f, 0.30f, 0.325f, 0.35f, 0.375f, 0.40625f, 0.4375f, 0.46875f, 0.50f, 0.525f, 0.55f }, status->giftTrajectory);
 }

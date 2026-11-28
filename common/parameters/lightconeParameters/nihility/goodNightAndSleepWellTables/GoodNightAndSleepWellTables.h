@@ -9,8 +9,8 @@ public:
     ~GoodNightAndSleepWellTables();
 
     void Inititalize(int* level) override;
-    float getDmgBoostTables() const { return GoodNightAndSleepWell_DmgBoostTable.Get(); }
+    float getDmgBoostTables() const { return goodNightAndSleepWell_DmgBoostTable.Get(); }
 
 private:
-    LightconeTable GoodNightAndSleepWell_DmgBoostTable;
+    LightconeTable goodNightAndSleepWell_DmgBoostTable;
 };

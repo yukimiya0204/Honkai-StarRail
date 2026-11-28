@@ -39,7 +39,7 @@ void QuidProQuo::onMyTurnStart(BattleContext& ctx, CharacterID characterId)
 {
     std::vector<Character*> targetParty;
     for (Character* member : ctx.getParty()) {
-        if (member->status.CurrentEP < member->status.MaxEP * 0.5f){
+        if (member->status.currentEP < member->status.maxEP * 0.5f){
             targetParty.push_back(member);
         }
     }

@@ -9,10 +9,10 @@ public:
     ~NowhereToRunTables();
 
     void Inititalize(int* level) override;
-    float getAtkBoostTables() const { return NowhereToRun_AtkBoostTable.Get(); }
-    float getHealMultiplierTables() const { return NowhereToRun_HealMultiplierTable.Get(); }
+    float getAtkBoostTables() const { return nowhereToRun_AtkBoostTable.Get(); }
+    float getHealMultiplierTables() const { return nowhereToRun_HealMultiplierTable.Get(); }
 
 private:
-    LightconeTable NowhereToRun_AtkBoostTable;
-    LightconeTable NowhereToRun_HealMultiplierTable;
+    LightconeTable nowhereToRun_AtkBoostTable;
+    LightconeTable nowhereToRun_HealMultiplierTable;
 };

@@ -9,8 +9,8 @@ public:
     ~MeshingCogsTables();
 
     void Inititalize(int* level) override;
-    float getEPTables() const { return MeshingCogs_EPTable.Get(); }
+    float getEPTables() const { return meshingCogs_EPTable.Get(); }
 
 private:
-    LightconeTable MeshingCogs_EPTable;
+    LightconeTable meshingCogs_EPTable;
 };

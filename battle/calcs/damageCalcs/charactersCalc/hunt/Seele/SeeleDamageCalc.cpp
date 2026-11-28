@@ -29,14 +29,14 @@ float SeeleDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c->status.RealAtk, Basic_HitCount(HitCount), 0),
+                BaseDmg_calc(c->status.realAtk, Basic_HitCount(HitCount), 0),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
-                DamageCoefficient_calc(c->status.Quantum_DMG_Boost, c->status.Basic_DMG_Boost),
-                WeakMultiplier(c->status.Weaken),
+                DamageCoefficient_calc(c->status.quantum_DMG_Boost, c->status.basic_DMG_Boost),
+                WeakMultiplier(c->status.weaken),
                 DamageCalc_defMultiplier(e->status.Level,
                 c->status.Level, e->status.Def, 0.0f, c->status.def_Ignore),
-                AttributeRes_calc(e->status.Quantum_RES, c->status.Quantum_RES_PEN),
-                DMGTaken_calc(c->status.Quantum_DMG_Taken, c->status.Basic_DMG_Taken),
+                AttributeRes_calc(e->status.quantum_RES, c->status.quantum_RES_PEN),
+                DMGTaken_calc(c->status.quantum_DMG_Taken, c->status.basic_DMG_Taken),
                 DMG_Mitigation_Multiplier(e->buffs),
                 BreakMulti_calc(e->status.Toughness),
                 &e->status
@@ -48,14 +48,14 @@ float SeeleDamageCalc::Skill_DamageCalc(Character* c, Enemy* e, int HitCount, bo
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c->status.RealAtk, Skill_HitCount(HitCount), 0),
+                BaseDmg_calc(c->status.realAtk, Skill_HitCount(HitCount), 0),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
-                DamageCoefficient_calc(c->status.Quantum_DMG_Boost, c->status.Skill_DMG_Boost),
-                WeakMultiplier(c->status.Weaken),
+                DamageCoefficient_calc(c->status.quantum_DMG_Boost, c->status.skill_DMG_Boost),
+                WeakMultiplier(c->status.weaken),
                 DamageCalc_defMultiplier(e->status.Level,
                 c->status.Level, e->status.Def, 0.0f, c->status.def_Ignore),
-                AttributeRes_calc(e->status.Quantum_RES, c->status.Quantum_RES_PEN),
-                DMGTaken_calc(c->status.Quantum_DMG_Taken, c->status.Skill_DMG_Taken),
+                AttributeRes_calc(e->status.quantum_RES, c->status.quantum_RES_PEN),
+                DMGTaken_calc(c->status.quantum_DMG_Taken, c->status.skill_DMG_Taken),
                 DMG_Mitigation_Multiplier(e->buffs),
                 BreakMulti_calc(e->status.Toughness),
                 &e->status
@@ -68,14 +68,14 @@ float SeeleDamageCalc::Ult_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c->status.RealAtk, mTable->getUltTrajectoryMultiplier(), BaseDmg_Additive_calc(c, ctx, e, "ult")),
+                BaseDmg_calc(c->status.realAtk, mTable->getUltTrajectoryMultiplier(), BaseDmg_Additive_calc(c, ctx, e, "ult")),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
-                DamageCoefficient_calc(c->status.Quantum_DMG_Boost, c->status.Ult_DMG_Boost),
-                WeakMultiplier(c->status.Weaken),
+                DamageCoefficient_calc(c->status.quantum_DMG_Boost, c->status.ult_DMG_Boost),
+                WeakMultiplier(c->status.weaken),
                 DamageCalc_defMultiplier(e->status.Level,
                 c->status.Level, e->status.Def, 0.0f, c->status.def_Ignore),
-                AttributeRes_calc(e->status.Quantum_RES, c->status.Quantum_RES_PEN),
-                DMGTaken_calc(c->status.Quantum_DMG_Taken, c->status.Ult_DMG_Taken),
+                AttributeRes_calc(e->status.quantum_RES, c->status.quantum_RES_PEN),
+                DMGTaken_calc(c->status.quantum_DMG_Taken, c->status.ult_DMG_Taken),
                 DMG_Mitigation_Multiplier(e->buffs),
                 BreakMulti_calc(e->status.Toughness),
                 &e->status

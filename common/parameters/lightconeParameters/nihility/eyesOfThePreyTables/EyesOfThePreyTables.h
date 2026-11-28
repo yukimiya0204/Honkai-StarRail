@@ -9,10 +9,10 @@ public:
     ~EyesOfThePreyTables();
 
     void Inititalize(int* level) override;
-    float getEffectHitBoostTables() const { return EyesOfThePrey_EffectHitBoostTable.Get(); }
-    float getDotDmgBoostTables() const { return EyesOfThePrey_DotDmgBoostTable.Get(); }
+    float getEffectHitBoostTables() const { return eyesOfThePrey_EffectHitBoostTable.Get(); }
+    float getDotDmgBoostTables() const { return eyesOfThePrey_DotDmgBoostTable.Get(); }
 
 private:
-    LightconeTable EyesOfThePrey_EffectHitBoostTable;
-    LightconeTable EyesOfThePrey_DotDmgBoostTable;
+    LightconeTable eyesOfThePrey_EffectHitBoostTable;
+    LightconeTable eyesOfThePrey_DotDmgBoostTable;
 };

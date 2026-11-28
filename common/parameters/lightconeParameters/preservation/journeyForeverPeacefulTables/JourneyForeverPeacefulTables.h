@@ -9,10 +9,10 @@ public:
     ~JourneyForeverPeacefulTables();
 
     void Inititalize(int* level) override;
-    float getShieldBoostTables() const { return JourneyForeverPeaceful_ShieldBoostTable.Get(); }
-    float getDmgBoostTables() const { return JourneyForeverPeaceful_DmgBoostTable.Get(); }
+    float getShieldBoostTables() const { return journeyForeverPeaceful_ShieldBoostTable.Get(); }
+    float getDmgBoostTables() const { return journeyForeverPeaceful_DmgBoostTable.Get(); }
 
 private:
-    LightconeTable JourneyForeverPeaceful_ShieldBoostTable;
-    LightconeTable JourneyForeverPeaceful_DmgBoostTable;
+    LightconeTable journeyForeverPeaceful_ShieldBoostTable;
+    LightconeTable journeyForeverPeaceful_DmgBoostTable;
 };

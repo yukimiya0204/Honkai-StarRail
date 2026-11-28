@@ -58,20 +58,20 @@ void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCou
         if(characterSettings != nullptr){
             const int* settings = characterSettings + i * CHARACTER_SETTINGS_PER_SLOT;
             const int* levels = settings;
-            party[i]->status.BasicTrajectory = levels[0];
-            party[i]->status.SkillTrajectory = levels[1];
-            party[i]->status.UltTrajectory = levels[2];
-            party[i]->status.GiftTrajectory = levels[3];
-            party[i]->status.SkillTrajectory_Main = levels[1];
-            party[i]->status.SkillTrajectory_Sub = levels[1];
+            party[i]->status.basicTrajectory = levels[0];
+            party[i]->status.skillTrajectory = levels[1];
+            party[i]->status.ultTrajectory = levels[2];
+            party[i]->status.giftTrajectory = levels[3];
+            party[i]->status.skillTrajectory_Main = levels[1];
+            party[i]->status.skillTrajectory_Sub = levels[1];
             if(party[i]->status.name == "Clara"){
-                party[i]->status.ClaraSkillSvargTrajectory = levels[1];
-                party[i]->status.ClaraUltDmgReduceTrajectory = levels[2];
-                party[i]->status.ClaraUltSvargTrajectory = levels[2];
+                party[i]->status.claraSkillSvargTrajectory = levels[1];
+                party[i]->status.claraUltDmgReduceTrajectory = levels[2];
+                party[i]->status.claraUltSvargTrajectory = levels[2];
             }
-            party[i]->status.AdditionalAbility1_isOn = settings[4] != 0;
-            party[i]->status.AdditionalAbility2_isOn = settings[5] != 0;
-            party[i]->status.AdditionalAbility3_isOn = settings[6] != 0;
+            party[i]->status.additionalAbility1_isOn = settings[4] != 0;
+            party[i]->status.additionalAbility2_isOn = settings[5] != 0;
+            party[i]->status.additionalAbility3_isOn = settings[6] != 0;
         }
         if(i < (int)lcKeys.size() && !lcKeys[i].empty()){
             Lightcone* lc = CharacterFactory::createlightconeByKey(lcKeys[i]);
@@ -105,61 +105,22 @@ void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCou
 
 EMSCRIPTEN_KEEPALIVE
 void status_CalcAgain(bool check){
-for(int i = 0; i < party.size(); i++){
-    Character* c = party[i]; 
-    c->Status_Atk_calc(check);
-    /*printf("[%s atk] AddedAtkNotGame=%d AddedAtkValue=%d AddedAtkGame=%d AddedAtk=%d Atk=%d\n",
-        c->status.name.c_str(), 
-        c->status.AddedAtkNotGame,
-        c->status.AtkValue, 
-        c->status.AddedAtkGame, 
-        c->status.AddedAtk, 
-        c->status.Atk);
-    */
-
-    // DEF
-    c->Status_Def_calc(check);
-    /*printf("[c def] AddedDefNotGame=%d AddedDefValue=%d AddedDefGame=%d AddedDef=%d Def=%d\n", 
-        c->status.AddedDefNotGame,
-        c->status.DefValue,
-        c->status.AddedDefGame, 
-        c->status.AddedDef, 
-        c->status.Def);
-    */
-    // HP
-    c->Status_Hp_calc(check);
-    /*printf("[c hp] AddedHpNotGame=%d AddedHpValue=%d AddedHpGame=%d AddedHp=%d Hp=%d CurrentHp=%d MaxHp=%d\n", 
-        c->status.AddedHpNotGame,
-        c->status.HpValue,
-        c->status.AddedHpGame, 
-        c->status.AddedHp, 
-        c->status.Hp,
-        c->status.CurrentHp,
-        c->status.MaxHp);
-    */
-    // SPD
-    c->Status_Spd_calc(check);
-    /*printf("[c spd] AddedSpdNotGame=%d AddedSpdValue=%d AddedSpdGame=%d AddedSpd=%d Spd=%d\n", 
-        c->status.AddedSpdNotGame,
-        c->status.SpdValue,
-        c->status.AddedSpdGame, 
-        c->status.AddedSpd, 
-        c->status.Spd);
-    */
+    for(int i = 0; i < party.size(); i++){
+        Character* c = party[i]; 
+        c->Status_Atk_calc(check);
+        c->Status_Def_calc(check);
+        c->Status_Hp_calc(check);
+        c->Status_Spd_calc(check);
     }
 
     for(int i = 0; i < enemies.size(); i++){
         Enemy* e = enemies[i]; 
-        //ATK
         e->Status_Atk_calc(check);
-        // DEF
         e->Status_Def_calc(check);
-        // HP
         e->Status_Hp_calc(check);
-        // SPD
         e->Status_Spd_calc(check);
     }
-    }
+}
 
 EMSCRIPTEN_KEEPALIVE
 const char* getBattleState(){
@@ -174,137 +135,137 @@ const char* getBattleState(){
             //名前
             << "\"name\":\"" << c->status.name << "\","
             << "\"trajectory\":{"
-            << "\"BasicTrajectory\":" << c->status.BasicTrajectory << ","
-            << "\"SkillTrajectory\":" << c->status.SkillTrajectory << ","
-            << "\"UltTrajectory\":" << c->status.UltTrajectory << ","
-            << "\"GiftTrajectory\":" << c->status.GiftTrajectory << ","
-            << "\"SkillTrajectory_Main\":" << c->status.SkillTrajectory_Main << ","
-            << "\"SkillTrajectory_Sub\":" << c->status.SkillTrajectory_Sub << ","
-            << "\"ClaraSkillSvargTrajectory\":" << c->status.ClaraSkillSvargTrajectory << ","
-            << "\"ClaraUltDmgReduceTrajectory\":" << c->status.ClaraUltDmgReduceTrajectory << ","
-            << "\"ClaraUltSvargTrajectory\":" << c->status.ClaraUltSvargTrajectory << "},"
+            << "\"BasicTrajectory\":" << c->status.basicTrajectory << ","
+            << "\"SkillTrajectory\":" << c->status.skillTrajectory << ","
+            << "\"UltTrajectory\":" << c->status.ultTrajectory << ","
+            << "\"GiftTrajectory\":" << c->status.giftTrajectory << ","
+            << "\"SkillTrajectory_Main\":" << c->status.skillTrajectory_Main << ","
+            << "\"SkillTrajectory_Sub\":" << c->status.skillTrajectory_Sub << ","
+            << "\"ClaraSkillSvargTrajectory\":" << c->status.claraSkillSvargTrajectory << ","
+            << "\"ClaraUltDmgReduceTrajectory\":" << c->status.claraUltDmgReduceTrajectory << ","
+            << "\"ClaraUltSvargTrajectory\":" << c->status.claraUltSvargTrajectory << "},"
             << "\"hellscape\":" << (dynamic_cast<Blade*>(c) != nullptr && dynamic_cast<Blade*>(c)->isHellscape() ? "true" : "false") << ","
             //HP
-            << "\"hp\":"    << c->status.Hp << ","
+            << "\"hp\":"    << c->status.hp << ","
             << "\"maxHp\":" << c->status.MaxHp << ","
             << "\"currentHp\":" << c->status.CurrentHp << ","
             //シールド
-            << "\"shield\":" << c->status.Shield << ","
-            << "\"maxShield\":" << c->status.MaxShield << ","
-            << "\"addedHpGame\":" << c->status.AddedHpGame << ","
-            << "\"addedHpNotGame\":" << c->status.AddedHpNotGame << ","
-            << "\"addedHp\":"    << c->status.AddedHp << ","
-            << "\"hpValue\":"    << c->status.HpValue << ","
+            << "\"shield\":" << c->status.shield << ","
+            << "\"maxShield\":" << c->status.maxShield << ","
+            << "\"addedHpGame\":" << c->status.addedHpGame << ","
+            << "\"addedHpNotGame\":" << c->status.addedHpNotGame << ","
+            << "\"addedHp\":"    << c->status.addedHp << ","
+            << "\"hpValue\":"    << c->status.hpValue << ","
             //SP
-            << "\"sp\":"    << sim.SkillPoints << ","
+            << "\"sp\":"    << sim.skillPoints << ","
             //ATK
             << "\"atk\":"    << c->status.Atk << ","
-            << "\"addedAtkGame\":" << c->status.AddedAtkGame << ","
-            << "\"addedAtkNotGame\":" << c->status.AddedAtkNotGame << ","
-            << "\"addedAtk\":"    << c->status.AddedAtk << ","
-            << "\"realAtk\":"    << c->status.RealAtk << ","
+            << "\"addedAtkGame\":" << c->status.addedAtkGame << ","
+            << "\"addedAtkNotGame\":" << c->status.addedAtkNotGame << ","
+            << "\"addedAtk\":"    << c->status.addedAtk << ","
+            << "\"realAtk\":"    << c->status.realAtk << ","
             << "\"atkValue\":"    << c->status.AtkValue << ","
             // DEF関連の追加
             << "\"def\":"           << c->status.Def << ","
-            << "\"addedDefGame\":"  << c->status.AddedDefGame << ","
-            << "\"addedDefNotGame\":" << c->status.AddedDefNotGame << ","
-            << "\"addedDef\":"      << c->status.AddedDef << ","
-            << "\"realDef\":"       << c->status.RealDef << ","
-            << "\"defValue\":"      << c->status.DefValue << ","
+            << "\"addedDefGame\":"  << c->status.addedDefGame << ","
+            << "\"addedDefNotGame\":" << c->status.addedDefNotGame << ","
+            << "\"addedDef\":"      << c->status.addedDef << ","
+            << "\"realDef\":"       << c->status.realDef << ","
+            << "\"defValue\":"      << c->status.defValue << ","
 
             // SPD関連の追加
-            << "\"spd\":"           << c->status.Spd << ","
-            << "\"addedSpdGame\":"  << c->status.AddedSpdGame << ","
-            << "\"addedSpdNotGame\":" << c->status.AddedSpdNotGame << ","
-            << "\"addedSpd\":"      << c->status.AddedSpd << ","
-            << "\"realSpd\":"       << c->status.RealSpd << ","
-            << "\"spdValue\":"      << c->status.SpdValue << ","
-            << "\"spd\":"   << c->status.Spd << ","
+            << "\"spd\":"           << c->status.spd << ","
+            << "\"addedSpdGame\":"  << c->status.addedSpdGame << ","
+            << "\"addedSpdNotGame\":" << c->status.addedSpdNotGame << ","
+            << "\"addedSpd\":"      << c->status.addedSpd << ","
+            << "\"realSpd\":"       << c->status.realSpd << ","
+            << "\"spdValue\":"      << c->status.spdValue << ","
+            << "\"spd\":"   << c->status.spd << ","
             //会心系
-            << "\"critRate\":" << (c->status.CritRate * 100.0f) << ","
+            << "\"critRate\":" << (c->status.critRate * 100.0f) << ","
             << "\"critDmg\":"  << (c->status.CritDmg * 100.0f) << ","
             //その他特殊
             //撃破特攻
-            << "\"breakEff\":" << (c->status.BreakEff * 100.0f) << ","
+            << "\"breakEff\":" << (c->status.breakEff * 100.0f) << ","
             //EP
-            << "\"ep\":"    << (int)c->status.CurrentEP << ","
-            << "\"maxEp\":" << (int)c->status.MaxEP << ","
+            << "\"ep\":"    << (int)c->status.currentEP << ","
+            << "\"maxEp\":" << (int)c->status.maxEP << ","
              //EP回復効率
-            << "\"energyRegene\":" << (c->status.EnergyRegene * 100.0f) << ","
+            << "\"energyRegene\":" << (c->status.energyRegene * 100.0f) << ","
             //効果命中・効果抵抗
             << "\"effectHit\":" << (c->status.EffectHit * 100.0f) << ","
-            << "\"effectRes\":" << (c->status.EffectRes * 100.0f) << ","
-            << "\"bleedRes\":" << (c->status.Bleed_RES * 100.0f) << ","
-            << "\"burnRes\":" << (c->status.Burn_RES * 100.0f) << ","
-            << "\"frozenRes\":" << (c->status.Frozen_RES * 100.0f) << ","
-            << "\"shockRes\":" << (c->status.Shock_RES * 100.0f) << ","
-            << "\"windSheerRes\":" << (c->status.WindShear_RES * 100.0f) << ","
-            << "\"entanglementRes\":" << (c->status.Entanglement_RES * 100.0f) << ","
-            << "\"imprisonmentRes\":" << (c->status.Imprisonment_RES * 100.0f) << ","
-            << "\"controlEffectsRes\":" << (c->status.ControlEffects_RES * 100.0f) << ","
+            << "\"effectRes\":" << (c->status.effectRes * 100.0f) << ","
+            << "\"bleedRes\":" << (c->status.bleed_RES * 100.0f) << ","
+            << "\"burnRes\":" << (c->status.burn_RES * 100.0f) << ","
+            << "\"frozenRes\":" << (c->status.frozen_RES * 100.0f) << ","
+            << "\"shockRes\":" << (c->status.shock_RES * 100.0f) << ","
+            << "\"windSheerRes\":" << (c->status.windShear_RES * 100.0f) << ","
+            << "\"entanglementRes\":" << (c->status.entanglement_RES * 100.0f) << ","
+            << "\"imprisonmentRes\":" << (c->status.imprisonment_RES * 100.0f) << ","
+            << "\"controlEffectsRes\":" << (c->status.controlEffects_RES * 100.0f) << ","
             //愉悦度
-            << "\"elation\":" << (c->status.Elation * 100.0f) << ","
+            << "\"elation\":" << (c->status.elation * 100.0f) << ","
 
-            << "\"fire_Dmg_Boost\":" << (c->status.Fire_DMG_Boost * 100.0f) << ","
-            << "\"ice_Dmg_Boost\":" << (c->status.Ice_DMG_Boost * 100.0f) << ","
-            << "\"lightning_Dmg_Boost\":" << (c->status.Lightning_DMG_Boost * 100.0f) << ","
-            << "\"wind_Dmg_Boost\":" << (c->status.Wind_DMG_Boost * 100.0f) << ","
-            << "\"imaginary_Dmg_Boost\":" << (c->status.Imaginary_DMG_Boost * 100.0f) << ","
-            << "\"quantum_Dmg_Boost\":" << (c->status.Quantum_DMG_Boost * 100.0f) << ","
-            << "\"physical_Dmg_Boost\":" << (c->status.Physical_DMG_Boost * 100.0f) << ","
-            << "\"fire_RES_PEN\":" << (c->status.Fire_RES_PEN * 100.0f) << ","
-            << "\"ice_RES_PEN\":" << (c->status.Ice_RES_PEN * 100.0f) << ","
-            << "\"lightning_RES_PEN\":" << (c->status.Lightning_RES_PEN * 100.0f) << ","
-            << "\"wind_RES_PEN\":" << (c->status.Wind_RES_PEN * 100.0f) << ","
-            << "\"imaginary_RES_PEN\":" << (c->status.Imaginary_RES_PEN * 100.0f) << ","
-            << "\"quantum_RES_PEN\":" << (c->status.Quantum_RES_PEN * 100.0f) << ","
-            << "\"physical_RES_PEN\":" << (c->status.Physical_RES_PEN * 100.0f) << ","
+            << "\"fire_Dmg_Boost\":" << (c->status.fire_DMG_Boost * 100.0f) << ","
+            << "\"ice_Dmg_Boost\":" << (c->status.ice_DMG_Boost * 100.0f) << ","
+            << "\"lightning_Dmg_Boost\":" << (c->status.lightning_DMG_Boost * 100.0f) << ","
+            << "\"wind_Dmg_Boost\":" << (c->status.wind_DMG_Boost * 100.0f) << ","
+            << "\"imaginary_Dmg_Boost\":" << (c->status.imaginary_DMG_Boost * 100.0f) << ","
+            << "\"quantum_Dmg_Boost\":" << (c->status.quantum_DMG_Boost * 100.0f) << ","
+            << "\"physical_Dmg_Boost\":" << (c->status.physical_DMG_Boost * 100.0f) << ","
+            << "\"fire_RES_PEN\":" << (c->status.fire_RES_PEN * 100.0f) << ","
+            << "\"ice_RES_PEN\":" << (c->status.ice_RES_PEN * 100.0f) << ","
+            << "\"lightning_RES_PEN\":" << (c->status.lightning_RES_PEN * 100.0f) << ","
+            << "\"wind_RES_PEN\":" << (c->status.wind_RES_PEN * 100.0f) << ","
+            << "\"imaginary_RES_PEN\":" << (c->status.imaginary_RES_PEN * 100.0f) << ","
+            << "\"quantum_RES_PEN\":" << (c->status.quantum_RES_PEN * 100.0f) << ","
+            << "\"physical_RES_PEN\":" << (c->status.physical_RES_PEN * 100.0f) << ","
             // ％バフ関連
-            << "\"hpBoost\":" << (c->status.HpBoost * 100.0f) << ","
-            << "\"atkBoost\":" << (c->status.AtkBoost * 100.0f) << ","
-            << "\"defBoost\":" << (c->status.DefBoost * 100.0f) << ","
-            << "\"spdBoost\":" << (c->status.SpdBoost * 100.0f) << ","
+            << "\"hpBoost\":" << (c->status.hpBoost * 100.0f) << ","
+            << "\"atkBoost\":" << (c->status.atkBoost * 100.0f) << ","
+            << "\"defBoost\":" << (c->status.defBoost * 100.0f) << ","
+            << "\"spdBoost\":" << (c->status.spdBoost * 100.0f) << ","
             << "\"healingBoost\":" << (c->status.outGoingHealingBoost * 100.0f) << ","
             << "\"outGoingHealingBoost\":" << (c->status.outGoingHealingBoost * 100.0f) << ","
             << "\"inComingHealingBoost\":" << (c->status.inComingHealingBoost * 100.0f) << ","
             << "\"inComingHealingReduction\":" << (c->status.inComingHealingReduction * 100.0f) << ","
 
             // 与ダメージバフ％
-            << "\"basic_DMG_Boost\":" << (c->status.Basic_DMG_Boost * 100.0f) << ","
-            << "\"skill_DMG_Boost\":" << (c->status.Skill_DMG_Boost * 100.0f) << ","
-            << "\"ult_DMG_Boost\":" << (c->status.Ult_DMG_Boost * 100.0f) << ","
-            << "\"follow_DMG_Boost\":" << (c->status.Follow_DMG_Boost * 100.0f) << ","
-            << "\"dot_DMG_Boost\":" << (c->status.Dot_DMG_Boost * 100.0f) << ","
-            << "\"additional_DMG_Boost\":" << (c->status.Additional_DMG_Boost * 100.0f) << ","
+            << "\"basic_DMG_Boost\":" << (c->status.basic_DMG_Boost * 100.0f) << ","
+            << "\"skill_DMG_Boost\":" << (c->status.skill_DMG_Boost * 100.0f) << ","
+            << "\"ult_DMG_Boost\":" << (c->status.ult_DMG_Boost * 100.0f) << ","
+            << "\"follow_DMG_Boost\":" << (c->status.follow_DMG_Boost * 100.0f) << ","
+            << "\"dot_DMG_Boost\":" << (c->status.dot_DMG_Boost * 100.0f) << ","
+            << "\"additional_DMG_Boost\":" << (c->status.additional_DMG_Boost * 100.0f) << ","
 
             // 防御無視
             << "\"def_Ignore\":" << (c->status.def_Ignore * 100.0f) << ","
 
             // 属性耐性
-            << "\"physical_RES\":" << (c->status.Physical_RES * 100.0f) << ","
-            << "\"fire_RES\":" << (c->status.Fire_RES * 100.0f) << ","
-            << "\"ice_RES\":" << (c->status.Ice_RES * 100.0f) << ","
-            << "\"lightning_RES\":" << (c->status.Lightning_RES * 100.0f) << ","
-            << "\"wind_RES\":" << (c->status.Wind_RES * 100.0f) << ","
-            << "\"quantum_RES\":" << (c->status.Quantum_RES * 100.0f) << ","
-            << "\"imaginary_RES\":" << (c->status.Imaginary_RES * 100.0f) << ","
+            << "\"physical_RES\":" << (c->status.physical_RES * 100.0f) << ","
+            << "\"fire_RES\":" << (c->status.fire_RES * 100.0f) << ","
+            << "\"ice_RES\":" << (c->status.ice_RES * 100.0f) << ","
+            << "\"lightning_RES\":" << (c->status.lightning_RES * 100.0f) << ","
+            << "\"wind_RES\":" << (c->status.wind_RES * 100.0f) << ","
+            << "\"quantum_RES\":" << (c->status.quantum_RES * 100.0f) << ","
+            << "\"imaginary_RES\":" << (c->status.imaginary_RES * 100.0f) << ","
 
             // 被ダメージボーナス
-            << "\"physical_DMG_Taken\":" << (c->status.Physical_DMG_Taken * 100.0f) << ","
-            << "\"fire_DMG_Taken\":" << (c->status.Fire_DMG_Taken * 100.0f) << ","
-            << "\"ice_DMG_Taken\":" << (c->status.Ice_DMG_Taken * 100.0f) << ","
-            << "\"lightning_DMG_Taken\":" << (c->status.Lightning_DMG_Taken * 100.0f) << ","
-            << "\"wind_DMG_Taken\":" << (c->status.Wind_DMG_Taken * 100.0f) << ","
-            << "\"quantum_DMG_Taken\":" << (c->status.Quantum_DMG_Taken * 100.0f) << ","
-            << "\"imaginary_DMG_Taken\":" << (c->status.Imaginary_DMG_Taken * 100.0f) << ","
-            << "\"basic_DMG_Taken\":" << (c->status.Basic_DMG_Taken * 100.0f) << ","
-            << "\"skill_DMG_Taken\":" << (c->status.Skill_DMG_Taken * 100.0f) << ","
-            << "\"ult_DMG_Taken\":" << (c->status.Ult_DMG_Taken * 100.0f) << ","
-            << "\"follow_DMG_Taken\":" << (c->status.Follow_DMG_Taken * 100.0f) << ","
-            << "\"dot_DMG_Taken\":" << (c->status.Dot_DMG_Taken * 100.0f) << ","
-            << "\"additional_DMG_Taken\":" << (c->status.Additional_DMG_Taken * 100.0f)<< ","
-            << "\"dmg_Migration\":" << (c->status.Dmg_Migration * 100.0f) << ","
-            << "\"weaken\":" << (c->status.Weaken * 100.0f) << ","
+            << "\"physical_DMG_Taken\":" << (c->status.physical_DMG_Taken * 100.0f) << ","
+            << "\"fire_DMG_Taken\":" << (c->status.fire_DMG_Taken * 100.0f) << ","
+            << "\"ice_DMG_Taken\":" << (c->status.ice_DMG_Taken * 100.0f) << ","
+            << "\"lightning_DMG_Taken\":" << (c->status.lightning_DMG_Taken * 100.0f) << ","
+            << "\"wind_DMG_Taken\":" << (c->status.wind_DMG_Taken * 100.0f) << ","
+            << "\"quantum_DMG_Taken\":" << (c->status.quantum_DMG_Taken * 100.0f) << ","
+            << "\"imaginary_DMG_Taken\":" << (c->status.imaginary_DMG_Taken * 100.0f) << ","
+            << "\"basic_DMG_Taken\":" << (c->status.basic_DMG_Taken * 100.0f) << ","
+            << "\"skill_DMG_Taken\":" << (c->status.skill_DMG_Taken * 100.0f) << ","
+            << "\"ult_DMG_Taken\":" << (c->status.ult_DMG_Taken * 100.0f) << ","
+            << "\"follow_DMG_Taken\":" << (c->status.follow_DMG_Taken * 100.0f) << ","
+            << "\"dot_DMG_Taken\":" << (c->status.dot_DMG_Taken * 100.0f) << ","
+            << "\"additional_DMG_Taken\":" << (c->status.additional_DMG_Taken * 100.0f)<< ","
+            << "\"dmg_Migration\":" << (c->status.dmg_Migration * 100.0f) << ","
+            << "\"weaken\":" << (c->status.weaken * 100.0f) << ","
             << "\"isFrozen\":" << (c->isFrozen() ? "true" : "false") << ","
             << "\"isImprisoned\":" << ((c->isImprisoned() || c->isBuffIdActive(DEBUFFID_IMPRISMONMENT) || c->isBuffIdActive(DEBUFFID_WELT_IMPRISONED)) ? "true" : "false") << ","
             << "\"buffs\": [";
@@ -323,12 +284,12 @@ const char* getBattleState(){
             //名前
             << "\"name\":\"" << e->name << "\","
             //Hp
-            << "\"hp\":"         << e->status.Hp << ","
+            << "\"hp\":"         << e->status.hp << ","
             << "\"currentHp\":"         << e->status.CurrentHp << ","
             << "\"maxHp\":"         << e->status.MaxHp << ","
             //シールド
-            << "\"shield\":" << e->status.Shield << ","
-            << "\"maxShield\":" << e->status.MaxShield << ","
+            << "\"shield\":" << e->status.shield << ","
+            << "\"maxShield\":" << e->status.maxShield << ","
             //レベル
             << "\"level\":"         << e->status.Level << ","
             //靭性
@@ -356,7 +317,7 @@ const char* getBattleState(){
         // あとはそれを使うだけ
         ss << "{"
         << "\"name\":\"" << unitName << "\","
-        << "\"actionValue\":" << units[i].ActionValue
+        << "\"actionValue\":" << units[i].actionValue
         << "}";
         }
 
@@ -374,7 +335,6 @@ const char* getBattleState(){
 // ===== ターンを進めて次の味方ターンまで自動進行 =====
 // 戻り値: 0=継続 1=勝利 2=敗北
 static int advanceUntilPlayerTurn(){
-    const int MAX_AUTO_TURNS = 5000;
     printf("DEBUG: Entering loop. Party size: %zu, Enemies size: %zu\n", party.size(), enemies.size());
     for(int i = 0; i < MAX_AUTO_TURNS; i++){
         
@@ -389,8 +349,7 @@ static int advanceUntilPlayerTurn(){
         // ActionPoints を進める
         ap.ActionPoints_plus();
         ap.ActionValue_calc();
-        // 誰か一人でもActionValueが計算されているか確認
-        //printf("DEBUG: First unit AV: %f\n", ap.units[0].ActionValue);
+        //次のターンに動くunitを取得
         TurnUnit* next = ap.getNext();
         if(!next) continue;
         
@@ -403,8 +362,7 @@ static int advanceUntilPlayerTurn(){
         c->onTurnStartToCheckBuffs(ctx);
         c->onAlive(ctx);
         c->onTurnStart(ctx);
-        if(!c->isSamePath) continue;          // ← ガード追加
-        c->lightcone->onTurnStart(ctx, c->id);
+        if(!c->isSamePath) c->lightcone->onTurnStart(ctx, c->id);
         
         status_CalcAgain(true);//ステータス再計算
     }
@@ -431,12 +389,10 @@ static int advanceUntilPlayerTurn(){
             status_CalcAgain(true);//ステータス再計算
             printf("[a] name : %s id : %d\n",c->status.name.c_str(), c->id);
             currentActiveIndex = getCharacterIndex(c);
-            //if(c->isAdditionalTurn) printf("[oneMore] %s\n", c->status.name.c_str());
             return 0;
         } else {
             // 敵のターン → 自動で行動
             Enemy* e = (Enemy*)next->unit;
-            //printf("check3\n");
             e->tickDebuffs(ctx);
             if(e->isTurnSkip) { e->isTurnSkip = false; continue;}
             e->onTurnStartToResetStack(ctx);
@@ -759,7 +715,7 @@ const char* getBattleLog(){
     void EMSCRIPTEN_KEEPALIVE resetBattle() {
 
         // 1. BattleSimulator のSPを強制的に0にする
-        sim.SkillPoints = 3;
+        sim.skillPoints = 3;
 
        // 2. 他のグローバル変数のクリーンアップ
         for(auto& c : party) delete c;

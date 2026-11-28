@@ -9,9 +9,9 @@ public:
     ~SomethingIrreplaceableTables();
 
     void Inititalize(int* level) override;
-    float getAttackBoostTables() const { return SomethingIrreplaceable_AttackBoostTable.Get(); }
-    float getHpBoostTables() const { return SomethingIrreplaceable_HpBoostTable.Get(); }
-    float getDmgBoostTables() const { return SomethingIrreplaceable_DmgBoostTable.Get(); }
+    float getAttackBoostTables() const { return somethingIrreplaceable_AttackBoostTable.Get(); }
+    float getHpBoostTables() const { return somethingIrreplaceable_HpBoostTable.Get(); }
+    float getDmgBoostTables() const { return somethingIrreplaceable_DmgBoostTable.Get(); }
     float getAttackBoostValue() const { return getAttackBoostTables(); }
     float getDmgBoostValue() const { return getDmgBoostTables(); }
     float getHpHealValue() const { return getHpBoostTables(); }
@@ -23,8 +23,8 @@ public:
     int& getNew_CurrentHp() { return new_CurrentHp; }
 
 private:
-    const LightconeTable SomethingIrreplaceable_AttackBoostTable;
-    const LightconeTable SomethingIrreplaceable_HpBoostTable;
-    const LightconeTable SomethingIrreplaceable_DmgBoostTable;
+    const LightconeTable somethingIrreplaceable_AttackBoostTable;
+    const LightconeTable somethingIrreplaceable_HpBoostTable;
+    const LightconeTable somethingIrreplaceable_DmgBoostTable;
     int new_CurrentHp = 0;
 };

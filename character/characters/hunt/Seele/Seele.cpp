@@ -126,7 +126,7 @@ void Seele::additionalTurn()
 //昇格２  ========完成=========
 void Seele::applyAdditional1()
 {
-    if (!status.AdditionalAbility1_isOn) return;
+    if (!status.additionalAbility1_isOn) return;
     BuffEntry buff;
         buff.sourceId   = this->id;
         buff.uniqueId   = -1; // 固有IDは-1に設定
@@ -179,7 +179,7 @@ void Seele::applyAdditional1()
 //昇格４ 
 void Seele::applyAdditional2()
 {
-    if(isBuffIdActive(BUFFID_SEELE_ZOUHUKU) && status.AdditionalAbility2_isOn)
+    if(isBuffIdActive(BUFFID_SEELE_ZOUHUKU) && status.additionalAbility2_isOn)
     {
         BuffEntry buff;
         buff.sourceId   = this->id;
@@ -205,7 +205,7 @@ void Seele::applyAdditional2()
 
 void Seele::applyAdditional3(BattleContext& ctx)
 {
-    if(!status.AdditionalAbility3_isOn) return;
+    if(!status.additionalAbility3_isOn) return;
     ActionPoints& ap = ctx.getActionPoints();
     ap.ActionPoints_plus_percent(ap.getSearchUnit(this), 0.20f);
 }

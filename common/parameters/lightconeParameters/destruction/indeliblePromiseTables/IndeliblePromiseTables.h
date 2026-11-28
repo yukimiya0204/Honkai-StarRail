@@ -9,10 +9,10 @@ public:
     ~IndeliblePromiseTables();
 
     void Inititalize(int* level) override;
-    float getBreakEffectTables() const { return IndeliblePromise_BreakEffectTable.Get(); }
-    float getCritRateBoostTables() const { return IndeliblePromise_CritRateBoostTable.Get(); }
+    float getBreakEffectTables() const { return indeliblePromise_BreakEffectTable.Get(); }
+    float getCritRateBoostTables() const { return indeliblePromise_CritRateBoostTable.Get(); }
 
 private:
-    LightconeTable IndeliblePromise_BreakEffectTable;
-    LightconeTable IndeliblePromise_CritRateBoostTable;
+    LightconeTable indeliblePromise_BreakEffectTable;
+    LightconeTable indeliblePromise_CritRateBoostTable;
 };

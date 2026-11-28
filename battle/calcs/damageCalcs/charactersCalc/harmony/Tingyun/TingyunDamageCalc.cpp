@@ -29,14 +29,14 @@ float TingyunDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c->status.RealAtk, mTable->getBasicTrajectoryMultiplier(), 0),
+                BaseDmg_calc(c->status.realAtk, mTable->getBasicTrajectoryMultiplier(), 0),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
-                DamageCoefficient_calc(c->status.Lightning_DMG_Boost, c->status.Basic_DMG_Boost),
-                WeakMultiplier(c->status.Weaken),
+                DamageCoefficient_calc(c->status.lightning_DMG_Boost, c->status.basic_DMG_Boost),
+                WeakMultiplier(c->status.weaken),
                 DamageCalc_defMultiplier(e->status.Level,
                 c->status.Level, e->status.Def, 0.0f, c->status.def_Ignore),
-                AttributeRes_calc(e->status.Lightning_RES, c->status.Lightning_RES_PEN),
-                DMGTaken_calc(c->status.Lightning_DMG_Taken, c->status.Basic_DMG_Taken),
+                AttributeRes_calc(e->status.lightning_RES, c->status.lightning_RES_PEN),
+                DMGTaken_calc(c->status.lightning_DMG_Taken, c->status.basic_DMG_Taken),
                 DMG_Mitigation_Multiplier(e->buffs),
                 BreakMulti_calc(e->status.Toughness),
                 &e->status
@@ -51,14 +51,14 @@ float TingyunDamageCalc::Additional1_DamageCalc(Character* c, Enemy* e,
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c->status.RealAtk, mTable->getFollowUpTrajectoryMultiplier(), 0),
+                BaseDmg_calc(c->status.realAtk, mTable->getFollowUpTrajectoryMultiplier(), 0),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
-                DamageCoefficient_calc(c->status.Lightning_DMG_Boost, c->status.Additional_DMG_Boost),
-                WeakMultiplier(c->status.Weaken),
+                DamageCoefficient_calc(c->status.lightning_DMG_Boost, c->status.additional_DMG_Boost),
+                WeakMultiplier(c->status.weaken),
                 DamageCalc_defMultiplier(e->status.Level,
                 c->status.Level,  e->status.Def, 0.0f, c->status.def_Ignore),
-                AttributeRes_calc(e->status.Lightning_RES, c->status.Lightning_RES_PEN),
-                DMGTaken_calc(c->status.Lightning_DMG_Taken, c->status.Additional_DMG_Taken),
+                AttributeRes_calc(e->status.lightning_RES, c->status.lightning_RES_PEN),
+                DMGTaken_calc(c->status.lightning_DMG_Taken, c->status.additional_DMG_Taken),
                 DMG_Mitigation_Multiplier(e->buffs),
                 BreakMulti_calc(e->status.Toughness),
                 &e->status

@@ -9,8 +9,8 @@ public:
     ~LandausChoiceTables();
 
     void Inititalize(int* level) override;
-    float getAggroAndMigrationBoostTables() const { return LandausChoice_AggroAndMigrationBoostTable.Get(); }
+    float getAggroAndMigrationBoostTables() const { return landausChoice_AggroAndMigrationBoostTable.Get(); }
 
 private:
-    LightconeTable LandausChoice_AggroAndMigrationBoostTable;
+    LightconeTable landausChoice_AggroAndMigrationBoostTable;
 };

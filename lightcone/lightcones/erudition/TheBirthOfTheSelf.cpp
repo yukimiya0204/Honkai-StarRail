@@ -41,7 +41,7 @@ void TheBirthOfTheSelf::onWarmerInspectEnemy(BattleContext& ctx , Enemy* enemy, 
     if (enemy->status.CurrentHp * 2 > enemy->status.MaxHp) return;  
 
     if (!isActivated) {
-        character->status.Follow_DMG_Boost += mTable.getFollowDmgBoostTables();
+        character->status.follow_DMG_Boost += mTable.getFollowDmgBoostTables();
         isActivated = true;
     }
 }
@@ -50,7 +50,7 @@ void TheBirthOfTheSelf::onWarmerInspectEnemyEnd(BattleContext& ctx , Enemy*, Cha
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     if (isActivated) {
-        character->status.Follow_DMG_Boost -= mTable.getFollowDmgBoostTables();
+        character->status.follow_DMG_Boost -= mTable.getFollowDmgBoostTables();
         isActivated = false;
     }
 }

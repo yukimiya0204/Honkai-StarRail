@@ -9,10 +9,10 @@ public:
     ~ReturnToDarknessTables();
 
     void Inititalize(int* level) override;
-    float getCritRateBoostTables() const { return ReturnToDarkness_CritRateBoostTable.Get(); }
-    float getBaseRateTables() const { return ReturnToDarkness_BaseRateTable.Get(); }
+    float getCritRateBoostTables() const { return returnToDarkness_CritRateBoostTable.Get(); }
+    float getBaseRateTables() const { return returnToDarkness_BaseRateTable.Get(); }
 
 private:
-    LightconeTable ReturnToDarkness_CritRateBoostTable;
-    LightconeTable ReturnToDarkness_BaseRateTable;
+    LightconeTable returnToDarkness_CritRateBoostTable;
+    LightconeTable returnToDarkness_BaseRateTable;
 };

@@ -9,8 +9,8 @@ public:
     ~VoidTables();
 
     void Inititalize(int* level) override;
-    float getEffectHitRateTables() const { return Void_EffectHitRateTable.Get(); }
+    float getEffectHitRateTables() const { return void_EffectHitRateTable.Get(); }
 
 private:
-    LightconeTable Void_EffectHitRateTable;
+    LightconeTable void_EffectHitRateTable;
 };

@@ -9,8 +9,8 @@ public:
     ~ChorusTables();
 
     void Inititalize(int* level) override;
-    float getAttackBoostTables() const { return Chorus_AttackBoostTable.Get(); }
+    float getAttackBoostTables() const { return chorus_AttackBoostTable.Get(); }
 
 private:
-    LightconeTable Chorus_AttackBoostTable;
+    LightconeTable chorus_AttackBoostTable;
 };

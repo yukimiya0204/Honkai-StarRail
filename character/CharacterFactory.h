@@ -7,6 +7,9 @@ class Character;
 class Enemy;
 class Lightcone;
 
+// @class CharacterFactory : キャラクターポインタ作成
+
+
 class CharacterFactory{
 public:
     //単体生成

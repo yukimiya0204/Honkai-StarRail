@@ -15,7 +15,7 @@ ActionPoints::ActionPoints()
 void ActionPoints::Add_Character(Character* c){
     TurnUnit u;
     u.ActionPoints = 0;
-    u.ActionValue = 0;
+    u.actionValue = 0;
     u.isCharacter = true;
     printf("Add_Character id : %d\n", c->id);
     u.unit = (void*)c;
@@ -25,7 +25,7 @@ void ActionPoints::Add_Character(Character* c){
 void ActionPoints::Add_Enemy(Enemy* e){
     TurnUnit u;
     u.ActionPoints = 0;
-    u.ActionValue = 0;
+    u.actionValue = 0;
     u.isCharacter = false;
     u.unit = (void*)e;
     units.push_back(u);
@@ -38,11 +38,11 @@ void ActionPoints::ActionPoints_plus(){
     for(auto& u : units){
         if(u.isCharacter){
             Character* c = (Character*)u.unit;
-            u.ActionPoints += c->status.Spd;
+            u.ActionPoints += c->status.spd;
             //printf("[Character]%f\n", u.ActionPoints);
         }else{
             Enemy* e = (Enemy*)u.unit;
-            u.ActionPoints += e->status.Spd;
+            u.ActionPoints += e->status.spd;
             //printf("[Enemy]%f\n", u.ActionPoints);
         }
     }
@@ -67,12 +67,12 @@ void ActionPoints::ActionValue_calc(){
     for(auto& u : units){
         if(u.isCharacter){
             Character* c = (Character*)u.unit;
-            u.ActionValue = (BASE_AV - u.ActionPoints) / (float)c->status.Spd;
-            ActionValue_Clamp(&u.ActionValue);
+            u.actionValue = (BASE_AV - u.ActionPoints) / (float)c->status.spd;
+            ActionValue_Clamp(&u.actionValue);
         }else{
             Enemy* e = (Enemy*)u.unit;
-            u.ActionValue = (BASE_AV - u.ActionPoints) / (float)e->status.Spd;
-            ActionValue_Clamp(&u.ActionValue);
+            u.actionValue = (BASE_AV - u.ActionPoints) / (float)e->status.spd;
+            ActionValue_Clamp(&u.actionValue);
         }
     }
 }
@@ -111,11 +111,11 @@ int ActionPoints::ActionPoints_additionalTurn(Character* c, const std::vector<Ch
     return targetIndex;
 }
 
-void ActionPoints::ActionValue_Clamp(float* ActionValue){
+void ActionPoints::ActionValue_Clamp(float* actionValue){
     //*ActionValue = std::ceil(*ActionValue)  ceil関数 <cmath>をインクルードする必要があるよ
-    float a = *ActionValue;
+    float a = *actionValue;
     if(a-(int)a != 0){
-        *ActionValue = (int)a + 1.0f;        
+        *actionValue = (int)a + 1.0f;        
     }
 }   
 
@@ -125,7 +125,7 @@ void ActionPoints::ActionValue_Clamp(float* ActionValue){
 void ActionPoints::ActionPoints_sort(){
     std::sort(units.begin(), units.end(), 
         [](const TurnUnit& a, const TurnUnit& b){
-            return a.ActionValue < b.ActionValue;
+            return a.actionValue < b.actionValue;
         }
     );
    
@@ -148,7 +148,7 @@ TurnUnit* ActionPoints::getNext(){
             units[i].ActionPoints = 0;//クランプ
         }
     }
-    if(units[0].ActionValue <= 0){
+    if(units[0].actionValue <= 0){
          return &units[0];
     }
     return nullptr;

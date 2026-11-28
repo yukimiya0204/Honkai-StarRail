@@ -9,12 +9,12 @@ public:
     ~ArrowsTables();
 
     void Inititalize(int* level) override;
-    float getCritRateTables() const { return Arrows_CritRateTable.Get(); }
+    float getCritRateTables() const { return arrows_CritRateTable.Get(); }
     float getCritRateBoostValue() const { return critRateBoost; }
 
     float& getCritRateBoost() { return critRateBoost; }
 
 private:
-    LightconeTable Arrows_CritRateTable;
+    LightconeTable arrows_CritRateTable;
     float critRateBoost = 0;
 };

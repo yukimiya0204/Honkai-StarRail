@@ -9,8 +9,8 @@ public:
     ~SubscribeForMoreTables();
 
     void Inititalize(int* level) override;
-    float getDmgBoostTables() const { return SubscribeForMore_DmgBoostTable.Get(); }
+    float getDmgBoostTables() const { return subscribeForMore_DmgBoostTable.Get(); }
 
 private:
-    LightconeTable SubscribeForMore_DmgBoostTable;
+    LightconeTable subscribeForMore_DmgBoostTable;
 };

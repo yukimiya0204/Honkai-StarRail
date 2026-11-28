@@ -41,7 +41,7 @@ void DestinysThreadsForewoven::onEquip(BattleContext& ctx, CharacterID character
 void DestinysThreadsForewoven::onBattleStart(BattleContext& ctx , CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
-    int stack = character->status.RealDef / mTable.getThreshold();
+    int stack = character->status.realDef / mTable.getThreshold();
 
     BuffEntry buff = {};
     buff.sourceId = character->id;
@@ -69,7 +69,7 @@ void DestinysThreadsForewoven::onTurnStart(BattleContext& ctx, CharacterID chara
         return;
     }
     character->removeBuffEffect(*buff);
-    int stack = character->status.RealDef / mTable.getThreshold();
+    int stack = character->status.realDef / mTable.getThreshold();
 
     buff->value = std::min(mTable.getDmgBoostTables() * stack, mTable.getMaxDmgBoostTables());
     buff->stack = std::min(stack, mTable.getMaxStack());

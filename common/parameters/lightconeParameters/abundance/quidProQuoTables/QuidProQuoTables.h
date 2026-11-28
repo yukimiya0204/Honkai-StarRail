@@ -9,8 +9,8 @@ public:
     ~QuidProQuoTables();
 
     void Inititalize(int* level) override;
-    float getEPTables() const { return QuidProQuo_EPTable.Get(); }
+    float getEPTables() const { return quidProQuo_EPTable.Get(); }
 
 private:
-    LightconeTable QuidProQuo_EPTable;
+    LightconeTable quidProQuo_EPTable;
 };

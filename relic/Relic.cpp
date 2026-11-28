@@ -27,50 +27,50 @@ Relic Relic_init(){
 static void applyStatusValue(Status* s, SubStatusType type, float value, const Status* baseStatus){
     switch(type){
         case SUBSTAT_HP_FLAT:
-            s->HpValue += (int)value;
+            s->hpValue += (int)value;
             break;
         case SUBSTAT_HP_PERCENT:
-            s->HpBoost += value;
+            s->hpBoost += value;
             break;
         case SUBSTAT_ATK_FLAT:
             s->AtkValue += (int)value;
             break;
         case SUBSTAT_ATK_PERCENT:
-            s->AtkBoost += value;
+            s->atkBoost += value;
             //printf("[substat]%d\n", s->AddedAtkNotGame);
             break;
         case SUBSTAT_DEF_FLAT:
-            s->DefValue += (int)value;
+            s->defValue += (int)value;
             break;
         case SUBSTAT_DEF_PERCENT:
-            s->DefBoost += value;
+            s->defBoost += value;
             break;
         case SUBSTAT_SPD:
-            s->SpdValue += (int)value;
+            s->spdValue += (int)value;
             break;
         case SUBSTAT_SPD_PERCENT:
-            s->SpdBoost += value;
+            s->spdBoost += value;
             break;
         case SUBSTAT_CRIT_RATE:
-            s->CritRate += value;
+            s->critRate += value;
             break;
         case SUBSTAT_CRIT_DMG:
             s->CritDmg += value;
             break;
         case SUBSTAT_BREAK_EFF:
-            s->BreakEff += value;
+            s->breakEff += value;
             break;
         case SUBSTAT_HEALINGBOOST:
             s->outGoingHealingBoost += value;
             break;
         case SUBSTAT_ENERGYREGENE:
-            s->EnergyRegene += value;
+            s->energyRegene += value;
             break;
         case SUBSTAT_EFFECT_HIT:
             s->EffectHit += value;
             break;
         case SUBSTAT_EFFECT_RES:
-            s->EffectRes += value;
+            s->effectRes += value;
             break;
         default:
             //printf("[Relic applyStatusType関数]未対応のSubStatusType\n");
@@ -109,5 +109,5 @@ void Relic_Debug(int num, Status* s){
 // 共通のデバッグ出力関数
 void Relic_PrintStatusDebug(const char* label, const Status& s) {
     printf("%s AddedHpNotGame=%d, AddedAtkNotGame=%d, AddedDefNotGame=%d, AddedSpdNotGame=%d\n", 
-           label, s.AddedHpNotGame, s.AddedAtkNotGame, s.AddedDefNotGame, s.AddedSpdNotGame);
+           label, s.addedHpNotGame, s.addedAtkNotGame, s.addedDefNotGame, s.addedSpdNotGame);
 }

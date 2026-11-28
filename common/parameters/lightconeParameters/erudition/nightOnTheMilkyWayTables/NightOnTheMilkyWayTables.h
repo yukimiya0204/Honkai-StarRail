@@ -9,8 +9,8 @@ public:
     ~NightOnTheMilkyWayTables();
 
     void Inititalize(int* level) override;
-    float getDmgBoostTables() const { return NightOnTheMilkyWay_DmgBoostTable.Get(); }
-    float getAttackBoostTables() const { return NightOnTheMilkyWay_AttackBoostTable.Get(); }
+    float getDmgBoostTables() const { return nightOnTheMilkyWay_DmgBoostTable.Get(); }
+    float getAttackBoostTables() const { return nightOnTheMilkyWay_AttackBoostTable.Get(); }
     int getNewStacksValue() const { return newStacks; }
     int getCurrentStacksValue() const { return currentStacks; }
     float getAttackBoostValue() const { return attackBoost; }
@@ -22,8 +22,8 @@ public:
     float& getDmgBoost() { return dmgBoost; }
 
 private:
-    LightconeTable NightOnTheMilkyWay_DmgBoostTable;
-    LightconeTable NightOnTheMilkyWay_AttackBoostTable;
+    LightconeTable nightOnTheMilkyWay_DmgBoostTable;
+    LightconeTable nightOnTheMilkyWay_AttackBoostTable;
     int newStacks = 0;
     int currentStacks = 0;
     float attackBoost = 0;

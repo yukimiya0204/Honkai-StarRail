@@ -9,10 +9,10 @@ public:
     ~RiverFlowsInSpringTables();
 
     void Inititalize(int* level) override;
-    float getSpdBoostTables() const { return RiverFlowsInSpring_SpdBoostTable.Get(); }
-    float getDmgBoostTables() const { return RiverFlowsInSpring_DmgBoostTable.Get(); }
+    float getSpdBoostTables() const { return riverFlowsInSpring_SpdBoostTable.Get(); }
+    float getDmgBoostTables() const { return riverFlowsInSpring_DmgBoostTable.Get(); }
 
 private:
-    LightconeTable RiverFlowsInSpring_SpdBoostTable;
-    LightconeTable RiverFlowsInSpring_DmgBoostTable;
+    LightconeTable riverFlowsInSpring_SpdBoostTable;
+    LightconeTable riverFlowsInSpring_DmgBoostTable;
 };

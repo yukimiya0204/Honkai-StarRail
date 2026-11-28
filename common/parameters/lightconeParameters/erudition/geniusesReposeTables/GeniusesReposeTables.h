@@ -9,10 +9,10 @@ public:
     ~GeniusesReposeTables();
 
     void Inititalize(int* level) override;
-    float getAtkBoostTables() const { return GeniusesRepose_AtkBoostTable.Get(); }
-    float getCritDmgBoostTables() const { return GeniusesRepose_CritDmgBoostTable.Get(); }
+    float getAtkBoostTables() const { return geniusesRepose_AtkBoostTable.Get(); }
+    float getCritDmgBoostTables() const { return geniusesRepose_CritDmgBoostTable.Get(); }
 
 private:
-    LightconeTable GeniusesRepose_AtkBoostTable;
-    LightconeTable GeniusesRepose_CritDmgBoostTable;
+    LightconeTable geniusesRepose_AtkBoostTable;
+    LightconeTable geniusesRepose_CritDmgBoostTable;
 };

@@ -46,7 +46,7 @@ void TrendOfTheUniversalMarket::onHit(BattleContext& ctx, Enemy* enemy, Characte
     (
         mTable.getBaseRateTables(),
         character->status.EffectHit,
-        enemy->status.EffectRes,
+        enemy->status.effectRes,
         0.0f
     );
 

@@ -9,8 +9,8 @@ public:
     ~LingeringTearTables();
 
     void Inititalize(int* level) override;
-    float getCritDmgTables() const { return LingeringTear_CritDmgTable.Get(); }
+    float getCritDmgTables() const { return lingeringTear_CritDmgTable.Get(); }
 
 private:
-    LightconeTable LingeringTear_CritDmgTable;
+    LightconeTable lingeringTear_CritDmgTable;
 };

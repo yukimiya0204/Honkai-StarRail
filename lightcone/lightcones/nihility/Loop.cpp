@@ -4,7 +4,7 @@
 #include "..\..\..\character\Character.h"
 
 Loop::Loop(int rank)
-    : InspectBoosted(false)
+    : inspectBoosted(false)
 {
     id = lightcone_ID_Loop;
     name = "Loop";
@@ -48,7 +48,7 @@ void Loop::onInspectEnemy(BattleContext& ctx, Enemy* target, CharacterID charact
     if(target->isBuffTypeActive(DEBUFF_SPD_DOWN))
     {
        character->applyBuffEffect(buff);
-       InspectBoosted = true;
+       inspectBoosted = true;
     }
         
 }
@@ -57,10 +57,10 @@ void Loop::onInspectEnemyEnd(BattleContext& ctx, Enemy* target, CharacterID char
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     if(target == nullptr) return;
-    if(InspectBoosted)
+    if(inspectBoosted)
     {
         character->removeBuffEffect(buff);
-        InspectBoosted = false;
+        inspectBoosted = false;
     }
 }
 

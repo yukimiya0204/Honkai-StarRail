@@ -65,7 +65,7 @@ void HolidayThermaeEscapade::onAttackEnd(BattleContext& ctx, std::vector<Enemy*>
         (
             mTable.getBaseRate(),
             character->status.EffectHit, 
-            enemy->status.EffectRes,
+            enemy->status.effectRes,
             0.0f
         );
         if(RandomGen::getRandomFloat() <= rate)

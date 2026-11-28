@@ -10,25 +10,25 @@ public:
 
 
 	// Basic attack parameters
-	inline float getBasicTrajectoryMultiplier() const { return Bronya_BasicTrajectoryTable.Get(); }
+	inline float getBasicTrajectoryMultiplier() const { return bronya_BasicTrajectoryTable.Get(); }
 	inline float getBasicAttackEP() { return basicAttackEP; }
 	inline float getBasicAttackReduction() { return basicAttackReduction; }
 
 	// Skill parameters
-	inline float getSkillTrajectoryMultiplier() const { return Bronya_SkillTrajectoryTable.Get(); }
+	inline float getSkillTrajectoryMultiplier() const { return bronya_SkillTrajectoryTable.Get(); }
 	inline int getSkillBuffDuration() { return skillBuffDuration; }
 	inline float getSkillEP() { return skillEP; }
 
 	// Ult parameters
-	inline float getUltAtttackBoostTrajectoryMultiplier() const { return Bronya_UltAtttackBoostTrajectoryTable.Get(); }
-	inline float getUltCritDmgTrajectoryMultiplier() const { return Bronya_UltCritDmgTrajectoryTable.Get(); }
-	inline float getUltConstantCritDmgTrajectoryMultiplier() const { return Bronya_UltConstantCritDmgTrajectoryTable.Get(); }
+	inline float getUltAtttackBoostTrajectoryMultiplier() const { return bronya_UltAtttackBoostTrajectoryTable.Get(); }
+	inline float getUltCritDmgTrajectoryMultiplier() const { return bronya_UltCritDmgTrajectoryTable.Get(); }
+	inline float getUltConstantCritDmgTrajectoryMultiplier() const { return bronya_UltConstantCritDmgTrajectoryTable.Get(); }
 	inline int getUltAttackBoostBuffDuration() { return ultAttackBoostBuffDuration; }
 	inline int getUltCritDamageBuffDuration() { return ultCritDamageBuffDuration; }
 	inline float getUltEP() { return ultEP; }
 
 	// Gift parameters
-	inline float getFollowUpTrajectoryMultiplier() const { return Bronya_GiftTrajectoryTable.Get(); }
+	inline float getFollowUpTrajectoryMultiplier() const { return bronya_GiftTrajectoryTable.Get(); }
 
 	// Additional ability parameters
 	// Additional ability 1
@@ -42,7 +42,7 @@ public:
 private:
 //Basic attack parameters
 	// trajectory multiplier parameters
-	TrajectoryTable Bronya_BasicTrajectoryTable;
+	TrajectoryTable bronya_BasicTrajectoryTable;
 	// buff parameters
 
 	// gained EP parameters
@@ -57,7 +57,7 @@ private:
 
 //Skill parameters
 	// trajectory multiplier parameters
-	TrajectoryTable Bronya_SkillTrajectoryTable;
+	TrajectoryTable bronya_SkillTrajectoryTable;
 	// buff parameters
 	const int skillBuffDuration = 1;
 	//character charge stack
@@ -73,9 +73,9 @@ private:
 
 //Ult parameters
 	// trajectory multiplier parameters
-	TrajectoryTable Bronya_UltAtttackBoostTrajectoryTable;
-	TrajectoryTable Bronya_UltCritDmgTrajectoryTable;
-	TrajectoryTable Bronya_UltConstantCritDmgTrajectoryTable;
+	TrajectoryTable bronya_UltAtttackBoostTrajectoryTable;
+	TrajectoryTable bronya_UltCritDmgTrajectoryTable;
+	TrajectoryTable bronya_UltConstantCritDmgTrajectoryTable;
 	// buff parameters
 	const int ultAttackBoostBuffDuration = 2;
 	const int ultCritDamageBuffDuration = 2;
@@ -92,7 +92,7 @@ private:
 
 //Gift parameters
 	// trajectory multiplier parameters
-	TrajectoryTable Bronya_GiftTrajectoryTable;
+	TrajectoryTable bronya_GiftTrajectoryTable;
 	// buff parameters
 
 	// character charge stack

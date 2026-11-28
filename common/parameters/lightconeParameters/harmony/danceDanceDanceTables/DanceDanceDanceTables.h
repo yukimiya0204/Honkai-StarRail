@@ -9,8 +9,8 @@ public:
     ~DanceDanceDanceTables();
 
     void Inititalize(int* level) override;
-    float getAdvanceRateTables() const { return DanceDanceDance_AdvanceRateTable.Get(); }
+    float getAdvanceRateTables() const { return danceDanceDance_AdvanceRateTable.Get(); }
 
 private:
-    LightconeTable DanceDanceDance_AdvanceRateTable;
+    LightconeTable danceDanceDance_AdvanceRateTable;
 };

@@ -71,8 +71,9 @@ void WarmthShortensColdNights::healMember(BattleContext& ctx)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     for (Character* member : ctx.getParty()) {
+        // 回復処理
         member->heal(static_cast<int>(member->status.MaxHp * mTable.getHealRateTables()));
-        //ログに追加
+        // ログに追加
         BattleLog::addDamage(
             static_cast<void*>(character),
             static_cast<void*>(member),

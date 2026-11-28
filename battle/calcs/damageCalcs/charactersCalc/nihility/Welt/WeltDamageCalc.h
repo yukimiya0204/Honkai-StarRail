@@ -35,6 +35,6 @@ private:
 
 	float Ult_HitCount(int hitCount);
 
-	float Additional2MultiplierForBasic = 0.80f;
-    float Additional2MultiplierForSkill = 1.20f;
+	float additional2MultiplierForBasic = 0.80f;
+    float additional2MultiplierForSkill = 1.20f;
 };

@@ -9,10 +9,10 @@ public:
     ~ResolutionShinesAsPearlsOfSweatTables();
 
     void Inititalize(int* level) override;
-    float getDefDownBoostTables() const { return ResolutionShinesAsPearlsOfSweat_DefDownBoostTable.Get(); }
-    float getBaseRateTables() const { return ResolutionShinesAsPearlsOfSweat_BaseRateTable.Get(); }
+    float getDefDownBoostTables() const { return resolutionShinesAsPearlsOfSweat_DefDownBoostTable.Get(); }
+    float getBaseRateTables() const { return resolutionShinesAsPearlsOfSweat_BaseRateTable.Get(); }
 
 private:
-    LightconeTable ResolutionShinesAsPearlsOfSweat_DefDownBoostTable;
-    LightconeTable ResolutionShinesAsPearlsOfSweat_BaseRateTable;
+    LightconeTable resolutionShinesAsPearlsOfSweat_DefDownBoostTable;
+    LightconeTable resolutionShinesAsPearlsOfSweat_BaseRateTable;
 };

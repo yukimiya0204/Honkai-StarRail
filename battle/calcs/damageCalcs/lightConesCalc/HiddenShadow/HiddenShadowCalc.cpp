@@ -31,14 +31,14 @@ float HiddenShadowDamageCalc::Additional1_DamageCalc(
 {
     float dmg = Damage_calc
         (
-            BaseDmg_calc(c->status.RealAtk, mTable.getBasicAttackBoostTables(), 0),
+            BaseDmg_calc(c->status.realAtk, mTable.getBasicAttackBoostTables(), 0),
             DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
-            DamageCoefficient_calc(*Status_getElementalDMGBoost(&c->status, c->element), c->status.Additional_DMG_Boost),
-            WeakMultiplier(c->status.Weaken),
+            DamageCoefficient_calc(*Status_getElementalDMGBoost(&c->status, c->element), c->status.additional_DMG_Boost),
+            WeakMultiplier(c->status.weaken),
             DamageCalc_defMultiplier(e->status.Level,
             c->status.Level,  e->status.Def, 0.0f, c->status.def_Ignore),
             AttributeRes_calc(*Status_getElementalRES(&e->status, c->element), *Status_getElementalRESPEN(&c->status, c->element)),
-            DMGTaken_calc(*Status_getElementalDMGTaken(&e->status, c->element), c->status.Additional_DMG_Taken),
+            DMGTaken_calc(*Status_getElementalDMGTaken(&e->status, c->element), c->status.additional_DMG_Taken),
             DMG_Mitigation_Multiplier(c->buffs),
             BreakMulti_calc(e->status.Toughness),
             &e->status

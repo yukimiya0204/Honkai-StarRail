@@ -14,28 +14,28 @@ public:
 	
 
 	// Basic attack parameters
-	inline float getBasicTrajectoryMultiplier() const { return Gepard_BasicTrajectoryTable.Get(); }
+	inline float getBasicTrajectoryMultiplier() const { return gepard_BasicTrajectoryTable.Get(); }
 	inline float getBasicAttackEP() { return basicAttackEP; }
 	inline int getBasicAttackHitCount() { return basicAttackHitCount; }
 	inline float getBasicAttackMultiplier(int index) { return basicMultiplier[index]; }
 	inline float getBasicAttackReduction() { return basicAttackReduction; }
 
 	// Skill parameters
-	inline float getSkillTrajectoryMultiplier() const { return Gepard_SkillTrajectoryTable.Get(); }
-	inline float getSkillAdditionalDamageTrajectoryMultiplier() const { return Gepard_SkillAdditionalDamageTrajectoryTable.Get(); }
+	inline float getSkillTrajectoryMultiplier() const { return gepard_SkillTrajectoryTable.Get(); }
+	inline float getSkillAdditionalDamageTrajectoryMultiplier() const { return gepard_SkillAdditionalDamageTrajectoryTable.Get(); }
 	inline float getSkillEP() { return skillEP; }
 	inline int getSkillHitCount() { return skillHitCount; }
 	inline float getSkillMultiplier(int index) { return skillMultiplier[index]; }
 	inline float getSkillReduction() { return skillReduction; }
 
 	// Ult parameters
-	inline float getUltDefenseTrajectoryMultiplier() const { return Gepard_UltDefenseTrajectoryTable.Get(); }
-	inline float getUltDefenseValueTrajectoryMultiplier() const { return Gepard_UltDefenseValueTrajectoryTable.Get(); }
+	inline float getUltDefenseTrajectoryMultiplier() const { return gepard_UltDefenseTrajectoryTable.Get(); }
+	inline float getUltDefenseValueTrajectoryMultiplier() const { return gepard_UltDefenseValueTrajectoryTable.Get(); }
 	inline float getUltEP() { return ultEP; }
 	inline int getUltShieldDuration() { return ultShieldDuration; }
 
 	// Gift parameters
-	inline float getFollowUpTrajectoryMultiplier() const { return Gepard_GiftTrajectoryTable.Get(); }
+	inline float getFollowUpTrajectoryMultiplier() const { return gepard_GiftTrajectoryTable.Get(); }
 	inline float getGiftForDeathIfActiveValue() { return giftForDeathIfActiveValue; }
 	inline int getGiftForDeathIfActiveDuration() { return giftForDeathIfActiveDuration; }
 
@@ -48,7 +48,7 @@ public:
 private:
 //Basic attack parameters
 	// trajectory multiplier parameters
-	TrajectoryTable Gepard_BasicTrajectoryTable;
+	TrajectoryTable gepard_BasicTrajectoryTable;
 	// buff parameters
 
 	// gained EP parameters
@@ -65,8 +65,8 @@ private:
 
 //Skill parameters
 	// trajectory multiplier parameters
-	TrajectoryTable Gepard_SkillTrajectoryTable;
-	TrajectoryTable Gepard_SkillAdditionalDamageTrajectoryTable;
+	TrajectoryTable gepard_SkillTrajectoryTable;
+	TrajectoryTable gepard_SkillAdditionalDamageTrajectoryTable;
 	// buff parameters
 	const int skillDebuffDuration = 1;
 	//character charge stack
@@ -85,8 +85,8 @@ private:
 	const float skillBaseHitRate = 0.65f;
 //Ult parameters
 	// trajectory multiplier parameters
-	TrajectoryTable Gepard_UltDefenseTrajectoryTable;
-	TrajectoryTable Gepard_UltDefenseValueTrajectoryTable;
+	TrajectoryTable gepard_UltDefenseTrajectoryTable;
+	TrajectoryTable gepard_UltDefenseValueTrajectoryTable;
 	// buff parameters
 	const int ultShieldDuration = 3;
 	// character charge stack
@@ -102,7 +102,7 @@ private:
 
 //Gift parameters
 	// trajectory multiplier parameters
-	TrajectoryTable Gepard_GiftTrajectoryTable;
+	TrajectoryTable gepard_GiftTrajectoryTable;
 	// buff parameters
 	const float giftForDeathIfActiveValue = 0.25f;
 	const int giftForDeathIfActiveDuration = 1;

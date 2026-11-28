@@ -68,12 +68,12 @@ void Gepard::applyUltimateShieldBuff(BattleContext& ctx, Character& target)
     //3ターン継続なので、シールドのバフを用意するかどうか検討中です。　buffidにはそれ関連のものは追加していない。
 float shieldValue = mDamageCalc.ShieldValue_calc
     (
-        status.RealDef, 
+        status.realDef, 
         mTable.getUltDefenseTrajectoryMultiplier(),
         mTable.getUltDefenseValueTrajectoryMultiplier(),
         status.shieldBoost
     );
-    target.status.Shield += shieldValue;
+    target.status.shield += shieldValue;
 }
 
 void Gepard::applyGiftForDeath(BattleContext& ctx)
@@ -87,7 +87,7 @@ void Gepard::applyGiftForDeath(BattleContext& ctx)
 
 void Gepard::applyAdditional1(BattleContext& ctx)
 {
-    if(!status.AdditionalAbility1_isOn) return;
+    if(!status.additionalAbility1_isOn) return;
     if(!(isBuffIdActive(BUFFID_GEPARD_ADDITIONAL1)))
     {
         BuffEntry buff;
@@ -112,8 +112,8 @@ void Gepard::applyAdditional1(BattleContext& ctx)
 //追加能力2
 void Gepard::applyAdditional2(BattleContext& ctx)
 {
-    if(!status.AdditionalAbility2_isOn) return;
-    gainEP(status.MaxEP);
+    if(!status.additionalAbility2_isOn) return;
+    gainEP(status.maxEP);
 }
 
 void Gepard::applyAdditional3(BattleContext& ctx)
@@ -130,7 +130,7 @@ void Gepard::applyAdditional3(BattleContext& ctx)
         buff.isChar = true;
         buff.isSkill = true;
         buff.isDoT = true;
-        buff.value = status.RealDef * mTable.getAdditional3();
+        buff.value = status.realDef * mTable.getAdditional3();
         buff.duration = -1; 
         buff.durationType = DURATION_TYPE_FOREVER;
         
@@ -141,7 +141,7 @@ void Gepard::applyAdditional3(BattleContext& ctx)
         BuffEntry* buff = getCharacterBuff(BUFFID_GEPARD_ADDITIONAL1);
         removeBuffEffect(*buff);
 
-        buff->value = status.RealDef * mTable.getAdditional3();
+        buff->value = status.realDef * mTable.getAdditional3();
         applyBuffEffect(*buff);
     }
   
@@ -272,7 +272,7 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
     onLastSkillCharacter(targetEnemies, ctx, select);
     
     float roll = RandomGen::getRandomFloat();
-    bool isDebuffHit = (roll < mDamageCalc.DebuffHitRate_calc(mTable.getSkillBaseHitRate(), status.EffectHit, target.status.EffectRes, 0.0f));
+    bool isDebuffHit = (roll < mDamageCalc.DebuffHitRate_calc(mTable.getSkillBaseHitRate(), status.EffectHit, target.status.effectRes, 0.0f));
     //凍結する
     if(isDebuffHit)
     {

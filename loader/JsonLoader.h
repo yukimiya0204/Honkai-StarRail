@@ -10,6 +10,8 @@
 
 using json = nlohmann::json;
 
+// @class JsonLoader : パラメータ読み込み・文字列変換
+
 
 class JsonLoader {
 public:

@@ -71,7 +71,7 @@ void HiddenShadow::onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*
         {
 
             // 乱数生成 of 初期化
-            isCrit = RandomGen::getRandomFloat() < character->status.CritRate;
+            isCrit = RandomGen::getRandomFloat() < character->status.critRate;
             // ダメージ計算
             dmg = mDamageCalc.Damage(character, enemy, Additional1, -1, isCrit, 0.0f, 0.0f, ctx);
             dmg_total += dmg;

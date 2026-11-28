@@ -51,8 +51,8 @@ bool Himeko::hasBurnOrHimekoDebuff(const Enemy& target) const
 //追加能力１
 void Himeko::HimekoAdditional1(Enemy& target)
 {
-    if(!status.AdditionalAbility1_isOn) return;
-    float realchance = mDamageCalc.DebuffHitRate_calc(0.50f, status.EffectHit, target.status.EffectRes, target.status.Burn_RES);
+    if(!status.additionalAbility1_isOn) return;
+    float realchance = mDamageCalc.DebuffHitRate_calc(0.50f, status.EffectHit, target.status.effectRes, target.status.burn_RES);
     // 乱数生成の初期化
     float roll = RandomGen::getRandomFloat();
     if(roll <= realchance)
@@ -83,8 +83,8 @@ void Himeko::HimekoAdditional1(Enemy& target)
 
 void Himeko::applyAdditional3Boost()
 {
-    printf("[昇格６適用前%s 会心率] : %.2f\n", status.name.c_str(), status.CritRate);
-    if(!status.AdditionalAbility3_isOn || !isHpAbove())
+    printf("[昇格６適用前%s 会心率] : %.2f\n", status.name.c_str(), status.critRate);
+    if(!status.additionalAbility3_isOn || !isHpAbove())
         return;
     for(size_t i = 0; i < this->buffs.size(); i++)
     {
@@ -111,7 +111,7 @@ void Himeko::applyAdditional3Boost()
     removeBuffByBuffId(buff.buffId);
     addBuff(buff);
 
-    printf("[昇格６適用後%s 会心率] : %.2f\n", status.name.c_str(), status.CritRate);
+    printf("[昇格６適用後%s 会心率] : %.2f\n", status.name.c_str(), status.critRate);
     return ;
 }
 
@@ -575,7 +575,7 @@ void Himeko::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
 {
     if(hasBurnOrHimekoDebuff(target))
     {
-        status.Skill_DMG_Boost += mTable.getAdditional2DmgBoost();
+        status.skill_DMG_Boost += mTable.getAdditional2DmgBoost();
     }
 }
 
@@ -587,7 +587,7 @@ void Himeko::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
 {
     if(hasBurnOrHimekoDebuff(target))
     {
-        status.Skill_DMG_Boost -= mTable.getAdditional2DmgBoost();
+        status.skill_DMG_Boost -= mTable.getAdditional2DmgBoost();
     }
 }
 

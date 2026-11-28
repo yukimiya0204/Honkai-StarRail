@@ -9,8 +9,8 @@ public:
     ~SneeringTables();
 
     void Inititalize(int* level) override;
-    float getCritDmgTables() const { return Sneering_CritDmgTable.Get(); }
+    float getCritDmgTables() const { return sneering_CritDmgTable.Get(); }
 
 private:
-    LightconeTable Sneering_CritDmgTable;
+    LightconeTable sneering_CritDmgTable;
 };

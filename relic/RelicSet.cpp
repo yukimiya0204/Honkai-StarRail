@@ -62,10 +62,8 @@ void RelicSet::applySetEffects(Character* character){
 //メインでこれだけ呼ばれる
 ////////////////////
 void RelicSet::apply(Character* character){
-      //printf("＊＊＊＊＊[デバック] MaxEP = %.1f\n", character->status.MaxEP);
     Status total = Status_zero();
     total.name = character->status.name;
-      //printf("＊＊＊＊＊[デバック] MaxEP = %.1f\n", character->status.MaxEP);
     for(int i = 0;i < RELIC_SLOT_MAX; i++){
         if(!equipped[i]) continue;
 
@@ -75,15 +73,9 @@ void RelicSet::apply(Character* character){
         );
 
         total = total + relicStatus;
-        printf("[apply]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", total.AddedHpNotGame, total.AddedAtkNotGame, total.AddedDefNotGame, total.AddedSpdNotGame);
+        printf("[apply]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", total.addedHpNotGame, total.addedAtkNotGame, total.addedDefNotGame, total.addedSpdNotGame);
     }
-    printf("[total]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", total.AddedHpNotGame, total.AddedAtkNotGame, total.AddedDefNotGame, total.AddedSpdNotGame);
-    printf("[character]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", character->status.AddedHpNotGame, character->status.AddedAtkNotGame, character->status.AddedDefNotGame, character->status.AddedSpdNotGame);
-    //printf("＊＊＊＊＊[デバック] MaxEP = %.1f\n", character->status.MaxEP);
     character->status = character->status + total;
-    printf("[atkValue]%d\n", character->status.AtkValue);
-    printf("[character]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", character->status.AddedHpNotGame, character->status.AddedAtkNotGame, character->status.AddedDefNotGame, character->status.AddedSpdNotGame);
-    //printf("＊＊＊＊＊[デバック] MaxEP = %.1f\n", character->status.MaxEP);
+    
     applySetEffects(character);
-    printf("[character]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", character->status.AddedHpNotGame, character->status.AddedAtkNotGame, character->status.AddedDefNotGame, character->status.AddedSpdNotGame);
 }

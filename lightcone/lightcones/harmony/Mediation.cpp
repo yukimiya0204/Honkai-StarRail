@@ -23,7 +23,7 @@ void Mediation::onBattleStart(BattleContext& ctx, CharacterID characterId)
     buff.uniqueId = -1;
     buff.either = BUFF;
     buff.buffId = BUFFID_MEDIATION_SPD_UP;
-    buff.type = BUFF_SPD_UP;
+    buff.type = BUFF_SPD_VALUE_UP;
     buff.isOwnBuff = false;
     buff.isChar = true;
     buff.isSkill = false;

@@ -9,8 +9,8 @@ public:
     ~TheMolesWelcomeYouTables();
 
     void Inititalize(int* level) override;
-    float getAtkBoostTables() const { return TheMolesWelcomeYou_AtkBoostTable.Get(); }
+    float getAtkBoostTables() const { return theMolesWelcomeYou_AtkBoostTable.Get(); }
 
 private:
-    LightconeTable TheMolesWelcomeYou_AtkBoostTable;
+    LightconeTable theMolesWelcomeYou_AtkBoostTable;
 };

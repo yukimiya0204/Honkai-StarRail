@@ -9,8 +9,8 @@ public:
     ~FineFruitTables();
 
     void Inititalize(int* level) override;
-    float getEPTables() const { return FineFruit_EPTable.Get(); }
+    float getEPTables() const { return fineFruit_EPTable.Get(); }
 
 private:
-    LightconeTable FineFruit_EPTable;
+    LightconeTable fineFruit_EPTable;
 };

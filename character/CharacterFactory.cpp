@@ -138,20 +138,20 @@ Character* CharacterFactory::create(const std::string& name) {
 
     // JSONからステータスを注入
     Status loadedStatus = CharacterJson::loadCharacterStatus(name);
-    loadedStatus.AdditionalAbility1_isOn = c->status.AdditionalAbility1_isOn;
-    loadedStatus.AdditionalAbility2_isOn = c->status.AdditionalAbility2_isOn;
-    loadedStatus.AdditionalAbility3_isOn = c->status.AdditionalAbility3_isOn;
+    loadedStatus.additionalAbility1_isOn = c->status.additionalAbility1_isOn;
+    loadedStatus.additionalAbility2_isOn = c->status.additionalAbility2_isOn;
+    loadedStatus.additionalAbility3_isOn = c->status.additionalAbility3_isOn;
     c->status = loadedStatus;
 
     // ★デバッグ：Statusに代入された後の値を出力 [CharacterFactory.cpp]からの呼び出し
     printf("[DEBUG] 代入後 MaxHp=%d Atk=%d Def=%d Spd=%d EP=%.1f Level=%d\n",
-        c->status.Hp, c->status.Atk, c->status.Def, c->status.Spd, c->status.MaxEP, c->status.Level);
+        c->status.hp, c->status.Atk, c->status.Def, c->status.spd, c->status.maxEP, c->status.Level);
     printf("[create2] id : %d\n", c->id);
     // 光円錐はキャラクター選択画面で選ぶため、ここでは自動装備しない
     printf("[create] id : %d\n", c->id);
 
     printf("[DEBUG] 代入後 Hp=%d Atk=%d Def=%d Spd=%d EP=%.1f Level=%d\n\n",
-    c->status.Hp, c->status.Atk, c->status.Def, c->status.Spd, c->status.MaxEP, c->status.Level);
+    c->status.hp, c->status.Atk, c->status.Def, c->status.spd, c->status.maxEP, c->status.Level);
         
     //printf("＊＊＊＊＊[デバック] MaxEP = %.1f\n", c->status.MaxEP);
     // JSONから遺物を読んで装備

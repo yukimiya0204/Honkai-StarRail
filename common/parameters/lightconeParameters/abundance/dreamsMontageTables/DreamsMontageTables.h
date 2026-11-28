@@ -9,16 +9,16 @@ public:
     ~DreamsMontageTables();
 
     void Inititalize(int* level) override;
-    float getSpdRateTables() const { return DreamsMontage_SpdRateTable.Get(); }
-    float getEPTables() const { return DreamsMontage_EPTable.Get(); }
+    float getSpdRateTables() const { return dreamsMontage_SpdRateTable.Get(); }
+    float getEPTables() const { return dreamsMontage_EPTable.Get(); }
     int getAbleCount() const { return maxAbleCount; }
     int& getAbleCountState() { return ableCount; }
 
     int& getAbleCount() { return ableCount; }
 
 private:
-    LightconeTable DreamsMontage_SpdRateTable;
-    LightconeTable DreamsMontage_EPTable;
+    LightconeTable dreamsMontage_SpdRateTable;
+    LightconeTable dreamsMontage_EPTable;
     int maxAbleCount = 2;
     int ableCount = 2;
 };

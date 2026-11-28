@@ -9,8 +9,8 @@ public:
     ~DreamvilleAdventureTables();
 
     void Inititalize(int* level) override;
-    float getDmgBoostTables() const { return DreamvilleAdventure_DmgBoostTable.Get(); }
+    float getDmgBoostTables() const { return dreamvilleAdventure_DmgBoostTable.Get(); }
 
 private:
-    LightconeTable DreamvilleAdventure_DmgBoostTable;
+    LightconeTable dreamvilleAdventure_DmgBoostTable;
 };

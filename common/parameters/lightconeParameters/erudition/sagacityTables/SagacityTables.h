@@ -9,8 +9,8 @@ public:
     ~SagacityTables();
 
     void Inititalize(int* level) override;
-    float getUltAtkBoostTables() const { return Sagacity_UltAtkBoostTable.Get(); }
+    float getUltAtkBoostTables() const { return sagacity_UltAtkBoostTable.Get(); }
 
 private:
-    LightconeTable Sagacity_UltAtkBoostTable;
+    LightconeTable sagacity_UltAtkBoostTable;
 };

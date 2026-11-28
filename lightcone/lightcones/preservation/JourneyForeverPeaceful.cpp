@@ -39,11 +39,11 @@ void JourneyForeverPeaceful::onTurnStart(BattleContext& ctx, CharacterID charact
 {
     Character* character = ctx.getCharacterBylightcone(*this);
     std::vector<Character*> party = ctx.getParty();
-    bool HaveShield = std::any_of(party.begin(), party.end(), [](Character* c) {
-        return c->status.Shield > 0;
+    bool haveShield = std::any_of(party.begin(), party.end(), [](Character* c) {
+        return c->status.shield > 0;
     });
 
-    if(!character->isBuffIdActive(BUFFID_JOURNEY_FOREVER_PEACEFUL_DMG_ALL_UP) && HaveShield)
+    if(!character->isBuffIdActive(BUFFID_JOURNEY_FOREVER_PEACEFUL_DMG_ALL_UP) && haveShield)
     {
         BuffEntry buff = {};
         buff.sourceId = character->id;
@@ -59,7 +59,7 @@ void JourneyForeverPeaceful::onTurnStart(BattleContext& ctx, CharacterID charact
         buff.durationType = DURATION_TYPE_FOREVER;
         character->addBuff(buff);
     }
-    else if(character->isBuffIdActive(BUFFID_JOURNEY_FOREVER_PEACEFUL_DMG_ALL_UP) && !HaveShield)
+    else if(character->isBuffIdActive(BUFFID_JOURNEY_FOREVER_PEACEFUL_DMG_ALL_UP) && !haveShield)
     {
         character->removeBuffByBuffId(BUFFID_JOURNEY_FOREVER_PEACEFUL_DMG_ALL_UP);
     }

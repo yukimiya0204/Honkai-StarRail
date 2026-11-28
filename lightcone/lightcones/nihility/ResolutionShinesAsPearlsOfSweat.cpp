@@ -26,7 +26,7 @@ void ResolutionShinesAsPearlsOfSweat::onWarmerInspectEnemy(BattleContext& ctx, E
         float rate = mDamageCalc.DebuffHitRate_calc(
             mTable.getBaseRateTables(),
             character->status.EffectHit,
-            enemy->status.EffectRes,
+            enemy->status.effectRes,
             0.0f
         );
 

@@ -26,12 +26,12 @@ float AutomatonBeetleDamageCalc::UnstableForcefieldDamage(Character* c, Enemy* e
     float dmg = Damage_calc(
         BaseDmg_calc(e->status.Atk, mTable.getAttackRate(), 0),
         DamageCalc_critMultiplier(isCrit, e->status.CritDmg),
-        DamageCoefficient_calc(e->status.Physical_DMG_Boost, 0.0f),
-        WeakMultiplier(e->status.Weaken),
+        DamageCoefficient_calc(e->status.physical_DMG_Boost, 0.0f),
+        WeakMultiplier(e->status.weaken),
         DamageCalc_defMultiplier(c->status.Level,
-        e->status.Level, c->status.RealDef, 0.0f, e->status.def_Ignore),
-        AttributeRes_calc(c->status.Physical_RES, e->status.Physical_RES_PEN),
-        DMGTaken_calc(e->status.Physical_DMG_Taken, 0.0f),
+        e->status.Level, c->status.realDef, 0.0f, e->status.def_Ignore),
+        AttributeRes_calc(c->status.physical_RES, e->status.physical_RES_PEN),
+        DMGTaken_calc(e->status.physical_DMG_Taken, 0.0f),
         DMG_Mitigation_Multiplier(c->buffs),
         0.9f,
         &c->status

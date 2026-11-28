@@ -9,8 +9,8 @@ public:
     ~PlanetaryRendezvousTables();
 
     void Inititalize(int* level) override;
-    float getDmgBoostTables() const { return PlanetaryRendezvous_DmgBoostTable.Get(); }
+    float getDmgBoostTables() const { return planetaryRendezvous_DmgBoostTable.Get(); }
 
 private:
-    LightconeTable PlanetaryRendezvous_DmgBoostTable;
+    LightconeTable planetaryRendezvous_DmgBoostTable;
 };

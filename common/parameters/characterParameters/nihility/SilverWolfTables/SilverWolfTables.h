@@ -12,16 +12,16 @@ public:
 
 
 	// Basic attack parameters
-	inline float getBasicTrajectoryMultiplier() const { return SilverWolf_BasicTrajectoryTable.Get(); }
+	inline float getBasicTrajectoryMultiplier() const { return silverWolf_BasicTrajectoryTable.Get(); }
 	inline float getBasicAttackEP() { return basicAttackEP; }
 	inline int getBasicAttackHitCount() { return basicAttackHitCount; }
 	inline float getBasicAttackMultiplier(int index) { return basicMultiplier[index]; }
 	inline float getBasicAttackReduction() { return basicAttackReduction; }
 
 	// Skill parameters
-	inline float getSkillTrajectoryMultiplier() const { return SilverWolf_SkillTrajectoryTable.Get(); }
-	inline float getSkillBaseRateTrajectoryMultiplier() const { return SilverWolf_SkillBaseRateTrajectoryTable.Get(); }
-	inline float getSkillAllElementResDownTrajectoryMultiplier() const { return SilverWolf_SkillAllElementResDownTrajectoryTable.Get(); }
+	inline float getSkillTrajectoryMultiplier() const { return silverWolf_SkillTrajectoryTable.Get(); }
+	inline float getSkillBaseRateTrajectoryMultiplier() const { return silverWolf_SkillBaseRateTrajectoryTable.Get(); }
+	inline float getSkillAllElementResDownTrajectoryMultiplier() const { return silverWolf_SkillAllElementResDownTrajectoryTable.Get(); }
 	inline float getSkillElementResDebuffValue() { return skillElementResDebuffValue; }
 	inline int getSkillElementResDebuffDuration() { return skillElementResDebuffDuration; }
 	inline int getSkillAllElementResDebuffDuration() { return skillAllElementResDebuffDuration; }
@@ -30,18 +30,18 @@ public:
 	inline float getSkillAllElementResDebuffBaseRate() { return skillAllElementResDebuffBaseRate; }
 
 	// Ult parameters
-	inline float getUltTrajectoryMultiplier() const { return SilverWolf_UltTrajectoryTable.Get(); }
-	inline float getUltBaseRateTrajectoryMultiplier() const { return SilverWolf_UltBaseRateTrajectoryTable.Get(); }
-	inline float getUltDefDownTrajectoryMultiplier() const { return SilverWolf_UltDefDownTrajectoryTable.Get(); }
+	inline float getUltTrajectoryMultiplier() const { return silverWolf_UltTrajectoryTable.Get(); }
+	inline float getUltBaseRateTrajectoryMultiplier() const { return silverWolf_UltBaseRateTrajectoryTable.Get(); }
+	inline float getUltDefDownTrajectoryMultiplier() const { return silverWolf_UltDefDownTrajectoryTable.Get(); }
 	inline int getUltDefDownDebuffDuration() { return ultDefDownDebuffDuration; }
 	inline float getUltEP() { return ultEP; }
 	inline float getUltReduction() { return ultReduction; }
 
 	// Gift parameters
-	inline float getGiftAtkDownTrajectoryMultiplier() const { return SilverWolf_GiftAtkDownTrajectoryTable.Get(); }
-	inline float getGiftDefDownTrajectoryMultiplier() const { return SilverWolf_GiftDefDownTrajectoryTable.Get(); }
-	inline float getGiftSpdDownTrajectoryMultiplier() const { return SilverWolf_GiftSpdDownTrajectoryTable.Get(); }
-	inline float getGiftBaseRateTrajectoryMultiplier() const { return SilverWolf_GiftBaseRateTrajectoryTable.Get(); }
+	inline float getGiftAtkDownTrajectoryMultiplier() const { return silverWolf_GiftAtkDownTrajectoryTable.Get(); }
+	inline float getGiftDefDownTrajectoryMultiplier() const { return silverWolf_GiftDefDownTrajectoryTable.Get(); }
+	inline float getGiftSpdDownTrajectoryMultiplier() const { return silverWolf_GiftSpdDownTrajectoryTable.Get(); }
+	inline float getGiftBaseRateTrajectoryMultiplier() const { return silverWolf_GiftBaseRateTrajectoryTable.Get(); }
 	inline int getGiftAtkDownDebuffDuration_Off() { return giftAtkDownDebuffDuration_Off; }
 	inline int getGiftDefDownDebuffDuration_Off() { return giftDefDownDebuffDuration_Off; }
 	inline int getGiftSpdDownDebuffDuration_Off() { return giftSpdDownDebuffDuration_Off; }
@@ -63,7 +63,7 @@ public:
 private:
 //Basic attack parameters
 	// trajectory multiplier parameters
-	TrajectoryTable SilverWolf_BasicTrajectoryTable;
+	TrajectoryTable silverWolf_BasicTrajectoryTable;
 	// buff parameters
 
 	// gained EP parameters
@@ -80,9 +80,9 @@ private:
 
 //Skill parameters
 	// trajectory multiplier parameters
-	TrajectoryTable SilverWolf_SkillTrajectoryTable;
-	TrajectoryTable SilverWolf_SkillBaseRateTrajectoryTable;
-	TrajectoryTable SilverWolf_SkillAllElementResDownTrajectoryTable;
+	TrajectoryTable silverWolf_SkillTrajectoryTable;
+	TrajectoryTable silverWolf_SkillBaseRateTrajectoryTable;
+	TrajectoryTable silverWolf_SkillAllElementResDownTrajectoryTable;
 	// buff parameters
 	const float skillElementResDebuffValue = 0.20f;
 	const int skillElementResDebuffDuration = 3;
@@ -102,9 +102,9 @@ private:
 
 //Ult parameters
 	// trajectory multiplier parameters
-	TrajectoryTable SilverWolf_UltTrajectoryTable;
-	TrajectoryTable SilverWolf_UltBaseRateTrajectoryTable;
-	TrajectoryTable SilverWolf_UltDefDownTrajectoryTable;
+	TrajectoryTable silverWolf_UltTrajectoryTable;
+	TrajectoryTable silverWolf_UltBaseRateTrajectoryTable;
+	TrajectoryTable silverWolf_UltDefDownTrajectoryTable;
 	// buff parameters
 	const int ultDefDownDebuffDuration = 3;
 	// character charge stack
@@ -121,10 +121,10 @@ private:
 
 //Gift parameters
 	// trajectory multiplier parameters
-	TrajectoryTable SilverWolf_GiftAtkDownTrajectoryTable;
-	TrajectoryTable SilverWolf_GiftDefDownTrajectoryTable;
-	TrajectoryTable SilverWolf_GiftSpdDownTrajectoryTable;
-	TrajectoryTable SilverWolf_GiftBaseRateTrajectoryTable;
+	TrajectoryTable silverWolf_GiftAtkDownTrajectoryTable;
+	TrajectoryTable silverWolf_GiftDefDownTrajectoryTable;
+	TrajectoryTable silverWolf_GiftSpdDownTrajectoryTable;
+	TrajectoryTable silverWolf_GiftBaseRateTrajectoryTable;
 	// buff parameters
 	const int giftAtkDownDebuffDuration_Off = 3;
 	const int giftDefDownDebuffDuration_Off = 3;

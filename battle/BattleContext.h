@@ -9,6 +9,9 @@ class Enemy;
 class BattleSimulator;
 class ActionPoints;
 
+// @class : BattleContext : 戦闘に必要な情報管理
+
+
 
 class BattleContext {
 public:
@@ -44,8 +47,8 @@ public:
 private:
     std::vector<Character*>& party;
     std::vector<Enemy*>& enemies;
-    BattleSimulator& battleSimulator; // BattleSimulatorの参照を保持    
-    ActionPoints& actionPoints; // ActionPointsの参照を保持
+    BattleSimulator& battleSimulator;   // BattleSimulatorの参照を保持    
+    ActionPoints& actionPoints;         // ActionPointsの参照を保持
 
 
     //デバック関数

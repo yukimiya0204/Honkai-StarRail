@@ -99,7 +99,7 @@ private:
     Element selectCharactersElement(std::vector<Character*>& party);
     Element getElementFromBuffId(BuffId buffId);
     BuffId getElementToBuffId(Element element);
-    bool isElementDebuffApplied(Enemy& target);
+    bool isElementDebuffApplied(Enemy* target);
     void removeAppliedElementDebuff(Enemy& target, BuffId element);
     void applyElementDebuff(Enemy& target, BattleContext& ctx, Element element);
     void applySkillElementResDebuff(Enemy& target, BattleContext& ctx, Element element);
@@ -112,11 +112,10 @@ private:
     void applyGiftAtkDownDebuff(Enemy& target, BattleContext& ctx);
     void applyGiftDefDownDebuff(Enemy& target, BattleContext& ctx);
     void applyGiftSpdDownDebuff(Enemy& target, BattleContext& ctx);
-
     void applyAdditional1(Enemy& target, BattleContext& ctx);
     void applyAdditional3();
     
-    BuffId AppliedElement;
+    BuffId appliedElement;
 
     typedef enum
     {

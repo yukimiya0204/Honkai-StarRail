@@ -9,10 +9,10 @@ public:
     ~WeAreWildfireTables();
 
     void Inititalize(int* level) override;
-    float getHealRateTables() const { return WeAreWildfire_HealRateTable.Get(); }
-    float getMigrationRateTables() const { return WeAreWildfire_MigrationRateTable.Get(); }
+    float getHealRateTables() const { return weAreWildfire_HealRateTable.Get(); }
+    float getMigrationRateTables() const { return weAreWildfire_MigrationRateTable.Get(); }
 
 private:
-    LightconeTable WeAreWildfire_HealRateTable;
-    LightconeTable WeAreWildfire_MigrationRateTable;
+    LightconeTable weAreWildfire_HealRateTable;
+    LightconeTable weAreWildfire_MigrationRateTable;
 };

@@ -9,10 +9,10 @@ public:
     ~SharedFeelingTables();
 
     void Inititalize(int* level) override;
-    float getHealingBoostTables() const { return SharedFeeling_HealingBoostTable.Get(); }
-    float getEPTables() const { return SharedFeeling_EPTable.Get(); }
+    float getHealingBoostTables() const { return sharedFeeling_HealingBoostTable.Get(); }
+    float getEPTables() const { return sharedFeeling_EPTable.Get(); }
 
 private:
-    LightconeTable SharedFeeling_HealingBoostTable;
-    LightconeTable SharedFeeling_EPTable;
+    LightconeTable sharedFeeling_HealingBoostTable;
+    LightconeTable sharedFeeling_EPTable;
 };

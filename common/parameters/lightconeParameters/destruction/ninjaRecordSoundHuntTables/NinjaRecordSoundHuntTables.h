@@ -9,8 +9,8 @@ public:
     ~NinjaRecordSoundHuntTables();
 
     void Inititalize(int* level) override;
-    float getHpRateTables() const { return NinjaRecordSoundHunt_HpRateTable.Get(); }
-    float getCritDmgBoostTables() const { return NinjaRecordSoundHunt_CritDmgBoostTable.Get(); }
+    float getHpRateTables() const { return ninjaRecordSoundHunt_HpRateTable.Get(); }
+    float getCritDmgBoostTables() const { return ninjaRecordSoundHunt_CritDmgBoostTable.Get(); }
     int getCurrentTurnValue() const { return currentTurn; }
     int getNecessaryTurnValue() const { return necessaryTurn; }
 
@@ -18,8 +18,8 @@ public:
     int& getNecessaryTurn() { return necessaryTurn; }
 
 private:
-    LightconeTable NinjaRecordSoundHunt_HpRateTable;
-    LightconeTable NinjaRecordSoundHunt_CritDmgBoostTable;
+    LightconeTable ninjaRecordSoundHunt_HpRateTable;
+    LightconeTable ninjaRecordSoundHunt_CritDmgBoostTable;
     int currentTurn = 0;
     int necessaryTurn = 2;
 };

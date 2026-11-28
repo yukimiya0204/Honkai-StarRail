@@ -58,7 +58,7 @@ void NowhereToRun::onEquip(BattleContext& ctx, CharacterID characterId)
 void NowhereToRun::onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
     Character* character = ctx.getCharacterBylightcone(*this);
-    float healAmount = character->status.RealAtk * mTable.getHealMultiplierTables();
+    float healAmount = character->status.realAtk * mTable.getHealMultiplierTables();
     character->heal(static_cast<int>(healAmount));
     //ログに記録
     BattleLog::addDamage(

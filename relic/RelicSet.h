@@ -17,6 +17,8 @@ typedef struct{
     SetEffect effect2;
 }RelicSetDef;
 
+// @class RelicSet : 遺物セット管理
+
 class RelicSet{
 public:
     RelicSet();

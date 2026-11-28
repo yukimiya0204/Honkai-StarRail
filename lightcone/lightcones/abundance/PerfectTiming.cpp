@@ -20,7 +20,7 @@ PerfectTiming::PerfectTiming(int rank)
 float PerfectTiming::calcHealingBoost(BattleContext& ctx) const 
 {
     Character* character = ctx.getCharacterBylightcone(*this);
-    float healingBoost = character->status.EffectRes * mTable.getHealingBoostTables();
+    float healingBoost = character->status.effectRes * mTable.getHealingBoostTables();
     if(healingBoost > mTable.getLimitTables()) healingBoost = mTable.getLimitTables();
     return healingBoost;
 } 

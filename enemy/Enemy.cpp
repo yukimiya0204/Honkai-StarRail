@@ -560,7 +560,7 @@ void Enemy::applyEntanglementDebuff(BattleContext& ctx, Character& source)
 void Enemy::applyEntanglementActionPointDebuff(BattleContext& ctx, Character& source)
 {
     ActionPoints& ap = ctx.getActionPoints();
-    ap.ActionPoints_minus_percent(ap.getSearchUnit(this), 0.20f * (1.0f + source.status.BreakEff));
+    ap.ActionPoints_minus_percent(ap.getSearchUnit(this), 0.20f * (1.0f + source.status.breakEff));
 }
 
 void Enemy::applyImprisonmentDebuff(BattleContext& ctx, Character& source){
@@ -586,7 +586,7 @@ void Enemy::applyImprisonmentDebuff(BattleContext& ctx, Character& source){
 void Enemy::applyImprisonmentActionPointDebuff(BattleContext& ctx, Character& source)
 {
     ActionPoints& ap = ctx.getActionPoints();
-    ap.ActionPoints_minus_percent(ap.getSearchUnit(this), 0.30f * (1.0f + source.status.BreakEff));
+    ap.ActionPoints_minus_percent(ap.getSearchUnit(this), 0.30f * (1.0f + source.status.breakEff));
 }
 
 

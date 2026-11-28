@@ -9,12 +9,12 @@ public:
     ~PerfectTimingTables();
 
     void Inititalize(int* level) override;
-    float getEffectResTables() const { return PerfectTiming_EffectResTable.Get(); }
-    float getHealingBoostTables() const { return PerfectTiming_HealingBoostTable.Get(); }
-    float getLimitTables() const { return PerfectTiming_LimitTable.Get(); }
+    float getEffectResTables() const { return perfectTiming_EffectResTable.Get(); }
+    float getHealingBoostTables() const { return perfectTiming_HealingBoostTable.Get(); }
+    float getLimitTables() const { return perfectTiming_LimitTable.Get(); }
 
 private:
-    LightconeTable PerfectTiming_EffectResTable;
-    LightconeTable PerfectTiming_HealingBoostTable;
-    LightconeTable PerfectTiming_LimitTable;
+    LightconeTable perfectTiming_EffectResTable;
+    LightconeTable perfectTiming_HealingBoostTable;
+    LightconeTable perfectTiming_LimitTable;
 };

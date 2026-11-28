@@ -11,6 +11,8 @@
 class BattleContext;
 class Character;
 
+// @class Enemy : 敵の必要最低限処理
+
 
 class Enemy : public Base{
 public:

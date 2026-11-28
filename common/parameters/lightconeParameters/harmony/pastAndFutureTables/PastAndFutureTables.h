@@ -9,8 +9,8 @@ public:
     ~PastAndFutureTables();
 
     void Inititalize(int* level) override;
-    float getDmgBoostTables() const { return PastAndFuture_DmgBoostTable.Get(); }
+    float getDmgBoostTables() const { return pastAndFuture_DmgBoostTable.Get(); }
 
 private:
-    LightconeTable PastAndFuture_DmgBoostTable;
+    LightconeTable pastAndFuture_DmgBoostTable;
 };

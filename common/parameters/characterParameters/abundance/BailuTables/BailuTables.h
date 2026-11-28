@@ -9,28 +9,28 @@ public:
 
 
     // Basic attack parameters
-    inline float getBasicTrajectoryMultiplier() const { return Bailu_BasicTrajectoryTable.Get(); }
+    inline float getBasicTrajectoryMultiplier() const { return bailu_BasicTrajectoryTable.Get(); }
     inline float getBasicAttackEP() { return basicAttackEP; }
     inline float getBasicAttackReduction() { return basicAttackReduction; }
 
     // Skill parameters
-    inline float getSkillTrajectoryMultiplier() const { return Bailu_SkillTrajectoryTable.Get(); }
-    inline float getSkillValueTrajectoryMultiplier() const { return Bailu_SkillValueTrajectoryTable.Get(); }
+    inline float getSkillTrajectoryMultiplier() const { return bailu_SkillTrajectoryTable.Get(); }
+    inline float getSkillValueTrajectoryMultiplier() const { return bailu_SkillValueTrajectoryTable.Get(); }
     inline float getSkillEP() { return skillEP; }
     inline float getSkillHitCount() { return skillHitCount; }
     inline float getSkillHealMultiplier() { return skillHealMultiplier; }
 
     // Ult parameters
-    inline float getUltTrajectoryMultiplier() const { return Bailu_UltTrajectoryTable.Get(); }
-    inline float getUltValueTrajectoryMultiplier() const { return Bailu_UltValueTrajectoryTable.Get(); }
+    inline float getUltTrajectoryMultiplier() const { return bailu_UltTrajectoryTable.Get(); }
+    inline float getUltValueTrajectoryMultiplier() const { return bailu_UltValueTrajectoryTable.Get(); }
     inline float getUltEP() { return ultEP; }
     inline int getUltBuffDuration() { return ultBuffDuration; }
 
     // Gift parameters
-    inline float getFollowUpTrajectoryMultiplier() const { return Bailu_GiftTrajectoryTable.Get(); }
-    inline float getGiftValueTrajectoryMultiplier() const { return Bailu_GiftValueTrajectoryTable.Get(); }
-    inline float getGiftForDeathTrajectoryMultiplier() const { return Bailu_GiftForDeathTrajectoryTable.Get(); }
-    inline float getGiftForDeathValueTrajectoryMultiplier() const { return Bailu_GiftForDeathValueTrajectoryTable.Get(); }
+    inline float getFollowUpTrajectoryMultiplier() const { return bailu_GiftTrajectoryTable.Get(); }
+    inline float getGiftValueTrajectoryMultiplier() const { return bailu_GiftValueTrajectoryTable.Get(); }
+    inline float getGiftForDeathTrajectoryMultiplier() const { return bailu_GiftForDeathTrajectoryTable.Get(); }
+    inline float getGiftForDeathValueTrajectoryMultiplier() const { return bailu_GiftForDeathValueTrajectoryTable.Get(); }
 
     // Additional ability parameters
     // Additional ability 1
@@ -45,7 +45,7 @@ public:
 private:
 //Basic attack parameters
     // trajectory multiplier parameters
-    TrajectoryTable Bailu_BasicTrajectoryTable;
+    TrajectoryTable bailu_BasicTrajectoryTable;
     // buff parameters
 
     // gained EP parameters
@@ -60,8 +60,8 @@ private:
 
 //Skill parameters
     // trajectory multiplier parameters
-    TrajectoryTable Bailu_SkillTrajectoryTable;
-    TrajectoryTable Bailu_SkillValueTrajectoryTable;
+    TrajectoryTable bailu_SkillTrajectoryTable;
+    TrajectoryTable bailu_SkillValueTrajectoryTable;
     // buff parameters
 
     //character charge stack
@@ -79,8 +79,8 @@ private:
 
 //Ult parameters
     // trajectory multiplier parameters
-    TrajectoryTable Bailu_UltTrajectoryTable;
-    TrajectoryTable Bailu_UltValueTrajectoryTable;
+    TrajectoryTable bailu_UltTrajectoryTable;
+    TrajectoryTable bailu_UltValueTrajectoryTable;
     // buff parameters
     const int ultBuffAbleCount_Off = 2;               
     // character charge stack
@@ -97,10 +97,10 @@ private:
 
 //Gift parameters
     // trajectory multiplier parameters
-    TrajectoryTable Bailu_GiftTrajectoryTable;
-    TrajectoryTable Bailu_GiftValueTrajectoryTable;
-    TrajectoryTable Bailu_GiftForDeathTrajectoryTable;
-    TrajectoryTable Bailu_GiftForDeathValueTrajectoryTable;
+    TrajectoryTable bailu_GiftTrajectoryTable;
+    TrajectoryTable bailu_GiftValueTrajectoryTable;
+    TrajectoryTable bailu_GiftForDeathTrajectoryTable;
+    TrajectoryTable bailu_GiftForDeathValueTrajectoryTable;
     // buff parameters
 
     // character charge stack

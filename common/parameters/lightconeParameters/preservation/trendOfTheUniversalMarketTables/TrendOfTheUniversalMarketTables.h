@@ -9,12 +9,12 @@ public:
     ~TrendOfTheUniversalMarketTables();
 
     void Inititalize(int* level) override;
-    float getDefBoostTables() const { return TrendOfTheUniversalMarket_DefBoostTable.Get(); }
-    float getBurnDamageTables() const { return TrendOfTheUniversalMarket_BurnDamageTable.Get(); }
-    float getBaseRateTables() const { return TrendOfTheUniversalMarket_BaseRateTable.Get(); }
+    float getDefBoostTables() const { return trendOfTheUniversalMarket_DefBoostTable.Get(); }
+    float getBurnDamageTables() const { return trendOfTheUniversalMarket_BurnDamageTable.Get(); }
+    float getBaseRateTables() const { return trendOfTheUniversalMarket_BaseRateTable.Get(); }
 
 private:
-    LightconeTable TrendOfTheUniversalMarket_DefBoostTable;
-    LightconeTable TrendOfTheUniversalMarket_BurnDamageTable;
-    LightconeTable TrendOfTheUniversalMarket_BaseRateTable;
+    LightconeTable trendOfTheUniversalMarket_DefBoostTable;
+    LightconeTable trendOfTheUniversalMarket_BurnDamageTable;
+    LightconeTable trendOfTheUniversalMarket_BaseRateTable;
 };

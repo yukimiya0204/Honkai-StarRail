@@ -22,7 +22,7 @@ public:
     void SelfExplotionModule_Act(BattleContext& ctx);
     
 private:
-    float RamPercent;//Ramの攻撃力の何パーセント使うか
+    float ramPercent;//Ramの攻撃力の何パーセント使うか
     bool isModule;//自己爆発モジュール状態かどうか
     AutomatonSpiderTables mTable;
 };

@@ -40,7 +40,7 @@ void SilvermaneSoldier::act(BattleContext& ctx) {
 
 void SilvermaneSoldier::TirelessCharge(Character& c, BattleContext& ctx) {
     
-    float realchance = mDamageCalc.DebuffHitRate_calc(mTable.getBaseRate(), status.EffectHit, c.status.EffectRes, 0.0f);
+    float realchance = mDamageCalc.DebuffHitRate_calc(mTable.getBaseRate(), status.EffectHit, c.status.effectRes, 0.0f);
     float roll = RandomGen::getRandomFloat();
 
     if(roll <= realchance){

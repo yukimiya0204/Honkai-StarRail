@@ -38,17 +38,17 @@ Character::~Character(){
 
 
 void Character::gainEP(float amount){
-    status.CurrentEP += amount * (1.0f + status.EnergyRegene);
+    status.currentEP += amount * (1.0f + status.energyRegene);
     Status_ClampEP(&status);
 }
 
 bool Character::canUseUltimate()const{
-    return status.CurrentEP >= status.AbleEP;
+    return status.currentEP >= status.ableEP;
 }
 
 void Character::consumeEP(){
-    status.CurrentEP -= status.AbleEP;
-    if(status.CurrentEP < 0){
+    status.currentEP -= status.ableEP;
+    if(status.currentEP < 0){
         printf("ERROR: Because of the minus CurrentEP\n");
     }
 }
@@ -61,7 +61,7 @@ bool Character::isCritical(){
     float roll = RandomGen::getRandomFloat();
     bool isCrit = false;
 
-    if(roll < status.CritRate)
+    if(roll < status.critRate)
     {
         isCrit = true;    
         if(isCritOnAttack == false) isCritOnAttack = true;
@@ -81,13 +81,13 @@ void Character::reductionToughness(Enemy& enemy, float amount, Element element, 
 void Character::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
 {
 
-    if(status.Shield > 0)
+    if(status.shield > 0)
     {
-        status.Shield -= dmg;
-        if(status.Shield < 0)
+        status.shield -= dmg;
+        if(status.shield < 0)
         {
-            int dmgToHp = std::abs(status.Shield);
-            status.Shield = 0;
+            int dmgToHp = std::abs(status.shield);
+            status.shield = 0;
             status.CurrentHp -= dmgToHp;
         }
     }
@@ -396,7 +396,7 @@ void Character::applyEntanglementDebuff(BattleContext& ctx, Enemy& enemy)
 void Character::applyEntanglementActionPointDebuff(BattleContext& ctx, Enemy& enemy)
 {
     ActionPoints& ap = ctx.getActionPoints();
-    ap.ActionPoints_minus_percent(ap.getSearchUnit(this), 0.20f * (1.0f + enemy.status.BreakEff));
+    ap.ActionPoints_minus_percent(ap.getSearchUnit(this), 0.20f * (1.0f + enemy.status.breakEff));
 }
 
 void Character::applyImprisonmentDebuff(BattleContext& ctx, Enemy& enemy){
@@ -421,7 +421,7 @@ void Character::applyImprisonmentDebuff(BattleContext& ctx, Enemy& enemy){
 void Character::applyImprisonmentActionPointDebuff(BattleContext& ctx, Enemy& enemy)
 {
     ActionPoints& ap = ctx.getActionPoints();
-    ap.ActionPoints_minus_percent(ap.getSearchUnit(this), 0.30f * (1.0f + enemy.status.BreakEff));
+    ap.ActionPoints_minus_percent(ap.getSearchUnit(this), 0.30f * (1.0f + enemy.status.breakEff));
 }
 
 

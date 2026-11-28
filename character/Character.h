@@ -5,11 +5,14 @@
 
 
 #include "..\lightcone\Lightcone.h"
+#include "..\relic\RelicSet.h"
 #include "..\common\Math.h"
 #include "..\common\Base.h"
 
 class Enemy;
 class BattleContext;
+
+// @class Character : キャラクター必要最低限処理
 
 class Character : public Base{
 public:
@@ -24,6 +27,7 @@ public:
     
 
     Lightcone* lightcone;
+    RelicSet* relicSet;
     std::vector<Enemy*> targetEnemies;
 
     //コンストラクタ・デストラクタ

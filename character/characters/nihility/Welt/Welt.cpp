@@ -433,7 +433,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
     lightcone->onLastInspectEnemylightcone(ctx, &target, id);
     //キャラの処理
     float roll = RandomGen::getRandomFloat();
-    bool isDebuffHit = (roll < mDamageCalc.DebuffHitRate_calc(mTable.getSkillSpdDownTrajectoryMultiplier(), status.EffectHit, target.status.EffectRes, 0.0f));
+    bool isDebuffHit = (roll < mDamageCalc.DebuffHitRate_calc(mTable.getSkillSpdDownTrajectoryMultiplier(), status.EffectHit, target.status.effectRes, 0.0f));
     if(isDebuffHit)
     {
         applySkillSpdDownDebuff(target, ctx);
@@ -490,7 +490,7 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
         lightcone->onLastInspectEnemylightcone(ctx, randomTarget, id);
          //キャラの処理 
         float roll = RandomGen::getRandomFloat();
-        bool isDebuffHit = (roll < mDamageCalc.DebuffHitRate_calc(mTable.getSkillSpdDownTrajectoryMultiplier(), status.EffectHit, randomTarget->status.EffectRes, 0.0f));
+        bool isDebuffHit = (roll < mDamageCalc.DebuffHitRate_calc(mTable.getSkillSpdDownTrajectoryMultiplier(), status.EffectHit, randomTarget->status.effectRes, 0.0f));
         if(isDebuffHit)
         {
             applySkillSpdDownDebuff(*randomTarget, ctx);
@@ -729,7 +729,7 @@ void Welt::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, 
     for(auto enemy : targets)
     {
         float roll = RandomGen::getRandomFloat();
-        bool isDebuffHit = (roll < mDamageCalc.DebuffHitRate_calc(mTable.getUltBaseRate(), status.EffectHit, enemy->status.EffectRes, enemy->status.Entanglement_RES));
+        bool isDebuffHit = (roll < mDamageCalc.DebuffHitRate_calc(mTable.getUltBaseRate(), status.EffectHit, enemy->status.effectRes, enemy->status.entanglement_RES));
 
         if(isDebuffHit)
         {

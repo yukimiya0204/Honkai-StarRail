@@ -24,7 +24,7 @@ float ThisIsMe::getAdditiveValue(BattleContext& ctx, Unit_ID enemy_id)
         return 0.0f;
     }
     activatedEnemies.push_back(enemy_id);
-    return character->status.RealDef * mTable.getMagnificationTables();
+    return character->status.realDef * mTable.getMagnificationTables();
 }
 
 

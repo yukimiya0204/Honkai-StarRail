@@ -53,17 +53,17 @@ float BailuDamageCalc::Basic_DamageCalc(
     Character* c, Enemy* e,
     int HitCount, bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
-    if(c->status.AdditionalAbility1_isOn) isCrit = true;
+    if(c->status.additionalAbility1_isOn) isCrit = true;
     float dmg = Damage_calc
     (
-        BaseDmg_calc(c->status.RealAtk, mTable->getBasicTrajectoryMultiplier(), 0.0f),
+        BaseDmg_calc(c->status.realAtk, mTable->getBasicTrajectoryMultiplier(), 0.0f),
         DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
-        DamageCoefficient_calc(c->status.Lightning_DMG_Boost, c->status.Basic_DMG_Boost),
-        WeakMultiplier(c->status.Weaken),
+        DamageCoefficient_calc(c->status.lightning_DMG_Boost, c->status.basic_DMG_Boost),
+        WeakMultiplier(c->status.weaken),
         DamageCalc_defMultiplier(e->status.Level,
-        c->status.Level, e->status.RealDef, 0.0f, c->status.def_Ignore),
-        AttributeRes_calc(e->status.Lightning_RES, c->status.Lightning_RES_PEN),
-        DMGTaken_calc(e->status.Lightning_DMG_Taken, c->status.Basic_DMG_Taken),
+        c->status.Level, e->status.realDef, 0.0f, c->status.def_Ignore),
+        AttributeRes_calc(e->status.lightning_RES, c->status.lightning_RES_PEN),
+        DMGTaken_calc(e->status.lightning_DMG_Taken, c->status.basic_DMG_Taken),
         DMG_Mitigation_Multiplier(e->buffs),
         BreakMulti_calc(e->status.Toughness),
         &e->status

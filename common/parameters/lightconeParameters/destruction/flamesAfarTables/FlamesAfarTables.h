@@ -9,7 +9,7 @@ public:
     ~FlamesAfarTables();
 
     void Inititalize(int* level) override;
-    float getDmgBoostTables() const { return FlamesAfar_DmgBoostTable.Get(); }
+    float getDmgBoostTables() const { return flamesAfar_DmgBoostTable.Get(); }
     float getHealRateValue() const { return healRate; }
     float getThresholdValue() const { return threshold; }
     int getCurrentHpValue() const { return currentHp; }
@@ -23,7 +23,7 @@ public:
     int& getCurrentTurn() { return currentTurn; }
 
 private:
-    LightconeTable FlamesAfar_DmgBoostTable;
+    LightconeTable flamesAfar_DmgBoostTable;
     float healRate = 0.15f;
     float threshold = 0.25f;
     int currentHp = 0;

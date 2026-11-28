@@ -9,12 +9,12 @@ public:
     ~MutualDemiseTables();
 
     void Inititalize(int* level) override;
-    float getCritRateTables() const { return MutualDemise_CritRateTable.Get(); }
+    float getCritRateTables() const { return mutualDemise_CritRateTable.Get(); }
     float getStandardHpValue() const { return standardHp; }
 
     float& getStandardHp() { return standardHp; }
 
 private:
-    LightconeTable MutualDemise_CritRateTable;
+    LightconeTable mutualDemise_CritRateTable;
     float standardHp = 0.80f;
 };

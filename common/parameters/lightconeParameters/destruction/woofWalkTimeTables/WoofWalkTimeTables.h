@@ -9,10 +9,10 @@ public:
     ~WoofWalkTimeTables();
 
     void Inititalize(int* level) override;
-    float getAtkBoostTables() const { return WoofWalkTime_AtkBoostTable.Get(); }
-    float getDmgBoostTables() const { return WoofWalkTime_DmgBoostTable.Get(); }
+    float getAtkBoostTables() const { return woofWalkTime_AtkBoostTable.Get(); }
+    float getDmgBoostTables() const { return woofWalkTime_DmgBoostTable.Get(); }
 
 private:
-    LightconeTable WoofWalkTime_AtkBoostTable;
-    LightconeTable WoofWalkTime_DmgBoostTable;
+    LightconeTable woofWalkTime_AtkBoostTable;
+    LightconeTable woofWalkTime_DmgBoostTable;
 };

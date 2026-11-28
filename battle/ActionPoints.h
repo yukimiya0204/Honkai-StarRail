@@ -5,20 +5,19 @@
 #include "..\enemy\Enemy.h"
 
 
-/*
-行動値計算クラス
 
-キャラクターの行動順番
+// @class : ActionPoints : 行動値計算クラス
 
+// @detail 
+// @@ 速度を足し続ける関数　現在のアクションポイントを求める。
+// @@ アクションポイントが10000を超えたときにフラグを立てる。
+// @@
 
-速度を足し続ける関数　現在のアクションポイントを求める。
-アクションポイントが10000を超えたときにフラグを立てる。
-*/
 
 // ===== 行動ユニット（キャラか敵かを統一して扱う）=====
 typedef struct {
     float     ActionPoints;
-    float     ActionValue;
+    float     actionValue;
     bool    isCharacter; // true=キャラ / false=敵
     void*   unit;        // Character* or Enemy* を void* で持つ
 } TurnUnit;
@@ -28,11 +27,9 @@ typedef struct {
 class ActionPoints{
 public:
     ActionPoints();
-    // ユニットを登録
 
     void Add_Character(Character* c);
     void Add_Enemy(Enemy* e);
-
 
     void ActionPoints_plus();
 

@@ -9,8 +9,8 @@ public:
     ~ShatteredHomeTables();
 
     void Inititalize(int* level) override;
-    float getDmgBoostTables() const { return ShatteredHome_DmgBoostTable.Get(); }
+    float getDmgBoostTables() const { return shatteredHome_DmgBoostTable.Get(); }
 
 private:
-    LightconeTable ShatteredHome_DmgBoostTable;
+    LightconeTable shatteredHome_DmgBoostTable;
 };

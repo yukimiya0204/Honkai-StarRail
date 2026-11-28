@@ -9,10 +9,10 @@ public:
     ~TheDayTheCosmosFellTables();
 
     void Inititalize(int* level) override;
-    float getAtkBoostTables() const { return TheDayTheCosmosFell_AtkBoostTable.Get(); }
-    float getCritDmgBoostTables() const { return TheDayTheCosmosFell_CritDmgBoostTable.Get(); }
+    float getAtkBoostTables() const { return theDayTheCosmosFell_AtkBoostTable.Get(); }
+    float getCritDmgBoostTables() const { return theDayTheCosmosFell_CritDmgBoostTable.Get(); }
 
 private:
-    LightconeTable TheDayTheCosmosFell_AtkBoostTable;
-    LightconeTable TheDayTheCosmosFell_CritDmgBoostTable;
+    LightconeTable theDayTheCosmosFell_AtkBoostTable;
+    LightconeTable theDayTheCosmosFell_CritDmgBoostTable;
 };

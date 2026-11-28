@@ -95,7 +95,7 @@ void InTheNight::applyDmgBoost(BattleContext& ctx){
 }
 
 bool InTheNight::isOverThreshold(Character& character){
-    if(character.status.Spd > mTable.getThreshold()){
+    if(character.status.spd > mTable.getThreshold()){
         return true;
     }
     else if(character.isBuffIdActive(BUFFID_INTHENIGHT_BASIC_DMG_UP))
@@ -114,7 +114,7 @@ bool InTheNight::isDiffStacks(int newStacks){
 }
 
 int InTheNight::calcStacks(Character& character){
-    int stacks = (character.status.Spd - mTable.getThreshold()) / mTable.getSpeed();
+    int stacks = (character.status.spd - mTable.getThreshold()) / mTable.getSpeed();
     clampStacks(stacks);
     return stacks;
 }

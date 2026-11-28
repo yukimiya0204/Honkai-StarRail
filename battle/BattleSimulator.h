@@ -6,6 +6,8 @@
 #include "..\character\Character.h"
 #include "..\enemy\Enemy.h"
 
+// @class BattleSimulator : 行動の仲介
+
 class BattleSimulator{
 public: 
     BattleSimulator();
@@ -17,7 +19,7 @@ public:
     void consumeSP();       // SPを消費する
     
     void removeDeadEnemy(BattleContext& ctx); //敵の削除
-    int SkillPoints;
+    int skillPoints;
         
     
 };

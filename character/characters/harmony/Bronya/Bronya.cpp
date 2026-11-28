@@ -28,7 +28,7 @@ Bronya::Bronya()
 
 void Bronya::applyAdditional1(BattleContext& ctx)
 {
-    if(!status.AdditionalAbility1_isOn) return;
+    if(!status.additionalAbility1_isOn) return;
 
     BuffEntry buff;
     buff.sourceId = this->id;
@@ -52,7 +52,7 @@ void Bronya::applyAdditional1(BattleContext& ctx)
 
 void Bronya::applyAdditional2(Character& target, BattleContext& ctx) 
 {
-    if(!status.AdditionalAbility2_isOn) return;
+    if(!status.additionalAbility2_isOn) return;
 
     BuffEntry buff;
     buff.sourceId = this->id;
@@ -77,7 +77,7 @@ void Bronya::applyAdditional2(Character& target, BattleContext& ctx)
 
 void Bronya::applyAdditional3(Character& target, BattleContext& ctx)
 {
-    if(!status.AdditionalAbility3_isOn) return;
+    if(!status.additionalAbility3_isOn) return;
     if(hasBuffToCharacter(BUFFID_BRONYA_ADDITIONAL1, target)) return;
 
     BuffEntry buff;

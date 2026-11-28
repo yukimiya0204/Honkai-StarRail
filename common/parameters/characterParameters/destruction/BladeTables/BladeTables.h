@@ -12,9 +12,9 @@ public:
 
 
     // Basic attack parameters
-    inline float getBasicTrajectoryMultiplier() const { return Blade_BasicTrajectoryTable.Get(); }
-    inline float getEnhancedBasicTrajectoryMultiplier() const { return Blade_EnhancedBasicTrajectoryTable.Get(); }
-    inline float getEnhancedBasicAdjacentTrajectoryMultiplier() const { return Blade_EnhancedBasicAdjacentTrajectoryTable.Get(); }
+    inline float getBasicTrajectoryMultiplier() const { return blade_BasicTrajectoryTable.Get(); }
+    inline float getEnhancedBasicTrajectoryMultiplier() const { return blade_EnhancedBasicTrajectoryTable.Get(); }
+    inline float getEnhancedBasicAdjacentTrajectoryMultiplier() const { return blade_EnhancedBasicAdjacentTrajectoryTable.Get(); }
     inline float getBasicAttackEP() { return basicAttackEP; }
     inline float getEnhancedBasicAttackEP() { return enhancedBasicAttackEP; }
     inline float getBasicAttackReduction() { return basicAttackReduction; }
@@ -26,22 +26,22 @@ public:
     inline float getBasicHpConsumeRate() { return basicHpConsumeRate; }
 
     // Skill parameters
-    inline float getSkillTrajectoryMultiplier() const { return Blade_SkillTrajectoryTable.Get(); }
+    inline float getSkillTrajectoryMultiplier() const { return blade_SkillTrajectoryTable.Get(); }
     inline float getSkillEP() { return skillEP; }
     inline float getSkillHitCount() { return skillHitCount; }
     inline int getSkillDmgBoostBuffDuration() { return skillDmgBoostBuffDuration; }
     inline float getSkillHpConsumeRate() { return skillHpConsumeRate; }
 
     // Ult parameters
-    inline float getUltTrajectoryMultiplier() const { return Blade_UltTrajectoryTable.Get(); }
-    inline float getUltHpTotalTrajectoryMultiplier() const { return Blade_UltHpTotalTrajectoryTable.Get(); }
-    inline float getUltAdjacentTrajectoryMultiplier() const { return Blade_UltAdjacentTrajectoryTable.Get(); }
-    inline float getUltAdjacentHpTotalTrajectoryMultiplier() const { return Blade_UltAdjacentHpTotalTrajectoryTable.Get(); }
+    inline float getUltTrajectoryMultiplier() const { return blade_UltTrajectoryTable.Get(); }
+    inline float getUltHpTotalTrajectoryMultiplier() const { return blade_UltHpTotalTrajectoryTable.Get(); }
+    inline float getUltAdjacentTrajectoryMultiplier() const { return blade_UltAdjacentTrajectoryTable.Get(); }
+    inline float getUltAdjacentHpTotalTrajectoryMultiplier() const { return blade_UltAdjacentHpTotalTrajectoryTable.Get(); }
     inline float getUltEP() { return ultEP; }
     inline float getUltReduction() { return ultReduction; }
 
     // Gift parameters
-    inline float getFollowUpTrajectoryMultiplier() const { return Blade_FollowUpTrajectoryTable.Get(); }
+    inline float getFollowUpTrajectoryMultiplier() const { return blade_FollowUpTrajectoryTable.Get(); }
     inline int getGiftMaxStack() { return giftMaxStack; }
     inline int getGiftResetStack() { return giftResetStack; }
     inline float getFollowUpEP() { return followUpEP; }
@@ -65,9 +65,9 @@ public:
 private:
 //Basic attack parameters
     // trajectory multiplier parameters
-    TrajectoryTable Blade_BasicTrajectoryTable;
-    TrajectoryTable Blade_EnhancedBasicTrajectoryTable;
-    TrajectoryTable Blade_EnhancedBasicAdjacentTrajectoryTable;
+    TrajectoryTable blade_BasicTrajectoryTable;
+    TrajectoryTable blade_EnhancedBasicTrajectoryTable;
+    TrajectoryTable blade_EnhancedBasicAdjacentTrajectoryTable;
     // buff parameters
 
     // gained EP parameters
@@ -89,7 +89,7 @@ private:
 
 //Skill parameters
     // trajectory multiplier parameters
-    TrajectoryTable Blade_SkillTrajectoryTable;
+    TrajectoryTable blade_SkillTrajectoryTable;
     // buff parameters
     const int skillDmgBoostBuffDuration = 3;
 
@@ -108,10 +108,10 @@ private:
 
 //Ult parameters
     // trajectory multiplier parameters
-    TrajectoryTable Blade_UltTrajectoryTable;
-    TrajectoryTable Blade_UltHpTotalTrajectoryTable;
-    TrajectoryTable Blade_UltAdjacentTrajectoryTable;
-    TrajectoryTable Blade_UltAdjacentHpTotalTrajectoryTable;
+    TrajectoryTable blade_UltTrajectoryTable;
+    TrajectoryTable blade_UltHpTotalTrajectoryTable;
+    TrajectoryTable blade_UltAdjacentTrajectoryTable;
+    TrajectoryTable blade_UltAdjacentHpTotalTrajectoryTable;
     // buff parameters
 
     // character charge stack
@@ -128,7 +128,7 @@ private:
 
 //Gift parameters
     // trajectory multiplier parameters
-    TrajectoryTable Blade_FollowUpTrajectoryTable;
+    TrajectoryTable blade_FollowUpTrajectoryTable;
     // buff parameters
 
     // character charge stack

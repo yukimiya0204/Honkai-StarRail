@@ -37,7 +37,7 @@ float Tingyun::clampSkillAttack(Character& target, BattleContext& ctx)
     float limit = mTable.getSkillAttackLimitTrajectoryMultiplier();
 
     float targetValue = target.status.Atk * value;
-    float realValue = status.RealAtk * limit;
+    float realValue = status.realAtk * limit;
 
     if(targetValue > realValue)
     {

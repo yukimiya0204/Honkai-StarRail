@@ -39,14 +39,14 @@ float BladeDamageCalc::Basic_DamageCalc(
 {
     float dmg = Damage_calc
     (
-        BaseDmg_calc(c->status.RealAtk, mTable->getBasicTrajectoryMultiplier(), 0.0f),
+        BaseDmg_calc(c->status.realAtk, mTable->getBasicTrajectoryMultiplier(), 0.0f),
         DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
-        DamageCoefficient_calc(c->status.Fire_DMG_Boost, c->status.Basic_DMG_Boost),
-        WeakMultiplier(c->status.Weaken),
+        DamageCoefficient_calc(c->status.fire_DMG_Boost, c->status.basic_DMG_Boost),
+        WeakMultiplier(c->status.weaken),
         DamageCalc_defMultiplier(e->status.Level,
-        c->status.Level, e->status.RealDef, 0.0f, c->status.def_Ignore),
-        AttributeRes_calc(e->status.Fire_RES, c->status.Fire_RES_PEN),
-        DMGTaken_calc(c->status.Fire_DMG_Taken, c->status.Basic_DMG_Taken),
+        c->status.Level, e->status.realDef, 0.0f, c->status.def_Ignore),
+        AttributeRes_calc(e->status.fire_RES, c->status.fire_RES_PEN),
+        DMGTaken_calc(c->status.fire_DMG_Taken, c->status.basic_DMG_Taken),
         DMG_Mitigation_Multiplier(e->buffs),
         BreakMulti_calc(e->status.Toughness),
         &e->status
@@ -60,14 +60,14 @@ float BladeDamageCalc::EnhancedBasic_DamageCalc(
 {
     float dmg = Damage_calc
     (
-        BaseDmg_calc(c->status.RealAtk, mTable->getEnhancedBasicTrajectoryMultiplier(), 0.0f),
+        BaseDmg_calc(c->status.realAtk, mTable->getEnhancedBasicTrajectoryMultiplier(), 0.0f),
         DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
-        DamageCoefficient_calc(c->status.Fire_DMG_Boost, c->status.Ult_DMG_Boost),
-        WeakMultiplier(c->status.Weaken),
+        DamageCoefficient_calc(c->status.fire_DMG_Boost, c->status.ult_DMG_Boost),
+        WeakMultiplier(c->status.weaken),
         DamageCalc_defMultiplier(e->status.Level,
-        c->status.Level,  e->status.RealDef, 0.0f, c->status.def_Ignore),
-        AttributeRes_calc(e->status.Fire_RES, c->status.Fire_RES_PEN),
-        DMGTaken_calc(c->status.Fire_DMG_Taken, c->status.Ult_DMG_Taken),
+        c->status.Level,  e->status.realDef, 0.0f, c->status.def_Ignore),
+        AttributeRes_calc(e->status.fire_RES, c->status.fire_RES_PEN),
+        DMGTaken_calc(c->status.fire_DMG_Taken, c->status.ult_DMG_Taken),
         DMG_Mitigation_Multiplier(e->buffs),
         BreakMulti_calc(e->status.Toughness),
         &e->status
@@ -81,14 +81,14 @@ float BladeDamageCalc::EnhancedBasicAdjacent_DamageCalc(
 {
     float dmg = Damage_calc
                 (
-                    BaseDmg_calc(c->status.RealAtk, mTable->getEnhancedBasicAdjacentTrajectoryMultiplier(), 0.0f),
+                    BaseDmg_calc(c->status.realAtk, mTable->getEnhancedBasicAdjacentTrajectoryMultiplier(), 0.0f),
                     DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
-                    DamageCoefficient_calc(c->status.Fire_DMG_Boost, c->status.Ult_DMG_Boost),
-                    WeakMultiplier(c->status.Weaken),
+                    DamageCoefficient_calc(c->status.fire_DMG_Boost, c->status.ult_DMG_Boost),
+                    WeakMultiplier(c->status.weaken),
                     DamageCalc_defMultiplier(e->status.Level,
-                    c->status.Level,  e->status.RealDef, 0.0f, c->status.def_Ignore),
-                    AttributeRes_calc(e->status.Fire_RES, c->status.Fire_RES_PEN),
-                    DMGTaken_calc(c->status.Fire_DMG_Taken, c->status.Ult_DMG_Taken),
+                    c->status.Level,  e->status.realDef, 0.0f, c->status.def_Ignore),
+                    AttributeRes_calc(e->status.fire_RES, c->status.fire_RES_PEN),
+                    DMGTaken_calc(c->status.fire_DMG_Taken, c->status.ult_DMG_Taken),
                     DMG_Mitigation_Multiplier(e->buffs),
                     BreakMulti_calc(e->status.Toughness),
                     &e->status
@@ -102,15 +102,15 @@ float BladeDamageCalc::Ult_DamageCalc(
 {
     float dmg = Damage_calc
         (
-            BaseDmg_calc(c->status.RealAtk, mTable->getUltTrajectoryMultiplier(), BaseDmg_Additive_calc(c, ctx, e, "ult"))
+            BaseDmg_calc(c->status.realAtk, mTable->getUltTrajectoryMultiplier(), BaseDmg_Additive_calc(c, ctx, e, "ult"))
             + BaseDmg_calc(parameter1, mTable->getUltHpTotalTrajectoryMultiplier(), BaseDmg_Additive_calc(c, ctx, e, "ult")),
             DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
-            DamageCoefficient_calc(c->status.Fire_DMG_Boost, c->status.Ult_DMG_Boost),
-            WeakMultiplier(c->status.Weaken),
+            DamageCoefficient_calc(c->status.fire_DMG_Boost, c->status.ult_DMG_Boost),
+            WeakMultiplier(c->status.weaken),
             DamageCalc_defMultiplier(e->status.Level,
-            c->status.Level,  e->status.RealDef, 0.0f, c->status.def_Ignore),
-            AttributeRes_calc(e->status.Fire_RES, c->status.Fire_RES_PEN),
-            DMGTaken_calc(c->status.Fire_DMG_Taken, c->status.Ult_DMG_Taken),
+            c->status.Level,  e->status.realDef, 0.0f, c->status.def_Ignore),
+            AttributeRes_calc(e->status.fire_RES, c->status.fire_RES_PEN),
+            DMGTaken_calc(c->status.fire_DMG_Taken, c->status.ult_DMG_Taken),
             DMG_Mitigation_Multiplier(e->buffs),
             BreakMulti_calc(e->status.Toughness),
             &e->status
@@ -125,15 +125,15 @@ float BladeDamageCalc::UltAdjacent_DamageCalc(
 
     float dmg = Damage_calc
     (
-                BaseDmg_calc(c->status.RealAtk, mTable->getUltAdjacentTrajectoryMultiplier(), BaseDmg_Additive_calc(c, ctx, e, "ult"))
+                BaseDmg_calc(c->status.realAtk, mTable->getUltAdjacentTrajectoryMultiplier(), BaseDmg_Additive_calc(c, ctx, e, "ult"))
                 + BaseDmg_calc(parameter1, mTable->getUltAdjacentHpTotalTrajectoryMultiplier(), BaseDmg_Additive_calc(c, ctx, e, "ult")),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
-                DamageCoefficient_calc(c->status.Fire_DMG_Boost, c->status.Ult_DMG_Boost),
-                WeakMultiplier(c->status.Weaken),
+                DamageCoefficient_calc(c->status.fire_DMG_Boost, c->status.ult_DMG_Boost),
+                WeakMultiplier(c->status.weaken),
                 DamageCalc_defMultiplier(e->status.Level,
-                c->status.Level,  e->status.RealDef, 0.0f, c->status.def_Ignore),
-                AttributeRes_calc(e->status.Fire_RES, c->status.Fire_RES_PEN),
-                DMGTaken_calc(c->status.Fire_DMG_Taken, c->status.Ult_DMG_Taken),
+                c->status.Level,  e->status.realDef, 0.0f, c->status.def_Ignore),
+                AttributeRes_calc(e->status.fire_RES, c->status.fire_RES_PEN),
+                DMGTaken_calc(c->status.fire_DMG_Taken, c->status.ult_DMG_Taken),
                 DMG_Mitigation_Multiplier(e->buffs),
                 BreakMulti_calc(e->status.Toughness),
                 &e->status
@@ -146,17 +146,17 @@ float BladeDamageCalc::FollowUp_DamageCalc(
     bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
 {
     float followUpBoost = 0.0f;
-    if(c->status.AdditionalAbility3_isOn) {followUpBoost = mTable->getAdditional3FollowUpBoost();}
+    if(c->status.additionalAbility3_isOn) {followUpBoost = mTable->getAdditional3FollowUpBoost();}
     float dmg = Damage_calc
                 (
                     BaseDmg_calc(c->status.MaxHp, mTable->getFollowUpTrajectoryMultiplier(), 0.0f),
                     DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
-                    DamageCoefficient_calc(c->status.Fire_DMG_Boost, c->status.Follow_DMG_Boost + followUpBoost),
-                    WeakMultiplier(c->status.Weaken),
+                    DamageCoefficient_calc(c->status.fire_DMG_Boost, c->status.follow_DMG_Boost + followUpBoost),
+                    WeakMultiplier(c->status.weaken),
                     DamageCalc_defMultiplier(e->status.Level,
-                    c->status.Level, e->status.RealDef, 0.0f, c->status.def_Ignore),
-                    AttributeRes_calc(e->status.Fire_RES, c->status.Fire_RES_PEN),
-                    DMGTaken_calc(c->status.Fire_DMG_Taken, c->status.Follow_DMG_Taken),
+                    c->status.Level, e->status.realDef, 0.0f, c->status.def_Ignore),
+                    AttributeRes_calc(e->status.fire_RES, c->status.fire_RES_PEN),
+                    DMGTaken_calc(c->status.fire_DMG_Taken, c->status.follow_DMG_Taken),
                     DMG_Mitigation_Multiplier(e->buffs),
                     BreakMulti_calc(e->status.Toughness),
                     &e->status

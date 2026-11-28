@@ -9,8 +9,8 @@ public:
     ~HiddenShadowTables();
 
     void Inititalize(int* level) override;
-    float getBasicAttackBoostTables() const { return HiddenShadow_BasicAttackBoostTable.Get(); }
+    float getBasicAttackBoostTables() const { return hiddenShadow_BasicAttackBoostTable.Get(); }
 
 private:
-    LightconeTable HiddenShadow_BasicAttackBoostTable;
+    LightconeTable hiddenShadow_BasicAttackBoostTable;
 };

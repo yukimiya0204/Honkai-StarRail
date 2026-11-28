@@ -9,10 +9,10 @@ public:
     ~HeyOverHereTables();
 
     void Inititalize(int* level) override;
-    float getHpRateTables() const { return HeyOverHere_HpRateTable.Get(); }
-    float getHealingBoostTables() const { return HeyOverHere_HealingBoostTable.Get(); }
+    float getHpRateTables() const { return heyOverHere_HpRateTable.Get(); }
+    float getHealingBoostTables() const { return heyOverHere_HealingBoostTable.Get(); }
 
 private:
-    LightconeTable HeyOverHere_HpRateTable;
-    LightconeTable HeyOverHere_HealingBoostTable;
+    LightconeTable heyOverHere_HpRateTable;
+    LightconeTable heyOverHere_HealingBoostTable;
 };

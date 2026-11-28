@@ -9,8 +9,8 @@ public:
     ~InPursuitOfTheWindTables();
 
     void Inititalize(int* level) override;
-    float getBreakEffectBoostTables() const { return InPursuitOfTheWind_BreakEffectBoostTable.Get(); }
+    float getBreakEffectBoostTables() const { return inPursuitOfTheWind_BreakEffectBoostTable.Get(); }
 
 private:
-    LightconeTable InPursuitOfTheWind_BreakEffectBoostTable;
+    LightconeTable inPursuitOfTheWind_BreakEffectBoostTable;
 };

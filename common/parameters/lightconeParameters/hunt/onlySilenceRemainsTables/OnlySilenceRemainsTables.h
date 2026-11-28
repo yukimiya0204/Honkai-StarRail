@@ -9,10 +9,10 @@ public:
     ~OnlySilenceRemainsTables();
 
     void Inititalize(int* level) override;
-    float getAtkBoostTables() const { return OnlySilenceRemains_AtkBoostTable.Get(); }
-    float getCritRateBoostTables() const { return OnlySilenceRemains_CritRateBoostTable.Get(); }
+    float getAtkBoostTables() const { return onlySilenceRemains_AtkBoostTable.Get(); }
+    float getCritRateBoostTables() const { return onlySilenceRemains_CritRateBoostTable.Get(); }
 
 private:
-    LightconeTable OnlySilenceRemains_AtkBoostTable;
-    LightconeTable OnlySilenceRemains_CritRateBoostTable;
+    LightconeTable onlySilenceRemains_AtkBoostTable;
+    LightconeTable onlySilenceRemains_CritRateBoostTable;
 };

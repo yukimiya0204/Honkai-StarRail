@@ -5,5 +5,5 @@ MediationTables::~MediationTables() = default;
 
 void MediationTables::Inititalize(int* level)
 {
-    Mediation_SpdBoostTable.Initialize({0.12, 0.14, 0.16, 0.18, 0.20}, *level);
+    mediation_SpdBoostTable.Initialize({12.0f, 14.0f, 16.0f, 18.0f, 20.0f}, *level);
 }

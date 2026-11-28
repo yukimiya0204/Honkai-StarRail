@@ -102,7 +102,7 @@ private:
     void useCounterAttack(Enemy& target, BattleContext& ctx, int select);
     void useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry& buff, int select);
     
-    float CounterAttackDamageMultiplier; // 反撃ダメージ倍率 この倍率は一定であり、追加能力の3である。
+    float counterAttackDamageMultiplier; // 反撃ダメージ倍率 この倍率は一定であり、追加能力の3である。
 
 
 };

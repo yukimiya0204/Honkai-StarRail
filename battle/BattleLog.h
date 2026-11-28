@@ -33,6 +33,8 @@ struct DamageEvent{
 };
 
 
+// @class BattleLog : 画面ログを作成・管理
+
 class BattleLog{
 public: 
 
