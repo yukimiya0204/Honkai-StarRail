@@ -14,7 +14,7 @@
 
     },
     "Himeko": {
-        "Hp"    : 10470,
+        "Hp"    : 1047,
         "level"    : 80,
         "Atk"      : 756,
         "Def"      : 436,
@@ -29,7 +29,7 @@
 
     },
     "Clara": {
-        "Hp"    : 10000,
+        "Hp"    : 1000,
         "level"    : 80,
         "Atk"      : 737,
         "Def"      : 485,
@@ -44,7 +44,7 @@
         
     },
     "Bronya": {
-        "Hp"    : 12410,
+        "Hp"    : 1241,
         "level"    : 80,
         "Atk"      : 582,
         "Def"      : 533,
@@ -57,7 +57,7 @@
         "EffectRes"  : 0.10
     },
     "Welt": {
-        "Hp"    : 11250,
+        "Hp"    : 1125,
         "level"    : 80,
         "Atk"      : 620,
         "Def"      : 509,
@@ -85,7 +85,7 @@
         "EffectRes" : 0.10
     },
     "Tingyun": {
-        "Hp"    : 8460,
+        "Hp"    : 846,
         "level"    : 80,
         "Atk"      : 529,
         "Def"      : 396,
@@ -113,7 +113,7 @@
         "DefBoost": 0.125
     },
     "Yanqing": {
-        "Hp"    : 8920,
+        "Hp"    : 892,
         "level"    : 80,
         "Atk"      : 679,
         "Def"      : 412,
@@ -141,7 +141,7 @@
         "HpBoost": 0.10
     }, 
     "SilverWolf": {
-        "Hp"    : 10470,
+        "Hp"    : 1047,
         "level"    : 80,
         "Atk"      : 640,
         "Def"      : 460,
@@ -155,7 +155,7 @@
         "Quantum_DMG_Boost": 0.08
     },
     "Blade": {
-        "Hp"    : 13580,
+        "Hp"    : 1358,
         "level"    : 80,
         "Atk"      : 543,
         "Def"      : 485,
@@ -171,7 +171,7 @@
 
 }{
     "AutomatonBeetle": {
-        "Hp"       : 10000,
+        "Hp"       : 1000,
         "level"    : 56,
         "Atk"      : 155,
         "Spd"      : 100,
@@ -281,7 +281,7 @@
         "weakElements" : ["ICE", "LIGHTNING", "QUANTUM"]
     },
         "SilvermaneSoldier" : {
-        "Hp"       : 11520,
+        "Hp"       : 1152,
         "level"    : 40,
         "Atk"      : 155,
         "Spd"      : 83,

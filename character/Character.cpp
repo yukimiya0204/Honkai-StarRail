@@ -80,8 +80,8 @@ void Character::reductionToughness(Enemy& enemy, float amount, Element element, 
 
 void Character::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
 {
-
-    if(status.shield > 0)
+    Enemy* enemy = ctx.getEnemyById(id, enemy_id);
+     if(status.shield > 0)
     {
         status.shield -= dmg;
         if(status.shield < 0)
@@ -95,15 +95,15 @@ void Character::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleCont
     {
         status.CurrentHp -= dmg;
     }
-
-    lightcone->onHitlightcone(ctx, ctx.getEnemyById(id, enemy_id), id);
+    onTakeDamaged(*enemy, ctx, ctx.getEnemyIndex(enemy));
+    lightcone->onHitlightcone(ctx, enemy, id);
     
     applyBuffsByDamageTaken(*this, ctx);
     Status_ClampHp(&status);
     if(!isAlive())
     {
         onDead(ctx);
-        lightcone->onDeathlightcone(ctx, ctx.getEnemyById(id, enemy_id), id);
+        lightcone->onDeathlightcone(ctx, enemy, id);
         applyBuffsByDeath(*this, ctx);
     }
 

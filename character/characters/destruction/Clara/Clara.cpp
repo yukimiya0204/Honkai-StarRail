@@ -29,8 +29,6 @@ Clara::Clara()
 }
 
 
-
-
 void Clara::applyUltDmgMigrationBuff() 
 {
     BuffEntry buff;
@@ -777,3 +775,4 @@ void Clara::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
 void Clara::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
 {
 }
+
