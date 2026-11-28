@@ -531,7 +531,8 @@
         .selection-actions button {
             flex: 0 1 190px;
         }
-        #screen-char .selection-panel {
+        #screen-char .selection-panel,
+        #screen-detail .selection-panel {
             height: min(50vw, 100dvh);
             max-height: 100dvh;
         }
@@ -592,6 +593,9 @@
         }
         #available-lightcones {
             justify-content: center;
+        }
+        #available-lightcones .card {
+            max-width: 100%;
         }
         .detail-actions {
             margin: 10px 0 0;
@@ -825,9 +829,15 @@
         <div class="detail-content">
             <section id="detail-lightcone" class="detail-page">
                 <h3>光円錐装備</h3>
+                <p>装備枠をクリックして光円錐を選択</p>
                 <div class="card-row" id="lightcone-slots"></div>
-                <h3>光円錐を選択</h3>
-                <div class="card-row" id="available-lightcones"></div>
+                <div id="lightcone-selection-panel" class="selection-panel hidden">
+                    <h3>光円錐を選択</h3>
+                    <div class="card-row" id="available-lightcones"></div>
+                    <div class="btn-row">
+                        <button class="btn-blue" onclick="closeLightconeSelection()">戻る</button>
+                    </div>
+                </div>
             </section>
             <section id="detail-trajectory" class="detail-page" hidden>
                 <h3>軌跡レベル</h3>
@@ -1168,6 +1178,7 @@ const lightcone_CARD_BG_OPACITY = 0.9;
 const lightconeS = [];
 let lightconeSlots = [null, null, null, null];
 let lightconesLoaded = false;
+let selectionPanelVersion = 0;
 let trajectoryLevelsBySlot = Array.from({ length: 4 }, () => Object.create(null));
 let additionalAbilitiesBySlot = Array.from({ length: 4 }, () => Object.create(null));
 
@@ -1346,6 +1357,7 @@ function renderlightconeSlots() {
             card.classList.add("selected");
         }
 
+        card.onclick = openLightconeSelection;
         div.appendChild(card);
     });
     renderTrajectorySlots();
@@ -1439,6 +1451,7 @@ function renderAdditionalAbilitySlots() {
 }
 
 function openCharacterSelection(index) {
+    selectionPanelVersion++;
     activeSlotIndex = index;
     isCharacterSelectionOpen = true;
     closeEnemySelection();
@@ -1457,6 +1470,15 @@ function closeCharacterSelection() {
     renderPartySlots();
     renderlightconeSlots();
     renderAvailablelightcones();
+}
+
+function openLightconeSelection() {
+    selectionPanelVersion++;
+    document.getElementById("lightcone-selection-panel").classList.remove("hidden");
+}
+
+function closeLightconeSelection() {
+    document.getElementById("lightcone-selection-panel").classList.add("hidden");
 }
 
 function renderAvailableChars() {
@@ -1534,6 +1556,7 @@ function renderAvailablelightcones() {
         renderPartySlots();
         renderlightconeSlots();
         renderAvailablelightcones();
+        closeLightconeSelection();
     };
     div.appendChild(emptyCard);
 
@@ -1557,6 +1580,7 @@ function renderAvailablelightcones() {
             renderPartySlots();
             renderlightconeSlots();
             renderAvailablelightcones();
+            closeLightconeSelection();
         };
         div.appendChild(card);
     });
@@ -1596,6 +1620,7 @@ function renderEnemySlots() {
 }
 
 function openEnemySelection(index) {
+    selectionPanelVersion++;
     closeCharacterSelection();
     activeEnemySlotIndex = index;
     isEnemySelectionOpen = true;
@@ -1657,6 +1682,28 @@ function closeEnemyModal() {
     closeEnemySelection();
 }
 
+const selectionPanels = [
+    ["char-selection-panel", closeCharacterSelection],
+    ["enemy-selection-modal", closeEnemySelection],
+    ["lightcone-selection-panel", closeLightconeSelection]
+];
+const outsideSelectionClicks = new WeakMap();
+
+document.addEventListener("click", event => {
+    if (event.button !== 0) return;
+    const panels = selectionPanels.filter(([id]) => {
+        const panel = document.getElementById(id);
+        return !panel.classList.contains("hidden") && !panel.contains(event.target);
+    });
+    outsideSelectionClicks.set(event, { panels, version: selectionPanelVersion });
+}, true);
+
+document.addEventListener("click", event => {
+    const outside = outsideSelectionClicks.get(event);
+    if (!outside || outside.version !== selectionPanelVersion) return;
+    outside.panels.forEach(([, close]) => close());
+});
+
 
 // ===== 画面切り替え =====
 function showScreen(id){
@@ -1695,6 +1742,7 @@ function renderDetailPartySlots() {
 }
 
 function selectDetailTab(tab) {
+    closeLightconeSelection();
     document.querySelectorAll(".detail-page").forEach(page => {
         page.hidden = page.id !== `detail-${tab}`;
     });
@@ -1760,6 +1808,7 @@ function buildEnemyList(){
 function goToCharSelect(){
     closeCharacterSelection();
     closeEnemySelection();
+    closeLightconeSelection();
     showScreen("screen-char");
 }
 
