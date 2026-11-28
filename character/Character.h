@@ -27,7 +27,6 @@ public:
     
 
     Lightcone* lightcone;
-    RelicSet* relicSet;
     std::vector<Enemy*> targetEnemies;
 
     //コンストラクタ・デストラクタ
