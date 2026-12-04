@@ -8,10 +8,32 @@
 #include "..\common\type\Types.h"       // ← 追加（Unit_ID, BuffType など）
 #include "..\common\type\Element.h"     // Element, Path
 
-using json = nlohmann::json;
+using json = nlohmann://@class : JsonLoader :
+//
+//@class : detail
+// @@
+//
+//@class public
+
+:json;
 
 // @class JsonLoader : パラメータ読み込み・文字列変換
-
+//@class : JsonLoader :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : elementToString
+// @func : BuffDebuffTypeToString
+// @func : nameToId
+// @func : idToNameEn
+// @func : idToNameJp
+// @func : enToJp
+// @func : jpToEn
+// @func : dataPath
+// @func : stringToElement
+// @func : initNameMaps
 
 class JsonLoader {
 public:
@@ -55,18 +77,42 @@ protected:
 };
 
 // --- マスターデータ構造体 ---
+//@class : CharInfo :
+//
+//@class : detail
+// @@
+//
+//@class public
+
 struct CharInfo {
     std::string en;
     std::string jp;
     CharacterID id;
 };
-
+//@class : EnemyInfo :
+//
+//@class : detail
+// @@
+//
+//@class public
 
 struct EnemyInfo {
     std::string key; // 内部識別名（例: "AutomatonBeetle"）
     std::string jp;  // 日本語名（例: "スライム"）
     CharacterID id;      // 数値ID
 };
+//@class : EnemyLoader :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : initNameMaps
+// @func : nameToId
+// @func : keyToJp
+// @func : jpToKey
+// @func : idToNameKey
+// @func : idToNameJp
 
 class EnemyLoader {
 private:

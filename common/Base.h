@@ -1,5 +1,4 @@
 #pragma once
-
 #include "Math.h"
 #include "type/Types.h"
 #include "type/Element.h"
@@ -10,7 +9,42 @@ class Enemy;
 class Character;
 
 // @class Base : 敵・キャラクター必要最低限処理
-
+//@class : Base :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : init
+// @func : initDmg
+// @func : initBool
+// @func : heal
+// @func : isAlive
+// @func : Status_Atk_calc
+// @func : Status_Def_calc
+// @func : Status_Hp_calc
+// @func : Status_Spd_calc
+// @func : addBuff
+// @func : tickBuffs
+// @func : tickBuffsOwnTurn
+// @func : applyBuffEffect
+// @func : removeBuffEffect
+// @func : extendBuffDuration
+// @func : isBuffIdActive
+// @func : isBuffTypeActive
+// @func : isBuffActive
+// @func : isDebuffActive
+// @func : hasBuffStack
+// @func : hasBuffToCharacter
+// @func : hasBuffToEnemy
+// @func : getCharacterBuff
+// @func : getEnemyBuff
+// @func : isFrozen
+// @func : isImprisoned
+// @func : removeBuffByBuffId
+// @func : removeBuffByEnemySourceId
+// @func : countBuffs
+// @func : countDebuffs
 
 class Base{
 public:

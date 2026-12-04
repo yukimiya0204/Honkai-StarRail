@@ -1,6 +1,4 @@
 #pragma once
-
-
 #include <vector>
 #include <string>
 #include "..\..\..\Character.h"
@@ -8,6 +6,22 @@
 
 class Enemy;
 class BattleContext;
+//@class : Kafka :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : applyFollowUp
+// @func : applySkillDoTDebuff
+// @func : applyUlt
+// @func : applyUltDoTDebuff
+// @func : applyUltDoT
+// @func : applyFollowUpDoTDebuff
+// @func : applyAdditional1
+// @func : applyAdditional2
+// @func : applyAdditional3GiftStackRefresh
+// @func : applyAdditional3
 
 class Kafka : public Character{
 public:

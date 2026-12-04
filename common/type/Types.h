@@ -2,7 +2,14 @@
 
 #include <stdint.h>
 #include <stdbool.h>
-#include <random>
+#includ//@class : RandomGen :
+//
+//@class : detail
+// @@
+//
+//@class public
+
+e <random>
 
 
 typedef int Unit_ID;
@@ -40,6 +47,20 @@ typedef float       AVValue;            //行動値
 #define TOUGHNESS_DENOMINATOR 40.0f
 
 //random rate(int / float) generator
+
+//@class : RandomGen :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getEngine
+// @func : gen
+// @func : rd
+// @func : getRandomFloat
+// @func : dist
+// @func : getRandomInt
+
 class RandomGen
 {
 public:

@@ -2,6 +2,13 @@
 
 #include "characterParameters/TrajectoryTable.h"
 #include "../../character/Status.h"
+//@class : CharacterTable :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : Inititalize
 
 class CharacterTable {
 public:

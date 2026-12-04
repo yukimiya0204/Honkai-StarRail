@@ -1,7 +1,14 @@
 #pragma once
-
 #include "../../../../Calc.h"
 #include "../../../../../../common/parameters/enemyParameters/Normal/furiaeArcher/FuriaeArcherTables.h"
+//@class : FuriaeArcherDamageCalc :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : EnemyDamage
+// @func : WeepingArrow
 
 class FuriaeArcherDamageCalc : public Calc {
 public:

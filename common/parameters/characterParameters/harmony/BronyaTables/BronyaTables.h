@@ -1,6 +1,30 @@
 #pragma once
 
 #include "../../../CharacterTable.h"
+//@class : BronyaTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getBasicTrajectoryMultiplier
+// @func : Get
+// @func : getBasicAttackEP
+// @func : getBasicAttackReduction
+// @func : getSkillTrajectoryMultiplier
+// @func : getSkillBuffDuration
+// @func : getSkillEP
+// @func : getUltAtttackBoostTrajectoryMultiplier
+// @func : getUltCritDmgTrajectoryMultiplier
+// @func : getUltConstantCritDmgTrajectoryMultiplier
+// @func : getUltAttackBoostBuffDuration
+// @func : getUltCritDamageBuffDuration
+// @func : getUltEP
+// @func : getFollowUpTrajectoryMultiplier
+// @func : getAdditional1Value
+// @func : getAdditional2BuffValue
+// @func : getAdditional2BuffDuration
+// @func : getAdditional3Value
 
 class BronyaTables : public CharacterTable {
 public:

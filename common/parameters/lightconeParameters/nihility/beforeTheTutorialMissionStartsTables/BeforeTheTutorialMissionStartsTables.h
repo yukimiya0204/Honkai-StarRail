@@ -1,7 +1,16 @@
-﻿#pragma once
+#pragma once
 
 #include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
+//@class : BeforeTheTutorialMissionStartsTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getEffectHitRateTables
+// @func : Get
+// @func : getEpTables
 
 class BeforeTheTutorialMissionStartsTables : public lightconeTable {
 public:

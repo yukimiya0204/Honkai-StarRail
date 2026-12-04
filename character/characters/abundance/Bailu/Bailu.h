@@ -9,6 +9,21 @@
 class Enemy;
 class BattleContext;
 
+//@class : Bailu :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : onUltHeal
+// @func : applyGiftForDeath
+// @func : healAmountByUltBuff
+// @func : canGift
+// @func : applyUltBuff
+// @func : getUltBuffAbleCount
+// @func : applyAdditional1
+// @func : applyAdditional3
+
 class Bailu : public Character
 {
 public: 

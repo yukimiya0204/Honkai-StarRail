@@ -1,6 +1,4 @@
 #pragma once
-
-
 #include <vector>
 #include <string>
 #include "..\..\..\Character.h"
@@ -8,6 +6,23 @@
 
 class Enemy;
 class BattleContext;
+//@class : Seele :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : useSkillByAttack
+// @func : useSkillByAttackZero
+// @func : useSkillByAttackMin
+// @func : zouhukuBuff
+// @func : applyGiftDmgUpBuff
+// @func : skillSpdBoost
+// @func : additionalTurn
+// @func : applyAdditional1
+// @func : applyAdditional2
+// @func : applyAdditional3
+// @func : triggerFollowUp
 
 class Seele : public Character{
 public:

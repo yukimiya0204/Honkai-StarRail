@@ -1,5 +1,4 @@
 #pragma once
-
 #include "..\..\..\Enemy.h"
 #include "..\..\..\..\common\parameters\enemyParameters\Normal\automatonSpider\AutomatonSpiderTables.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\enemiesCalc\Normal\AutomatonSpider\AutomatonSpiderDamageCalc.h"
@@ -9,6 +8,14 @@ enum{
     TIMEMODULE,
     AUTOMATONSPIDER_MAX
 };
+//@class : AutomatonSpider :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : Ram_Act
+// @func : SelfExplotionModule_Act
 
 class AutomatonSpider : public Enemy {
 public:

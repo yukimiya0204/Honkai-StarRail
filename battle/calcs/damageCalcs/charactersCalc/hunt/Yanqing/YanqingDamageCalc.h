@@ -2,6 +2,20 @@
 
 #include "../../../../Calc.h"
 #include "../../../../../../common/parameters/characterParameters/hunt/YanqingTables/YanqingTables.h"
+//@class : YanqingDamageCalc :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : Damage
+// @func : Basic_DamageCalc
+// @func : Skill_DamageCalc
+// @func : Ult_DamageCalc
+// @func : FollowUp_DamageCalc
+// @func : Additional1_DamageCalc
+// @func : Basic_HitCount
+// @func : Skill_HitCount
 
 class YanqingDamageCalc : public Calc {
 public:

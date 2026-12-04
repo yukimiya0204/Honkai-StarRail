@@ -1,7 +1,16 @@
-﻿#pragma once
+#pragma once
 
 #include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
+//@class : MemoriesOfThePastTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getBreakEffectTables
+// @func : Get
+// @func : getEPTables
 
 class MemoriesOfThePastTables : public lightconeTable {
 public:

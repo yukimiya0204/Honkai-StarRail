@@ -1,7 +1,15 @@
-﻿#pragma once
+#pragma once
 
 #include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
+//@class : QuidProQuoTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getEPTables
+// @func : Get
 
 class QuidProQuoTables : public lightconeTable {
 public:

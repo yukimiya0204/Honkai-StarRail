@@ -4,10 +4,24 @@
 
 
 #include "../../../common/parameters/lightconeParameters/harmony/danceDanceDanceTables/DanceDanceDanceTables.h"
+//@class : DanceDanceDance :
+//
+//@class : detail
+// @@
+//
+//@class public
+
 class DanceDanceDance : public Lightcone {
 public:
     DanceDanceDance(int rank);
-    void onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+    void onWarme//@class : DanceDanceDance :
+//
+//@class : detail
+// @@
+//
+//@class public
+
+rUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
 private:
 
     DanceDanceDanceTables mTable;

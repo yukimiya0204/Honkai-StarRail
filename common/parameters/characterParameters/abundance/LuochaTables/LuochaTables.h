@@ -1,6 +1,12 @@
 #pragma once
 
 #include "../../../CharacterTable.h"
+//@class : LuochaTables :
+//
+//@class : detail
+// @@
+//
+//@class public
 
 class LuochaTables : public CharacterTable {
 public:

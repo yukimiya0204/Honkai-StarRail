@@ -1,7 +1,16 @@
-﻿#pragma once
+#pragma once
 
 #include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
+//@class : ADreamScentedInWheatTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getCritRateBoostTables
+// @func : Get
+// @func : getUltAndFollowUpBoostTables
 
 class ADreamScentedInWheatTables : public lightconeTable {
 public:

@@ -4,9 +4,23 @@
 
 
 #include "../../../common/parameters/lightconeParameters/elation/todaysGoodLuckTables/TodaysGoodLuckTables.h"
+//@class : TodaysGoodLuck :
+//
+//@class : detail
+// @@
+//
+//@class public
+
 class TodaysGoodLuck : public Lightcone {
 public:
     TodaysGoodLuck(int rank);
 private:
-    TodaysGoodLuckTables mTable;
+    Todays//@class : TodaysGoodLuck :
+//
+//@class : detail
+// @@
+//
+//@class public
+
+GoodLuckTables mTable;
 };

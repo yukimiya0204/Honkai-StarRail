@@ -2,11 +2,25 @@
 
 #include "..\..\Lightcone.h"
 #include "../../../common/parameters/lightconeParameters/hunt/riverFlowsInSpringTables/RiverFlowsInSpringTables.h"
+//@class : RiverFlowsInSpring :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : applyBuffs
 
 class RiverFlowsInSpring : public Lightcone {
 public:
     RiverFlowsInSpring(int rank);
-    void onBattleStart(BattleContext& ctx, CharacterID characterId) override;
+    void on//@class : RiverFlowsInSpring :
+//
+//@class : detail
+// @@
+//
+//@class public
+
+BattleStart(BattleContext& ctx, CharacterID characterId) override;
     void onHit(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
     void onMyTurnEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, CharacterID characterId) override;
 private:

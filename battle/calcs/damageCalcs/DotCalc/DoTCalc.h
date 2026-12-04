@@ -4,6 +4,23 @@
 #include "..\..\Calc.h"
 
 class Enemy;
+//@class : DoTCalc :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : CalcBleedDmg
+// @func : CalcBurnDmg
+// @func : CalcFrozenDmg
+// @func : CalcShockDmg
+// @func : CalcWindshearDmg
+// @func : CalcEntanglementDmg
+// @func : HimekoSkillBurnDmg
+// @func : YanqingGiftFrozenDmg
+// @func : KafkaUltShockDoTDmg
+// @func : SilvermaneGunnerSkillBleedDmg
+// @func : TrendOfTheUniversalMarketBurnDmg
 
 class DoTCalc : public Calc
 {

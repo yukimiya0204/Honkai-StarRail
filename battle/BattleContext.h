@@ -10,8 +10,38 @@ class BattleSimulator;
 class ActionPoints;
 
 // @class : BattleContext : 戦闘に必要な情報管理
-
-
+//@class : BattleContext :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : party
+// @func : enemies
+// @func : battleSimulator
+// @func : actionPoints
+// @func : getRightCharacterByIndex
+// @func : getLeftCharacterByIndex
+// @func : getCharacterById
+// @func : getCharacterByName
+// @func : getCharacterBylightcone
+// @func : getCharacterBylightconeId
+// @func : getRightEnemyByIndex
+// @func : getLeftEnemyByIndex
+// @func : getEnemyById
+// @func : getEnemyByName
+// @func : getCharStatusById
+// @func : getEnemyStatusById
+// @func : getCharacterIndex
+// @func : getEnemyIndex
+// @func : getAdjacentTargets
+// @func : getAdjacentCharacters
+// @func : returnTarget
+// @func : getParty
+// @func : getEnemies
+// @func : getBattleSimulator
+// @func : getActionPoints
+// @func : debugReturnTarget
 
 class BattleContext {
 public:

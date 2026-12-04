@@ -1,6 +1,14 @@
 #pragma once
 
 #include <vector>
+//@class : TrajectoryTable :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : Initialize
+// @func : Get
 
 class TrajectoryTable
 {

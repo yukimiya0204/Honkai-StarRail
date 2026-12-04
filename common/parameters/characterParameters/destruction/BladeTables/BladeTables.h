@@ -3,6 +3,51 @@
 #include <vector>
 
 #include "../../../CharacterTable.h"
+//@class : BladeTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getBasicTrajectoryMultiplier
+// @func : Get
+// @func : getEnhancedBasicTrajectoryMultiplier
+// @func : getEnhancedBasicAdjacentTrajectoryMultiplier
+// @func : getBasicAttackEP
+// @func : getEnhancedBasicAttackEP
+// @func : getBasicAttackReduction
+// @func : getEnhancedBasicAttackReduction_Main
+// @func : getEnhancedBasicAttackReduction_Adjacent
+// @func : getBasicAttackHitCount
+// @func : getBasicAttackMultiplier
+// @func : getEnhancedBasicHitCount
+// @func : getBasicHpConsumeRate
+// @func : getSkillTrajectoryMultiplier
+// @func : getSkillEP
+// @func : getSkillHitCount
+// @func : getSkillDmgBoostBuffDuration
+// @func : getSkillHpConsumeRate
+// @func : getUltTrajectoryMultiplier
+// @func : getUltHpTotalTrajectoryMultiplier
+// @func : getUltAdjacentTrajectoryMultiplier
+// @func : getUltAdjacentHpTotalTrajectoryMultiplier
+// @func : getUltEP
+// @func : getUltReduction
+// @func : getFollowUpTrajectoryMultiplier
+// @func : getGiftMaxStack
+// @func : getGiftResetStack
+// @func : getFollowUpEP
+// @func : getFollowUpHitCount
+// @func : getFollowUpReduction
+// @func : getUltHpMaxRate
+// @func : getUltHpConsumeRate
+// @func : getUltHpClearRate_Off
+// @func : getFollowUpHpHealRate
+// @func : getUltHpClearRate_On
+// @func : getAdditional2HpBoost
+// @func : getAdditional2HealedHp
+// @func : getAdditional3FollowUpBoost
+// @func : getAdditional3Ep
 
 class BladeTables : public CharacterTable {
 public:

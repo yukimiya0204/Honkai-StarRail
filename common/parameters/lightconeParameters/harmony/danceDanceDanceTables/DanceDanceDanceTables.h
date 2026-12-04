@@ -1,7 +1,15 @@
-﻿#pragma once
+#pragma once
 
 #include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
+//@class : DanceDanceDanceTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getAdvanceRateTables
+// @func : Get
 
 class DanceDanceDanceTables : public lightconeTable {
 public:

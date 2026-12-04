@@ -1,7 +1,16 @@
-﻿#pragma once
+#pragma once
 
 #include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
+//@class : MakeTheWorldClamorTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getEPTables
+// @func : Get
+// @func : getUltDmgBoostTables
 
 class MakeTheWorldClamorTables : public lightconeTable {
 public:

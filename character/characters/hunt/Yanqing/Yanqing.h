@@ -9,6 +9,25 @@
 class Enemy;
 class BattleContext;
 
+//@class : Yanqing :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : applyGiftBuffBySkill
+// @func : applyUltCritRateBuff
+// @func : applyUltCritDmgBuff
+// @func : applyGiftCritRateBuff
+// @func : applyGiftCritDmgBuff
+// @func : applyGift
+// @func : applyGiftFollowUpAttack
+// @func : applyGiftFrozenDebuff
+// @func : resetBuffOnHit
+// @func : applyAdditional1
+// @func : applyAdditional2
+// @func : applyAdditional3
+
 class Yanqing : public Character
 {
 public: 

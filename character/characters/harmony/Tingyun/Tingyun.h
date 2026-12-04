@@ -1,13 +1,26 @@
 #pragma once
-
 #include <vector>
 #include <string>
-
 #include "..\..\..\Character.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\harmony\Tingyun\TingyunDamageCalc.h"
 
 class Enemy;
 class BattleContext;
+//@class : Tingyun :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : onSkillAdditional
+// @func : clampSkillAttack
+// @func : applySkillAttack
+// @func : removeSkillAttack
+// @func : applyUltDmgBoostBuff
+// @func : onGiftAdditionalDmg
+// @func : applyAdditional1
+// @func : applyAdditional2
+// @func : applyAdditional3
 
 class Tingyun : public Character{
 public:

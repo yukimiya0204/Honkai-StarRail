@@ -2,6 +2,20 @@
 
 #include "../../../../Calc.h"
 #include "../../../../../../common/parameters/characterParameters/destruction/BladeTables/BladeTables.h"
+//@class : BladeDamageCalc :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : Damage
+// @func : Basic_DamageCalc
+// @func : EnhancedBasic_DamageCalc
+// @func : EnhancedBasicAdjacent_DamageCalc
+// @func : Ult_DamageCalc
+// @func : UltAdjacent_DamageCalc
+// @func : FollowUp_DamageCalc
+// @func : Basic_HitCount
 
 class BladeDamageCalc : public Calc {
 public:

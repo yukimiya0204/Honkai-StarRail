@@ -1,8 +1,34 @@
-﻿#pragma once
+#pragma once
 
 #include <vector>
 
 #include "../../../CharacterTable.h"
+//@class : TingyunTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getBasicTrajectoryMultiplier
+// @func : Get
+// @func : getBasicAttackEP
+// @func : getBasicAttackHitCount
+// @func : getBasicAttackMultiplier
+// @func : getBasicAttackReduction
+// @func : getSkillAttackTrajectoryMultiplier
+// @func : getSkillAttackLimitTrajectoryMultiplier
+// @func : getSkillAdditionalTrajectoryMultiplier
+// @func : getSkillAttackBuffDuration
+// @func : getSkillEP
+// @func : getUltTrajectoryMultiplier
+// @func : getUltDmgBoostBuffDuration
+// @func : getUltEP
+// @func : getUltTargetEP
+// @func : getFollowUpTrajectoryMultiplier
+// @func : getAdditional1BuffDuration
+// @func : getAdditional1BuffValue
+// @func : getAdditional2BuffValue
+// @func : getAdditional3EP
 
 class TingyunTables : public CharacterTable {
 public:

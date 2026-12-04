@@ -2,10 +2,23 @@
 #pragma once
 
 
-#include "..\..\..\Enemy.h"
+#inc//@class : AutomatonBeetle :
+//
+//@class : detail
+// @@
+//
+//@class public
+
+lude "..\..\..\Enemy.h"
 #include "..\..\..\..\common\parameters\enemyParameters\Normal\automatonBeetle\AutomatonBeetleTables.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\enemiesCalc\Normal\AutomatonBeetle\AutomatonBeetleDamageCalc.h"
-
+//@class : AutomatonBeetle :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : takeDamage
 
 class AutomatonBeetle : public Enemy {
 public:

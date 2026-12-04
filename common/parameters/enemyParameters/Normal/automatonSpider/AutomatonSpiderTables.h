@@ -1,6 +1,16 @@
 #pragma once
 
 #include "../../../CharacterTable.h"
+//@class : AutomatonSpiderTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getAttackRate
+// @func : getExplosionRate
+// @func : getAdjacentExplosionRate
+// @func : getAdjacentToughnessRate
 
 class AutomatonSpiderTables : public CharacterTable {
 public:

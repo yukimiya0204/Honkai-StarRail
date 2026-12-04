@@ -1,7 +1,16 @@
 #pragma once
-
 #include "../../../../Calc.h"
 #include "../../../../../../common/parameters/enemyParameters/Normal/silvermaneCannoneer/SilvermaneCannoneerTables.h"
+//@class : SilvermaneCannoneerDamageCalc :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : EnemyDamage
+// @func : Barrage
+// @func : Barrage_Adjacent
+// @func : followUp
 
 class SilvermaneCannoneerDamageCalc : public Calc {
 public:

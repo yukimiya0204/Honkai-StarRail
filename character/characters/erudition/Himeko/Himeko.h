@@ -1,6 +1,4 @@
 #pragma once
-
-
 #include <vector>
 #include <string>
 #include "..\..\..\Character.h"
@@ -8,6 +6,17 @@
 
 class Enemy;
 class BattleContext;
+//@class : Himeko :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : hasBurnOrHimekoDebuff
+// @func : HimekoAdditional1
+// @func : applyAdditional3Boost
+// @func : isHpAbove
+// @func : triggerFollowUp
 
 class Himeko : public Character{
 public:

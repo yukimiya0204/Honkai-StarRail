@@ -1,7 +1,15 @@
-﻿#pragma once
+#pragma once
 
 #include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
+//@class : PasskeyTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getEPTables
+// @func : Get
 
 class PasskeyTables : public lightconeTable {
 public:

@@ -1,7 +1,17 @@
-﻿#pragma once
+#pragma once
 
 #include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
+//@class : MutualDemiseTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getCritRateTables
+// @func : Get
+// @func : getStandardHpValue
+// @func : getStandardHp
 
 class MutualDemiseTables : public lightconeTable {
 public:

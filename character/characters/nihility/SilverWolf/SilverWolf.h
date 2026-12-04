@@ -9,6 +9,29 @@
 class Enemy;
 class BattleContext;
 
+//@class : SilverWolf :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : applySkill
+// @func : selectCharactersElement
+// @func : getElementFromBuffId
+// @func : getElementToBuffId
+// @func : isElementDebuffApplied
+// @func : removeAppliedElementDebuff
+// @func : applyElementDebuff
+// @func : applySkillElementResDebuff
+// @func : applySkillAllElementResDebuff
+// @func : applyUltDefDownDebuff
+// @func : applyGift
+// @func : applyGiftAtkDownDebuff
+// @func : applyGiftDefDownDebuff
+// @func : applyGiftSpdDownDebuff
+// @func : applyAdditional1
+// @func : applyAdditional3
+
 class SilverWolf : public Character
 {
 public: 

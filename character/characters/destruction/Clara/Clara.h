@@ -8,6 +8,20 @@
 
 class Enemy;
 class BattleContext;
+//@class : Clara :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : applyUltDmgMigrationBuff
+// @func : applyUltAggroUpBuff
+// @func : applyGiftDmgMigrationBuff
+// @func : applyCounterAttackStackBuff
+// @func : applyCounterAttackBuff
+// @func : applyAdditional3Buff
+// @func : useCounterAttack
+// @func : useCounterAttackByStack
 
 class Clara : public Character{
 public: 

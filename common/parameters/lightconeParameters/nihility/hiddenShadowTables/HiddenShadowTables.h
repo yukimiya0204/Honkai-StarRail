@@ -1,7 +1,15 @@
-﻿#pragma once
+#pragma once
 
 #include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
+//@class : HiddenShadowTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getBasicAttackBoostTables
+// @func : Get
 
 class HiddenShadowTables : public lightconeTable {
 public:

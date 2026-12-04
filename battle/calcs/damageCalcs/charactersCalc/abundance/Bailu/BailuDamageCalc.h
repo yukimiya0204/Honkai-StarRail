@@ -2,6 +2,19 @@
 
 #include "../../../../Calc.h"
 #include "../../../../../../common/parameters/characterParameters/abundance/BailuTables/BailuTables.h"
+//@class : BailuDamageCalc :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : Damage
+// @func : Heal
+// @func : Basic_DamageCalc
+// @func : Skill_HealCalc
+// @func : Ultimate_HealCalc
+// @func : Gift1_HealCalc
+// @func : Gift2_HealCalc
 
 class BailuDamageCalc : public Calc {
 public:

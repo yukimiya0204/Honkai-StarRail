@@ -1,6 +1,12 @@
 #pragma once
 
 #include "../../../../Calc.h"
+//@class : LuochaDamageCalc :
+//
+//@class : detail
+// @@
+//
+//@class public
 
 class LuochaDamageCalc : public Calc {
 public:

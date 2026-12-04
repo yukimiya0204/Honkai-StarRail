@@ -3,9 +3,24 @@
 #include "..\..\Lightcone.h"
 
 #include "../../../common/parameters/lightconeParameters/destruction/ninjaRecordSoundHuntTables/NinjaRecordSoundHuntTables.h"
+//@class : NinjaRecordSoundHunt :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : applyCritDmgBuff
+
 class NinjaRecordSoundHunt : public Lightcone {
 public:
-    NinjaRecordSoundHunt(int rank);
+    NinjaRecordSoundHunt(int ra//@class : NinjaRecordSoundHunt :
+//
+//@class : detail
+// @@
+//
+//@class public
+
+nk);
 
     void onEquip(BattleContext& ctx, CharacterID characterId) override;
     void onWarmerHit(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;

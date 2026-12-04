@@ -7,6 +7,7 @@ class Enemy;
 #include <sstream>
 #include <vector>
 
+
 struct DamageEvent{
     std::string attackerName;
     std::string targetName;
@@ -34,18 +35,35 @@ struct DamageEvent{
 
 
 // @class BattleLog : 画面ログを作成・管理
+//@class : BattleLog :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : clear : event配列の中身を空っぽにする
+// @func : addDamage : 数値イベント（ダメージ、回復など）を追加する
+//
+// @func : addDamageCtoC
+// @func : addDamageCtoE
+// @func : addDamageEtoC
+// @func : addDamageEtoE
+// @@
+    //----------------------------------------
+    // CはCharacterを指し、EはEnemyを指す
+    // vectorは攻撃の方向を示す（CtoC, CtoE, EtoC, EtoE）
+    //----------------------------------------
+// @@
+// @func : addFinalDamage : 
+// @func : toJson : 
 
 class BattleLog{
 public: 
 
     static void clear();
 
-    // 数値イベント（ダメージ、回復など）を追加する
     static void addDamage(void* attacker, void* target, bool isCrit, int value, const std::string& vector, const std::string& type);
-    //----------------------------------------
-    // CはCharacterを指し、EはEnemyを指す
-    // vectorは攻撃の方向を示す（CtoC, CtoE, EtoC, EtoE）
-    //----------------------------------------
+    
     void addDamageCtoC(
         Character* attacker,
         Character* target,

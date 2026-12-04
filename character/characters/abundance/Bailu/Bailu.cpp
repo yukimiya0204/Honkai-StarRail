@@ -9,6 +9,7 @@
 #include "..\..\..\..\battle\BattleSimulator.h"
 #include "..\..\..\..\loader\JsonLoader.h"
 #include "..\..\..\..\battle\BattleContext.h"
+#include "..\..\..\..\lightcone\Lightcone.h"
 
 Bailu::Bailu()
 {

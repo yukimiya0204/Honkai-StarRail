@@ -2,6 +2,17 @@
 
 #include "../../../../Calc.h"
 #include "../../../../../../common/parameters/characterParameters/nihility/SilverWolfTables/SilverWolfTables.h"
+//@class : SilverWolfDamageCalc :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : Damage
+// @func : Basic_DamageCalc
+// @func : Skill_DamageCalc
+// @func : Ult_DamageCalc
+// @func : Basic_HitCount
 
 class SilverWolfDamageCalc : public Calc {
 public:

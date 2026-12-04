@@ -3,7 +3,22 @@
 #include "..\..\Lightcone.h"
 #include "../../../common/parameters/lightconeParameters/nihility/holidayThermaeEscapadeTables/HolidayThermaeEscapadeTables.h"
 #include "..\..\..\battle\calcs\Calc.h"
-class HolidayThermaeEscapade : public Lightcone {
+//@class : HolidayThermaeEscapade :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : applyDebuff
+
+class HolidayThermaeEscapade : public Lightcone {//@class : HolidayThermaeEscapade :
+//
+//@class : detail
+// @@
+//
+//@class public
+
+
 public:
     HolidayThermaeEscapade(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

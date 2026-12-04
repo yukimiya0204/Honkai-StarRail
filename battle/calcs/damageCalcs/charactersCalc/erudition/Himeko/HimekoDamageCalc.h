@@ -2,6 +2,22 @@
 
 #include "../../../../Calc.h"
 #include "../../../../../../common/parameters/characterParameters/erudition/HimekoTables/HimekoTables.h"
+//@class : HimekoDamageCalc :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : Damage
+// @func : Basic_DamageCalc
+// @func : Skill_DamageCalc
+// @func : SkillAdjacent_DamageCalc
+// @func : Ult_DamageCalc
+// @func : FollowUp_DamageCalc
+// @func : Basic_HitCount
+// @func : Skill_HitCount
+// @func : SkillAdjacent_HitCount
+// @func : FollowUp_HitCount
 
 class HimekoDamageCalc : public Calc {
 public:

@@ -1,6 +1,12 @@
 #pragma once
 
 #include "../../../../Calc.h"
+//@class : JingliuDamageCalc :
+//
+//@class : detail
+// @@
+//
+//@class public
 
 class JingliuDamageCalc : public Calc {
 public:

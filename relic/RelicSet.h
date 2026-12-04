@@ -13,11 +13,29 @@ typedef struct{
 typedef struct{
     int setId;
     std::string setName;
-    SetEffect effect1;
+    SetEffect effect//@class : RelicSet :
+//
+//@class : detail
+// @@
+//
+//@class public
+
+1;
     SetEffect effect2;
 }RelicSetDef;
 
 // @class RelicSet : 遺物セット管理
+//@class : RelicSet :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : equip
+// @func : apply
+// @func : applySetEffects
+// @func : countSetPieces
+// @func : getSetDef
 
 class RelicSet{
 public:

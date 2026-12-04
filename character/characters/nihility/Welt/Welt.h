@@ -9,6 +9,28 @@
 class Enemy;
 class BattleContext;
 
+//@class : Welt :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : onUltWeightlessDebuff
+// @func : applySkillSpdDownDebuff
+// @func : applyUltImprisonedDebuff
+// @func : applyUltSpdDownDebuff
+// @func : applyUltActionPointDebuff
+// @func : applyUltWeightlessDebuff
+// @func : applyGiftWeightlessSpdDownDebuff
+// @func : applyGiftWeightlessDefDownDebuff
+// @func : applyGiftWeightlessAdditionalDmg_calc
+// @func : applyAdditional1
+// @func : applyAdditional1GainEp
+// @func : applyAdditional2AdditionalDmg
+// @func : applyAdditional3
+// @func : applyAdditional3Effect
+// @func : applyAdditional3GainEp
+
 class Welt : public Character
 {
 public: 

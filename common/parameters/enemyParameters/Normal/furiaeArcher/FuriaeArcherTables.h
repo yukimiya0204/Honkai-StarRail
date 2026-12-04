@@ -1,6 +1,14 @@
 #pragma once
 
 #include "../../../CharacterTable.h"
+//@class : FuriaeArcherTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getAttackRate1
+// @func : getAttackRate2
 
 class FuriaeArcherTables : public CharacterTable {
 public:

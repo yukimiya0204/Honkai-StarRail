@@ -1,5 +1,11 @@
 #pragma once
 #include "../../../CharacterTable.h"
+//@class : JingliuTables :
+//
+//@class : detail
+// @@
+//
+//@class public
 
 class JingliuTables : public CharacterTable {
 public:

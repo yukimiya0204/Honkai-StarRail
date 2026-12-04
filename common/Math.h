@@ -1,5 +1,18 @@
 #pragma once
-
+//@class : Math :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : add
+// @func : sub
+// @func : mul
+// @func : div
+// @func : remainder
+// @func : clamp
+// @func : clampZero
+// @func : clampOver
 
 struct Math {
     template<typename T1, typename T2>

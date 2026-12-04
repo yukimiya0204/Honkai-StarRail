@@ -1,7 +1,14 @@
 #pragma once
-
 #include "../../../../Calc.h"
 #include "../../../../../../common/parameters/enemyParameters/Normal/automatonBeetle/AutomatonBeetleTables.h"
+//@class : AutomatonBeetleDamageCalc :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : EnemyDamage
+// @func : UnstableForcefieldDamage
 
 class AutomatonBeetleDamageCalc : public Calc {
 public:

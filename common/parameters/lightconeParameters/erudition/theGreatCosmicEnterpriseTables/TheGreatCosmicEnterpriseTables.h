@@ -1,7 +1,18 @@
-﻿#pragma once
+#pragma once
 
 #include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
+//@class : TheGreatCosmicEnterpriseTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getAtkBoostTables
+// @func : Get
+// @func : getAllDmgBoostTables
+// @func : getMaxStackValue
+// @func : getMaxStack
 
 class TheGreatCosmicEnterpriseTables : public lightconeTable {
 public:

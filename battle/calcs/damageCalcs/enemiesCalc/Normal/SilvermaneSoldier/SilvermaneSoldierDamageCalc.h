@@ -1,7 +1,14 @@
 #pragma once
-
 #include "../../../../Calc.h"
 #include "../../../../../../common/parameters/enemyParameters/Normal/silvermaneSoldier/SilvermaneSoldierTables.h"
+//@class : SilvermaneSoldierDamageCalc :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : EnemyDamage
+// @func : act
 
 class SilvermaneSoldierDamageCalc : public Calc {
 public:

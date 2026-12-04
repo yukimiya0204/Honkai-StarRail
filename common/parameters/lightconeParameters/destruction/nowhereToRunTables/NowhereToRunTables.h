@@ -1,7 +1,16 @@
-﻿#pragma once
+#pragma once
 
 #include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
+//@class : NowhereToRunTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getAtkBoostTables
+// @func : Get
+// @func : getHealMultiplierTables
 
 class NowhereToRunTables : public lightconeTable {
 public:

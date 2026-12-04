@@ -1,7 +1,16 @@
-﻿#pragma once
+#pragma once
 
 #include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
+//@class : ResolutionShinesAsPearlsOfSweatTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getDefDownBoostTables
+// @func : Get
+// @func : getBaseRateTables
 
 class ResolutionShinesAsPearlsOfSweatTables : public lightconeTable {
 public:

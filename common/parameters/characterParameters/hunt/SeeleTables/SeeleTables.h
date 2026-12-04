@@ -1,8 +1,38 @@
-﻿#pragma once
+#pragma once
 
 #include <vector>
 
 #include "../../../CharacterTable.h"
+//@class : SeeleTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getBasicTrajectoryMultiplier
+// @func : Get
+// @func : getBasicAttackEP
+// @func : getBasicAttackHitCount
+// @func : getBasicAttackMultiplier
+// @func : getBasicAttackReduction
+// @func : getSkillTrajectoryMultiplier
+// @func : getSkillSpdBoostValue
+// @func : getSkillSpdBoostDuration
+// @func : getSkillEP
+// @func : getSkillHitCount
+// @func : getSkillMultiplier
+// @func : getSkillReduction
+// @func : getUltTrajectoryMultiplier
+// @func : getUltEP
+// @func : getUltHitCount
+// @func : getUltReduction
+// @func : getFollowUpTrajectoryMultiplier
+// @func : getZouhukuBuffDuration
+// @func : getAdditional1BuffValue
+// @func : getAdditional1BuffDuration
+// @func : getAdditional1BuffStack
+// @func : getAdditional2BuffValue
+// @func : getAdditional3ApPlusValue
 
 class SeeleTables : public CharacterTable {
 public:

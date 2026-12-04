@@ -1,7 +1,16 @@
-﻿#pragma once
+#pragma once
 
 #include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
+//@class : SharedFeelingTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getHealingBoostTables
+// @func : Get
+// @func : getEPTables
 
 class SharedFeelingTables : public lightconeTable {
 public:

@@ -1,7 +1,16 @@
-﻿#pragma once
+#pragma once
 
 #include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
+//@class : RiverFlowsInSpringTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getSpdBoostTables
+// @func : Get
+// @func : getDmgBoostTables
 
 class RiverFlowsInSpringTables : public lightconeTable {
 public:

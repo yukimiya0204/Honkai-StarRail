@@ -1,7 +1,20 @@
-﻿#pragma once
+#pragma once
 
 #include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
+//@class : NinjaRecordSoundHuntTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getHpRateTables
+// @func : Get
+// @func : getCritDmgBoostTables
+// @func : getCurrentTurnValue
+// @func : getNecessaryTurnValue
+// @func : getCurrentTurn
+// @func : getNecessaryTurn
 
 class NinjaRecordSoundHuntTables : public lightconeTable {
 public:

@@ -1,6 +1,14 @@
 #pragma once
 
 #include "../../../CharacterTable.h"
+//@class : AutomatonHoundTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getAttackRate
+// @func : getHealRate
 
 class AutomatonHoundTables : public CharacterTable {
 public:

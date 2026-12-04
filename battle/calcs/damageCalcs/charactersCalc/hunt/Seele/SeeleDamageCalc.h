@@ -2,6 +2,18 @@
 
 #include "../../../../Calc.h"
 #include "../../../../../../common/parameters/characterParameters/hunt/SeeleTables/SeeleTables.h"
+//@class : SeeleDamageCalc :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : Damage
+// @func : Basic_DamageCalc
+// @func : Skill_DamageCalc
+// @func : Ult_DamageCalc
+// @func : Basic_HitCount
+// @func : Skill_HitCount
 
 class SeeleDamageCalc : public Calc {
 public:

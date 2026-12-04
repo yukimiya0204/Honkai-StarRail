@@ -2,6 +2,20 @@
 
 #include "../../../../Calc.h"
 #include "../../../../../../common/parameters/characterParameters/nihility/WeltTables/WeltTables.h"
+//@class : WeltDamageCalc :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : Damage
+// @func : Basic_DamageCalc
+// @func : Skill_DamageCalc
+// @func : Ult_DamageCalc
+// @func : Additional1_DamageCalc
+// @func : Additional2_DamageCalc
+// @func : Additional3_DamageCalc
+// @func : Ult_HitCount
 
 class WeltDamageCalc : public Calc {
 public:

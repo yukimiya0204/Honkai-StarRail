@@ -1,7 +1,25 @@
-﻿#pragma once
+#pragma once
 
 #include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
+//@class : SomethingIrreplaceableTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getAttackBoostTables
+// @func : Get
+// @func : getHpBoostTables
+// @func : getDmgBoostTables
+// @func : getAttackBoostValue
+// @func : getDmgBoostValue
+// @func : getHpHealValue
+// @func : getNew_CurrentHpValue
+// @func : getAttackBoost
+// @func : getDmgBoost
+// @func : getHpHeal
+// @func : getNew_CurrentHp
 
 class SomethingIrreplaceableTables : public lightconeTable {
 public:

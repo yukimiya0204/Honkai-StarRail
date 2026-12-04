@@ -4,9 +4,27 @@
 
 #include "BattleContext.h"
 #include "..\character\Character.h"
-#include "..\enemy\Enemy.h"
+#inclu//@class : BattleSimulator :
+//
+//@class : detail
+// @@
+//
+//@class public
+
+de "..\enemy\Enemy.h"
 
 // @class BattleSimulator : 行動の仲介
+//@class : BattleSimulator :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : ProcessCharacter
+// @func : canUseSkill
+// @func : gainSP
+// @func : consumeSP
+// @func : removeDeadEnemy
 
 class BattleSimulator{
 public: 

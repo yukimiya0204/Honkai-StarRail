@@ -1,13 +1,24 @@
-﻿#pragma once
-
+#pragma once
 #include <vector>
 #include <string>
-
 #include "..\..\..\Character.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\preservation\Gepard\GepardDamageCalc.h"
 
 class Enemy;
 class BattleContext;
+//@class : Gepard :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : applyGiftForDeathIfActive
+// @func : applySkillDebuffs
+// @func : applyUltimateShieldBuff
+// @func : applyGiftForDeath
+// @func : applyAdditional1
+// @func : applyAdditional2
+// @func : applyAdditional3
 
 class Gepard : public Character{
 public:

@@ -1,9 +1,18 @@
 #pragma once
 
 #include "../../../Calc.h"
-#include "../../../../../common/parameters/lightconeParameters/preservation/DefenseTables/DefenseTables.h"
+#include "../../../../../common/parameters/lightconeParameters/preservation/defenseTables/DefenseTables.h"
 
 /* 追加: 光円錐「防衛」に対応する回復計算の実装をまとめる。 */
+//@class : DefenseCalc :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : Heal
+// @func : Ultimate_HealCalc
+
 class DefenseCalc : public Calc {
 public:
     DefenseCalc();

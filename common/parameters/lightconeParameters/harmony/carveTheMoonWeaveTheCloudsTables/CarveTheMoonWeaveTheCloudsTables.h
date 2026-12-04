@@ -1,7 +1,19 @@
-﻿#pragma once
+#pragma once
 
 #include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
+//@class : CarveTheMoonWeaveTheCloudsTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getAtkBoostTables
+// @func : Get
+// @func : getCritDmgBoostTables
+// @func : getEnergyRegenBoostTables
+// @func : getPreviousEffectValue
+// @func : getPreviousEffect
 
 class CarveTheMoonWeaveTheCloudsTables : public lightconeTable {
 public:

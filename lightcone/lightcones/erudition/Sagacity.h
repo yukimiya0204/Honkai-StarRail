@@ -4,10 +4,25 @@
 
 
 #include "../../../common/parameters/lightconeParameters/erudition/sagacityTables/SagacityTables.h"
+//@class : Sagacity :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : onWarmerUltimate
+
 class Sagacity : public Lightcone {
 public:
     Sagacity(int rank);
-    void onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+    void onWarmerUltimate(BattleContext& c//@class : Sagacity :
+//
+//@class : detail
+// @@
+//
+//@class public
+
+tx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
 
 private:
 

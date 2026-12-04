@@ -1,7 +1,18 @@
-﻿#pragma once
+#pragma once
 
 #include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
+//@class : RaceToTheHorizonTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getAtkBoostTables
+// @func : Get
+// @func : getCritDmgBoostTables
+// @func : getThresholdValue
+// @func : getThreshold
 
 class RaceToTheHorizonTables : public lightconeTable {
 public:

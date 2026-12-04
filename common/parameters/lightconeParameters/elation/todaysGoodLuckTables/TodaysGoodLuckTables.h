@@ -1,7 +1,13 @@
-﻿#pragma once
+#pragma once
 
 #include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
+//@class : TodaysGoodLuckTables :
+//
+//@class : detail
+// @@
+//
+//@class public
 
 class TodaysGoodLuckTables : public lightconeTable {
 public:

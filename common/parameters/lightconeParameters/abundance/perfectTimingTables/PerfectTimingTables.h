@@ -1,7 +1,17 @@
-﻿#pragma once
+#pragma once
 
 #include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
+//@class : PerfectTimingTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getEffectResTables
+// @func : Get
+// @func : getHealingBoostTables
+// @func : getLimitTables
 
 class PerfectTimingTables : public lightconeTable {
 public:

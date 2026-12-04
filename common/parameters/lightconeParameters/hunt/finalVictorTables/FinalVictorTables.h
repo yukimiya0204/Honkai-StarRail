@@ -1,7 +1,18 @@
-﻿#pragma once
+#pragma once
 
 #include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
+//@class : FinalVictorTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getAtkBoostTables
+// @func : Get
+// @func : getCritDmgBoostTables
+// @func : getMaxStackCountValue
+// @func : getMaxStackCount
 
 class FinalVictorTables : public lightconeTable {
 public:

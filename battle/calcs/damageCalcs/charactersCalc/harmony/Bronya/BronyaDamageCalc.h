@@ -2,6 +2,14 @@
 
 #include "../../../../Calc.h"
 #include "../../../../../../common/parameters/characterParameters/harmony/BronyaTables/BronyaTables.h"
+//@class : BronyaDamageCalc :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : Damage
+// @func : Basic_DamageCalc
 
 class BronyaDamageCalc : public Calc {
 public:

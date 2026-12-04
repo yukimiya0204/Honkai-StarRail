@@ -76,10 +76,7 @@ float Calc::AggroTargetSelect(std::vector<Character*>& party)
 
     do{
 
-        std::random_device rd;
-        std::mt19937 gen(rd());
-        std::uniform_int_distribution<> dist(0, party.size() - 1);
-        idx = dist(gen);
+        idx = RandomGen::getRandomInt(0, party.size());
         
     }while(party[idx]->isAlive() == false);
     return idx;

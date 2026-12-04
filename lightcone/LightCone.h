@@ -12,8 +12,105 @@ class Character;
 class Enemy;
 class BattleContext;
 
-// @class LightCone : 光円錐の必要最低限処理
-
+// @class Lightcone : 光円錐の必要最低限処理
+//@class : Lightcone :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : onEquip
+// @func : onBattleStart
+// @func : onTurnStart
+// @func : onTurnEnd
+// @func : onMyTurnStart
+// @func : onMyTurnEnd
+// @func : onFirstBasiclightcone
+// @func : onFirstSkilllightcone
+// @func : onFirstSkillBufflightcone
+// @func : onFirstSkillShieldlightcone
+// @func : onFirstSkillHeallightcone
+// @func : onFirstUltimatelightcone
+// @func : onFirstUltimateBufflightcone
+// @func : onFirstUltimateShieldlightcone
+// @func : onFirstUltimateHeallightcone
+// @func : onFirstFollowUpAttacklightcone
+// @func : onLastBasiclightcone
+// @func : onLastSkilllightcone
+// @func : onLastSkillBufflightcone
+// @func : onLastSkillShieldlightcone
+// @func : onLastSkillHeallightcone
+// @func : onLastUltimatelightcone
+// @func : onLastUltimateBufflightcone
+// @func : onLastUltimateShieldlightcone
+// @func : onLastUltimateHeallightcone
+// @func : onLastFollowUpAttacklightcone
+// @func : onCriticalHitlightcone
+// @func : onFirstInspectEnemylightcone
+// @func : onLastInspectEnemylightcone
+// @func : onHitlightcone
+// @func : onDeathlightcone
+// @func : onDoT
+// @func : onDoTEnd
+// @func : onDoTTaken
+// @func : onDoTTakenEnd
+// @func : onAttack
+// @func : onWarmerAttack
+// @func : onAttackEnd
+// @func : onWarmerAttackEnd
+// @func : onBasicAttack
+// @func : onWarmerBasicAttack
+// @func : onBasicAttackEnd
+// @func : onWarmerBasicAttackEnd
+// @func : onSkill
+// @func : onWarmerSkill
+// @func : onSkillEnd
+// @func : onWarmerSkillEnd
+// @func : onSkillToCharacter
+// @func : onWarmerSkillToCharacter
+// @func : onSkillToCharacterEnd
+// @func : onWarmerSkillToCharacterEnd
+// @func : onUltimate
+// @func : onWarmerUltimate
+// @func : onUltimateEnd
+// @func : onWarmerUltimateEnd
+// @func : onUltimateToCharacter
+// @func : onWarmerUltimateToCharacter
+// @func : onUltimateToCharacterEnd
+// @func : onWarmerUltimateToCharacterEnd
+// @func : onFollowUpAttack
+// @func : onWarmerFollowUpAttack
+// @func : onFollowUpAttackEnd
+// @func : onWarmerFollowUpAttackEnd
+// @func : onInspectEnemy
+// @func : onWarmerInspectEnemy
+// @func : onInspectEnemyEnd
+// @func : onWarmerInspectEnemyEnd
+// @func : onHeal
+// @func : onWarmerHeal
+// @func : onHealEnd
+// @func : onWarmerHealEnd
+// @func : onShield
+// @func : onWarmerShield
+// @func : onShieldEnd
+// @func : onWarmerShieldEnd
+// @func : onDeath
+// @func : onWarmerDeath
+// @func : onCriticalHit
+// @func : onWarmerCriticalHit
+// @func : onCriticalHitOnAttack
+// @func : onWarmerCriticalHitOnAttack
+// @func : onKill
+// @func : onWarmerKill
+// @func : onHit
+// @func : onWarmerHit
+// @func : onBreakEff
+// @func : onWarmerBreakEff
+// @func : onDebuffApplied
+// @func : onDebuffRemoved
+// @func : DebugPrintBefore
+// @func : DebugPrintAfter
+// @func : print
 
 class Lightcone{
 public:

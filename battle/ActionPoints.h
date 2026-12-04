@@ -6,14 +6,6 @@
 
 
 
-// @class : ActionPoints : 行動値計算クラス
-
-// @detail 
-// @@ 速度を足し続ける関数　現在のアクションポイントを求める。
-// @@ アクションポイントが10000を超えたときにフラグを立てる。
-// @@
-
-
 // ===== 行動ユニット（キャラか敵かを統一して扱う）=====
 typedef struct {
     float     ActionPoints;
@@ -21,8 +13,30 @@ typedef struct {
     bool    isCharacter; // true=キャラ / false=敵
     void*   unit;        // Character* or Enemy* を void* で持つ
 } TurnUnit;
-
-
+//@class : ActionPoints :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : Add_Character
+// @func : Add_Enemy
+// @func : ActionPoints_plus
+// @func : ActionPoints_plus_percent
+// @func : ActionPoints_minus_percent
+// @func : ActionPoints_sort
+// @func : ActionValue_calc
+// @func : ActionPoints_again
+// @func : ActionPoints_additionalTurn
+// @func : getSearchUnit
+// @func : static_cast
+// @func : getNext
+// @func : getUnit
+// @func : ActionPoint_reset
+// @func : removeUnit
+// @func : ActionPoint_reset_byCharacter
+// @func : ActionValue_Clamp
+// @func : ActionValue_check
 
 class ActionPoints{
 public:

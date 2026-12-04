@@ -4,7 +4,15 @@
 #include "../../../battle/calcs/Calc.h"
 
 #include "../../../common/parameters/lightconeParameters/preservation/trendOfTheUniversalMarketTables/TrendOfTheUniversalMarketTables.h"
-class TrendOfTheUniversalMarket : public Lightcone {
+
+class TrendOfTheUniversalMarket : pub//@class : TrendOfTheUniversalMarket :
+//
+//@class : detail
+// @@
+//
+//@class public
+
+lic Lightcone {
 public:
     TrendOfTheUniversalMarket(int rank);
     void onEquip(BattleContext& ctx, CharacterID characterId) override;

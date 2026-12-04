@@ -3,6 +3,14 @@
 #include "..\..\Lightcone.h"
 
 #include "../../../common/parameters/lightconeParameters/erudition/theDayTheCosmosFellTables/TheDayTheCosmosFellTables.h"
+//@class : TheDayTheCosmosFell :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : hasMatchingWeakness
+
 class TheDayTheCosmosFell : public Lightcone {
 public:
     TheDayTheCosmosFell(int rank);

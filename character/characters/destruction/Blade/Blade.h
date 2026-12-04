@@ -1,6 +1,4 @@
 #pragma once
-
-
 #include <vector>
 #include <string>
 #include "..\..\..\Character.h"
@@ -8,6 +6,25 @@
 
 class Enemy;
 class BattleContext;
+//@class : Blade :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : onHellscapeBasicAttack
+// @func : isHellscape
+// @func : getUltHpClearRate
+// @func : applyHpConsume
+// @func : applyHpPlus
+// @func : useNormalBasicAttack
+// @func : useEnhancedBasicAttack
+// @func : useFollowUpAttack
+// @func : applySkillDmgBoostBuff
+// @func : applyUltHpClear
+// @func : applyUltHalfHp
+// @func : applyAdditional2
+// @func : applyEpAdditional3
 
 class Blade : public Character{
 public:

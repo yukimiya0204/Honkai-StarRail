@@ -3,9 +3,25 @@
 #include "..\..\Lightcone.h"
 
 #include "../../../common/parameters/lightconeParameters/destruction/somethingIrreplaceableTables/SomethingIrreplaceableTables.h"
+//@class : SomethingIrreplaceable :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : e
+// @func : applyAttackBoostBuff
+
 class SomethingIrreplaceable : public Lightcone {
 public:
-    SomethingIrreplaceable(int rank);
+    SomethingIrreplaceabl//@class : SomethingIrreplaceable :
+//
+//@class : detail
+// @@
+//
+//@class public
+
+e(int rank);
    
 
     void onEquip(BattleContext& ctx, CharacterID characterId)    override;

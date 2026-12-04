@@ -8,7 +8,14 @@
 #include "..\..\relic\Relic.h"        // ← 追加（Relic構造体）
 #include "..\..\relic\RelicSet.h"     // RelicSetDefh"
 
-class RelicJson : public JsonLoader{
+class RelicJson : public JsonLo//@class : RelicJson :
+//
+//@class : detail
+// @@
+//
+//@class public
+
+ader{
 public : 
     // relics.json からキャラの遺物を読む
     static std::vector<Relic> loadRelics(const std::string& characterName);
@@ -37,5 +44,10 @@ private:
 遺物　: 部位4つ
 オーナメント : ２つ
 
+画面に関しては
+右上に遺物のメイスステとサブすての設定。　
+右下にセット効果詳細を記述
+セット効果は２つ　と　４つの時があり、それぞれの条件を達成したときに
+緑色に光るようにする。
 
 */

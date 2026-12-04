@@ -12,7 +12,52 @@ class BattleContext;
 class Character;
 
 // @class Enemy : 敵の必要最低限処理
-
+//@class : Enemy :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : isToughnessBreak
+// @func : isFirstToughnessBreak
+// @func : reduceToughness
+// @func : resetToughness
+// @func : resetFirstToughness
+// @func : takeDamage
+// @func : onTakeDamage
+// @func : onTakeDamageAsToCharactersBuff
+// @func : onTakeDamageAsToDebuff
+// @func : takeDebuff
+// @func : act
+// @func : onTurnStartToResetStack
+// @func : onTurnStartToCheckBuffs
+// @func : onAttack
+// @func : followUp
+// @func : IfKilledEnemy
+// @func : checkTargetable
+// @func : isTargetable
+// @func : tickDebuffs
+// @func : tickDoTDebuffs
+// @func : tickImmobileDebuffs
+// @func : tickSkillDebuffs
+// @func : DoTDmg
+// @func : SkillDoTDmg
+// @func : BleedDmg
+// @func : BurnDmg
+// @func : FrozenDmg
+// @func : ShockDmg
+// @func : WindShearDmg
+// @func : EntanglementDmg
+// @func : applyBleedDebuff
+// @func : applyBurnDebuff
+// @func : applyFrozenDebuff
+// @func : applyShockDebuff
+// @func : applyWindShearDebuff
+// @func : applyEntanglementDebuff
+// @func : applyEntanglementActionPointDebuff
+// @func : applyImprisonmentDebuff
+// @func : applyImprisonmentActionPointDebuff
+// @func : printStatus
 
 class Enemy : public Base{
 public:
@@ -79,6 +124,16 @@ public:
     void applyEntanglementActionPointDebuff(BattleContext& ctx, Character& source);
     void applyImprisonmentDebuff(BattleContext& ctx, Character& source);
     void applyImprisonmentActionPointDebuff(BattleContext& ctx, Character& source);
+    int countDebuffs(BattleContext& ctx) const;
+    bool isFrozen() const;
+    bool isImprisoned() const;
+    //====バフ・デバフの有効判定====
+    bool isBuffActive(BuffId buffid) const;
+    bool isDebuffActive(BuffType debuff) const;
+    bool hasBuffStack(BuffId buffid) const;
+    bool searchBuffToCharacter(BuffId buffid, const Enemy& enemy) const;
+    BuffEntry& getBuff(BuffId buffid);
+    BuffEntry* searchBuff(BuffId buffid, Enemy* target);
     //=============デバック==================
     void        printStatus() const;
 

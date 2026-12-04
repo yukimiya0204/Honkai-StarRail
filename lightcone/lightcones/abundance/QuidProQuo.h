@@ -4,10 +4,25 @@
 
 
 #include "../../../common/parameters/lightconeParameters/abundance/quidProQuoTables/QuidProQuoTables.h"
+//@class : QuidProQuo :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : onEquip
+
 class QuidProQuo : public Lightcone {
 public:
     QuidProQuo(int rank);
-    void onEquip(BattleContext& ctx, CharacterID characterId) override;
+    void onEquip(BattleContext& ct//@class : QuidProQuo :
+//
+//@class : detail
+// @@
+//
+//@class public
+
+x, CharacterID characterId) override;
     void onMyTurnStart(BattleContext& ctx, CharacterID characterId) override;
 private:
 

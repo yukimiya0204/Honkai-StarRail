@@ -1,7 +1,21 @@
-﻿#pragma once
+#pragma once
 
 #include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
+//@class : DestinysThreadsForewovenTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getEffectResTables
+// @func : Get
+// @func : getDmgBoostTables
+// @func : getMaxDmgBoostTables
+// @func : getThresholdValue
+// @func : getMaxStackValue
+// @func : getThreshold
+// @func : getMaxStack
 
 class DestinysThreadsForewovenTables : public lightconeTable {
 public:

@@ -1,7 +1,16 @@
-﻿#pragma once
+#pragma once
 
 #include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
+//@class : IndeliblePromiseTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getBreakEffectTables
+// @func : Get
+// @func : getCritRateBoostTables
 
 class IndeliblePromiseTables : public lightconeTable {
 public:

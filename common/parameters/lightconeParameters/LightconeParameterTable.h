@@ -1,6 +1,16 @@
 #pragma once
 
 #include <vector>
+//@class : LightconeTable :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : Initialize
+// @func : level
+// @func : size
+// @func : Get
 
 class LightconeTable
 {

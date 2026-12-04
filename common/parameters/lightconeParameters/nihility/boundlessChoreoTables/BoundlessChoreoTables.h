@@ -1,7 +1,16 @@
-﻿#pragma once
+#pragma once
 
 #include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
+//@class : BoundlessChoreoTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getCritRateBoostTables
+// @func : Get
+// @func : getCritDmgBoostTables
 
 class BoundlessChoreoTables : public lightconeTable {
 public:

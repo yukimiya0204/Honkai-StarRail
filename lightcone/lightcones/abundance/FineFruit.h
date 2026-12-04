@@ -4,10 +4,25 @@
 
 
 #include "../../../common/parameters/lightconeParameters/abundance/fineFruitTables/FineFruitTables.h"
+//@class : FineFruit :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : onBattleStart
+
 class FineFruit : public Lightcone {
 public:
     FineFruit(int rank);
-    void onBattleStart(BattleContext& ctx, CharacterID characterId) override;
+    void onBattleStart(BattleContext& //@class : FineFruit :
+//
+//@class : detail
+// @@
+//
+//@class public
+
+ctx, CharacterID characterId) override;
 private:
 
     FineFruitTables mTable;

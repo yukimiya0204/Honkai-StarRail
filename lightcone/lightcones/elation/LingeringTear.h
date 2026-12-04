@@ -4,10 +4,25 @@
 
 
 #include "../../../common/parameters/lightconeParameters/elation/lingeringTearTables/LingeringTearTables.h"
+//@class : LingeringTear :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : onEquip
+
 class LingeringTear : public Lightcone {
 public:
     LingeringTear(int rank);
-    void onEquip(BattleContext& ctx, CharacterID characterId) override;
+    void onEquip(BattleC//@class : LingeringTear :
+//
+//@class : detail
+// @@
+//
+//@class public
+
+ontext& ctx, CharacterID characterId) override;
 private:
     
 

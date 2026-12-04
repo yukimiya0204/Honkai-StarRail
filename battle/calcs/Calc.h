@@ -1,16 +1,75 @@
 #pragma once
-
 #include <vector> 
 #include <string>
 #include <functional>
 #include <variant>
-
 #include "..\BattleContext.h"
 #include "..\..\character\Character.h"
 #include "..\..\enemy\Enemy.h"
-
-// @class : Calc : 計算式を管理
-// @func : 
+//@class : Calc :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : SetTable
+// @func : Damage
+// @func : EnemyDamage
+// @func : Heal
+// @func : Heal_calc
+// @func : HealMultiplier_calc
+// @func : EP_calc
+// @func : CalcToughnessBreak
+// @func : AggroCalc
+// @func : AggroChanceCalc
+// @func : AggroTargetSelect
+// @func : DebuffHitRate_calc
+// @func : ShieldValue_calc
+// @func : DamageCalc_defMultiplier
+// @func : DamageCalc_critMultiplier
+// @func : BaseDmg_calc
+// @func : BaseDmg_Additive_calc
+// @func : WeakMultiplier
+// @func : DamageCoefficient_calc
+// @func : AttributeRes_calc
+// @func : DMGTaken_calc
+// @func : DMG_Mitigation_Multiplier
+// @func : BreakMulti_calc
+// @func : Damage_calc
+// @func : Sustain_calc
+// @func : ToughnessMultiplier_calc
+// @func : Basic_DamageCalc
+// @func : BasicAdjacent_DamageCalc
+// @func : EnhancedBasic_DamageCalc
+// @func : EnhancedBasicAdjacent_DamageCalc
+// @func : Skill_DamageCalc
+// @func : SkillAdjacent_DamageCalc
+// @func : EnhancedSkill_DamageCalc
+// @func : EnhancedSkillAdjacent_DamageCalc
+// @func : Ult_DamageCalc
+// @func : UltAdjacent_DamageCalc
+// @func : EnhancedUlt_DamageCalc
+// @func : EnhancedUltAdjacent_DamageCalc
+// @func : FollowUp_DamageCalc
+// @func : FollowUpAdjacent_DamageCalc
+// @func : EnhancedFollowUp_DamageCalc
+// @func : EnhancedFollowUpAdjacent_DamageCalc
+// @func : Additional1_DamageCalc
+// @func : Additional2_DamageCalc
+// @func : Additional3_DamageCalc
+// @func : EnhancedAdditional1_DamageCalc
+// @func : EnhancedAdditional2_DamageCalc
+// @func : EnhancedAdditional3_DamageCalc
+// @func : Basic_HealCalc
+// @func : EnhancedBasic_HealCalc
+// @func : Skill_HealCalc
+// @func : EnhancedSkill_HealCalc
+// @func : Ultimate_HealCalc
+// @func : EnhancedUltimate_HealCalc
+// @func : Gift1_HealCalc
+// @func : Gift1Adjacent_HealCalc
+// @func : Gift2_HealCalc
+// @func : Gift2Adjacent_HealCalc
 
 class Calc{
 public:

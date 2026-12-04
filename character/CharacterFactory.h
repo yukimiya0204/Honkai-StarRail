@@ -6,9 +6,26 @@
 class Character;
 class Enemy;
 class Lightcone;
-
-// @class CharacterFactory : キャラクターポインタ作成
-
+// @class : CharacterFactory :
+//
+// @class public
+//@class : detail
+// @@
+//
+//@class public
+//@class : CharacterFactory :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : create
+// @func : createParty
+// @func : createlightconeByKey
+// @func : createEnemy
+// @func : createEnemyParty
+// @func : destroyParty
+// @func : createlightcone
 
 class CharacterFactory{
 public:

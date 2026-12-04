@@ -1,7 +1,20 @@
-﻿#pragma once
+#pragma once
 
 #include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
+//@class : InTheNightTables :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : getDmgBoostTables
+// @func : Get
+// @func : getCritRateBoostTables
+// @func : getUltCritDmgBoostTables
+// @func : getThreshold
+// @func : getSpeed
+// @func : getMaxStacks
 
 class InTheNightTables : public lightconeTable {
 public:

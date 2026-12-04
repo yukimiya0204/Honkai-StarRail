@@ -13,6 +13,115 @@ class Enemy;
 class BattleContext;
 
 // @class Character : キャラクター必要最低限処理
+//@class : Character :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : gainEP
+// @func : canUseUltimate
+// @func : consumeEP
+// @func : takeDebuff
+// @func : checkTargetableForEnemies
+// @func : isCritical
+// @func : reductionToughness
+// @func : onTurnStartToCheckBuffs
+// @func : tickDebuffs
+// @func : tickSkillDebuffs
+// @func : applyBleedDebuff
+// @func : applyBurnDebuff
+// @func : applyFrozenDebuff
+// @func : applyShockDebuff
+// @func : applyWindShearDebuff
+// @func : applyEntanglementDebuff
+// @func : applyEntanglementActionPointDebuff
+// @func : applyImprisonmentDebuff
+// @func : applyImprisonmentActionPointDebuff
+// @func : getBaseAggro
+// @func : printStatus
+// @func : printfBuffs
+// @func : equiplightcone
+// @func : resetEnemyFirstToughness
+// @func : applyBuffsByDamageTaken
+// @func : applyBuffsByDeath
+// @func : useBasicAttack
+// @func : useSkill
+// @func : useSkillToCharacter
+// @func : useUltimate
+// @func : useUltimateToCharacter
+// @func : onBattleStart
+// @func : onAlive
+// @func : onDead
+// @func : onTurnStart
+// @func : onMyTurnStart
+// @func : onMyTurnEnd
+// @func : onTurnEnd
+// @func : onInspectEnemy
+// @func : onOwnInspectEnemy
+// @func : onInspectEnemyEnd
+// @func : onOwnInspectEnemyEnd
+// @func : onAttack
+// @func : onOwnAttack
+// @func : onAttackEnd
+// @func : onOwnAttackEnd
+// @func : onBasicAttackStart
+// @func : onOwnBasicAttackStart
+// @func : onBasicAttackEnd
+// @func : onOwnBasicAttackEnd
+// @func : onSkillStart
+// @func : onOwnSkillStart
+// @func : onSkillEnd
+// @func : onOwnSkillEnd
+// @func : onSkillToCharacterStart
+// @func : onOwnSkillToCharacterStart
+// @func : onSkillToCharacterEnd
+// @func : onOwnSkillToCharacterEnd
+// @func : onUltimateStart
+// @func : onOwnUltimateStart
+// @func : onUltimateEnd
+// @func : onOwnUltimateEnd
+// @func : onUltimateToCharacterStart
+// @func : onOwnUltimateToCharacterStart
+// @func : onUltimateToCharacterEnd
+// @func : onOwnUltimateToCharacterEnd
+// @func : onFollowUpAttack
+// @func : onOwnFollowUpAttack
+// @func : onFollowUpAttackEnd
+// @func : onOwnFollowUpAttackEnd
+// @func : onCriticalHit
+// @func : onOwnCriticalHit
+// @func : onHealStart
+// @func : onHealEnd
+// @func : onHealedStart
+// @func : onHealedEnd
+// @func : onOutSiderHealStart
+// @func : onOutSiderHealEnd
+// @func : onTakeDamaged
+// @func : onEnemyKilled
+// @func : takeDamage
+// @func : onFirstInspectEnemyCharacter
+// @func : onFirstBasicCharacter
+// @func : onFirstSkillCharacter
+// @func : onFirstSkillBuffCharacter
+// @func : onFirstSkillShieldCharacter
+// @func : onFirstSkillHealCharacter
+// @func : onFirstUltimateCharacter
+// @func : onFirstUltimateBuffCharacter
+// @func : onFirstUltimateShieldCharacter
+// @func : onFirstUltimateHealCharacter
+// @func : onFirstFollowUpAttackCharacter
+// @func : onLastInspectEnemyCharacter
+// @func : onLastBasicCharacter
+// @func : onLastSkillCharacter
+// @func : onLastSkillBuffCharacter
+// @func : onLastSkillShieldCharacter
+// @func : onLastSkillHealCharacter
+// @func : onLastUltimateCharacter
+// @func : onLastUltimateBuffCharacter
+// @func : onLastUltimateShieldCharacter
+// @func : onLastUltimateHealCharacter
+// @func : onLastFollowUpAttackCharacter
 
 class Character : public Base{
 public:

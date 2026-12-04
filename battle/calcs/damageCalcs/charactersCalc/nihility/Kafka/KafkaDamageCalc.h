@@ -2,6 +2,21 @@
 
 #include "../../../../Calc.h"
 #include "../../../../../../common/parameters/characterParameters/nihility/KafkaTables/KafkaTables.h"
+//@class : KafkaDamageCalc :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : Damage
+// @func : Basic_DamageCalc
+// @func : Skill_DamageCalc
+// @func : SkillAdjacent_DamageCalc
+// @func : Ult_DamageCalc
+// @func : FollowUp_DamageCalc
+// @func : Basic_HitCount
+// @func : Skill_HitCount
+// @func : FollowUp_HitCount
 
 class KafkaDamageCalc : public Calc {
 public:

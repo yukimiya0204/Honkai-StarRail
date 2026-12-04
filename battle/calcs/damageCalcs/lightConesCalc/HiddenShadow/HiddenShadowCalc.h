@@ -3,6 +3,15 @@
 #include "../../../Calc.h"
 #include "../../../../../common/parameters/lightconeParameters/nihility/hiddenShadowTables/HiddenShadowTables.h"
 
+//@class : HiddenShadowDamageCalc :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : Damage
+// @func : Additional1_DamageCalc
+
 class HiddenShadowDamageCalc : public Calc {
 public:
     HiddenShadowDamageCalc();

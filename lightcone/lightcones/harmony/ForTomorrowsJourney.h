@@ -4,6 +4,13 @@
 
 
 #include "../../../common/parameters/lightconeParameters/harmony/forTomorrowsJourneyTables/ForTomorrowsJourneyTables.h"
+//@class : ForTomorrowsJourney :
+//
+//@class : detail
+// @@
+//
+//@class public
+
 class ForTomorrowsJourney : public Lightcone {
 public:
     ForTomorrowsJourney(int rank);

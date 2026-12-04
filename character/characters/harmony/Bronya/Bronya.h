@@ -9,6 +9,22 @@
 class Enemy;
 class BattleContext;
 
+//@class : Bronya :
+//
+//@class : detail
+// @@
+//
+//@class public
+// @func : applyAdditional1
+// @func : applyAdditional2
+// @func : applyAdditional3
+// @func : applySkillDefuseDebuff
+// @func : applySkillActImmediatelyBuff
+// @func : applySkillBuff
+// @func : applyUltAttackBoostBuff
+// @func : applyUltCritDamageBuff
+// @func : applyGiftActionPointsAdd
+
 class Bronya : public Character
 {
 public: 
