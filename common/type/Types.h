@@ -2,14 +2,7 @@
 
 #include <stdint.h>
 #include <stdbool.h>
-#includ//@class : RandomGen :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-e <random>
+#include <random>
 
 
 typedef int Unit_ID;
@@ -45,8 +38,6 @@ typedef float       AVValue;            //行動値
 
 #define TOUGHNESS_MULTIPLIER_BASE 0.50f
 #define TOUGHNESS_DENOMINATOR 40.0f
-
-//random rate(int / float) generator
 
 //@class : RandomGen :
 //
@@ -86,7 +77,6 @@ public:
 
 };
 
-//win judge 
 typedef enum{
     BATTLE_ONGOING,
     BATTLE_WIN,
@@ -94,7 +84,6 @@ typedef enum{
 }BattleResult;
 
 
-//buff or debuff
 typedef enum{
 //==================================
 //      バフ
