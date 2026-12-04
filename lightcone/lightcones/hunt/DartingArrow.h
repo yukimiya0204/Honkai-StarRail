@@ -16,7 +16,7 @@ public:
     DartingArrow(int rank);
 
     // 敵を撃破したときにATKをブースト
- void onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+ void onWarmerKill(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
 
 private:
 

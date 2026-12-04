@@ -16,9 +16,9 @@ MemoriesOfThePast::MemoriesOfThePast(int rank)
 
 
 
-void MemoriesOfThePast::onEquip(BattleContext& ctx, CharacterID characterId)
+void MemoriesOfThePast::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -40,15 +40,15 @@ void MemoriesOfThePast::onEquip(BattleContext& ctx, CharacterID characterId)
     character->addBuff(epBuff);
 }
 
-void MemoriesOfThePast::onWarmerAttackEnd(BattleContext& ctx , std::vector<Enemy*>&, int select, CharacterID characterId)
+void MemoriesOfThePast::onWarmerAttackEnd(std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if (!available) return;
     available = false;
     character->gainEP(mTable.getEPTables());
 }
 
-void MemoriesOfThePast::onMyTurnStart(BattleContext&, CharacterID characterId)
+void MemoriesOfThePast::onMyTurnStart(CharacterID characterId)
 {
     available = true;
 }

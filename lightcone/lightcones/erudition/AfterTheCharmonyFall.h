@@ -13,16 +13,9 @@
 
 class AfterTheCharmonyFall : public Lightcone {
 public:
-    AfterTheCharmonyFall(int ra//@class : AfterTheCharmonyFall :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-nk);
-    void onEquip(BattleContext& ctx, CharacterID characterId) override;
-    void onWarmerUltimateEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+    AfterTheCharmonyFall(int rank);
+    void onEquip(CharacterID characterId) override;
+    void onWarmerUltimateEnd(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
 private:
 
     AfterTheCharmonyFallTables mTable;

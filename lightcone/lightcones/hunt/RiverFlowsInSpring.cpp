@@ -16,9 +16,9 @@ RiverFlowsInSpring::RiverFlowsInSpring(int rank)
 
 
 
-void RiverFlowsInSpring::applyBuffs(BattleContext& ctx)
+void RiverFlowsInSpring::applyBuffs()
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry spdBuff = {};
     spdBuff.sourceId = character->id;
     spdBuff.uniqueId = -1;
@@ -41,25 +41,25 @@ void RiverFlowsInSpring::applyBuffs(BattleContext& ctx)
     character->addBuff(dmgBuff);
 }
 
-void RiverFlowsInSpring::onBattleStart(BattleContext& ctx , CharacterID characterId)
+void RiverFlowsInSpring::onBattleStart(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    applyBuffs(ctx);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    applyBuffs();
 }
 
-void RiverFlowsInSpring::onHit(BattleContext& ctx , Enemy*, CharacterID characterId)
+void RiverFlowsInSpring::onHit(Enemy*, CharacterID characterId)
 {
     if(!isBuffActive) return;
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     character->removeBuffByBuffId(BUFFID_RIVER_FLOWS_IN_SPRING_SPD_UP);
     character->removeBuffByBuffId(BUFFID_RIVER_FLOWS_IN_SPRING_DMG_UP);
     isBuffActive = false;
 }
 
-void RiverFlowsInSpring::onMyTurnEnd(BattleContext& ctx , std::vector<Enemy*>&, CharacterID characterId)
+void RiverFlowsInSpring::onMyTurnEnd(std::vector<Enemy*>&, CharacterID characterId)
 {
     if(isBuffActive) return;
-    Character* character = ctx.getCharacterBylightcone(*this);
-    applyBuffs(ctx);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    applyBuffs();
     isBuffActive = true;
 }

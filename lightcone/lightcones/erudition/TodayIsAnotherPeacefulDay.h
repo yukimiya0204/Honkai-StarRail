@@ -14,15 +14,8 @@
 
 class TodayIsAnotherPeacefulDay : public Lightcone {
 public:
-    TodayIsAnoth//@class : TodayIsAnotherPeacefulDay :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-erPeacefulDay(int rank);
-    void onBattleStart(BattleContext& ctx, CharacterID characterId) override;
+    TodayIsAnotherPeacefulDay(int rank);
+    void onBattleStart(CharacterID characterId) override;
 private:
 
     TodayIsAnotherPeacefulDayTables mTable;

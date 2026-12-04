@@ -19,9 +19,9 @@ Loop::Loop(int rank)
 
 
 
-void Loop::onEquip(BattleContext& ctx, CharacterID characterId)
+void Loop::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry buff;
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -41,9 +41,9 @@ void Loop::onEquip(BattleContext& ctx, CharacterID characterId)
     character->addBuff(buff);
 }
 
-void Loop::onInspectEnemy(BattleContext& ctx, Enemy* target, CharacterID characterId)
+void Loop::onInspectEnemy(Enemy* target, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if(target == nullptr) return;
     if(target->isBuffTypeActive(DEBUFF_SPD_DOWN))
     {
@@ -53,9 +53,9 @@ void Loop::onInspectEnemy(BattleContext& ctx, Enemy* target, CharacterID charact
         
 }
 
-void Loop::onInspectEnemyEnd(BattleContext& ctx, Enemy* target, CharacterID characterId)
+void Loop::onInspectEnemyEnd(Enemy* target, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if(target == nullptr) return;
     if(inspectBoosted)
     {

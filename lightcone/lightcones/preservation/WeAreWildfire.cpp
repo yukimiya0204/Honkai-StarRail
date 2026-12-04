@@ -17,10 +17,10 @@ WeAreWildfire::WeAreWildfire(int rank)
 
 
 
-void WeAreWildfire::onBattleStart(BattleContext& ctx, CharacterID characterId)
+void WeAreWildfire::onBattleStart(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    for(Character* ally : ctx.getParty()) {
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    for(Character* ally : g_ctx->getParty()) {
         BuffEntry burnDebuff = {};
         burnDebuff.sourceId = character->id;
         burnDebuff.uniqueId = -1;

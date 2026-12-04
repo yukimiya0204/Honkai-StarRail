@@ -17,8 +17,8 @@ public:
     ~SilvermaneGunner() override;
     SilvermaneGunnerDamageCalc mDamageCalc;
 
-    void act(BattleContext& ctx) override;
-    void Piercing_Grenade(Character& c, BattleContext& ctx);
+    void act() override;
+    void Piercing_Grenade(Character& c);
 private:
     SilvermaneGunnerTables mTable;
 };

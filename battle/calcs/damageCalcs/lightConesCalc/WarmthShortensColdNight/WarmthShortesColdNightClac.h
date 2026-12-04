@@ -2,17 +2,12 @@
 
 #include "../../../Calc.h"
 #include "../../../../../common/parameters/lightconeParameters/abundance/warmthShortensColdNightsTables/WarmthShortensColdNightsTables.h"
-
-/* 追加: 光円錐「防衛」に対応する回復計算の実装をまとめる。 */
-//@class : WarmthShortensColdNightCalc :
+    
+//@class : WarmthShortensColdNightCalc : 光円錐「暖かい夜は長くない」に対応する回復計算
 //
-//@class : detail
+//@class : detail : 実装済み
 // @@
-//
-//@class public
-// @func : Heal
-// @func : Basic_HealCalc
-// @func : Skill_HealCalc
+
 
 class WarmthShortensColdNightCalc : public Calc {
 public:

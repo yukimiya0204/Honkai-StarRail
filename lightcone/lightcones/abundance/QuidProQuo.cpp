@@ -14,9 +14,9 @@ QuidProQuo::QuidProQuo(int rank)
 
 
 
-void QuidProQuo::onEquip(BattleContext& ctx, CharacterID characterId)
+void QuidProQuo::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry buff;
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -35,10 +35,10 @@ void QuidProQuo::onEquip(BattleContext& ctx, CharacterID characterId)
 
     character->addBuff(buff);
 }
-void QuidProQuo::onMyTurnStart(BattleContext& ctx, CharacterID characterId)
+void QuidProQuo::onMyTurnStart(CharacterID characterId)
 {
     std::vector<Character*> targetParty;
-    for (Character* member : ctx.getParty()) {
+    for (Character* member : g_ctx->getParty()) {
         if (member->status.currentEP < member->status.maxEP * 0.5f){
             targetParty.push_back(member);
         }

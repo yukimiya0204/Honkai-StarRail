@@ -15,15 +15,8 @@
 class Defense : public Lightcone {
 public:
     Defense(int rank);
-    void onEquip(BattleContext& ctx, Charac//@class : Defense :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-terID characterId) override;
-    void onUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+    void onEquip(CharacterID characterId) override;
+    void onUltimate(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
 private:
 
     DefenseTables mTable;

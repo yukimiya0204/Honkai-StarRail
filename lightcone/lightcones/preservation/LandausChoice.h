@@ -15,14 +15,7 @@
 class LandausChoice : public Lightcone {
 public:
     LandausChoice(int rank);
-    void onEquip(Ba//@class : LandausChoice :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-ttleContext& ctx, CharacterID characterId) override;
+    void onEquip(CharacterID characterId) override;
 private:
 
     LandausChoiceTables mTable;

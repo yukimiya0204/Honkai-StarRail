@@ -17,9 +17,9 @@ PoisedToBloom::PoisedToBloom(int rank)
 
 
 
-void PoisedToBloom::onEquip(BattleContext& ctx, CharacterID characterId)
+void PoisedToBloom::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -35,10 +35,10 @@ void PoisedToBloom::onEquip(BattleContext& ctx, CharacterID characterId)
     character->addBuff(buff);
 }
 
-void PoisedToBloom::onBattleStart(BattleContext& ctx, CharacterID characterId)
+void PoisedToBloom::onBattleStart(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*>& party = ctx.getParty();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*>& party = g_ctx->getParty();
     std::vector<Character*> samePathMembers;
     int samePathCount = 0;
 

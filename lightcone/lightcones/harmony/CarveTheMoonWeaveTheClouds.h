@@ -13,16 +13,9 @@
 
 class CarveTheMoonWeaveTheClouds : public Lightcone {
 public:
-    CarveTheMoonW//@class : CarveTheMoonWeaveTheClouds :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-eaveTheClouds(int rank);
-    void onMyTurnStart(BattleContext& ctx, CharacterID characterId) override;
-    void onWarmerDeath(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
+    CarveTheMoonWeaveTheClouds(int rank);
+    void onMyTurnStart(CharacterID characterId) override;
+    void onWarmerDeath(Enemy* enemy, CharacterID characterId) override;
 private:
     
     CarveTheMoonWeaveTheCloudsTables mTable;enum Effect {

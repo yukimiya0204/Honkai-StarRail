@@ -14,16 +14,9 @@
 class Passkey : public Lightcone {
 public:
     Passkey(int rank);
-    void onWarmerSkillEnd(BattleContext& ctx, st//@class : Passkey :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-d::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
-    void onEquip(BattleContext& ctx, CharacterID characterId) override;
-    void onMyTurnStart(BattleContext& ctx, CharacterID characterId) override;
+    void onWarmerSkillEnd(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+    void onEquip(CharacterID characterId) override;
+    void onMyTurnStart(CharacterID characterId) override;
 
 private:
     

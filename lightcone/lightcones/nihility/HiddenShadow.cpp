@@ -18,9 +18,9 @@ HiddenShadow::HiddenShadow(int rank)
 
 
 
-void HiddenShadow::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId)
+void HiddenShadow::onWarmerSkill(std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     nextBasicBoosted = true;
     BuffEntry buff;
     buff.sourceId = character->id;
@@ -43,9 +43,9 @@ void HiddenShadow::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>&, int s
 
 
 
-void HiddenShadow::onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
+void HiddenShadow::onWarmerBasicAttackEnd(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if(!nextBasicBoosted) return;
 
     float dmg_total = 0.0f;
@@ -65,7 +65,7 @@ void HiddenShadow::onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*
                 "CtoE",
                 "additional_total"
             );
-            enemy->takeDamage(static_cast<int>(dmg_total), character, "additional_total", ctx);
+            enemy->takeDamage(static_cast<int>(dmg_total), character, "additional_total");
         }
         else
         {
@@ -73,7 +73,7 @@ void HiddenShadow::onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*
             // 乱数生成 of 初期化
             isCrit = RandomGen::getRandomFloat() < character->status.critRate;
             // ダメージ計算
-            dmg = mDamageCalc.Damage(character, enemy, Additional1, -1, isCrit, 0.0f, 0.0f, ctx);
+            dmg = mDamageCalc.Damage(character, enemy, Additional1, -1, isCrit, 0.0f, 0.0f);
             dmg_total += dmg;
             // ログに追加
             BattleLog::addDamage(
@@ -84,7 +84,7 @@ void HiddenShadow::onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*
                 "CtoE",
                 "additional_total"
             );
-            enemy->takeDamage(static_cast<int>(dmg_total), character, "additional_total", ctx);
+            enemy->takeDamage(static_cast<int>(dmg_total), character, "additional_total");
         }
     }
 

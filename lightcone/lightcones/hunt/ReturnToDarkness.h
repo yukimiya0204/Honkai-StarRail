@@ -14,16 +14,9 @@
 class ReturnToDarkness : public Lightcone {
 public:
     ReturnToDarkness(int rank);
-    void onEquip(//@class : ReturnToDarkness :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-BattleContext& ctx, CharacterID characterId) override;
-    void onWarmerCriticalHit(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
-    void onAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+    void onEquip(CharacterID characterId) override;
+    void onWarmerCriticalHit(Enemy* enemy, CharacterID characterId) override;
+    void onAttackEnd(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
 private:
     
     ReturnToDarknessTables mTable;bool wasActivated;

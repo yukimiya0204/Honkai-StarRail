@@ -15,14 +15,7 @@
 class EyesOfThePrey : public Lightcone {
 public:
     EyesOfThePrey(int rank);
-    void onEquip(Battle//@class : EyesOfThePrey :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-Context& ctx, CharacterID characterId) override;
+    void onEquip(CharacterID characterId) override;
 private:
 
     EyesOfThePreyTables mTable;

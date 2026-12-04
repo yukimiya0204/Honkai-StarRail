@@ -15,14 +15,7 @@
 class Void : public Lightcone {
 public:
     Void(int rank);
-    void onBattleStart(BattleContext& ctx, CharacterID char//@class : Void :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-acterId) override;
+    void onBattleStart(CharacterID characterId) override;
 
 private:
 

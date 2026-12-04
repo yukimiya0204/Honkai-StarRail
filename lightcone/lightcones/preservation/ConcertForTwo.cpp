@@ -14,9 +14,9 @@ ConcertForTwo::ConcertForTwo(int rank)
 
 
 
-void ConcertForTwo::onEquip(BattleContext& ctx, CharacterID characterId)
+void ConcertForTwo::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -33,10 +33,10 @@ void ConcertForTwo::onEquip(BattleContext& ctx, CharacterID characterId)
     character->addBuff(buff);
 }
 
-void ConcertForTwo::onTurnStart(BattleContext& ctx, CharacterID characterId) 
+void ConcertForTwo::onTurnStart(CharacterID characterId) 
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*>& party = ctx.getParty();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*>& party = g_ctx->getParty();
     mTable.getCount() = 0;
     
     for (Character* ally : party) 

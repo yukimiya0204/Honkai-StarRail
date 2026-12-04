@@ -23,10 +23,10 @@ public:
     ~AutomatonSpider() override;
     AutomatonSpiderDamageCalc mDamageCalc;
 
-    void act(BattleContext& ctx) override;
-    void IfKilledEnemy(BattleContext& ctx)  override;
-    void Ram_Act(BattleContext& ctx);
-    void SelfExplotionModule_Act(BattleContext& ctx);
+    void act() override;
+    void IfKilledEnemy()  override;
+    void Ram_Act();
+    void SelfExplotionModule_Act();
     
 private:
     float ramPercent;//Ramの攻撃力の何パーセント使うか

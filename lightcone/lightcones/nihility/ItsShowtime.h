@@ -14,16 +14,9 @@
 class ItsShowtime : public Lightcone {
 public:
     ItsShowtime(int rank);
-    void onBattleStart(BattleCont//@class : ItsShowtime :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-ext& ctx, CharacterID characterId) override;
-    void onTurnStart(BattleContext& ctx, CharacterID characterId) override;
-    void onDebuffApplied(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
+    void onBattleStart(CharacterID characterId) override;
+    void onTurnStart(CharacterID characterId) override;
+    void onDebuffApplied(Enemy* enemy, CharacterID characterId) override;
 private:
     
     ItsShowtimeTables mTable;const int maxStack = 3;

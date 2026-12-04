@@ -46,8 +46,7 @@ class ActionPoints;
 class BattleContext {
 public:
     // コンストラクタでデータをセットする
-    BattleContext(std::vector<Character*>& p, std::vector<Enemy*>& e, BattleSimulator& sim, ActionPoints& ap) 
-        : party(p), enemies(e), battleSimulator(sim), actionPoints(ap) {}
+    BattleContext(std::vector<Character*>& p, std::vector<Enemy*>& e, BattleSimulator& sim, ActionPoints& ap);
 
     // キャラクターや敵の取得に関するメソッド
     Character* getRightCharacterByIndex(int index) const;                           // 右側のキャラクターを取得
@@ -84,3 +83,5 @@ private:
     //デバック関数
     void debugReturnTarget(std::vector<Enemy*>& targetEnemies, int selectEnemy);
 };
+
+extern BattleContext* g_ctx;

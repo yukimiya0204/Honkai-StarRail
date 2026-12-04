@@ -17,9 +17,9 @@ WeWillMeetAgain::WeWillMeetAgain(int rank)
 
 
 
-void WeWillMeetAgain::onEquip(BattleContext& ctx, CharacterID characterId)
+void WeWillMeetAgain::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
   
     BuffEntry buff = {};
     buff.sourceId = character->id;
@@ -36,7 +36,7 @@ void WeWillMeetAgain::onEquip(BattleContext& ctx, CharacterID characterId)
     character->addBuff(buff);
 }
 
-void WeWillMeetAgain::applyAdditionalDmg(Character* character, BattleContext& ctx, std::vector<Enemy*>& enemies)
+void WeWillMeetAgain::applyAdditionalDmg(Character* character, std::vector<Enemy*>& enemies)
 {
     int index = RandomGen::getRandomInt(0, enemies.size() - 1);
     Enemy* target = enemies[index];
@@ -54,7 +54,7 @@ void WeWillMeetAgain::applyAdditionalDmg(Character* character, BattleContext& ct
             "CtoE",
             "additional_total"
         );
-        target->takeDamage(static_cast<int>(dmg_total), character, "additional_total", ctx);
+        target->takeDamage(static_cast<int>(dmg_total), character, "additional_total");
     }
     else
     {
@@ -72,20 +72,20 @@ void WeWillMeetAgain::applyAdditionalDmg(Character* character, BattleContext& ct
             "CtoE",
             "additional_total"
         );
-        target->takeDamage(static_cast<int>(dmg), character, "additional_total", ctx);
+        target->takeDamage(static_cast<int>(dmg), character, "additional_total");
     }   
 }
     
 
 
-void WeWillMeetAgain::onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*>& enemies, int select, CharacterID characterId)
+void WeWillMeetAgain::onWarmerBasicAttackEnd(std::vector<Enemy*>& enemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    applyAdditionalDmg(character, ctx, enemies);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    applyAdditionalDmg(character, enemies);
 }
 
-void WeWillMeetAgain::onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>& enemies, int select, CharacterID characterId)
+void WeWillMeetAgain::onWarmerSkillEnd(std::vector<Enemy*>& enemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    applyAdditionalDmg(character, ctx, enemies);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    applyAdditionalDmg(character, enemies);
 }

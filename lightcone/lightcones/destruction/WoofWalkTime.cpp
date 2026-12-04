@@ -21,9 +21,9 @@ WoofWalkTime::WoofWalkTime(int rank)
 
 
 
-void WoofWalkTime::onEquip(BattleContext& ctx, CharacterID characterId)
+void WoofWalkTime::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -39,36 +39,36 @@ void WoofWalkTime::onEquip(BattleContext& ctx, CharacterID characterId)
     character->addBuff(buff);
 }
 
-void WoofWalkTime::onInspectEnemy(BattleContext& ctx , Enemy* enemy, CharacterID characterId)
+void WoofWalkTime::onInspectEnemy(Enemy* enemy, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if (!enemy->isBuffTypeActive(DEBUFF_BURN) && !enemy->isBuffTypeActive(DEBUFF_BLEED)) return;
 
     isDmgBuffActive = true;
     character->applyBuffEffect(dmgAllBuff);
 }
 
-void WoofWalkTime::onInspectEnemyEnd(BattleContext& ctx , Enemy*, CharacterID characterId)
+void WoofWalkTime::onInspectEnemyEnd(Enemy*, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if (isDmgBuffActive) {
         character->removeBuffEffect(dmgAllBuff);
         isDmgBuffActive = false;
     }
 }
 
-void WoofWalkTime::onDoT(BattleContext& ctx , Enemy* enemy, CharacterID characterId)
+void WoofWalkTime::onDoT(Enemy* enemy, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if (!enemy->isBuffTypeActive(DEBUFF_BURN) && !enemy->isBuffTypeActive(DEBUFF_BLEED)) return;
 
     isDmgBuffActive = true;
     character->applyBuffEffect(dmgAllBuff);
 }
 
-void WoofWalkTime::onDoTEnd(BattleContext& ctx , Enemy* enemy, CharacterID characterId)
+void WoofWalkTime::onDoTEnd(Enemy* enemy, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if (isDmgBuffActive) {
         character->removeBuffEffect(dmgAllBuff);
         isDmgBuffActive = false;

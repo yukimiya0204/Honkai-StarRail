@@ -14,16 +14,9 @@
 class MeshingCogs : public Lightcone {
 public:
     MeshingCogs(int rank);
-    void onWarmerAttackEnd(BattleC//@class : MeshingCogs :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-ontext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
-    void onWarmerHit(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
-    void onMyTurnStart(BattleContext& ctx, CharacterID characterId) override;
+    void onWarmerAttackEnd(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+    void onWarmerHit(Enemy* enemy, CharacterID characterId) override;
+    void onMyTurnStart(CharacterID characterId) override;
 private:
     
     MeshingCogsTables mTable;bool restoredThisTurn;

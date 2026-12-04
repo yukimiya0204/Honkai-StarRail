@@ -1,11 +1,12 @@
 #include "JingliuDamageCalc.h"
 #include "..\..\..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\..\..\character\Character.h"
+#include "../../../../../BattleContext.h"
 
 JingliuDamageCalc::JingliuDamageCalc() {}
 JingliuDamageCalc::~JingliuDamageCalc() {}
 
-float JingliuDamageCalc::Damage(Character*, Enemy*, AttackType type, int, bool, float parameter1, float parameter2, BattleContext&)
+float JingliuDamageCalc::Damage(Character*, Enemy*, AttackType type, int, bool, float parameter1, float parameter2)
 {
 	switch(type)
 	{

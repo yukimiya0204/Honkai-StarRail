@@ -2,18 +2,11 @@
 
 #include "../../../../Calc.h"
 #include "../../../../../../common/parameters/characterParameters/preservation/GepardTables/GepardTables.h"
-//@class : GepardDamageCalc :
+//@class : GepardDamageCalc : ジェパードダメージ計算
 //
-//@class : detail
+//@class : detail : 実装済み
 // @@
-//
-//@class public
-// @func : Damage
-// @func : Basic_DamageCalc
-// @func : Skill_DamageCalc
-// @func : Additional1_DamageCalc
-// @func : Basic_HitCount
-// @func : Skill_HitCount
+
 
 class GepardDamageCalc : public Calc {
 public:
@@ -22,19 +15,19 @@ public:
 	void SetTable(void* table) override;
 	float Damage(Character* c, Enemy* e, AttackType type,
 		int HitCount, 
-		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2) override;
 
 private:
 	GepardTables* mTable;
 	float Basic_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
-		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2) override;
 	float Skill_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
-		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2) override;
 	float Additional1_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
-		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2) override;
 
 	float Basic_HitCount(int hitCount);
 	float Skill_HitCount(int hitCount);

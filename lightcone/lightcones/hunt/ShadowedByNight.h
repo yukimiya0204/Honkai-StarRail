@@ -15,19 +15,12 @@
 class ShadowedByNight : public Lightcone {
 public:
     ShadowedByNight(int rank);
-    void onEquip(Batt//@class : ShadowedByNight :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-leContext& ctx, CharacterID characterId) override;
-    void onBattleStart(BattleContext& ctx, CharacterID characterId) override;
-    void onMyTurnStart(BattleContext& ctx, CharacterID characterId) override;
-    void onWarmerBreakEff(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+    void onEquip(CharacterID characterId) override;
+    void onBattleStart(CharacterID characterId) override;
+    void onMyTurnStart(CharacterID characterId) override;
+    void onWarmerBreakEff(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
 private:
     
-    ShadowedByNightTables mTable;void grantSpdBoost(BattleContext& ctx);
+    ShadowedByNightTables mTable;void grantSpdBoost();
     bool isActivated = false;
 };

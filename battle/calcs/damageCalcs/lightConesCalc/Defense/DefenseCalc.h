@@ -3,15 +3,11 @@
 #include "../../../Calc.h"
 #include "../../../../../common/parameters/lightconeParameters/preservation/defenseTables/DefenseTables.h"
 
-/* 追加: 光円錐「防衛」に対応する回復計算の実装をまとめる。 */
-//@class : DefenseCalc :
+//@class : DefenseCalc : [防衛]光円錐に対応する回復計算
 //
-//@class : detail
+//@class : detail : 実装済み
 // @@
-//
-//@class public
-// @func : Heal
-// @func : Ultimate_HealCalc
+
 
 class DefenseCalc : public Calc {
 public:

@@ -15,14 +15,7 @@
 class LingeringTear : public Lightcone {
 public:
     LingeringTear(int rank);
-    void onEquip(BattleC//@class : LingeringTear :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-ontext& ctx, CharacterID characterId) override;
+    void onEquip(CharacterID characterId) override;
 private:
     
 

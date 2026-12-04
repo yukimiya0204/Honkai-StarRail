@@ -15,14 +15,7 @@
 class Sagacity : public Lightcone {
 public:
     Sagacity(int rank);
-    void onWarmerUltimate(BattleContext& c//@class : Sagacity :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-tx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+    void onWarmerUltimate(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
 
 private:
 

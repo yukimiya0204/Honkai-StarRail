@@ -13,12 +13,12 @@
 class TheMolesWelcomeYou : public Lightcone {
 public:
     TheMolesWelcomeYou(int rank);
-void onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
-    void onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
-    void onWarmerUltimateEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+void onWarmerBasicAttackEnd(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+    void onWarmerSkillEnd(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+    void onWarmerUltimateEnd(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
 private:
     
-    TheMolesWelcomeYouTables mTable;void addAttackBoost(BattleContext& ctx, bool& activated);
+    TheMolesWelcomeYouTables mTable;void addAttackBoost(bool& activated);
     bool basicActivated = false;
     bool skillActivated = false;
     bool ultimateActivated = false;

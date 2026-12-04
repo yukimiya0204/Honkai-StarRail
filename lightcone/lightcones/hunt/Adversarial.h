@@ -16,14 +16,7 @@ class Adversarial : public Lightcone {
 public:
     Adversarial(int rank);
 
-    void onWarmerKill(BattleConte//@class : Adversarial :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-xt& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+    void onWarmerKill(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
 
 private:
 

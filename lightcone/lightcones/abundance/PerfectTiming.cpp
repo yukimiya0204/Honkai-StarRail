@@ -17,17 +17,17 @@ PerfectTiming::PerfectTiming(int rank)
 
 
 
-float PerfectTiming::calcHealingBoost(BattleContext& ctx) const 
+float PerfectTiming::calcHealingBoost() const 
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     float healingBoost = character->status.effectRes * mTable.getHealingBoostTables();
     if(healingBoost > mTable.getLimitTables()) healingBoost = mTable.getLimitTables();
     return healingBoost;
 } 
 
-void PerfectTiming::onEquip(BattleContext& ctx, CharacterID characterId) 
+void PerfectTiming::onEquip(CharacterID characterId) 
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry effectResBuff;
     effectResBuff.sourceId = character->id;
     effectResBuff.uniqueId = -1; 
@@ -57,7 +57,7 @@ void PerfectTiming::onEquip(BattleContext& ctx, CharacterID characterId)
     healingBoostBuff.isChar = true;
     healingBoostBuff.isSkill = true;
     healingBoostBuff.isDoT = false;
-    healingBoostBuff.value = calcHealingBoost(ctx); 
+    healingBoostBuff.value = calcHealingBoost(); 
     healingBoostBuff.duration = -1; 
     healingBoostBuff.stack = -1; 
     healingBoostBuff.durationType = DURATION_TYPE_FOREVER; 

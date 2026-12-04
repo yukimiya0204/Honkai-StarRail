@@ -14,9 +14,9 @@ TheMolesWelcomeYou::TheMolesWelcomeYou(int rank)
 
 
 
-void TheMolesWelcomeYou::addAttackBoost(BattleContext& ctx, bool& activated)
+void TheMolesWelcomeYou::addAttackBoost(bool& activated)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if (activated) return;
     activated = true;
 
@@ -48,20 +48,20 @@ void TheMolesWelcomeYou::addAttackBoost(BattleContext& ctx, bool& activated)
     }
 }
 
-void TheMolesWelcomeYou::onWarmerBasicAttackEnd(BattleContext& ctx , std::vector<Enemy*>&, int select, CharacterID characterId)
+void TheMolesWelcomeYou::onWarmerBasicAttackEnd(std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    addAttackBoost(ctx, basicActivated);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    addAttackBoost(basicActivated);
 }
 
-void TheMolesWelcomeYou::onWarmerSkillEnd(BattleContext& ctx , std::vector<Enemy*>&, int select, CharacterID characterId)
+void TheMolesWelcomeYou::onWarmerSkillEnd(std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    addAttackBoost(ctx, skillActivated);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    addAttackBoost(skillActivated);
 }
 
-void TheMolesWelcomeYou::onWarmerUltimateEnd(BattleContext& ctx , std::vector<Enemy*>&, int select, CharacterID characterId)
+void TheMolesWelcomeYou::onWarmerUltimateEnd(std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    addAttackBoost(ctx, ultimateActivated);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    addAttackBoost(ultimateActivated);
 }

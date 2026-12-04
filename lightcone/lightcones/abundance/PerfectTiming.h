@@ -15,16 +15,9 @@
 class PerfectTiming : public Lightcone {
 public:
     PerfectTiming(int rank);
-    void onEquip(BattleC//@class : PerfectTiming :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-ontext& ctx, CharacterID characterId) override;
+    void onEquip(CharacterID characterId) override;
 private:
 
     
-    PerfectTimingTables mTable;float calcHealingBoost(BattleContext& ctx) const;
+    PerfectTimingTables mTable;float calcHealingBoost() const;
 };

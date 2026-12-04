@@ -19,7 +19,7 @@ static std::vector<Enemy*>     enemies;
 static BattleSimulator         sim;
 static ActionPoints            ap;
 int currentActiveIndex = -1;
-BattleContext ctx(party, enemies, sim, ap);
+std::unique_ptr<BattleContext> ctx = std::make_unique<BattleContext>(party, enemies, sim, ap);
 
 extern "C" {
 EMSCRIPTEN_KEEPALIVE
@@ -42,6 +42,9 @@ void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCou
     party.clear();
     for(auto& e : enemies) delete e;
     enemies.clear();
+    
+    // BattleContextのグローバルポインタを設定
+    g_ctx = ctx.get();  
 
     // 選択された全員をstd::vectorに入れる
     std::vector<std::string> cNames;
@@ -79,7 +82,7 @@ void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCou
                 if(party[i]->path == lc->path)
                 { 
                     party[i]->isSamePath = true;
-                    party[i]->equiplightcone(lc, ctx);
+                    party[i]->equiplightcone(lc);
                 }
             }
         }
@@ -97,8 +100,8 @@ void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCou
     for(auto& e : enemies) ap.Add_Enemy(e);
 
     for(auto& c : party) {
-        c->onBattleStart(ctx);
-        if(c->lightcone != nullptr) c->lightcone->onBattleStart(ctx, c->id);
+        c->onBattleStart();
+        if(c->lightcone != nullptr) c->lightcone->onBattleStart(c->id);
     }
     
 }
@@ -270,7 +273,7 @@ const char* getBattleState(){
             << "\"isImprisoned\":" << ((c->isImprisoned() || c->isBuffIdActive(DEBUFFID_IMPRISMONMENT) || c->isBuffIdActive(DEBUFFID_WELT_IMPRISONED)) ? "true" : "false") << ","
             << "\"buffs\": [";
             for (size_t i = 0; i < c->buffs.size(); ++i) {
-                ss << "\"" << commentedBuff(c->buffs[i], ctx) << "\"";
+                ss << "\"" << commentedBuff(c->buffs[i]) << "\"";
                 if (i < c->buffs.size() - 1) ss << ",";
             }
             ss << "]"; // buffs配列を閉じる
@@ -299,7 +302,7 @@ const char* getBattleState(){
             << "\"isImprisoned\":" << ((e->isImprisoned() || e->isBuffIdActive(DEBUFFID_IMPRISMONMENT) || e->isBuffIdActive(DEBUFFID_WELT_IMPRISONED)) ? "true" : "false") << ","
             << "\"buffs\": [";
             for (size_t i = 0; i < e->buffs.size(); ++i) {
-                ss << "\"" << commentedBuff(e->buffs[i], ctx) << "\"";
+                ss << "\"" << commentedBuff(e->buffs[i]) << "\"";
                 if (i < e->buffs.size() - 1) ss << ",";
             }
             ss << "]"; // buffs配列を閉じる
@@ -343,7 +346,7 @@ static int advanceUntilPlayerTurn(){
         bool allDead = true;
         for(auto& c : party){
             if(c->isAlive()){ allDead = false; break; }
-            else            {c->onDead(ctx);}
+            else            {c->onDead();}
         }
         if(allDead) return 2;
         // ActionPoints を進める
@@ -359,10 +362,10 @@ static int advanceUntilPlayerTurn(){
         Character* c = party[i]; 
         if(c == nullptr) continue;
         if(!c->isAlive()) continue;
-        c->onTurnStartToCheckBuffs(ctx);
-        c->onAlive(ctx);
-        c->onTurnStart(ctx);
-        if(!c->isSamePath) c->lightcone->onTurnStart(ctx, c->id);
+        c->onTurnStartToCheckBuffs();
+        c->onAlive();
+        c->onTurnStart();
+        if(!c->isSamePath) c->lightcone->onTurnStart(c->id);
         
         status_CalcAgain(true);//ステータス再計算
     }
@@ -372,18 +375,18 @@ static int advanceUntilPlayerTurn(){
         Enemy* e = enemies[i];
         if(e == nullptr) continue;
         if(!e->isAlive()) continue;
-        e->onTurnStartToCheckBuffs(ctx);
+        e->onTurnStartToCheckBuffs();
     }
 
 
         if(next->isCharacter){
             Character* c = (Character*)next->unit;
 
-            c->onMyTurnStart(ctx);
-            if(c->isSamePath) c->lightcone->onMyTurnStart(ctx, c->id);
+            c->onMyTurnStart();
+            if(c->isSamePath) c->lightcone->onMyTurnStart(c->id);
             //バフ・デバフ
             if(!c->isAdditionalTurn){
-                c->tickDebuffs(ctx);
+                c->tickDebuffs();
             }
             if(c->isTurnSkip) { c->isTurnSkip = false; continue; }
             status_CalcAgain(true);//ステータス再計算
@@ -393,14 +396,14 @@ static int advanceUntilPlayerTurn(){
         } else {
             // 敵のターン → 自動で行動
             Enemy* e = (Enemy*)next->unit;
-            e->tickDebuffs(ctx);
+            e->tickDebuffs();
             if(e->isTurnSkip) { e->isTurnSkip = false; continue;}
-            e->onTurnStartToResetStack(ctx);
+            e->onTurnStartToResetStack();
             for(auto& buff : e->buffs)  printf("[debug] debuff ticked for enemy: %d, buffId: %d, duration: %d\n", e->id, buff.buffId, buff.duration);
             if(e->isToughnessBreak())   e->resetToughness();
             if(e->isAlive()){
-                e->act(ctx);
-                //sim.removeDeadEnemy(ctx);
+                e->act();
+                //sim.removeDeadEnemy();
             }
 
             // 倒された味方をチェック
@@ -410,8 +413,8 @@ static int advanceUntilPlayerTurn(){
                 }
             }
 
-            e->tickBuffs(ctx);
-            sim.removeDeadEnemy(ctx);
+            e->tickBuffs();
+            sim.removeDeadEnemy();
             // ActionPoints をリセット
             ap.ActionPoint_reset(next);
             ap.ActionPoints_plus();
@@ -447,15 +450,15 @@ int doBasicAttack(int charIndex, int enemyIndex)
     Character* c = party[charIndex];
     std::vector<Enemy*> targetEnemies;
     
-    sim.ProcessCharacter(c, 'b', enemyIndex, ctx);
-    targetEnemies = ctx.returnTarget(c, 'b', enemyIndex);
+    sim.ProcessCharacter(c, 'b', enemyIndex);
+    targetEnemies = g_ctx->returnTarget(c, 'b', enemyIndex);
 
     for(auto& member : party)
     {
-        member->onTurnEnd(targetEnemies, ctx, enemyIndex);
+        member->onTurnEnd(targetEnemies, enemyIndex);
     }
    
-    sim.removeDeadEnemy(ctx);
+    sim.removeDeadEnemy();
 
     // 再行動処理
     for(int i = 0; i < (int)party.size(); i++)
@@ -490,9 +493,9 @@ int doBasicAttack(int charIndex, int enemyIndex)
     }
 
     if(!c->isAdditionalTurn){
-        c->tickBuffs(ctx);
-        c->onMyTurnEnd(targetEnemies, ctx, enemyIndex);
-    if(c->isSamePath) c->lightcone->onMyTurnEnd(ctx, targetEnemies, c->id);
+        c->tickBuffs();
+        c->onMyTurnEnd(targetEnemies, enemyIndex);
+    if(c->isSamePath) c->lightcone->onMyTurnEnd(targetEnemies, c->id);
     }
 
     c->isAdditionalTurn = false;
@@ -517,10 +520,10 @@ int doSkill(int charIndex, int enemyIndex)
     printf("[doskill] name : %s id : %d\n",c->status.name.c_str(), c->id);
     std::vector<Enemy*> targetEnemies;
 
-    sim.ProcessCharacter(c, 'e', enemyIndex, ctx);
-    targetEnemies = ctx.returnTarget(c, 'e', enemyIndex);
+    sim.ProcessCharacter(c, 'e', enemyIndex);
+    targetEnemies = g_ctx->returnTarget(c, 'e', enemyIndex);
 
-    sim.removeDeadEnemy(ctx);
+    sim.removeDeadEnemy();
 
     //printf("[Skill後]check3\n");
     //再行動処理
@@ -545,13 +548,13 @@ int doSkill(int charIndex, int enemyIndex)
     }
 
     if(!c->isAdditionalTurn){
-        c->tickBuffs(ctx);
+        c->tickBuffs();
         for(auto& member : party)
         {
-            member->onTurnEnd(targetEnemies, ctx, enemyIndex);
+            member->onTurnEnd(targetEnemies, enemyIndex);
         }
-        c->onMyTurnEnd(targetEnemies, ctx, enemyIndex);
-        if(c->isSamePath) c->lightcone->onMyTurnEnd(ctx, targetEnemies, c->id);
+        c->onMyTurnEnd(targetEnemies, enemyIndex);
+        if(c->isSamePath) c->lightcone->onMyTurnEnd(targetEnemies, c->id);
     }
 
     c->isAdditionalTurn = false;
@@ -577,7 +580,7 @@ int doSkillToUs(int charIndex, int targetCharIndex)
     printf("[doskillToUs] name : %s id : %d\n",c->status.name.c_str(), c->id);
     std::vector<Character*> targetCharacters;
 
-    sim.ProcessCharacter(c, 'c', targetCharIndex, ctx);
+    sim.ProcessCharacter(c, 'c', targetCharIndex);
 
     
     // 再行動処理
@@ -606,9 +609,9 @@ int doSkillToUs(int charIndex, int targetCharIndex)
     }
 
     if(!c->isAdditionalTurn){
-        c->tickBuffs(ctx);
-        c->onMyTurnEnd(c->targetEnemies, ctx, targetCharIndex);
-        if(c->isSamePath) c->lightcone->onMyTurnEnd(ctx, c->targetEnemies, c->id);
+        c->tickBuffs();
+        c->onMyTurnEnd(c->targetEnemies, targetCharIndex);
+        if(c->isSamePath) c->lightcone->onMyTurnEnd(c->targetEnemies, c->id);
     }
 
     c->isAdditionalTurn = false;
@@ -630,8 +633,8 @@ int doUltimate(int charIndex, int enemyIndex){
     Character* c = party[charIndex];
     if(!c->canUseUltimate()) return 0;
 
-    c->useUltimate(*enemies[enemyIndex], ctx, enemyIndex);//ポインタ型の調整がうまくできてないので後で修正する　
-    sim.removeDeadEnemy(ctx);
+    c->useUltimate(*enemies[enemyIndex], enemyIndex);//ポインタ型の調整がうまくできてないので後で修正する　
+    sim.removeDeadEnemy();
 
     // 必殺技はターンを消費しない（割り込み）ので ActionPoint_reset しない
 
@@ -655,8 +658,8 @@ int doUltimateToUs(int charIndex, int targetCharIndex){
     Character* target = party[targetCharIndex];
     if(!c->canUseUltimate()) return 0;
 
-    c->useUltimateToCharacter(*target, ctx, targetCharIndex);//ポインタ型の調整がうまくできてないので後で修正する
-    sim.removeDeadEnemy(ctx);
+    c->useUltimateToCharacter(*target, targetCharIndex);//ポインタ型の調整がうまくできてないので後で修正する
+    sim.removeDeadEnemy();
 
     // 必殺技はターンを消費しない（割り込み）ので ActionPoint_reset しない
 

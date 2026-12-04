@@ -14,16 +14,9 @@
 class BoundlessChoreo : public Lightcone {
 public:
     BoundlessChoreo(int rank);
-    void onEquip(//@class : BoundlessChoreo :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-BattleContext& ctx, CharacterID characterId) override;
-    void onInspectEnemy(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
-    void onInspectEnemyEnd(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
+    void onEquip(CharacterID characterId) override;
+    void onInspectEnemy(Enemy* enemy, CharacterID characterId) override;
+    void onInspectEnemyEnd(Enemy* enemy, CharacterID characterId) override;
 private:
     
     BoundlessChoreoTables mTable;bool isActivated = false;

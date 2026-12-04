@@ -14,9 +14,9 @@ Multiplication::Multiplication(int rank)
 
 
 
-void Multiplication::onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId)
+void Multiplication::onWarmerBasicAttackEnd(std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    ActionPoints& ap = ctx.getActionPoints();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    ActionPoints& ap = g_ctx->getActionPoints();
     ap.ActionPoints_plus_percent(ap.getSearchUnit(character), mTable.getActionPointsTables());
 }

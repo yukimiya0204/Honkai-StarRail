@@ -16,9 +16,9 @@ JourneyForeverPeaceful::JourneyForeverPeaceful(int rank)
 
 
 
-void JourneyForeverPeaceful::onEquip(BattleContext& ctx, CharacterID characterId)
+void JourneyForeverPeaceful::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -35,10 +35,10 @@ void JourneyForeverPeaceful::onEquip(BattleContext& ctx, CharacterID characterId
     character->addBuff(buff);
 }
 
-void JourneyForeverPeaceful::onTurnStart(BattleContext& ctx, CharacterID characterId)
+void JourneyForeverPeaceful::onTurnStart(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*> party = ctx.getParty();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*> party = g_ctx->getParty();
     bool haveShield = std::any_of(party.begin(), party.end(), [](Character* c) {
         return c->status.shield > 0;
     });

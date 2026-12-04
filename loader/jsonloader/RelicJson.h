@@ -8,14 +8,7 @@
 #include "..\..\relic\Relic.h"        // ← 追加（Relic構造体）
 #include "..\..\relic\RelicSet.h"     // RelicSetDefh"
 
-class RelicJson : public JsonLo//@class : RelicJson :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-ader{
+class RelicJson : public JsonLoader{
 public : 
     // relics.json からキャラの遺物を読む
     static std::vector<Relic> loadRelics(const std::string& characterName);

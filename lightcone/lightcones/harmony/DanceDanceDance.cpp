@@ -14,11 +14,11 @@ DanceDanceDance::DanceDanceDance(int rank)
 
 
 
-void DanceDanceDance::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId)
+void DanceDanceDance::onWarmerUltimate(std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    ActionPoints& actionPoints = ctx.getActionPoints();
-    for (Character* member : ctx.getParty()) {
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    ActionPoints& actionPoints = g_ctx->getActionPoints();
+    for (Character* member : g_ctx->getParty()) {
         if (member == character) continue;
         actionPoints.ActionPoints_plus_percent(actionPoints.getSearchUnit(member), mTable.getAdvanceRateTables());
     }

@@ -16,22 +16,15 @@
 class Fermata : public Lightcone {
 public:
     Fermata(int rank);
-    void onEquip(BattleContext& ctx, CharacterID //@class : Fermata :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-characterId) override;
-    void onInspectEnemy(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
-    void onInspectEnemyEnd(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
-    void onDoT(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
-    void onDoTEnd(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
+    void onEquip(CharacterID characterId) override;
+    void onInspectEnemy(Enemy* enemy, CharacterID characterId) override;
+    void onInspectEnemyEnd(Enemy* enemy, CharacterID characterId) override;
+    void onDoT(Enemy* enemy, CharacterID characterId) override;
+    void onDoTEnd(Enemy* enemy, CharacterID characterId) override;
 private:
     
-    FermataTables mTable;void checkBuff(BattleContext& ctx, Enemy* enemy);
-    void checkBuffEnd(BattleContext& ctx, Enemy* enemy);
+    FermataTables mTable;void checkBuff(Enemy* enemy);
+    void checkBuffEnd(Enemy* enemy);
     BuffEntry buff;
     bool isActivated = false;
 };

@@ -26,8 +26,8 @@ Test::Test(){
 
 Test::~Test() {}
 
-void Test::act(BattleContext& ctx) {
-    std::vector<Character*>& party = ctx.getParty();
+void Test::act() {
+    std::vector<Character*>& party = g_ctx->getParty();
 
     srand((unsigned int) time(NULL));
     int idx = rand() % party.size();
@@ -37,7 +37,7 @@ void Test::act(BattleContext& ctx) {
 
     BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(target), false, static_cast<int>(dmg), "EtoC", "basic");
     printf("靭性 : %f / %f\n", status.Toughness, status.MaxToughness);
-    target->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
+    target->takeDamage((int)dmg, id, enemy_id, ELEMENT_PHYSICAL);
     
 
     return; 

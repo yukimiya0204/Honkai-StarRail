@@ -5,18 +5,11 @@
 
 #include "../../../common/parameters/lightconeParameters/preservation/trendOfTheUniversalMarketTables/TrendOfTheUniversalMarketTables.h"
 
-class TrendOfTheUniversalMarket : pub//@class : TrendOfTheUniversalMarket :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-lic Lightcone {
+class TrendOfTheUniversalMarket : public Lightcone {
 public:
     TrendOfTheUniversalMarket(int rank);
-    void onEquip(BattleContext& ctx, CharacterID characterId) override;
-    void onHit(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
+    void onEquip(CharacterID characterId) override;
+    void onHit(Enemy* enemy, CharacterID characterId) override;
 private:
     Calc mDamageCalc;
     TrendOfTheUniversalMarketTables mTable;

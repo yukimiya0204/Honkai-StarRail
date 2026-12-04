@@ -18,7 +18,7 @@ public:
 	SilvermaneGunnerTables mTable;
 
 	float EnemyDamage(Character* c, Enemy* e, ActType type, int HitCount,
-		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2) override;
 private:
-	float Piercing_Grenade(Character* c, Enemy* e, int HitCount, bool isCrit, BattleContext& ctx);
+	float Piercing_Grenade(Character* c, Enemy* e, int HitCount, bool isCrit);
 };

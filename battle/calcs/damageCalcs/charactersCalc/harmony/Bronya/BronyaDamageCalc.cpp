@@ -1,6 +1,7 @@
 #include "BronyaDamageCalc.h"
 #include "..\..\..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\..\..\character\Character.h"
+#include "../../../../../BattleContext.h"
 
 BronyaDamageCalc::BronyaDamageCalc() {}
 BronyaDamageCalc::~BronyaDamageCalc() {}
@@ -12,14 +13,14 @@ void BronyaDamageCalc::SetTable(void* table)
 
 float BronyaDamageCalc::Damage(Character* c, Enemy* e, AttackType type,
 	int HitCount, 
-	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2)
 {
 
 	switch(type)
 	{
 		case Basic:
 		case EnhancedBasic:
-			return Basic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+			return Basic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
 		default:
 			return 0.0f;
 	}
@@ -27,7 +28,7 @@ float BronyaDamageCalc::Damage(Character* c, Enemy* e, AttackType type,
 
 float BronyaDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
 	int HitCount,
-	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2)
 {
 	float dmg = Damage_calc
 	(

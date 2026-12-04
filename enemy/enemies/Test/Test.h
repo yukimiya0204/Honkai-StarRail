@@ -16,7 +16,7 @@ public:
 ~Test() override;
     TestDamageCalc mDamageCalc;
 
-    void act(BattleContext& ctx) override;
+    void act() override;
 private:
     TestTables mTable;
 };

@@ -14,8 +14,8 @@
 class ForTomorrowsJourney : public Lightcone {
 public:
     ForTomorrowsJourney(int rank);
-    void onEquip(BattleContext& ctx, CharacterID characterId) override;
-    void onWarmerUltimateEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+    void onEquip(CharacterID characterId) override;
+    void onWarmerUltimateEnd(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
 private:
 
     ForTomorrowsJourneyTables mTable;

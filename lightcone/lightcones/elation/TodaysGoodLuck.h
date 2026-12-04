@@ -15,12 +15,5 @@ class TodaysGoodLuck : public Lightcone {
 public:
     TodaysGoodLuck(int rank);
 private:
-    Todays//@class : TodaysGoodLuck :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-GoodLuckTables mTable;
+    TodaysGoodLuckTables mTable;
 };

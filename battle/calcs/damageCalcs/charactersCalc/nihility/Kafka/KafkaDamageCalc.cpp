@@ -1,6 +1,7 @@
 #include "KafkaDamageCalc.h"
 #include "..\..\..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\..\..\character\Character.h"
+#include "../../../../../BattleContext.h"
 
 KafkaDamageCalc::KafkaDamageCalc() {}
 KafkaDamageCalc::~KafkaDamageCalc() {}
@@ -11,23 +12,23 @@ void KafkaDamageCalc::SetTable(void* table)
 }
 
 float KafkaDamageCalc::Damage(Character* c, Enemy* e, AttackType type, 
-	int HitCount, bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+	int HitCount, bool isCrit, float parameter1, float parameter2)
 {
 
 	switch(type)
 	{
-		case Basic: return Basic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
-		case Skill: return Skill_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
-		case Skill_Adjacent: return SkillAdjacent_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
-		case Ultimate: return Ult_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
-		case FollowUp: return FollowUp_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+		case Basic: return Basic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
+		case Skill: return Skill_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
+		case Skill_Adjacent: return SkillAdjacent_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
+		case Ultimate: return Ult_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
+		case FollowUp: return FollowUp_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
 		default: return 0.0f;
 	}
 }
 
 float KafkaDamageCalc::Basic_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
-	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2)
 {
 	float dmg = Damage_calc
             (
@@ -48,7 +49,7 @@ float KafkaDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
 
 float KafkaDamageCalc::Skill_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
-	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2)
 {
 	float dmg = Damage_calc
             (
@@ -69,7 +70,7 @@ float KafkaDamageCalc::Skill_DamageCalc(Character* c, Enemy* e,
 
 float KafkaDamageCalc::SkillAdjacent_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
-	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2)
 {
 	float dmg = Damage_calc
                 (
@@ -90,11 +91,11 @@ float KafkaDamageCalc::SkillAdjacent_DamageCalc(Character* c, Enemy* e,
 
 float KafkaDamageCalc::Ult_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
-	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2)
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c->status.realAtk, mTable->getUltTrajectoryMultiplier(), BaseDmg_Additive_calc(c, ctx, e, "ult")),
+                BaseDmg_calc(c->status.realAtk, mTable->getUltTrajectoryMultiplier(), BaseDmg_Additive_calc(c, e, "ult")),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                 DamageCoefficient_calc(c->status.lightning_DMG_Boost, c->status.ult_DMG_Boost),
                 WeakMultiplier(c->status.weaken),
@@ -111,7 +112,7 @@ float KafkaDamageCalc::Ult_DamageCalc(Character* c, Enemy* e,
 
 float KafkaDamageCalc::FollowUp_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
-	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2)
 {
 	float dmg = Damage_calc
             (

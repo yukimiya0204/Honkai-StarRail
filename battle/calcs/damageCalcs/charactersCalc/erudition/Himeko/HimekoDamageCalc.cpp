@@ -1,6 +1,7 @@
 #include "HimekoDamageCalc.h"
 #include "..\..\..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\..\..\character\Character.h"
+#include "../../../../../BattleContext.h"
 
 HimekoDamageCalc::HimekoDamageCalc() {}
 
@@ -16,8 +17,7 @@ float HimekoDamageCalc::Damage(
 	Enemy* e,
 	AttackType type,
 	int HitCount,
-	bool isCrit, float parameter1, float parameter2,
-	BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2)
 {
 	Status trajectoryStatus = c->status;
 	mTable->Inititalize(&trajectoryStatus);
@@ -25,15 +25,15 @@ float HimekoDamageCalc::Damage(
 	switch(type)
 	{
 		case Basic:
-			return Basic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+			return Basic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
 		case Skill:
-			return Skill_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+			return Skill_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
 		case Skill_Adjacent:
-			return SkillAdjacent_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+			return SkillAdjacent_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
 		case Ultimate:
-			return Ult_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+			return Ult_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
 		case FollowUp:
-			return FollowUp_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+			return FollowUp_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
 		default:
 			return 0.0f;
 	}
@@ -41,7 +41,7 @@ float HimekoDamageCalc::Damage(
 
 float HimekoDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
 	int HitCount,
-	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2)
 {
 	float dmg = Damage_calc
             (
@@ -62,7 +62,7 @@ float HimekoDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
 
 float HimekoDamageCalc::Skill_DamageCalc(Character* c, Enemy* e,
 	int HitCount,
-	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2)
 {
 	float dmg = Damage_calc
             (
@@ -83,7 +83,7 @@ float HimekoDamageCalc::Skill_DamageCalc(Character* c, Enemy* e,
 
 float HimekoDamageCalc::SkillAdjacent_DamageCalc(Character* c, Enemy* e,
 	int HitCount,
-	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2)
 {
 	float dmg = Damage_calc
             (
@@ -104,11 +104,11 @@ float HimekoDamageCalc::SkillAdjacent_DamageCalc(Character* c, Enemy* e,
 
 float HimekoDamageCalc::Ult_DamageCalc(Character* c, Enemy* e,
 	int HitCount,
-	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2)
 {
 	float dmg = Damage_calc
             (
-                BaseDmg_calc(c->status.realAtk, mTable->getUltTrajectoryMultiplier(), BaseDmg_Additive_calc(c, ctx, e, "ult")),
+                BaseDmg_calc(c->status.realAtk, mTable->getUltTrajectoryMultiplier(), BaseDmg_Additive_calc(c, e, "ult")),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                 DamageCoefficient_calc(c->status.fire_DMG_Boost, c->status.ult_DMG_Boost),
                 WeakMultiplier(c->status.weaken),
@@ -125,7 +125,7 @@ float HimekoDamageCalc::Ult_DamageCalc(Character* c, Enemy* e,
 
 float HimekoDamageCalc::FollowUp_DamageCalc(Character* c, Enemy* e,
 	int HitCount,
-	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2)
 {
 	float dmg = Damage_calc
             (

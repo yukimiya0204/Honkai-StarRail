@@ -15,12 +15,5 @@ class Reminiscence : public Lightcone {
 public:
     Reminiscence(int rank);
 private:
-    Reminiscen//@class : Reminiscence :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-ceTables mTable;
+    ReminiscenceTables mTable;
 };

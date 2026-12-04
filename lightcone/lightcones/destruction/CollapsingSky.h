@@ -15,15 +15,8 @@ class CollapsingSky : public Lightcone {
 public:
     CollapsingSky(int rank);
 
-    // 通常攻撃・スキルの与ダ//@class : CollapsingSky :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-メージをブースト
-    void onEquip(BattleContext& ctx, CharacterID characterId)    override;
+    // 通常攻撃・スキルの与ダメージをブースト
+    void onEquip(CharacterID characterId)    override;
 
 private:
 

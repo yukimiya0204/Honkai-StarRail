@@ -7,6 +7,10 @@
 #include "..\loader\JsonLoader.h"
 #include "..\character\characters\destruction\Blade\Blade.h"
 
+BattleContext::BattleContext(std::vector<Character*>& p, std::vector<Enemy*>& e, BattleSimulator& sim, ActionPoints& ap) 
+        : party(p), enemies(e), battleSimulator(sim), actionPoints(ap) {
+        }
+
 Character* BattleContext::getRightCharacterByIndex(int index) const {
     if(index + 1 < (int)party.size()) {
         return party[index + 1];

@@ -14,10 +14,10 @@ Mediation::Mediation(int rank)
 
 
 
-void Mediation::onBattleStart(BattleContext& ctx, CharacterID characterId)
+void Mediation::onBattleStart(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*> party = ctx.getParty();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*> party = g_ctx->getParty();
     BuffEntry buff;
     buff.sourceId = character->id;
     buff.uniqueId = -1;

@@ -15,24 +15,24 @@ MeshingCogs::MeshingCogs(int rank)
 
 
 
-void MeshingCogs::onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId)
+void MeshingCogs::onWarmerAttackEnd(std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if(restoredThisTurn) return;
     character->gainEP(mTable.getEPTables());
     restoredThisTurn = true;
 }
 
-void MeshingCogs::onWarmerHit(BattleContext& ctx, Enemy*, CharacterID characterId)
+void MeshingCogs::onWarmerHit(Enemy*, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if(restoredThisTurn) return;
     character->gainEP(mTable.getEPTables());
     restoredThisTurn = true;
 }
 
-void MeshingCogs::onMyTurnStart(BattleContext& ctx, CharacterID characterId)
+void MeshingCogs::onMyTurnStart(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     restoredThisTurn = false;
 }

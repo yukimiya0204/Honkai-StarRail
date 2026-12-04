@@ -15,15 +15,8 @@
 class HeyOverHere : public Lightcone {
 public:
     HeyOverHere(int rank);
-    void onEquip(BattleContext//@class : HeyOverHere :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-& ctx, CharacterID characterId) override;
-    void onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+    void onEquip(CharacterID characterId) override;
+    void onWarmerSkill(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
 private:
 
     HeyOverHereTables mTable;

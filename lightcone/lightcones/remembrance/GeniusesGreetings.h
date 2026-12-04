@@ -14,13 +14,6 @@
 class GeniusesGreetings : public Lightcone {
 public:
     GeniusesGreetings(int rank);
-priv//@class : GeniusesGreetings :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-ate:
+private:
     GeniusesGreetingsTables mTable;
 };

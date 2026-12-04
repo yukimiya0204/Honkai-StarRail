@@ -14,45 +14,45 @@ Cornucopia::Cornucopia(int rank)
 
 
 
-void Cornucopia::applyHealingBoostBuff(BattleContext& ctx)
+void Cornucopia::applyHealingBoostBuff()
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     character->status.outGoingHealingBoost += mTable.getHealingBoostTables();
 }
 
-void Cornucopia::removeHealingBoostBuff(BattleContext& ctx)
+void Cornucopia::removeHealingBoostBuff()
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     character->status.outGoingHealingBoost -= mTable.getHealingBoostTables();
 }
-void Cornucopia::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
+void Cornucopia::onWarmerSkill(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    applyHealingBoostBuff(ctx);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    applyHealingBoostBuff();
 }
 
-void Cornucopia::onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
+void Cornucopia::onWarmerSkillEnd(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    removeHealingBoostBuff(ctx);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    removeHealingBoostBuff();
 }
 
-void Cornucopia::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
+void Cornucopia::onWarmerUltimate(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    applyHealingBoostBuff(ctx);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    applyHealingBoostBuff();
 }
 
-void Cornucopia::onWarmerUltimateEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
+void Cornucopia::onWarmerUltimateEnd(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    removeHealingBoostBuff(ctx);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    removeHealingBoostBuff();
 }
 
 /*
-void Cornucopia::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId)
+void Cornucopia::onWarmerUltimate(std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry buff;
     buff.sourceId = character->id;
     buff.uniqueId = -1; 

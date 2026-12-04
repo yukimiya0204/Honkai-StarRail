@@ -20,9 +20,9 @@ SilvermaneSoldier::SilvermaneSoldier(){
 
 SilvermaneSoldier::~SilvermaneSoldier() {}
 
-void SilvermaneSoldier::act(BattleContext& ctx) {
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+void SilvermaneSoldier::act() {
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
 
     int idx = mDamageCalc.AggroTargetSelect(party);  
     Character* target = party[idx];
@@ -30,15 +30,15 @@ void SilvermaneSoldier::act(BattleContext& ctx) {
     printf("[%s] %s に攻撃！\n",
         name.c_str(), target->status.name.c_str());
 
-    float dmg = mDamageCalc.EnemyDamage(target, this, ActType_1, -1, false, 0.0f, 0.0f, ctx);
+    float dmg = mDamageCalc.EnemyDamage(target, this, ActType_1, -1, false, 0.0f, 0.0f);
     BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(target), false, static_cast<int>(dmg), "EtoC", "enemy");
-    target->takeDamage(static_cast<int>(dmg), id, enemy_id, ctx, ELEMENT_PHYSICAL);
+    target->takeDamage(static_cast<int>(dmg), id, enemy_id, ELEMENT_PHYSICAL);
 
-    TirelessCharge(*target, ctx);
+    TirelessCharge(*target);
 }
 
 
-void SilvermaneSoldier::TirelessCharge(Character& c, BattleContext& ctx) {
+void SilvermaneSoldier::TirelessCharge(Character& c) {
     
     float realchance = mDamageCalc.DebuffHitRate_calc(mTable.getBaseRate(), status.EffectHit, c.status.effectRes, 0.0f);
     float roll = RandomGen::getRandomFloat();

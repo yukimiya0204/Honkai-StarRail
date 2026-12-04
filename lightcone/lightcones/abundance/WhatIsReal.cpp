@@ -19,9 +19,9 @@ WhatIsReal::WhatIsReal(int rank)
 
 
 
-void WhatIsReal::onEquip(BattleContext& ctx, CharacterID characterId)
+void WhatIsReal::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry breakEffectBuff;
     breakEffectBuff.sourceId = character->id;
     breakEffectBuff.uniqueId = -1;
@@ -59,9 +59,9 @@ void WhatIsReal::onEquip(BattleContext& ctx, CharacterID characterId)
 
 }
 
-void WhatIsReal::onWarmerBasicAttackEnd(BattleContext& ctx , std::vector<Enemy*>&, int select, CharacterID characterId)
+void WhatIsReal::onWarmerBasicAttackEnd(std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     character->heal(static_cast<int>(character->status.MaxHp * mTable.getHealRateTables() + mTable.getHealValue()));
     //ログに追加
     BattleLog::addDamage(

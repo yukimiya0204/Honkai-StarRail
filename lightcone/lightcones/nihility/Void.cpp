@@ -14,9 +14,9 @@ Void::Void(int rank)
 
 
 
-void Void::onBattleStart(BattleContext& ctx, CharacterID characterId)
+void Void::onBattleStart(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry buff;
     buff.sourceId = character->id;
     buff.uniqueId = -1;

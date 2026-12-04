@@ -2,9 +2,10 @@
 
 #include "BuffComment.h"
 #include "BuffId.h"
+#include "../../battle/BattleContext.h"
 
 
-std::string commentedBuff(BuffEntry& buff, BattleContext& ctx){
+std::string commentedBuff(BuffEntry& buff){
     std::ostringstream oss;
     switch (buff.buffId)
     {//キャラクターのバフ・デバフ
@@ -113,7 +114,7 @@ std::string commentedBuff(BuffEntry& buff, BattleContext& ctx){
         break;
     case BUFFID_TINGYUN_SKILL:
     {
-        Status* s = ctx.getCharStatusById(buff.sourceId);
+        Status* s = g_ctx->getCharStatusById(buff.sourceId);
         int atkValue = s->Atk * buff.value;
         oss << "賜福: 攻撃力 +" << atkValue << "。(攻撃％)" << buff.value * 100 << "%。" << "残り" << buff.duration << "ターン";
         break;

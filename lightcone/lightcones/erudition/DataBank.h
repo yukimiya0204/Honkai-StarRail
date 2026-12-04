@@ -16,14 +16,7 @@ class DataBank : public Lightcone {
 public:
     DataBank(int rank);
 
-    void onEquip(BattleContext& ctx, Cha//@class : DataBank :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-racterID characterId) override;
+    void onEquip(CharacterID characterId) override;
 
 private:
 

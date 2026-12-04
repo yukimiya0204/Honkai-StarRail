@@ -14,17 +14,10 @@
 
 class DestinysThreadsForewoven : public Lightcone {
 public:
-    DestinysThre//@class : DestinysThreadsForewoven :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-adsForewoven(int rank);
-    void onEquip(BattleContext& ctx, CharacterID characterId) override;
-    void onBattleStart(BattleContext& ctx, CharacterID characterId) override;
-    void onTurnStart(BattleContext& ctx, CharacterID characterId) override;
+    DestinysThreadsForewoven(int rank);
+    void onEquip(CharacterID characterId) override;
+    void onBattleStart(CharacterID characterId) override;
+    void onTurnStart(CharacterID characterId) override;
 private:
 
     DestinysThreadsForewovenTables mTable;

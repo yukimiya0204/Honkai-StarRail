@@ -1,22 +1,23 @@
 #include "FuriaeArcherDamageCalc.h"
 #include "..\..\..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\..\..\character\Character.h"
+#include "../../../../../BattleContext.h"
 
 FuriaeArcherDamageCalc::FuriaeArcherDamageCalc() {}
 
 FuriaeArcherDamageCalc::~FuriaeArcherDamageCalc() {}
 
 float FuriaeArcherDamageCalc::EnemyDamage(Character* c, Enemy* e, ActType type, int HitCount,
-    bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {
+    bool isCrit, float parameter1, float parameter2) {
     switch(type) {
-        case ActType_1: return WeepingArrow(c, e, HitCount, isCrit, ctx);
+        case ActType_1: return WeepingArrow(c, e, HitCount, isCrit);
         default: return 0.0f;
     }
 }
 
 float FuriaeArcherDamageCalc::WeepingArrow(Character* c, Enemy* e, 
     int HitCount, 
-    bool isCrit, BattleContext& ctx) {
+    bool isCrit) {
     float dmg = Damage_calc(
             BaseDmg_calc(e->status.Atk, 1.0f, 0),
             DamageCalc_critMultiplier(isCrit, e->status.CritDmg),

@@ -16,9 +16,9 @@ SeeYouAtTheEnd::SeeYouAtTheEnd(int rank)
 
 
 
-void SeeYouAtTheEnd::onEquip(BattleContext& ctx, CharacterID characterId)
+void SeeYouAtTheEnd::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry critBuff = {};
     critBuff.sourceId = character->id;
     critBuff.uniqueId = -1;

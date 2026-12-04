@@ -14,18 +14,11 @@
 class WeWillMeetAgain : public Lightcone {
 public:
     WeWillMeetAgain(int rank);
-    void onEquip(Ba//@class : WeWillMeetAgain :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-ttleContext& ctx, CharacterID characterId) override;
-    void onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*>& enemies, int select, CharacterID characterId) override;
-    void onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>& enemies, int select, CharacterID characterId) override;
+    void onEquip(CharacterID characterId) override;
+    void onWarmerBasicAttackEnd(std::vector<Enemy*>& enemies, int select, CharacterID characterId) override;
+    void onWarmerSkillEnd(std::vector<Enemy*>& enemies, int select, CharacterID characterId) override;
 private:
     
     WeWillMeetAgainTables mTable;
-    void applyAdditionalDmg(Character* character, BattleContext& ctx, std::vector<Enemy*>& enemies);
+    void applyAdditionalDmg(Character* character, std::vector<Enemy*>& enemies);
 };

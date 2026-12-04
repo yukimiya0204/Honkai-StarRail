@@ -14,25 +14,18 @@
 
 class SomethingIrreplaceable : public Lightcone {
 public:
-    SomethingIrreplaceabl//@class : SomethingIrreplaceable :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-e(int rank);
+    SomethingIrreplaceable(int rank);
    
 
-    void onEquip(BattleContext& ctx, CharacterID characterId)    override;
-    void onTurnStart(BattleContext& ctx, CharacterID characterId) override;
-    void onKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
-    void onHit(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
+    void onEquip(CharacterID characterId)    override;
+    void onTurnStart(CharacterID characterId) override;
+    void onKill(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+    void onHit(Enemy* enemy, CharacterID characterId) override;
 
 private:
 
     SomethingIrreplaceableTables mTable;
-    void applyAttackBoostBuff(BattleContext& ctx);
+    void applyAttackBoostBuff();
 
     bool buffOn;
 

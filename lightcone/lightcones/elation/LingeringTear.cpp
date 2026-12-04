@@ -11,8 +11,8 @@ LingeringTear::LingeringTear(int rank)
     mTable.Inititalize(&this->rank);
 }
 
-void LingeringTear::onEquip(BattleContext& ctx, CharacterID characterId)
+void LingeringTear::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     character->status.CritDmg += mTable.getCritDmgTables();
 }

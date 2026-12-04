@@ -18,9 +18,9 @@ Fermata::Fermata(int rank)
 }
 
 
-void Fermata::onEquip(BattleContext& ctx, CharacterID characterId)
+void Fermata::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry breakEffectBuff = {};
     breakEffectBuff.sourceId = character->id;
     breakEffectBuff.uniqueId = -1;
@@ -42,9 +42,9 @@ void Fermata::onEquip(BattleContext& ctx, CharacterID characterId)
     character->addBuff(dmgBuff);
 }
 
-void Fermata::checkBuff(BattleContext& ctx, Enemy* enemy)
+void Fermata::checkBuff(Enemy* enemy)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if(enemy->isBuffTypeActive(DEBUFF_SHOCK) || enemy->isBuffTypeActive(DEBUFF_WINDSHEAR))
     {
         character->applyBuffEffect(buff);
@@ -52,9 +52,9 @@ void Fermata::checkBuff(BattleContext& ctx, Enemy* enemy)
     }
 }
 
-void Fermata::checkBuffEnd(BattleContext& ctx, Enemy* enemy)
+void Fermata::checkBuffEnd(Enemy* enemy)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if(isActivated)
     {
         character->removeBuffEffect(buff);
@@ -62,26 +62,26 @@ void Fermata::checkBuffEnd(BattleContext& ctx, Enemy* enemy)
     }
 }
 
-void Fermata::onDoT(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
+void Fermata::onDoT(Enemy* enemy, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    checkBuff(ctx, enemy);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    checkBuff(enemy);
 }
 
-void Fermata::onDoTEnd(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
+void Fermata::onDoTEnd(Enemy* enemy, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    checkBuffEnd(ctx, enemy);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    checkBuffEnd(enemy);
 }
 
-void Fermata::onInspectEnemy(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
+void Fermata::onInspectEnemy(Enemy* enemy, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    checkBuff(ctx, enemy);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    checkBuff(enemy);
 }
 
-void Fermata::onInspectEnemyEnd(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
+void Fermata::onInspectEnemyEnd(Enemy* enemy, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    checkBuffEnd(ctx, enemy);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    checkBuffEnd(enemy);
 }

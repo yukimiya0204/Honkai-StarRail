@@ -14,10 +14,10 @@
 class UntoTomorrowsMorrow : public Lightcone {
 public:
     UntoTomorrowsMorrow(int rank);
-    void onEquip(BattleContext& ctx, CharacterID characterId) override;
-    void onBattleStart(BattleContext& ctx, CharacterID characterId) override;
-    void onTurnStart(BattleContext& ctx, CharacterID characterId) override;
+    void onEquip(CharacterID characterId) override;
+    void onBattleStart(CharacterID characterId) override;
+    void onTurnStart(CharacterID characterId) override;
 private:
     
-    UntoTomorrowsMorrowTables mTable;void applyDmgBoost(BattleContext& ctx);
+    UntoTomorrowsMorrowTables mTable;void applyDmgBoost();
 };

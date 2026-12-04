@@ -14,16 +14,9 @@
 class FinalVictor : public Lightcone {
 public:
     FinalVictor(int rank);
-    void onEquip(BattleContext& ctx, //@class : FinalVictor :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-CharacterID characterId) override;
-    void onWarmerCriticalHit(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
-    void onTurnEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, CharacterID characterId) override;
+    void onEquip(CharacterID characterId) override;
+    void onWarmerCriticalHit(Enemy* enemy, CharacterID characterId) override;
+    void onTurnEnd(std::vector<Enemy*>& targetEnemies, CharacterID characterId) override;
 private:
     
     FinalVictorTables mTable;bool isCritOnAttack = false;

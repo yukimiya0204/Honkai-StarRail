@@ -1,6 +1,7 @@
 #include "SilvermaneCannoneerDamageCalc.h"
 #include "..\..\..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\..\..\character\Character.h"
+#include "../../../../../BattleContext.h"
 
 SilvermaneCannoneerDamageCalc::SilvermaneCannoneerDamageCalc() {}
 
@@ -8,16 +9,16 @@ SilvermaneCannoneerDamageCalc::~SilvermaneCannoneerDamageCalc() {}
 
 float SilvermaneCannoneerDamageCalc::EnemyDamage(Character* c, Enemy* e, 
     ActType type, int HitCount,
-    bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {
+    bool isCrit, float parameter1, float parameter2) {
          switch(type) {
-        case ActType_1: return Barrage(c, e, HitCount, isCrit, ctx);
-        case ActType_2: return Barrage_Adjacent(c, e, HitCount, isCrit, ctx);
-        case ActType_3: return followUp(c, e, HitCount, isCrit, ctx);
+        case ActType_1: return Barrage(c, e, HitCount, isCrit);
+        case ActType_2: return Barrage_Adjacent(c, e, HitCount, isCrit);
+        case ActType_3: return followUp(c, e, HitCount, isCrit);
         default: return 0.0f;
     }
 }
 
-float SilvermaneCannoneerDamageCalc::Barrage(Character* c, Enemy* e, int HitCount, bool isCrit, BattleContext& ctx) {
+float SilvermaneCannoneerDamageCalc::Barrage(Character* c, Enemy* e, int HitCount, bool isCrit) {
     float dmg = Damage_calc(
         BaseDmg_calc(e->status.Atk, mTable.getAttackRate(), 0),
         DamageCalc_critMultiplier(isCrit, e->status.CritDmg),
@@ -34,7 +35,7 @@ float SilvermaneCannoneerDamageCalc::Barrage(Character* c, Enemy* e, int HitCoun
     return dmg;
 }
 
-float SilvermaneCannoneerDamageCalc::Barrage_Adjacent(Character* c, Enemy* e, int HitCount, bool isCrit, BattleContext& ctx) {
+float SilvermaneCannoneerDamageCalc::Barrage_Adjacent(Character* c, Enemy* e, int HitCount, bool isCrit) {
     float dmg = Damage_calc(
         BaseDmg_calc(e->status.Atk, mTable.getAdjacentAttackRate(), 0),
         DamageCalc_critMultiplier(isCrit, e->status.CritDmg),
@@ -51,7 +52,7 @@ float SilvermaneCannoneerDamageCalc::Barrage_Adjacent(Character* c, Enemy* e, in
     return dmg;
 }
 
-float SilvermaneCannoneerDamageCalc::followUp(Character* c, Enemy* e, int HitCount, bool isCrit, BattleContext& ctx) {      
+float SilvermaneCannoneerDamageCalc::followUp(Character* c, Enemy* e, int HitCount, bool isCrit) {      
     float dmg = Damage_calc(
         BaseDmg_calc(e->status.Atk, 2.2f, 0),
         DamageCalc_critMultiplier(isCrit, e->status.CritDmg),

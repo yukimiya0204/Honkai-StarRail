@@ -14,10 +14,10 @@ FineFruit::FineFruit(int rank)
 
 
 
-void FineFruit::onBattleStart(BattleContext& ctx, CharacterID characterId)
+void FineFruit::onBattleStart(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    for(Character* member : ctx.getParty())
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    for(Character* member : g_ctx->getParty())
     {
         member->gainEP(mTable.getEPTables());
     }

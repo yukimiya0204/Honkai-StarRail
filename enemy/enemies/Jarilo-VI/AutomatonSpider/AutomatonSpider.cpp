@@ -25,16 +25,16 @@ AutomatonSpider::~AutomatonSpider()
 }
 
 
-void AutomatonSpider::act(BattleContext& ctx) {
+void AutomatonSpider::act() {
     //自己爆発モジュール状態なら自爆
     if(isModule){
-        AutomatonSpider::SelfExplotionModule_Act(ctx);
+        AutomatonSpider::SelfExplotionModule_Act();
         return;
     }
     int select = RandomGen::getRandomInt(RAM, AUTOMATONSPIDER_MAX);
     printf("[AutmatonSpider] select = %d\n", select);
     if(select == RAM){
-     AutomatonSpider::Ram_Act(ctx);
+     AutomatonSpider::Ram_Act();
      return;
     }else if(select == TIMEMODULE){
         if(isModule){
@@ -48,10 +48,10 @@ void AutomatonSpider::act(BattleContext& ctx) {
 }
 
 //通常攻撃
-void AutomatonSpider::Ram_Act(BattleContext& ctx){
+void AutomatonSpider::Ram_Act(){
 
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
     float dmg = 0.0f;
 
     int idx = mDamageCalc.AggroTargetSelect(party);  
@@ -61,39 +61,39 @@ void AutomatonSpider::Ram_Act(BattleContext& ctx){
     printf("[%s] %s に攻撃！\n",
     name.c_str(), target->status.name.c_str());
 
-    dmg = mDamageCalc.EnemyDamage(target, this, ActType_2, -1, false, 0.0f, 0.0f, ctx);
+    dmg = mDamageCalc.EnemyDamage(target, this, ActType_2, -1, false, 0.0f, 0.0f);
     BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(target), false, static_cast<int>(dmg), "EtoC", "enemy");
-    target->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_PHYSICAL);
+    target->takeDamage((int)dmg, id, enemy_id, ELEMENT_PHYSICAL);
     
-    onAttack(*target, ctx, idx);
+    onAttack(*target, idx);
 }
 
 //自爆モジュール
-void AutomatonSpider::SelfExplotionModule_Act(BattleContext& ctx){
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
-    BattleSimulator& sim = ctx.getBattleSimulator();
+void AutomatonSpider::SelfExplotionModule_Act(){
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
+    BattleSimulator& sim = g_ctx->getBattleSimulator();
     float dmg = 0.0f;
 
     int idx = mDamageCalc.AggroTargetSelect(party);  
 
     Character* target = party[idx];
-    std::vector<Character*> targets = ctx.getAdjacentCharacters(target, idx);
+    std::vector<Character*> targets = g_ctx->getAdjacentCharacters(target, idx);
 
     printf("[%s] %s に攻撃！\n",
     name.c_str(), target->status.name.c_str());
     
-    dmg = mDamageCalc.EnemyDamage(target, this, ActType_1, -1, false, 0.0f, 0.0f, ctx);
+    dmg = mDamageCalc.EnemyDamage(target, this, ActType_1, -1, false, 0.0f, 0.0f);
     BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(target), false, static_cast<int>(dmg), "EtoC", "enemy");
-    target->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_FIRE);
+    target->takeDamage((int)dmg, id, enemy_id, ELEMENT_FIRE);
         printf("爆発モジュール起動\n");
 
 
     for(auto & t : targets){
         printf("[SelfExplotionModule_Act] %s\n", t->status.name.c_str());
-        dmg = mDamageCalc.EnemyDamage(t, this, ActType_1, -1, false, 0.0f, 0.0f, ctx);
+        dmg = mDamageCalc.EnemyDamage(t, this, ActType_1, -1, false, 0.0f, 0.0f);
         BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(t), false, static_cast<int>(dmg), "EtoC", "enemy");
-        t->takeDamage((int)dmg, id, enemy_id, ctx, ELEMENT_FIRE);
+        t->takeDamage((int)dmg, id, enemy_id, ELEMENT_FIRE);
     }
 
     status.CurrentHp = 0;
@@ -101,38 +101,38 @@ void AutomatonSpider::SelfExplotionModule_Act(BattleContext& ctx){
 
 
 //死んだらモジュール
-void AutomatonSpider::IfKilledEnemy(BattleContext& ctx) {
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+void AutomatonSpider::IfKilledEnemy() {
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
     float dmg = 0.0f;
 
-    Enemy* leftEnemy = ctx.getLeftEnemyByIndex(ctx.getEnemyIndex(this));
-    Enemy* rightEnemy = ctx.getRightEnemyByIndex(ctx.getEnemyIndex(this));
+    Enemy* leftEnemy = g_ctx->getLeftEnemyByIndex(g_ctx->getEnemyIndex(this));
+    Enemy* rightEnemy = g_ctx->getRightEnemyByIndex(g_ctx->getEnemyIndex(this));
 
     // 2. 隣接する敵（例: 左右のインデックス）にダメージを与える
     if(leftEnemy != nullptr && leftEnemy->isAlive()) {
-        dmg = mDamageCalc.EnemyDamage(nullptr, this, ActType_3, -1, false, 0.0f, 0.0f, ctx);
+        dmg = mDamageCalc.EnemyDamage(nullptr, this, ActType_3, -1, false, 0.0f, 0.0f);
         if(leftEnemy->isTargetable()) {   
             BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(leftEnemy), false, static_cast<int>(dmg), "EtoE", "enemy");
-            leftEnemy->takeDamage(0, nullptr, "splash", ctx);
+            leftEnemy->takeDamage(0, nullptr, "splash");
         }
         else
         {
             BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(leftEnemy), false, static_cast<int>(dmg), "EtoE", "enemy");
-            leftEnemy->takeDamage(static_cast<int>(dmg), nullptr, "splash", ctx);
+            leftEnemy->takeDamage(static_cast<int>(dmg), nullptr, "splash");
         }
     }
 
     if(rightEnemy != nullptr && rightEnemy->isAlive()) {
-        dmg = mDamageCalc.EnemyDamage(nullptr, this, ActType_4, -1, false, 0.0f, 0.0f, ctx);
+        dmg = mDamageCalc.EnemyDamage(nullptr, this, ActType_4, -1, false, 0.0f, 0.0f);
         if(rightEnemy->isTargetable()) {   
             BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(rightEnemy), false, static_cast<int>(dmg), "EtoE", "enemy");
-            rightEnemy->takeDamage(0, nullptr, "splash", ctx);
+            rightEnemy->takeDamage(0, nullptr, "splash");
         }
         else
         {
             BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(rightEnemy), false, static_cast<int>(dmg), "EtoE", "enemy");
-            rightEnemy->takeDamage(static_cast<int>(dmg), nullptr, "splash", ctx);
+            rightEnemy->takeDamage(static_cast<int>(dmg), nullptr, "splash");
         }
     }
 

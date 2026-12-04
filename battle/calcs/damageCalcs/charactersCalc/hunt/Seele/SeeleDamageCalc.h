@@ -2,18 +2,11 @@
 
 #include "../../../../Calc.h"
 #include "../../../../../../common/parameters/characterParameters/hunt/SeeleTables/SeeleTables.h"
-//@class : SeeleDamageCalc :
+//@class : SeeleDamageCalc : ゼーレダメージ計算
 //
-//@class : detail
+//@class : detail : 実装済み
 // @@
-//
-//@class public
-// @func : Damage
-// @func : Basic_DamageCalc
-// @func : Skill_DamageCalc
-// @func : Ult_DamageCalc
-// @func : Basic_HitCount
-// @func : Skill_HitCount
+
 
 class SeeleDamageCalc : public Calc {
 public:
@@ -24,18 +17,18 @@ public:
 
 	float Damage(Character* c, Enemy* e, AttackType type,
 		int HitCount, 
-		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2) override;
 private:
 	SeeleTables* mTable;
 	float Basic_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
-		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2) override;
 	float Skill_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
-		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2) override;
 	float Ult_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
-		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2) override;
 
 	float Basic_HitCount(int hitCount);
 	float Skill_HitCount(int hitCount);

@@ -17,9 +17,9 @@ BeforeTheTutorialMissionStarts::BeforeTheTutorialMissionStarts(int rank)
 
 
 
-void BeforeTheTutorialMissionStarts::onEquip(BattleContext& ctx, CharacterID characterId)
+void BeforeTheTutorialMissionStarts::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -41,9 +41,9 @@ void BeforeTheTutorialMissionStarts::onEquip(BattleContext& ctx, CharacterID cha
     character->addBuff(buffEp);
 }
 
-void BeforeTheTutorialMissionStarts::onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
+void BeforeTheTutorialMissionStarts::onWarmerAttackEnd(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     for (Enemy* enemy : targetEnemies)
     {
         if(enemy->isBuffTypeActive(DEBUFF_DEF_DOWN))

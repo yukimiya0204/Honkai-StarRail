@@ -15,12 +15,5 @@ class ALittleGetaway : public Lightcone {
 public:
     ALittleGetaway(int rank);
 private:
-    ALittl//@class : ALittleGetaway :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-eGetawayTables mTable;
+    ALittleGetawayTables mTable;
 };

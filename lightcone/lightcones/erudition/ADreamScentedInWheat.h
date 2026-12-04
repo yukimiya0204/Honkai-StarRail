@@ -13,15 +13,8 @@
 
 class ADreamScentedInWheat : public Lightcone {
 public:
-    ADreamScentedInWheat(int ra//@class : ADreamScentedInWheat :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-nk);
-    void onEquip(BattleContext& ctx, CharacterID characterId) override;
+    ADreamScentedInWheat(int rank);
+    void onEquip(CharacterID characterId) override;
 private:
 
     ADreamScentedInWheatTables mTable;

@@ -14,19 +14,12 @@
 class OnlySilenceRemains : public Lightcone {
 public:
     OnlySilenceRemains(int rank);
-    void on//@class : OnlySilenceRemains :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-Equip(BattleContext& ctx, CharacterID characterId) override;
-    void onBattleStart(BattleContext& ctx, CharacterID characterId) override;
-    void onTurnStart(BattleContext& ctx, CharacterID characterId) override;
+    void onEquip(CharacterID characterId) override;
+    void onBattleStart(CharacterID characterId) override;
+    void onTurnStart(CharacterID characterId) override;
 private:
     
-    OnlySilenceRemainsTables mTable;void applyCritRateBuff(BattleContext& ctx);
-    void checkCritRateBuff(BattleContext& ctx);
+    OnlySilenceRemainsTables mTable;void applyCritRateBuff();
+    void checkCritRateBuff();
     bool isActivated = false;
 };

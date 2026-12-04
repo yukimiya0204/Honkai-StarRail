@@ -15,7 +15,7 @@ public:
     ~FuriaeArcher() override;
     FuriaeArcherDamageCalc mDamageCalc;
 
-    void act(BattleContext& ctx) override;
+    void act() override;
     int skillHit;
     bool isArmer;
     int armerStack; 

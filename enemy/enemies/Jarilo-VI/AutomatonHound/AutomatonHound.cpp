@@ -21,21 +21,21 @@ AutomatonHound::~AutomatonHound()
 {
 }
 
-void AutomatonHound::act(BattleContext& ctx){
+void AutomatonHound::act(){
     int selection = RandomGen::getRandomInt(VERTICALSTRIKE, SELEFHEALINGMODULE);
     printf("[AutomatonHound act] select = %d\n", selection);
     
     if(selection == VERTICALSTRIKE){
-        AutomatonHound::VerticalStrike(ctx);
+        AutomatonHound::VerticalStrike();
         
     }else if(selection == SELEFHEALINGMODULE){
-        AutomatonHound::SelfHealingModule(ctx);
+        AutomatonHound::SelfHealingModule();
     }
 } 
 
-void AutomatonHound::VerticalStrike(BattleContext& ctx){
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+void AutomatonHound::VerticalStrike(){
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
     float dmg = 0.0f;
     int idx = mDamageCalc.AggroTargetSelect(party);  
    
@@ -44,16 +44,16 @@ void AutomatonHound::VerticalStrike(BattleContext& ctx){
     printf("[%s] %s に攻撃！\n",
     name.c_str(), target->status.name.c_str());
 
-    dmg = mDamageCalc.EnemyDamage(target, this, ActType_1, -1, false, 0.0f, 0.0f, ctx);
+    dmg = mDamageCalc.EnemyDamage(target, this, ActType_1, -1, false, 0.0f, 0.0f);
 
     BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(target), false, static_cast<int>(dmg), "EtoC", "enemy");
-    target->takeDamage(static_cast<int>(dmg), id, enemy_id, ctx, ELEMENT_PHYSICAL);
-    onAttack(*target, ctx, idx);
+    target->takeDamage(static_cast<int>(dmg), id, enemy_id, ELEMENT_PHYSICAL);
+    onAttack(*target, idx);
 }
 
-void AutomatonHound::SelfHealingModule(BattleContext& ctx){
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+void AutomatonHound::SelfHealingModule(){
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
 
     int heal = this->status.MaxHp * mTable.getHealRate();
     printf("[SelfHealingModule] 味方(敵)の全体ヒール\n");

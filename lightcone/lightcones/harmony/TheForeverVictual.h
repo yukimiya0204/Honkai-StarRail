@@ -14,15 +14,8 @@
 class TheForeverVictual : public Lightcone {
 public:
     TheForeverVictual(int rank);
-    void//@class : TheForeverVictual :
-//
-//@class : detail
-// @@
-//
-//@class public
-
- onEquip(BattleContext& ctx, CharacterID characterId) override;
-    void onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+    void onEquip(CharacterID characterId) override;
+    void onWarmerSkillEnd(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
 private:
 
     TheForeverVictualTables mTable;

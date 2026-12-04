@@ -13,17 +13,10 @@
 
 class TheGreatCosmicEnterprise : public Lightcone {
 public:
-    TheGreatCosmicEnt//@class : TheGreatCosmicEnterprise :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-erprise(int rank);
-    void onEquip(BattleContext& ctx, CharacterID characterId) override;
-    void onInspectEnemy(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
-    void onInspectEnemyEnd(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
+    TheGreatCosmicEnterprise(int rank);
+    void onEquip(CharacterID characterId) override;
+    void onInspectEnemy(Enemy* enemy, CharacterID characterId) override;
+    void onInspectEnemyEnd(Enemy* enemy, CharacterID characterId) override;
 private:    
     
     TheGreatCosmicEnterpriseTables mTable;BuffEntry allDmgBuff;

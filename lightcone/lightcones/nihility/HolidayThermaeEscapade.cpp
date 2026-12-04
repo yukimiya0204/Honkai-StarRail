@@ -19,9 +19,9 @@ HolidayThermaeEscapade::HolidayThermaeEscapade(int rank)
 
 
 
-void HolidayThermaeEscapade::onEquip(BattleContext& ctx, CharacterID characterId)
+void HolidayThermaeEscapade::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry dmgBuff = {};
     dmgBuff.sourceId = character->id;
     dmgBuff.uniqueId = -1;
@@ -37,9 +37,9 @@ void HolidayThermaeEscapade::onEquip(BattleContext& ctx, CharacterID characterId
     character->addBuff(dmgBuff);
 }
 
-void HolidayThermaeEscapade::applyDebuff(BattleContext& ctx, Enemy* enemy)
+void HolidayThermaeEscapade::applyDebuff(Enemy* enemy)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry debuff = {};
     debuff.sourceId = character->id;
     debuff.uniqueId = -1;
@@ -56,9 +56,9 @@ void HolidayThermaeEscapade::applyDebuff(BattleContext& ctx, Enemy* enemy)
     enemy->addBuff(debuff);
 }
 
-void HolidayThermaeEscapade::onAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
+void HolidayThermaeEscapade::onAttackEnd(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     for(Enemy* enemy : targetEnemies)
     {
         float rate = mDamageCalc.DebuffHitRate_calc
@@ -70,7 +70,7 @@ void HolidayThermaeEscapade::onAttackEnd(BattleContext& ctx, std::vector<Enemy*>
         );
         if(RandomGen::getRandomFloat() <= rate)
         {
-            applyDebuff(ctx, enemy);
+            applyDebuff(enemy);
         }
     }
 }

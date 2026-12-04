@@ -16,9 +16,9 @@ ATrailOfBygoneBlood::ATrailOfBygoneBlood(int rank)
 
 
 
-void ATrailOfBygoneBlood::onEquip(BattleContext& ctx, CharacterID characterId)
+void ATrailOfBygoneBlood::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry critBuff = {};
     critBuff.sourceId = character->id;
     critBuff.uniqueId = -1;

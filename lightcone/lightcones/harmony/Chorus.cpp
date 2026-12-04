@@ -14,10 +14,10 @@ Chorus::Chorus(int rank)
 
 
 
-void Chorus::onBattleStart(BattleContext& ctx, CharacterID characterId)
+void Chorus::onBattleStart(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*> party = ctx.getParty();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*> party = g_ctx->getParty();
         BuffEntry buff;
         buff.sourceId = character->id;
         buff.uniqueId = -1;

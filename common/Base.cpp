@@ -101,7 +101,7 @@ void Base::addBuff(BuffEntry buff){
 
 
 
-void Base::tickBuffs(BattleContext& ctx){
+void Base::tickBuffs(){
     for(auto& buff : buffs){
         // まず全バフの効果を status から取り除く
         removeBuffEffect(buff);

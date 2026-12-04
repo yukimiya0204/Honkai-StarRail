@@ -15,15 +15,8 @@
 class WhatIsReal : public Lightcone {
 public:
     WhatIsReal(int rank);
-    void onEquip(BattleContext& ct//@class : WhatIsReal :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-x, CharacterID characterId) override;
-    void onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+    void onEquip(CharacterID characterId) override;
+    void onWarmerBasicAttackEnd(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
 private:
 
     WhatIsRealTables mTable;

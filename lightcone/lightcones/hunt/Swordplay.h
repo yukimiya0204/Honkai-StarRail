@@ -13,15 +13,8 @@
 class Swordplay : public Lightcone {
 public:
     Swordplay(int rank);
-    void onEquip(BattleContext& ctx, CharacterI//@class : Swordplay :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-D characterId) override;
-    void onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>& enemies, int select, CharacterID characterId) override;
+    void onEquip(CharacterID characterId) override;
+    void onWarmerAttackEnd(std::vector<Enemy*>& enemies, int select, CharacterID characterId) override;
 private:
     
     SwordplayTables mTable;std::vector<Enemy*> affectedEnemies;

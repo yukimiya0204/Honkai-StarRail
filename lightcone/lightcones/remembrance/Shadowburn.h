@@ -15,12 +15,5 @@ class Shadowburn : public Lightcone {
 public:
     Shadowburn(int rank);
 private:
-    ShadowburnTables m//@class : Shadowburn :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-Table;
+    ShadowburnTables mTable;
 };

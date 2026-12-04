@@ -5,10 +5,6 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : EnemyDamage
-// @func : UnstableForcefieldDamage
 
 class AutomatonBeetleDamageCalc : public Calc {
 public:
@@ -19,11 +15,11 @@ public:
 
     float EnemyDamage(Character* c, Enemy* e,
         ActType type, int HitCount,
-        bool isCrit, float parameter1, float parameter2, BattleContext& ctx);
+        bool isCrit, float parameter1, float parameter2);
 private:
     float UnstableForcefieldDamage(Character* c, Enemy* e,
         int HitCount,
-        bool isCrit, BattleContext& ctx);
+        bool isCrit);
     
     
 };

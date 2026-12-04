@@ -11,22 +11,14 @@
 //@class public
 // @func : applyDebuff
 
-class HolidayThermaeEscapade : public Lightcone {//@class : HolidayThermaeEscapade :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-
-public:
+class HolidayThermaeEscapade : public Lightcone {public:
     HolidayThermaeEscapade(int rank);
-    void onEquip(BattleContext& ctx, CharacterID characterId) override;
-    void onAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+    void onEquip(CharacterID characterId) override;
+    void onAttackEnd(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
 private:
     
     HolidayThermaeEscapadeTables mTable;Calc mDamageCalc;
 
-    void applyDebuff(BattleContext& ctx, Enemy* enemy);
+    void applyDebuff(Enemy* enemy);
     bool isActivated = false;
 };

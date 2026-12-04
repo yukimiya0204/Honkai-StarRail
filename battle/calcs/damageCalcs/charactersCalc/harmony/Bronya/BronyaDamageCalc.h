@@ -2,14 +2,12 @@
 
 #include "../../../../Calc.h"
 #include "../../../../../../common/parameters/characterParameters/harmony/BronyaTables/BronyaTables.h"
-//@class : BronyaDamageCalc :
+//@class : BronyaDamageCalc : ブローニャダメージ計算
 //
-//@class : detail
+//@class : detail : 実装済み
 // @@
-//
-//@class public
-// @func : Damage
-// @func : Basic_DamageCalc
+
+	
 
 class BronyaDamageCalc : public Calc {
 public:
@@ -19,10 +17,10 @@ public:
 	
 	float Damage(Character* c, Enemy* e, AttackType type,
 		int HitCount, 
-		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2) override;
 private:
 	BronyaTables* mTable;
 	float Basic_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
-		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2) override;
 };

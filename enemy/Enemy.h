@@ -80,51 +80,51 @@ public:
     //======靭性======
     bool        isToughnessBreak() const;
     bool        isFirstToughnessBreak() const;
-    void        reduceToughness(BattleContext& ctx, float amount, Element attackElem, CharacterID id);
+    void        reduceToughness(float amount, Element attackElem, CharacterID id);
     void        resetToughness();
     void        resetFirstToughness();
 
     //=======ダメージ・回復=======
     virtual void    takeDamage(int dmg, Character* source,
-                     std::string type, BattleContext& ctx);
-    void onTakeDamage(Character& source, BattleContext& ctx);//各キャラクターから与えられたデバフIdに応じた処理を行う
-    void onTakeDamageAsToCharactersBuff(Character& source, BattleContext& ctx);
-    void onTakeDamageAsToDebuff(Character& source, BattleContext& ctx);
+                     std::string type);
+    void onTakeDamage(Character& source);//各キャラクターから与えられたデバフIdに応じた処理を行う
+    void onTakeDamageAsToCharactersBuff(Character& source);
+    void onTakeDamageAsToDebuff(Character& source);
     void        takeDebuff(int dmg, Element element);
 
 
     //==============行動==============
-    virtual void act(BattleContext& ctx) {};
-    void onTurnStartToResetStack(BattleContext& ctx);// ターン開始時にスタックをリセットする処理
-    void onTurnStartToCheckBuffs(BattleContext& ctx); // ターン開始時にバフをチェックする処理
-    void onAttack(Character& target, BattleContext& ctx, int select);
-    virtual void followUp(Character& target, BattleContext& ctx, int select) {};
-    virtual void IfKilledEnemy(BattleContext& ctx) {};
-    virtual void checkTargetable(BattleContext& ctx) {};
+    virtual void act() {};
+    void onTurnStartToResetStack();// ターン開始時にスタックをリセットする処理
+    void onTurnStartToCheckBuffs(); // ターン開始時にバフをチェックする処理
+    void onAttack(Character& target, int select);
+    virtual void followUp(Character& target, int select) {};
+    virtual void IfKilledEnemy() {};
+    virtual void checkTargetable() {};
     bool isTargetable() const {return canBeTakenDamage;} // ターゲット可能かどうかを返す
     //=============バフ・デバフ処理==========
-    void tickDebuffs(BattleContext& ctx);
-    void tickDoTDebuffs(BattleContext& ctx, BuffEntry& buff);
-    void tickImmobileDebuffs(BattleContext& ctx, BuffEntry& buff);
-    void tickSkillDebuffs(BattleContext& ctx, BuffEntry& buff);
-    float DoTDmg(BattleContext& ctx, BuffEntry& buff, Character* character);
-    float SkillDoTDmg(BattleContext& ctx, BuffEntry& buff, Character* character);
-    float BleedDmg(BattleContext& ctx, BuffEntry& buff, Character* character);
-    float BurnDmg(BattleContext& ctx, BuffEntry& buff, Character* character);
-    float FrozenDmg(BattleContext& ctx, BuffEntry& buff, Character* character);
-    float ShockDmg(BattleContext& ctx, BuffEntry& buff, Character* character);
-    float WindShearDmg(BattleContext& ctx, BuffEntry& buff, Character* character);
-    float EntanglementDmg(BattleContext& ctx, BuffEntry& buff, Character* character);
-    void applyBleedDebuff(BattleContext& ctx, Character& source);
-    void applyBurnDebuff(BattleContext& ctx, Character& source);
-    void applyFrozenDebuff(BattleContext& ctx, Character& source);
-    void applyShockDebuff(BattleContext& ctx, Character& source);
-    void applyWindShearDebuff(BattleContext& ctx, Character& source);
-    void applyEntanglementDebuff(BattleContext& ctx, Character& source);
-    void applyEntanglementActionPointDebuff(BattleContext& ctx, Character& source);
-    void applyImprisonmentDebuff(BattleContext& ctx, Character& source);
-    void applyImprisonmentActionPointDebuff(BattleContext& ctx, Character& source);
-    int countDebuffs(BattleContext& ctx) const;
+    void tickDebuffs();
+    void tickDoTDebuffs(BuffEntry& buff);
+    void tickImmobileDebuffs(BuffEntry& buff);
+    void tickSkillDebuffs(BuffEntry& buff);
+    float DoTDmg(BuffEntry& buff, Character* character);
+    float SkillDoTDmg(BuffEntry& buff, Character* character);
+    float BleedDmg(BuffEntry& buff, Character* character);
+    float BurnDmg(BuffEntry& buff, Character* character);
+    float FrozenDmg(BuffEntry& buff, Character* character);
+    float ShockDmg(BuffEntry& buff, Character* character);
+    float WindShearDmg(BuffEntry& buff, Character* character);
+    float EntanglementDmg(BuffEntry& buff, Character* character);
+    void applyBleedDebuff(Character& source);
+    void applyBurnDebuff(Character& source);
+    void applyFrozenDebuff(Character& source);
+    void applyShockDebuff(Character& source);
+    void applyWindShearDebuff(Character& source);
+    void applyEntanglementDebuff(Character& source);
+    void applyEntanglementActionPointDebuff(Character& source);
+    void applyImprisonmentDebuff(Character& source);
+    void applyImprisonmentActionPointDebuff(Character& source);
+    int countDebuffs() const;
     bool isFrozen() const;
     bool isImprisoned() const;
     //====バフ・デバフの有効判定====

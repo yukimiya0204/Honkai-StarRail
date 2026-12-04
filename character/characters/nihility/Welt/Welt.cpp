@@ -27,7 +27,7 @@ Welt::Welt()
 }
 
 
-void Welt::applySkillSpdDownDebuff(Enemy& target, BattleContext& ctx)
+void Welt::applySkillSpdDownDebuff(Enemy& target)
 {
     BuffEntry buff;
     buff.sourceId = id; 
@@ -45,7 +45,7 @@ void Welt::applySkillSpdDownDebuff(Enemy& target, BattleContext& ctx)
     target.addBuff(buff);
 }
 
-void Welt::applyUltImprisonedDebuff(Enemy& target, BattleContext& ctx)
+void Welt::applyUltImprisonedDebuff(Enemy& target)
 {
     BuffEntry buff;
     buff.sourceId = id; 
@@ -64,7 +64,7 @@ void Welt::applyUltImprisonedDebuff(Enemy& target, BattleContext& ctx)
     target.addBuff(buff);
 }
 
-void Welt::applyUltSpdDownDebuff(Enemy& target, BattleContext& ctx)
+void Welt::applyUltSpdDownDebuff(Enemy& target)
 {
     BuffEntry buff;
     buff.sourceId = id; 
@@ -82,9 +82,9 @@ void Welt::applyUltSpdDownDebuff(Enemy& target, BattleContext& ctx)
     target.addBuff(buff);
 }
 
-void Welt::applyUltActionPointDebuff(Enemy& target, BattleContext& ctx)
+void Welt::applyUltActionPointDebuff(Enemy& target)
 {
-    ActionPoints& ap = ctx.getActionPoints();
+    ActionPoints& ap = g_ctx->getActionPoints();
     TurnUnit* unit = ap.getSearchUnit(&target);
     if(unit)
     {
@@ -92,7 +92,7 @@ void Welt::applyUltActionPointDebuff(Enemy& target, BattleContext& ctx)
     }
 }
 
-void Welt::applyUltWeightlessDebuff(Enemy& target, BattleContext& ctx)
+void Welt::applyUltWeightlessDebuff(Enemy& target)
 {
     BuffEntry buff;
     buff.sourceId = id; 
@@ -111,7 +111,7 @@ void Welt::applyUltWeightlessDebuff(Enemy& target, BattleContext& ctx)
     target.addBuff(buff);
 }
 
-void Welt::applyGiftWeightlessSpdDownDebuff(Enemy& target, BattleContext& ctx)
+void Welt::applyGiftWeightlessSpdDownDebuff(Enemy& target)
 {
     BuffEntry buff;
     buff.sourceId = id; 
@@ -130,7 +130,7 @@ void Welt::applyGiftWeightlessSpdDownDebuff(Enemy& target, BattleContext& ctx)
     target.addBuff(buff);
 }
 
-void Welt::applyGiftWeightlessDefDownDebuff(Enemy& target, BattleContext& ctx)
+void Welt::applyGiftWeightlessDefDownDebuff(Enemy& target)
 {
     BuffEntry buff;
     buff.sourceId = id; 
@@ -149,7 +149,7 @@ void Welt::applyGiftWeightlessDefDownDebuff(Enemy& target, BattleContext& ctx)
     target.addBuff(buff);
 }
 
-float Welt::applyGiftWeightlessAdditionalDmg_calc(Enemy& target, BattleContext& ctx, float currentDmg)
+float Welt::applyGiftWeightlessAdditionalDmg_calc(Enemy& target, float currentDmg)
 {
     float dmg_total = 0.0f;
     float dmg = 0.0f;
@@ -173,7 +173,7 @@ float Welt::applyGiftWeightlessAdditionalDmg_calc(Enemy& target, BattleContext& 
         // 乱数生成 of 初期化
         isCrit = isCritical();
         // ダメージ計算
-        dmg = mDamageCalc.Damage(this, &target, Additional1, -1, isCrit, 0.0f, 0.0f, ctx);
+        dmg = mDamageCalc.Damage(this, &target, Additional1, -1, isCrit, 0.0f, 0.0f);
         dmg_total += dmg;
         // ログに追加
         BattleLog::addDamage(
@@ -182,17 +182,17 @@ float Welt::applyGiftWeightlessAdditionalDmg_calc(Enemy& target, BattleContext& 
             "CtoE",
             "additional_total"
         );
-        lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
+        lightcone->onCriticalHitlightcone(&target, isCrit, id);
         return dmg_total;
     }
 }
 
-void Welt::applyAdditional1GainEp(BattleContext& ctx)
+void Welt::applyAdditional1GainEp()
 {
     gainEP(mTable.getAdditional1EP());
 }
 
-float Welt::applyAdditional2AdditionalDmg(Enemy& target, BattleContext& ctx, std::string trajectoryType, float currentDmg)
+float Welt::applyAdditional2AdditionalDmg(Enemy& target, std::string trajectoryType, float currentDmg)
 {
     float dmg_total = 0.0f;
     float dmg = 0.0f;
@@ -216,11 +216,11 @@ float Welt::applyAdditional2AdditionalDmg(Enemy& target, BattleContext& ctx, std
         // ダメージ計算
         if(trajectoryType == "basic")
         {
-            dmg = mDamageCalc.Damage(this, &target, Additional2, -1, isCrit, 0.0f, 0.0f, ctx);
+            dmg = mDamageCalc.Damage(this, &target, Additional2, -1, isCrit, 0.0f, 0.0f);
         }
         else if(trajectoryType == "skill")
         {
-            dmg = mDamageCalc.Damage(this, &target, Additional3, -1, isCrit, 0.0f, 0.0f, ctx);
+            dmg = mDamageCalc.Damage(this, &target, Additional3, -1, isCrit, 0.0f, 0.0f);
         }
         dmg_total += dmg;
 
@@ -231,21 +231,21 @@ float Welt::applyAdditional2AdditionalDmg(Enemy& target, BattleContext& ctx, std
             "CtoE",
             "additional_total"
         );
-        lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
+        lightcone->onCriticalHitlightcone(&target, isCrit, id);
         return dmg_total;
     }
 }
 
-void Welt::applyAdditional3(BattleContext& ctx)
+void Welt::applyAdditional3()
 {
     if(status.EffectHit >= mTable.getAdditional3EffectHitLimit())
     {
         float changeEffectHitToAtk = status.EffectHit - mTable.getAdditional3EffectHitLimit();
-        applyAdditional3Effect(changeEffectHitToAtk, ctx);
+        applyAdditional3Effect(changeEffectHitToAtk);
     }
 }
 
-void Welt::applyAdditional3Effect(float changeEffectHitToAtk, BattleContext& ctx)
+void Welt::applyAdditional3Effect(float changeEffectHitToAtk)
 {
     //ADDITIONAL3が適用されていなければ
     if(!isBuffIdActive(BUFFID_WELT_ADDITIONAL3) && changeEffectHitToAtk >= mTable.getAdditional3OverFlowStep())
@@ -293,7 +293,7 @@ void Welt::applyAdditional3Effect(float changeEffectHitToAtk, BattleContext& ctx
     }
 }
 
-void Welt::applyAdditional3GainEp(Enemy& target, BattleContext& ctx)
+void Welt::applyAdditional3GainEp(Enemy& target)
 {
     gainEP(mTable.getAdditional3EP()); // 追加能力3のEP獲得処理
 }
@@ -303,11 +303,11 @@ Welt::~Welt()
     //何もしない
 }
 
-void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
+void Welt::useBasicAttack(Enemy& target, int select)
 {
     printf("[%s] 通常攻撃\n", status.name.c_str());
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     bool isCrit = false;
@@ -316,10 +316,10 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightcone->onFirstBasiclightcone(ctx, targetEnemies, select, id);
-    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
+    lightcone->onFirstBasiclightcone(targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(&target, id);
     //キャラの処理
-    onFirstBasicCharacter(targetEnemies, ctx, select);
+    onFirstBasicCharacter(targetEnemies, select);
     //EPの追加
     gainEP(mTable.getBasicAttackEP());
 
@@ -335,7 +335,7 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             "basic_total"
         );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total");
     }
     else
     {
@@ -343,42 +343,42 @@ void Welt::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         isCrit = isCritical();
 
         //ダメージ計算
-        dmg = mDamageCalc.Damage(this, &target, Basic, -1, isCrit, 0.0f, 0.0f, ctx);
+        dmg = mDamageCalc.Damage(this, &target, Basic, -1, isCrit, 0.0f, 0.0f);
         dmg_total += dmg;
 
         //靭性削り
-        reductionToughness(target, mTable.getBasicAttackReduction(), ELEMENT_IMAGINARY, ctx);
+        reductionToughness(target, mTable.getBasicAttackReduction(), ELEMENT_IMAGINARY);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "basic_total" );
-        lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
+        lightcone->onCriticalHitlightcone(&target, isCrit, id);
 
         //付加ダメージの処理
-        dmg_total += applyAdditional2AdditionalDmg(target, ctx, "basic", dmg_total);
+        dmg_total += applyAdditional2AdditionalDmg(target, "basic", dmg_total);
         if(target.isBuffTypeActive(DEBUFF_SPD_DOWN))
         {
-            dmg_total += applyGiftWeightlessAdditionalDmg_calc(target, ctx, dmg_total);
+            dmg_total += applyGiftWeightlessAdditionalDmg_calc(target, dmg_total);
         }
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total");
     }
 
     //遺物の処理
     //光円錐の処理
-    lightcone->onLastBasiclightcone(ctx, targetEnemies, select, id);
-    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
+    lightcone->onLastBasiclightcone(targetEnemies, select, id);
+    lightcone->onLastInspectEnemylightcone(&target, id);
     //キャラの処理
-    onLastBasicCharacter(targetEnemies, ctx, select);
+    onLastBasicCharacter(targetEnemies, select);
     //この先固定の処理
-    checkTargetableForEnemies(targetEnemies, ctx);
+    checkTargetableForEnemies(targetEnemies);
     //弱点撃破していたらfirstToughnessをリセット
-    resetEnemyFirstToughness(ctx);
+    resetEnemyFirstToughness();
 }
 
-void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
+void Welt::useSkill(Enemy& target, int select)
 {
     printf("[%s] スキル\n", status.name.c_str());
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
     float dmg_total = 0.0f;
     float dmg_personal = 0.0f;
     float dmg = 0.0f;
@@ -388,10 +388,10 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightcone->onFirstSkilllightcone(ctx, targetEnemies, select, id);
-    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
+    lightcone->onFirstSkilllightcone(targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(&target, id);
     //キャラの処理
-    onFirstSkillCharacter(targetEnemies, ctx, select);
+    onFirstSkillCharacter(targetEnemies, select);
     //EPの追加
     gainEP(mTable.getSkillEP());
 
@@ -401,42 +401,42 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "skill_total" );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total");
     }
     else
     {
         // 乱数生成の初期化
         isCrit = isCritical();
         //ダメージ計算
-        dmg = mDamageCalc.Damage(this, &target, Skill, -1, isCrit, 0.0f, 0.0f, ctx);
+        dmg = mDamageCalc.Damage(this, &target, Skill, -1, isCrit, 0.0f, 0.0f);
         dmg_total += dmg;
 
         //靭性削り
-        reductionToughness(target, mTable.getSkillReduction(), ELEMENT_IMAGINARY, ctx);
+        reductionToughness(target, mTable.getSkillReduction(), ELEMENT_IMAGINARY);
 
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "skill_total" );
 
-        lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
+        lightcone->onCriticalHitlightcone(&target, isCrit, id);
         //付加ダメージの処理
-        dmg_total += applyAdditional2AdditionalDmg(target, ctx, "skill", dmg_total);
+        dmg_total += applyAdditional2AdditionalDmg(target, "skill", dmg_total);
         if(target.isBuffTypeActive(DEBUFF_SPD_DOWN))
         {
-            dmg_total += applyGiftWeightlessAdditionalDmg_calc(target, ctx, dmg_total);
+            dmg_total += applyGiftWeightlessAdditionalDmg_calc(target, dmg_total);
         }
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total");
     }
     //最初に狙った敵だけに対しての処理
     //遺物の処理
     //光円錐の処理
-    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
+    lightcone->onLastInspectEnemylightcone(&target, id);
     //キャラの処理
     float roll = RandomGen::getRandomFloat();
     bool isDebuffHit = (roll < mDamageCalc.DebuffHitRate_calc(mTable.getSkillSpdDownTrajectoryMultiplier(), status.EffectHit, target.status.effectRes, 0.0f));
     if(isDebuffHit)
     {
-        applySkillSpdDownDebuff(target, ctx);
+        applySkillSpdDownDebuff(target);
     }
 
 
@@ -451,13 +451,13 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
             targetEnemies.push_back(randomTarget);
         }
 
-        lightcone->onFirstInspectEnemylightcone(ctx, randomTarget, id);
+        lightcone->onFirstInspectEnemylightcone(randomTarget, id);
         if(!randomTarget->isTargetable())
         {
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(randomTarget), false, static_cast<int>(dmg_personal), "CtoE", "skill_total" );
             //ダメージを与える
-            randomTarget->takeDamage(static_cast<int>(dmg_personal), this, "skill_total", ctx);
+            randomTarget->takeDamage(static_cast<int>(dmg_personal), this, "skill_total");
         }
         else
         {
@@ -465,61 +465,61 @@ void Welt::useSkill(Enemy& target, BattleContext& ctx, int select)
             isCrit = isCritical();
 
             //ダメージ計算
-            dmg = mDamageCalc.Damage(this, randomTarget, Skill, -1, isCrit, 0.0f, 0.0f, ctx);
+            dmg = mDamageCalc.Damage(this, randomTarget, Skill, -1, isCrit, 0.0f, 0.0f);
             dmg_personal += dmg;
 
             //靭性削り
-            reductionToughness(*randomTarget, mTable.getSkillReduction(), ELEMENT_IMAGINARY, ctx);
+            reductionToughness(*randomTarget, mTable.getSkillReduction(), ELEMENT_IMAGINARY);
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(randomTarget), false, static_cast<int>(dmg_personal), "CtoE", "skill_total" );
-            lightcone->onCriticalHitlightcone(ctx, randomTarget, isCrit, id);
+            lightcone->onCriticalHitlightcone(randomTarget, isCrit, id);
 
             //付加ダメージの処理
-            dmg_personal += applyAdditional2AdditionalDmg(*randomTarget, ctx, "skill", dmg_personal);
+            dmg_personal += applyAdditional2AdditionalDmg(*randomTarget, "skill", dmg_personal);
             if(randomTarget->isBuffTypeActive(DEBUFF_SPD_DOWN))
             {
-                dmg_personal += applyGiftWeightlessAdditionalDmg_calc(*randomTarget, ctx, dmg_personal);
+                dmg_personal += applyGiftWeightlessAdditionalDmg_calc(*randomTarget, dmg_personal);
             }
             //ダメージを与える
-            randomTarget->takeDamage(static_cast<int>(dmg_personal), this, "skill_total", ctx);
+            randomTarget->takeDamage(static_cast<int>(dmg_personal), this, "skill_total");
         }
         dmg_total += dmg_personal;
         //敵１体に対しての処理
         //遺物の処理
         //光円錐の処理
-        lightcone->onLastInspectEnemylightcone(ctx, randomTarget, id);
+        lightcone->onLastInspectEnemylightcone(randomTarget, id);
          //キャラの処理 
         float roll = RandomGen::getRandomFloat();
         bool isDebuffHit = (roll < mDamageCalc.DebuffHitRate_calc(mTable.getSkillSpdDownTrajectoryMultiplier(), status.EffectHit, randomTarget->status.effectRes, 0.0f));
         if(isDebuffHit)
         {
-            applySkillSpdDownDebuff(*randomTarget, ctx);
+            applySkillSpdDownDebuff(*randomTarget);
         } 
     }
 
     //すべての敵の攻撃が終了した
     //遺物の処理
     //光円錐の処理
-    lightcone->onLastSkilllightcone(ctx, targetEnemies, select, id);
+    lightcone->onLastSkilllightcone(targetEnemies, select, id);
     //キャラの処理
-    onLastSkillCharacter(targetEnemies, ctx, select);
+    onLastSkillCharacter(targetEnemies, select);
     //この先固定の処理
-    checkTargetableForEnemies(targetEnemies, ctx);
+    checkTargetableForEnemies(targetEnemies);
 
     //弱点撃破していたらfirstToughnessをリセット
-    resetEnemyFirstToughness(ctx);
+    resetEnemyFirstToughness();
 
 }
 
-void Welt::useSkillToCharacter(Character& target, BattleContext& ctx, int select)
+void Welt::useSkillToCharacter(Character& target, int select)
 {
 }
 
-void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
+void Welt::useUltimate(Enemy& target, int select)
 {
     printf("[%s] 必殺技\n", status.name.c_str());
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();;
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();;
     float dmg_total = 0.0f;
     float dmg_personal = 0.0f;
     float dmg = 0.0f;
@@ -532,26 +532,26 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightcone->onFirstUltimatelightcone(ctx, targetEnemies, select, id);
+    lightcone->onFirstUltimatelightcone(targetEnemies, select, id);
     //キャラの処理
-    onFirstUltimateCharacter(targetEnemies, ctx, select);
+    onFirstUltimateCharacter(targetEnemies, select);
     //EPの消費と追加
     consumeEP();
     gainEP(mTable.getUltEP());
-    applyAdditional3GainEp(target, ctx);
+    applyAdditional3GainEp(target);
     
 
     for(auto& enemy : enemies)
     {
         dmg_personal = 0.0f;
-        lightcone->onFirstInspectEnemylightcone(ctx, enemy, id);   
+        lightcone->onFirstInspectEnemylightcone(enemy, id);   
 
         if(!enemy->isTargetable())
         {
              //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg_personal), "CtoE", "ultimate_total" );
             //ダメージを与える
-            enemy->takeDamage(static_cast<int>(dmg_personal), this, "ult_total", ctx);
+            enemy->takeDamage(static_cast<int>(dmg_personal), this, "ult_total");
         }
         else
         {
@@ -561,13 +561,13 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
                 //乱数生成の初期化
                 isCrit = isCritical();
                 // ダメージ計算
-                dmg = mDamageCalc.Damage(this, enemy, Ultimate, i, isCrit, 0.0f, 0.0f, ctx);
+                dmg = mDamageCalc.Damage(this, enemy, Ultimate, i, isCrit, 0.0f, 0.0f);
                 dmg_personal += dmg;
 
                 //ログに記録
                 BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(enemy), false, static_cast<int>(dmg), "CtoE", "ultimate" );
 
-                lightcone->onCriticalHitlightcone(ctx, enemy, isCrit, id);
+                lightcone->onCriticalHitlightcone(enemy, isCrit, id);
             }
 
             //ログに記録
@@ -575,16 +575,16 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
             //付加ダメージの処理
             if(enemy->isBuffTypeActive(DEBUFF_SPD_DOWN))
             {
-                dmg_personal += applyGiftWeightlessAdditionalDmg_calc(*enemy, ctx, dmg_personal);
+                dmg_personal += applyGiftWeightlessAdditionalDmg_calc(*enemy, dmg_personal);
             }
             //ダメージを与える
-            enemy->takeDamage(static_cast<int>(dmg_personal), this, "ult_total", ctx);
+            enemy->takeDamage(static_cast<int>(dmg_personal), this, "ult_total");
             
             dmg_total += dmg_personal;
             //敵1体に対しての処理
             //遺物の処理
             //光遺物の処理
-            lightcone->onLastInspectEnemylightcone(ctx, enemy, id);
+            lightcone->onLastInspectEnemylightcone(enemy, id);
             //キャラの処理
             
         }
@@ -593,138 +593,138 @@ void Welt::useUltimate(Enemy& target, BattleContext& ctx, int select)
     //すべての敵の処理が終了した
     //遺物の処理
     //光円錐の処理
-    lightcone->onLastUltimatelightcone(ctx, targetEnemies, select, id);
+    lightcone->onLastUltimatelightcone(targetEnemies, select, id);
     //キャラの処理  
-    onLastUltimateCharacter(targetEnemies, ctx, select);
+    onLastUltimateCharacter(targetEnemies, select);
     //この先固定の処理
-    checkTargetableForEnemies(targetEnemies, ctx);
+    checkTargetableForEnemies(targetEnemies);
 
     //弱点撃破していたらfirstToughnessをリセット
-    resetEnemyFirstToughness(ctx);
+    resetEnemyFirstToughness();
     
 }
 
-void Welt::useUltimateToCharacter(Character& target, BattleContext& ctx, int select)
+void Welt::useUltimateToCharacter(Character& target, int select)
 {
 }
 
-void Welt::onBattleStart(BattleContext& ctx)
+void Welt::onBattleStart()
 {
     mTable.Inititalize(&status);
-    applyAdditional1GainEp(ctx);
+    applyAdditional1GainEp();
 }
 
-void Welt::onAlive(BattleContext& ctx)
+void Welt::onAlive()
 {
 }
 
-void Welt::onDead(BattleContext& ctx)
+void Welt::onDead()
 {
 }
 
-void Welt::onTurnStart(BattleContext& ctx)
+void Welt::onTurnStart()
 {
-    applyAdditional3(ctx);
+    applyAdditional3();
 }
 
-void Welt::onMyTurnStart(BattleContext& ctx)
-{
-}
-
-void Welt::onMyTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Welt::onMyTurnStart()
 {
 }
 
-void Welt::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Welt::onMyTurnEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Welt::onInspectEnemy(Enemy& target, Character& source, BattleContext& ctx, int select)
+void Welt::onTurnEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Welt::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+void Welt::onInspectEnemy(Enemy& target, Character& source, int select)
 {
 }
 
-void Welt::onInspectEnemyEnd(Enemy& target, Character& source, BattleContext& ctx, int select)
+void Welt::onOwnInspectEnemy(Enemy& target, int select)
 {
 }
 
-void Welt::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+void Welt::onInspectEnemyEnd(Enemy& target, Character& source, int select)
 {
 }
 
-void Welt::onAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
-{
-    applyAdditional1(targets, source, ctx);
-}
-
-void Welt::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Welt::onOwnInspectEnemyEnd(Enemy& target, int select)
 {
 }
 
-void Welt::onAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Welt::onAttack(std::vector<Enemy*>& targets, Character& source, int select)
+{
+    applyAdditional1(targets, source);
+}
+
+void Welt::onOwnAttack(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Welt::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Welt::onAttackEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Welt::onBasicAttackStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Welt::onOwnAttackEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Welt::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Welt::onBasicAttackStart(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Welt::onBasicAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Welt::onOwnBasicAttackStart(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Welt::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Welt::onBasicAttackEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Welt::onSkillStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Welt::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Welt::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Welt::onSkillStart(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Welt::onSkillEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Welt::onOwnSkillStart(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Welt::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Welt::onSkillEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Welt::onSkillToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Welt::onOwnSkillEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Welt::onOwnSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Welt::onSkillToCharacterStart(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Welt::onSkillToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Welt::onOwnSkillToCharacterStart(std::vector<Character*>& targets, int select)
 {
 }
 
-void Welt::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Welt::onSkillToCharacterEnd(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Welt::onUltimateStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Welt::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, int select)
 {
 }
 
-void Welt::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Welt::onUltimateStart(std::vector<Enemy*>& targets, Character& source, int select)
+{
+}
+
+void Welt::onOwnUltimateStart(std::vector<Enemy*>& targets, int select)
 {
     for(auto enemy : targets)
     {
@@ -734,95 +734,95 @@ void Welt::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, 
         if(isDebuffHit)
         {
             // デバフが命中した場合の処理をここに記述
-            applyUltImprisonedDebuff(*enemy, ctx);
-            applyUltSpdDownDebuff(*enemy, ctx);
-            applyUltActionPointDebuff(*enemy, ctx);
+            applyUltImprisonedDebuff(*enemy);
+            applyUltSpdDownDebuff(*enemy);
+            applyUltActionPointDebuff(*enemy);
         }
-        applyUltWeightlessDebuff(*enemy, ctx);
+        applyUltWeightlessDebuff(*enemy);
     }
 }
 
-void Welt::onUltimateEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Welt::onUltimateEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Welt::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Welt::onOwnUltimateEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Welt::onUltimateToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Welt::onUltimateToCharacterStart(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Welt::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Welt::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, int select)
 {
 }
 
-void Welt::onUltimateToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Welt::onUltimateToCharacterEnd(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Welt::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Welt::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, int select)
 {
 }
 
-void Welt::onFollowUpAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Welt::onFollowUpAttack(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Welt::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Welt::onOwnFollowUpAttack(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Welt::onFollowUpAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Welt::onFollowUpAttackEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Welt::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Welt::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Welt::onCriticalHit(Enemy& target, Character& source, BattleContext& ctx)
+void Welt::onCriticalHit(Enemy& target, Character& source)
 {
 }
 
-void Welt::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
+void Welt::onOwnCriticalHit(Enemy& target)
 {
 }
 
-void Welt::onHealStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Welt::onHealStart(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Welt::onHealEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Welt::onHealEnd(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Welt::onHealedStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Welt::onHealedStart(Character& source, std::vector<Character*>& targets, int select)
 {
 }
 
-void Welt::onHealedEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Welt::onHealedEnd(Character& source, std::vector<Character*>& targets, int select)
 {
 }
 
-void Welt::onOutSiderHealStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Welt::onOutSiderHealStart(Character& source, std::vector<Character*>& targets, int select)
 {
 }
 
-void Welt::onOutSiderHealEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Welt::onOutSiderHealEnd(Character& source, std::vector<Character*>& targets, int select)
 {
 }
 
-void Welt::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
+void Welt::onTakeDamaged(Enemy& target, int select)
 {
 }
 
-void Welt::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
+void Welt::onEnemyKilled(Enemy& target, int select)
 {
 }
 
-void Welt::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
+void Welt::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, Element element)
 {
     //遺物の処理
     //光円錐の処理
@@ -830,12 +830,12 @@ void Welt::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& 
     if(dmg < 0) dmg = 0;
 
     status.CurrentHp -= dmg;
-    applyBuffsByDamageTaken(*this, ctx);
+    applyBuffsByDamageTaken(*this);
     Status_ClampHp(&status);
     if(!isAlive())
     {
-        onDead(ctx);
-        applyBuffsByDeath(*this, ctx);
+        onDead();
+        applyBuffsByDeath(*this);
     }
 
     printf("[%s] %dダメージ -> %d/%d\n",
@@ -846,9 +846,9 @@ void Welt::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& 
     //遺物の処理
 }
 
-void Welt::onUltWeightlessDebuff(Enemy& target, BattleContext& ctx)
+void Welt::onUltWeightlessDebuff(Enemy& target)
 {
-    ActionPoints& ap = ctx.getActionPoints();
+    ActionPoints& ap = g_ctx->getActionPoints();
     TurnUnit* unit = ap.getSearchUnit(&target);
     if(unit)
     {
@@ -858,7 +858,7 @@ void Welt::onUltWeightlessDebuff(Enemy& target, BattleContext& ctx)
 }
 
 
-void Welt::applyAdditional1(std::vector<Enemy*>& target, Character& character, BattleContext& ctx)
+void Welt::applyAdditional1(std::vector<Enemy*>& target, Character& character)
 {
 
     for(auto& enemy : target)

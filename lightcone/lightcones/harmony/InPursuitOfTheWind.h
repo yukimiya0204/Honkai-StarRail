@@ -14,7 +14,7 @@
 class InPursuitOfTheWind : public Lightcone {
 public:
     InPursuitOfTheWind(int rank);
-void onBattleStart(BattleContext& ctx, CharacterID characterId) override;
+void onBattleStart(CharacterID characterId) override;
 private:
 
     InPursuitOfTheWindTables mTable;

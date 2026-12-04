@@ -2,17 +2,11 @@
 
 #include "../../../../Calc.h"
 #include "../../../../../../common/parameters/characterParameters/nihility/SilverWolfTables/SilverWolfTables.h"
-//@class : SilverWolfDamageCalc :
+//@class : SilverWolfDamageCalc : 銀狼ダメージ計算
 //
-//@class : detail
+//@class : detail : 実装済み
 // @@
-//
-//@class public
-// @func : Damage
-// @func : Basic_DamageCalc
-// @func : Skill_DamageCalc
-// @func : Ult_DamageCalc
-// @func : Basic_HitCount
+	
 
 class SilverWolfDamageCalc : public Calc {
 public:
@@ -21,17 +15,17 @@ public:
 	void SetTable(void* table) override;
 	float Damage(Character* c, Enemy* e, AttackType type,
 		int HitCount, 
-		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2) override;
 private:
 	SilverWolfTables* mTable;
 	float Basic_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
-		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2) override;
 	float Skill_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
-		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2) override;
 	float Ult_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
-		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2) override;
 	float Basic_HitCount(int hitCount);
 };

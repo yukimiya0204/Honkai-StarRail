@@ -24,9 +24,9 @@ AutomatonBeetle::AutomatonBeetle(){
 
 AutomatonBeetle::~AutomatonBeetle() {}
 
-void AutomatonBeetle::act(BattleContext& ctx) {
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+void AutomatonBeetle::act() {
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
     float dmg = 0.0f;
 
     int idx = mDamageCalc.AggroTargetSelect(party);  
@@ -35,7 +35,7 @@ void AutomatonBeetle::act(BattleContext& ctx) {
     printf("[%s] %s に攻撃！\n",
         name.c_str(), target->status.name.c_str());
 
-    dmg = mDamageCalc.EnemyDamage(target, this, ActType_1, -1, false, 0.0f, 0.0f, ctx);
+    dmg = mDamageCalc.EnemyDamage(target, this, ActType_1, -1, false, 0.0f, 0.0f);
     printf("[%s] 与ダメージ : %d\n", name.c_str(), static_cast<int>(dmg));
     BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(target), false, static_cast<int>(dmg), "EtoC", "enemy");
     printf("[%s] 攻撃: %s に %d ダメージ\n", name.c_str(), target->status.name.c_str(), static_cast<int>(dmg));
@@ -46,17 +46,17 @@ void AutomatonBeetle::act(BattleContext& ctx) {
         canBeTakenDamage = false;
     }
 
-    target->takeDamage(static_cast<int>(dmg), id, enemy_id, ctx, ELEMENT_PHYSICAL);
-    onAttack(*target, ctx, idx);
+    target->takeDamage(static_cast<int>(dmg), id, enemy_id, ELEMENT_PHYSICAL);
+    onAttack(*target, idx);
 }
 
 
  //=======ダメージ・回復=======
 void AutomatonBeetle::takeDamage(int dmg, Character* source,
-    std::string type, BattleContext& ctx)
+    std::string type)
 {
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
 
         printf("[finalDmg]受け取り : %d\n", dmg);
         if(dmg < 0) dmg = 0;
@@ -67,15 +67,15 @@ void AutomatonBeetle::takeDamage(int dmg, Character* source,
             return;
         }
 
-        onTakeDamage(*source, ctx);
+        onTakeDamage(*source);
         status.CurrentHp -= dmg;
         Status_ClampHp(&status);
         printf("current hp : %d\n", status.CurrentHp);
         if(status.CurrentHp == 0){
-            IfKilledEnemy(ctx);
+            IfKilledEnemy();
             for(Character* c : party)
             {
-                c->onEnemyKilled(*this, ctx, 0);
+                c->onEnemyKilled(*this, 0);
             }
 
         }
@@ -85,7 +85,7 @@ void AutomatonBeetle::takeDamage(int dmg, Character* source,
         status.CurrentHp, status.MaxHp);
 }
 
-void AutomatonBeetle::checkTargetable(BattleContext& ctx) 
+void AutomatonBeetle::checkTargetable() 
 {
     if(haveShield){
         canBeTakenDamage = false;

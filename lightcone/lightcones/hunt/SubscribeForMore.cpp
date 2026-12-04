@@ -14,9 +14,9 @@ SubscribeForMore::SubscribeForMore(int rank)
 
 
 
-void SubscribeForMore::onEquip(BattleContext& ctx, CharacterID characterId)
+void SubscribeForMore::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry basicBuff = {};
     basicBuff.sourceId = character->id;
     basicBuff.uniqueId = -1;
@@ -37,9 +37,9 @@ void SubscribeForMore::onEquip(BattleContext& ctx, CharacterID characterId)
     character->addBuff(skillBuff);
 }
 
-void SubscribeForMore::onTurnStart(BattleContext& ctx, CharacterID characterId)
+void SubscribeForMore::onTurnStart(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if(character->canUseUltimate() && !isActivated)
     {
         BuffEntry basicBuff = {};

@@ -14,14 +14,7 @@ class MutualDemise : public Lightcone {
 public:
     MutualDemise(int rank);
     
-    void onTurnStart//@class : MutualDemise :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-(BattleContext& ctx, CharacterID characterId) override;
+    void onTurnStart(CharacterID characterId) override;
 
 private:
     

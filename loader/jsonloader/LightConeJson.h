@@ -18,13 +18,6 @@
 class LightconeJson : public JsonLoader{
 public:
     //光円錐を読み込む
-    static Lightcone loadlightcone(co//@class : LightconeJson :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-nst std::string& Character);
+    static Lightcone loadlightcone(const std::string& Character);
     static Lightcone loadlightconeByKey(const std::string& key);
 };

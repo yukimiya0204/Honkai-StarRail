@@ -17,9 +17,9 @@ ItsShowtime::ItsShowtime(int rank)
 
 
 
-void ItsShowtime::onBattleStart(BattleContext& ctx , CharacterID characterId)
+void ItsShowtime::onBattleStart(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if(character->status.EffectHit >= threshold)
     {
         BuffEntry buff = {};
@@ -39,9 +39,9 @@ void ItsShowtime::onBattleStart(BattleContext& ctx , CharacterID characterId)
     }
 }
 
-void ItsShowtime::onTurnStart(BattleContext& ctx, CharacterID characterId)
+void ItsShowtime::onTurnStart(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if(character->status.EffectHit >= threshold)
     {
         if(!character->isBuffIdActive(BUFFID_ITS_SHOWTIME_ATK_UP))
@@ -70,9 +70,9 @@ void ItsShowtime::onTurnStart(BattleContext& ctx, CharacterID characterId)
     }
 }
 
-void ItsShowtime::onDebuffApplied(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
+void ItsShowtime::onDebuffApplied(Enemy* enemy, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if(character->isBuffIdActive(BUFFID_ITS_SHOWTIME_DMG_ALL_UP))
     {
         BuffEntry* buff = character->getCharacterBuff(BUFFID_ITS_SHOWTIME_DMG_ALL_UP);

@@ -13,15 +13,8 @@
 
 class ATrailOfBygoneBlood : public Lightcone {
 public:
-    ATrailOfBygoneBlood(int rank//@class : ATrailOfBygoneBlood :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-);
-    void onEquip(BattleContext& ctx, CharacterID characterId) override;
+    ATrailOfBygoneBlood(int rank);
+    void onEquip(CharacterID characterId) override;
 private:
 
     ATrailOfBygoneBloodTables mTable;

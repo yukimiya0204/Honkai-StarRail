@@ -32,7 +32,7 @@ int Bailu::getUltBuffAbleCount()
 }
 
 //生生バフを適用する。すでに持っていた時は継続ターン+1
-void Bailu::applyUltBuff(Character& target, BattleContext& ctx)
+void Bailu::applyUltBuff(Character& target)
 {
     if(target.isBuffIdActive(BUFFID_BAILU_ULT_BUFF))
     {
@@ -60,11 +60,11 @@ void Bailu::applyUltBuff(Character& target, BattleContext& ctx)
     printf("[%s] 反撃バフが適用されました。\n", status.name.c_str());
     target.addBuff(buff);
     }
-    applyAdditional3(target, ctx);
+    applyAdditional3(target);
 }
 
 // 回復したとき、味方の最大HPを超えたら、最大HP上昇のバフを付与する
-void Bailu::applyAdditional1(Character& target, BattleContext& ctx)
+void Bailu::applyAdditional1(Character& target)
 {
     if(!status.additionalAbility1_isOn) return;
     BuffEntry buff;
@@ -89,7 +89,7 @@ void Bailu::applyAdditional1(Character& target, BattleContext& ctx)
 }
 
 
-void Bailu::applyAdditional3(Character& target, BattleContext& ctx)
+void Bailu::applyAdditional3(Character& target)
 {
     if(!status.additionalAbility3_isOn) return;
      BuffEntry buff;
@@ -119,10 +119,10 @@ Bailu::~Bailu()
 
 
 
-void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
+void Bailu::useBasicAttack(Enemy& target, int select)
 {
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     bool isCrit = false;
@@ -131,20 +131,20 @@ void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightcone->onFirstBasiclightcone(ctx, targetEnemies, select, id);
+    lightcone->onFirstBasiclightcone(targetEnemies, select, id);
     //キャラの処理
-    onFirstBasicCharacter(targetEnemies, ctx, select);
+    onFirstBasicCharacter(targetEnemies, select);
     
     //EPの追加
     gainEP(mTable.getBasicAttackEP());
 
-    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
+    lightcone->onFirstInspectEnemylightcone(&target, id);
     if(!target.isTargetable())
     {
         //ログに追加
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total");
     }
     //敵が攻撃可能なとき
     else
@@ -153,45 +153,45 @@ void Bailu::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         isCrit = isCritical();
 
         //ダメージ計算
-        dmg = mDamageCalc.Damage(this, &target, Basic, -1, isCrit, 0.0f, 0.0f, ctx);
+        dmg = mDamageCalc.Damage(this, &target, Basic, -1, isCrit, 0.0f, 0.0f);
         dmg_total += dmg;
 
-        reductionToughness(target, mTable.getBasicAttackReduction(), ELEMENT_LIGHTNING, ctx);
+        reductionToughness(target, mTable.getBasicAttackReduction(), ELEMENT_LIGHTNING);
 
         //ログに追加
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "basic_total" );
-        lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
+        lightcone->onCriticalHitlightcone(&target, isCrit, id);
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);   
+        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total");   
     }
-    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
+    lightcone->onLastInspectEnemylightcone(&target, id);
     
     //遺物の処理
     //光円錐の処理
-    lightcone->onLastBasiclightcone(ctx, targetEnemies, select, id);
+    lightcone->onLastBasiclightcone(targetEnemies, select, id);
     //キャラの処理
-    onLastBasicCharacter(targetEnemies, ctx, select);
+    onLastBasicCharacter(targetEnemies, select);
     //この先固定の処理
-    checkTargetableForEnemies(targetEnemies, ctx);
+    checkTargetableForEnemies(targetEnemies);
     //弱点撃破していたらfirstToughnessをリセット
-    resetEnemyFirstToughness(ctx);
+    resetEnemyFirstToughness();
 }
 
-void Bailu::useSkill(Enemy& target, BattleContext& ctx, int select)
+void Bailu::useSkill(Enemy& target, int select)
 {
 }
 
-void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int select)
+void Bailu::useSkillToCharacter(Character& target, int select)
 {
     printf("[%s]スキル使用\n", status.name.c_str());
-    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Character*>& party = g_ctx->getParty();
     std::vector<Character*> targetCharacters;
     targetCharacters.push_back(&target);
     //遺物の処理
     //光円錐の処理
-    lightcone->onFirstSkillHeallightcone(ctx, targetCharacters, select, id);
+    lightcone->onFirstSkillHeallightcone(targetCharacters, select, id);
     //キャラの処理
-    onFirstSkillHealCharacter(targetCharacters, ctx, select);
+    onFirstSkillHealCharacter(targetCharacters, select);
     //EPの追加
     gainEP(mTable.getSkillEP());
 
@@ -203,7 +203,7 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
     //キャラの処理
     if(target.status.CurrentHp >= target.status.MaxHp)
     {
-        applyAdditional1(target, ctx);
+        applyAdditional1(target);
     }
     //ログに追加
     BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(healAmount), "CtoC", "heal" );
@@ -224,7 +224,7 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
         //キャラの処理
         if(party[idx]->status.CurrentHp >= party[idx]->status.MaxHp)
         {
-            applyAdditional1(*party[idx], ctx);
+            applyAdditional1(*party[idx]);
         }
 
         //ログに追加
@@ -236,18 +236,18 @@ void Bailu::useSkillToCharacter(Character& target, BattleContext& ctx, int selec
 
     //遺物の処理
     //光円錐の処理
-    lightcone->onLastSkillHeallightcone(ctx, targetCharacters, select, id);
+    lightcone->onLastSkillHeallightcone(targetCharacters, select, id);
     //キャラの処理
-    onLastSkillHealCharacter(targetCharacters, ctx, select);
+    onLastSkillHealCharacter(targetCharacters, select);
 }
 
-void Bailu::useUltimate(Enemy& target, BattleContext& ctx, int select)
+void Bailu::useUltimate(Enemy& target, int select)
 {
 }
 
-void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int select)
+void Bailu::useUltimateToCharacter(Character& target, int select)
 {
-    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Character*>& party = g_ctx->getParty();
     std::vector<Character*> targetCharacters;
     for(auto& member : party)
     {
@@ -255,9 +255,9 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
     }
     //遺物の処理
     //光円錐の処理
-    lightcone->onFirstUltimateHeallightcone(ctx, targetCharacters, select, id);
+    lightcone->onFirstUltimateHeallightcone(targetCharacters, select, id);
     //キャラの処理
-    onFirstUltimateHealCharacter(targetCharacters, ctx, select);
+    onFirstUltimateHealCharacter(targetCharacters, select);
 
     //EPの追加と消費
     consumeEP();
@@ -270,226 +270,226 @@ void Bailu::useUltimateToCharacter(Character& target, BattleContext& ctx, int se
     {
         float healAmount = mDamageCalc.Heal(status, member->status, Ultimate_Heal, 0.0f, 0.0f);
         //キャラの処理
-        onHealStart(targetCharacters, *this, ctx, select);
-        member->onHealedStart(*this, targetCharacters, ctx, select);
+        onHealStart(targetCharacters, *this, select);
+        member->onHealedStart(*this, targetCharacters, select);
         member->heal(healAmount);
 
         //ログに追加
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(member), false, static_cast<int>(healAmount), "CtoC", "heal" );
         //遺物の処理
         //キャラの処理
-        applyUltBuff(*member, ctx);
+        applyUltBuff(*member);
         if(member->status.CurrentHp >= member->status.MaxHp)
         {
-            applyAdditional1(*member, ctx);
+            applyAdditional1(*member);
         }
     }
     //遺物の処理
     //光円錐の処理
-    lightcone->onLastUltimateHeallightcone(ctx, targetCharacters, select, id);
+    lightcone->onLastUltimateHeallightcone(targetCharacters, select, id);
     //キャラの処理
-    onLastUltimateHealCharacter(targetCharacters, ctx, select);
+    onLastUltimateHealCharacter(targetCharacters, select);
 }
 
-void Bailu::onBattleStart(BattleContext& ctx)
+void Bailu::onBattleStart()
 {
     mTable.Inititalize(&status);
 }
 
-void Bailu::onAlive(BattleContext& ctx)
+void Bailu::onAlive()
 {
 }
 
-void Bailu::onDead(BattleContext& ctx)
+void Bailu::onDead()
 {   
 }
 
-void Bailu::onTurnStart(BattleContext& ctx)
+void Bailu::onTurnStart()
 {   
 }
 
-void Bailu::onMyTurnStart(BattleContext& ctx)
+void Bailu::onMyTurnStart()
 {
 }
 
-void Bailu::onMyTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bailu::onMyTurnEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Bailu::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bailu::onTurnEnd(std::vector<Enemy*>& targets, int select)
 {   
 }
 
-void Bailu::onInspectEnemy(Enemy& target, Character& source, BattleContext& ctx, int select)
+void Bailu::onInspectEnemy(Enemy& target, Character& source, int select)
 {
 }
 
-void Bailu::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+void Bailu::onOwnInspectEnemy(Enemy& target, int select)
 {
 }
 
-void Bailu::onInspectEnemyEnd(Enemy& target, Character& source, BattleContext& ctx, int select)
+void Bailu::onInspectEnemyEnd(Enemy& target, Character& source, int select)
 {
 }
 
-void Bailu::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+void Bailu::onOwnInspectEnemyEnd(Enemy& target, int select)
 {
 }
 
-void Bailu::onAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Bailu::onAttack(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Bailu::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bailu::onOwnAttack(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Bailu::onAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Bailu::onAttackEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Bailu::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bailu::onOwnAttackEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Bailu::onBasicAttackStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Bailu::onBasicAttackStart(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Bailu::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bailu::onOwnBasicAttackStart(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Bailu::onBasicAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Bailu::onBasicAttackEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Bailu::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bailu::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Bailu::onSkillStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Bailu::onSkillStart(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Bailu::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bailu::onOwnSkillStart(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Bailu::onSkillEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Bailu::onSkillEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Bailu::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bailu::onOwnSkillEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Bailu::onSkillToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Bailu::onSkillToCharacterStart(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Bailu::onOwnSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Bailu::onOwnSkillToCharacterStart(std::vector<Character*>& targets, int select)
 {
 }
 
-void Bailu::onSkillToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Bailu::onSkillToCharacterEnd(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Bailu::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Bailu::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, int select)
 {
 }
 
-void Bailu::onUltimateStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Bailu::onUltimateStart(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Bailu::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bailu::onOwnUltimateStart(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Bailu::onUltimateEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Bailu::onUltimateEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Bailu::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bailu::onOwnUltimateEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Bailu::onUltimateToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Bailu::onUltimateToCharacterStart(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Bailu::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Bailu::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, int select)
 {
 }
 
-void Bailu::onUltimateToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Bailu::onUltimateToCharacterEnd(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Bailu::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Bailu::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, int select)
 {
 }
 
-void Bailu::onFollowUpAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Bailu::onFollowUpAttack(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Bailu::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bailu::onOwnFollowUpAttack(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Bailu::onFollowUpAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Bailu::onFollowUpAttackEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Bailu::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Bailu::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Bailu::onCriticalHit(Enemy& target, Character& source, BattleContext& ctx)
+void Bailu::onCriticalHit(Enemy& target, Character& source)
 {
 }
 
-void Bailu::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
+void Bailu::onOwnCriticalHit(Enemy& target)
 {
 }
 
-void Bailu::onHealStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Bailu::onHealStart(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Bailu::onHealEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Bailu::onHealEnd(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Bailu::onHealedStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Bailu::onHealedStart(Character& source, std::vector<Character*>& targets, int select)
 {
 }
 
-void Bailu::onHealedEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Bailu::onHealedEnd(Character& source, std::vector<Character*>& targets, int select)
 {
 }
 
-void Bailu::onOutSiderHealStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Bailu::onOutSiderHealStart(Character& source, std::vector<Character*>& targets, int select)
 {
 }
 
-void Bailu::onOutSiderHealEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Bailu::onOutSiderHealEnd(Character& source, std::vector<Character*>& targets, int select)
 {
 }
 
-void Bailu::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
+void Bailu::onTakeDamaged(Enemy& target, int select)
 {
 }
 
-void Bailu::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
+void Bailu::onEnemyKilled(Enemy& target, int select)
 {
 }
 
 
-void Bailu::onUltHeal(Character& target, BuffEntry& buff, BattleContext& ctx)
+void Bailu::onUltHeal(Character& target, BuffEntry& buff)
 {
     if(buff.ableCount <= 0) return;
     buff.ableCount--;
@@ -499,12 +499,12 @@ void Bailu::onUltHeal(Character& target, BuffEntry& buff, BattleContext& ctx)
 
     if(target.status.CurrentHp >= target.status.MaxHp)
     {
-        applyAdditional1(target, ctx);
+        applyAdditional1(target);
     }
 }
 
 // 自身以外味方が死亡したときに１度だけ復活させる
-void Bailu::applyGiftForDeath(Character& target, BattleContext& ctx)
+void Bailu::applyGiftForDeath(Character& target)
 {
     float healAmount = mDamageCalc.Heal(status, target.status, Gift2_Heal, 0.0f, 0.0f);
     target.heal(healAmount);

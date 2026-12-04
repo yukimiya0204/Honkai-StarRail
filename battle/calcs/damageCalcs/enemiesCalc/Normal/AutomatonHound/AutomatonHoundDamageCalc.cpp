@@ -1,6 +1,7 @@
 #include "AutomatonHoundDamageCalc.h"
 #include "..\..\..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\..\..\character\Character.h"
+#include "../../../../../BattleContext.h"
 
 AutomatonHoundDamageCalc::AutomatonHoundDamageCalc() {}
 
@@ -8,14 +9,14 @@ AutomatonHoundDamageCalc::~AutomatonHoundDamageCalc() {}
 
 float AutomatonHoundDamageCalc::EnemyDamage(Character* c, Enemy* e, 
     ActType type, int HitCount,
-	bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {
+	bool isCrit, float parameter1, float parameter2) {
 	switch(type) {
-        case ActType_1: return VerticalStrike(c, e, HitCount, isCrit, ctx);
+        case ActType_1: return VerticalStrike(c, e, HitCount, isCrit);
         default: return 0.0f;
 	}
 }
 
-float AutomatonHoundDamageCalc::VerticalStrike(Character* c, Enemy* e, int HitCount, bool isCrit, BattleContext& ctx) {
+float AutomatonHoundDamageCalc::VerticalStrike(Character* c, Enemy* e, int HitCount, bool isCrit) {
     
     float dmg = Damage_calc(
         BaseDmg_calc(e->status.Atk, mTable.getAttackRate(), 0),

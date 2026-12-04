@@ -1,6 +1,7 @@
 #include "SilverWolfDamageCalc.h"
 #include "..\..\..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\..\..\character\Character.h"
+#include "../../../../../BattleContext.h"
 
 SilverWolfDamageCalc::SilverWolfDamageCalc() {}
 SilverWolfDamageCalc::~SilverWolfDamageCalc() {}
@@ -12,21 +13,21 @@ void SilverWolfDamageCalc::SetTable(void* table)
 
 float SilverWolfDamageCalc::Damage(Character* c, Enemy* e, AttackType type, 
 	int HitCount, 
-	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2)
 {
 
 	switch(type)
 	{
-		case Basic: return Basic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
-		case Skill: return Skill_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
-		case Ultimate: return Ult_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+		case Basic: return Basic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
+		case Skill: return Skill_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
+		case Ultimate: return Ult_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
 		default: return 0.0f;
 	}
 }
 
 float SilverWolfDamageCalc::Basic_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
-	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2)
 {
 	float dmg = Damage_calc
             (
@@ -47,7 +48,7 @@ float SilverWolfDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
 
 float SilverWolfDamageCalc::Skill_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
-	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2)
 {
 	float dmg = Damage_calc
         (
@@ -69,12 +70,12 @@ float SilverWolfDamageCalc::Skill_DamageCalc(Character* c, Enemy* e,
 
 float SilverWolfDamageCalc::Ult_DamageCalc(Character* c, Enemy* e, 
 	int HitCount, 
-	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2)
 {
 
 	float dmg = Damage_calc
         (
-            BaseDmg_calc(c->status.realAtk, mTable->getUltTrajectoryMultiplier(), BaseDmg_Additive_calc(c, ctx, e, "ult")),
+            BaseDmg_calc(c->status.realAtk, mTable->getUltTrajectoryMultiplier(), BaseDmg_Additive_calc(c, e, "ult")),
             DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
             DamageCoefficient_calc(c->status.quantum_DMG_Boost, c->status.ult_DMG_Boost),
             WeakMultiplier(c->status.weaken),

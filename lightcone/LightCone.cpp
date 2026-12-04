@@ -30,23 +30,23 @@ void Lightcone::print() const{
 //-------------------------------
 //first basic attack 
 //-------------------------------
-void Lightcone::onFirstBasiclightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
+void Lightcone::onFirstBasiclightcone(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
     if(character->isSamePath)
     {
-        onWarmerAttack(ctx, targetEnemies, select, characterId);
-        onWarmerBasicAttack(ctx, targetEnemies, select, characterId);
+        onWarmerAttack(targetEnemies, select, characterId);
+        onWarmerBasicAttack(targetEnemies, select, characterId);
     }
     //キャラの処理
     for(int i = 0; i < party.size(); ++i)
     {
         if(party[i] != character && party[i]->isSamePath)
         {
-            party[i]->lightcone->onAttack(ctx, targetEnemies, select, party[i]->id);
-            party[i]->lightcone->onBasicAttack(ctx, targetEnemies, select, party[i]->id);
+            party[i]->lightcone->onAttack(targetEnemies, select, party[i]->id);
+            party[i]->lightcone->onBasicAttack(targetEnemies, select, party[i]->id);
         }
     }
 }
@@ -54,22 +54,22 @@ void Lightcone::onFirstBasiclightcone(BattleContext& ctx, std::vector<Enemy*>& t
 //-------------------------------
 //first skill attack  
 //-------------------------------
-void Lightcone::onFirstSkilllightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
+void Lightcone::onFirstSkilllightcone(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*>& party = ctx.getParty();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*>& party = g_ctx->getParty();
     if(character->isSamePath) 
     {
-        onWarmerAttack(ctx, targetEnemies, select, characterId);
-        onWarmerSkill(ctx, targetEnemies, select, characterId);  
+        onWarmerAttack(targetEnemies, select, characterId);
+        onWarmerSkill(targetEnemies, select, characterId);  
     }
 
     for(int i = 0; i < party.size(); ++i)
     {
         if(party[i] != character && party[i]->isSamePath)
         {
-            party[i]->lightcone->onAttack(ctx, targetEnemies, select, party[i]->id);
-            party[i]->lightcone->onSkill(ctx, targetEnemies, select, party[i]->id);
+            party[i]->lightcone->onAttack(targetEnemies, select, party[i]->id);
+            party[i]->lightcone->onSkill(targetEnemies, select, party[i]->id);
         }
     }
 
@@ -79,19 +79,19 @@ void Lightcone::onFirstSkilllightcone(BattleContext& ctx, std::vector<Enemy*>& t
 //-------------------------------
 //first skill buff
 //-------------------------------
-void Lightcone::onFirstSkillBufflightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
+void Lightcone::onFirstSkillBufflightcone(std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*>& party = ctx.getParty();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*>& party = g_ctx->getParty();
     if(character->isSamePath) 
     {
-        onWarmerSkillToCharacter(ctx, targetCharacters, select, characterId);
+        onWarmerSkillToCharacter(targetCharacters, select, characterId);
     }
     for(int i = 0; i < party.size(); ++i)
     {
         if(party[i] != character && party[i]->isSamePath)
         {
-            party[i]->lightcone->onSkillToCharacter(ctx, targetCharacters, select, party[i]->id);
+            party[i]->lightcone->onSkillToCharacter(targetCharacters, select, party[i]->id);
         }
     }
 }
@@ -99,21 +99,21 @@ void Lightcone::onFirstSkillBufflightcone(BattleContext& ctx, std::vector<Charac
 //-------------------------------
 //first skill shield
 //-------------------------------
-void Lightcone::onFirstSkillShieldlightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
+void Lightcone::onFirstSkillShieldlightcone(std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*>& party = ctx.getParty();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*>& party = g_ctx->getParty();
     if(character->isSamePath) 
     {
-        onWarmerSkillToCharacter(ctx, targetCharacters, select, characterId);
-        onWarmerShield(ctx, targetCharacters, select, characterId);
+        onWarmerSkillToCharacter(targetCharacters, select, characterId);
+        onWarmerShield(targetCharacters, select, characterId);
     }
     for(int i = 0; i < party.size(); ++i)
     {
         if(party[i] != character && party[i]->isSamePath)
         {
-            party[i]->lightcone->onSkillToCharacter(ctx, targetCharacters, select, party[i]->id);
-            party[i]->lightcone->onShield(ctx, targetCharacters, select, party[i]->id);
+            party[i]->lightcone->onSkillToCharacter(targetCharacters, select, party[i]->id);
+            party[i]->lightcone->onShield(targetCharacters, select, party[i]->id);
         }
     }
 }
@@ -121,21 +121,21 @@ void Lightcone::onFirstSkillShieldlightcone(BattleContext& ctx, std::vector<Char
 //-------------------------------
 //first skill heal
 //-------------------------------
-void Lightcone::onFirstSkillHeallightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
+void Lightcone::onFirstSkillHeallightcone(std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*>& party = ctx.getParty();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*>& party = g_ctx->getParty();
     if(character->isSamePath) 
     {
-        onWarmerSkillToCharacter(ctx, targetCharacters, select, characterId);
-        onWarmerHeal(ctx, targetCharacters, select, characterId);
+        onWarmerSkillToCharacter(targetCharacters, select, characterId);
+        onWarmerHeal(targetCharacters, select, characterId);
     }
     for(int i = 0; i < party.size(); ++i)
     {
         if(party[i] != character && party[i]->isSamePath)
         {
-            party[i]->lightcone->onSkillToCharacter(ctx, targetCharacters, select, party[i]->id);
-            party[i]->lightcone->onHeal(ctx, targetCharacters, select, party[i]->id);
+            party[i]->lightcone->onSkillToCharacter(targetCharacters, select, party[i]->id);
+            party[i]->lightcone->onHeal(targetCharacters, select, party[i]->id);
         }
     }
 }
@@ -143,23 +143,23 @@ void Lightcone::onFirstSkillHeallightcone(BattleContext& ctx, std::vector<Charac
 //-------------------------------
 //first ultimate attack
 //-------------------------------
-void Lightcone::onFirstUltimatelightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
+void Lightcone::onFirstUltimatelightcone(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
     if(character->isSamePath)
     {
-        onWarmerUltimate(ctx, targetEnemies, select, characterId);
-        onWarmerAttack(ctx, targetEnemies, select, characterId);
+        onWarmerUltimate(targetEnemies, select, characterId);
+        onWarmerAttack(targetEnemies, select, characterId);
     }
 
     for(int i = 0; i < party.size(); ++i)
     {
         if(party[i] != character && party[i]->isSamePath)
         {
-            party[i]->lightcone->onUltimate(ctx, targetEnemies, select, party[i]->id);
-            party[i]->lightcone->onAttack(ctx, targetEnemies, select, party[i]->id);
+            party[i]->lightcone->onUltimate(targetEnemies, select, party[i]->id);
+            party[i]->lightcone->onAttack(targetEnemies, select, party[i]->id);
         } 
     }
 }
@@ -167,19 +167,19 @@ void Lightcone::onFirstUltimatelightcone(BattleContext& ctx, std::vector<Enemy*>
 //-------------------------------
 //first ultimate buff
 //-------------------------------
-void Lightcone::onFirstUltimateBufflightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
+void Lightcone::onFirstUltimateBufflightcone(std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*>& party = ctx.getParty();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*>& party = g_ctx->getParty();
     if(character->isSamePath) 
     {
-        onWarmerUltimateToCharacter(ctx, targetCharacters, select, characterId);
+        onWarmerUltimateToCharacter(targetCharacters, select, characterId);
     }
     for(int i = 0; i < party.size(); ++i)
     {
         if(party[i] != character && party[i]->isSamePath)
         {
-            party[i]->lightcone->onUltimateToCharacter(ctx, targetCharacters, select, party[i]->id);
+            party[i]->lightcone->onUltimateToCharacter(targetCharacters, select, party[i]->id);
         }
     }
 }
@@ -187,21 +187,21 @@ void Lightcone::onFirstUltimateBufflightcone(BattleContext& ctx, std::vector<Cha
 //-------------------------------
 //fisrt ultimate shield 
 //-------------------------------
-void Lightcone::onFirstUltimateShieldlightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
+void Lightcone::onFirstUltimateShieldlightcone(std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*>& party = ctx.getParty();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*>& party = g_ctx->getParty();
     if(character->isSamePath) 
     {
-        onWarmerUltimateToCharacter(ctx, targetCharacters, select, characterId);
-        onWarmerShield(ctx, targetCharacters, select, characterId);
+        onWarmerUltimateToCharacter(targetCharacters, select, characterId);
+        onWarmerShield(targetCharacters, select, characterId);
     }
     for(int i = 0; i < party.size(); ++i)
     {
         if(party[i] != character && party[i]->isSamePath)
         {
-            party[i]->lightcone->onUltimateToCharacter(ctx, targetCharacters, select, party[i]->id);
-            party[i]->lightcone->onShield(ctx, targetCharacters, select, party[i]->id);
+            party[i]->lightcone->onUltimateToCharacter(targetCharacters, select, party[i]->id);
+            party[i]->lightcone->onShield(targetCharacters, select, party[i]->id);
         }
     }
 }
@@ -209,22 +209,22 @@ void Lightcone::onFirstUltimateShieldlightcone(BattleContext& ctx, std::vector<C
 //-------------------------------
 //first ultimate heal
 //-------------------------------
-void Lightcone::onFirstUltimateHeallightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
+void Lightcone::onFirstUltimateHeallightcone(std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*>& party = ctx.getParty();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*>& party = g_ctx->getParty();
     if(character->isSamePath)
     {
-        onWarmerUltimateToCharacter(ctx, targetCharacters, select, characterId);
-        onWarmerHeal(ctx, targetCharacters, select, characterId);
+        onWarmerUltimateToCharacter(targetCharacters, select, characterId);
+        onWarmerHeal(targetCharacters, select, characterId);
     }
 
     for(int i = 0; i < party.size(); ++i)
     {
         if(party[i] != character && party[i]->isSamePath)
         {
-            party[i]->lightcone->onUltimateToCharacter(ctx, targetCharacters, select, party[i]->id);
-            party[i]->lightcone->onHeal(ctx, targetCharacters, select, party[i]->id);
+            party[i]->lightcone->onUltimateToCharacter(targetCharacters, select, party[i]->id);
+            party[i]->lightcone->onHeal(targetCharacters, select, party[i]->id);
         }
     }
 
@@ -233,23 +233,23 @@ void Lightcone::onFirstUltimateHeallightcone(BattleContext& ctx, std::vector<Cha
 //-------------------------------
 //first follow up attack
 //-------------------------------
-void Lightcone::onFirstFollowUpAttacklightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
+void Lightcone::onFirstFollowUpAttacklightcone(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
     if(character->isSamePath)
     {
-        onWarmerFollowUpAttack(ctx, targetEnemies, select, characterId);
-        onWarmerAttack(ctx, targetEnemies, select, characterId);
+        onWarmerFollowUpAttack(targetEnemies, select, characterId);
+        onWarmerAttack(targetEnemies, select, characterId);
     }
 
     for(int i = 0; i < party.size(); ++i)
     {
         if(party[i] != character && party[i]->isSamePath)
         {
-            party[i]->lightcone->onFollowUpAttack(ctx, targetEnemies, select, party[i]->id);
-            party[i]->lightcone->onAttack(ctx, targetEnemies, select, party[i]->id);
+            party[i]->lightcone->onFollowUpAttack(targetEnemies, select, party[i]->id);
+            party[i]->lightcone->onAttack(targetEnemies, select, party[i]->id);
         } 
     }
 }
@@ -257,20 +257,20 @@ void Lightcone::onFirstFollowUpAttacklightcone(BattleContext& ctx, std::vector<E
 //-------------------------------
 //あとはai
 //-------------------------------
-void Lightcone::onLastBasiclightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
+void Lightcone::onLastBasiclightcone(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
 
     if(character->isSamePath)
     {
-        onWarmerAttackEnd(ctx, targetEnemies, select, characterId);
-        onWarmerBasicAttackEnd(ctx, targetEnemies, select, characterId);
+        onWarmerAttackEnd(targetEnemies, select, characterId);
+        onWarmerBasicAttackEnd(targetEnemies, select, characterId);
         for(Enemy* enemy : targetEnemies)
         {
-            if(enemy->isFirstToughnessBreak()) onWarmerBreakEff(ctx, targetEnemies, select, characterId);
-            if(!enemy->isAlive()) onWarmerKill(ctx, targetEnemies, select, characterId);
+            if(enemy->isFirstToughnessBreak()) onWarmerBreakEff(targetEnemies, select, characterId);
+            if(!enemy->isAlive()) onWarmerKill(targetEnemies, select, characterId);
         }
     }
 
@@ -278,32 +278,32 @@ void Lightcone::onLastBasiclightcone(BattleContext& ctx, std::vector<Enemy*>& ta
     {
         if(party[i]->isSamePath && party[i] != character)
         {
-            party[i]->lightcone->onBasicAttackEnd(ctx, targetEnemies, select, party[i]->id);
-            party[i]->lightcone->onAttackEnd(ctx, targetEnemies, select, party[i]->id);
+            party[i]->lightcone->onBasicAttackEnd(targetEnemies, select, party[i]->id);
+            party[i]->lightcone->onAttackEnd(targetEnemies, select, party[i]->id);
             for(auto enemy : targetEnemies)
             {
-                if(enemy->isFirstToughnessBreak())      party[i]->lightcone->onBreakEff(ctx, targetEnemies, select, party[i]->id);
-                if(!enemy->isAlive())                   party[i]->lightcone->onKill(ctx, targetEnemies, select, party[i]->id);
+                if(enemy->isFirstToughnessBreak())      party[i]->lightcone->onBreakEff(targetEnemies, select, party[i]->id);
+                if(!enemy->isAlive())                   party[i]->lightcone->onKill(targetEnemies, select, party[i]->id);
             }
-            if(character->isCritOnAttack)               party[i]->lightcone->onCriticalHitOnAttack(ctx, targetEnemies, select, party[i]->id);
+            if(character->isCritOnAttack)               party[i]->lightcone->onCriticalHitOnAttack(targetEnemies, select, party[i]->id);
         }
     }
 }
 
-void Lightcone::onLastSkilllightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
+void Lightcone::onLastSkilllightcone(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
 
     if(character->isSamePath)
     {
-        onWarmerSkillEnd(ctx, targetEnemies, select, characterId);
-        onWarmerAttackEnd(ctx, targetEnemies, select, characterId);
+        onWarmerSkillEnd(targetEnemies, select, characterId);
+        onWarmerAttackEnd(targetEnemies, select, characterId);
         for(Enemy* enemy : targetEnemies)
         {
-            if(enemy->isFirstToughnessBreak()) onWarmerBreakEff(ctx, targetEnemies, select, characterId);
-            if(!enemy->isAlive()) onWarmerKill(ctx, targetEnemies, select, characterId);
+            if(enemy->isFirstToughnessBreak()) onWarmerBreakEff(targetEnemies, select, characterId);
+            if(!enemy->isAlive()) onWarmerKill(targetEnemies, select, characterId);
         }
     }
 
@@ -311,184 +311,184 @@ void Lightcone::onLastSkilllightcone(BattleContext& ctx, std::vector<Enemy*>& ta
     {
         if(party[i] != character && party[i]->isSamePath)
         {
-            party[i]->lightcone->onSkillEnd(ctx, targetEnemies, select, party[i]->id);
-            party[i]->lightcone->onAttackEnd(ctx, targetEnemies, select, party[i]->id);
+            party[i]->lightcone->onSkillEnd(targetEnemies, select, party[i]->id);
+            party[i]->lightcone->onAttackEnd(targetEnemies, select, party[i]->id);
             for(Enemy* enemy : targetEnemies)
             {
-                if(enemy->isFirstToughnessBreak()) party[i]->lightcone->onBreakEff(ctx, targetEnemies, select, party[i]->id);
-                if(!enemy->isAlive()) party[i]->lightcone->onKill(ctx, targetEnemies, select, party[i]->id);
+                if(enemy->isFirstToughnessBreak()) party[i]->lightcone->onBreakEff(targetEnemies, select, party[i]->id);
+                if(!enemy->isAlive()) party[i]->lightcone->onKill(targetEnemies, select, party[i]->id);
             }
-            if(character->isCritOnAttack) party[i]->lightcone->onCriticalHitOnAttack(ctx, targetEnemies, select, party[i]->id);
+            if(character->isCritOnAttack) party[i]->lightcone->onCriticalHitOnAttack(targetEnemies, select, party[i]->id);
         }
     }
 }
 
-void Lightcone::onLastSkillBufflightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
+void Lightcone::onLastSkillBufflightcone(std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
 
     if(character->isSamePath)
     {
-        onWarmerSkillToCharacterEnd(ctx, targetCharacters, select, characterId);
+        onWarmerSkillToCharacterEnd(targetCharacters, select, characterId);
     }
     for(int i = 0; i < party.size(); ++i)
     {
         if(party[i] != character && party[i]->isSamePath)
         {
-            party[i]->lightcone->onSkillToCharacterEnd(ctx, targetCharacters, select, party[i]->id);
+            party[i]->lightcone->onSkillToCharacterEnd(targetCharacters, select, party[i]->id);
         }
     }
 }
 
-void Lightcone::onLastSkillShieldlightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
+void Lightcone::onLastSkillShieldlightcone(std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
 
     if(character->isSamePath)
     {
-        onWarmerSkillToCharacterEnd(ctx, targetCharacters, select, characterId);
-        onWarmerShieldEnd(ctx, targetCharacters, select, characterId);
+        onWarmerSkillToCharacterEnd(targetCharacters, select, characterId);
+        onWarmerShieldEnd(targetCharacters, select, characterId);
     }
     for(int i = 0; i < party.size(); ++i)
     {
         if(party[i] != character && party[i]->isSamePath)
         {
-            party[i]->lightcone->onSkillToCharacterEnd(ctx, targetCharacters, select, party[i]->id);
-            party[i]->lightcone->onShieldEnd(ctx, targetCharacters, select, party[i]->id);
+            party[i]->lightcone->onSkillToCharacterEnd(targetCharacters, select, party[i]->id);
+            party[i]->lightcone->onShieldEnd(targetCharacters, select, party[i]->id);
         }
     }
 }
 
-void Lightcone::onLastSkillHeallightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
+void Lightcone::onLastSkillHeallightcone(std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
 
     if(character->isSamePath)
     {
-        onWarmerSkillToCharacterEnd(ctx, targetCharacters, select, characterId);
-        onWarmerHealEnd(ctx, targetCharacters, select, characterId);
+        onWarmerSkillToCharacterEnd(targetCharacters, select, characterId);
+        onWarmerHealEnd(targetCharacters, select, characterId);
     }
     for(int i = 0; i < party.size(); ++i)
     {
         if(party[i] != character && party[i]->isSamePath)
         {
-            party[i]->lightcone->onSkillToCharacterEnd(ctx, targetCharacters, select, party[i]->id);
-            party[i]->lightcone->onHealEnd(ctx, targetCharacters, select, party[i]->id);
+            party[i]->lightcone->onSkillToCharacterEnd(targetCharacters, select, party[i]->id);
+            party[i]->lightcone->onHealEnd(targetCharacters, select, party[i]->id);
         }
     }
 
 }
 
-void Lightcone::onLastUltimatelightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
+void Lightcone::onLastUltimatelightcone(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*>& party = ctx.getParty();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*>& party = g_ctx->getParty();
 
     if(character->isSamePath)
     {
-        onWarmerUltimateEnd(ctx, targetEnemies, select, characterId);
-        onWarmerAttackEnd(ctx, targetEnemies, select, characterId);
+        onWarmerUltimateEnd(targetEnemies, select, characterId);
+        onWarmerAttackEnd(targetEnemies, select, characterId);
         for(Enemy* enemy : targetEnemies)
         {
-            if(enemy->isFirstToughnessBreak()) onWarmerBreakEff(ctx, targetEnemies, select, characterId);
-            if(!enemy->isAlive()) onWarmerKill(ctx, targetEnemies, select, characterId);
+            if(enemy->isFirstToughnessBreak()) onWarmerBreakEff(targetEnemies, select, characterId);
+            if(!enemy->isAlive()) onWarmerKill(targetEnemies, select, characterId);
         }
     }
     for(int i = 0; i < party.size(); ++i)
     {
         if(party[i] != character && party[i]->isSamePath)
         {
-            party[i]->lightcone->onUltimateEnd(ctx, targetEnemies, select, party[i]->id);
-            party[i]->lightcone->onAttackEnd(ctx, targetEnemies, select, party[i]->id);
+            party[i]->lightcone->onUltimateEnd(targetEnemies, select, party[i]->id);
+            party[i]->lightcone->onAttackEnd(targetEnemies, select, party[i]->id);
             for(Enemy* enemy : targetEnemies)
             {
-                if(enemy->isFirstToughnessBreak()) party[i]->lightcone->onBreakEff(ctx, targetEnemies, select, party[i]->id);
-                if(!enemy->isAlive()) party[i]->lightcone->onKill(ctx, targetEnemies, select, party[i]->id);
+                if(enemy->isFirstToughnessBreak()) party[i]->lightcone->onBreakEff(targetEnemies, select, party[i]->id);
+                if(!enemy->isAlive()) party[i]->lightcone->onKill(targetEnemies, select, party[i]->id);
             }
-            if(character->isCritOnAttack) party[i]->lightcone->onCriticalHitOnAttack(ctx, targetEnemies, select, party[i]->id);
+            if(character->isCritOnAttack) party[i]->lightcone->onCriticalHitOnAttack(targetEnemies, select, party[i]->id);
         }
     }
 }
 
-void Lightcone::onLastUltimateBufflightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
+void Lightcone::onLastUltimateBufflightcone(std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*>& party = ctx.getParty();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*>& party = g_ctx->getParty();
 
     if(character->isSamePath)
     {
-        onWarmerUltimateToCharacterEnd(ctx, targetCharacters, select, characterId);
+        onWarmerUltimateToCharacterEnd(targetCharacters, select, characterId);
     }
     for(int i = 0; i < party.size(); ++i)
     {
         if(party[i] != character && party[i]->isSamePath)
         {
-            party[i]->lightcone->onUltimateToCharacterEnd(ctx, targetCharacters, select, party[i]->id);
+            party[i]->lightcone->onUltimateToCharacterEnd(targetCharacters, select, party[i]->id);
         }
     }
 }
 
-void Lightcone::onLastUltimateShieldlightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
+void Lightcone::onLastUltimateShieldlightcone(std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*>& party = ctx.getParty();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*>& party = g_ctx->getParty();
 
     if(character->isSamePath)
     {
-        onWarmerUltimateToCharacterEnd(ctx, targetCharacters, select, characterId);
-        onWarmerShieldEnd(ctx, targetCharacters, select, characterId);
+        onWarmerUltimateToCharacterEnd(targetCharacters, select, characterId);
+        onWarmerShieldEnd(targetCharacters, select, characterId);
     }
     for(int i = 0; i < party.size(); ++i)
     {
         if(party[i] != character && party[i]->isSamePath)
         {
-            party[i]->lightcone->onUltimateToCharacterEnd(ctx, targetCharacters, select, party[i]->id);
-            party[i]->lightcone->onShieldEnd(ctx, targetCharacters, select, party[i]->id);
+            party[i]->lightcone->onUltimateToCharacterEnd(targetCharacters, select, party[i]->id);
+            party[i]->lightcone->onShieldEnd(targetCharacters, select, party[i]->id);
         }
     }
 }
 
-void Lightcone::onLastUltimateHeallightcone(BattleContext& ctx, std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
+void Lightcone::onLastUltimateHeallightcone(std::vector<Character*>& targetCharacters, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*>& party = ctx.getParty();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*>& party = g_ctx->getParty();
 
     if(character->isSamePath)
     {
-        onWarmerUltimateToCharacterEnd(ctx, targetCharacters, select, characterId);
-        onWarmerHealEnd(ctx, targetCharacters, select, characterId);
+        onWarmerUltimateToCharacterEnd(targetCharacters, select, characterId);
+        onWarmerHealEnd(targetCharacters, select, characterId);
     }
     for(int i = 0; i < party.size(); ++i)
     {
         if(party[i] != character && party[i]->isSamePath)
         {
-            party[i]->lightcone->onUltimateToCharacterEnd(ctx, targetCharacters, select, party[i]->id);
-            party[i]->lightcone->onHealEnd(ctx, targetCharacters, select, party[i]->id);
+            party[i]->lightcone->onUltimateToCharacterEnd(targetCharacters, select, party[i]->id);
+            party[i]->lightcone->onHealEnd(targetCharacters, select, party[i]->id);
         }
     }
 
 }
 
-void Lightcone::onLastFollowUpAttacklightcone(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
+void Lightcone::onLastFollowUpAttacklightcone(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);  
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    Character* character = g_ctx->getCharacterBylightcone(*this);  
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
 
     if(character->isSamePath)
     {
-        onWarmerFollowUpAttack(ctx, targetEnemies, select, characterId);
-        onWarmerAttack(ctx, targetEnemies, select, characterId);
+        onWarmerFollowUpAttack(targetEnemies, select, characterId);
+        onWarmerAttack(targetEnemies, select, characterId);
         for(Enemy* enemy : targetEnemies)
         {
-            if(enemy->isFirstToughnessBreak()) onWarmerBreakEff(ctx, targetEnemies, select, characterId);
-            if(!enemy->isAlive()) onWarmerKill(ctx, targetEnemies, select, characterId);
+            if(enemy->isFirstToughnessBreak()) onWarmerBreakEff(targetEnemies, select, characterId);
+            if(!enemy->isAlive()) onWarmerKill(targetEnemies, select, characterId);
         }
     }
 
@@ -496,85 +496,85 @@ void Lightcone::onLastFollowUpAttacklightcone(BattleContext& ctx, std::vector<En
     {
         if(party[i] != character && party[i]->isSamePath)
         {
-            party[i]->lightcone->onFollowUpAttack(ctx, targetEnemies, select, party[i]->id);
-            party[i]->lightcone->onAttack(ctx, targetEnemies, select, party[i]->id);
+            party[i]->lightcone->onFollowUpAttack(targetEnemies, select, party[i]->id);
+            party[i]->lightcone->onAttack(targetEnemies, select, party[i]->id);
             for(Enemy* enemy : targetEnemies)
             {
-                if(enemy->isFirstToughnessBreak()) party[i]->lightcone->onBreakEff(ctx, targetEnemies, select, party[i]->id);
-                if(!enemy->isAlive()) party[i]->lightcone->onKill(ctx, targetEnemies, select, party[i]->id);
+                if(enemy->isFirstToughnessBreak()) party[i]->lightcone->onBreakEff(targetEnemies, select, party[i]->id);
+                if(!enemy->isAlive()) party[i]->lightcone->onKill(targetEnemies, select, party[i]->id);
             }
         }
     }
 }
 
-void Lightcone::onCriticalHitlightcone(BattleContext& ctx, Enemy* enemy, bool isCrit, CharacterID characterId)
+void Lightcone::onCriticalHitlightcone(Enemy* enemy, bool isCrit, CharacterID characterId)
 {
     if(!isCrit) return;
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*>& party = ctx.getParty();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*>& party = g_ctx->getParty();
     if(character->isSamePath)
     {
-        onWarmerCriticalHit(ctx, enemy, characterId);
+        onWarmerCriticalHit(enemy, characterId);
     }
     for(int i = 0; i < party.size(); ++i)
     {
         if(party[i] != character && party[i]->isSamePath)
         {
-            party[i]->lightcone->onCriticalHit(ctx, enemy, party[i]->id);
+            party[i]->lightcone->onCriticalHit(enemy, party[i]->id);
         }
     }
 }
 
-void Lightcone::onFirstInspectEnemylightcone(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
+void Lightcone::onFirstInspectEnemylightcone(Enemy* enemy, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if(character->isSamePath)
     {
-        onWarmerInspectEnemy(ctx, enemy, characterId);
+        onWarmerInspectEnemy(enemy, characterId);
     }
 }
 
-void Lightcone::onLastInspectEnemylightcone(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
+void Lightcone::onLastInspectEnemylightcone(Enemy* enemy, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if(character->isSamePath)
     {
-        onWarmerInspectEnemy(ctx, enemy, characterId);
+        onWarmerInspectEnemy(enemy, characterId);
     }
 }
 
-void Lightcone::onHitlightcone(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
+void Lightcone::onHitlightcone(Enemy* enemy, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*>& party = ctx.getParty();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*>& party = g_ctx->getParty();
     if(character->isSamePath)
     {
-        onWarmerHit(ctx, enemy, characterId);
+        onWarmerHit(enemy, characterId);
     }
 
     for(int i = 0; i < party.size(); ++i)
     {
         if(party[i] != character && party[i]->isSamePath)
         {
-            party[i]->lightcone->onHit(ctx, enemy, party[i]->id);
+            party[i]->lightcone->onHit(enemy, party[i]->id);
         }
     }
 }
 
-void Lightcone::onDeathlightcone(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
+void Lightcone::onDeathlightcone(Enemy* enemy, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*>& party = ctx.getParty();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*>& party = g_ctx->getParty();
     if(character->isSamePath)
     {
-        onWarmerDeath(ctx, enemy, characterId);
+        onWarmerDeath(enemy, characterId);
     }
 
     for(int i = 0; i < party.size(); ++i)
     {
         if(party[i] != character && party[i]->isSamePath)
         {
-            party[i]->lightcone->onDeath(ctx, enemy, party[i]->id);
+            party[i]->lightcone->onDeath(enemy, party[i]->id);
         }
     }
 }

@@ -13,16 +13,9 @@
 
 class JourneyForeverPeaceful : public Lightcone {
 public:
-    JourneyForeverPeacef//@class : JourneyForeverPeaceful :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-ul(int rank);
-    void onEquip(BattleContext& ctx, CharacterID characterId) override;
-    void onTurnStart(BattleContext& ctx, CharacterID characterId) override;
+    JourneyForeverPeaceful(int rank);
+    void onEquip(CharacterID characterId) override;
+    void onTurnStart(CharacterID characterId) override;
 private:
     
     JourneyForeverPeacefulTables mTable;bool isActivated = false;

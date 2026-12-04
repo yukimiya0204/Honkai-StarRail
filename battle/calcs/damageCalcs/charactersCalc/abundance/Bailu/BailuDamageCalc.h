@@ -2,19 +2,11 @@
 
 #include "../../../../Calc.h"
 #include "../../../../../../common/parameters/characterParameters/abundance/BailuTables/BailuTables.h"
-//@class : BailuDamageCalc :
+//@class : BailuDamageCalc : 白露ダメージ計算
 //
-//@class : detail
+//@class : detail : 実装済み
 // @@
-//
-//@class public
-// @func : Damage
-// @func : Heal
-// @func : Basic_DamageCalc
-// @func : Skill_HealCalc
-// @func : Ultimate_HealCalc
-// @func : Gift1_HealCalc
-// @func : Gift2_HealCalc
+
 
 class BailuDamageCalc : public Calc {
 public:
@@ -28,8 +20,7 @@ public:
         Enemy* e,
         AttackType type,
         int HitCount,
-        bool isCrit, float parameter1, float parameter2,
-        BattleContext& ctx) override;
+        bool isCrit, float parameter1, float parameter2) override;
     float Heal(
         Status& healer, 
         Status& target,
@@ -43,7 +34,7 @@ private:
         Character* c,
         Enemy* e,
         int HitCount, 
-        bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
+        bool isCrit, float parameter1, float parameter2) override;
     float Skill_HealCalc(
         Status& healer, 
         Status& target,

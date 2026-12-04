@@ -16,9 +16,9 @@ PostOpConversation::PostOpConversation(int rank)
 
 
 
-void PostOpConversation::onEquip(BattleContext& ctx, CharacterID characterId)
+void PostOpConversation::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry buff;
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -38,14 +38,14 @@ void PostOpConversation::onEquip(BattleContext& ctx, CharacterID characterId)
     character->addBuff(buff);
 }
 
-void PostOpConversation::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
+void PostOpConversation::onWarmerUltimate(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     character->status.outGoingHealingBoost += mTable.getHealingBoostTables();
 }
 
-void PostOpConversation::onWarmerUltimateEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
+void PostOpConversation::onWarmerUltimateEnd(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     character->status.outGoingHealingBoost -= mTable.getHealingBoostTables();
 }

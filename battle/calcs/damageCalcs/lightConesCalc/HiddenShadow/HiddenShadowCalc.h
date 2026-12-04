@@ -3,14 +3,11 @@
 #include "../../../Calc.h"
 #include "../../../../../common/parameters/lightconeParameters/nihility/hiddenShadowTables/HiddenShadowTables.h"
 
-//@class : HiddenShadowDamageCalc :
+//@class : HiddenShadowDamageCalc : 光円錐「匿影」に対応するダメージ計算
 //
-//@class : detail
+//@class : detail : 実装済み
 // @@
-//
-//@class public
-// @func : Damage
-// @func : Additional1_DamageCalc
+
 
 class HiddenShadowDamageCalc : public Calc {
 public:
@@ -25,13 +22,12 @@ public:
         Enemy* e,
         AttackType type,
         int HitCount,
-        bool isCrit, float parameter1, float parameter2,
-        BattleContext& ctx) override;
+        bool isCrit, float parameter1, float parameter2) override;
 private:
 
     float Additional1_DamageCalc(
         Character* c,
         Enemy* e,
         int HitCount, 
-        bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
+        bool isCrit, float parameter1, float parameter2) override;
 };

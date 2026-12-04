@@ -19,8 +19,8 @@ InTheNight::InTheNight(int rank) {
 
 // 重畳数に応じたブースト値（1〜5段階）
 
-void InTheNight::applyCritRateBuff(BattleContext& ctx){
-    Character* character = ctx.getCharacterBylightcone(*this);
+void InTheNight::applyCritRateBuff(){
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1; 
@@ -38,7 +38,7 @@ void InTheNight::applyCritRateBuff(BattleContext& ctx){
     character->addBuff(buff);
 }
 
-void InTheNight::applyDmgBoostBuff(BattleContext& ctx, Character& character, int newStacks){
+void InTheNight::applyDmgBoostBuff(Character& character, int newStacks){
     BuffEntry buff = {};
     buff.sourceId = character.id;
     buff.uniqueId = -1; 
@@ -62,7 +62,7 @@ void InTheNight::applyDmgBoostBuff(BattleContext& ctx, Character& character, int
     isBuffActive = true;
 }
 
-void InTheNight::applyDmgBoostIfDiffStacks(BattleContext& ctx, Character& character, int newStacks){
+void InTheNight::applyDmgBoostIfDiffStacks(Character& character, int newStacks){
     if(isDiffStacks(newStacks)){
         BuffEntry* basicBuff = character.getCharacterBuff(BUFFID_INTHENIGHT_BASIC_DMG_UP);
         BuffEntry* skillBuff = character.getCharacterBuff(BUFFID_INTHENIGHT_SKILL_DMG_UP);
@@ -80,17 +80,17 @@ void InTheNight::applyDmgBoostIfDiffStacks(BattleContext& ctx, Character& charac
     }
 }
 
-void InTheNight::applyDmgBoost(BattleContext& ctx){
-    Character* character = ctx.getCharacterBylightcone(*this);
+void InTheNight::applyDmgBoost(){
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if(!isOverThreshold(*character))  { isBuffActive = false; return; }
     int newStacks = calcStacks(*character);
     if(!character->isBuffIdActive(BUFFID_INTHENIGHT_BASIC_DMG_UP))
     {
-        applyDmgBoostBuff(ctx, *character, newStacks);
+        applyDmgBoostBuff(*character, newStacks);
     }
     else
     {   
-        applyDmgBoostIfDiffStacks(ctx, *character, newStacks);
+        applyDmgBoostIfDiffStacks(*character, newStacks);
     }
 }
 
@@ -126,37 +126,37 @@ void InTheNight::clampStacks(int& stacks){
 }
 
 
-void InTheNight::onEquip(BattleContext& ctx, CharacterID characterId){
-    applyCritRateBuff(ctx);
+void InTheNight::onEquip(CharacterID characterId){
+    applyCritRateBuff();
 }
 
-void InTheNight::onTurnStart(BattleContext& ctx, CharacterID characterId){
-    applyDmgBoost(ctx);
+void InTheNight::onTurnStart(CharacterID characterId){
+    applyDmgBoost();
 }
 
-void InTheNight::applyUltCritDmgBoost(BattleContext& ctx, Character& character){
+void InTheNight::applyUltCritDmgBoost(Character& character){
     if(isBuffActive){
         character.status.CritDmg += mTable.getUltCritDmgBoostTables() * currentStacks;
     }
 }
 
-void InTheNight::removeUltCritDmgBoost(BattleContext& ctx, Character& character){
+void InTheNight::removeUltCritDmgBoost(Character& character){
     if(isBuffActive){
         character.status.CritDmg -= mTable.getUltCritDmgBoostTables() * currentStacks;
     }
 }
 
 
-void InTheNight::onUltimate(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId) {
-    Character* character = ctx.getCharacterBylightcone(*this);
+void InTheNight::onUltimate(std::vector<Enemy*>&, int select, CharacterID characterId) {
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     printf("[%s]バフ前会心ダメージ %.2f", character->status.name.c_str(),character->status.CritDmg);
-    applyUltCritDmgBoost(ctx, *character);
+    applyUltCritDmgBoost(*character);
     printf("[%s]バフ後会心ダメージ %.2f", character->status.name.c_str(),character->status.CritDmg);
     
 }
 
-void InTheNight::onUltimateEnd(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId){
-    Character* character = ctx.getCharacterBylightcone(*this);
-    removeUltCritDmgBoost(ctx, *character);
+void InTheNight::onUltimateEnd(std::vector<Enemy*>&, int select, CharacterID characterId){
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    removeUltCritDmgBoost(*character);
 }
 

@@ -16,9 +16,9 @@ ShadowedByNight::ShadowedByNight(int rank)
 
 
 
-void ShadowedByNight::onEquip(BattleContext& ctx, CharacterID characterId)
+void ShadowedByNight::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -34,9 +34,9 @@ void ShadowedByNight::onEquip(BattleContext& ctx, CharacterID characterId)
     character->addBuff(buff);
 }
 
-void ShadowedByNight::grantSpdBoost(BattleContext& ctx)
+void ShadowedByNight::grantSpdBoost()
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -54,25 +54,25 @@ void ShadowedByNight::grantSpdBoost(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void ShadowedByNight::onBattleStart(BattleContext& ctx , CharacterID characterId)
+void ShadowedByNight::onBattleStart(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if(isActivated) return;
-    grantSpdBoost(ctx);
+    grantSpdBoost();
     isActivated = true;
 }
 
-void ShadowedByNight::onWarmerBreakEff(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
+void ShadowedByNight::onWarmerBreakEff(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if(isActivated) return;
-    grantSpdBoost(ctx);
+    grantSpdBoost();
     isActivated = true;
 }
 
-void ShadowedByNight::onMyTurnStart(BattleContext& ctx, CharacterID characterId)
+void ShadowedByNight::onMyTurnStart(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if(isActivated)
     {
         isActivated = false;

@@ -7,6 +7,7 @@
 #include "Calc.h"
 #include "..\..\common\type\Types.h"
 #include "..\..\lightcone\lightcones\preservation\ThisIsMe.h"
+#include "../BattleContext.h"
 
 
 Calc::Calc()
@@ -145,8 +146,8 @@ float Calc::BaseDmg_calc(const int referStatus, const float trajectoryMagnificat
 //ダメージ基礎値のダメージ加算
 //---------------------------
 
-float Calc::BaseDmg_Additive_calc(Character* character, BattleContext& ctx, Enemy* enemy, std::string type){
-    std::vector<Character*>& party = ctx.getParty();
+float Calc::BaseDmg_Additive_calc(Character* character, Enemy* enemy, std::string type){
+    std::vector<Character*>& party = g_ctx->getParty();
     float additive = 0.0f;
     
     //名称	内容	バフ対象	計算式
@@ -168,7 +169,7 @@ float Calc::BaseDmg_Additive_calc(Character* character, BattleContext& ctx, Enem
     if(character->lightcone->id == lightcone_ID_This_Is_Me && character->isSamePath && type == "Ult")
     {
         ThisIsMe* thisIsMe = dynamic_cast<ThisIsMe*>(character->lightcone);
-        additive += thisIsMe->getAdditiveValue(ctx, enemy->enemy_id);
+        additive += thisIsMe->getAdditiveValue(enemy->enemy_id);
     }
     return additive;
 }

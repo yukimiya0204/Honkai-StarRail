@@ -15,20 +15,13 @@
 class ASecretVow : public Lightcone {
 public:
     ASecretVow(int rank);
-    void onEquip(BattleContext& ct//@class : ASecretVow :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-x, CharacterID characterId) override;
-    void onInspectEnemy(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
-    void onInspectEnemyEnd(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
+    void onEquip(CharacterID characterId) override;
+    void onInspectEnemy(Enemy* enemy, CharacterID characterId) override;
+    void onInspectEnemyEnd(Enemy* enemy, CharacterID characterId) override;
 private:
     
     ASecretVowTables mTable;
-    bool isTargetHpHigher(BattleContext& ctx, Enemy* enemy) const;
+    bool isTargetHpHigher(Enemy* enemy) const;
     BuffEntry dmgAllBuff;
     bool conditionalDmgApplied;
 };

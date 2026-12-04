@@ -15,10 +15,10 @@ PastAndFuture::PastAndFuture(int rank)
 
 
 
-Character* PastAndFuture::getNextAlly(BattleContext& ctx) const
+Character* PastAndFuture::getNextAlly() const
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    ActionPoints& actionPoints = ctx.getActionPoints();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    ActionPoints& actionPoints = g_ctx->getActionPoints();
     actionPoints.ActionValue_calc();
 
     Character* nextAlly = nullptr;
@@ -32,10 +32,10 @@ Character* PastAndFuture::getNextAlly(BattleContext& ctx) const
     return nextAlly;
 }
 
-void PastAndFuture::onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId)
+void PastAndFuture::onWarmerSkillEnd(std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    Character* nextAlly = getNextAlly(ctx);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    Character* nextAlly = getNextAlly();
     if (nextAlly == nullptr) return;
 
     BuffEntry buff = {};

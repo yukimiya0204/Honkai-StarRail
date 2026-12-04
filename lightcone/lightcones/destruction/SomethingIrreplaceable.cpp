@@ -23,8 +23,8 @@ SomethingIrreplaceable::SomethingIrreplaceable(int rank) {
 //回復量パーセント　テーブル
 
 
-void SomethingIrreplaceable::applyAttackBoostBuff(BattleContext& ctx) {
-    Character* character = ctx.getCharacterBylightcone(*this);
+void SomethingIrreplaceable::applyAttackBoostBuff() {
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if(!buffOn){
         buffOn = true;
         character->status.CurrentHp += character->status.Atk * mTable.getHpHeal();
@@ -49,28 +49,28 @@ void SomethingIrreplaceable::applyAttackBoostBuff(BattleContext& ctx) {
     }
 }
 
-void SomethingIrreplaceable::onEquip(BattleContext& ctx, CharacterID characterId){
-    Character* character = ctx.getCharacterBylightcone(*this);
+void SomethingIrreplaceable::onEquip(CharacterID characterId){
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     character->status.atkBoost += mTable.getAttackBoost();
 }
 
-void SomethingIrreplaceable::onTurnStart(BattleContext& ctx, CharacterID characterId){
-    Character* character = ctx.getCharacterBylightcone(*this);
+void SomethingIrreplaceable::onTurnStart(CharacterID characterId){
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if(buffOn){
         buffOn = false;
     }
 }
 
-void SomethingIrreplaceable::onKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId){
-    Character* character = ctx.getCharacterBylightcone(*this);
-    applyAttackBoostBuff(ctx);
+void SomethingIrreplaceable::onKill(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId){
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    applyAttackBoostBuff();
     character->status.CurrentHp += character->status.Atk * mTable.getHpHeal();
     Status_ClampHp(&(character->status));
     
 };
-void SomethingIrreplaceable::onHit(BattleContext& ctx, Enemy*, CharacterID characterId){
-    Character* character = ctx.getCharacterBylightcone(*this);
-    applyAttackBoostBuff(ctx);
+void SomethingIrreplaceable::onHit(Enemy*, CharacterID characterId){
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    applyAttackBoostBuff();
     character->status.CurrentHp += character->status.Atk * mTable.getHpHeal();
     Status_ClampHp(&(character->status));
 };

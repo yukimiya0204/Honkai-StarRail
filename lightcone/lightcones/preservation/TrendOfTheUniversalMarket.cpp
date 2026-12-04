@@ -14,9 +14,9 @@ TrendOfTheUniversalMarket::TrendOfTheUniversalMarket(int rank)
     path = PATH_PRESERVATION;
 }
 
-void TrendOfTheUniversalMarket::onEquip(BattleContext& ctx, CharacterID characterId)
+void TrendOfTheUniversalMarket::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -38,9 +38,9 @@ void TrendOfTheUniversalMarket::onEquip(BattleContext& ctx, CharacterID characte
     character->addBuff(buff2);
 }
 
-void TrendOfTheUniversalMarket::onHit(BattleContext& ctx, Enemy* enemy, CharacterID characterId)
+void TrendOfTheUniversalMarket::onHit(Enemy* enemy, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     
     float rate = mDamageCalc.DebuffHitRate_calc
     (

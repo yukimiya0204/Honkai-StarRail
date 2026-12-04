@@ -16,9 +16,9 @@ AfterTheCharmonyFall::AfterTheCharmonyFall(int rank)
 
 
 
-void AfterTheCharmonyFall::onEquip(BattleContext& ctx, CharacterID characterId)
+void AfterTheCharmonyFall::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -34,9 +34,9 @@ void AfterTheCharmonyFall::onEquip(BattleContext& ctx, CharacterID characterId)
     character->addBuff(buff);
 }
 
-void AfterTheCharmonyFall::onWarmerUltimateEnd(BattleContext& ctx , std::vector<Enemy*>&, int select, CharacterID characterId)
+void AfterTheCharmonyFall::onWarmerUltimateEnd(std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;

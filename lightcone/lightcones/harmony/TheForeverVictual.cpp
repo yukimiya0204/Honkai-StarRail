@@ -16,9 +16,9 @@ TheForeverVictual::TheForeverVictual(int rank)
 
 
 
-void TheForeverVictual::onEquip(BattleContext& ctx, CharacterID characterId)
+void TheForeverVictual::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -34,9 +34,9 @@ void TheForeverVictual::onEquip(BattleContext& ctx, CharacterID characterId)
     character->addBuff(buff);
 }
 
-void TheForeverVictual::onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId)
+void TheForeverVictual::onWarmerSkillEnd(std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if (mTable.getStackCount() >= mTable.getThreshold()) return;
     mTable.getStackCount()++;
 

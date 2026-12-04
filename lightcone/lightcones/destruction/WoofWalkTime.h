@@ -14,18 +14,11 @@
 class WoofWalkTime : public Lightcone {
 public:
     WoofWalkTime(int rank);
-    void onEquip(BattleCon//@class : WoofWalkTime :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-text& ctx, CharacterID characterId) override;
-    void onInspectEnemy(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
-    void onInspectEnemyEnd(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
-    void onDoT(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
-    void onDoTEnd(BattleContext& ctx, Enemy* enemy, CharacterID characterId) override;
+    void onEquip(CharacterID characterId) override;
+    void onInspectEnemy(Enemy* enemy, CharacterID characterId) override;
+    void onInspectEnemyEnd(Enemy* enemy, CharacterID characterId) override;
+    void onDoT(Enemy* enemy, CharacterID characterId) override;
+    void onDoTEnd(Enemy* enemy, CharacterID characterId) override;
 private:
     
     WoofWalkTimeTables mTable;BuffEntry dmgAllBuff;

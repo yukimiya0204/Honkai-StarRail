@@ -1,4 +1,5 @@
 #include "WeWillMeetAgainCalc.h"
+#include "../../../../BattleContext.h"
 
 WeWillMeetAgainDamageCalc::WeWillMeetAgainDamageCalc()
 {
@@ -13,12 +14,11 @@ float WeWillMeetAgainDamageCalc::Damage(
     Enemy* e,
     AttackType type,
     int HitCount,
-    bool isCrit, float parameter1, float parameter2,
-    BattleContext& ctx)
+    bool isCrit, float parameter1, float parameter2)
 {
     switch(type)
     {
-    case Additional1: return Additional1_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+    case Additional1: return Additional1_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
     default: return 0.0f;
     }
 }
@@ -27,7 +27,7 @@ float WeWillMeetAgainDamageCalc::Additional1_DamageCalc(
     Character* c,
     Enemy* e,
     int HitCount, 
-    bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+    bool isCrit, float parameter1, float parameter2)
 {
     float dmg = Damage_calc
         (

@@ -16,9 +16,9 @@ OnlySilenceRemains::OnlySilenceRemains(int rank)
 
 
 
-void OnlySilenceRemains::onEquip(BattleContext& ctx, CharacterID characterId)
+void OnlySilenceRemains::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -34,9 +34,9 @@ void OnlySilenceRemains::onEquip(BattleContext& ctx, CharacterID characterId)
     character->addBuff(buff);
 }
 
-void OnlySilenceRemains::applyCritRateBuff(BattleContext& ctx)
+void OnlySilenceRemains::applyCritRateBuff()
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if(isActivated) return;
 
     isActivated = true;
@@ -55,10 +55,10 @@ void OnlySilenceRemains::applyCritRateBuff(BattleContext& ctx)
     character->addBuff(buff);
 }
 
-void OnlySilenceRemains::checkCritRateBuff(BattleContext& ctx)
+void OnlySilenceRemains::checkCritRateBuff()
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    if (ctx.getEnemies().size() > 2) 
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    if (g_ctx->getEnemies().size() > 2) 
     {
         if(!isActivated) return;
         isActivated = false; 
@@ -74,19 +74,19 @@ void OnlySilenceRemains::checkCritRateBuff(BattleContext& ctx)
     }
     else
     {
-        applyCritRateBuff(ctx);
+        applyCritRateBuff();
     }
     
 }
 
-void OnlySilenceRemains::onTurnStart(BattleContext& ctx, CharacterID characterId)
+void OnlySilenceRemains::onTurnStart(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    checkCritRateBuff(ctx);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    checkCritRateBuff();
 }
 
-void OnlySilenceRemains::onBattleStart(BattleContext& ctx, CharacterID characterId)
+void OnlySilenceRemains::onBattleStart(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    checkCritRateBuff(ctx);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    checkCritRateBuff();
 }

@@ -16,9 +16,9 @@ ADreamScentedInWheat::ADreamScentedInWheat(int rank)
 
 
 
-void ADreamScentedInWheat::onEquip(BattleContext& ctx, CharacterID characterId)
+void ADreamScentedInWheat::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry critBuff = {};
     critBuff.sourceId = character->id;
     critBuff.uniqueId = -1;

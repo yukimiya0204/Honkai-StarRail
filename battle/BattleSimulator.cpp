@@ -2,6 +2,7 @@
 #include "ActionPoints.h"
 #include "..\loader\JsonLoader.h"
 #include "..\character\characters\destruction\Blade\Blade.h"
+#include "BattleContext.h"
 
 //コンストラクタ
 BattleSimulator::BattleSimulator()
@@ -26,11 +27,10 @@ void BattleSimulator::consumeSP(){
 //キャラクターごとの通常攻撃と戦闘スキルの処理
 //----------------------------------------
 
-void BattleSimulator::ProcessCharacter(Character* c, int input, int selectEnemy, 
-    BattleContext& ctx){
+void BattleSimulator::ProcessCharacter(Character* c, int input, int selectEnemy){
 
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
-    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
+    std::vector<Character*>& party = g_ctx->getParty();
     
     printf("[%s]のターン", c->status.name.c_str());
 
@@ -39,7 +39,7 @@ void BattleSimulator::ProcessCharacter(Character* c, int input, int selectEnemy,
     case 'b':   
     {
         Enemy* target = enemies[selectEnemy];
-        c->useBasicAttack(*target, ctx, selectEnemy);
+        c->useBasicAttack(*target, selectEnemy);
         if(c->status.name == "Blade")
         {
             Blade* blade = dynamic_cast<Blade*>(c);
@@ -59,7 +59,7 @@ void BattleSimulator::ProcessCharacter(Character* c, int input, int selectEnemy,
         Enemy* target = enemies[selectEnemy];
         if(canUseSkill())
         { 
-            c->useSkill(*target, ctx, selectEnemy);
+            c->useSkill(*target, selectEnemy);
             consumeSP();
             printf("[%s] SP残り: %d\n", c->status.name.c_str(), skillPoints);   //残りSPを表示    
         }
@@ -70,7 +70,7 @@ void BattleSimulator::ProcessCharacter(Character* c, int input, int selectEnemy,
         Character* targetChar = party[selectEnemy];
         if(canUseSkill())
         { 
-            c->useSkillToCharacter(*targetChar, ctx, selectEnemy);
+            c->useSkillToCharacter(*targetChar, selectEnemy);
             consumeSP();
             printf("[%s] SP残り: %d\n", c->status.name.c_str(), skillPoints);  //残りSPを表示    
         }   
@@ -84,9 +84,9 @@ void BattleSimulator::ProcessCharacter(Character* c, int input, int selectEnemy,
 }
 
 //敵が倒されたかどうかを確認し、倒されていれば削除する
-void BattleSimulator::removeDeadEnemy(BattleContext& ctx){
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
-    ActionPoints& ap = ctx.getActionPoints();
+void BattleSimulator::removeDeadEnemy(){
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
+    ActionPoints& ap = g_ctx->getActionPoints();
 
     
     for(int i = (int)enemies.size() - 1; i >= 0; i--){

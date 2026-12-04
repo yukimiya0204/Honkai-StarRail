@@ -23,10 +23,10 @@ public:
     ~SilvermaneCannoneer() override;
     SilvermaneCannoneerDamageCalc mDamageCalc;
 
-    void act(BattleContext& ctx) override;
-    void followUp(Character& target, BattleContext& ctx, int select) override;
-    void Barrage(BattleContext& ctx);
-    void CoveringSupport(BattleContext& ctx, int idx);
+    void act() override;
+    void followUp(Character& target, int select) override;
+    void Barrage();
+    void CoveringSupport(int idx);
 private:
     SilvermaneCannoneerTables mTable;
 };

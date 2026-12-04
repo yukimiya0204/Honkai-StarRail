@@ -24,7 +24,7 @@ Gepard::Gepard()
     canApplyGiftForDeath = true;
 }
 
-void Gepard::applyGiftForDeathIfActive(BattleContext& ctx)
+void Gepard::applyGiftForDeathIfActive()
 {
     BuffEntry buff;
     buff.sourceId = id;
@@ -44,7 +44,7 @@ void Gepard::applyGiftForDeathIfActive(BattleContext& ctx)
 }
 
 
-void Gepard::applySkillDebuffs(BattleContext& ctx, Enemy& target)
+void Gepard::applySkillDebuffs(Enemy& target)
 {
     BuffEntry buff;
     buff.sourceId = id;
@@ -63,7 +63,7 @@ void Gepard::applySkillDebuffs(BattleContext& ctx, Enemy& target)
     target.addBuff(buff);
 }
 
-void Gepard::applyUltimateShieldBuff(BattleContext& ctx, Character& target)
+void Gepard::applyUltimateShieldBuff(Character& target)
 {
     //3ターン継続なので、シールドのバフを用意するかどうか検討中です。　buffidにはそれ関連のものは追加していない。
 float shieldValue = mDamageCalc.ShieldValue_calc
@@ -76,7 +76,7 @@ float shieldValue = mDamageCalc.ShieldValue_calc
     target.status.shield += shieldValue;
 }
 
-void Gepard::applyGiftForDeath(BattleContext& ctx)
+void Gepard::applyGiftForDeath()
 {
     if(!isBuffIdActive(BUFFID_GEPARD_GIFT)) return;
     printf("[%s]体力 %d/ 最大体力 %d\n", status.name.c_str(), status.CurrentHp, status.MaxHp);
@@ -85,7 +85,7 @@ void Gepard::applyGiftForDeath(BattleContext& ctx)
     printf("[%s]体力 %d/ 最大体力 %d\n", status.name.c_str(), status.CurrentHp, status.MaxHp);
 }
 
-void Gepard::applyAdditional1(BattleContext& ctx)
+void Gepard::applyAdditional1()
 {
     if(!status.additionalAbility1_isOn) return;
     if(!(isBuffIdActive(BUFFID_GEPARD_ADDITIONAL1)))
@@ -110,13 +110,13 @@ void Gepard::applyAdditional1(BattleContext& ctx)
 }
 
 //追加能力2
-void Gepard::applyAdditional2(BattleContext& ctx)
+void Gepard::applyAdditional2()
 {
     if(!status.additionalAbility2_isOn) return;
     gainEP(status.maxEP);
 }
 
-void Gepard::applyAdditional3(BattleContext& ctx)
+void Gepard::applyAdditional3()
 {
         if(!(isBuffIdActive(BUFFID_GEPARD_ADDITIONAL1)))
     {
@@ -154,11 +154,11 @@ Gepard::~Gepard()
 
 
 //通常攻撃  
-void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
+void Gepard::useBasicAttack(Enemy& target, int select)
 {
     printf("[%s]通常攻撃\n", status.name.c_str());
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     bool isCrit = false;
@@ -167,10 +167,10 @@ void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     // 遺物の処理
     // 光円錐の処理
-    lightcone->onFirstBasiclightcone(ctx, targetEnemies, select, id);
-    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
+    lightcone->onFirstBasiclightcone(targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(&target, id);
     // キャラの処理
-    onFirstBasicCharacter(targetEnemies, ctx, select);
+    onFirstBasicCharacter(targetEnemies, select);
     //EPの追加
     gainEP(mTable.getBasicAttackEP());
 
@@ -180,7 +180,7 @@ void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         // ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "basic_total" );
         // ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total");
     }
     else
     {
@@ -189,50 +189,50 @@ void Gepard::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             // 乱数生成の初期化
             isCrit = isCritical();
             //ダメージ計算
-            dmg = mDamageCalc.Damage(this, &target, Basic, i, isCrit, 0.0f, 0.0f, ctx);
+            dmg = mDamageCalc.Damage(this, &target, Basic, i, isCrit, 0.0f, 0.0f);
             dmg_total += dmg;
 
             //ログの記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
-            lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
+            lightcone->onCriticalHitlightcone(&target, isCrit, id);
         }
         //靭性削り
-        reductionToughness(target, mTable.getBasicAttackReduction(), ELEMENT_ICE, ctx);
+        reductionToughness(target, mTable.getBasicAttackReduction(), ELEMENT_ICE);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total");
     }
 
     //遺物の処理
     //光円錐の処理
-    lightcone->onLastBasiclightcone(ctx, targetEnemies, select, id);
-    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
+    lightcone->onLastBasiclightcone(targetEnemies, select, id);
+    lightcone->onLastInspectEnemylightcone(&target, id);
     //キャラの処理
-    onLastBasicCharacter(targetEnemies, ctx, select);
+    onLastBasicCharacter(targetEnemies, select);
     //この先固定の処理
-    checkTargetableForEnemies(targetEnemies, ctx);
+    checkTargetableForEnemies(targetEnemies);
     //弱点撃破していたらfirstToughnessをリセット
-    resetEnemyFirstToughness(ctx);
+    resetEnemyFirstToughness();
 }
 
 
 
-void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
+void Gepard::useSkill(Enemy& target, int select)
 {
     printf("[%s] スキル:\n", status.name.c_str());
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     bool isCrit = false;
     isCritOnAttack = false;
     //遺物の処理
     //光円錐の処理
-    lightcone->onFirstSkilllightcone(ctx, targetEnemies, select, id);
-    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
+    lightcone->onFirstSkilllightcone(targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(&target, id);
     //キャラの処理
-    onFirstSkillCharacter(targetEnemies, ctx, select);
+    onFirstSkillCharacter(targetEnemies, select);
     //EPの追加
     gainEP(mTable.getSkillEP());
 
@@ -241,7 +241,7 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
         //ログの記録
         BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "skill_total" );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total");
     }
     else
     {
@@ -250,60 +250,60 @@ void Gepard::useSkill(Enemy& target, BattleContext& ctx, int select)
             // 乱数生成の初期化
             isCrit = isCritical();
             //ダメージ計算
-            dmg = mDamageCalc.Damage(this, &target, Skill, i, isCrit, 0.0f, 0.0f, ctx);
+            dmg = mDamageCalc.Damage(this, &target, Skill, i, isCrit, 0.0f, 0.0f);
             dmg_total += dmg;
             //ログの記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
-            lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
+            lightcone->onCriticalHitlightcone(&target, isCrit, id);
         }
         //靭性削り
-        reductionToughness(target, mTable.getSkillReduction(), ELEMENT_QUANTUM, ctx );
+        reductionToughness(target, mTable.getSkillReduction(), ELEMENT_QUANTUM);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "skill_total" );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total");
     }
 
     //遺物の処理
     //光円錐の処理
-    lightcone->onLastSkilllightcone(ctx, targetEnemies, select, id);
-    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
+    lightcone->onLastSkilllightcone(targetEnemies, select, id);
+    lightcone->onLastInspectEnemylightcone(&target, id);
     //キャラの処理
-    onLastSkillCharacter(targetEnemies, ctx, select);
+    onLastSkillCharacter(targetEnemies, select);
     
     float roll = RandomGen::getRandomFloat();
     bool isDebuffHit = (roll < mDamageCalc.DebuffHitRate_calc(mTable.getSkillBaseHitRate(), status.EffectHit, target.status.effectRes, 0.0f));
     //凍結する
     if(isDebuffHit)
     {
-        applySkillDebuffs(ctx, target);
+        applySkillDebuffs(target);
     }
 
     //この先固定の処理
-    checkTargetableForEnemies(targetEnemies, ctx);
+    checkTargetableForEnemies(targetEnemies);
     //弱点撃破していたらfirstToughnessをリセット
-    resetEnemyFirstToughness(ctx);
+    resetEnemyFirstToughness();
 }
 
-void Gepard::useSkillToCharacter(Character& target, BattleContext& ctx, int select)
+void Gepard::useSkillToCharacter(Character& target, int select)
 {
 }
 
-void Gepard::useUltimate(Enemy& target, BattleContext& ctx, int select)
+void Gepard::useUltimate(Enemy& target, int select)
 {
 }
 
-void Gepard::useUltimateToCharacter(Character& target, BattleContext& ctx, int select) 
+void Gepard::useUltimateToCharacter(Character& target, int select) 
 {
-    std::vector<Character*> party = ctx.getParty();
+    std::vector<Character*> party = g_ctx->getParty();
     std::vector<Character*> targetCharacters;
     targetCharacters.insert(targetCharacters.end(), party.begin(), party.end());
 
     //遺物の処理
     //光円錐の処理
-    lightcone->onFirstUltimateShieldlightcone(ctx, targetCharacters, select, id);
+    lightcone->onFirstUltimateShieldlightcone(targetCharacters, select, id);
     //キャラの処理
-    onFirstSkillShieldCharacter(targetCharacters, ctx, select);
+    onFirstSkillShieldCharacter(targetCharacters, select);
     
     //EPの追加と消費
     consumeEP();
@@ -313,217 +313,217 @@ void Gepard::useUltimateToCharacter(Character& target, BattleContext& ctx, int s
 
     for(int i = 0; i < party.size(); i++)
     {
-        applyUltimateShieldBuff(ctx, *party[i]);
+        applyUltimateShieldBuff(*party[i]);
     }
 
     //遺物の処理
     //光円錐の処理
-    lightcone->onLastUltimateShieldlightcone(ctx, targetCharacters, select, id);
+    lightcone->onLastUltimateShieldlightcone(targetCharacters, select, id);
     //キャラの処理
-    onLastUltimateShieldCharacter(targetCharacters, ctx, select);
+    onLastUltimateShieldCharacter(targetCharacters, select);
 }
 
-void Gepard::onBattleStart(BattleContext& ctx)
+void Gepard::onBattleStart()
 {
     mTable.Inititalize(&status);
-    applyGiftForDeathIfActive(ctx);
+    applyGiftForDeathIfActive();
 }
 
-void Gepard::onAlive(BattleContext& ctx)
+void Gepard::onAlive()
 {
 }
 
-void Gepard::onDead(BattleContext& ctx)
+void Gepard::onDead()
 {
-    applyGiftForDeath(ctx);
+    applyGiftForDeath();
 }
 
-void Gepard::onTurnStart(BattleContext& ctx)
+void Gepard::onTurnStart()
 {
 }
 
 //ターンの初めにジェパードの攻撃力を修正する
-void Gepard::onMyTurnStart(BattleContext& ctx)
+void Gepard::onMyTurnStart()
 {
-    applyAdditional3(ctx);
+    applyAdditional3();
 }
 
-void Gepard::onMyTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
-{
-}
-
-void Gepard::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Gepard::onMyTurnEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Gepard::onInspectEnemy(Enemy& target, Character& source, BattleContext& ctx, int select)
+void Gepard::onTurnEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Gepard::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+void Gepard::onInspectEnemy(Enemy& target, Character& source, int select)
 {
 }
 
-void Gepard::onInspectEnemyEnd(Enemy& target, Character& source, BattleContext& ctx, int select)
+void Gepard::onOwnInspectEnemy(Enemy& target, int select)
 {
 }
 
-void Gepard::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+void Gepard::onInspectEnemyEnd(Enemy& target, Character& source, int select)
 {
 }
 
-void Gepard::onAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Gepard::onOwnInspectEnemyEnd(Enemy& target, int select)
 {
 }
 
-void Gepard::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Gepard::onAttack(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Gepard::onAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Gepard::onOwnAttack(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Gepard::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Gepard::onAttackEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Gepard::onBasicAttackStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Gepard::onOwnAttackEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Gepard::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Gepard::onBasicAttackStart(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Gepard::onBasicAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Gepard::onOwnBasicAttackStart(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Gepard::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Gepard::onBasicAttackEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Gepard::onSkillStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Gepard::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Gepard::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Gepard::onSkillStart(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Gepard::onSkillEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Gepard::onOwnSkillStart(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Gepard::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Gepard::onSkillEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Gepard::onSkillToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Gepard::onOwnSkillEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Gepard::onOwnSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Gepard::onSkillToCharacterStart(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Gepard::onSkillToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Gepard::onOwnSkillToCharacterStart(std::vector<Character*>& targets, int select)
 {
 }
 
-void Gepard::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Gepard::onSkillToCharacterEnd(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Gepard::onUltimateStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Gepard::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, int select)
 {
 }
 
-void Gepard::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Gepard::onUltimateStart(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Gepard::onUltimateEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Gepard::onOwnUltimateStart(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Gepard::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Gepard::onUltimateEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Gepard::onUltimateToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Gepard::onOwnUltimateEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Gepard::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Gepard::onUltimateToCharacterStart(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Gepard::onUltimateToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Gepard::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, int select)
 {
 }
 
-void Gepard::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Gepard::onUltimateToCharacterEnd(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Gepard::onFollowUpAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Gepard::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, int select)
 {
 }
 
-void Gepard::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Gepard::onFollowUpAttack(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Gepard::onFollowUpAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Gepard::onOwnFollowUpAttack(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Gepard::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Gepard::onFollowUpAttackEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Gepard::onCriticalHit(Enemy& target, Character& source, BattleContext& ctx)
+void Gepard::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Gepard::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
+void Gepard::onCriticalHit(Enemy& target, Character& source)
 {
 }
 
-void Gepard::onHealStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Gepard::onOwnCriticalHit(Enemy& target)
 {
 }
 
-void Gepard::onHealEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Gepard::onHealStart(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Gepard::onHealedStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Gepard::onHealEnd(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Gepard::onHealedEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Gepard::onHealedStart(Character& source, std::vector<Character*>& targets, int select)
 {
 }
 
-void Gepard::onOutSiderHealStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Gepard::onHealedEnd(Character& source, std::vector<Character*>& targets, int select)
 {
 }
 
-void Gepard::onOutSiderHealEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Gepard::onOutSiderHealStart(Character& source, std::vector<Character*>& targets, int select)
 {
 }
 
-void Gepard::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
+void Gepard::onOutSiderHealEnd(Character& source, std::vector<Character*>& targets, int select)
 {
 }
 
-void Gepard::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
+void Gepard::onTakeDamaged(Enemy& target, int select)
 {
 }
 
-void Gepard::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
+void Gepard::onEnemyKilled(Enemy& target, int select)
+{
+}
+
+void Gepard::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, Element element)
 {
 }

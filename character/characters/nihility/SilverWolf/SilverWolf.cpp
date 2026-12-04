@@ -29,12 +29,12 @@ SilverWolf::SilverWolf()
 
 }
 
-void SilverWolf::applySkill(Enemy& target, BattleContext& ctx)
+void SilverWolf::applySkill(Enemy& target)
 {
     if(RandomGen::getRandomFloat() < mTable.getSkillBaseRateTrajectoryMultiplier())
     {
-        Element element = selectCharactersElement(ctx.getParty());
-        applyElementDebuff(target, ctx, element);
+        Element element = selectCharactersElement(g_ctx->getParty());
+        applyElementDebuff(target, element);
     }
 } 
 
@@ -112,7 +112,7 @@ void SilverWolf::removeAppliedElementDebuff(Enemy& target, BuffId element)
     target.removeBuffByBuffId(element);
 }
 
-void SilverWolf::applyElementDebuff(Enemy& target, BattleContext& ctx, Element element)
+void SilverWolf::applyElementDebuff(Enemy& target, Element element)
 {
     for(int i = 0; i < target.weakCount; ++i)
     {
@@ -126,17 +126,17 @@ void SilverWolf::applyElementDebuff(Enemy& target, BattleContext& ctx, Element e
     {
         removeAppliedElementDebuff(target, appliedElement); //弱点を取り除く
         target.weakList.push_back(element);
-        applySkillElementResDebuff(target, ctx, element);
+        applySkillElementResDebuff(target, element);
     }
     else
     {
         target.weakList.push_back(element);
-        applySkillElementResDebuff(target, ctx, element);
+        applySkillElementResDebuff(target, element);
     }
 }
     
 
-void SilverWolf::applySkillElementResDebuff(Enemy& target, BattleContext& ctx, Element element)
+void SilverWolf::applySkillElementResDebuff(Enemy& target, Element element)
 {
 
     BuffEntry buff = {};
@@ -213,7 +213,7 @@ void SilverWolf::applySkillElementResDebuff(Enemy& target, BattleContext& ctx, E
 
 }
 
-void SilverWolf::applySkillAllElementResDebuff(Enemy& target, BattleContext& ctx)
+void SilverWolf::applySkillAllElementResDebuff(Enemy& target)
 {
     if(RandomGen::getRandomFloat() < mDamageCalc.DebuffHitRate_calc(
         mTable.getSkillAllElementResDebuffBaseRate(), status.EffectHit, target.status.effectRes, 0.0f)
@@ -241,7 +241,7 @@ void SilverWolf::applySkillAllElementResDebuff(Enemy& target, BattleContext& ctx
 }
 
 
-void SilverWolf::applyUltDefDownDebuff(Enemy& target, BattleContext& ctx)
+void SilverWolf::applyUltDefDownDebuff(Enemy& target)
 {   
     if(RandomGen::getRandomFloat() < mDamageCalc.DebuffHitRate_calc(
         mTable.getUltBaseRateTrajectoryMultiplier(), status.EffectHit, target.status.effectRes, 0.0f)
@@ -267,7 +267,7 @@ void SilverWolf::applyUltDefDownDebuff(Enemy& target, BattleContext& ctx)
 }
 
 //天賦
-void SilverWolf::applyGift(Enemy& target, BattleContext& ctx)
+void SilverWolf::applyGift(Enemy& target)
 {
     if(RandomGen::getRandomFloat() < mDamageCalc.DebuffHitRate_calc(
         mTable.getGiftBaseRateTrajectoryMultiplier(), status.EffectHit, target.status.effectRes, 0.0f)
@@ -277,13 +277,13 @@ void SilverWolf::applyGift(Enemy& target, BattleContext& ctx)
         switch(rand)
         {
             case DEBUFF_GIFT_ATK_DOWN:
-                applyGiftAtkDownDebuff(target, ctx);
+                applyGiftAtkDownDebuff(target);
                 break;
             case DEBUFF_GIFT_DEF_DOWN:
-                applyGiftDefDownDebuff(target, ctx);
+                applyGiftDefDownDebuff(target);
                 break;
             case DEBUFF_GIFT_SPD_DOWN:
-                applyGiftSpdDownDebuff(target, ctx);
+                applyGiftSpdDownDebuff(target);
                 break;
             default: break;
         }
@@ -291,7 +291,7 @@ void SilverWolf::applyGift(Enemy& target, BattleContext& ctx)
 }
 
 
-void SilverWolf::applyGiftAtkDownDebuff(Enemy& target, BattleContext& ctx)
+void SilverWolf::applyGiftAtkDownDebuff(Enemy& target)
 {
 
     BuffEntry buff = {};
@@ -314,7 +314,7 @@ void SilverWolf::applyGiftAtkDownDebuff(Enemy& target, BattleContext& ctx)
 
 }
 
-void SilverWolf::applyGiftDefDownDebuff(Enemy& target, BattleContext& ctx)
+void SilverWolf::applyGiftDefDownDebuff(Enemy& target)
 {
 
     BuffEntry buff = {};
@@ -337,7 +337,7 @@ void SilverWolf::applyGiftDefDownDebuff(Enemy& target, BattleContext& ctx)
 
 }
 
-void SilverWolf::applyGiftSpdDownDebuff(Enemy& target, BattleContext& ctx)
+void SilverWolf::applyGiftSpdDownDebuff(Enemy& target)
 {
     BuffEntry buff = {};
     buff.sourceId = id; 
@@ -396,7 +396,7 @@ void SilverWolf::applyAdditional3()
     }
 }
 
-void SilverWolf::applyAdditional1(Enemy& target, BattleContext& ctx)
+void SilverWolf::applyAdditional1(Enemy& target)
 {
     if(RandomGen::getRandomFloat() < mDamageCalc.DebuffHitRate_calc(
         mTable.getAdditional1BaseRate(), status.EffectHit, target.status.effectRes, 0.0f)
@@ -406,13 +406,13 @@ void SilverWolf::applyAdditional1(Enemy& target, BattleContext& ctx)
         switch(rand)
         {
             case DEBUFF_GIFT_ATK_DOWN:
-                applyGiftAtkDownDebuff(target, ctx);
+                applyGiftAtkDownDebuff(target);
                 break;
             case DEBUFF_GIFT_DEF_DOWN:
-                applyGiftDefDownDebuff(target, ctx);
+                applyGiftDefDownDebuff(target);
                 break;
             case DEBUFF_GIFT_SPD_DOWN:
-                applyGiftSpdDownDebuff(target, ctx);
+                applyGiftSpdDownDebuff(target);
                 break;
             default: break;
         }
@@ -427,11 +427,11 @@ SilverWolf::~SilverWolf()
 
 
 
-void SilverWolf::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
+void SilverWolf::useBasicAttack(Enemy& target, int select)
 {
     printf("[%s] 通常攻撃\n", status.name.c_str());
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     bool isCrit = false;
@@ -440,10 +440,10 @@ void SilverWolf::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightcone->onFirstBasiclightcone(ctx, targetEnemies, select, id);
-    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
+    lightcone->onFirstBasiclightcone(targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(&target, id);
     //キャラの処理
-    onFirstBasicCharacter(targetEnemies, ctx, select);
+    onFirstBasicCharacter(targetEnemies, select);
 
     //EPの追加
     gainEP(mTable.getBasicAttackEP());
@@ -454,7 +454,7 @@ void SilverWolf::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total");
     }
     else
     {
@@ -463,39 +463,39 @@ void SilverWolf::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             // 乱数生成の初期化
             isCrit = isCritical();
             //ダメージ計算　変更
-            dmg = mDamageCalc.Damage(this, &target, Basic, i, isCrit, 0.0f, 0.0f, ctx);
+            dmg = mDamageCalc.Damage(this, &target, Basic, i, isCrit, 0.0f, 0.0f);
             dmg_total += dmg;
 
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
-            lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
+            lightcone->onCriticalHitlightcone(&target, isCrit, id);
         }
         //靭性削り 
-        reductionToughness(target, mTable.getBasicAttackReduction(), ELEMENT_QUANTUM, ctx);
+        reductionToughness(target, mTable.getBasicAttackReduction(), ELEMENT_QUANTUM);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total");
     }
     //遺物の処理
 
     //光円錐の処理
-    lightcone->onLastBasiclightcone(ctx, targetEnemies, select, id);
-    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
+    lightcone->onLastBasiclightcone(targetEnemies, select, id);
+    lightcone->onLastInspectEnemylightcone(&target, id);
     //キャラの処理
-    onLastBasicCharacter(targetEnemies, ctx, select);
+    onLastBasicCharacter(targetEnemies, select);
 
     //この先固定の処理
-    checkTargetableForEnemies(targetEnemies, ctx);
+    checkTargetableForEnemies(targetEnemies);
     //弱点撃破していたらfirstToughnessをリセット
-    resetEnemyFirstToughness(ctx);
+    resetEnemyFirstToughness();
 }
 
 
-void SilverWolf::useSkill(Enemy& target, BattleContext& ctx, int select)
+void SilverWolf::useSkill(Enemy& target, int select)
 {
     printf("[%s] 戦闘スキル\n", status.name.c_str());
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     bool isCrit = false;
@@ -504,10 +504,10 @@ void SilverWolf::useSkill(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightcone->onFirstSkilllightcone(ctx, targetEnemies, select, id);
-    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
+    lightcone->onFirstSkilllightcone(targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(&target, id);
     //キャラの処理
-    onFirstSkillCharacter(targetEnemies, ctx, select);
+    onFirstSkillCharacter(targetEnemies, select);
     //EPの追加　変更
     gainEP(mTable.getSkillEP());
 
@@ -520,52 +520,52 @@ void SilverWolf::useSkill(Enemy& target, BattleContext& ctx, int select)
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
 
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total");
     }
     else
     {
         // 乱数生成の初期化
         isCrit = isCritical();
         //ダメージ計算 変更
-        dmg = mDamageCalc.Damage(this, &target, Skill, -1, isCrit, 0.0f, 0.0f, ctx);
+        dmg = mDamageCalc.Damage(this, &target, Skill, -1, isCrit, 0.0f, 0.0f);
         dmg_total += dmg;
 
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
-        lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
+        lightcone->onCriticalHitlightcone(&target, isCrit, id);
     }
     //靭性削り
-    reductionToughness(target, mTable.getSkillReduction(), ELEMENT_QUANTUM, ctx);
+    reductionToughness(target, mTable.getSkillReduction(), ELEMENT_QUANTUM);
     //ログに記録
     BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
         
     //ダメージを与える
-    target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
+    target.takeDamage(static_cast<int>(dmg_total), this, "basic_total");
 
     //遺物の処理
 
     //光円錐の処理
-    lightcone->onLastSkilllightcone(ctx, targetEnemies, select, id);
-    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
+    lightcone->onLastSkilllightcone(targetEnemies, select, id);
+    lightcone->onLastInspectEnemylightcone(&target, id);
     //キャラの処理
-    onLastSkillCharacter(targetEnemies, ctx, select);
-    applySkill(target, ctx);
+    onLastSkillCharacter(targetEnemies, select);
+    applySkill(target);
     //この先固定の処理
-    checkTargetableForEnemies(targetEnemies, ctx);
+    checkTargetableForEnemies(targetEnemies);
 
     //敵を倒したときにバフを追加する処理
     //弱点撃破していたらfirstToughnessをリセット
-    resetEnemyFirstToughness(ctx);
+    resetEnemyFirstToughness();
 
 }
 
-void SilverWolf::useSkillToCharacter(Character& target, BattleContext& ctx, int select)
+void SilverWolf::useSkillToCharacter(Character& target, int select)
 {
 }
 
-void SilverWolf::useUltimate(Enemy& target, BattleContext& ctx, int select)
+void SilverWolf::useUltimate(Enemy& target, int select)
 {
     printf("[%s] 奥義：\n", status.name.c_str());
-    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Character*>& party = g_ctx->getParty();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     bool isCrit = false;
@@ -573,10 +573,10 @@ void SilverWolf::useUltimate(Enemy& target, BattleContext& ctx, int select)
     targetEnemies.push_back(&target);
     //遺物の処理
     //光円錐の処理
-    lightcone->onFirstUltimatelightcone(ctx, targetEnemies, select, id);
-    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
+    lightcone->onFirstUltimatelightcone(targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(&target, id);
     //キャラの処理
-    onFirstUltimateCharacter(targetEnemies, ctx, select);
+    onFirstUltimateCharacter(targetEnemies, select);
 
     //EPの消費と追加
     consumeEP();
@@ -587,7 +587,7 @@ void SilverWolf::useUltimate(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "ultimate_total" );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "ult_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "ult_total");
     }
     else
     {
@@ -595,248 +595,248 @@ void SilverWolf::useUltimate(Enemy& target, BattleContext& ctx, int select)
         //乱数生成の初期化
         isCrit = isCritical();
         //ダメージ計算 変更
-        dmg = mDamageCalc.Damage(this, &target, Ultimate, -1, isCrit, 0.0f, 0.0f, ctx);
+        dmg = mDamageCalc.Damage(this, &target, Ultimate, -1, isCrit, 0.0f, 0.0f);
         dmg_total += dmg;
         
         //靭性削り
-        reductionToughness(target, mTable.getUltReduction(), ELEMENT_QUANTUM, ctx);
+        reductionToughness(target, mTable.getUltReduction(), ELEMENT_QUANTUM);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "ultimate_total" );
-        lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
+        lightcone->onCriticalHitlightcone(&target, isCrit, id);
 
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "ult_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "ult_total");
     }
     //遺物の処理    
 
     //光円錐の処理
-    lightcone->onLastUltimatelightcone(ctx, targetEnemies, select, id);
-    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
+    lightcone->onLastUltimatelightcone(targetEnemies, select, id);
+    lightcone->onLastInspectEnemylightcone(&target, id);
     //キャラの処理
-    onLastUltimateCharacter(targetEnemies, ctx, select);
-    applyUltDefDownDebuff(target, ctx);
+    onLastUltimateCharacter(targetEnemies, select);
+    applyUltDefDownDebuff(target);
     //この先固定の処理
-    checkTargetableForEnemies(targetEnemies, ctx);
+    checkTargetableForEnemies(targetEnemies);
 
     //弱点撃破していたらfirstToughnessをリセット
-    resetEnemyFirstToughness(ctx);
+    resetEnemyFirstToughness();
     
 }
 
-void SilverWolf::useUltimateToCharacter(Character& target, BattleContext& ctx, int select)
+void SilverWolf::useUltimateToCharacter(Character& target, int select)
 {
 }
 
-void SilverWolf::onBattleStart(BattleContext& ctx)
+void SilverWolf::onBattleStart()
 {
     if(status.additionalAbility2_isOn) gainEP(mTable.getAdditional2BattleStartEP());
     if(status.additionalAbility3_isOn) applyAdditional3();
 }
 
-void SilverWolf::onAlive(BattleContext& ctx)
+void SilverWolf::onAlive()
 {
 }
 
-void SilverWolf::onDead(BattleContext& ctx)
+void SilverWolf::onDead()
 {
 }
 
-void SilverWolf::onTurnStart(BattleContext& ctx)
+void SilverWolf::onTurnStart()
 {
 }
 
-void SilverWolf::onMyTurnStart(BattleContext& ctx)
+void SilverWolf::onMyTurnStart()
 {
     if(status.additionalAbility2_isOn) gainEP(mTable.getAdditional2TurnStartEP());
     if(status.additionalAbility3_isOn) applyAdditional3();
 }
 
-void SilverWolf::onMyTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onMyTurnEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void SilverWolf::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onTurnEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void SilverWolf::onInspectEnemy(Enemy& target, Character& source, BattleContext& ctx, int select)
+void SilverWolf::onInspectEnemy(Enemy& target, Character& source, int select)
 {
 }
 
-void SilverWolf::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+void SilverWolf::onOwnInspectEnemy(Enemy& target, int select)
 {
 }
 
-void SilverWolf::onInspectEnemyEnd(Enemy& target, Character& source, BattleContext& ctx, int select)
+void SilverWolf::onInspectEnemyEnd(Enemy& target, Character& source, int select)
 {
 }
 
-void SilverWolf::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+void SilverWolf::onOwnInspectEnemyEnd(Enemy& target, int select)
 {
 }
 
-void SilverWolf::onAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void SilverWolf::onAttack(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void SilverWolf::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onOwnAttack(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void SilverWolf::onAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void SilverWolf::onAttackEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
     for(auto& target : targets) {
-        if(target->isFirstToughnessBreak()) applyAdditional1(*target, ctx);
+        if(target->isFirstToughnessBreak()) applyAdditional1(*target);
     }
 }
 
-void SilverWolf::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onOwnAttackEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void SilverWolf::onBasicAttackStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void SilverWolf::onBasicAttackStart(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void SilverWolf::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onOwnBasicAttackStart(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void SilverWolf::onBasicAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void SilverWolf::onBasicAttackEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void SilverWolf::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void SilverWolf::onSkillStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void SilverWolf::onSkillStart(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void SilverWolf::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onOwnSkillStart(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void SilverWolf::onSkillEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void SilverWolf::onSkillEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void SilverWolf::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onOwnSkillEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void SilverWolf::onSkillToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void SilverWolf::onSkillToCharacterStart(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void SilverWolf::onOwnSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onOwnSkillToCharacterStart(std::vector<Character*>& targets, int select)
 {
 }
 
-void SilverWolf::onSkillToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void SilverWolf::onSkillToCharacterEnd(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void SilverWolf::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, int select)
 {
 }
 
-void SilverWolf::onUltimateStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void SilverWolf::onUltimateStart(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void SilverWolf::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onOwnUltimateStart(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void SilverWolf::onUltimateEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void SilverWolf::onUltimateEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void SilverWolf::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onOwnUltimateEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void SilverWolf::onUltimateToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void SilverWolf::onUltimateToCharacterStart(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void SilverWolf::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, int select)
 {
 }
 
-void SilverWolf::onUltimateToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void SilverWolf::onUltimateToCharacterEnd(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void SilverWolf::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, int select)
 {
 }
 
-void SilverWolf::onFollowUpAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void SilverWolf::onFollowUpAttack(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void SilverWolf::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onOwnFollowUpAttack(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void SilverWolf::onFollowUpAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void SilverWolf::onFollowUpAttackEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void SilverWolf::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void SilverWolf::onCriticalHit(Enemy& target, Character& source, BattleContext& ctx)
+void SilverWolf::onCriticalHit(Enemy& target, Character& source)
 {
 }
 
-void SilverWolf::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
+void SilverWolf::onOwnCriticalHit(Enemy& target)
 {
 }
 
-void SilverWolf::onHealStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void SilverWolf::onHealStart(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void SilverWolf::onHealEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void SilverWolf::onHealEnd(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void SilverWolf::onHealedStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onHealedStart(Character& source, std::vector<Character*>& targets, int select)
 {
 }
 
-void SilverWolf::onHealedEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onHealedEnd(Character& source, std::vector<Character*>& targets, int select)
 {
 }
 
-void SilverWolf::onOutSiderHealStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onOutSiderHealStart(Character& source, std::vector<Character*>& targets, int select)
 {
 }
 
-void SilverWolf::onOutSiderHealEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
+void SilverWolf::onOutSiderHealEnd(Character& source, std::vector<Character*>& targets, int select)
 {
 }
 
-void SilverWolf::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
+void SilverWolf::onTakeDamaged(Enemy& target, int select)
 {
 }
 
-void SilverWolf::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
+void SilverWolf::onEnemyKilled(Enemy& target, int select)
 {
 }
 
-void SilverWolf::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
+void SilverWolf::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, Element element)
 {
-    Enemy* target = ctx.getEnemyById(id, enemy_id);
+    Enemy* target = g_ctx->getEnemyById(id, enemy_id);
     if(isElementDebuffApplied(target))
     {
         removeAppliedElementDebuff(*target, appliedElement);
-        std::vector<Enemy*>& enemies = ctx.getEnemies();
+        std::vector<Enemy*>& enemies = g_ctx->getEnemies();
         std::vector<Enemy*> eliteEnemies;
         for(Enemy* enemy : enemies)
         {
@@ -850,13 +850,13 @@ void SilverWolf::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleCon
         {
             int randomIndex = RandomGen::getRandomInt(0, eliteEnemies.size() - 1);
             Enemy* selectedEliteEnemy = eliteEnemies[randomIndex];
-            applyElementDebuff(*selectedEliteEnemy, ctx, getElementFromBuffId(appliedElement));
+            applyElementDebuff(*selectedEliteEnemy, getElementFromBuffId(appliedElement));
         }
         else
         {
             int randomIndex = RandomGen::getRandomInt(0, enemies.size() - 1);
             Enemy* selectedEnemy = enemies[randomIndex];
-            applyElementDebuff(*selectedEnemy, ctx, getElementFromBuffId(appliedElement));
+            applyElementDebuff(*selectedEnemy, getElementFromBuffId(appliedElement));
         }
     }
 }

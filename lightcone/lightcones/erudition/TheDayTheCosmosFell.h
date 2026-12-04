@@ -14,9 +14,9 @@
 class TheDayTheCosmosFell : public Lightcone {
 public:
     TheDayTheCosmosFell(int rank);
-    void onEquip(BattleContext& ctx, CharacterID characterId) override;
-    void onWarmerAttackEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+    void onEquip(CharacterID characterId) override;
+    void onWarmerAttackEnd(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
 private:
     
-    TheDayTheCosmosFellTables mTable;bool hasMatchingWeakness(BattleContext& ctx, Enemy* enemy) const;
+    TheDayTheCosmosFellTables mTable;bool hasMatchingWeakness(Enemy* enemy) const;
 };

@@ -14,9 +14,9 @@ InPursuitOfTheWind::InPursuitOfTheWind(int rank)
 
 
 
-void InPursuitOfTheWind::onBattleStart(BattleContext& ctx, CharacterID characterId)
+void InPursuitOfTheWind::onBattleStart(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -30,7 +30,7 @@ void InPursuitOfTheWind::onBattleStart(BattleContext& ctx, CharacterID character
     buff.ableCount = -1;
     buff.durationType = DURATION_TYPE_FOREVER;
 
-    for (Character* member : ctx.getParty()) 
+    for (Character* member : g_ctx->getParty()) 
     {
         member->addBuff(buff);
     }

@@ -2,22 +2,11 @@
 
 #include "../../../../Calc.h"
 #include "../../../../../../common/parameters/characterParameters/erudition/HimekoTables/HimekoTables.h"
-//@class : HimekoDamageCalc :
+//@class : HimekoDamageCalc : 姫子ダメージ計算
 //
-//@class : detail
+//@class : detail : 実装済み
 // @@
-//
-//@class public
-// @func : Damage
-// @func : Basic_DamageCalc
-// @func : Skill_DamageCalc
-// @func : SkillAdjacent_DamageCalc
-// @func : Ult_DamageCalc
-// @func : FollowUp_DamageCalc
-// @func : Basic_HitCount
-// @func : Skill_HitCount
-// @func : SkillAdjacent_HitCount
-// @func : FollowUp_HitCount
+
 
 class HimekoDamageCalc : public Calc {
 public:
@@ -32,26 +21,25 @@ public:
 		Enemy* e,
 		AttackType type,
 		int HitCount,
-		bool isCrit, float parameter1, float parameter2,
-		BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2) override;
 
 private:
 	HimekoTables* mTable;
 	float Basic_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
-		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2) override;
 	float Skill_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
-		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2) override;
 	float SkillAdjacent_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
-		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2) override;
 	float Ult_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
-		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2) override;
 	float FollowUp_DamageCalc(Character* c, Enemy* e,
 		int HitCount,
-		bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
+		bool isCrit, float parameter1, float parameter2) override;
 
 	float Basic_HitCount(int hitCount);
 	float Skill_HitCount(int hitCount);

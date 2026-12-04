@@ -17,9 +17,9 @@ DayOneOfMyNewLife::DayOneOfMyNewLife(int rank)
 
 
 
-void DayOneOfMyNewLife::onEquip(BattleContext& ctx, CharacterID characterId)
+void DayOneOfMyNewLife::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -36,10 +36,10 @@ void DayOneOfMyNewLife::onEquip(BattleContext& ctx, CharacterID characterId)
     character->addBuff(buff);
 }
 
-void DayOneOfMyNewLife::onBattleStart(BattleContext& ctx, CharacterID characterId) 
+void DayOneOfMyNewLife::onBattleStart(CharacterID characterId) 
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    std::vector<Character*>& party = ctx.getParty();
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    std::vector<Character*>& party = g_ctx->getParty();
     
     BuffEntry buff = {};
     buff.sourceId = character->id;

@@ -69,18 +69,18 @@ bool Character::isCritical(){
     return isCrit;
 }
 
-void Character::reductionToughness(Enemy& enemy, float amount, Element element, BattleContext& ctx)
+void Character::reductionToughness(Enemy& enemy, float amount, Element element)
 {
     if(!enemy.isToughnessBreak())
     {
-        enemy.reduceToughness(ctx, amount, element, id);
+        enemy.reduceToughness(amount, element, id);
     }   
 }
 
 
-void Character::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
+void Character::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, Element element)
 {
-    Enemy* enemy = ctx.getEnemyById(id, enemy_id);
+    Enemy* enemy = g_ctx->getEnemyById(id, enemy_id);
      if(status.shield > 0)
     {
         status.shield -= dmg;
@@ -95,16 +95,16 @@ void Character::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleCont
     {
         status.CurrentHp -= dmg;
     }
-    onTakeDamaged(*enemy, ctx, ctx.getEnemyIndex(enemy));
-    lightcone->onHitlightcone(ctx, enemy, id);
+    onTakeDamaged(*enemy, g_ctx->getEnemyIndex(enemy));
+    lightcone->onHitlightcone(enemy, id);
     
-    applyBuffsByDamageTaken(*this, ctx);
+    applyBuffsByDamageTaken(*this);
     Status_ClampHp(&status);
     if(!isAlive())
     {
-        onDead(ctx);
-        lightcone->onDeathlightcone(ctx, enemy, id);
-        applyBuffsByDeath(*this, ctx);
+        onDead();
+        lightcone->onDeathlightcone(enemy, id);
+        applyBuffsByDeath(*this);
     }
 
     printf("[%s] %dダメージ -> %d/%d\n",
@@ -113,7 +113,7 @@ void Character::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleCont
 }
 
 // デバフを受ける処理 Enemyとの差があるかわからないため記述
-void Character::takeDebuff(int dmg, CharacterID id, Unit_ID enemy_id, Element element, BattleContext& ctx){
+void Character::takeDebuff(int dmg, CharacterID id, Unit_ID enemy_id, Element element){
     printf("[finalDmg]受け取り : %d\n", dmg);
     if(dmg < 0) dmg = 0;
 
@@ -122,9 +122,9 @@ void Character::takeDebuff(int dmg, CharacterID id, Unit_ID enemy_id, Element el
 
     if(!isAlive())
     {
-        onDead(ctx);
-        lightcone->onDeathlightcone(ctx, ctx.getEnemyById(id, enemy_id), id);
-        applyBuffsByDeath(*this, ctx);
+        onDead();
+        lightcone->onDeathlightcone(g_ctx->getEnemyById(id, enemy_id), id);
+        applyBuffsByDeath(*this);
     }
     
     printf("[%s] %dダメージ -> HP %d / %d\n", 
@@ -133,20 +133,20 @@ void Character::takeDebuff(int dmg, CharacterID id, Unit_ID enemy_id, Element el
 
 }
 
-void Character::checkTargetableForEnemies(std::vector<Enemy*>& enemies, BattleContext& ctx)
+void Character::checkTargetableForEnemies(std::vector<Enemy*>& enemies)
 {
    for(auto& enemy : enemies)
    {
-    enemy->checkTargetable(ctx);
+    enemy->checkTargetable();
    }
 }
 
 
 
 // ターン開始時に特定のバフの状態をチェックし、条件に応じて削除する処理
-void Character::onTurnStartToCheckBuffs(BattleContext& ctx)
+void Character::onTurnStartToCheckBuffs()
 {
-    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Character*>& party = g_ctx->getParty();
 
     for(auto & buff : buffs)
     {
@@ -167,13 +167,13 @@ void Character::onTurnStartToCheckBuffs(BattleContext& ctx)
 //--------------------------
 //DoT処理 味方がうける処理
 //-------------------------
-void Character::tickDebuffs(BattleContext& ctx) {
+void Character::tickDebuffs() {
     for(auto & buff : buffs){
         if(buff.isDoT)
         {
             if(buff.isSkill)
             {
-                tickSkillDebuffs(ctx, buff);
+                tickSkillDebuffs(buff);
                 buff.duration--;
                 continue;
             }        
@@ -183,10 +183,10 @@ void Character::tickDebuffs(BattleContext& ctx) {
                 case DEBUFF_BLEED:
                 {
                     // sourceId からアタッカーのステータスを取得
-                    Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
+                    Enemy* attacker = g_ctx->getEnemyById(buff.sourceId, buff.uniqueId);
                     float dmg = DoTCalc::CalcBleedDmg(&attacker->status, &status, attacker->isEliteEnemy);
                     BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), false, static_cast<int>(dmg), "EtoC", "dot");
-                    takeDebuff(static_cast<int>(dmg), buff.sourceId, buff.uniqueId, ELEMENT_PHYSICAL, ctx);
+                    takeDebuff(static_cast<int>(dmg), buff.sourceId, buff.uniqueId, ELEMENT_PHYSICAL);
                     buff.duration--;
                     printf("[出血] %s に %d ダメージ (残り%dターン)\n",//デバック用
                         JsonLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
@@ -196,10 +196,10 @@ void Character::tickDebuffs(BattleContext& ctx) {
                 case DEBUFF_BURN:
                 {
                     // sourceId からアタッカーのステータスを取得
-                    Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
+                    Enemy* attacker = g_ctx->getEnemyById(buff.sourceId, buff.uniqueId);
                     float dmg = DoTCalc::CalcBurnDmg(&attacker->status, &status);
                     BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), false, static_cast<int>(dmg), "EtoC", "dot");
-                    takeDebuff(static_cast<int>(dmg), buff.sourceId, buff.uniqueId, ELEMENT_FIRE, ctx);
+                    takeDebuff(static_cast<int>(dmg), buff.sourceId, buff.uniqueId, ELEMENT_FIRE);
                     buff.duration--;
                     printf("[火傷] %s に %d ダメージ (残り%dターン)\n",//デバック用
                         JsonLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
@@ -209,13 +209,13 @@ void Character::tickDebuffs(BattleContext& ctx) {
                 //凍結デバフ
                 case DEBUFF_FROZEN:
                 {
-                    Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
+                    Enemy* attacker = g_ctx->getEnemyById(buff.sourceId, buff.uniqueId);
                     float dmg = DoTCalc::CalcFrozenDmg(&attacker->status, &status);
                     BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), false, static_cast<int>(dmg), "EtoC", "dot");
-                    takeDebuff(static_cast<int>(dmg), buff.sourceId, buff.uniqueId, ELEMENT_ICE, ctx);
+                    takeDebuff(static_cast<int>(dmg), buff.sourceId, buff.uniqueId, ELEMENT_ICE);
                     buff.duration--;
                     isTurnSkip = true;
-                    ActionPoints& ap = ctx.getActionPoints();
+                    ActionPoints& ap = g_ctx->getActionPoints();
                     TurnUnit* tu = ap.getSearchUnit(this);
                     ap.ActionPoint_reset(tu);
                     ap.ActionPoints_plus_percent(tu, 0.50f);
@@ -228,10 +228,10 @@ void Character::tickDebuffs(BattleContext& ctx) {
                 case DEBUFF_SHOCK:
                 {
                     // sourceId からアタッカーのステータスを取得
-                    Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
+                    Enemy* attacker = g_ctx->getEnemyById(buff.sourceId, buff.uniqueId);
                     float dmg = DoTCalc::CalcShockDmg(&attacker->status, &status);
                     BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(attacker), false, static_cast<int>(dmg), "EtoC", "dot");
-                    takeDebuff(static_cast<int>(dmg), buff.sourceId, buff.uniqueId,  ELEMENT_LIGHTNING, ctx);
+                    takeDebuff(static_cast<int>(dmg), buff.sourceId, buff.uniqueId,  ELEMENT_LIGHTNING);
                     buff.duration--;
                     printf("[感電] %s に %d ダメージ (残り%dターン)\n",//デバック用
                         JsonLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
@@ -241,10 +241,10 @@ void Character::tickDebuffs(BattleContext& ctx) {
                 case DEBUFF_WINDSHEAR:
                 {
                     // sourceId からアタッカーのステータスを取得
-                    Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
+                    Enemy* attacker = g_ctx->getEnemyById(buff.sourceId, buff.uniqueId);
                     float dmg = DoTCalc::CalcWindshearDmg(&attacker->status, &status, buff.stack, buff.stack);
                     BattleLog::addDamage(static_cast<void*>(attacker), static_cast<void*>(this), false, static_cast<int>(dmg), "EtoC", "dot");
-                    takeDebuff(static_cast<int>(dmg), buff.sourceId, buff.uniqueId, ELEMENT_WIND, ctx);
+                    takeDebuff(static_cast<int>(dmg), buff.sourceId, buff.uniqueId, ELEMENT_WIND);
                     buff.duration--;
                     printf("[風化] %s に %d ダメージ (残り%dターン)\n",//デバック用
                         JsonLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
@@ -274,7 +274,7 @@ void Character::tickDebuffs(BattleContext& ctx) {
 }
 
 //出血のデバフ適用
-void Character::applyBleedDebuff(BattleContext& ctx, Enemy& enemy) 
+void Character::applyBleedDebuff(Enemy& enemy) 
 {
     BuffEntry bleedDebuff;
     bleedDebuff.sourceId = id; // アタッカーのIDを設定
@@ -294,7 +294,7 @@ void Character::applyBleedDebuff(BattleContext& ctx, Enemy& enemy)
 
 
 //燃焼のデバフ適用
-void Character::applyBurnDebuff(BattleContext& ctx, Enemy& enemy)
+void Character::applyBurnDebuff(Enemy& enemy)
 {
     BuffEntry burnDebuff;
     burnDebuff.sourceId = id; // アタッカーのIDを設定
@@ -313,7 +313,7 @@ void Character::applyBurnDebuff(BattleContext& ctx, Enemy& enemy)
 }
 
 //凍結のデバフ適用
-void Character::applyFrozenDebuff(BattleContext& ctx, Enemy& enemy)
+void Character::applyFrozenDebuff(Enemy& enemy)
 {
     // 凍結デバフの適用処理をここに実装
     BuffEntry freezeDebuff;
@@ -333,7 +333,7 @@ void Character::applyFrozenDebuff(BattleContext& ctx, Enemy& enemy)
 }
 
 //感電のデバフ適用
-void Character::applyShockDebuff(BattleContext& ctx, Enemy& enemy)
+void Character::applyShockDebuff(Enemy& enemy)
 {
     BuffEntry shockDebuff;
     shockDebuff.sourceId = id; // アタッカーのIDを設定
@@ -352,7 +352,7 @@ void Character::applyShockDebuff(BattleContext& ctx, Enemy& enemy)
 }
 
 //風化のデバフ適用
-void Character::applyWindShearDebuff(BattleContext& ctx, Enemy& enemy)
+void Character::applyWindShearDebuff(Enemy& enemy)
 {
     BuffEntry windshearDebuff;
     windshearDebuff.sourceId = id; // アタッカーのIDを設定
@@ -372,7 +372,7 @@ void Character::applyWindShearDebuff(BattleContext& ctx, Enemy& enemy)
 }
 
 //もつれのデバフ適用
-void Character::applyEntanglementDebuff(BattleContext& ctx, Enemy& enemy)
+void Character::applyEntanglementDebuff(Enemy& enemy)
 {
     BuffEntry entangleDebuff;
     entangleDebuff.sourceId = id; // アタッカーのIDを設定   
@@ -393,13 +393,13 @@ void Character::applyEntanglementDebuff(BattleContext& ctx, Enemy& enemy)
 }
 
 //もつれの行動ポイントデバフ適用
-void Character::applyEntanglementActionPointDebuff(BattleContext& ctx, Enemy& enemy)
+void Character::applyEntanglementActionPointDebuff(Enemy& enemy)
 {
-    ActionPoints& ap = ctx.getActionPoints();
+    ActionPoints& ap = g_ctx->getActionPoints();
     ap.ActionPoints_minus_percent(ap.getSearchUnit(this), 0.20f * (1.0f + enemy.status.breakEff));
 }
 
-void Character::applyImprisonmentDebuff(BattleContext& ctx, Enemy& enemy){
+void Character::applyImprisonmentDebuff(Enemy& enemy){
     BuffEntry imprisonDebuff;
     imprisonDebuff.sourceId = id; // アタッカーのIDを設定
     imprisonDebuff.uniqueId = enemy.enemy_id;
@@ -414,27 +414,27 @@ void Character::applyImprisonmentDebuff(BattleContext& ctx, Enemy& enemy){
     imprisonDebuff.duration = 1; 
     imprisonDebuff.durationType = DURATION_TYPE_SUSTAIN;
     addBuff(imprisonDebuff);
-    applyImprisonmentActionPointDebuff(ctx, enemy);
+    applyImprisonmentActionPointDebuff(enemy);
 }
 
 
-void Character::applyImprisonmentActionPointDebuff(BattleContext& ctx, Enemy& enemy)
+void Character::applyImprisonmentActionPointDebuff(Enemy& enemy)
 {
-    ActionPoints& ap = ctx.getActionPoints();
+    ActionPoints& ap = g_ctx->getActionPoints();
     ap.ActionPoints_minus_percent(ap.getSearchUnit(this), 0.30f * (1.0f + enemy.status.breakEff));
 }
 
 
 
-void Character::tickSkillDebuffs(BattleContext& ctx, const BuffEntry& buff){
+void Character::tickSkillDebuffs(const BuffEntry& buff){
 
     switch(buff.buffId){
         case DEBUFFID_SILVERMANEGUNNER_BLEED:
         {
-            Enemy* attacker = ctx.getEnemyById(buff.sourceId, buff.uniqueId);
+            Enemy* attacker = g_ctx->getEnemyById(buff.sourceId, buff.uniqueId);
             float dmg = DoTCalc::SilvermaneGunnerSkillBleedDmg(&attacker->status, &status, buff.value);
             BattleLog::addDamage(static_cast<void*>(attacker), static_cast<void*>(this), false, static_cast<int>(dmg), "EtoC", "dot");
-            takeDebuff(static_cast<int>(dmg), buff.sourceId, buff.uniqueId, ELEMENT_PHYSICAL, ctx); 
+            takeDebuff(static_cast<int>(dmg), buff.sourceId, buff.uniqueId, ELEMENT_PHYSICAL); 
             printf("[物理持続] %s に %d ダメージ (残り%dターン)\n",//デバック用
                 JsonLoader::idToNameJp(id).c_str(), (int)dmg, buff.duration);
             break;
@@ -462,7 +462,7 @@ float Character::getBaseAggro(Path path) const {
 }
 
 
-void Character::equiplightcone(Lightcone* lc, BattleContext& ctx){
+void Character::equiplightcone(Lightcone* lc){
     if(lightcone != nullptr){
         printf("[%s]%sを外す", status.name.c_str(), lightcone->name.c_str());
         lightcone = nullptr;
@@ -481,16 +481,16 @@ void Character::equiplightcone(Lightcone* lc, BattleContext& ctx){
         status.name.c_str(), lc->name.c_str());
         
     if(lc->path == path){
-        lc->onEquip(ctx, id);
+        lc->onEquip(id);
     } else {
         printf("[警告] %s の運命と光円錐の運命が一致しないため"
                "追加効果は発動しません\n", status.name.c_str());
     }    
 }
 
-void Character::resetEnemyFirstToughness(BattleContext& ctx)
+void Character::resetEnemyFirstToughness()
 {
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
     for(auto& enemy : enemies){
         if(enemy->isFirstToughnessBreak()){
             enemy->resetFirstToughness();
@@ -500,9 +500,9 @@ void Character::resetEnemyFirstToughness(BattleContext& ctx)
 
 
 // ダメージを受けた時のバフ適用
-void Character::applyBuffsByDamageTaken(Character& target, BattleContext& ctx)
+void Character::applyBuffsByDamageTaken(Character& target)
 {
-    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Character*>& party = g_ctx->getParty();
     for(auto& buff : buffs)
     {
         //もつれのデバフスタック
@@ -515,24 +515,24 @@ void Character::applyBuffsByDamageTaken(Character& target, BattleContext& ctx)
         //百露の必殺技バフ
         if(buff.buffId == BUFFID_BAILU_ULT_BUFF )
         {
-            Character* character = ctx.getCharacterById(JsonLoader::nameToId("Bailu"));
+            Character* character = g_ctx->getCharacterById(JsonLoader::nameToId("Bailu"));
             Bailu* bailu = dynamic_cast<Bailu*>(character);
-            if(bailu) bailu->onUltHeal(target, buff, ctx);
+            if(bailu) bailu->onUltHeal(target, buff);
         }
     }
 }
 
 // 死亡時のバフ適用
-void Character::applyBuffsByDeath(Character& target, BattleContext& ctx)
+void Character::applyBuffsByDeath(Character& target)
 {
-    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Character*>& party = g_ctx->getParty();
     for(auto& member : party)
     {
         //バイルーがいる場合
         if(member->id == JsonLoader::nameToId("Bailu") && target.status.name == member->status.name)
         {
             Bailu* bailu = dynamic_cast<Bailu*>(member);
-            if(bailu && bailu->canGift()) bailu->applyGiftForDeath(target, ctx);
+            if(bailu && bailu->canGift()) bailu->applyGiftForDeath(target);
         }
         //~~がいる場合
     }
@@ -555,143 +555,143 @@ void Character::printfBuffs(){
 }
 
 
-void Character::onFirstInspectEnemyCharacter(Enemy& target, BattleContext& ctx, int select)
+void Character::onFirstInspectEnemyCharacter(Enemy& target, int select)
 {
-    std::vector<Character*>& party = ctx.getParty();
-    onOwnInspectEnemy(target, ctx, select);
+    std::vector<Character*>& party = g_ctx->getParty();
+    onOwnInspectEnemy(target, select);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onInspectEnemy(target, *this, ctx, select);
+            member->onInspectEnemy(target, *this, select);
         }
     }
 }
 
-void Character::onFirstBasicCharacter(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
+void Character::onFirstBasicCharacter(std::vector<Enemy*>& targetEnemies, int select)
 {
-    std::vector<Character*>& party = ctx.getParty();
-    onOwnAttack(targetEnemies, ctx, select);
-    onOwnBasicAttackStart(targetEnemies, ctx, select);
+    std::vector<Character*>& party = g_ctx->getParty();
+    onOwnAttack(targetEnemies, select);
+    onOwnBasicAttackStart(targetEnemies, select);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onAttack(targetEnemies, *this, ctx, select);
-            member->onBasicAttackStart(targetEnemies, *this, ctx, select);
+            member->onAttack(targetEnemies, *this, select);
+            member->onBasicAttackStart(targetEnemies, *this, select);
         }
     }
 }
 
-void Character::onFirstSkillCharacter(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
+void Character::onFirstSkillCharacter(std::vector<Enemy*>& targetEnemies, int select)
 {
-    std::vector<Character*>& party = ctx.getParty();
-    onOwnSkillStart(targetEnemies, ctx, select);
-    onOwnAttack(targetEnemies, ctx, select);
+    std::vector<Character*>& party = g_ctx->getParty();
+    onOwnSkillStart(targetEnemies, select);
+    onOwnAttack(targetEnemies, select);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onSkillStart(targetEnemies, *this, ctx, select);
-            member->onAttack(targetEnemies, *this, ctx, select);
+            member->onSkillStart(targetEnemies, *this, select);
+            member->onAttack(targetEnemies, *this, select);
         }
     }
 }
 
-void Character::onFirstSkillBuffCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+void Character::onFirstSkillBuffCharacter(std::vector<Character*>& targetCharacters, int select)
 {
-    std::vector<Character*>& party = ctx.getParty();
-    onOwnSkillToCharacterStart(targetCharacters, ctx, select);
+    std::vector<Character*>& party = g_ctx->getParty();
+    onOwnSkillToCharacterStart(targetCharacters, select);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onSkillToCharacterStart(targetCharacters, *this, ctx, select);
+            member->onSkillToCharacterStart(targetCharacters, *this, select);
         }
     }
 }
 
-void Character::onFirstSkillShieldCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+void Character::onFirstSkillShieldCharacter(std::vector<Character*>& targetCharacters, int select)
 {
-    std::vector<Character*>& party = ctx.getParty();
-    onOwnSkillToCharacterStart(targetCharacters, ctx, select);
+    std::vector<Character*>& party = g_ctx->getParty();
+    onOwnSkillToCharacterStart(targetCharacters, select);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onSkillToCharacterStart(targetCharacters, *this, ctx, select);     
+            member->onSkillToCharacterStart(targetCharacters, *this, select);     
         }
        
     }
 }
 
-void Character::onFirstSkillHealCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+void Character::onFirstSkillHealCharacter(std::vector<Character*>& targetCharacters, int select)
 {
-    std::vector<Character*>& party = ctx.getParty();
-    onOwnSkillToCharacterStart(targetCharacters, ctx, select);
-    onHealStart(targetCharacters, *this, ctx, select);
+    std::vector<Character*>& party = g_ctx->getParty();
+    onOwnSkillToCharacterStart(targetCharacters, select);
+    onHealStart(targetCharacters, *this, select);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onSkillToCharacterStart(targetCharacters, *this, ctx, select);
+            member->onSkillToCharacterStart(targetCharacters, *this, select);
         }
     }
 }
 
-void Character::onFirstUltimateCharacter(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
+void Character::onFirstUltimateCharacter(std::vector<Enemy*>& targetEnemies, int select)
 {
-    std::vector<Character*>& party = ctx.getParty();
-    onOwnAttack(targetEnemies, ctx, select);
-    onOwnUltimateStart(targetEnemies, ctx, select);
+    std::vector<Character*>& party = g_ctx->getParty();
+    onOwnAttack(targetEnemies, select);
+    onOwnUltimateStart(targetEnemies, select);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onAttack(targetEnemies, *this, ctx, select);
-            member->onUltimateStart(targetEnemies, *this, ctx, select);
+            member->onAttack(targetEnemies, *this, select);
+            member->onUltimateStart(targetEnemies, *this, select);
         }
     }
 }
 
-void Character::onFirstUltimateBuffCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+void Character::onFirstUltimateBuffCharacter(std::vector<Character*>& targetCharacters, int select)
 {
-    std::vector<Character*>& party = ctx.getParty();
-    onOwnUltimateToCharacterStart(targetCharacters, ctx, select);
+    std::vector<Character*>& party = g_ctx->getParty();
+    onOwnUltimateToCharacterStart(targetCharacters, select);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onUltimateToCharacterStart(targetCharacters, *this, ctx, select);
+            member->onUltimateToCharacterStart(targetCharacters, *this, select);
         }
     }
     
 }
 
-void Character::onFirstUltimateShieldCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+void Character::onFirstUltimateShieldCharacter(std::vector<Character*>& targetCharacters, int select)
 {
-    std::vector<Character*>& party = ctx.getParty();
-    onOwnUltimateToCharacterStart(targetCharacters, ctx, select);
+    std::vector<Character*>& party = g_ctx->getParty();
+    onOwnUltimateToCharacterStart(targetCharacters, select);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onUltimateToCharacterStart(targetCharacters, *this, ctx, select);
+            member->onUltimateToCharacterStart(targetCharacters, *this, select);
         }
     }
 }
 
-void Character::onFirstUltimateHealCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+void Character::onFirstUltimateHealCharacter(std::vector<Character*>& targetCharacters, int select)
 {
-    std::vector<Character*>& party = ctx.getParty();
-    onOwnUltimateToCharacterStart(targetCharacters, ctx, select);
-    onHealStart(targetCharacters, *this, ctx, select);
+    std::vector<Character*>& party = g_ctx->getParty();
+    onOwnUltimateToCharacterStart(targetCharacters, select);
+    onHealStart(targetCharacters, *this, select);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onUltimateToCharacterStart(targetCharacters, *this, ctx, select);
-            member->onOutSiderHealStart(*this, targetCharacters, ctx, select);
+            member->onUltimateToCharacterStart(targetCharacters, *this, select);
+            member->onOutSiderHealStart(*this, targetCharacters, select);
         }
     }
     
@@ -699,96 +699,96 @@ void Character::onFirstUltimateHealCharacter(std::vector<Character*>& targetChar
     {
         if(target != this)
         {
-        target->onHealedStart(*this, targetCharacters, ctx, select);
+        target->onHealedStart(*this, targetCharacters, select);
         }
     }
 }
 
-void Character::onFirstFollowUpAttackCharacter(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
+void Character::onFirstFollowUpAttackCharacter(std::vector<Enemy*>& targetEnemies, int select)
 {
-    std::vector<Character*>& party = ctx.getParty();
-    onOwnAttack(targetEnemies, ctx, select);
-    onOwnFollowUpAttack(targetEnemies, ctx, select);
+    std::vector<Character*>& party = g_ctx->getParty();
+    onOwnAttack(targetEnemies, select);
+    onOwnFollowUpAttack(targetEnemies, select);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onAttack(targetEnemies, *this, ctx, select);
-            member->onFollowUpAttack(targetEnemies, *this, ctx, select);
+            member->onAttack(targetEnemies, *this, select);
+            member->onFollowUpAttack(targetEnemies, *this, select);
         }
     }
     
 }
 
 
-void Character::onLastBasicCharacter(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
+void Character::onLastBasicCharacter(std::vector<Enemy*>& targetEnemies, int select)
 {
-    std::vector<Character*>& party = ctx.getParty();
-    onOwnAttackEnd(targetEnemies, ctx, select);
-    onOwnBasicAttackEnd(targetEnemies, ctx, select);
+    std::vector<Character*>& party = g_ctx->getParty();
+    onOwnAttackEnd(targetEnemies, select);
+    onOwnBasicAttackEnd(targetEnemies, select);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onAttackEnd(targetEnemies, *this, ctx, select);
-            member->onBasicAttackEnd(targetEnemies, *this, ctx, select);
+            member->onAttackEnd(targetEnemies, *this, select);
+            member->onBasicAttackEnd(targetEnemies, *this, select);
         }
     }
 }
 
-void Character::onLastSkillCharacter(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
+void Character::onLastSkillCharacter(std::vector<Enemy*>& targetEnemies, int select)
 {
-    std::vector<Character*>& party = ctx.getParty();
-    onOwnSkillEnd(targetEnemies, ctx, select);
-    onOwnAttackEnd(targetEnemies, ctx, select);
+    std::vector<Character*>& party = g_ctx->getParty();
+    onOwnSkillEnd(targetEnemies, select);
+    onOwnAttackEnd(targetEnemies, select);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onSkillEnd(targetEnemies, *this, ctx, select);
-            member->onAttackEnd(targetEnemies, *this, ctx, select);
+            member->onSkillEnd(targetEnemies, *this, select);
+            member->onAttackEnd(targetEnemies, *this, select);
         }   
     }
 }
 
-void Character::onLastSkillBuffCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+void Character::onLastSkillBuffCharacter(std::vector<Character*>& targetCharacters, int select)
 {
-    std::vector<Character*>& party = ctx.getParty();
-    onOwnSkillToCharacterEnd(targetCharacters, ctx, select);
+    std::vector<Character*>& party = g_ctx->getParty();
+    onOwnSkillToCharacterEnd(targetCharacters, select);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onSkillToCharacterEnd(targetCharacters, *this, ctx, select);
+            member->onSkillToCharacterEnd(targetCharacters, *this, select);
         }
     }
 }
 
-void Character::onLastSkillShieldCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+void Character::onLastSkillShieldCharacter(std::vector<Character*>& targetCharacters, int select)
 {
-    std::vector<Character*>& party = ctx.getParty();
-    onOwnSkillToCharacterEnd(targetCharacters, ctx, select);
+    std::vector<Character*>& party = g_ctx->getParty();
+    onOwnSkillToCharacterEnd(targetCharacters, select);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onSkillToCharacterEnd(targetCharacters, *this, ctx, select);     
+            member->onSkillToCharacterEnd(targetCharacters, *this, select);     
         }
        
     }   
 }
 
-void Character::onLastSkillHealCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+void Character::onLastSkillHealCharacter(std::vector<Character*>& targetCharacters, int select)
 {
-    std::vector<Character*>& party = ctx.getParty();
-    onOwnSkillToCharacterEnd(targetCharacters, ctx, select);
-    onHealEnd(targetCharacters, *this, ctx, select);
+    std::vector<Character*>& party = g_ctx->getParty();
+    onOwnSkillToCharacterEnd(targetCharacters, select);
+    onHealEnd(targetCharacters, *this, select);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onSkillToCharacterEnd(targetCharacters, *this, ctx, select);
-            member->onOutSiderHealEnd(*this, targetCharacters, ctx, select);
+            member->onSkillToCharacterEnd(targetCharacters, *this, select);
+            member->onOutSiderHealEnd(*this, targetCharacters, select);
         }
     }
     
@@ -796,63 +796,63 @@ void Character::onLastSkillHealCharacter(std::vector<Character*>& targetCharacte
     {
         if(target != this)
         {
-        target->onHealedEnd(*this, targetCharacters, ctx, select);
+        target->onHealedEnd(*this, targetCharacters, select);
         }
     }
 }
 
-void Character::onLastUltimateCharacter(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
+void Character::onLastUltimateCharacter(std::vector<Enemy*>& targetEnemies, int select)
 {
-    std::vector<Character*>& party = ctx.getParty();
-    onOwnUltimateEnd(targetEnemies, ctx, select);
-    onOwnAttack(targetEnemies, ctx, select);
+    std::vector<Character*>& party = g_ctx->getParty();
+    onOwnUltimateEnd(targetEnemies, select);
+    onOwnAttack(targetEnemies, select);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onAttackEnd(targetEnemies, *this, ctx, select);
-            member->onUltimateEnd(targetEnemies, *this, ctx, select);
+            member->onAttackEnd(targetEnemies, *this, select);
+            member->onUltimateEnd(targetEnemies, *this, select);
         }
     }
 }
 
-void Character::onLastUltimateBuffCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+void Character::onLastUltimateBuffCharacter(std::vector<Character*>& targetCharacters, int select)
 {
-    std::vector<Character*>& party = ctx.getParty();
-    onOwnUltimateToCharacterEnd(targetCharacters, ctx, select);
+    std::vector<Character*>& party = g_ctx->getParty();
+    onOwnUltimateToCharacterEnd(targetCharacters, select);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onUltimateToCharacterEnd(targetCharacters, *this, ctx, select);
+            member->onUltimateToCharacterEnd(targetCharacters, *this, select);
         }
     }
 }
 
-void Character::onLastUltimateShieldCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+void Character::onLastUltimateShieldCharacter(std::vector<Character*>& targetCharacters, int select)
 {
-    std::vector<Character*>& party = ctx.getParty();
-    onOwnUltimateToCharacterEnd(targetCharacters, ctx, select);
+    std::vector<Character*>& party = g_ctx->getParty();
+    onOwnUltimateToCharacterEnd(targetCharacters, select);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onOwnUltimateToCharacterEnd(targetCharacters, ctx, select);
+            member->onOwnUltimateToCharacterEnd(targetCharacters, select);
         }
     }
 }
 
-void Character::onLastUltimateHealCharacter(std::vector<Character*>& targetCharacters, BattleContext& ctx, int select)
+void Character::onLastUltimateHealCharacter(std::vector<Character*>& targetCharacters, int select)
 {
-    std::vector<Character*>& party = ctx.getParty();
-    onOwnUltimateToCharacterEnd(targetCharacters, ctx, select);
-    onHealEnd(targetCharacters, *this, ctx, select);
+    std::vector<Character*>& party = g_ctx->getParty();
+    onOwnUltimateToCharacterEnd(targetCharacters, select);
+    onHealEnd(targetCharacters, *this, select);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onUltimateToCharacterEnd(targetCharacters, *this, ctx, select);
-            member->onOutSiderHealEnd(*this, targetCharacters, ctx, select);
+            member->onUltimateToCharacterEnd(targetCharacters, *this, select);
+            member->onOutSiderHealEnd(*this, targetCharacters, select);
         }
     }
     
@@ -860,22 +860,22 @@ void Character::onLastUltimateHealCharacter(std::vector<Character*>& targetChara
     {
         if(target != this)
         {
-            target->onHealedEnd(*this, targetCharacters, ctx, select);
+            target->onHealedEnd(*this, targetCharacters, select);
         }
     }
 }
 
-void Character::onLastFollowUpAttackCharacter(std::vector<Enemy*>& targetEnemies, BattleContext& ctx, int select)
+void Character::onLastFollowUpAttackCharacter(std::vector<Enemy*>& targetEnemies, int select)
 {
-    std::vector<Character*>& party = ctx.getParty();
-    onOwnAttackEnd(targetEnemies, ctx, select);
-    onOwnFollowUpAttackEnd(targetEnemies, ctx, select);
+    std::vector<Character*>& party = g_ctx->getParty();
+    onOwnAttackEnd(targetEnemies, select);
+    onOwnFollowUpAttackEnd(targetEnemies, select);
     for(auto& member : party)
     {
         if(member != this)
         {
-            member->onAttackEnd(targetEnemies, *this, ctx, select);
-            member->onFollowUpAttackEnd(targetEnemies, *this, ctx, select);
+            member->onAttackEnd(targetEnemies, *this, select);
+            member->onFollowUpAttackEnd(targetEnemies, *this, select);
         }
     }
 }

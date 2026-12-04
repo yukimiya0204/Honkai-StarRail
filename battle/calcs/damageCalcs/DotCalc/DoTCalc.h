@@ -4,23 +4,23 @@
 #include "..\..\Calc.h"
 
 class Enemy;
-//@class : DoTCalc :
+//@class : DoTCalc : 持続ダメージ計算
 //
-//@class : detail
-// @@
+//@class : detail 
+// @@靭性破壊による持続ダメージ計算とキャラクタースキルによる持続ダメージ計算
 //
 //@class public
-// @func : CalcBleedDmg
-// @func : CalcBurnDmg
-// @func : CalcFrozenDmg
-// @func : CalcShockDmg
-// @func : CalcWindshearDmg
-// @func : CalcEntanglementDmg
-// @func : HimekoSkillBurnDmg
-// @func : YanqingGiftFrozenDmg
-// @func : KafkaUltShockDoTDmg
-// @func : SilvermaneGunnerSkillBleedDmg
-// @func : TrendOfTheUniversalMarketBurnDmg
+// @func : CalcBleedDmg : 出血ダメージ計算
+// @func : CalcBurnDmg : 燃焼ダメージ計算
+// @func : CalcFrozenDmg : 凍結ダメージ計算
+// @func : CalcShockDmg : 感電ダメージ計算
+// @func : CalcWindshearDmg : 風化ダメージ計算
+// @func : CalcEntanglementDmg : もつれダメージ計算
+// @func : HimekoSkillBurnDmg : 姫子持続ダメージ計算
+// @func : YanqingGiftFrozenDmg : 彦卿持続ダメージ計算
+// @func : KafkaUltShockDoTDmg : カフカ持続ダメージ計算
+// @func : SilvermaneGunnerSkillBleedDmg : シルバーメインガンナー持続ダメージ計算
+// @func : TrendOfTheUniversalMarketBurnDmg : 星間市場のトレンドによる持続ダメージ計算
 
 class DoTCalc : public Calc
 {

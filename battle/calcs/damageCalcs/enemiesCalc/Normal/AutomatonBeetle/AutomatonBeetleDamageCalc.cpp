@@ -1,6 +1,7 @@
 #include "AutomatonBeetleDamageCalc.h"
 #include "..\..\..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\..\..\character\Character.h"
+#include "../../../../../BattleContext.h"
 
 AutomatonBeetleDamageCalc::AutomatonBeetleDamageCalc() {
 }
@@ -10,10 +11,10 @@ AutomatonBeetleDamageCalc::~AutomatonBeetleDamageCalc() {
 
 float AutomatonBeetleDamageCalc::EnemyDamage(Character* c, Enemy* e,
     ActType type, int HitCount,
-    bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {
+    bool isCrit, float parameter1, float parameter2) {
     switch (type) {
     case ActType::ActType_1:
-        return UnstableForcefieldDamage(c, e, HitCount, isCrit, ctx);
+        return UnstableForcefieldDamage(c, e, HitCount, isCrit);
     default:
         return 0.0f;
     }
@@ -21,7 +22,7 @@ float AutomatonBeetleDamageCalc::EnemyDamage(Character* c, Enemy* e,
 
 float AutomatonBeetleDamageCalc::UnstableForcefieldDamage(Character* c, Enemy* e,
     int HitCount,
-    bool isCrit, BattleContext& ctx) {
+    bool isCrit) {
 
     float dmg = Damage_calc(
         BaseDmg_calc(e->status.Atk, mTable.getAttackRate(), 0),

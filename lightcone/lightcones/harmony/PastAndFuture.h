@@ -15,15 +15,8 @@
 class PastAndFuture : public Lightcone {
 public:
     PastAndFuture(int rank);
-    void onWarmerSkillEnd(//@class : PastAndFuture :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+    void onWarmerSkillEnd(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
 private:
     
-    PastAndFutureTables mTable;Character* getNextAlly(BattleContext& ctx) const;
+    PastAndFutureTables mTable;Character* getNextAlly() const;
 };

@@ -17,9 +17,9 @@ EyesOfThePrey::EyesOfThePrey(int rank)
 
 
 
-void EyesOfThePrey::onEquip(BattleContext& ctx, CharacterID characterId)
+void EyesOfThePrey::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry effectHitBuff = {};
     effectHitBuff.sourceId = character->id;
     effectHitBuff.uniqueId = -1;

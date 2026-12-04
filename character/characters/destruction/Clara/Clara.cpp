@@ -164,10 +164,10 @@ void Clara::applyAdditional3Buff()
 }
 
 
-void Clara::useCounterAttack(Enemy& target, BattleContext& ctx, int select)
+void Clara::useCounterAttack(Enemy& target, int select)
 {
     printf("[%s] 反撃\n", status.name.c_str());
-    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Character*>& party = g_ctx->getParty();
     Enemy* e = &target;
     float dmg_total = 0.0f;
     float dmg = 0.0f;
@@ -178,10 +178,10 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx, int select)
     // 遺物の処理
 
     // 光円錐の処理
-    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
-    lightcone->onFirstFollowUpAttacklightcone(ctx, targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(&target, id);
+    lightcone->onFirstFollowUpAttacklightcone(targetEnemies, select, id);
     // キャラの処理
-    onFirstFollowUpAttackCharacter(targetEnemies, ctx, select);
+    onFirstFollowUpAttackCharacter(targetEnemies, select);
     // EPの追加
     gainEP(mTable.getFollowUpEP());
 
@@ -192,45 +192,45 @@ void Clara::useCounterAttack(Enemy& target, BattleContext& ctx, int select)
         // ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), false, static_cast<int>(dmg_total), "CtoE", "follow-up_total" );
         //ダメージを与える
-        e->takeDamage(static_cast<int>(dmg_total), this, "counter", ctx);
+        e->takeDamage(static_cast<int>(dmg_total), this, "counter");
     }
     // 敵が攻撃可能なとき
     else
     {
         isCrit = isCritical();
         //ダメージ計算
-        dmg = mDamageCalc.Damage(this, e, FollowUp, -1, isCrit, 0.0f, 0.0f, ctx);
+        dmg = mDamageCalc.Damage(this, e, FollowUp, -1, isCrit, 0.0f, 0.0f);
         dmg_total += dmg;
 
         //靭性削り
-        reductionToughness(*e, mTable.getFollowUpReduction(), ELEMENT_PHYSICAL, ctx);
+        reductionToughness(*e, mTable.getFollowUpReduction(), ELEMENT_PHYSICAL);
 
         // ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg_total), "CtoE", "follow-up_total" );
 
-        lightcone->onCriticalHitlightcone(ctx, e, isCrit, id);
+        lightcone->onCriticalHitlightcone(e, isCrit, id);
         //ダメージを与える
-        e->takeDamage(static_cast<int>(dmg_total), this, "counter", ctx);
+        e->takeDamage(static_cast<int>(dmg_total), this, "counter");
        
     }
     
     // 遺物の処理
     // 光円錐の処理
-    lightcone->onLastInspectEnemylightcone(ctx, e, id);
-    lightcone->onLastFollowUpAttacklightcone(ctx, targetEnemies, select, id);
+    lightcone->onLastInspectEnemylightcone(e, id);
+    lightcone->onLastFollowUpAttacklightcone(targetEnemies, select, id);
     // キャラの処理
-    onLastFollowUpAttackCharacter(targetEnemies, ctx, select);
-    checkTargetableForEnemies(targetEnemies, ctx);
+    onLastFollowUpAttackCharacter(targetEnemies, select);
+    checkTargetableForEnemies(targetEnemies);
     // 弱点撃破していたらfirstToughnessをリセット
-    resetEnemyFirstToughness(ctx);
+    resetEnemyFirstToughness();
 }
         
         
 
 
-void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry& buff, int select)
+void Clara::useCounterAttackByStack(Enemy& target, BuffEntry& buff, int select)
 {
-    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Character*>& party = g_ctx->getParty();
     Enemy* e = &target;
     float dmg_total = 0.0f;
     float dmg = 0.0f;
@@ -239,8 +239,8 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
     targetEnemies.push_back(e);
 
     //隣接する敵を取得する
-    int targetIndex = ctx.getEnemyIndex(e);
-    std::vector<Enemy*>& adjacentEnemies = ctx.getAdjacentTargets(e, targetIndex);
+    int targetIndex = g_ctx->getEnemyIndex(e);
+    std::vector<Enemy*>& adjacentEnemies = g_ctx->getAdjacentTargets(e, targetIndex);
     for(auto adjEnemy : adjacentEnemies)
     {
         targetEnemies.push_back(adjEnemy);
@@ -249,10 +249,10 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
     // 遺物の処理
 
     // 光円錐の処理
-    lightcone->onFirstInspectEnemylightcone(ctx, e, id);
-    lightcone->onFirstFollowUpAttacklightcone(ctx, targetEnemies, ctx.getEnemyIndex(e), id);
+    lightcone->onFirstInspectEnemylightcone(e, id);
+    lightcone->onFirstFollowUpAttacklightcone(targetEnemies, g_ctx->getEnemyIndex(e), id);
     //キャラの処理
-    onFirstFollowUpAttackCharacter(targetEnemies, ctx, select);
+    onFirstFollowUpAttackCharacter(targetEnemies, select);
 
     if(buff.stack <= 0) // 反撃スタックが0の場合
     {
@@ -273,7 +273,7 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
         // ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), false, static_cast<int>(dmg_total), "CtoE", "follow-up_total" );
         //ダメージを与える
-        e->takeDamage(static_cast<int>(dmg_total), this, "counter", ctx);
+        e->takeDamage(static_cast<int>(dmg_total), this, "counter");
     }
     // 敵が攻撃可能なとき
     else
@@ -281,31 +281,31 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
            isCrit = isCritical();
 
         //ダメージ計算
-        dmg = mDamageCalc.Damage(this, e, EnhancedFollowUp, -1, isCrit, 0.0f, 0.0f, ctx);
+        dmg = mDamageCalc.Damage(this, e, EnhancedFollowUp, -1, isCrit, 0.0f, 0.0f);
 
         dmg_total += dmg;
 
         //靭性削り
-        reductionToughness(*e, mTable.getEnhancedFollowUpReduction(), ELEMENT_PHYSICAL, ctx);
+        reductionToughness(*e, mTable.getEnhancedFollowUpReduction(), ELEMENT_PHYSICAL);
         
         // ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg_total), "CtoE", "follow-up_total" );
-        lightcone->onCriticalHitlightcone(ctx, e, isCrit, id);
+        lightcone->onCriticalHitlightcone(e, isCrit, id);
         //ダメージを与える
-        e->takeDamage(static_cast<int>(dmg_total), this, "counter", ctx);
+        e->takeDamage(static_cast<int>(dmg_total), this, "counter");
         
 
         //敵１体に対する処理
         //遺物の処理
         //光円錐の処理
-        lightcone->onLastInspectEnemylightcone(ctx, e, id);
+        lightcone->onLastInspectEnemylightcone(e, id);
         //キャラの処理
         
 
         //隣接する敵へのダメージ処理
         for(auto adjacentEnemy : adjacentEnemies)
         {   
-            lightcone->onFirstInspectEnemylightcone(ctx, adjacentEnemy, id);
+            lightcone->onFirstInspectEnemylightcone(adjacentEnemy, id);
             
             float dmg_personal = 0.0f;
             isCritOnAttack = false;
@@ -315,37 +315,37 @@ void Clara::useCounterAttackByStack(Enemy& target, BattleContext& ctx, BuffEntry
                 // ログに記録
                 BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(adjacentEnemy), false, static_cast<int>(dmg_personal), "CtoE", "follow-up_total" );
                 //ダメージを与える
-                adjacentEnemy->takeDamage(static_cast<int>(dmg_personal), this, "counter", ctx);
+                adjacentEnemy->takeDamage(static_cast<int>(dmg_personal), this, "counter");
             }
             else
             {
                 isCrit = isCritical();
                 dmg_personal = mDamageCalc.Damage(this, adjacentEnemy, EnhancedFollowUp_Adjacent,
-                -1, isCrit, 0.0f, 0.0f, ctx);
+                -1, isCrit, 0.0f, 0.0f);
                 dmg_total += dmg_personal;
 
-                reductionToughness(*adjacentEnemy, mTable.getEnhancedFollowUpReduction(), ELEMENT_PHYSICAL, ctx);
+                reductionToughness(*adjacentEnemy, mTable.getEnhancedFollowUpReduction(), ELEMENT_PHYSICAL);
                 // ログに記録
                 BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(adjacentEnemy), isCrit, static_cast<int>(dmg_personal), "CtoE", "follow-up_total" );
             }
             //ダメージを与える
-            adjacentEnemy->takeDamage(static_cast<int>(dmg_personal), this, "counter", ctx);
+            adjacentEnemy->takeDamage(static_cast<int>(dmg_personal), this, "counter");
 
             //敵１体に対する処理
             //遺物の処理
             //光円錐の処理
-            lightcone->onLastInspectEnemylightcone(ctx, adjacentEnemy, id);
+            lightcone->onLastInspectEnemylightcone(adjacentEnemy, id);
             //キャラの処理
         }
     }
     //すべての隣接する敵の攻撃が終了した
     //遺物の処理
     //光円錐の処理
-    lightcone->onLastFollowUpAttacklightcone(ctx, targetEnemies, select, id);
+    lightcone->onLastFollowUpAttacklightcone(targetEnemies, select, id);
     //キャラの処理
-    checkTargetableForEnemies(targetEnemies, ctx);
+    checkTargetableForEnemies(targetEnemies);
     //弱点撃破していたらfirstToughnessをリセット
-    resetEnemyFirstToughness(ctx);
+    resetEnemyFirstToughness();
 }
 
 Clara::~Clara()
@@ -354,12 +354,12 @@ Clara::~Clara()
 }
 
 
-void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select) 
+void Clara::useBasicAttack(Enemy& target, int select) 
 {
     
     printf("[%s] 通常攻撃\n", status.name.c_str());
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     bool isCrit = false;
@@ -369,10 +369,10 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
 
     //光円錐の処理
-    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
-    lightcone->onFirstBasiclightcone(ctx, targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(&target, id);
+    lightcone->onFirstBasiclightcone(targetEnemies, select, id);
     //キャラの処理
-    onFirstBasicCharacter(targetEnemies, ctx, select);
+    onFirstBasicCharacter(targetEnemies, select);
     //EPの追加
     gainEP(mTable.getBasicAttackEP());
     //通常攻撃の処理
@@ -385,7 +385,7 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
 
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total");
     }
     //敵が攻撃可能なとき
     else 
@@ -394,39 +394,39 @@ void Clara::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         isCrit = isCritical();
 
         //ダメージ計算
-        dmg = mDamageCalc.Damage(this, &target, Basic, -1, isCrit, 0.0f, 0.0f, ctx);
+        dmg = mDamageCalc.Damage(this, &target, Basic, -1, isCrit, 0.0f, 0.0f);
         dmg_total += dmg;
 
         //靭性削り
-        reductionToughness(target, mTable.getBasicAttackReduction(), ELEMENT_PHYSICAL, ctx);
+        reductionToughness(target, mTable.getBasicAttackReduction(), ELEMENT_PHYSICAL);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "basic_total" );
 
-        lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
+        lightcone->onCriticalHitlightcone(&target, isCrit, id);
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total");
     }
     //遺物の処理
        
     //光円錐の処理
-    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
-    lightcone->onLastBasiclightcone(ctx, targetEnemies, select, id);
+    lightcone->onLastInspectEnemylightcone(&target, id);
+    lightcone->onLastBasiclightcone(targetEnemies, select, id);
     //キャラの処理
-    onLastBasicCharacter(targetEnemies, ctx, select);
+    onLastBasicCharacter(targetEnemies, select);
     //この先固定の処理
-    checkTargetableForEnemies(targetEnemies, ctx);
+    checkTargetableForEnemies(targetEnemies);
 
     //弱点撃破していたらfirstToughnessをリセット
-    resetEnemyFirstToughness(ctx);
+    resetEnemyFirstToughness();
 
 }
 
 
 
-void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
+void Clara::useSkill(Enemy& target, int select)
 {
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     bool isCrit = false;
@@ -439,9 +439,9 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
 
     //光円錐の処理
-    lightcone->onFirstSkilllightcone(ctx, targetEnemies, select, id);
+    lightcone->onFirstSkilllightcone(targetEnemies, select, id);
     //キャラの処理
-    onFirstSkillCharacter(targetEnemies, ctx, select);
+    onFirstSkillCharacter(targetEnemies, select);
     //EPの追加
     gainEP(mTable.getSkillEP());
     //スキルの処理
@@ -450,7 +450,7 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
 
     for(auto e : enemies)
     {
-        lightcone->onFirstInspectEnemylightcone(ctx, e, id);
+        lightcone->onFirstInspectEnemylightcone(e, id);
 
         float dmg_personal = 0.0f;
         //敵が攻撃可能でないとき
@@ -459,12 +459,12 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), false, static_cast<int>(dmg_personal), "CtoE", "skill_total" );
             //ダメージを与える
-            e->takeDamage(static_cast<int>(dmg_personal), this, "skill_total", ctx);
+            e->takeDamage(static_cast<int>(dmg_personal), this, "skill_total");
         }
         //敵が攻撃可能なとき
         else
         {
-            dmg = mDamageCalc.Damage(this, e, Skill, -1, isCrit, 0.0f, 0.0f, ctx);
+            dmg = mDamageCalc.Damage(this, e, Skill, -1, isCrit, 0.0f, 0.0f);
             dmg_personal += dmg;
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
             
@@ -477,12 +477,12 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
                     isCrit = isCritical();
 
                     //ダメージ計算
-                    dmg = mDamageCalc.Damage(this, e, EnhancedSkill, i, isCrit, 0.0f, 0.0f, ctx);
+                    dmg = mDamageCalc.Damage(this, e, EnhancedSkill, i, isCrit, 0.0f, 0.0f);
                     dmg_personal += dmg;
                     //ログに記録
                     BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
 
-                    lightcone->onCriticalHitlightcone(ctx, e, isCrit, id);
+                    lightcone->onCriticalHitlightcone(e, isCrit, id);
                 }    
                 //MARKを削除する
                 if(buff->buffId == DEBUFFID_CLARA_COUNTER_MARK)
@@ -492,11 +492,11 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
             }
                 
             //靭性削り
-            reductionToughness(*e, mTable.getSkillReduction(), ELEMENT_PHYSICAL, ctx);
+            reductionToughness(*e, mTable.getSkillReduction(), ELEMENT_PHYSICAL);
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(e), false, static_cast<int>(dmg_personal), "CtoE", "skill_total" );
             //ダメージを与える
-            e->takeDamage(static_cast<int>(dmg_personal), this, "skill_total", ctx);
+            e->takeDamage(static_cast<int>(dmg_personal), this, "skill_total");
         }
 
         //すべての敵に与えたダメージを合計する
@@ -505,41 +505,41 @@ void Clara::useSkill(Enemy& target, BattleContext& ctx, int select)
         //敵１体に対する処理
         //遺物の処理
         //光円錐の処理
-        lightcone->onLastInspectEnemylightcone(ctx, e, id);
+        lightcone->onLastInspectEnemylightcone(e, id);
         //キャラの処理
 
     }
     //すべての敵の攻撃が終了した
     //遺物の処理
     //光円錐の処理
-    lightcone->onLastSkilllightcone(ctx, targetEnemies, select, id);
+    lightcone->onLastSkilllightcone(targetEnemies, select, id);
     //キャラの処理
-    onLastSkillCharacter(targetEnemies, ctx, select);
+    onLastSkillCharacter(targetEnemies, select);
     //この先固定の処理
-    checkTargetableForEnemies(targetEnemies, ctx);
+    checkTargetableForEnemies(targetEnemies);
     //弱点撃破していたらfirstToughnessをリセット
-    resetEnemyFirstToughness(ctx);
+    resetEnemyFirstToughness();
 
 }
 
-void Clara::useSkillToCharacter(Character& target, BattleContext& ctx, int select)
+void Clara::useSkillToCharacter(Character& target, int select)
 {
    // 他のキャラクターにスキルを使用する場合の処理（ないので空でOK）  
 }
 
-void Clara::useUltimate(Enemy& target, BattleContext& ctx, int select)
+void Clara::useUltimate(Enemy& target, int select)
 {
     std::vector<Character*> targetCharacters;
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
 
     targetCharacters.push_back(this);
     //遺物の処理
     
     //光円錐の処理
-    lightcone->onFirstUltimateBufflightcone(ctx, targetCharacters, select, id);
+    lightcone->onFirstUltimateBufflightcone(targetCharacters, select, id);
     //キャラの処理
-    onFirstUltimateBuffCharacter(targetCharacters, ctx, select);
+    onFirstUltimateBuffCharacter(targetCharacters, select);
 
     //EPの消費と追加
     consumeEP();
@@ -552,207 +552,207 @@ void Clara::useUltimate(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightcone->onLastUltimateBufflightcone(ctx, targetCharacters, select, id);
+    lightcone->onLastUltimateBufflightcone(targetCharacters, select, id);
     //キャラの処理
-    onLastUltimateBuffCharacter(targetCharacters, ctx, select);
+    onLastUltimateBuffCharacter(targetCharacters, select);
 }
 
-void Clara::useUltimateToCharacter(Character& target, BattleContext& ctx, int select)
+void Clara::useUltimateToCharacter(Character& target, int select)
 {
    // 他のキャラクターに必殺技を使用する場合の処理（ないので空でOK）  
 }
 
-void Clara::onBattleStart(BattleContext& ctx)
+void Clara::onBattleStart()
 {
     mTable.Inititalize(&status);
 }
 
-void Clara::onAlive(BattleContext& ctx)
+void Clara::onAlive()
 {
 }
 
-void Clara::onDead(BattleContext& ctx)
+void Clara::onDead()
 {
 }
-void Clara::onTurnStart(BattleContext& ctx)
-{
-}
-
-void Clara::onMyTurnStart(BattleContext& ctx)
+void Clara::onTurnStart()
 {
 }
 
-void Clara::onMyTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Clara::onMyTurnStart()
 {
 }
 
-void Clara::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select) 
+void Clara::onMyTurnEnd(std::vector<Enemy*>& targets, int select)
+{
+}
+
+void Clara::onTurnEnd(std::vector<Enemy*>& targets, int select) 
 {
 }
     
 
 
-void Clara::onInspectEnemy(Enemy& target, Character& source, BattleContext& ctx, int select)
+void Clara::onInspectEnemy(Enemy& target, Character& source, int select)
 {
 }
 
-void Clara::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+void Clara::onOwnInspectEnemy(Enemy& target, int select)
 {
 }
 
-void Clara::onInspectEnemyEnd(Enemy& target, Character& source, BattleContext& ctx, int select)
+void Clara::onInspectEnemyEnd(Enemy& target, Character& source, int select)
 {
 }
 
-void Clara::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+void Clara::onOwnInspectEnemyEnd(Enemy& target, int select)
 {
 }
 
-void Clara::onAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Clara::onAttack(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Clara::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Clara::onOwnAttack(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Clara::onAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Clara::onAttackEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Clara::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Clara::onOwnAttackEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Clara::onBasicAttackStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Clara::onBasicAttackStart(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Clara::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Clara::onOwnBasicAttackStart(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Clara::onBasicAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Clara::onBasicAttackEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Clara::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Clara::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Clara::onSkillStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Clara::onSkillStart(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Clara::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Clara::onOwnSkillStart(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Clara::onSkillEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Clara::onSkillEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Clara::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Clara::onOwnSkillEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Clara::onSkillToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Clara::onSkillToCharacterStart(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Clara::onOwnSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Clara::onOwnSkillToCharacterStart(std::vector<Character*>& targets, int select)
 {
 }
 
-void Clara::onSkillToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Clara::onSkillToCharacterEnd(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Clara::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Clara::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, int select)
 {
 }
 
-void Clara::onUltimateStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Clara::onUltimateStart(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Clara::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Clara::onOwnUltimateStart(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Clara::onUltimateEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Clara::onUltimateEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Clara::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Clara::onOwnUltimateEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Clara::onUltimateToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Clara::onUltimateToCharacterStart(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Clara::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Clara::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, int select)
 {
 }
 
-void Clara::onUltimateToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Clara::onUltimateToCharacterEnd(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Clara::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Clara::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, int select)
 {
 }
 
-void Clara::onFollowUpAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Clara::onFollowUpAttack(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Clara::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Clara::onOwnFollowUpAttack(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Clara::onFollowUpAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Clara::onFollowUpAttackEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Clara::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Clara::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Clara::onCriticalHit(Enemy& target, Character& source, BattleContext& ctx)
+void Clara::onCriticalHit(Enemy& target, Character& source)
 {
 }
 
-void Clara::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
+void Clara::onOwnCriticalHit(Enemy& target)
 {
 }
 
-void Clara::onHealStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Clara::onHealStart(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Clara::onHealEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Clara::onHealEnd(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Clara::onHealedStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Clara::onHealedStart(Character& source, std::vector<Character*>& targets, int select)
 {
 }
 
-void Clara::onHealedEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Clara::onHealedEnd(Character& source, std::vector<Character*>& targets, int select)
 {
 }
 
-void Clara::onOutSiderHealStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Clara::onOutSiderHealStart(Character& source, std::vector<Character*>& targets, int select)
 {
 }
 
-void Clara::onOutSiderHealEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Clara::onOutSiderHealEnd(Character& source, std::vector<Character*>& targets, int select)
 {
 }
 
-void Clara::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
+void Clara::onTakeDamaged(Enemy& target, int select)
 {
     applyCounterAttackBuff(target);            // 反撃マークを付与する
     // 反撃スタックがある場合
@@ -760,19 +760,19 @@ void Clara::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
     {
         //スタックによる反撃を行う
         BuffEntry* buff = getCharacterBuff(BUFFID_CLARA_COUNTER_STACK);
-        useCounterAttackByStack(target, ctx, *buff, select);
+        useCounterAttackByStack(target, *buff, select);
         return ;
     }
     
     {
         // 反撃スタックがない場合、通常の反撃を行う
-        useCounterAttack(target, ctx, select);
+        useCounterAttack(target, select);
         return ;
     }
 }
 
 //CharacterクラスのtakeDamageをオーバーライドする
-void Clara::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
+void Clara::onEnemyKilled(Enemy& target, int select)
 {
 }
 

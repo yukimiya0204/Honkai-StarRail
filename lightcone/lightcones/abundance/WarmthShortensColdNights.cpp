@@ -17,9 +17,9 @@ WarmthShortensColdNights::WarmthShortensColdNights(int rank)
 
 
 
-void WarmthShortensColdNights::onEquip(BattleContext& ctx, CharacterID characterId)
+void WarmthShortensColdNights::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry hpRateBuff;
     hpRateBuff.sourceId = character->id;
     hpRateBuff.uniqueId = -1;
@@ -55,22 +55,22 @@ void WarmthShortensColdNights::onEquip(BattleContext& ctx, CharacterID character
     character->addBuff(healRateBuff);
 }
 
-void WarmthShortensColdNights::onWarmerBasicAttackEnd(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId)
+void WarmthShortensColdNights::onWarmerBasicAttackEnd(std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    healMember(ctx);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    healMember();
 }
 
-void WarmthShortensColdNights::onWarmerSkillEnd(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId)
+void WarmthShortensColdNights::onWarmerSkillEnd(std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    healMember(ctx);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    healMember();
 }
 
-void WarmthShortensColdNights::healMember(BattleContext& ctx)
+void WarmthShortensColdNights::healMember()
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
-    for (Character* member : ctx.getParty()) {
+    Character* character = g_ctx->getCharacterBylightcone(*this);
+    for (Character* member : g_ctx->getParty()) {
         // 回復処理
         member->heal(static_cast<int>(member->status.MaxHp * mTable.getHealRateTables()));
         // ログに追加

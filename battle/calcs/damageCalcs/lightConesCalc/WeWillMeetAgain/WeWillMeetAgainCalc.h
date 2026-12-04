@@ -3,14 +3,10 @@
 #include "../../../Calc.h"
 #include "../../../../../common/parameters/lightconeParameters/nihility/weWillMeetAgainTables/WeWillMeetAgainTables.h"
 
-//@class : WeWillMeetAgainDamageCalc :
+//@class : WeWillMeetAgainDamageCalc : 光円錐「またお会いしましょう」に対応するダメージ計算
 //
-//@class : detail
+//@class : detail : 実装済み
 // @@
-//
-//@class public
-// @func : Damage
-// @func : Additional1_DamageCalc
 
 class WeWillMeetAgainDamageCalc : public Calc {
 public:
@@ -24,13 +20,12 @@ public:
         Enemy* e,
         AttackType type,
         int HitCount,
-        bool isCrit, float parameter1, float parameter2,
-        BattleContext& ctx) override;
+        bool isCrit, float parameter1, float parameter2) override;
 private:
 
     float Additional1_DamageCalc(
         Character* c,
         Enemy* e,
         int HitCount, 
-        bool isCrit, float parameter1, float parameter2, BattleContext& ctx) override;
+        bool isCrit, float parameter1, float parameter2) override;
 };

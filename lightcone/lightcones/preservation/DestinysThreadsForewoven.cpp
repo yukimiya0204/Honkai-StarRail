@@ -19,9 +19,9 @@ DestinysThreadsForewoven::DestinysThreadsForewoven(int rank)
 
 
 
-void DestinysThreadsForewoven::onEquip(BattleContext& ctx, CharacterID characterId)
+void DestinysThreadsForewoven::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -38,9 +38,9 @@ void DestinysThreadsForewoven::onEquip(BattleContext& ctx, CharacterID character
     character->addBuff(buff);
 }
 
-void DestinysThreadsForewoven::onBattleStart(BattleContext& ctx , CharacterID characterId)
+void DestinysThreadsForewoven::onBattleStart(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     int stack = character->status.realDef / mTable.getThreshold();
 
     BuffEntry buff = {};
@@ -59,9 +59,9 @@ void DestinysThreadsForewoven::onBattleStart(BattleContext& ctx , CharacterID ch
     character->addBuff(buff);
 }
 
-void DestinysThreadsForewoven::onTurnStart(BattleContext& ctx, CharacterID characterId)
+void DestinysThreadsForewoven::onTurnStart(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry* buff = character->getCharacterBuff(BUFFID_DESTINYS_THREADS_FOREWOVEN_DMG_ALL_UP);
     if(buff == nullptr)
     {

@@ -22,9 +22,9 @@ public:
     ~AutomatonHound() override;
     AutomatonHoundDamageCalc mDamageCalc;
 
-    void act(BattleContext& ctx) override;
-    void VerticalStrike(BattleContext& ctx);
-    void SelfHealingModule(BattleContext& ctx);
+    void act() override;
+    void VerticalStrike();
+    void SelfHealingModule();
     
 private:
     AutomatonHoundTables mTable;

@@ -14,8 +14,8 @@
 class MakeTheWorldClamor : public Lightcone {
 public:
     MakeTheWorldClamor(int rank);
-  void onEquip(BattleContext& ctx, CharacterID characterId) override;
-    void onBattleStart(BattleContext& ctx, CharacterID characterId) override;
+  void onEquip(CharacterID characterId) override;
+    void onBattleStart(CharacterID characterId) override;
 private:
 
     MakeTheWorldClamorTables mTable;

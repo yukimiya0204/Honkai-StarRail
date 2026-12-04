@@ -14,11 +14,11 @@ DreamvilleAdventure::DreamvilleAdventure(int rank)
 
 
 
-void DreamvilleAdventure::grantMatchingAbilityBoost(BattleContext& ctx, BuffId buffId, BuffType buffType, Effect effect)
+void DreamvilleAdventure::grantMatchingAbilityBoost(BuffId buffId, BuffType buffType, Effect effect)
 {
-    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Character*>& party = g_ctx->getParty();
 
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -76,17 +76,17 @@ void DreamvilleAdventure::grantMatchingAbilityBoost(BattleContext& ctx, BuffId b
     }
 }
 
-void DreamvilleAdventure::onWarmerBasicAttack(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId)
+void DreamvilleAdventure::onWarmerBasicAttack(std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    grantMatchingAbilityBoost(ctx, BUFFID_DREAMVILLE_ADVENTURE_BASIC_DMG_UP, BUFF_BASIC_DMG_UP, BASIC_DMG_UP);
+    grantMatchingAbilityBoost(BUFFID_DREAMVILLE_ADVENTURE_BASIC_DMG_UP, BUFF_BASIC_DMG_UP, BASIC_DMG_UP);
 }
 
-void DreamvilleAdventure::onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId)
+void DreamvilleAdventure::onWarmerSkill(std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    grantMatchingAbilityBoost(ctx, BUFFID_DREAMVILLE_ADVENTURE_SKILL_DMG_UP, BUFF_SKILL_DMG_UP, SKILL_DMG_UP);
+    grantMatchingAbilityBoost(BUFFID_DREAMVILLE_ADVENTURE_SKILL_DMG_UP, BUFF_SKILL_DMG_UP, SKILL_DMG_UP);
 }
 
-void DreamvilleAdventure::onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>&, int select, CharacterID characterId)
+void DreamvilleAdventure::onWarmerUltimate(std::vector<Enemy*>&, int select, CharacterID characterId)
 {
-    grantMatchingAbilityBoost(ctx, BUFFID_DREAMVILLE_ADVENTURE_ULT_DMG_UP, BUFF_ULT_DMG_UP, ULT_DMG_UP);
+    grantMatchingAbilityBoost(BUFFID_DREAMVILLE_ADVENTURE_ULT_DMG_UP, BUFF_ULT_DMG_UP, ULT_DMG_UP);
 }

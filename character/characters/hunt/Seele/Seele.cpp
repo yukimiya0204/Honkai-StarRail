@@ -203,10 +203,10 @@ void Seele::applyAdditional2()
     
 }
 
-void Seele::applyAdditional3(BattleContext& ctx)
+void Seele::applyAdditional3()
 {
     if(!status.additionalAbility3_isOn) return;
-    ActionPoints& ap = ctx.getActionPoints();
+    ActionPoints& ap = g_ctx->getActionPoints();
     ap.ActionPoints_plus_percent(ap.getSearchUnit(this), 0.20f);
 }
 
@@ -217,11 +217,11 @@ Seele::~Seele()
 
 
 
-void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
+void Seele::useBasicAttack(Enemy& target, int select)
 {
     printf("[%s] 通常攻撃\n", status.name.c_str());
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     bool isCrit = false;
@@ -231,10 +231,10 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
     //遺物の処理
     
     //光円錐の処理
-    lightcone->onFirstBasiclightcone(ctx, targetEnemies, select, id);
-    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
+    lightcone->onFirstBasiclightcone(targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(&target, id);
     //キャラの処理
-    onFirstBasicCharacter(targetEnemies, ctx, select);
+    onFirstBasicCharacter(targetEnemies, select);
     if(canFollowUp && !isAdditionalTurn) 
     {
         canFollowUp =false; //追加攻撃フラグリセット        
@@ -248,7 +248,7 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "basic_total" );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total");
     }
     else
     {
@@ -257,28 +257,28 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
             // 乱数生成の初期化
             isCrit = isCritical();
             //ダメージ計算
-            dmg = mDamageCalc.Damage(this, &target, Basic, i, isCrit, 0.0f, 0.0f, ctx);
+            dmg = mDamageCalc.Damage(this, &target, Basic, i, isCrit, 0.0f, 0.0f);
             dmg_total += dmg;
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "basic" );
 
-            lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
+            lightcone->onCriticalHitlightcone(&target, isCrit, id);
         }
         //靭性削り
-        reductionToughness(target, mTable.getBasicAttackReduction(), ELEMENT_QUANTUM, ctx);
+        reductionToughness(target, mTable.getBasicAttackReduction(), ELEMENT_QUANTUM);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "basic_total" );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "basic_total");
         
     }
     //遺物の処理
 
     //光円錐の処理
-    lightcone->onLastBasiclightcone(ctx, targetEnemies, select, id);
-    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
+    lightcone->onLastBasiclightcone(targetEnemies, select, id);
+    lightcone->onLastInspectEnemylightcone(&target, id);
     //キャラの処理
-    onLastBasicCharacter(targetEnemies, ctx, select);
+    onLastBasicCharacter(targetEnemies, select);
     
     //敵を倒したときにバフを追加する処理
     if(!target.isAlive())
@@ -295,19 +295,19 @@ void Seele::useBasicAttack(Enemy& target, BattleContext& ctx, int select)
         }
     }
     //この先固定の処理
-    checkTargetableForEnemies(targetEnemies, ctx);
+    checkTargetableForEnemies(targetEnemies);
     //弱点撃破していたらfirstToughnessをリセット
-    resetEnemyFirstToughness(ctx);
+    resetEnemyFirstToughness();
 
 }
 
 
 
-void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
+void Seele::useSkill(Enemy& target, int select)
 {
     printf("[%s] スキル:\n", status.name.c_str());
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     bool isCrit = false;
@@ -316,10 +316,10 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
     
     //遺物の処理
     //光円錐の処理
-    lightcone->onFirstSkilllightcone(ctx, targetEnemies, select, id);
-    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
+    lightcone->onFirstSkilllightcone(targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(&target, id);
     //キャラの処理
-    onFirstSkillCharacter(targetEnemies, ctx, select);
+    onFirstSkillCharacter(targetEnemies, select);
     if(canFollowUp && !isAdditionalTurn) 
     {
         canFollowUp =false; //追加攻撃フラグリセット      
@@ -335,7 +335,7 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "skill_total" );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total");
     }
     else
     {
@@ -344,30 +344,30 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
             // 乱数生成の初期化
             isCrit = isCritical();
             //ダメージ計算
-            dmg = mDamageCalc.Damage(this, &target, Skill, i, isCrit, 0.0f, 0.0f, ctx);
+            dmg = mDamageCalc.Damage(this, &target, Skill, i, isCrit, 0.0f, 0.0f);
             dmg_total += dmg;   
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
-            lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
+            lightcone->onCriticalHitlightcone(&target, isCrit, id);
         }
 
         //靭性削り
-        reductionToughness(target, mTable.getSkillReduction(), ELEMENT_QUANTUM, ctx);
+        reductionToughness(target, mTable.getSkillReduction(), ELEMENT_QUANTUM);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "skill_total" );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total");
     }
 
     //遺物の処理
     
     //光円錐の処理
-    lightcone->onLastSkilllightcone(ctx, targetEnemies, select, id);
-    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
+    lightcone->onLastSkilllightcone(targetEnemies, select, id);
+    lightcone->onLastInspectEnemylightcone(&target, id);
     //キャラの処理  
-    onLastSkillCharacter(targetEnemies, ctx, select);
+    onLastSkillCharacter(targetEnemies, select);
     //この先固定の処理
-    checkTargetableForEnemies(targetEnemies, ctx);
+    checkTargetableForEnemies(targetEnemies);
     if(!target.isAlive())
     {  
         applyAdditional1();
@@ -383,22 +383,22 @@ void Seele::useSkill(Enemy& target, BattleContext& ctx, int select)
     }
 
     //弱点撃破していたらfirstToughnessをリセット
-    resetEnemyFirstToughness(ctx);
+    resetEnemyFirstToughness();
 
 }
 
 
-void Seele::useSkillToCharacter(Character& target, BattleContext& ctx, int select)
+void Seele::useSkillToCharacter(Character& target, int select)
 {
     // 他のキャラクターにスキルを使用する場合の処理（ないので空でOK）   
 }
 
 
 
-void Seele::useSkillByAttack(std::vector<Enemy*>& target, BattleContext& ctx, int select)
+void Seele::useSkillByAttack(std::vector<Enemy*>& target, int select)
 {
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
 
     
     // ===== ガード =====
@@ -444,7 +444,7 @@ void Seele::useSkillByAttack(std::vector<Enemy*>& target, BattleContext& ctx, in
         {
             printf("[Seele] 代替追撃対象: %s HP=%d\n",
                 subTarget->name.c_str(), subTarget->status.CurrentHp);
-            useSkillByAttackZero(*subTarget, ctx, select);
+            useSkillByAttackZero(*subTarget, select);
         } 
         else 
         {
@@ -470,16 +470,16 @@ void Seele::useSkillByAttack(std::vector<Enemy*>& target, BattleContext& ctx, in
 
         printf("[Seele] 追撃対象（最小HP）: %s HP=%d\n",
             minEnemy->name.c_str(), minEnemy->status.CurrentHp);
-        useSkillByAttackMin(*minEnemy, ctx, select);
+        useSkillByAttackMin(*minEnemy, select);
     }
 
 }
 
-void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
+void Seele::useSkillByAttackZero(Enemy& target, int select)
 {
     printf("[%s] スキル:追加攻撃\n", status.name.c_str());
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     bool isCrit = false;
@@ -488,10 +488,10 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightcone->onFirstSkilllightcone(ctx, targetEnemies, select, id);
-    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
+    lightcone->onFirstSkilllightcone(targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(&target, id);
     //キャラの処理
-    onFirstSkillCharacter(targetEnemies, ctx, select);
+    onFirstSkillCharacter(targetEnemies, select);
     if(!canFollowUp) {printf("[useSkillByAttackZero] return"); return;}
     skillSpdBoost();
     //EPの追加
@@ -503,7 +503,7 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "skill_total" );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total");
     }
     else
     {
@@ -512,31 +512,31 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
             // 乱数生成の初期化
             isCrit = isCritical();
             //ダメージ計算
-            dmg = mDamageCalc.Damage(this, &target, Skill, i, isCrit, 0.0f, 0.0f, ctx);
+            dmg = mDamageCalc.Damage(this, &target, Skill, i, isCrit, 0.0f, 0.0f);
             dmg_total += dmg;
             
             //ログに記録
             BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
-            lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
+            lightcone->onCriticalHitlightcone(&target, isCrit, id);
         }
 
         //靭性削り
-        reductionToughness(target, mTable.getSkillReduction(), ELEMENT_QUANTUM, ctx);
+        reductionToughness(target, mTable.getSkillReduction(), ELEMENT_QUANTUM);
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "skill_total" );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total");
     }
 
     //遺物の処理    
 
     //光円錐の処理
-    lightcone->onLastSkilllightcone(ctx, targetEnemies, select, id);
-    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
+    lightcone->onLastSkilllightcone(targetEnemies, select, id);
+    lightcone->onLastInspectEnemylightcone(&target, id);
     //キャラの処理
-    onLastSkillCharacter(targetEnemies, ctx, select);   
+    onLastSkillCharacter(targetEnemies, select);   
     //この先固定の処理
-    checkTargetableForEnemies(targetEnemies, ctx);
+    checkTargetableForEnemies(targetEnemies);
     if(!target.isAlive())
     {
         applyAdditional1();
@@ -547,16 +547,16 @@ void Seele::useSkillByAttackZero(Enemy& target, BattleContext& ctx, int select)
         
     }
     //弱点撃破していたらfirstToughnessをリセット
-    resetEnemyFirstToughness(ctx);
+    resetEnemyFirstToughness();
 }
 
 
 
-void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
+void Seele::useSkillByAttackMin(Enemy& target, int select)
 {
     printf("[%s] スキル:追加攻撃\n", status.name.c_str());
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     bool isCrit = false;
@@ -565,10 +565,10 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
 
     //遺物の処理
     //光円錐の処理
-    lightcone->onFirstSkilllightcone(ctx, targetEnemies, select, id);
-    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
+    lightcone->onFirstSkilllightcone(targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(&target, id);
     //キャラの処理
-    onFirstSkillCharacter(targetEnemies, ctx, select);
+    onFirstSkillCharacter(targetEnemies, select);
     if(!canFollowUp) {printf("[useSkillByAttackMin] return"); return;}
     skillSpdBoost();
     //EPの追加
@@ -580,7 +580,7 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "skill_total" );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total");
     }
     else
     {
@@ -590,31 +590,31 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
             isCrit = isCritical();
 
             //ダメージ計算
-            dmg = mDamageCalc.Damage(this, &target, Skill, i, isCrit, 0.0f, 0.0f, ctx);
+            dmg = mDamageCalc.Damage(this, &target, Skill, i, isCrit, 0.0f, 0.0f);
 
             dmg_total += dmg;
 
             //ログに記録
             BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg), "CtoE", "skill" );
-            lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
+            lightcone->onCriticalHitlightcone(&target, isCrit, id);
 
         }
         //靭性削り
-        reductionToughness(target, mTable.getSkillReduction(), ELEMENT_QUANTUM, ctx);
+        reductionToughness(target, mTable.getSkillReduction(), ELEMENT_QUANTUM);
 
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "skill_total" );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "skill_total");
     }
     //遺物の処理
 
     //光円錐の処理
-    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
-    lightcone->onLastSkilllightcone(ctx, targetEnemies, select, id);
+    lightcone->onLastInspectEnemylightcone(&target, id);
+    lightcone->onLastSkilllightcone(targetEnemies, select, id);
     //キャラの処理
-    onLastSkillCharacter(targetEnemies, ctx, select);
-    checkTargetableForEnemies(targetEnemies, ctx);
+    onLastSkillCharacter(targetEnemies, select);
+    checkTargetableForEnemies(targetEnemies);
     if(!target.isAlive())
     {
         applyAdditional1();
@@ -626,15 +626,15 @@ void Seele::useSkillByAttackMin(Enemy& target, BattleContext& ctx, int select)
 
     }
     //弱点撃破していたらfirstToughnessをリセット
-    resetEnemyFirstToughness(ctx);
+    resetEnemyFirstToughness();
 } 
 
 
 
-void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
+void Seele::useUltimate(Enemy& target, int select)
 {
     printf("[%s] 奥義：乱れ蝶\n", status.name.c_str());
-    std::vector<Character*>& party = ctx.getParty();
+    std::vector<Character*>& party = g_ctx->getParty();
     float dmg_total = 0.0f;
     float dmg = 0.0f;
     bool isCrit = false;
@@ -642,10 +642,10 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
     targetEnemies.push_back(&target);
     //遺物の処理
     //光円錐の処理
-    lightcone->onFirstUltimatelightcone(ctx, targetEnemies, select, id);
-    lightcone->onFirstInspectEnemylightcone(ctx, &target, id);
+    lightcone->onFirstUltimatelightcone(targetEnemies, select, id);
+    lightcone->onFirstInspectEnemylightcone(&target, id);
     //キャラの処理
-    onFirstUltimateCharacter(targetEnemies, ctx, select);
+    onFirstUltimateCharacter(targetEnemies, select);
     //-----確定で増幅状態になる------
 
     zouhukuBuff();//天賦
@@ -662,7 +662,7 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), false, static_cast<int>(dmg_total), "CtoE", "ultimate_total" );
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "ult_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "ult_total");
     }
     else
     {
@@ -670,28 +670,28 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
         //乱数生成の初期化
         isCrit = isCritical();
         //ダメージ計算
-        dmg = mDamageCalc.Damage(this, &target, Ultimate, -1, isCrit, 0.0f, 0.0f, ctx);
+        dmg = mDamageCalc.Damage(this, &target, Ultimate, -1, isCrit, 0.0f, 0.0f);
         dmg_total += dmg;
         
         //靭性削り
-        reductionToughness(target, mTable.getUltReduction(), ELEMENT_QUANTUM, ctx);
+        reductionToughness(target, mTable.getUltReduction(), ELEMENT_QUANTUM);
 
         //ログに記録
         BattleLog::addDamage( static_cast<void*>(this), static_cast<void*>(&(target)), isCrit, static_cast<int>(dmg_total), "CtoE", "ultimate_total" );
-        lightcone->onCriticalHitlightcone(ctx, &target, isCrit, id);
+        lightcone->onCriticalHitlightcone(&target, isCrit, id);
 
         //ダメージを与える
-        target.takeDamage(static_cast<int>(dmg_total), this, "ult_total", ctx);
+        target.takeDamage(static_cast<int>(dmg_total), this, "ult_total");
     }
     //遺物の処理    
 
     //光円錐の処理
-    lightcone->onLastUltimatelightcone(ctx, targetEnemies, select, id);
-    lightcone->onLastInspectEnemylightcone(ctx, &target, id);
+    lightcone->onLastUltimatelightcone(targetEnemies, select, id);
+    lightcone->onLastInspectEnemylightcone(&target, id);
     //キャラの処理
-    onLastUltimateCharacter(targetEnemies, ctx, select);
+    onLastUltimateCharacter(targetEnemies, select);
     //この先固定の処理
-    checkTargetableForEnemies(targetEnemies, ctx);
+    checkTargetableForEnemies(targetEnemies);
     if(!target.isAlive())
     {
         applyAdditional1();
@@ -699,29 +699,29 @@ void Seele::useUltimate(Enemy& target, BattleContext& ctx, int select)
     }
 
     //弱点撃破していたらfirstToughnessをリセット
-    resetEnemyFirstToughness(ctx);
+    resetEnemyFirstToughness();
     
 }
 
-void Seele::useUltimateToCharacter(Character& target, BattleContext& ctx, int select)
+void Seele::useUltimateToCharacter(Character& target, int select)
 {   
     // 他のキャラクターに必殺技を使用する場合の処理（ないので空でOK）  
 }
 
-void Seele::onBattleStart(BattleContext& ctx)
+void Seele::onBattleStart()
 {
     mTable.Inititalize(&status);
 }
 
-void Seele::onAlive(BattleContext& ctx)
+void Seele::onAlive()
 {
 }
 
-void Seele::onDead(BattleContext& ctx)
+void Seele::onDead()
 {
 }
 
-void Seele::onTurnStart(BattleContext& ctx)
+void Seele::onTurnStart()
 {
     if(!isBuffIdActive(BUFFID_SEELE_ZOUHUKU) && (isBuffIdActive(BUFFID_SEELE_GIFT_DMG_ALL_UP) || isBuffIdActive(BUFFID_SEELE_ADDITIONAL2)))
     {
@@ -730,16 +730,16 @@ void Seele::onTurnStart(BattleContext& ctx)
     }
 }
 
-void Seele::onMyTurnStart(BattleContext& ctx)
+void Seele::onMyTurnStart()
 {
 }
 
-void Seele::onMyTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Seele::onMyTurnEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
 //ターン終了時にHPが50%未満の敵がいる場合、追加攻撃の準備をする
-void Seele::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Seele::onTurnEnd(std::vector<Enemy*>& targets, int select)
 {
     //デバック
     if(targets.empty())         printf("empty\n");
@@ -756,7 +756,7 @@ void Seele::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int sele
             {
                 printf("[Seele onTurnEnd] canFollowUp が立った\n");
                 canFollowUp = true;
-                useSkillByAttack(targets, ctx, select);
+                useSkillByAttack(targets, select);
                 break;
             }
         }
@@ -767,177 +767,177 @@ void Seele::onTurnEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int sele
     }
 }
 
-void Seele::onInspectEnemy(Enemy& target, Character& source, BattleContext& ctx, int select)
+void Seele::onInspectEnemy(Enemy& target, Character& source, int select)
 {
 }
 
-void Seele::onOwnInspectEnemy(Enemy& target, BattleContext& ctx, int select)
+void Seele::onOwnInspectEnemy(Enemy& target, int select)
 {
 }
 
-void Seele::onInspectEnemyEnd(Enemy& target, Character& source, BattleContext& ctx, int select)
+void Seele::onInspectEnemyEnd(Enemy& target, Character& source, int select)
 {
 }
 
-void Seele::onOwnInspectEnemyEnd(Enemy& target, BattleContext& ctx, int select)
+void Seele::onOwnInspectEnemyEnd(Enemy& target, int select)
 {
 }
 
-void Seele::onAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Seele::onAttack(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Seele::onOwnAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Seele::onOwnAttack(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Seele::onAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Seele::onAttackEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Seele::onOwnAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Seele::onOwnAttackEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Seele::onBasicAttackStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Seele::onBasicAttackStart(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Seele::onOwnBasicAttackStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Seele::onOwnBasicAttackStart(std::vector<Enemy*>& targets, int select)
 {
-    applyAdditional3(ctx);
+    applyAdditional3();
 }
 
-void Seele::onBasicAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
-{
-}
-
-void Seele::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Seele::onBasicAttackEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Seele::onSkillStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Seele::onOwnBasicAttackEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Seele::onOwnSkillStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Seele::onSkillStart(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Seele::onSkillEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Seele::onOwnSkillStart(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Seele::onOwnSkillEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Seele::onSkillEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Seele::onSkillToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Seele::onOwnSkillEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Seele::onOwnSkillToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Seele::onSkillToCharacterStart(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Seele::onSkillToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Seele::onOwnSkillToCharacterStart(std::vector<Character*>& targets, int select)
 {
 }
 
-void Seele::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Seele::onSkillToCharacterEnd(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Seele::onUltimateStart(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Seele::onOwnSkillToCharacterEnd(std::vector<Character*>& targets, int select)
 {
 }
 
-void Seele::onOwnUltimateStart(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Seele::onUltimateStart(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Seele::onUltimateEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Seele::onOwnUltimateStart(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Seele::onOwnUltimateEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Seele::onUltimateEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Seele::onUltimateToCharacterStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Seele::onOwnUltimateEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Seele::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Seele::onUltimateToCharacterStart(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Seele::onUltimateToCharacterEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Seele::onOwnUltimateToCharacterStart(std::vector<Character*>& targets, int select)
 {
 }
 
-void Seele::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Seele::onUltimateToCharacterEnd(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Seele::onFollowUpAttack(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Seele::onOwnUltimateToCharacterEnd(std::vector<Character*>& targets, int select)
 {
 }
 
-void Seele::onOwnFollowUpAttack(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Seele::onFollowUpAttack(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Seele::onFollowUpAttackEnd(std::vector<Enemy*>& targets, Character& source, BattleContext& ctx, int select)
+void Seele::onOwnFollowUpAttack(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Seele::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, BattleContext& ctx, int select)
+void Seele::onFollowUpAttackEnd(std::vector<Enemy*>& targets, Character& source, int select)
 {
 }
 
-void Seele::onCriticalHit(Enemy& target, Character& source, BattleContext& ctx)
+void Seele::onOwnFollowUpAttackEnd(std::vector<Enemy*>& targets, int select)
 {
 }
 
-void Seele::onOwnCriticalHit(Enemy& target, BattleContext& ctx)
+void Seele::onCriticalHit(Enemy& target, Character& source)
 {
 }
 
-void Seele::onHealStart(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Seele::onOwnCriticalHit(Enemy& target)
 {
 }
 
-void Seele::onHealEnd(std::vector<Character*>& targets, Character& source, BattleContext& ctx, int select)
+void Seele::onHealStart(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Seele::onHealedStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Seele::onHealEnd(std::vector<Character*>& targets, Character& source, int select)
 {
 }
 
-void Seele::onHealedEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Seele::onHealedStart(Character& source, std::vector<Character*>& targets, int select)
 {
 }
 
-void Seele::onOutSiderHealStart(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Seele::onHealedEnd(Character& source, std::vector<Character*>& targets, int select)
 {
 }
 
-void Seele::onOutSiderHealEnd(Character& source, std::vector<Character*>& targets, BattleContext& ctx, int select)
+void Seele::onOutSiderHealStart(Character& source, std::vector<Character*>& targets, int select)
 {
 }
 
-void Seele::onTakeDamaged(Enemy& target, BattleContext& ctx, int select)
+void Seele::onOutSiderHealEnd(Character& source, std::vector<Character*>& targets, int select)
+{
+}
+
+void Seele::onTakeDamaged(Enemy& target, int select)
 {
 }
 
 //CharacterクラスのtakeDamageをオーバーライドする
-void Seele::onEnemyKilled(Enemy& target, BattleContext& ctx, int select)
+void Seele::onEnemyKilled(Enemy& target, int select)
 {
 }
 
-void Seele::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext& ctx, Element element)
+void Seele::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, Element element)
 {
     //遺物の処理
     //光円錐の処理
@@ -945,12 +945,12 @@ void Seele::takeDamage(int dmg, CharacterID id, Unit_ID enemy_id, BattleContext&
     if(dmg < 0) dmg = 0;
 
     status.CurrentHp -= dmg;
-    applyBuffsByDamageTaken(*this, ctx);
+    applyBuffsByDamageTaken(*this);
     Status_ClampHp(&status);
     if(!isAlive())
     {
-        onDead(ctx);
-        applyBuffsByDeath(*this, ctx);
+        onDead();
+        applyBuffsByDeath(*this);
     }
 
     printf("[%s] %dダメージ -> %d/%d\n",

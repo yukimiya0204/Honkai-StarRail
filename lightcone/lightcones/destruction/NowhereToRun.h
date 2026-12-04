@@ -15,15 +15,8 @@
 class NowhereToRun : public Lightcone {
 public:
     NowhereToRun(int rank);
-    void onEquip(BattleC//@class : NowhereToRun :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-ontext& ctx, CharacterID characterId) override;
-    void onWarmerKill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+    void onEquip(CharacterID characterId) override;
+    void onWarmerKill(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
 private:
 
     NowhereToRunTables mTable;

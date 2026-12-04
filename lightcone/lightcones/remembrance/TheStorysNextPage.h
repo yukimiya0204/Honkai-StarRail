@@ -14,13 +14,6 @@
 class TheStorysNextPage : public Lightcone {
 public:
     TheStorysNextPage(int rank);
-priv//@class : TheStorysNextPage :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-ate:
+private:
     TheStorysNextPageTables mTable;
 };

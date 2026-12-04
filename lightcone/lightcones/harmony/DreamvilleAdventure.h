@@ -14,9 +14,9 @@
 class DreamvilleAdventure : public Lightcone {
 public:
     DreamvilleAdventure(int rank);
-  void onWarmerBasicAttack(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
-    void onWarmerSkill(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
-    void onWarmerUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+  void onWarmerBasicAttack(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+    void onWarmerSkill(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+    void onWarmerUltimate(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
 private:
     
     DreamvilleAdventureTables mTable;enum Effect {
@@ -25,7 +25,7 @@ private:
         ULT_DMG_UP,
         MAX_EFFECTS
     };
-    void grantMatchingAbilityBoost(BattleContext& ctx, BuffId buffId, BuffType buffType, Effect effect);
+    void grantMatchingAbilityBoost(BuffId buffId, BuffType buffType, Effect effect);
     bool isActivated = false;
     Effect currentEffect = MAX_EFFECTS;
 };

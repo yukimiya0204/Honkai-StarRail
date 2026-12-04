@@ -14,14 +14,7 @@
 
 class MushyShroomysAdventures : public Lightcone {
 public:
-    MushyShroomysAdventu//@class : MushyShroomysAdventures :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-res(int rank);
+    MushyShroomysAdventures(int rank);
 private:
     MushyShroomysAdventuresTables mTable;
 };

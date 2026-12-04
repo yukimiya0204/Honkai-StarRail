@@ -2,6 +2,7 @@
 
 #include "..\..\..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\..\..\character\Character.h"
+#include "../../../../../BattleContext.h"
 
 
 BailuDamageCalc::BailuDamageCalc() {}
@@ -19,13 +20,12 @@ float BailuDamageCalc::Damage(
     Enemy* e,
     AttackType type,
     int HitCount,
-    bool isCrit, float parameter1, float parameter2,
-    BattleContext& ctx)
+    bool isCrit, float parameter1, float parameter2)
 {
     switch(type)
     {
         case Basic: 
-            return Basic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+            return Basic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
         default:
             return 0.0f;
     }
@@ -51,7 +51,7 @@ float BailuDamageCalc::Heal(Status& healer, Status& target, HealType type, float
 
 float BailuDamageCalc::Basic_DamageCalc(
     Character* c, Enemy* e,
-    int HitCount, bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+    int HitCount, bool isCrit, float parameter1, float parameter2)
 {
     if(c->status.additionalAbility1_isOn) isCrit = true;
     float dmg = Damage_calc

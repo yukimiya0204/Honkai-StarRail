@@ -14,14 +14,7 @@
 class WeAreWildfire : public Lightcone {
 public:
     WeAreWildfire(int rank);
-    void onBattleSt//@class : WeAreWildfire :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-art(BattleContext& ctx, CharacterID characterId) override;
+    void onBattleStart(CharacterID characterId) override;
 private:
 
     WeAreWildfireTables mTable;

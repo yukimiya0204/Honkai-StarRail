@@ -1,6 +1,7 @@
 #include "ClaraDamageCalc.h"
 #include "..\..\..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\..\..\character\Character.h"
+#include "../../../../../BattleContext.h"
 
 ClaraDamageCalc::ClaraDamageCalc() {}
 ClaraDamageCalc::~ClaraDamageCalc() {}
@@ -12,24 +13,24 @@ void ClaraDamageCalc::SetTable(void* table)
 
 float ClaraDamageCalc::Damage(Character* c, Enemy* e,
 	AttackType type, int HitCount, 
-	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2)
 {
 
 	switch(type)
 	{
-        case Basic: return Basic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
-        case Skill: return Skill_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
-        case EnhancedSkill: return EnhancedSkill_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
-        case FollowUp: return FollowUp_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
-        case EnhancedFollowUp: return EnhancedFollowUp_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
-        case EnhancedFollowUp_Adjacent: return EnhancedFollowUpAdjacent_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+        case Basic: return Basic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
+        case Skill: return Skill_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
+        case EnhancedSkill: return EnhancedSkill_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
+        case FollowUp: return FollowUp_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
+        case EnhancedFollowUp: return EnhancedFollowUp_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
+        case EnhancedFollowUp_Adjacent: return EnhancedFollowUpAdjacent_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
 		default: return 0.0f; 
 	}
 }
 
 float ClaraDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
 	int HitCount,
-	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2)
 {
 	float dmg = Damage_calc
         (
@@ -51,7 +52,7 @@ float ClaraDamageCalc::Basic_DamageCalc(Character* c, Enemy* e,
 
 float ClaraDamageCalc::Skill_DamageCalc(Character* c, Enemy* e,
 	int HitCount,
-	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2)
 {
 	float dmg = Damage_calc
                 (
@@ -72,7 +73,7 @@ float ClaraDamageCalc::Skill_DamageCalc(Character* c, Enemy* e,
 
 float ClaraDamageCalc::EnhancedSkill_DamageCalc(Character* c, Enemy* e,
 	int HitCount,
-	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2)
 {
 	float dmg = Damage_calc
                 (
@@ -93,7 +94,7 @@ float ClaraDamageCalc::EnhancedSkill_DamageCalc(Character* c, Enemy* e,
 
 float ClaraDamageCalc::FollowUp_DamageCalc(Character* c, Enemy* e,
 	int HitCount,
-	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2)
 {
 	float dmg = Damage_calc
         (
@@ -114,7 +115,7 @@ float ClaraDamageCalc::FollowUp_DamageCalc(Character* c, Enemy* e,
 
 float ClaraDamageCalc::EnhancedFollowUp_DamageCalc(Character* c, Enemy* e,
 	int HitCount,
-	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2)
 {
 	float dmg = Damage_calc
         (
@@ -136,7 +137,7 @@ float ClaraDamageCalc::EnhancedFollowUp_DamageCalc(Character* c, Enemy* e,
 
 float ClaraDamageCalc::EnhancedFollowUpAdjacent_DamageCalc(Character* c, Enemy* e,
 	int HitCount,
-	bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+	bool isCrit, float parameter1, float parameter2)
 {
 	return counterAdjacent;
 }

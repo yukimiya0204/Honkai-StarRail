@@ -13,14 +13,7 @@
 
 class FlyIntoAPinkTomorrow : public Lightcone {
 public:
-    FlyIntoAPinkTomorrow(int //@class : FlyIntoAPinkTomorrow :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-rank);
+    FlyIntoAPinkTomorrow(int rank);
 private:
     FlyIntoAPinkTomorrowTables mTable;
 };

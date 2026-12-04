@@ -1,6 +1,7 @@
 #include "AutomatonSpiderDamageCalc.h"
 #include "..\..\..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\..\..\character\Character.h"
+#include "../../../../../BattleContext.h"
 
 AutomatonSpiderDamageCalc::AutomatonSpiderDamageCalc() {}
 
@@ -8,19 +9,19 @@ AutomatonSpiderDamageCalc::~AutomatonSpiderDamageCalc() {}
 
 float AutomatonSpiderDamageCalc::EnemyDamage(Character* c, Enemy* e, 
     ActType type, int HitCount,
-    bool isCrit, float parameter1, float parameter2, BattleContext& ctx) {
+    bool isCrit, float parameter1, float parameter2) {
     switch(type) {
-        case ActType_1: return SelfExplodingModule(c, e, HitCount, isCrit, ctx);
-        case ActType_2: return Ram(c, e, HitCount, isCrit, ctx);
-        case ActType_3: return ChainsOfDestruction_Left(c, e, HitCount, isCrit, ctx);
-        case ActType_4: return ChainsOfDestruction_Right(c, e, HitCount, isCrit, ctx);
+        case ActType_1: return SelfExplodingModule(c, e, HitCount, isCrit);
+        case ActType_2: return Ram(c, e, HitCount, isCrit);
+        case ActType_3: return ChainsOfDestruction_Left(c, e, HitCount, isCrit);
+        case ActType_4: return ChainsOfDestruction_Right(c, e, HitCount, isCrit);
         default: return 0.0f;
     }
 }
 
 float AutomatonSpiderDamageCalc::SelfExplodingModule(Character* c, Enemy* e, 
     int HitCount, 
-    bool isCrit, BattleContext& ctx) {
+    bool isCrit) {
         float dmg = Damage_calc(
         BaseDmg_calc(e->status.Atk, mTable.getExplosionRate(), 0),
         DamageCalc_critMultiplier(false, e->status.CritDmg),
@@ -40,7 +41,7 @@ float AutomatonSpiderDamageCalc::SelfExplodingModule(Character* c, Enemy* e,
 
 float AutomatonSpiderDamageCalc::Ram(Character* c, Enemy* e, 
     int HitCount, 
-    bool isCrit, BattleContext& ctx) {
+    bool isCrit) {
          float dmg = Damage_calc(
         BaseDmg_calc(e->status.Atk, mTable.getAttackRate(), 0),
         DamageCalc_critMultiplier(false, e->status.CritDmg),
@@ -60,9 +61,9 @@ float AutomatonSpiderDamageCalc::Ram(Character* c, Enemy* e,
 
 float AutomatonSpiderDamageCalc::ChainsOfDestruction_Left(Character* c, Enemy* e, 
     int HitCount, 
-    bool isCrit, BattleContext& ctx) {
+    bool isCrit) {
 
-    Enemy* leftEnemy = ctx.getLeftEnemyByIndex(ctx.getEnemyIndex(e));
+    Enemy* leftEnemy = g_ctx->getLeftEnemyByIndex(g_ctx->getEnemyIndex(e));
     if(leftEnemy == nullptr) return 0.0f;
     float dmg = Damage_calc(
                 BaseDmg_calc(e->status.MaxHp, mTable.getExplosionRate(), 0),
@@ -83,8 +84,8 @@ float AutomatonSpiderDamageCalc::ChainsOfDestruction_Left(Character* c, Enemy* e
 
 float AutomatonSpiderDamageCalc::ChainsOfDestruction_Right(Character* c, Enemy* e, 
     int HitCount, 
-    bool isCrit, BattleContext& ctx) {
-    Enemy* rightEnemy = ctx.getRightEnemyByIndex(ctx.getEnemyIndex(e));
+    bool isCrit) {
+    Enemy* rightEnemy = g_ctx->getRightEnemyByIndex(g_ctx->getEnemyIndex(e));
     if(rightEnemy == nullptr) return 0.0f;  
     float dmg = Damage_calc(
                 BaseDmg_calc(e->status.MaxHp, mTable.getExplosionRate(), 0),

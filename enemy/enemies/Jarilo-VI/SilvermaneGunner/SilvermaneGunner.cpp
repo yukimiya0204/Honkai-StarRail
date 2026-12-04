@@ -19,9 +19,9 @@ SilvermaneGunner::SilvermaneGunner(){
 
 SilvermaneGunner::~SilvermaneGunner() {}
 
-void SilvermaneGunner::act(BattleContext& ctx) {
-    std::vector<Character*>& party = ctx.getParty();
-    std::vector<Enemy*>& enemies = ctx.getEnemies();
+void SilvermaneGunner::act() {
+    std::vector<Character*>& party = g_ctx->getParty();
+    std::vector<Enemy*>& enemies = g_ctx->getEnemies();
 
     int idx = mDamageCalc.AggroTargetSelect(party);  
     Character* target = party[idx];
@@ -29,13 +29,13 @@ void SilvermaneGunner::act(BattleContext& ctx) {
     printf("[%s] %s に攻撃！\n",
         name.c_str(), target->status.name.c_str());
 
-    float dmg = mDamageCalc.EnemyDamage(target, this, ActType_1, -1, false, 0.0f, 0.0f, ctx);
+    float dmg = mDamageCalc.EnemyDamage(target, this, ActType_1, -1, false, 0.0f, 0.0f);
     BattleLog::addDamage(static_cast<void*>(this), static_cast<void*>(target), false, static_cast<int>(dmg), "EtoC", "enemy");
-    target->takeDamage(static_cast<int>(dmg), id, enemy_id, ctx, ELEMENT_PHYSICAL);
-    Piercing_Grenade(*target, ctx);
+    target->takeDamage(static_cast<int>(dmg), id, enemy_id, ELEMENT_PHYSICAL);
+    Piercing_Grenade(*target);
 }
 
-void SilvermaneGunner::Piercing_Grenade(Character& c, BattleContext& ctx){
+void SilvermaneGunner::Piercing_Grenade(Character& c){
     float realchance = mDamageCalc.DebuffHitRate_calc(mTable.getBaseRate(), status.EffectHit, c.status.effectRes, c.status.bleed_RES);
     float roll = RandomGen::getRandomFloat();
 

@@ -16,9 +16,9 @@ ThisIsMe::ThisIsMe(int rank)
 
 
 
-float ThisIsMe::getAdditiveValue(BattleContext& ctx, Unit_ID enemy_id) 
+float ThisIsMe::getAdditiveValue(Unit_ID enemy_id) 
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if(std::find(activatedEnemies.begin(), activatedEnemies.end(), enemy_id) != activatedEnemies.end())
     {
         return 0.0f;
@@ -28,9 +28,9 @@ float ThisIsMe::getAdditiveValue(BattleContext& ctx, Unit_ID enemy_id)
 }
 
 
-void ThisIsMe::onEquip(BattleContext& ctx, CharacterID characterId)
+void ThisIsMe::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -53,8 +53,8 @@ void ThisIsMe::onEquip(BattleContext& ctx, CharacterID characterId)
     character->addBuff(buff2);
 }
 
-void ThisIsMe::onWarmerUltimateEnd(BattleContext& ctx, std::vector<Enemy*>& enemies, int select, CharacterID characterId)
+void ThisIsMe::onWarmerUltimateEnd(std::vector<Enemy*>& enemies, int select, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     activatedEnemies.clear();
 }

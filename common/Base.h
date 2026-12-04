@@ -75,7 +75,7 @@ public:
 
     //バフ・デバフ管理
     void addBuff(BuffEntry buff);                               //バフ追加
-    void tickBuffs(BattleContext& ctx);                         //ターン開始バフ
+    void tickBuffs();                         //ターン開始バフ
     void tickBuffsOwnTurn();                                    //ターン終了バフ
     void applyBuffEffect(const BuffEntry& buff);                //バフ効果適用
     void removeBuffEffect(const BuffEntry& buff);               //バフ効果解除

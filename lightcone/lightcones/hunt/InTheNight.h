@@ -24,31 +24,24 @@
 
 class InTheNight : public Lightcone {
 public:
-    InTheNight(int r//@class : InTheNight :
-//
-//@class : detail
-// @@
-//
-//@class public
-
-ank);
+    InTheNight(int rank);
    
 
     // スキル・奥義使用時にATKブーストを付与
-    void onEquip(BattleContext& ctx, CharacterID characterId)    override;
-    void onTurnStart(BattleContext& ctx, CharacterID characterId) override;
-    void onUltimate(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
-    void onUltimateEnd(BattleContext& ctx, std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+    void onEquip(CharacterID characterId)    override;
+    void onTurnStart(CharacterID characterId) override;
+    void onUltimate(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
+    void onUltimateEnd(std::vector<Enemy*>& targetEnemies, int select, CharacterID characterId) override;
 
 private:
 
-    void applyCritRateBuff(BattleContext& ctx);
-    void applyDmgBoost(BattleContext& ctx);
-    void applyUltCritDmgBoost(BattleContext& ctx, Character& character);
-    void removeUltCritDmgBoost(BattleContext& ctx, Character& character);
+    void applyCritRateBuff();
+    void applyDmgBoost();
+    void applyUltCritDmgBoost(Character& character);
+    void removeUltCritDmgBoost(Character& character);
 
-    void applyDmgBoostBuff(BattleContext& ctx, Character& character, int newStacks);
-    void applyDmgBoostIfDiffStacks(BattleContext& ctx, Character& character, int newStacks);
+    void applyDmgBoostBuff(Character& character, int newStacks);
+    void applyDmgBoostIfDiffStacks(Character& character, int newStacks);
     bool isOverThreshold(Character& character);
     bool isDiffStacks(int newStacks);
     int calcStacks(Character& character);

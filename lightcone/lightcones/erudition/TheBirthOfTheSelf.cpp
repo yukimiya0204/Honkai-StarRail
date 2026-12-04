@@ -17,9 +17,9 @@ TheBirthOfTheSelf::TheBirthOfTheSelf(int rank)
 
 
 
-void TheBirthOfTheSelf::onEquip(BattleContext& ctx, CharacterID characterId)
+void TheBirthOfTheSelf::onEquip(CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     BuffEntry buff = {};
     buff.sourceId = character->id;
     buff.uniqueId = -1;
@@ -35,9 +35,9 @@ void TheBirthOfTheSelf::onEquip(BattleContext& ctx, CharacterID characterId)
     character->addBuff(buff);
 }
 
-void TheBirthOfTheSelf::onWarmerInspectEnemy(BattleContext& ctx , Enemy* enemy, CharacterID characterId)
+void TheBirthOfTheSelf::onWarmerInspectEnemy(Enemy* enemy, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if (enemy->status.CurrentHp * 2 > enemy->status.MaxHp) return;  
 
     if (!isActivated) {
@@ -46,9 +46,9 @@ void TheBirthOfTheSelf::onWarmerInspectEnemy(BattleContext& ctx , Enemy* enemy, 
     }
 }
 
-void TheBirthOfTheSelf::onWarmerInspectEnemyEnd(BattleContext& ctx , Enemy*, CharacterID characterId)
+void TheBirthOfTheSelf::onWarmerInspectEnemyEnd(Enemy*, CharacterID characterId)
 {
-    Character* character = ctx.getCharacterBylightcone(*this);
+    Character* character = g_ctx->getCharacterBylightcone(*this);
     if (isActivated) {
         character->status.follow_DMG_Boost -= mTable.getFollowDmgBoostTables();
         isActivated = false;

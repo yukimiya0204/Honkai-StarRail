@@ -1,6 +1,7 @@
 #include "BladeDamageCalc.h"
 #include "..\..\..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\..\..\character\Character.h"
+#include "../../../../../BattleContext.h"
 
 BladeDamageCalc::BladeDamageCalc() {}
 BladeDamageCalc::~BladeDamageCalc() {}
@@ -11,23 +12,23 @@ void BladeDamageCalc::SetTable(void* table)
 }
 
 float BladeDamageCalc::Damage(Character* c, Enemy* e, AttackType type,
-    int HitCount, bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+    int HitCount, bool isCrit, float parameter1, float parameter2)
 {
 
 	switch(type)
 	{
 		case Basic:
-            return Basic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+            return Basic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
 		case EnhancedBasic: 
-            return EnhancedBasic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+            return EnhancedBasic_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
 		case EnhancedBasic_Adjacent:
-            return EnhancedBasicAdjacent_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+            return EnhancedBasicAdjacent_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
         case Ultimate:
-            return Ult_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+            return Ult_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
 		case Ultimate_Adjacent:
-            return UltAdjacent_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+            return UltAdjacent_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
         case FollowUp:
-            return FollowUp_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2, ctx);
+            return FollowUp_DamageCalc(c, e, HitCount, isCrit, parameter1, parameter2);
 		default: return 0.0f;
 	}
 }
@@ -35,7 +36,7 @@ float BladeDamageCalc::Damage(Character* c, Enemy* e, AttackType type,
 
 float BladeDamageCalc::Basic_DamageCalc(
     Character* c, Enemy* e, int HitCount, 
-    bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+    bool isCrit, float parameter1, float parameter2)
 {
     float dmg = Damage_calc
     (
@@ -56,7 +57,7 @@ float BladeDamageCalc::Basic_DamageCalc(
 
 float BladeDamageCalc::EnhancedBasic_DamageCalc(
     Character* c, Enemy* e, int HitCount, 
-    bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+    bool isCrit, float parameter1, float parameter2)
 {
     float dmg = Damage_calc
     (
@@ -77,7 +78,7 @@ float BladeDamageCalc::EnhancedBasic_DamageCalc(
 
 float BladeDamageCalc::EnhancedBasicAdjacent_DamageCalc(
     Character* c, Enemy* e, int HitCount, 
-    bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+    bool isCrit, float parameter1, float parameter2)
 {
     float dmg = Damage_calc
                 (
@@ -98,12 +99,12 @@ float BladeDamageCalc::EnhancedBasicAdjacent_DamageCalc(
 
 float BladeDamageCalc::Ult_DamageCalc(
     Character* c, Enemy* e, int HitCount, 
-    bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+    bool isCrit, float parameter1, float parameter2)
 {
     float dmg = Damage_calc
         (
-            BaseDmg_calc(c->status.realAtk, mTable->getUltTrajectoryMultiplier(), BaseDmg_Additive_calc(c, ctx, e, "ult"))
-            + BaseDmg_calc(parameter1, mTable->getUltHpTotalTrajectoryMultiplier(), BaseDmg_Additive_calc(c, ctx, e, "ult")),
+            BaseDmg_calc(c->status.realAtk, mTable->getUltTrajectoryMultiplier(), BaseDmg_Additive_calc(c, e, "ult"))
+            + BaseDmg_calc(parameter1, mTable->getUltHpTotalTrajectoryMultiplier(), BaseDmg_Additive_calc(c, e, "ult")),
             DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
             DamageCoefficient_calc(c->status.fire_DMG_Boost, c->status.ult_DMG_Boost),
             WeakMultiplier(c->status.weaken),
@@ -120,13 +121,13 @@ float BladeDamageCalc::Ult_DamageCalc(
 
 float BladeDamageCalc::UltAdjacent_DamageCalc(
     Character* c, Enemy* e, int HitCount, 
-    bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+    bool isCrit, float parameter1, float parameter2)
 {
 
     float dmg = Damage_calc
     (
-                BaseDmg_calc(c->status.realAtk, mTable->getUltAdjacentTrajectoryMultiplier(), BaseDmg_Additive_calc(c, ctx, e, "ult"))
-                + BaseDmg_calc(parameter1, mTable->getUltAdjacentHpTotalTrajectoryMultiplier(), BaseDmg_Additive_calc(c, ctx, e, "ult")),
+                BaseDmg_calc(c->status.realAtk, mTable->getUltAdjacentTrajectoryMultiplier(), BaseDmg_Additive_calc(c, e, "ult"))
+                + BaseDmg_calc(parameter1, mTable->getUltAdjacentHpTotalTrajectoryMultiplier(), BaseDmg_Additive_calc(c, e, "ult")),
                 DamageCalc_critMultiplier(isCrit, c->status.CritDmg),
                 DamageCoefficient_calc(c->status.fire_DMG_Boost, c->status.ult_DMG_Boost),
                 WeakMultiplier(c->status.weaken),
@@ -143,7 +144,7 @@ float BladeDamageCalc::UltAdjacent_DamageCalc(
 
 float BladeDamageCalc::FollowUp_DamageCalc(
     Character* c, Enemy* e, int HitCount, 
-    bool isCrit, float parameter1, float parameter2, BattleContext& ctx)
+    bool isCrit, float parameter1, float parameter2)
 {
     float followUpBoost = 0.0f;
     if(c->status.additionalAbility3_isOn) {followUpBoost = mTable->getAdditional3FollowUpBoost();}

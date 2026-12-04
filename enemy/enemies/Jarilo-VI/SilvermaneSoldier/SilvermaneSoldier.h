@@ -16,8 +16,8 @@ public:
     ~SilvermaneSoldier() override;
     SilvermaneSoldierDamageCalc mDamageCalc;
 
-    void act(BattleContext& ctx) override;
-    void TirelessCharge(Character& c, BattleContext& ctx); 
+    void act() override;
+    void TirelessCharge(Character& c); 
 private:
     SilvermaneSoldierTables mTable;
 };
