@@ -13,16 +13,14 @@
 // @@
 //
 //@class public
-// @func : oadCharacterStatus
-// @func : loadEnemyStatus
-// @func : loadEnemyWeakness
+// @func : oadCharacterStatus : characters.json からステータスを読む
+// @func : loadEnemyStatus : enemies.json から敵データを読む
+// @func : loadEnemyWeakness : enemies.jsonから弱点だけを読む
 
 class CharacterJson : public JsonLoader{
 public:
-    // characters.json からステータスを読む
     static Status loadCharacterStatus(const std::string& name);
 
-    // enemies.json から敵データを読む
     static Status      loadEnemyStatus(const std::string& name);
     static void       loadEnemyWeakness(
                           const std::string& name,

@@ -1,6 +1,8 @@
 #pragma once
+
 #include "../../../../Calc.h"
 #include "../../../../../../common/parameters/enemyParameters/Normal/automatonSpider/AutomatonSpiderTables.h"
+
 //@class : AutomatonSpiderDamageCalc :
 //
 //@class : detail

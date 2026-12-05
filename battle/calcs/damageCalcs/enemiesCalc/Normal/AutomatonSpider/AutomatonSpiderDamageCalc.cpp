@@ -1,6 +1,7 @@
 #include "AutomatonSpiderDamageCalc.h"
 #include "..\..\..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\..\..\character\Character.h"
+
 #include "../../../../../BattleContext.h"
 
 AutomatonSpiderDamageCalc::AutomatonSpiderDamageCalc() {}

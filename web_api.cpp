@@ -36,7 +36,12 @@ int getCharacterIndex(Character* c){
 }
 
 EMSCRIPTEN_KEEPALIVE
-void initBattle(char** charNames, int charCount, char** enemyNames, int enemyCount, char** lightconeNames, int lightconeCount, const int* characterSettings){
+void initBattle(
+    char** charNames, int charCount, 
+    char** enemyNames, int enemyCount, 
+    char** lightconeNames, int lightconeCount, 
+    const int* characterSettings
+){
     ap.units.clear();
     currentActiveIndex = -1;
     CharacterFactory::destroyParty(party);

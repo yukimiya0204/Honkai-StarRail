@@ -12,7 +12,7 @@
 // @@
 //
 //@class public
-// @func : loadlightcone
+// @func : loadlightcone : 
 // @func : loadlightconeByKey
 
 class LightconeJson : public JsonLoader{

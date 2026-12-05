@@ -16,6 +16,7 @@ BattleSimulator::BattleSimulator()
 void BattleSimulator::gainSP(){
     if(skillPoints < MAX_SKILL_POINTS) skillPoints++;
 };
+
 //SPの有無をチェックする
 bool BattleSimulator::canUseSkill(){
     return skillPoints >= 1;
