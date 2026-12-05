@@ -5,11 +5,11 @@
 #include <variant>
 
 #include "..\..\common\type\Types.h"
+#include "..\..\character\Status.h"
 
 class BattleContext;
 class Character;
 class Enemy;
-struct Status;
 
 //@class : Calc :
 //
