@@ -1,10 +1,11 @@
 #include "BattleSimulator.h"
 
+#include "BattleContext.h"
 #include "ActionPoints.h"
 #include "..\loader\JsonLoader.h"
 #include "..\character\characters\destruction\Blade\Blade.h"
 #include "..\character\Character.h"
-#include "BattleContext.h"
+
 
 //コンストラクタ
 BattleSimulator::BattleSimulator()

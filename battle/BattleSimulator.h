@@ -2,7 +2,6 @@
 
 class Character;
 
-
 // @class BattleSimulator : 行動の仲介
 //@class : BattleSimulator :
 //
