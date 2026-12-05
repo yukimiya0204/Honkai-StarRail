@@ -3,6 +3,7 @@
 #include "../../../Calc.h"
 #include "../../../../../common/parameters/lightconeParameters/preservation/defenseTables/DefenseTables.h"
 
+
 //@class : DefenseCalc : [防衛]光円錐に対応する回復計算
 //
 //@class : detail : 実装済み

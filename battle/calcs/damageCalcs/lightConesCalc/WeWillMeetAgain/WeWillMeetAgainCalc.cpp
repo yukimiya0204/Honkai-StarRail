@@ -1,5 +1,8 @@
 #include "WeWillMeetAgainCalc.h"
 #include "../../../../BattleContext.h"
+#include "..\..\..\..\..\character\Character.h"
+#include "..\..\..\..\..\enemy\Enemy.h"
+
 
 WeWillMeetAgainDamageCalc::WeWillMeetAgainDamageCalc()
 {

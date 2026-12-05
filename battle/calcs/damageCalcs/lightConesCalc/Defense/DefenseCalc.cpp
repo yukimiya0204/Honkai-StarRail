@@ -1,5 +1,6 @@
 #include "DefenseCalc.h"
 
+
 DefenseCalc::DefenseCalc()
 {
 }
