@@ -1,15 +1,15 @@
 #include <cstdio>
-#include <ctime>
+
 
 
 #include "Seele.h"
 #include "..\..\..\..\enemy\Enemy.h"
+#include "..\..\..\..\lightcone\Lightcone.h"
 #include "..\..\..\..\battle\BattleContext.h"
 #include "..\..\..\..\battle\BattleLog.h"
 #include "..\..\..\..\battle\ActionPoints.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\..\..\..\battle\calcs\Calc.h"
-#include "..\..\..\..\battle\BattleSimulator.h"
 #include "..\..\..\..\loader\JsonLoader.h"
 
 
