@@ -1,10 +1,11 @@
 #pragma once
 #include <vector>
-#include <string>
+
 #include "..\..\..\Character.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\harmony\Tingyun\TingyunDamageCalc.h"
 
 class Enemy;
+class Lightcone;
 class BattleContext;
 //@class : Tingyun :
 //

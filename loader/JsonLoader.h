@@ -2,11 +2,11 @@
 
 #include <string>
 #include <vector>
-#include <unordered_map>   // ← 追加
+#include <unordered_map>  
 
 #include "json.hpp"
-#include "..\common\type\Types.h"       // ← 追加（Unit_ID, BuffType など）
-#include "..\common\type\Element.h"     // Element, Path
+#include "..\common\type\Types.h"      
+#include "..\common\type\Element.h"  
 
 using json = nlohmann::json;
 

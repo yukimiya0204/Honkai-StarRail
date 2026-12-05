@@ -1,5 +1,5 @@
 #include "Base.h"
-#include "Math.h"
+
 #include "../character/Character.h"
 #include "../enemy/Enemy.h"
 #include "../battle/BattleContext.h"
@@ -641,34 +641,6 @@ bool Base::hasBuffStack(BuffId buffid)const {
         }
     }
     return false;
-}
-
-bool Base::hasBuffToCharacter(BuffId buffid, const Character& character)const
-{
-    bool isHave = false;
-    for(auto& buff : character.buffs)
-    {
-        if(buff.buffId == buffid)
-        {
-            isHave = true;
-            return isHave;
-        }
-    }
-    return isHave;
-}
-
-bool Base::hasBuffToEnemy(BuffId buffid, const Enemy& enemy) const
-{
-    bool isHave = false;
-    for(auto& buff : enemy.buffs)
-    {
-        if(buff.buffId == buffid)
-        {
-            isHave = true;
-            return isHave;
-        }
-    }
-    return isHave;
 }
 
 BuffEntry* Base::getCharacterBuff(BuffId buffid) {

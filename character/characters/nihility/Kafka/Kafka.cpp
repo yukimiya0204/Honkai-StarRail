@@ -1,5 +1,4 @@
 #include <cstdio>
-#include <ctime>
 
 
 #include "Kafka.h"
@@ -7,8 +6,8 @@
 #include "..\..\..\..\battle\BattleLog.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\..\..\..\battle\calcs\Calc.h"
-#include "..\..\..\..\battle\BattleSimulator.h"
 #include "..\..\..\..\loader\JsonLoader.h"
+#include "..\..\..\..\lightcone\Lightcone.h"
 #include "..\..\..\..\battle\BattleContext.h"
 
 Kafka::Kafka()

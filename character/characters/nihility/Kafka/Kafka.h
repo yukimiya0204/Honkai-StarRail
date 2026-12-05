@@ -5,6 +5,7 @@
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\nihility\Kafka\KafkaDamageCalc.h"
 
 class Enemy;
+class Lightcone;
 class BattleContext;
 //@class : Kafka :
 //

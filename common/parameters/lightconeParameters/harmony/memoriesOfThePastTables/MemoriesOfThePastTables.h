@@ -7,10 +7,7 @@
 //@class : detail
 // @@
 //
-//@class public
-// @func : getBreakEffectTables
-// @func : Get
-// @func : getEPTables
+
 
 class MemoriesOfThePastTables : public lightconeTable {
 public:

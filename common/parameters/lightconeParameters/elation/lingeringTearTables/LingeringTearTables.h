@@ -6,10 +6,6 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getCritDmgTables
-// @func : Get
 
 class LingeringTearTables : public lightconeTable {
 public:

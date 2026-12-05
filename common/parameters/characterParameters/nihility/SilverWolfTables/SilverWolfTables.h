@@ -1,51 +1,13 @@
 #pragma once
 
-#include <vector>
 
 #include "../../../CharacterTable.h"
-//@class : SilverWolfTables :
+#include "..\..\TrajectoryTable.h"
+//@class : SilverWolfTables : 銀狼のパラメーター
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getBasicTrajectoryMultiplier
-// @func : Get
-// @func : getBasicAttackEP
-// @func : getBasicAttackHitCount
-// @func : getBasicAttackMultiplier
-// @func : getBasicAttackReduction
-// @func : getSkillTrajectoryMultiplier
-// @func : getSkillBaseRateTrajectoryMultiplier
-// @func : getSkillAllElementResDownTrajectoryMultiplier
-// @func : getSkillElementResDebuffValue
-// @func : getSkillElementResDebuffDuration
-// @func : getSkillAllElementResDebuffDuration
-// @func : getSkillEP
-// @func : getSkillReduction
-// @func : getSkillAllElementResDebuffBaseRate
-// @func : getUltTrajectoryMultiplier
-// @func : getUltBaseRateTrajectoryMultiplier
-// @func : getUltDefDownTrajectoryMultiplier
-// @func : getUltDefDownDebuffDuration
-// @func : getUltEP
-// @func : getUltReduction
-// @func : getGiftAtkDownTrajectoryMultiplier
-// @func : getGiftDefDownTrajectoryMultiplier
-// @func : getGiftSpdDownTrajectoryMultiplier
-// @func : getGiftBaseRateTrajectoryMultiplier
-// @func : getGiftAtkDownDebuffDuration_Off
-// @func : getGiftDefDownDebuffDuration_Off
-// @func : getGiftSpdDownDebuffDuration_Off
-// @func : getGiftAtkDownDebuffDuration_On
-// @func : getGiftDefDownDebuffDuration_On
-// @func : getGiftSpdDownDebuffDuration_On
-// @func : getAdditional1BaseRate
-// @func : getAdditional2BattleStartEP
-// @func : getAdditional2TurnStartEP
-// @func : getAdditional3Threshold
-// @func : getAdditional3BaseValue
-// @func : getAdditional3MaxStack
+
 
 class SilverWolfTables : public CharacterTable {
 public:

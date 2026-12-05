@@ -6,14 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getAtkBoostTables
-// @func : Get
-// @func : getCritDmgBoostTables
-// @func : getEnergyRegenBoostTables
-// @func : getPreviousEffectValue
-// @func : getPreviousEffect
+
 
 class CarveTheMoonWeaveTheCloudsTables : public lightconeTable {
 public:

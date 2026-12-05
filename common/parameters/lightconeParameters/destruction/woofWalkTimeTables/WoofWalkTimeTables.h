@@ -6,11 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getAtkBoostTables
-// @func : Get
-// @func : getDmgBoostTables
+
 
 class WoofWalkTimeTables : public lightconeTable {
 public:

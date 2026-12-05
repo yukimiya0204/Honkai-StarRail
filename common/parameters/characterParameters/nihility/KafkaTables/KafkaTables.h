@@ -1,50 +1,14 @@
 #pragma once
 
-#include <vector>
+
 
 #include "../../../CharacterTable.h"
-//@class : KafkaTables :
+#include "..\..\TrajectoryTable.h"
+//@class : KafkaTables : カフカのパラメーター
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getBasicTrajectoryMultiplier
-// @func : Get
-// @func : getBasicAttackEP
-// @func : getBasicAttackHitCount
-// @func : getBasicAttackMultiplier
-// @func : getBasicAttackReduction
-// @func : getSkillTrajectoryMultiplier
-// @func : getSkillAdjacentTrajectoryMultiplier
-// @func : getSkillDoTTrajectoryMultiplier
-// @func : getSkillDoTAdjacentTrajectoryMultiplier
-// @func : getSkillEP
-// @func : getSkillHitCount
-// @func : getSkillMultiplier
-// @func : getSkillReduction
-// @func : getUltTrajectoryMultiplier
-// @func : getUltDoTQuickDebuffTrajectoryMultiplier
-// @func : getUltDoTDebuffTrajectoryMultiplier
-// @func : getUltDoTDebuffDuration
-// @func : getUltEP
-// @func : getUltReduction
-// @func : getUltBaseRate
-// @func : getFollowUpTrajectoryMultiplier
-// @func : getFollowUpDoTDebuffDuration
-// @func : getGiftMaxStack
-// @func : getGiftCurrentStack
-// @func : getGiftRefreshStack
-// @func : getFollowUpEP
-// @func : getFollowUpHitCount
-// @func : getFollowUpMultiplier
-// @func : getFollowUpReduction
-// @func : getGiftBaseRate
-// @func : getAdditional1Thershold
-// @func : getAdditional1Value
-// @func : getAdditional2EP
-// @func : getAdditional3RefreshValue
-// @func : getAdditional3QuickDebuff
+
 
 class KafkaTables : public CharacterTable {
 public:

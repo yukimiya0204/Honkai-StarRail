@@ -10,16 +10,11 @@ class BattleSimulator;
 class ActionPoints;
 
 // @class : BattleContext : 戦闘に必要な情報管理
-//@class : BattleContext :
 //
-//@class : detail
+//@class : detail : グローバルポインタg_ctxでどこでも参照可能にする
 // @@
 //
 //@class public
-// @func : party
-// @func : enemies
-// @func : battleSimulator
-// @func : actionPoints
 // @func : getRightCharacterByIndex
 // @func : getLeftCharacterByIndex
 // @func : getCharacterById

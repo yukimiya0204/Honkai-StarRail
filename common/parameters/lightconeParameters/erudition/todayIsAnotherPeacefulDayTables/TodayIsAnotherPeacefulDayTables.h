@@ -6,12 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getDamagePerEnergyTables
-// @func : Get
-// @func : getMaxStackValue
-// @func : getMaxStack
+
 
 class TodayIsAnotherPeacefulDayTables : public lightconeTable {
 public:

@@ -6,12 +6,6 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getDefBoostTables
-// @func : Get
-// @func : getBurnDamageTables
-// @func : getBaseRateTables
 
 class TrendOfTheUniversalMarketTables : public lightconeTable {
 public:

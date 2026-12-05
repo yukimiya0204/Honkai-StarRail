@@ -5,6 +5,7 @@
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\preservation\Gepard\GepardDamageCalc.h"
 
 class Enemy;
+class Lightcone;
 class BattleContext;
 //@class : Gepard :
 //

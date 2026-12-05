@@ -6,10 +6,8 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getAttackBoostTables
-// @func : Get
+
+
 
 class DartingArrowTables : public lightconeTable {
 public:

@@ -1,11 +1,14 @@
 #pragma once
+
 #include "../../../CharacterTable.h"
+
+
 //@class : JingliuTables :
 //
-//@class : detail
+//@class : detail : 未実装
 // @@
 //
-//@class public
+
 
 class JingliuTables : public CharacterTable {
 public:

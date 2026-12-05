@@ -6,12 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getDmgBoostTables
-// @func : Get
-// @func : getMaxStackValue
-// @func : getMaxStack
+
 
 class SwordplayTables : public lightconeTable {
 public:

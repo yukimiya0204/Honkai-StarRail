@@ -1,39 +1,14 @@
-//
-
 #pragma once
 
-#include <vector>
+
 
 #include "../../../CharacterTable.h"
-//@class : GepardTables :
+#include "..\..\TrajectoryTable.h"
+//@class : GepardTables : ジェパードのパラメーター
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getBasicTrajectoryMultiplier
-// @func : Get
-// @func : getBasicAttackEP
-// @func : getBasicAttackHitCount
-// @func : getBasicAttackMultiplier
-// @func : getBasicAttackReduction
-// @func : getSkillTrajectoryMultiplier
-// @func : getSkillAdditionalDamageTrajectoryMultiplier
-// @func : getSkillEP
-// @func : getSkillHitCount
-// @func : getSkillMultiplier
-// @func : getSkillReduction
-// @func : getUltDefenseTrajectoryMultiplier
-// @func : getUltDefenseValueTrajectoryMultiplier
-// @func : getUltEP
-// @func : getUltShieldDuration
-// @func : getFollowUpTrajectoryMultiplier
-// @func : getGiftForDeathIfActiveValue
-// @func : getGiftForDeathIfActiveDuration
-// @func : getSkillDebuffDuration
-// @func : getSkillBaseHitRate
-// @func : getAdditional1
-// @func : getAdditional3
+
 
 class GepardTables : public CharacterTable {
 public:

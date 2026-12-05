@@ -39,11 +39,9 @@ void ActionPoints::ActionPoints_plus(){
         if(u.isCharacter){
             Character* c = (Character*)u.unit;
             u.ActionPoints += c->status.spd;
-            //printf("[Character]%f\n", u.ActionPoints);
         }else{
             Enemy* e = (Enemy*)u.unit;
             u.ActionPoints += e->status.spd;
-            //printf("[Enemy]%f\n", u.ActionPoints);
         }
     }
 }

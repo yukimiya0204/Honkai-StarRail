@@ -1,26 +1,31 @@
 #pragma once
 #include <vector>
-#include <string>
+
 #include "..\..\..\Character.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\destruction\Blade\BladeDamageCalc.h"
 
 class Enemy;
+class Lightcone;
 class BattleContext;
-//@class : Blade :
+//@class : Blade : 刀の設計図
 //
 //@class : detail
-// @@
+// @@通常攻撃 : 敵単体に炎属性ダメージを与える
+// @@強化通常攻撃 : 敵複数体炎属性ダメージを与える
+// @@戦闘スキル : 自身を強化
+// @@必殺技 : 敵全体に炎属性ダメージを与える
+// @@天賦 : 
 //
 //@class public
-// @func : onHellscapeBasicAttack
-// @func : isHellscape
-// @func : getUltHpClearRate
-// @func : applyHpConsume
-// @func : applyHpPlus
-// @func : useNormalBasicAttack
-// @func : useEnhancedBasicAttack
-// @func : useFollowUpAttack
-// @func : applySkillDmgBoostBuff
+// @func : isHellscape : 強化中かどうか
+//@class private
+// @func : getUltHpClearRate : 必殺技で天賦の値をリセット
+// @func : applyHpConsume : 攻撃による自傷
+// @func : applyHpPlus : HPをプラスする
+// @func : useNormalBasicAttack : 通常攻撃を行う
+// @func : useEnhancedBasicAttack : 強化通常攻撃を行う
+// @func : useFollowUpAttack : 
+// @func : applySkillDmgBoostBuff : 
 // @func : applyUltHpClear
 // @func : applyUltHalfHp
 // @func : applyAdditional2
@@ -105,8 +110,7 @@ public:
     void onTakeDamaged(Enemy& target, int select) override;
     //敵のtakeDamageの中に記述する処理
     void onEnemyKilled(Enemy& target, int select) override;
-
-    void onHellscapeBasicAttack(Enemy& target, int select)                          ;
+                          ;
     bool isHellscape() const { return hellscape; }
 
     float ultHpAmount;

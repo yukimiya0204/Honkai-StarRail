@@ -1,5 +1,4 @@
 #include <cstdio>
-#include <ctime>
 #include <random>
 
 #include "Himeko.h"
@@ -9,6 +8,7 @@
 #include "..\..\..\..\battle\calcs\Calc.h"
 #include "..\..\..\..\battle\BattleSimulator.h"
 #include "..\..\..\..\loader\JsonLoader.h"
+#include "..\..\..\..\lightcone\Lightcone.h"
 #include "..\..\..\..\battle\BattleContext.h"
 
 

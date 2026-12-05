@@ -6,13 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getAtkBoostTables
-// @func : Get
-// @func : getCritDmgBoostTables
-// @func : getThresholdValue
-// @func : getThreshold
+
 
 class PoisedToBloomTables : public lightconeTable {
 public:

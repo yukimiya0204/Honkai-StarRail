@@ -1,44 +1,13 @@
 #pragma once
 
-#include <vector>
 
 #include "../../../CharacterTable.h"
+#include "..\..\TrajectoryTable.h"
 //@class : HimekoTables :
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getBasicTrajectoryMultiplier
-// @func : Get
-// @func : getBasicAttackEP
-// @func : getBasicAttackHitCount
-// @func : getBasicAttackMultiplier
-// @func : getBasicAttackReduction
-// @func : getSkillSingleTrajectoryMultiplier
-// @func : getSkillAdjacentTrajectoryMultiplier
-// @func : getSkillEP
-// @func : getSkillHitCount_Main
-// @func : getSkillHitCount_Adj
-// @func : getSkillMultiplier
-// @func : getSkillAdjacentMultiplier
-// @func : getSkillReduction_Main
-// @func : getSkillReduction_Adj
-// @func : getUltTrajectoryMultiplier
-// @func : getUltEP
-// @func : getUltReduction
-// @func : getFollowUpTrajectoryMultiplier
-// @func : getFollowUpMaxStack
-// @func : getFollowUpEP
-// @func : getFollowHitCount
-// @func : getFollowUpMultiplier
-// @func : getFollowUpReduction
-// @func : getAdditional1BaseRate
-// @func : getAdditional1DebuffDuration
-// @func : getAdditional1DebuffValue
-// @func : getAdditional2DmgBoost
-// @func : getAdditional3BoostValue
-// @func : getAdditional3HpAboveRate
+
 
 class HimekoTables : public CharacterTable {
 public:

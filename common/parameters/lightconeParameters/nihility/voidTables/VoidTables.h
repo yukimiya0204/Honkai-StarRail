@@ -6,10 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getEffectHitRateTables
-// @func : Get
+
 
 class VoidTables : public lightconeTable {
 public:

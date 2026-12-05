@@ -2,11 +2,11 @@
 
 #include <string>
 #include <vector>
-#include <unordered_map>   // ← 追加
+#include <unordered_map>   
 
 #include "..\JsonLoader.h"
-#include "..\..\relic\Relic.h"        // ← 追加（Relic構造体）
-#include "..\..\relic\RelicSet.h"     // RelicSetDefh"
+#include "..\..\relic\Relic.h"        
+#include "..\..\relic\RelicSet.h"  
 
 class RelicJson : public JsonLoader{
 public : 

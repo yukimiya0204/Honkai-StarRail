@@ -4,13 +4,12 @@
 #include <vector>
 
 
-#include "..\lightcone\Lightcone.h"
-#include "..\relic\RelicSet.h"
 #include "..\common\Math.h"
 #include "..\common\Base.h"
 
-class Enemy;
 class BattleContext;
+class Lightcone;
+class Enemy;
 
 // @class Character : キャラクター必要最低限処理
 //@class : Character :
@@ -27,8 +26,8 @@ class BattleContext;
 // @func : isCritical
 // @func : reductionToughness
 // @func : onTurnStartToCheckBuffs
-// @func : tickDebuffs
-// @func : tickSkillDebuffs
+// @func : tickDot
+// @func : tickSkillDot
 // @func : applyBleedDebuff
 // @func : applyBurnDebuff
 // @func : applyFrozenDebuff
@@ -162,8 +161,8 @@ public:
     //バフ管理
     void onTurnStartToCheckBuffs();
     //デバフ管理
-    void tickDebuffs() ;   // DoT処理
-    void tickSkillDebuffs(const BuffEntry& buff) ;
+    void tickDot() ;   // DoT処理
+    void tickSkillDot(const BuffEntry& buff) ;
     void applyBleedDebuff(Enemy& enemy);
     void applyBurnDebuff(Enemy& enemy);
     void applyFrozenDebuff(Enemy& enemy);

@@ -6,12 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getCritRateTables
-// @func : Get
-// @func : getStandardHpValue
-// @func : getStandardHp
+
 
 class MutualDemiseTables : public lightconeTable {
 public:

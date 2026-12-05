@@ -6,11 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getHealingBoostTables
-// @func : Get
-// @func : getEPTables
+
 
 class SharedFeelingTables : public lightconeTable {
 public:

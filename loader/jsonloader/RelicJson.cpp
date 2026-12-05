@@ -113,7 +113,6 @@ RelicSetDef RelicJson::loadRelicSet(
 
     std::ifstream file(dataPath("relicSet.json"));
     if(!file.is_open()){
-        //printf("[JsonLoader] relicSet.jsonが開けない\n");
         return set;
     }
 

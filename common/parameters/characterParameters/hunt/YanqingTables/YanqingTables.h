@@ -1,49 +1,13 @@
 #pragma once
 
-#include <vector>
 
 #include "../../../CharacterTable.h"
-//@class : YanqingTables :
+#include "..\..\TrajectoryTable.h"
+//@class : YanqingTables : 彦卿のパラメーター
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getBasicTrajectoryMultiplier
-// @func : Get
-// @func : getBasicAttackEP
-// @func : getBasicAttackHitCount
-// @func : getBasicAttackMultiplier
-// @func : getBasicAttackReduction
-// @func : getSkillTrajectoryMultiplier
-// @func : getGiftBuffBySkillDuration
-// @func : getSkillEP
-// @func : getSkillHitCount
-// @func : getSkillMultiplier
-// @func : getSkillReduction
-// @func : getUltTrajectoryMultiplier
-// @func : getUltCritDmgTrajectoryMultiplier
-// @func : getUltCritRateBuffValue
-// @func : getUltCritRateBuffDuration
-// @func : getUltCritDmgBuffDuration
-// @func : getUltEP
-// @func : getUltReduction
-// @func : getGiftCritRateTrajectoryMultiplier
-// @func : getGiftCritDmgTrajectoryMultiplier
-// @func : getGiftFixedRateTrajectoryMultiplier
-// @func : getGiftFollowUpTrajectoryMultiplier
-// @func : getGiftAdditionalTrajectoryMultiplier
-// @func : getGiftCritRateBuffDuration
-// @func : getGiftCritDmgBuffDuration
-// @func : getGiftFrozenDebuffDuration
-// @func : getFollowUpEP
-// @func : getFollowUpHitCount
-// @func : getFollowUpReduction
-// @func : getGiftBaseRate
-// @func : getAddtinal1Value
-// @func : getAdditional2Value
-// @func : getAdditional3Value
-// @func : getAdditional3Duration
+
 
 class YanqingTables : public CharacterTable {
 public:

@@ -7,9 +7,7 @@
 //@class : detail
 // @@
 //
-//@class public
-// @func : getEPTables
-// @func : Get
+
 
 class PasskeyTables : public lightconeTable {
 public:

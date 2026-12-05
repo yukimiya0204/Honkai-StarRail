@@ -7,9 +7,7 @@
 //@class : detail
 // @@
 //
-//@class public
-// @func : getFollowDmgBoostTables
-// @func : Get
+
 
 class TheBirthOfTheSelfTables : public lightconeTable {
 public:

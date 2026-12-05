@@ -6,11 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getBreakEffectTables
-// @func : Get
-// @func : getCritRateBoostTables
+
 
 class IndeliblePromiseTables : public lightconeTable {
 public:

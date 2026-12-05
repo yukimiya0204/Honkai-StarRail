@@ -7,9 +7,7 @@
 //@class : detail
 // @@
 //
-//@class public
-// @func : getDmgBoostTables
-// @func : Get
+
 
 class DreamvilleAdventureTables : public lightconeTable {
 public:

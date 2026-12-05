@@ -1,11 +1,10 @@
 #pragma once
 
-#include "characterParameters/TrajectoryTable.h"
 #include "../../character/Status.h"
-//@class : CharacterTable :
+//@class : CharacterTable : キャラクター・敵のパラメータを管理
 //
 //@class : detail
-// @@
+// @@配列と変数を定義し、そのキャラクターのステータスに応じて値が変化する。
 //
 //@class public
 // @func : Inititalize

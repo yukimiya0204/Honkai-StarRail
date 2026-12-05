@@ -7,10 +7,7 @@
 //@class : detail
 // @@
 //
-//@class public
-// @func : getBreakEffectTables
-// @func : Get
-// @func : getSpdBoostTables
+
 
 class AfterTheCharmonyFallTables : public lightconeTable {
 public:

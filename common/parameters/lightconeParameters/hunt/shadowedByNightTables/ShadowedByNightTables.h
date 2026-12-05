@@ -6,11 +6,6 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getBreakEffectTables
-// @func : Get
-// @func : getSpdBoostTables
 
 class ShadowedByNightTables : public lightconeTable {
 public:

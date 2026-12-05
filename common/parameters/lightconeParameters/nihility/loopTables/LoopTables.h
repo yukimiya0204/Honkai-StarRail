@@ -6,10 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getDamageBoostTables
-// @func : Get
+
 
 class LoopTables : public lightconeTable {
 public:

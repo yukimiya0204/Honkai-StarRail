@@ -43,17 +43,16 @@ struct DamageEvent{
 //@class public
 // @func : clear : event配列の中身を空っぽにする
 // @func : addDamage : 数値イベント（ダメージ、回復など）を追加する
-//
-// @func : addDamageCtoC
-// @func : addDamageCtoE
-// @func : addDamageEtoC
-// @func : addDamageEtoE
 // @@
     //----------------------------------------
     // CはCharacterを指し、EはEnemyを指す
     // vectorは攻撃の方向を示す（CtoC, CtoE, EtoC, EtoE）
     //----------------------------------------
 // @@
+// @func : addDamageCtoC : CtoCのダメージログを追加
+// @func : addDamageCtoE : CtoEのダメージログを追加
+// @func : addDamageEtoC : EtoCのダメージログを追加
+// @func : addDamageEtoE : EtoEのダメージログを追加
 // @func : addFinalDamage : 
 // @func : toJson : 
 

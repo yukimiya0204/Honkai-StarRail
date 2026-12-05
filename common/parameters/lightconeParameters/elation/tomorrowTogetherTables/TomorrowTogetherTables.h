@@ -6,8 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
+
 
 class TomorrowTogetherTables : public lightconeTable {
 public:

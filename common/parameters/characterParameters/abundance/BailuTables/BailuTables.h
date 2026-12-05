@@ -1,34 +1,12 @@
 #pragma once
 
 #include "../../../CharacterTable.h"
-//@class : BailuTables :
+#include "../../TrajectoryTable.h"
+
+//@class : BailuTables : 白露のパラメーター
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getBasicTrajectoryMultiplier
-// @func : Get
-// @func : getBasicAttackEP
-// @func : getBasicAttackReduction
-// @func : getSkillTrajectoryMultiplier
-// @func : getSkillValueTrajectoryMultiplier
-// @func : getSkillEP
-// @func : getSkillHitCount
-// @func : getSkillHealMultiplier
-// @func : getUltTrajectoryMultiplier
-// @func : getUltValueTrajectoryMultiplier
-// @func : getUltEP
-// @func : getUltBuffDuration
-// @func : getFollowUpTrajectoryMultiplier
-// @func : getGiftValueTrajectoryMultiplier
-// @func : getGiftForDeathTrajectoryMultiplier
-// @func : getGiftForDeathValueTrajectoryMultiplier
-// @func : getAdditional1BuffValue
-// @func : getAdditional1BuffDuration
-// @func : getUltBuffAbleCount_Off
-// @func : getUltBuffAbleCount_On
-// @func : getAdditional3BuffValue
 
 class BailuTables : public CharacterTable {
 public:

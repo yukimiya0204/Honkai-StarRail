@@ -6,10 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getAdditionalDmgRateTables
-// @func : Get
+
 
 class WeWillMeetAgainTables : public lightconeTable {
 public:

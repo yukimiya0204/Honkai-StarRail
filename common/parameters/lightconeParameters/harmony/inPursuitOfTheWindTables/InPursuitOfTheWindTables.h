@@ -6,10 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getBreakEffectBoostTables
-// @func : Get
+
 
 class InPursuitOfTheWindTables : public lightconeTable {
 public:

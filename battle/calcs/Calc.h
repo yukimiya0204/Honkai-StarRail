@@ -3,9 +3,11 @@
 #include <string>
 #include <functional>
 #include <variant>
-#include "..\BattleContext.h"
-#include "..\..\character\Character.h"
-#include "..\..\enemy\Enemy.h"
+
+class BattleContext;
+class Character;
+class Enemy;
+
 //@class : Calc :
 //
 //@class : detail

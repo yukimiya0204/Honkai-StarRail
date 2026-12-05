@@ -4,15 +4,13 @@
 #include <vector>
 
 
-#include "..\common\Math.h"
 #include "..\common\Base.h"
 
 
 class BattleContext;
 class Character;
 
-// @class Enemy : 敵の必要最低限処理
-//@class : Enemy :
+//@class Enemy : 敵の必要最低限処理
 //
 //@class : detail
 // @@
@@ -36,7 +34,6 @@ class Character;
 // @func : IfKilledEnemy
 // @func : checkTargetable
 // @func : isTargetable
-// @func : tickDebuffs
 // @func : tickDoTDebuffs
 // @func : tickImmobileDebuffs
 // @func : tickSkillDebuffs
@@ -69,7 +66,6 @@ public:
     bool        isTurnSkip;
     bool        isNormalEnemy;
     bool        isEliteEnemy;
-    Math      math;
 
 
 
@@ -103,10 +99,9 @@ public:
     virtual void checkTargetable() {};
     bool isTargetable() const {return canBeTakenDamage;} // ターゲット可能かどうかを返す
     //=============バフ・デバフ処理==========
-    void tickDebuffs();
-    void tickDoTDebuffs(BuffEntry& buff);
+    void tickDot();
     void tickImmobileDebuffs(BuffEntry& buff);
-    void tickSkillDebuffs(BuffEntry& buff);
+    void tickSkillDot(BuffEntry& buff);
     float DoTDmg(BuffEntry& buff, Character* character);
     float SkillDoTDmg(BuffEntry& buff, Character* character);
     float BleedDmg(BuffEntry& buff, Character* character);
@@ -124,18 +119,6 @@ public:
     void applyEntanglementActionPointDebuff(Character& source);
     void applyImprisonmentDebuff(Character& source);
     void applyImprisonmentActionPointDebuff(Character& source);
-    int countDebuffs() const;
-    bool isFrozen() const;
-    bool isImprisoned() const;
-    //====バフ・デバフの有効判定====
-    bool isBuffActive(BuffId buffid) const;
-    bool isDebuffActive(BuffType debuff) const;
-    bool hasBuffStack(BuffId buffid) const;
-    bool searchBuffToCharacter(BuffId buffid, const Enemy& enemy) const;
-    BuffEntry& getBuff(BuffId buffid);
-    BuffEntry* searchBuff(BuffId buffid, Enemy* target);
-    //=============デバック==================
-    void        printStatus() const;
 
 protected:
         //靭性破壊フラグ

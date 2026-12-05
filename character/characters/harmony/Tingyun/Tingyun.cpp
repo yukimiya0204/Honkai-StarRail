@@ -6,8 +6,8 @@
 #include "..\..\..\..\enemy\Enemy.h"
 #include "..\..\..\..\battle\BattleLog.h"
 #include "..\..\..\..\battle\calcs\Calc.h"
-#include "..\..\..\..\battle\BattleSimulator.h"
 #include "..\..\..\..\loader\JsonLoader.h"
+#include "..\..\..\..\lightcone\Lightcone.h"
 #include "..\..\..\..\battle\BattleContext.h"
 
 
@@ -109,7 +109,7 @@ float Tingyun::onGiftAdditionalDmg(Enemy& target, float currentDmg)
     bool isCrit = false;
     for(auto& c : party)
     {
-        if(hasBuffToCharacter(BUFFID_TINGYUN_SKILL, *c))
+        if(c->isBuffIdActive(BUFFID_TINGYUN_SKILL))
         {
             isCrit = isCritical();
             // ダメージ計算

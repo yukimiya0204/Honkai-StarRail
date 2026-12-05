@@ -1,10 +1,7 @@
 #pragma once
 
-#include <vector>
+class Character;
 
-#include "BattleContext.h"
-#include "..\character\Character.h"
-#include "..\enemy\Enemy.h"
 
 // @class BattleSimulator : 行動の仲介
 //@class : BattleSimulator :

@@ -6,11 +6,6 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getDefBoostTables
-// @func : Get
-// @func : getMagnificationTables
 
 class ThisIsMeTables : public lightconeTable {
 public:

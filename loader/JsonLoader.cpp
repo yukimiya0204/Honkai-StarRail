@@ -1,13 +1,8 @@
 // src/common/JsonLoader.cpp
-#include "JsonLoader.h"   // ← 最初にJsonLoader.hをinclude
-                           //   JsonLoader.hが他の全部をincludeしているので
-                           //   以下は不要になる場合が多い
+#include "JsonLoader.h"   
 
 #include <fstream>
-#include <cstdio>
 
-// JsonLoader.h で既にincludeされているので重複しても問題ないが
-// 念のため残しておいてもよい
 
 
 // ===================================

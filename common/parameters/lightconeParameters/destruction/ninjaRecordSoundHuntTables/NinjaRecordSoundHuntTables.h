@@ -6,15 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getHpRateTables
-// @func : Get
-// @func : getCritDmgBoostTables
-// @func : getCurrentTurnValue
-// @func : getNecessaryTurnValue
-// @func : getCurrentTurn
-// @func : getNecessaryTurn
+
 
 class NinjaRecordSoundHuntTables : public lightconeTable {
 public:

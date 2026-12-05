@@ -7,19 +7,6 @@
 //@class : detail
 // @@
 //
-//@class public
-// @func : getDmgBoostTables
-// @func : Get
-// @func : getHealRateValue
-// @func : getThresholdValue
-// @func : getCurrentHpValue
-// @func : getNecessaryTurnValue
-// @func : getCurrentTurnValue
-// @func : getHealRate
-// @func : getThreshold
-// @func : getCurrentHp
-// @func : getNecessaryTurn
-// @func : getCurrentTurn
 
 class FlamesAfarTables : public lightconeTable {
 public:

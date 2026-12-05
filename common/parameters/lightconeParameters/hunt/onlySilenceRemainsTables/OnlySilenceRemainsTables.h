@@ -6,11 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getAtkBoostTables
-// @func : Get
-// @func : getCritRateBoostTables
+
 
 class OnlySilenceRemainsTables : public lightconeTable {
 public:

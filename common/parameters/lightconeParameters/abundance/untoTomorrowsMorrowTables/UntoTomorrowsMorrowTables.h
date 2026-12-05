@@ -7,10 +7,6 @@
 //@class : detail
 // @@
 //
-//@class public
-// @func : getHealingBoostTables
-// @func : Get
-// @func : getDmgBoostTables
 
 class UntoTomorrowsMorrowTables : public lightconeTable {
 public:

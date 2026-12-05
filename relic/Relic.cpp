@@ -37,7 +37,6 @@ static void applyStatusValue(Status* s, SubStatusType type, float value, const S
             break;
         case SUBSTAT_ATK_PERCENT:
             s->atkBoost += value;
-            //printf("[substat]%d\n", s->AddedAtkNotGame);
             break;
         case SUBSTAT_DEF_FLAT:
             s->defValue += (int)value;
@@ -73,7 +72,6 @@ static void applyStatusValue(Status* s, SubStatusType type, float value, const S
             s->effectRes += value;
             break;
         default:
-            //printf("[Relic applyStatusType関数]未対応のSubStatusType\n");
             Relic_Debug(0, nullptr);
             break;
     }
@@ -90,10 +88,8 @@ Status Relic_toStatus(const Relic* r, const Status* baseStatus){
     for(int i = 0; i < r->subStatusCount; i++){
         applyStatusValue(&s, r->subStatus[i].type, r->subStatus[i].value, baseStatus);
         Relic_Debug(1, &s);
-        //printf("[Relic_toStatus]AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", s.AddedHpNotGame, s.AddedAtkNotGame, s.AddedDefNotGame, s.AddedSpdNotGame);
     }
     Relic_Debug(2, &s);
-    //printf("[Relic_toStatus]適用後AddedHpNotGame=%d AddedAtkNotGame=%d AddedDefNotGame=%d AddedSpdNotGame=%d\n", s.AddedHpNotGame, s.AddedAtkNotGame, s.AddedDefNotGame, s.AddedSpdNotGame);
     return s;
 }
 

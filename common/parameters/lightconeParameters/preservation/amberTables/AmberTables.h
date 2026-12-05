@@ -6,10 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getDefBoostTables
-// @func : Get
+
 
 class AmberTables : public lightconeTable {
 public:

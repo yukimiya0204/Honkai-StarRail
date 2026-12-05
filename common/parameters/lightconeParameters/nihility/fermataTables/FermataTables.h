@@ -6,11 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getBreakEffectBoostTables
-// @func : Get
-// @func : getDmgBoostTables
+
 
 class FermataTables : public lightconeTable {
 public:

@@ -6,13 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getDmgBoostTables
-// @func : Get
-// @func : getAtkBoostTables
-// @func : getStackCountValue
-// @func : getStackCount
+
 
 class TheSeriousnessOfBreakfastTables : public lightconeTable {
 public:

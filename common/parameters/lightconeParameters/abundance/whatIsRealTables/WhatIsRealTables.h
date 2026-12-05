@@ -6,12 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getBreakEffectTables
-// @func : Get
-// @func : getHealRateTables
-// @func : getHealValue
+
 
 class WhatIsRealTables : public lightconeTable {
 public:

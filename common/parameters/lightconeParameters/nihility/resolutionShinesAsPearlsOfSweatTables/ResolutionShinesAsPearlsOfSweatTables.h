@@ -6,11 +6,6 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getDefDownBoostTables
-// @func : Get
-// @func : getBaseRateTables
 
 class ResolutionShinesAsPearlsOfSweatTables : public lightconeTable {
 public:

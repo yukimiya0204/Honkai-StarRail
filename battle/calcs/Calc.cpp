@@ -5,6 +5,8 @@
 #include <memory>
 
 #include "Calc.h"
+#include "..\..\character\Character.h"
+#include "..\..\enemy\Enemy.h"
 #include "..\..\common\type\Types.h"
 #include "..\..\lightcone\lightcones\preservation\ThisIsMe.h"
 #include "../BattleContext.h"
@@ -127,7 +129,6 @@ float Calc::DamageCalc_critMultiplier(bool isCrit, float critDmg){
     
     
     if(isCrit){
-        //printf("会心！！\n");
         isCrit = true;    
         return  1.0f + critDmg;
     }

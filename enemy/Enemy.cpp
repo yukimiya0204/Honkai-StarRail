@@ -1,9 +1,10 @@
 #include <cstdio>
 #include <stdexcept>
-#include <vector>
-
 
 #include "Enemy.h"
+#include "..\character\Character.h"
+#include "..\common\Base.h"
+#include "..\lightcone\Lightcone.h"
 #include "..\character\characters\nihility\Welt\Welt.h"
 #include "..\character\characters\harmony\Tingyun\Tingyun.h"
 #include "..\character\characters\preservation\Gepard\Gepard.h"
@@ -177,32 +178,21 @@ Enemy::Enemy()
 //--------------------------
 //DoT処理 敵がうける処理
 //-------------------------
-void Enemy::tickDebuffs()
+
+
+void Enemy::tickDot()
 {
     for(auto& buff : buffs)
     {
-        if(buff.isDoT)
+        if(buff.isSkill)
         {
-           tickDoTDebuffs(buff);
+            tickSkillDot(buff);
+            buff.duration--;
         }
-        else if(buff.isImmobile)
+        else
         {
-            tickImmobileDebuffs(buff);
-        }
-    }
-}
-
-void Enemy::tickDoTDebuffs(BuffEntry& buff)
-{
-    if(buff.isSkill)
-    {
-        tickSkillDebuffs(buff);
-        buff.duration--;
-    }
-    else
-    {
-        switch(buff.type)
-        {
+            switch(buff.type)
+            {
             case DEBUFF_BLEED:
                 {
                     
@@ -335,7 +325,8 @@ void Enemy::tickDoTDebuffs(BuffEntry& buff)
                     break;
                 }
                 default: break;
-        }
+            }
+        }   
     }
 }
 
@@ -591,7 +582,7 @@ void Enemy::applyImprisonmentActionPointDebuff(Character& source)
 
 
 
-void Enemy::tickSkillDebuffs(BuffEntry& buff){
+void Enemy::tickSkillDot(BuffEntry& buff){
     
     switch(buff.buffId){
 
@@ -737,15 +728,3 @@ void Enemy::onTurnStartToCheckBuffs()
 }
 
 
-    //=============デバック==================
-    void Enemy::printStatus() const{
-        printf("===敵=== %s\n", name.c_str());
-        Status_print(&status);
-        printf("靭性    : %f / %f\n", status.Toughness, status.MaxToughness);
-    
-        printf("弱点    ：");
-        for(int i = 0; i < weakCount; i++){
-            printf("%s ", JsonLoader::elementToString(weakList[i]).c_str());
-        }
-        printf("\n");
-    } ;

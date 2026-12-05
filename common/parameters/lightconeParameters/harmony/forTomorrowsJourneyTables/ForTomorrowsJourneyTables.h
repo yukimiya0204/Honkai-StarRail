@@ -6,11 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getAtkBoostTables
-// @func : Get
-// @func : getDmgBoostTables
+
 
 class ForTomorrowsJourneyTables : public lightconeTable {
 public:

@@ -6,15 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getAtk1BoostTables
-// @func : Get
-// @func : getAtk2BoostTables
-// @func : getStackCountValue
-// @func : getThresholdValue
-// @func : getStackCount
-// @func : getThreshold
+
 
 class TheForeverVictualTables : public lightconeTable {
 public:

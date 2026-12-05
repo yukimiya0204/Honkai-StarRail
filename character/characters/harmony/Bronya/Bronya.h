@@ -7,6 +7,7 @@
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\harmony\Bronya\BronyaDamageCalc.h"
 
 class Enemy;
+class Lightcone;
 class BattleContext;
 
 //@class : Bronya :

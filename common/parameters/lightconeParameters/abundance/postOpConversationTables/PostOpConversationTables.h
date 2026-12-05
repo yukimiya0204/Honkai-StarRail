@@ -6,11 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getEnergyRegenRateTables
-// @func : Get
-// @func : getHealingBoostTables
+
 
 class PostOpConversationTables : public lightconeTable {
 public:

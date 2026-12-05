@@ -7,10 +7,7 @@
 //@class : detail
 // @@
 //
-//@class public
-// @func : getCritRateBoostTables
-// @func : Get
-// @func : getUltAndFollowUpBoostTables
+
 
 class ADreamScentedInWheatTables : public lightconeTable {
 public:

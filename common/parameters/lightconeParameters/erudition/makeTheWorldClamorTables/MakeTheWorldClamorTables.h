@@ -7,10 +7,7 @@
 //@class : detail
 // @@
 //
-//@class public
-// @func : getEPTables
-// @func : Get
-// @func : getUltDmgBoostTables
+
 
 class MakeTheWorldClamorTables : public lightconeTable {
 public:

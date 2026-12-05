@@ -6,11 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getSpdBoostTables
-// @func : Get
-// @func : getDmgBoostTables
+
 
 class RiverFlowsInSpringTables : public lightconeTable {
 public:

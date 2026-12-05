@@ -6,11 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getCritRateBoostTables
-// @func : Get
-// @func : getBaseRateTables
+
 
 class ReturnToDarknessTables : public lightconeTable {
 public:

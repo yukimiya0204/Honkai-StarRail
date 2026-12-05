@@ -153,10 +153,8 @@ Character* CharacterFactory::create(const std::string& name) {
     printf("[DEBUG] 代入後 Hp=%d Atk=%d Def=%d Spd=%d EP=%.1f Level=%d\n\n",
     c->status.hp, c->status.Atk, c->status.Def, c->status.spd, c->status.maxEP, c->status.Level);
         
-    //printf("＊＊＊＊＊[デバック] MaxEP = %.1f\n", c->status.MaxEP);
     // JSONから遺物を読んで装備
     std::vector<Relic> relics = RelicJson::loadRelics(name);
-    //printf("＊＊＊＊＊[デバック] MaxEP = %.1f\n", c->status.MaxEP);
     if (!relics.empty()) {
         RelicSet relicSet;
         for (const Relic& r : relics) {

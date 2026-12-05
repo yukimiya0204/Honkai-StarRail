@@ -9,6 +9,7 @@
 #include "..\..\..\..\battle\calcs\Calc.h"
 #include "..\..\..\..\battle\BattleSimulator.h"
 #include "..\..\..\..\loader\JsonLoader.h"
+#include "..\..\..\..\lightcone\Lightcone.h"
 #include "..\..\..\..\battle\BattleContext.h"
 
 

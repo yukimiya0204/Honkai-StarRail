@@ -8,6 +8,7 @@
 #include "battle/BattleLog.h"
 #include "character/CharacterFactory.h"
 #include "character/characters/destruction/Blade/Blade.h"
+#include "lightcone\Lightcone.h"
 #include "battle/BattleSimulator.h"
 #include "battle/ActionPoints.h"
 #include "battle/BattleContext.h"
@@ -386,7 +387,7 @@ static int advanceUntilPlayerTurn(){
             if(c->isSamePath) c->lightcone->onMyTurnStart(c->id);
             //バフ・デバフ
             if(!c->isAdditionalTurn){
-                c->tickDebuffs();
+                c->tickDot();
             }
             if(c->isTurnSkip) { c->isTurnSkip = false; continue; }
             status_CalcAgain(true);//ステータス再計算
@@ -396,7 +397,7 @@ static int advanceUntilPlayerTurn(){
         } else {
             // 敵のターン → 自動で行動
             Enemy* e = (Enemy*)next->unit;
-            e->tickDebuffs();
+            e->tickDot();
             if(e->isTurnSkip) { e->isTurnSkip = false; continue;}
             e->onTurnStartToResetStack();
             for(auto& buff : e->buffs)  printf("[debug] debuff ticked for enemy: %d, buffId: %d, duration: %d\n", e->id, buff.buffId, buff.duration);
@@ -525,7 +526,6 @@ int doSkill(int charIndex, int enemyIndex)
 
     sim.removeDeadEnemy();
 
-    //printf("[Skill後]check3\n");
     //再行動処理
     for(int i = 0; i < (int)party.size(); i++)
     {

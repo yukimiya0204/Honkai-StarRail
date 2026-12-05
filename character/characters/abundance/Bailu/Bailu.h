@@ -1,28 +1,31 @@
 #pragma once 
 
 #include <vector>
-#include <string>
 
 #include "..\..\..\Character.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\abundance\Bailu\BailuDamageCalc.h"
 
 class Enemy;
+class Lightcone;
 class BattleContext;
 
-//@class : Bailu :
+//@class : Bailu : 白露の設計図
 //
-//@class : detail
-// @@
-//
+//@class : detail : 
+// @@ 通常攻撃 : 雷属性ダメージを与える。
+// @@ 戦闘スキル : 自身を含むランダムな味方を３回だけ回復する。
+// @@ 必殺技 : 味方全体を回復する。
+// @@ 天賦 : 死んだ味方を１回だけ復活させる
 //@class public
-// @func : onUltHeal
-// @func : applyGiftForDeath
-// @func : healAmountByUltBuff
-// @func : canGift
-// @func : applyUltBuff
-// @func : getUltBuffAbleCount
-// @func : applyAdditional1
-// @func : applyAdditional3
+// @func : onUltHeal : 
+// @func : applyGiftForDeath : 死んだ味方に対して復活
+// @func : canGift : 天賦を発動できるか
+// @func : healAmountByUltBuff : 必殺技によるバフ
+//@class private 
+// @func : applyUltBuff : 必殺技によるバフ
+// @func : getUltBuffAbleCount : 必殺技によるバフ適応可能回数
+// @func : applyAdditional1 : 回復したとき、最大HPを超えたら、最大HP上昇バフ適応
+// @func : applyAdditional3 : 
 
 class Bailu : public Character
 {

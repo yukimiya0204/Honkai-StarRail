@@ -6,12 +6,6 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getCritRateTables
-// @func : Get
-// @func : getCritRateBoostValue
-// @func : getCritRateBoost
 
 class ArrowsTables : public lightconeTable {
 public:

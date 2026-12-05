@@ -3,10 +3,9 @@
 #include "../../../CharacterTable.h"
 //@class : LuochaTables :
 //
-//@class : detail
+//@class : detail : 未実装
 // @@
-//
-//@class public
+
 
 class LuochaTables : public CharacterTable {
 public:

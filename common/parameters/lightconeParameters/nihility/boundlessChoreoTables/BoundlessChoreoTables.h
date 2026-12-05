@@ -6,11 +6,6 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getCritRateBoostTables
-// @func : Get
-// @func : getCritDmgBoostTables
 
 class BoundlessChoreoTables : public lightconeTable {
 public:

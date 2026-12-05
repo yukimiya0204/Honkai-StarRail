@@ -6,8 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
+
 
 class MushyShroomysAdventuresTables : public lightconeTable {
 public:

@@ -6,10 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getDmgBoostTables
-// @func : Get
+
 
 class GoodNightAndSleepWellTables : public lightconeTable {
 public:

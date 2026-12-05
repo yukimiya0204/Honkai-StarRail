@@ -6,11 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getShieldBoostTables
-// @func : Get
-// @func : getDmgBoostTables
+
 
 class JourneyForeverPeacefulTables : public lightconeTable {
 public:

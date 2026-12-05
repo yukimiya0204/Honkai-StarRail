@@ -6,11 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getEffectHitBoostTables
-// @func : Get
-// @func : getDotDmgBoostTables
+
 
 class EyesOfThePreyTables : public lightconeTable {
 public:

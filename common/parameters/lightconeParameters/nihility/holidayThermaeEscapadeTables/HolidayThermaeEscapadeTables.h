@@ -6,13 +6,8 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getDmgBoostTables
-// @func : Get
-// @func : getDmgTakenBoostTables
-// @func : getBaseRateValue
-// @func : getBaseRate
+
+
 
 class HolidayThermaeEscapadeTables : public lightconeTable {
 public:

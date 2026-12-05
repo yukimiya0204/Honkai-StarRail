@@ -6,10 +6,6 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getSpeedBoostTables
-// @func : Get
 
 class AdversarialTables : public lightconeTable {
 public:

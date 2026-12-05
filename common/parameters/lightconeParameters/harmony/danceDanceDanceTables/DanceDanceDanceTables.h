@@ -6,10 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getAdvanceRateTables
-// @func : Get
+
 
 class DanceDanceDanceTables : public lightconeTable {
 public:

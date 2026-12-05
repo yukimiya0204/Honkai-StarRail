@@ -15,7 +15,6 @@ Status CharacterJson::loadCharacterStatus(const std::string& name) {
     // ファイルを開く
     std::ifstream file(dataPath("characters.json"));
     if (!file.is_open()) {
-        //printf("[JsonLoader] characters.json が開けない\n");
         return s;
     }
 
@@ -24,13 +23,11 @@ Status CharacterJson::loadCharacterStatus(const std::string& name) {
     try {
         file >> j;
     } catch (...) {
-        //printf("[JsonLoader] characters.json のパース失敗\n");
         return s;
     }
 
     // キャラ名が存在するか確認
     if (!j.contains(name)) {
-        //printf("[JsonLoader] %s が見つからない\n", name.c_str());
         return s;
     }
 
@@ -48,12 +45,12 @@ Status CharacterJson::loadCharacterStatus(const std::string& name) {
     s.maxEP     = data.value("MaxEP",    0.0f);
     s.ableEP    = data.value("AbleEP",   0.0f);
 
-        // 基本ステータス・アドバンス系
+    // 基本ステータス・アドバンス系
     s.breakEff      = data.value("BreakEff", 0.0f);
     s.outGoingHealingBoost = data.value("OutGoingHealingBoost", data.value("HealingBoost", 0.0f));
     s.inComingHealingBoost = data.value("InComingHealingBoost", 0.0f);
     s.inComingHealingReduction = data.value("InComingHealingReduction", 0.0f);
-    s.energyRegene  = data.value("EnergyRegene", 1.0f); // 初期値1.0fのためそのまま維持
+    s.energyRegene  = data.value("EnergyRegene", 1.0f); 
     s.EffectHit     = data.value("EffectHit", 0.0f);
     s.effectRes     = data.value("EffectRes", 0.0f);
     s.bleed_RES      = data.value("Bleed_RES", 0.0f);
@@ -156,7 +153,6 @@ Status CharacterJson::loadEnemyStatus(const std::string& name) {
 
     std::ifstream file(dataPath("enemies.json"));
     if (!file.is_open()) {
-        //printf("[JsonLoader] enemies.json が開けない\n");
         return s;
     }
 
@@ -164,12 +160,10 @@ Status CharacterJson::loadEnemyStatus(const std::string& name) {
     try {
         file >> j;
     } catch (...) {
-        //printf("[JsonLoader] enemies.json のパース失敗\n");
         return s;
     }
 
     if (!j.contains(name)) {
-        //printf("[JsonLoader] 敵 %s が見つからない\n", name.c_str());
         return s;
     }
 

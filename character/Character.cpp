@@ -12,6 +12,7 @@
 #include "..\loader\JsonLoader.h"
 #include "..\battle\BattleContext.h"
 #include "..\battle\ActionPoints.h"
+#include "..\lightcone\Lightcone.h"
 
 
 
@@ -167,13 +168,13 @@ void Character::onTurnStartToCheckBuffs()
 //--------------------------
 //DoT処理 味方がうける処理
 //-------------------------
-void Character::tickDebuffs() {
+void Character::tickDot() {
     for(auto & buff : buffs){
         if(buff.isDoT)
         {
             if(buff.isSkill)
             {
-                tickSkillDebuffs(buff);
+                tickSkillDot(buff);
                 buff.duration--;
                 continue;
             }        
@@ -426,7 +427,7 @@ void Character::applyImprisonmentActionPointDebuff(Enemy& enemy)
 
 
 
-void Character::tickSkillDebuffs(const BuffEntry& buff){
+void Character::tickSkillDot(const BuffEntry& buff){
 
     switch(buff.buffId){
         case DEBUFFID_SILVERMANEGUNNER_BLEED:

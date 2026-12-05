@@ -44,7 +44,6 @@
     追加攻撃のep回復+ 15.0f    
 */
 #include <cstdio>
-#include <ctime>
 
 
 #include "Blade.h"
@@ -52,9 +51,9 @@
 #include "..\..\..\..\battle\BattleLog.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\..\..\..\battle\calcs\Calc.h"
-#include "..\..\..\..\battle\BattleSimulator.h"
 #include "..\..\..\..\loader\JsonLoader.h"
 #include "..\..\..\..\battle\BattleContext.h"
+#include "..\..\..\..\lightcone\Lightcone.h"
 
 Blade::Blade()
 {
@@ -409,7 +408,7 @@ void Blade::useBasicAttack(Enemy& target, int select)
 {
     if(hellscape)
     {
-        onHellscapeBasicAttack(target, select);
+        useEnhancedBasicAttack(target, select);
     }
     else
     {
@@ -778,7 +777,3 @@ void Blade::onEnemyKilled(Enemy& target, int select)
 {
 }
 
-void Blade::onHellscapeBasicAttack(Enemy& target, int select)
-{
-    useEnhancedBasicAttack(target, select);
-}

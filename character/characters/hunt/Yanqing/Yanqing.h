@@ -1,12 +1,10 @@
 #pragma once 
 
-#include <vector>
-#include <string>
-
 #include "..\..\..\Character.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\hunt\Yanqing\YanqingDamageCalc.h"
 
 class Enemy;
+class Lightcone;
 class BattleContext;
 
 //@class : Yanqing :

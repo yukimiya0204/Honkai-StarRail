@@ -6,10 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getBasicAttackBoostTables
-// @func : Get
+
 
 class HiddenShadowTables : public lightconeTable {
 public:

@@ -1,7 +1,6 @@
 #pragma once
-#include "Math.h"
+
 #include "type/Types.h"
-#include "type/Element.h"
 #include "../character/Status.h"
 
 class BattleContext;
@@ -20,31 +19,31 @@ class Character;
 // @func : initBool
 // @func : heal
 // @func : isAlive
-// @func : Status_Atk_calc
-// @func : Status_Def_calc
-// @func : Status_Hp_calc
-// @func : Status_Spd_calc
-// @func : addBuff
-// @func : tickBuffs
-// @func : tickBuffsOwnTurn
-// @func : applyBuffEffect
-// @func : removeBuffEffect
-// @func : extendBuffDuration
-// @func : isBuffIdActive
-// @func : isBuffTypeActive
-// @func : isBuffActive
-// @func : isDebuffActive
-// @func : hasBuffStack
-// @func : hasBuffToCharacter
-// @func : hasBuffToEnemy
-// @func : getCharacterBuff
-// @func : getEnemyBuff
-// @func : isFrozen
-// @func : isImprisoned
-// @func : removeBuffByBuffId
-// @func : removeBuffByEnemySourceId
-// @func : countBuffs
-// @func : countDebuffs
+// @func : Status_Atk_calc : ステータス管理：攻撃力 再計算
+// @func : Status_Def_calc : ステータス管理：防御力 再計算
+// @func : Status_Hp_calc : ステータス管理：HP 再計算
+// @func : Status_Spd_calc : ステータス管理：速度 再計算
+// @func : addBuff : バフ追加
+// @func : tickBuffs : ターン開始時、バフ\デバフ ターン処理
+// @func : tickBuffsOwnTurn : 自身のターン終了時、バフ\デバフ ターン処理
+// @func : tickDot : Dotよる ターン処理
+// @func : applyBuffEffect : バフ\デバフ効果適用
+// @func : removeBuffEffect : バフ\デバフ効果解除
+// @func : extendBuffDuration : バフ\デバフの効果時間延長
+// @func : isBuffIdActive : BuffIdが有効か
+// @func : isBuffTypeActive : バフ\デバフタイプが有効か
+// @func : isBuffActive : バフを持つか
+// @func : isDebuffActive : デバフを持つか
+// @func : hasBuffStack : バフ\デバフのスタックがあるか
+// @func : getCharacterBuff : バフ\デバフ取得
+// @func : getEnemyBuff : 敵のバフ\デバフを取得
+// @func : isFrozen : 凍結状態か
+// @func : isImprisoned : 監禁状態か
+// @func : removeBuffByBuffId : IDでバフ\デバフを削除
+// @func : removeBuffByEnemySourceId : 敵由来のバフ削除
+// @func : countBuffs : バフの数を数える
+// @func : countDebuffs : デバフの数を数える
+
 
 class Base{
 public:
@@ -68,40 +67,37 @@ public:
     bool isAlive() const;
 
     //バフ後のステータス再計算
-    void Status_Atk_calc(bool isGame); // ステータス管理：攻撃力（バフ）計算
-    void Status_Def_calc(bool isGame); // ステータス管理：防御力（バフ）計算
-    void Status_Hp_calc(bool isGame);  // ステータス管理：HP（バフ/増加）計算
-    void Status_Spd_calc(bool isGame);  // ステータス管理：速度（バフ）計算
+    void Status_Atk_calc(bool isGame); 
+    void Status_Def_calc(bool isGame); 
+    void Status_Hp_calc(bool isGame);  
+    void Status_Spd_calc(bool isGame);  
 
     //バフ・デバフ管理
-    void addBuff(BuffEntry buff);                               //バフ追加
-    void tickBuffs();                         //ターン開始バフ
-    void tickBuffsOwnTurn();                                    //ターン終了バフ
-    void applyBuffEffect(const BuffEntry& buff);                //バフ効果適用
-    void removeBuffEffect(const BuffEntry& buff);               //バフ効果解除
+    void addBuff(BuffEntry buff);                               
+    void tickBuffs();                         
+    void tickBuffsOwnTurn();                          
+    void applyBuffEffect(const BuffEntry& buff);       
+    void removeBuffEffect(const BuffEntry& buff);      
 
     //バフ・デバフの中身書き換え
-    void extendBuffDuration(BuffId buffid, int duration);       //バフの持続時間延長
+    void extendBuffDuration(BuffId buffid, int duration);  
     
     //探す
-    bool isBuffIdActive(BuffId buffid) const;                   //バフIDが有効か
-    bool isBuffTypeActive(BuffType type) const;                 //バフ / デバフタイプが有効か
-    bool isBuffActive() const;                                  //バフが有効か
-    bool isDebuffActive() const;                                //デバフが有効か
-    bool hasBuffStack(BuffId buffid) const;                     //バフのスタックがあるか
-    bool hasBuffToCharacter(BuffId buffid, const Character& character) const;  //キャラにバフがあるか
-    bool hasBuffToEnemy(BuffId buffid, const Enemy& enemy) const;              //敵にバフがあるか
-    BuffEntry* getCharacterBuff(BuffId buffid);                           //バフ取得
-    BuffEntry* getEnemyBuff(BuffId buffid, Enemy* target);        //敵のバフ検索
-    bool isFrozen() const;                                      //凍結状態か
-    bool isImprisoned() const;                                  //監禁状態か
+    bool isBuffIdActive(BuffId buffid) const;              
+    bool isBuffTypeActive(BuffType type) const;                
+    bool isBuffActive() const;                                  
+    bool isDebuffActive() const;                                
+    bool hasBuffStack(BuffId buffid) const;                     
+    BuffEntry* getCharacterBuff(BuffId buffid);                           
+    BuffEntry* getEnemyBuff(BuffId buffid, Enemy* target);        
+    bool isFrozen() const;                                      
+    bool isImprisoned() const;                                  
     //削除
-    void removeBuffByBuffId(BuffId buffid);                        //バフ削除
-    void removeBuffByEnemySourceId(CharacterID id, Unit_ID enemy_id);  //敵由来のバフ削除
+    void removeBuffByBuffId(BuffId buffid);                       
+    void removeBuffByEnemySourceId(CharacterID id, Unit_ID enemy_id);  
     //数える
-    int countBuffs() const;                       //バフの数を数える
-    int countDebuffs() const;                     //デバフの数を数える
-
+    int countBuffs() const;                       
+    int countDebuffs() const;                     
 
 };
 

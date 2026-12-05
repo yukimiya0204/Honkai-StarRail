@@ -6,13 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getAtkBoostTables
-// @func : Get
-// @func : getCritDmgBoostTables
-// @func : getMaxStackCountValue
-// @func : getMaxStackCount
+
 
 class FinalVictorTables : public lightconeTable {
 public:

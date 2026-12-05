@@ -1,5 +1,4 @@
 #include <cstdio>
-#include <ctime>
 #include <random>
 
 #include "Bronya.h"
@@ -7,9 +6,9 @@
 #include "..\..\..\..\battle\BattleLog.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\DotCalc\DoTCalc.h"
 #include "..\..\..\..\battle\calcs\Calc.h"
-#include "..\..\..\..\battle\BattleSimulator.h"
 #include "..\..\..\..\battle\ActionPoints.h"
 #include "..\..\..\..\loader\JsonLoader.h"
+#include "..\..\..\..\lightcone\Lightcone.h"
 #include "..\..\..\..\battle\BattleContext.h"
 
 Bronya::Bronya()
@@ -78,7 +77,7 @@ void Bronya::applyAdditional2(Character& target)
 void Bronya::applyAdditional3(Character& target)
 {
     if(!status.additionalAbility3_isOn) return;
-    if(hasBuffToCharacter(BUFFID_BRONYA_ADDITIONAL1, target)) return;
+    if(target.isBuffIdActive(BUFFID_BRONYA_ADDITIONAL1)) return;
 
     BuffEntry buff;
     buff.sourceId = this->id;

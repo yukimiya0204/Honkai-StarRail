@@ -6,13 +6,6 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getAtkBoostTables
-// @func : Get
-// @func : getAllDmgBoostTables
-// @func : getMaxStackValue
-// @func : getMaxStack
 
 class TheGreatCosmicEnterpriseTables : public lightconeTable {
 public:

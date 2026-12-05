@@ -2,41 +2,13 @@
 
 #include <vector>
 
-#include "../../../CharacterTable.h"
+#include "..\..\..\CharacterTable.h"
+#include "..\..\TrajectoryTable.h"
 //@class : ClaraTables :
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getBasicTrajectoryMultiplier
-// @func : Get
-// @func : getBasicAttackEP
-// @func : getBasicAttackHitCount
-// @func : getBasicAttackReduction
-// @func : getSkillTrajectoryMultiplier
-// @func : getSkillSvargTrajectoryMultiplier
-// @func : getSkillEP
-// @func : getSkillHitCount
-// @func : getSkillMultiplier
-// @func : getSkillReduction
-// @func : getUltDmgReduceTrajectoryMultiplier
-// @func : getUltSvargTrajectoryMultiplier
-// @func : getUltDmgMitigrationBuffDuration
-// @func : getUltAggroUpBuffValue
-// @func : getUltAggroUpBuffDuration
-// @func : getUltCounterAttackStackBuffDuration
-// @func : getUltCounterAttackStackBuffStack
-// @func : getUltEP
-// @func : getFollowUpTrajectoryMultiplier
-// @func : getGiftDmgMitigrationBuffValue
-// @func : getFollowUpEP
-// @func : getEnhancedFollowUpEP
-// @func : getFollowUpReduction
-// @func : getEnhancedFollowUpReduction
-// @func : getAdditional1BaseRate
-// @func : getAdditional2Res
-// @func : getAdditional3BuffValue
+
 
 class ClaraTables : public CharacterTable {
 public:

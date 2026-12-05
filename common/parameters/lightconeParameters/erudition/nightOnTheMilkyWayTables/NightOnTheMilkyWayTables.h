@@ -7,18 +7,8 @@
 //@class : detail
 // @@
 //
-//@class public
-// @func : getDmgBoostTables
-// @func : Get
-// @func : getAttackBoostTables
-// @func : getNewStacksValue
-// @func : getCurrentStacksValue
-// @func : getAttackBoostValue
-// @func : getDmgBoostValue
-// @func : getNewStacks
-// @func : getCurrentStacks
-// @func : getAttackBoost
-// @func : getDmgBoost
+
+
 
 class NightOnTheMilkyWayTables : public lightconeTable {
 public:

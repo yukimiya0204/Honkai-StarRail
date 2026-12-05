@@ -6,10 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getSpdBoostTables
-// @func : Get
+
 
 class MediationTables : public lightconeTable {
 public:

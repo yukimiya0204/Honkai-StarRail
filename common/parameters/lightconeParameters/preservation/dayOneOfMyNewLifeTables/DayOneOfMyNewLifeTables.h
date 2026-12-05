@@ -6,11 +6,7 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getDefBoostTables
-// @func : Get
-// @func : getElementResTables
+
 
 class DayOneOfMyNewLifeTables : public lightconeTable {
 public:

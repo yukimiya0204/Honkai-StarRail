@@ -7,10 +7,6 @@
 //@class : detail
 // @@
 //
-//@class public
-// @func : getAtkBoostTables
-// @func : Get
-// @func : getCritDmgBoostTables
 
 class TheDayTheCosmosFellTables : public lightconeTable {
 public:

@@ -7,10 +7,9 @@
 // @@
 //
 //@class public
-// @func : Initialize
-// @func : level
-// @func : size
-// @func : Get
+// @func : Initialize : 重層が1から5の中に含まれるか判定
+// @func : level : 重層数
+// @func : Get : パラメーター抽出関数
 
 class LightconeTable
 {

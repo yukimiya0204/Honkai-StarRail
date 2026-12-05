@@ -7,6 +7,7 @@
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\nihility\Welt\WeltDamageCalc.h"
 
 class Enemy;
+class Lightcone;
 class BattleContext;
 
 //@class : Welt :

@@ -6,10 +6,6 @@
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getEPTables
-// @func : Get
 
 class QuidProQuoTables : public lightconeTable {
 public:

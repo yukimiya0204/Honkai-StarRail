@@ -1,7 +1,6 @@
 #pragma once
 
-#include "characterParameters/TrajectoryTable.h"
-//@class : lightconeTable :
+//@class : lightconeTable 
 //
 //@class : detail
 // @@

@@ -2,16 +2,12 @@
 
 #include "../../LightconeParameterTable.h"
 #include "../../../LightconeTable.h"
-//@class : CornucopiaTables :
+//@class : CornucopiaTables 
 //
 //@class : detail
 // @@
 //
-//@class public
-// @func : getHealingBoostTables
-// @func : Get
-// @func : getHealingBoostValue
-// @func : getHealingBoost
+
 
 class CornucopiaTables : public lightconeTable {
 public:

@@ -1,12 +1,12 @@
 #pragma once 
 
 #include <vector>
-#include <string>
 
 #include "..\..\..\Character.h"
 #include "..\..\..\..\battle\calcs\damageCalcs\charactersCalc\destruction\Clara\ClaraDamageCalc.h"
 
 class Enemy;
+class Lightcone;
 class BattleContext;
 //@class : Clara :
 //

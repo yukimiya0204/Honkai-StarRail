@@ -1,53 +1,13 @@
 #pragma once
 
-#include <vector>
+
 
 #include "../../../CharacterTable.h"
-//@class : WeltTables :
+#include "..\..\TrajectoryTable.h"
+//@class : WeltTables : ヴェルトのパラメーター
 //
 //@class : detail
 // @@
-//
-//@class public
-// @func : getBasicTrajectoryMultiplier
-// @func : Get
-// @func : getBasicAttackEP
-// @func : getBasicAttackHitCount
-// @func : getBasicAttackReduction
-// @func : getSkillTrajectoryMultiplier
-// @func : getSkillSpdDownTrajectoryMultiplier
-// @func : getSkillSpdDownValue
-// @func : getSkillSpdDownDuration
-// @func : getSkillEP
-// @func : getSkillHitCount
-// @func : getSkillReduction
-// @func : getUltTrajectoryMultiplier
-// @func : getUltActionPointDownTrajectoryMultiplier
-// @func : getUltImprisonedDuration
-// @func : getUltSpdDownValue
-// @func : getUltSpdDownDuration
-// @func : getUltActionPointDownRate
-// @func : getUltWeightlessValue
-// @func : getUltWeightlessDuration
-// @func : getUltWeightlessAbleCount
-// @func : getUltEP
-// @func : getUltHitCount
-// @func : getUltMultiplier
-// @func : getUltBaseRate
-// @func : getFollowUpTrajectoryMultiplier
-// @func : getGiftWeightlessSpdDownValue
-// @func : getGiftWeightlessDefDownValue
-// @func : getAdditional1EP
-// @func : getAdditional1Value
-// @func : getAdditional1Duration
-// @func : getAdditional1MaxStack
-// @func : getAdditional2BasicMultiplier
-// @func : getAdditional2SkillMultiplier
-// @func : getAdditional3EP
-// @func : getAdditional3EffectHitLimit
-// @func : getAdditional3AtkBoost
-// @func : getAdditional3OverFlowStep
-// @func : getAdditional3MaxStack
 
 class WeltTables : public CharacterTable {
 public:
