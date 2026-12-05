@@ -3,6 +3,9 @@
 #include "../../../Calc.h"
 #include "../../../../../common/parameters/lightconeParameters/nihility/weWillMeetAgainTables/WeWillMeetAgainTables.h"
 
+class Character;
+class Enemy;
+
 //@class : WeWillMeetAgainDamageCalc : 光円錐「またお会いしましょう」に対応するダメージ計算
 //
 //@class : detail : 実装済み
