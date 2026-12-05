@@ -4,9 +4,12 @@
 #include <functional>
 #include <variant>
 
+#include "..\..\common\type\Types.h"
+
 class BattleContext;
 class Character;
 class Enemy;
+struct Status;
 
 //@class : Calc :
 //

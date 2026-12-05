@@ -5,9 +5,9 @@
 #include <memory>
 
 #include "Calc.h"
+#include "..\..\character\Status.h"
 #include "..\..\character\Character.h"
 #include "..\..\enemy\Enemy.h"
-#include "..\..\common\type\Types.h"
 #include "..\..\lightcone\lightcones\preservation\ThisIsMe.h"
 #include "../BattleContext.h"
 
