@@ -7,6 +7,8 @@
 #include "..\loader\JsonLoader.h"
 #include "..\character\characters\destruction\Blade\Blade.h"
 
+BattleContext* g_ctx = nullptr;   // グローバルポインタの定義（実体）
+
 BattleContext::BattleContext(std::vector<Character*>& p, std::vector<Enemy*>& e, BattleSimulator& sim, ActionPoints& ap) 
         : party(p), enemies(e), battleSimulator(sim), actionPoints(ap) {
         }

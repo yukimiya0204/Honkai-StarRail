@@ -1,4 +1,9 @@
-// web_api.cpp
+//--------------------------------
+//web_api.cpp : index.html側との通信を行うAPI
+//
+//--------------------------------
+
+
 #include <emscripten/emscripten.h>
 #include <string>
 #include <vector>
@@ -337,7 +342,6 @@ const char* getBattleState(){
     result = ss.str();
     return result.c_str();
 }
-// web_api.cpp
 
 
 
