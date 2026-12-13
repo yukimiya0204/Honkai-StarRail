@@ -9,25 +9,22 @@ class Character;
 // @@
 //
 //@class public
-// @func : ProcessCharacter
-// @func : canUseSkill
-// @func : gainSP
-// @func : consumeSP
-// @func : removeDeadEnemy
+// @func : ProcessCharacter : 選択肢によって計算を分岐
+// @func : canUseSkill : SPが１以上かどうかを確認
+// @func : gainSP : SPを与える
+// @func : consumeSP : SPを消費する
+// @func : removeDeadEnemy : 敵の削除
 
 class BattleSimulator{
 public: 
     BattleSimulator();
     void ProcessCharacter(Character* c, int input, int selectEnemy);
 
-    //SP管理
-    bool canUseSkill();     // SPが１以上かどうかを確認
-    void gainSP();          // SPを与える
-    void consumeSP();       // SPを消費する
+    bool canUseSkill();     
+    void gainSP();         
+    void consumeSP();       
     
-    void removeDeadEnemy(); //敵の削除
+    void removeDeadEnemy(); 
     int skillPoints;
-        
-    
 };
 
