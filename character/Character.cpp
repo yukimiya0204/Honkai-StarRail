@@ -23,7 +23,7 @@ Character::Character()
     ,path(PATH_THEHUNT)
     ,isSamePath(false)
     ,isTurnSkip(false)
-    ,lightcone(nullptr) 
+    ,lightcone(&emptyLightcone)
     ,notUseTurn(false)
     ,oneMore(false)
     ,isAdditionalTurn(false)
@@ -464,17 +464,19 @@ float Character::getBaseAggro(Path path) const {
 
 
 void Character::equiplightcone(Lightcone* lc){
-    if(lightcone != nullptr){
+    if(lightcone != &emptyLightcone){
         printf("[%s]%sを外す", status.name.c_str(), lightcone->name.c_str());
-        lightcone = nullptr;
     }
   
     if(lc == nullptr){
+        lightcone = &emptyLightcone;
+        isSamePath = false;
         printf("[%s] 光円錐を外した\n", status.name.c_str());
         return;
     }
 
     lightcone = lc;
+    isSamePath = lc->path == path;
 
     // 基礎ステータスは常に加算
     status = status + lc->baseStatus;

@@ -6,6 +6,7 @@
 
 #include "..\common\Math.h"
 #include "..\common\Base.h"
+#include "..\lightcone\Lightcone.h"
 
 class BattleContext;
 class Lightcone;
@@ -123,6 +124,10 @@ class Enemy;
 // @func : onLastFollowUpAttackCharacter
 
 class Character : public Base{
+private:
+    // Each unequipped character still dispatches events to allies' lightcones.
+    Lightcone emptyLightcone;
+
 public:
     CharacterID id;
     Element     element;

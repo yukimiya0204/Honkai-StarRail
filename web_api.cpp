@@ -92,7 +92,6 @@ void initBattle(
             if(lc != nullptr) {
                 if(party[i]->path == lc->path)
                 { 
-                    party[i]->isSamePath = true;
                     party[i]->equiplightcone(lc);
                 }
             }
@@ -375,7 +374,7 @@ static int advanceUntilPlayerTurn(){
         c->onTurnStartToCheckBuffs();
         c->onAlive();
         c->onTurnStart();
-        if(!c->isSamePath) c->lightcone->onTurnStart(c->id);
+        if(c->isSamePath) c->lightcone->onTurnStart(c->id);
         
         status_CalcAgain(true);//ステータス再計算
     }
