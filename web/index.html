@@ -2290,6 +2290,7 @@ async function startBattle(){
     enableButtons();
     await displayBattleLog();
     updateBattleUI();
+    handleResult();
 }
 
 function resumeBattle(){
@@ -2479,22 +2480,6 @@ function updateBattleUI(){
         renderStatusBars(null, 0, 0, selectedPartyMember.sp, 0, 0);
     }
 
-    // 勝敗
-    /*
-    const result = Module._checkBattleResult();
-    if(result === 1){
-        document.getElementById("result-msg").textContent = "🎉 勝利！";
-        document.getElementById("result-msg").style.color = "#4caf50";
-        disableButtons();
-        addLog("🎉 勝利！", "win");
-    } else if(result === 2){
-        document.getElementById("result-msg").textContent = "💀 敗北...";
-        document.getElementById("result-msg").style.color = "#f44336";
-        disableButtons();
-        addLog("💀 敗北...", "lose");
-
-    }
-*/
     // 敵が減ったときに選択インデックスを補正
     if(selectedEnemyIndex >= state.enemies.length){
         selectedEnemyIndex = Math.max(0, state.enemies.length - 1);
@@ -2706,12 +2691,12 @@ async function doAttack() {
     }
 
     // 3. C++側の通常攻撃を実行
-    const res = Module._doBasicAttack(activeIndex, selectedEnemyIndex);
+    Module._doBasicAttack(activeIndex, selectedEnemyIndex);
 
     // 4. C++側が収集した詳細なログ（通常攻撃 → 反撃 → 状態異常など）を表示
     await displayBattleLog();
     // 5. 結果処理とUI更新
-     handleResult(res);
+    if (handleResult()) return;
 
     const updatedPtr = Module._getBattleState();
     const updatedState = JSON.parse(Module.UTF8ToString(updatedPtr));
@@ -2757,7 +2742,7 @@ async function doSkill(){
     }
 
     // スキルは味方を対象にするため、Character版を呼び出す
-    const res = isSkillUser
+    isSkillUser
         ? Module._doSkillToUs(activeIndex, targetCharIndex)
         : Module._doSkill(activeIndex, selectedEnemyIndex);
 
@@ -2765,7 +2750,7 @@ async function doSkill(){
     await displayBattleLog();
 
     // 5. 結果処理とUI更新
-    handleResult(res);
+    if (handleResult()) return;
 
     const updatedPtr = Module._getBattleState();
     const updatedState = JSON.parse(Module.UTF8ToString(updatedPtr));
@@ -2792,6 +2777,7 @@ function renderActionButtons(){
     const container = document.getElementById("action-btn-row");
     if (!container) return;
     container.innerHTML = "";
+    if (!battleActive) return;
 
     if (!isUltimateMode) {
         const ptr = Module._getBattleState();
@@ -2848,6 +2834,7 @@ function renderActionButtons(){
 
 // パーティカードのダブルクリックで、そのキャラの必殺技モードに入る
 function enterUltimateMode(casterIndex){
+    if (!battleActive) return;
     const ptr = Module._getBattleState();
     const state = JSON.parse(Module.UTF8ToString(ptr));
     const caster = state.party[casterIndex];
@@ -2903,12 +2890,12 @@ async function confirmUltimate(opt){
         return;
     }
 
-    const result = targetsAlly
+    targetsAlly
         ? Module._doUltimateToUs(casterIndex, targetIndex)
         : Module._doUltimate(casterIndex, targetIndex);
     addLog(`[${caster.name}] 必殺技`, "ult");
     await displayBattleLog();
-    handleResult(result);
+    if (handleResult()) return;
 
     exitUltimateMode();
     updateBattleUI();
@@ -2916,7 +2903,12 @@ async function confirmUltimate(opt){
 
 
 // ===== 勝敗処理 =====
-function handleResult(result){
+function handleResult(){
+    const result = Module._checkBattleResult();
+    if (result !== 1 && result !== 2) return false;
+    if (!battleActive) return true;
+
+    battleActive = false;
     if(result === 1){
         document.getElementById("result-msg").textContent = "🎉 勝利！";
         document.getElementById("result-msg").style.color = "#4caf50";
@@ -2928,6 +2920,7 @@ function handleResult(result){
         disableButtons();
         addLog("💀 敗北...", "lose");
     }
+    return true;
 }
 
 
@@ -2987,7 +2980,7 @@ function enableButtons(){
 }
 
 function disableButtons(){
-    ["btn-attack","btn-skill"].forEach(id => {
+    ["btn-attack","btn-skill","btn-ultimate"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.disabled = true;
     });
