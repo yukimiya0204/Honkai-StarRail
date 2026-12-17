@@ -13,6 +13,7 @@
 #include "..\battle\BattleLog.h"
 #include "..\battle\BattleContext.h"
 #include "..\battle\ActionPoints.h"
+#include "../battle/calcs/Calc.h"
 
 
 Enemy::Enemy()
