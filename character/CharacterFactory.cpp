@@ -5,8 +5,11 @@
 #include "characters\erudition\Himeko\Himeko.h"
 #include "characters\hunt\Seele\Seele.h"
 #include "characters\destruction\Clara\Clara.h"
+#include "characters\destruction\Blade\Blade.h"
 #include "characters\harmony\Bronya\Bronya.h"
 #include "characters\nihility\Welt\Welt.h"
+#include "characters\nihility\Kafka\Kafka.h"
+#include "characters\nihility\SilverWolf\SilverWolf.h"
 #include "characters\abundance\Bailu\Bailu.h"
 #include "characters\harmony\Tingyun\Tingyun.h"
 #include "characters\preservation\Gepard\Gepard.h"
@@ -129,6 +132,9 @@ Character* CharacterFactory::create(const std::string& name) {
     else if( name == "Bailu") c = new Bailu();
     else if( name == "Tingyun") c = new Tingyun();
     else if( name == "Gepard") c = new Gepard();
+    else if( name == "Kafka") c = new Kafka();
+    else if( name == "SilverWolf") c = new SilverWolf();
+    else if( name == "Blade") c = new Blade();
     else {
         printf("[CharacterFactory] 未知のキャラ: %s\n",
             name.c_str());
